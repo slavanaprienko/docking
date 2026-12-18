@@ -1,0 +1,32 @@
+{
+  "center": [-5.4068, 3.0785, 15.0293],
+  "size": [20, 20, 20],
+  "states": [
+    {"id": "ca2-3hs4", "receptor": "../benchmarks/structures/3HS4.cif", "chain": "A"},
+    {"id": "ca2-1oq5", "receptor": "../benchmarks/astex/structures/1OQ5.cif", "chain": "A"}
+  ],
+  "ligands": [
+    {
+      "id": "acetazolamide",
+      "ligand": "../benchmarks/components/AZM.cif",
+      "split": "train",
+      "observation": {
+        "structure": "../benchmarks/structures/3HS4.cif",
+        "chain": "A",
+        "component": "AZM",
+        "ligand_chain": "D"
+      }
+    },
+    {
+      "id": "celecoxib",
+      "ligand": "../benchmarks/astex/components/CEL.cif",
+      "split": "test",
+      "observation": {
+        "structure": "../benchmarks/astex/structures/1OQ5.cif",
+        "chain": "A",
+        "component": "CEL",
+        "ligand_chain": "C"
+      }
+    }
+  ]
+}

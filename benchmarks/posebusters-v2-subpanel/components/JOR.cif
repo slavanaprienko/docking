@@ -1,0 +1,130 @@
+data_JOR
+#
+
+_chem_comp.id                                   JOR
+_chem_comp.name                                 "5-fluoranyl-2-(methylsulfonylamino)benzoic acid"
+_chem_comp.type                                 non-polymer
+_chem_comp.pdbx_type                            HETAIN
+_chem_comp.formula                              "C8 H8 F N O4 S"
+_chem_comp.mon_nstd_parent_comp_id              ?
+_chem_comp.pdbx_synonyms                        ?
+_chem_comp.pdbx_formal_charge                   0
+_chem_comp.pdbx_initial_date                    2020-06-10
+_chem_comp.pdbx_modified_date                   2021-06-18
+_chem_comp.pdbx_ambiguous_flag                  N
+_chem_comp.pdbx_release_status                  REL
+_chem_comp.pdbx_replaced_by                     ?
+_chem_comp.pdbx_replaces                        ?
+_chem_comp.formula_weight                       233.217
+_chem_comp.one_letter_code                      ?
+_chem_comp.three_letter_code                    JOR
+_chem_comp.pdbx_model_coordinates_details       ?
+_chem_comp.pdbx_model_coordinates_missing_flag  N
+_chem_comp.pdbx_ideal_coordinates_details       Corina
+_chem_comp.pdbx_ideal_coordinates_missing_flag  N
+_chem_comp.pdbx_model_coordinates_db_code       6ZC3
+_chem_comp.pdbx_subcomponent_list               ?
+_chem_comp.pdbx_processing_site                 PDBE
+#   #
+loop_
+_chem_comp_atom.comp_id
+_chem_comp_atom.atom_id
+_chem_comp_atom.alt_atom_id
+_chem_comp_atom.type_symbol
+_chem_comp_atom.charge
+_chem_comp_atom.pdbx_align
+_chem_comp_atom.pdbx_aromatic_flag
+_chem_comp_atom.pdbx_leaving_atom_flag
+_chem_comp_atom.pdbx_stereo_config
+_chem_comp_atom.model_Cartn_x
+_chem_comp_atom.model_Cartn_y
+_chem_comp_atom.model_Cartn_z
+_chem_comp_atom.pdbx_model_Cartn_x_ideal
+_chem_comp_atom.pdbx_model_Cartn_y_ideal
+_chem_comp_atom.pdbx_model_Cartn_z_ideal
+_chem_comp_atom.pdbx_component_atom_id
+_chem_comp_atom.pdbx_component_comp_id
+_chem_comp_atom.pdbx_ordinal
+JOR  CAA  C1  C  0  1  N  N  N  -1.936  21.288  6.165  -2.218   0.483  -1.825  CAA  JOR   1  
+JOR  SAO  S1  S  0  1  N  N  N  -3.517  22.058  6.438  -2.485   0.360  -0.036  SAO  JOR   2  
+JOR  OAC  O1  O  0  1  N  N  N  -3.513  22.740  7.772  -2.425   1.646   0.567  OAC  JOR   3  
+JOR  OAD  O2  O  0  1  N  N  N  -4.590  21.012  6.408  -3.553  -0.533   0.249  OAD  JOR   4  
+JOR  NAJ  N1  N  0  1  N  N  N  -3.801  23.150  5.260  -1.139  -0.419   0.531  NAJ  JOR   5  
+JOR  CAM  C2  C  0  1  Y  N  N  -3.000  24.203  5.106   0.119   0.140   0.342  CAM  JOR   6  
+JOR  CAH  C3  C  0  1  Y  N  N  -2.996  25.216  6.060   0.285   1.518   0.395  CAH  JOR   7  
+JOR  CAG  C4  C  0  1  Y  N  N  -2.173  26.325  5.899   1.535   2.072   0.206  CAG  JOR   8  
+JOR  CAL  C5  C  0  1  Y  N  N  -1.356  26.426  4.779   2.634   1.261  -0.036  CAL  JOR   9  
+JOR  FAF  F1  F  0  1  N  N  N  -0.554  27.498  4.618   3.852   1.816  -0.220  FAF  JOR  10  
+JOR  CAI  C6  C  0  1  Y  N  N  -1.366  25.419  3.822   2.489  -0.110  -0.091  CAI  JOR  11  
+JOR  CAN  C7  C  0  1  Y  N  N  -2.189  24.310  3.979   1.230  -0.686   0.103  CAN  JOR  12  
+JOR  CAK  C8  C  0  1  N  N  N  -2.178  23.210  2.913   1.067  -2.148   0.047  CAK  JOR  13  
+JOR  OAE  O3  O  0  1  N  N  N  -1.147  23.091  2.217  -0.030  -2.645   0.216  OAE  JOR  14  
+JOR  OAB  O4  O  0  1  N  N  N  -3.205  22.511  2.774   2.134  -2.936  -0.192  OAB  JOR  15  
+JOR  H1   H1  H  0  1  N  N  N  -1.744  20.552  6.959  -1.307   1.050  -2.019  H1   JOR  16  
+JOR  H2   H2  H  0  1  N  N  N  -1.939  20.782  5.188  -2.119  -0.518  -2.247  H2   JOR  17  
+JOR  H3   H3  H  0  1  N  N  N  -1.148  22.055  6.178  -3.066   0.989  -2.286  H3   JOR  18  
+JOR  H4   H4  H  0  1  N  N  N  -4.720  23.510  5.419  -1.228  -1.267   0.995  H4   JOR  19  
+JOR  H5   H5  H  0  1  N  N  N  -3.634  25.141  6.928  -0.565   2.157   0.583  H5   JOR  20  
+JOR  H6   H6  H  0  1  N  N  N  -2.169  27.107  6.644   1.658   3.144   0.248  H6   JOR  21  
+JOR  H7   H7  H  0  1  N  N  N  -0.731  25.498  2.952   3.348  -0.738  -0.275  H7   JOR  22  
+JOR  H8   H8  H  0  1  N  N  N  -3.073  21.890  2.068   1.977  -3.890  -0.220  H8   JOR  23  
+#   #
+loop_
+_chem_comp_bond.comp_id
+_chem_comp_bond.atom_id_1
+_chem_comp_bond.atom_id_2
+_chem_comp_bond.value_order
+_chem_comp_bond.pdbx_aromatic_flag
+_chem_comp_bond.pdbx_stereo_config
+_chem_comp_bond.pdbx_ordinal
+JOR  OAE  CAK  DOUB  N  N   1  
+JOR  OAB  CAK  SING  N  N   2  
+JOR  CAK  CAN  SING  N  N   3  
+JOR  CAI  CAN  DOUB  Y  N   4  
+JOR  CAI  CAL  SING  Y  N   5  
+JOR  CAN  CAM  SING  Y  N   6  
+JOR  FAF  CAL  SING  N  N   7  
+JOR  CAL  CAG  DOUB  Y  N   8  
+JOR  CAM  NAJ  SING  N  N   9  
+JOR  CAM  CAH  DOUB  Y  N  10  
+JOR  NAJ  SAO  SING  N  N  11  
+JOR  CAG  CAH  SING  Y  N  12  
+JOR  CAA  SAO  SING  N  N  13  
+JOR  OAD  SAO  DOUB  N  N  14  
+JOR  SAO  OAC  DOUB  N  N  15  
+JOR  CAA  H1   SING  N  N  16  
+JOR  CAA  H2   SING  N  N  17  
+JOR  CAA  H3   SING  N  N  18  
+JOR  NAJ  H4   SING  N  N  19  
+JOR  CAH  H5   SING  N  N  20  
+JOR  CAG  H6   SING  N  N  21  
+JOR  CAI  H7   SING  N  N  22  
+JOR  OAB  H8   SING  N  N  23  
+#   #
+loop_
+_pdbx_chem_comp_descriptor.comp_id
+_pdbx_chem_comp_descriptor.type
+_pdbx_chem_comp_descriptor.program
+_pdbx_chem_comp_descriptor.program_version
+_pdbx_chem_comp_descriptor.descriptor
+JOR  InChI             InChI                 1.03   "InChI=1S/C8H8FNO4S/c1-15(13,14)10-7-3-2-5(9)4-6(7)8(11)12/h2-4,10H,1H3,(H,11,12)"  
+JOR  InChIKey          InChI                 1.03   QDIQHFNTURTELA-UHFFFAOYSA-N  
+JOR  SMILES_CANONICAL  CACTVS                3.385  "C[S](=O)(=O)Nc1ccc(F)cc1C(O)=O"  
+JOR  SMILES            CACTVS                3.385  "C[S](=O)(=O)Nc1ccc(F)cc1C(O)=O"  
+JOR  SMILES_CANONICAL  "OpenEye OEToolkits"  2.0.7  "CS(=O)(=O)Nc1ccc(cc1C(=O)O)F"  
+JOR  SMILES            "OpenEye OEToolkits"  2.0.7  "CS(=O)(=O)Nc1ccc(cc1C(=O)O)F"  
+#
+_pdbx_chem_comp_identifier.comp_id          JOR
+_pdbx_chem_comp_identifier.type             "SYSTEMATIC NAME"
+_pdbx_chem_comp_identifier.program          "OpenEye OEToolkits"
+_pdbx_chem_comp_identifier.program_version  2.0.7
+_pdbx_chem_comp_identifier.identifier       "5-fluoranyl-2-(methylsulfonylamino)benzoic acid"
+#   #
+loop_
+_pdbx_chem_comp_audit.comp_id
+_pdbx_chem_comp_audit.action_type
+_pdbx_chem_comp_audit.date
+_pdbx_chem_comp_audit.processing_site
+JOR  "Create component"  2020-06-10  PDBE  
+JOR  "Initial release"   2021-06-23  RCSB  
+##

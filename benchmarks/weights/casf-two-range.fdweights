@@ -1,0 +1,18 @@
+FDWEIGHTS3
+steric 1.01047646
+dispersion 0.49778056
+hydrophobic 0.83223764
+metal_coordination 0.83089134
+salt_attraction 0.86635680
+charge_repulsion 0.93855146
+hydrogen_bond 0.74990229
+backbone_hydrogen_bond 0.10176891
+aromatic_packing 0.00000000
+polar_burial 0.00000000
+charged_burial 0.04571034
+short_range_contact 0.00000000
+long_range_contact 0.54396496
+hydrophobic_plateau 0.00000000
+ligand_nonbonded 1.02755126
+ligand_torsion 1.01619489
+ligand_one_four 0.00111890

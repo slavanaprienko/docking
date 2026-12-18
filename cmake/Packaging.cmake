@@ -1,0 +1,13 @@
+install(FILES docs/native-package.md
+        DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/doc/fixed-dock"
+        RENAME README.md)
+install(FILES benchmarks/structures/3PTB.cif benchmarks/components/BEN.cif
+        DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/fixed-dock/examples")
+
+set(CPACK_GENERATOR TGZ)
+set(CPACK_PACKAGE_NAME fixed-dock)
+set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Fixed Dock native docking research artifact")
+set(CPACK_PACKAGE_FILE_NAME "fixed-dock-${PROJECT_VERSION}-${CMAKE_SYSTEM_NAME}-${CMAKE_SYSTEM_PROCESSOR}")
+set(CPACK_PACKAGE_CHECKSUM SHA256)
+include(CPack)

@@ -1,0 +1,5 @@
+# Matched receptor comparison on the 13 new crystal scaffolds
+
+Run Vina 1.2.7 on each distinct prepared receptor and box retained for Fixed Dock. Use the exact registered query CCD, both recipe seeds, one CPU, exhaustiveness 8, a 3 kcal/mol output range, and up to nine modes per receptor. Prepare each receptor and ligand with the existing Meeko workflow. Use neither site coordinates from the held-out complex nor query analog guides. Report receptor omissions, failures and wall time with the corresponding outputs. A 300-second per-search timeout applies after ligand and receptor preparation.
+
+For each ligand and seed compare primary-only and the full shared receptor set. Rank the pooled Vina poses by its reported energy, using within-state rank followed by state name to break ties. Match the native comparison's top-nine rule across states. Score against the native benchmark's aligned symmetry-aware crystal references. The two engines have different preparation and search schedules. Their pooled settings share receptor structure files and pocket boxes.

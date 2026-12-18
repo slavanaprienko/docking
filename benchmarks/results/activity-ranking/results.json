@@ -1,0 +1,834 @@
+{
+  "strict": {
+    "targets": 8,
+    "cohorts": 9,
+    "slots": 298,
+    "evaluated": 5850,
+    "random_hits": 216.7109874744765,
+    "methods": {
+      "binary": {
+        "hits": 282.0,
+        "diverse_hits": 265,
+        "target_macro_auc": 0.8024924120796653,
+        "per_target_auc": {
+          "CA1": 0.5974045474045474,
+          "CA2": 0.8240451304092996,
+          "CA9": 0.6702210984258337,
+          "CA12": 0.8351782531194296,
+          "HRH1": 0.8732686980609419,
+          "HRH3": 0.8837470963995354,
+          "HRH4": 0.8838153221714865,
+          "BRD4": 0.8522591506462474
+        }
+      },
+      "matched_binary": {
+        "hits": 275.0,
+        "diverse_hits": 269,
+        "target_macro_auc": 0.771258859949462,
+        "per_target_auc": {
+          "CA1": 0.5694524882024882,
+          "CA2": 0.8328685161668458,
+          "CA9": 0.6706808333120493,
+          "CA12": 0.8409001782531195,
+          "HRH1": 0.8986611265004617,
+          "HRH3": 0.8629500580720093,
+          "HRH4": 0.7207001522070016,
+          "BRD4": 0.7738575268817205
+        }
+      },
+      "affinity": {
+        "hits": 274.0,
+        "diverse_hits": 269,
+        "target_macro_auc": 0.799587902010799,
+        "per_target_auc": {
+          "CA1": 0.5816066066066066,
+          "CA2": 0.8445662791833545,
+          "CA9": 0.7073915153372666,
+          "CA12": 0.8562477718360071,
+          "HRH1": 0.9081255771006463,
+          "HRH3": 0.8622604529616724,
+          "HRH4": 0.8336715711144935,
+          "BRD4": 0.8028334419463452
+        }
+      },
+      "blend": {
+        "hits": 281.0,
+        "diverse_hits": 265,
+        "target_macro_auc": 0.8087106519171584,
+        "per_target_auc": {
+          "CA1": 0.591776598026598,
+          "CA2": 0.8401435967568623,
+          "CA9": 0.6917286031721707,
+          "CA12": 0.8570989304812834,
+          "HRH1": 0.8935826408125577,
+          "HRH3": 0.881678281068525,
+          "HRH4": 0.8725689159479114,
+          "BRD4": 0.8411076490713587
+        }
+      },
+      "morgan": {
+        "hits": 260.0,
+        "diverse_hits": 262,
+        "target_macro_auc": 0.7604460505226514,
+        "per_target_auc": {
+          "CA1": 0.613253432003432,
+          "CA2": 0.7848991403731562,
+          "CA9": 0.7173950059169583,
+          "CA12": 0.8699153297682709,
+          "HRH1": 0.7753924284395198,
+          "HRH3": 0.8807527584204413,
+          "HRH4": 0.8078809403010316,
+          "BRD4": 0.6340793689584012
+        }
+      }
+    },
+    "paired_hit_and_auc_intervals": {
+      "matched_binary": [
+        [
+          -19.411194062060094,
+          2.9271975024438146
+        ],
+        [
+          -0.04513955975668356,
+          -0.014274110215834334
+        ]
+      ],
+      "affinity": [
+        [
+          -16.413022268434588,
+          3.0661728147211975
+        ],
+        [
+          -0.015608854411978575,
+          0.009472859623757806
+        ]
+      ],
+      "blend": [
+        [
+          -8.633822655808693,
+          6.414599583683677
+        ],
+        [
+          6.257867641995025e-05,
+          0.012384114118859889
+        ]
+      ],
+      "morgan": [
+        [
+          -33.386749662414985,
+          -4.233967425696829
+        ],
+        [
+          -0.07381019154977464,
+          -0.010248744149152018
+        ]
+      ]
+    },
+    "per_cohort": {
+      "CA1/Ki/strict": {
+        "binary": {
+          "hits": 55.0,
+          "auc": 0.5974045474045474,
+          "diverse_hits": 43,
+          "diverse_scaffolds": 43
+        },
+        "matched_binary": {
+          "hits": 48.0,
+          "auc": 0.5694524882024882,
+          "diverse_hits": 42,
+          "diverse_scaffolds": 42
+        },
+        "affinity": {
+          "hits": 50.0,
+          "auc": 0.5816066066066066,
+          "diverse_hits": 45,
+          "diverse_scaffolds": 43
+        },
+        "blend": {
+          "hits": 53.0,
+          "auc": 0.591776598026598,
+          "diverse_hits": 42,
+          "diverse_scaffolds": 42
+        },
+        "morgan": {
+          "hits": 43.0,
+          "auc": 0.613253432003432,
+          "diverse_hits": 42,
+          "diverse_scaffolds": 42
+        }
+      },
+      "CA2/Ki/strict": {
+        "binary": {
+          "hits": 85.0,
+          "auc": 0.8240451304092996,
+          "diverse_hits": 83,
+          "diverse_scaffolds": 83
+        },
+        "matched_binary": {
+          "hits": 86.0,
+          "auc": 0.8328685161668458,
+          "diverse_hits": 86,
+          "diverse_scaffolds": 86
+        },
+        "affinity": {
+          "hits": 86.0,
+          "auc": 0.8445662791833545,
+          "diverse_hits": 86,
+          "diverse_scaffolds": 84
+        },
+        "blend": {
+          "hits": 86.0,
+          "auc": 0.8401435967568623,
+          "diverse_hits": 85,
+          "diverse_scaffolds": 85
+        },
+        "morgan": {
+          "hits": 82.0,
+          "auc": 0.7848991403731562,
+          "diverse_hits": 81,
+          "diverse_scaffolds": 81
+        }
+      },
+      "CA9/Ki/strict": {
+        "binary": {
+          "hits": 51.0,
+          "auc": 0.6702210984258337,
+          "diverse_hits": 49,
+          "diverse_scaffolds": 48
+        },
+        "matched_binary": {
+          "hits": 49.0,
+          "auc": 0.6706808333120493,
+          "diverse_hits": 49,
+          "diverse_scaffolds": 40
+        },
+        "affinity": {
+          "hits": 48.0,
+          "auc": 0.7073915153372666,
+          "diverse_hits": 48,
+          "diverse_scaffolds": 44
+        },
+        "blend": {
+          "hits": 51.0,
+          "auc": 0.6917286031721707,
+          "diverse_hits": 47,
+          "diverse_scaffolds": 42
+        },
+        "morgan": {
+          "hits": 47.0,
+          "auc": 0.7173950059169583,
+          "diverse_hits": 52,
+          "diverse_scaffolds": 52
+        }
+      },
+      "CA12/Ki/strict": {
+        "binary": {
+          "hits": 50.0,
+          "auc": 0.8351782531194296,
+          "diverse_hits": 50,
+          "diverse_scaffolds": 46
+        },
+        "matched_binary": {
+          "hits": 50.0,
+          "auc": 0.8409001782531195,
+          "diverse_hits": 50,
+          "diverse_scaffolds": 50
+        },
+        "affinity": {
+          "hits": 50.0,
+          "auc": 0.8562477718360071,
+          "diverse_hits": 50,
+          "diverse_scaffolds": 50
+        },
+        "blend": {
+          "hits": 50.0,
+          "auc": 0.8570989304812834,
+          "diverse_hits": 50,
+          "diverse_scaffolds": 50
+        },
+        "morgan": {
+          "hits": 49.0,
+          "auc": 0.8699153297682709,
+          "diverse_hits": 49,
+          "diverse_scaffolds": 49
+        }
+      },
+      "HRH1/Ki/strict": {
+        "binary": {
+          "hits": 7.0,
+          "auc": 0.8732686980609419,
+          "diverse_hits": 6,
+          "diverse_scaffolds": 5
+        },
+        "matched_binary": {
+          "hits": 7.0,
+          "auc": 0.8986611265004617,
+          "diverse_hits": 7,
+          "diverse_scaffolds": 7
+        },
+        "affinity": {
+          "hits": 7.0,
+          "auc": 0.9081255771006463,
+          "diverse_hits": 7,
+          "diverse_scaffolds": 5
+        },
+        "blend": {
+          "hits": 7.0,
+          "auc": 0.8935826408125577,
+          "diverse_hits": 7,
+          "diverse_scaffolds": 6
+        },
+        "morgan": {
+          "hits": 6.0,
+          "auc": 0.7753924284395198,
+          "diverse_hits": 6,
+          "diverse_scaffolds": 5
+        }
+      },
+      "HRH3/Ki/strict": {
+        "binary": {
+          "hits": 18.0,
+          "auc": 0.8837470963995354,
+          "diverse_hits": 18,
+          "diverse_scaffolds": 16
+        },
+        "matched_binary": {
+          "hits": 18.0,
+          "auc": 0.8629500580720093,
+          "diverse_hits": 18,
+          "diverse_scaffolds": 18
+        },
+        "affinity": {
+          "hits": 18.0,
+          "auc": 0.8622604529616724,
+          "diverse_hits": 18,
+          "diverse_scaffolds": 18
+        },
+        "blend": {
+          "hits": 18.0,
+          "auc": 0.881678281068525,
+          "diverse_hits": 18,
+          "diverse_scaffolds": 18
+        },
+        "morgan": {
+          "hits": 18.0,
+          "auc": 0.8807527584204413,
+          "diverse_hits": 18,
+          "diverse_scaffolds": 18
+        }
+      },
+      "HRH4/Ki/strict": {
+        "binary": {
+          "hits": 12.0,
+          "auc": 0.8838153221714865,
+          "diverse_hits": 12,
+          "diverse_scaffolds": 12
+        },
+        "matched_binary": {
+          "hits": 12.0,
+          "auc": 0.7207001522070016,
+          "diverse_hits": 12,
+          "diverse_scaffolds": 12
+        },
+        "affinity": {
+          "hits": 12.0,
+          "auc": 0.8336715711144935,
+          "diverse_hits": 12,
+          "diverse_scaffolds": 12
+        },
+        "blend": {
+          "hits": 12.0,
+          "auc": 0.8725689159479114,
+          "diverse_hits": 12,
+          "diverse_scaffolds": 12
+        },
+        "morgan": {
+          "hits": 11.0,
+          "auc": 0.8078809403010316,
+          "diverse_hits": 11,
+          "diverse_scaffolds": 11
+        }
+      },
+      "BRD4/Ki/strict": {
+        "binary": {
+          "hits": 3.0,
+          "auc": 0.9259259259259259,
+          "diverse_hits": 3,
+          "diverse_scaffolds": 3
+        },
+        "matched_binary": {
+          "hits": 3.0,
+          "auc": 0.8541666666666666,
+          "diverse_hits": 3,
+          "diverse_scaffolds": 3
+        },
+        "affinity": {
+          "hits": 3.0,
+          "auc": 0.8842592592592593,
+          "diverse_hits": 3,
+          "diverse_scaffolds": 3
+        },
+        "blend": {
+          "hits": 3.0,
+          "auc": 0.9270833333333334,
+          "diverse_hits": 3,
+          "diverse_scaffolds": 3
+        },
+        "morgan": {
+          "hits": 1.0,
+          "auc": 0.5995370370370371,
+          "diverse_hits": 1,
+          "diverse_scaffolds": 1
+        }
+      },
+      "BRD4/Kd/strict": {
+        "binary": {
+          "hits": 1.0,
+          "auc": 0.7785923753665689,
+          "diverse_hits": 1,
+          "diverse_scaffolds": 1
+        },
+        "matched_binary": {
+          "hits": 2.0,
+          "auc": 0.6935483870967742,
+          "diverse_hits": 2,
+          "diverse_scaffolds": 2
+        },
+        "affinity": {
+          "hits": 0.0,
+          "auc": 0.7214076246334311,
+          "diverse_hits": 0,
+          "diverse_scaffolds": 0
+        },
+        "blend": {
+          "hits": 1.0,
+          "auc": 0.7551319648093842,
+          "diverse_hits": 1,
+          "diverse_scaffolds": 1
+        },
+        "morgan": {
+          "hits": 3.0,
+          "auc": 0.6686217008797654,
+          "diverse_hits": 2,
+          "diverse_scaffolds": 2
+        }
+      }
+    }
+  },
+  "scaffold": {
+    "targets": 8,
+    "cohorts": 9,
+    "slots": 298,
+    "evaluated": 5850,
+    "random_hits": 216.7109874744765,
+    "methods": {
+      "binary": {
+        "hits": 283.0,
+        "diverse_hits": 273,
+        "target_macro_auc": 0.8078713008653329,
+        "per_target_auc": {
+          "CA1": 0.60871138996139,
+          "CA2": 0.832292175442024,
+          "CA9": 0.6657897649392553,
+          "CA12": 0.8508377896613191,
+          "HRH1": 0.8799630655586335,
+          "HRH3": 0.8752903600464577,
+          "HRH4": 0.9041941484863859,
+          "BRD4": 0.8458917128271968
+        }
+      },
+      "matched_binary": {
+        "hits": 285.0,
+        "diverse_hits": 273,
+        "target_macro_auc": 0.7840622407600305,
+        "per_target_auc": {
+          "CA1": 0.5973375160875161,
+          "CA2": 0.8241525837647748,
+          "CA9": 0.6849155875667254,
+          "CA12": 0.8437344028520499,
+          "HRH1": 0.9016620498614959,
+          "HRH3": 0.8598649825783972,
+          "HRH4": 0.7765939455437172,
+          "BRD4": 0.7842368578255675
+        }
+      },
+      "affinity": {
+        "hits": 279.0,
+        "diverse_hits": 277,
+        "target_macro_auc": 0.8185086014223051,
+        "per_target_auc": {
+          "CA1": 0.6099715787215787,
+          "CA2": 0.8548329588746704,
+          "CA9": 0.7087962608229255,
+          "CA12": 0.8532174688057041,
+          "HRH1": 0.9390581717451524,
+          "HRH3": 0.8793191056910569,
+          "HRH4": 0.9012345679012346,
+          "BRD4": 0.8016386988161182
+        }
+      },
+      "blend": {
+        "hits": 282.0,
+        "diverse_hits": 273,
+        "target_macro_auc": 0.8215329614199697,
+        "per_target_auc": {
+          "CA1": 0.6123954311454312,
+          "CA2": 0.8508315424440754,
+          "CA9": 0.691336977157987,
+          "CA12": 0.8625802139037433,
+          "HRH1": 0.9096260387811634,
+          "HRH3": 0.8847452090592335,
+          "HRH4": 0.9096482327075934,
+          "BRD4": 0.85110004616053
+        }
+      },
+      "morgan": {
+        "hits": 278.0,
+        "diverse_hits": 271,
+        "target_macro_auc": 0.7682707493938412,
+        "per_target_auc": {
+          "CA1": 0.6144439081939082,
+          "CA2": 0.8033798964540393,
+          "CA9": 0.715198494793928,
+          "CA12": 0.8920543672014261,
+          "HRH1": 0.8047091412742382,
+          "HRH3": 0.8512630662020906,
+          "HRH4": 0.8209876543209876,
+          "BRD4": 0.6441294667101118
+        }
+      }
+    },
+    "paired_hit_and_auc_intervals": {
+      "matched_binary": [
+        [
+          -7.80154715163816,
+          13.073189588502366
+        ],
+        [
+          -0.037758527335686146,
+          -0.0074795676841034435
+        ]
+      ],
+      "affinity": [
+        [
+          -12.793835024103956,
+          7.109865359755951
+        ],
+        [
+          -0.0023375885478513435,
+          0.02430160573590447
+        ]
+      ],
+      "blend": [
+        [
+          -7.1826191522203,
+          8.478056123299119
+        ],
+        [
+          0.007602174677536869,
+          0.0204043768077561
+        ]
+      ],
+      "morgan": [
+        [
+          -17.0451985471332,
+          10.544635256023833
+        ],
+        [
+          -0.07042184813608812,
+          -0.011753394693401916
+        ]
+      ]
+    },
+    "per_cohort": {
+      "CA1/Ki/scaffold": {
+        "binary": {
+          "hits": 56.0,
+          "auc": 0.60871138996139,
+          "diverse_hits": 49,
+          "diverse_scaffolds": 48
+        },
+        "matched_binary": {
+          "hits": 54.0,
+          "auc": 0.5973375160875161,
+          "diverse_hits": 50,
+          "diverse_scaffolds": 46
+        },
+        "affinity": {
+          "hits": 52.0,
+          "auc": 0.6099715787215787,
+          "diverse_hits": 50,
+          "diverse_scaffolds": 46
+        },
+        "blend": {
+          "hits": 57.0,
+          "auc": 0.6123954311454312,
+          "diverse_hits": 50,
+          "diverse_scaffolds": 47
+        },
+        "morgan": {
+          "hits": 58.0,
+          "auc": 0.6144439081939082,
+          "diverse_hits": 52,
+          "diverse_scaffolds": 52
+        }
+      },
+      "CA2/Ki/scaffold": {
+        "binary": {
+          "hits": 85.0,
+          "auc": 0.832292175442024,
+          "diverse_hits": 82,
+          "diverse_scaffolds": 82
+        },
+        "matched_binary": {
+          "hits": 84.0,
+          "auc": 0.8241525837647748,
+          "diverse_hits": 82,
+          "diverse_scaffolds": 82
+        },
+        "affinity": {
+          "hits": 86.0,
+          "auc": 0.8548329588746704,
+          "diverse_hits": 84,
+          "diverse_scaffolds": 76
+        },
+        "blend": {
+          "hits": 85.0,
+          "auc": 0.8508315424440754,
+          "diverse_hits": 82,
+          "diverse_scaffolds": 82
+        },
+        "morgan": {
+          "hits": 84.0,
+          "auc": 0.8033798964540393,
+          "diverse_hits": 83,
+          "diverse_scaffolds": 83
+        }
+      },
+      "CA9/Ki/scaffold": {
+        "binary": {
+          "hits": 49.0,
+          "auc": 0.6657897649392553,
+          "diverse_hits": 51,
+          "diverse_scaffolds": 47
+        },
+        "matched_binary": {
+          "hits": 55.0,
+          "auc": 0.6849155875667254,
+          "diverse_hits": 49,
+          "diverse_scaffolds": 49
+        },
+        "affinity": {
+          "hits": 50.0,
+          "auc": 0.7087962608229255,
+          "diverse_hits": 52,
+          "diverse_scaffolds": 51
+        },
+        "blend": {
+          "hits": 48.0,
+          "auc": 0.691336977157987,
+          "diverse_hits": 50,
+          "diverse_scaffolds": 48
+        },
+        "morgan": {
+          "hits": 49.0,
+          "auc": 0.715198494793928,
+          "diverse_hits": 50,
+          "diverse_scaffolds": 50
+        }
+      },
+      "CA12/Ki/scaffold": {
+        "binary": {
+          "hits": 50.0,
+          "auc": 0.8508377896613191,
+          "diverse_hits": 50,
+          "diverse_scaffolds": 42
+        },
+        "matched_binary": {
+          "hits": 50.0,
+          "auc": 0.8437344028520499,
+          "diverse_hits": 50,
+          "diverse_scaffolds": 50
+        },
+        "affinity": {
+          "hits": 50.0,
+          "auc": 0.8532174688057041,
+          "diverse_hits": 50,
+          "diverse_scaffolds": 50
+        },
+        "blend": {
+          "hits": 50.0,
+          "auc": 0.8625802139037433,
+          "diverse_hits": 49,
+          "diverse_scaffolds": 49
+        },
+        "morgan": {
+          "hits": 50.0,
+          "auc": 0.8920543672014261,
+          "diverse_hits": 50,
+          "diverse_scaffolds": 50
+        }
+      },
+      "HRH1/Ki/scaffold": {
+        "binary": {
+          "hits": 7.0,
+          "auc": 0.8799630655586335,
+          "diverse_hits": 5,
+          "diverse_scaffolds": 3
+        },
+        "matched_binary": {
+          "hits": 7.0,
+          "auc": 0.9016620498614959,
+          "diverse_hits": 7,
+          "diverse_scaffolds": 5
+        },
+        "affinity": {
+          "hits": 7.0,
+          "auc": 0.9390581717451524,
+          "diverse_hits": 7,
+          "diverse_scaffolds": 2
+        },
+        "blend": {
+          "hits": 7.0,
+          "auc": 0.9096260387811634,
+          "diverse_hits": 7,
+          "diverse_scaffolds": 4
+        },
+        "morgan": {
+          "hits": 2.0,
+          "auc": 0.8047091412742382,
+          "diverse_hits": 1,
+          "diverse_scaffolds": 1
+        }
+      },
+      "HRH3/Ki/scaffold": {
+        "binary": {
+          "hits": 18.0,
+          "auc": 0.8752903600464577,
+          "diverse_hits": 18,
+          "diverse_scaffolds": 18
+        },
+        "matched_binary": {
+          "hits": 18.0,
+          "auc": 0.8598649825783972,
+          "diverse_hits": 18,
+          "diverse_scaffolds": 18
+        },
+        "affinity": {
+          "hits": 18.0,
+          "auc": 0.8793191056910569,
+          "diverse_hits": 18,
+          "diverse_scaffolds": 18
+        },
+        "blend": {
+          "hits": 18.0,
+          "auc": 0.8847452090592335,
+          "diverse_hits": 18,
+          "diverse_scaffolds": 18
+        },
+        "morgan": {
+          "hits": 18.0,
+          "auc": 0.8512630662020906,
+          "diverse_hits": 18,
+          "diverse_scaffolds": 18
+        }
+      },
+      "HRH4/Ki/scaffold": {
+        "binary": {
+          "hits": 12.0,
+          "auc": 0.9041941484863859,
+          "diverse_hits": 12,
+          "diverse_scaffolds": 12
+        },
+        "matched_binary": {
+          "hits": 12.0,
+          "auc": 0.7765939455437172,
+          "diverse_hits": 12,
+          "diverse_scaffolds": 12
+        },
+        "affinity": {
+          "hits": 12.0,
+          "auc": 0.9012345679012346,
+          "diverse_hits": 12,
+          "diverse_scaffolds": 12
+        },
+        "blend": {
+          "hits": 12.0,
+          "auc": 0.9096482327075934,
+          "diverse_hits": 12,
+          "diverse_scaffolds": 12
+        },
+        "morgan": {
+          "hits": 12.0,
+          "auc": 0.8209876543209876,
+          "diverse_hits": 12,
+          "diverse_scaffolds": 12
+        }
+      },
+      "BRD4/Ki/scaffold": {
+        "binary": {
+          "hits": 3.0,
+          "auc": 0.9351851851851852,
+          "diverse_hits": 3,
+          "diverse_scaffolds": 3
+        },
+        "matched_binary": {
+          "hits": 3.0,
+          "auc": 0.8587962962962963,
+          "diverse_hits": 3,
+          "diverse_scaffolds": 3
+        },
+        "affinity": {
+          "hits": 3.0,
+          "auc": 0.8657407407407407,
+          "diverse_hits": 3,
+          "diverse_scaffolds": 3
+        },
+        "blend": {
+          "hits": 3.0,
+          "auc": 0.9456018518518519,
+          "diverse_hits": 3,
+          "diverse_scaffolds": 3
+        },
+        "morgan": {
+          "hits": 2.0,
+          "auc": 0.6203703703703703,
+          "diverse_hits": 2,
+          "diverse_scaffolds": 2
+        }
+      },
+      "BRD4/Kd/scaffold": {
+        "binary": {
+          "hits": 3.0,
+          "auc": 0.7565982404692082,
+          "diverse_hits": 3,
+          "diverse_scaffolds": 3
+        },
+        "matched_binary": {
+          "hits": 2.0,
+          "auc": 0.7096774193548387,
+          "diverse_hits": 2,
+          "diverse_scaffolds": 2
+        },
+        "affinity": {
+          "hits": 1.0,
+          "auc": 0.7375366568914956,
+          "diverse_hits": 1,
+          "diverse_scaffolds": 1
+        },
+        "blend": {
+          "hits": 2.0,
+          "auc": 0.7565982404692082,
+          "diverse_hits": 2,
+          "diverse_scaffolds": 2
+        },
+        "morgan": {
+          "hits": 3.0,
+          "auc": 0.6678885630498533,
+          "diverse_hits": 3,
+          "diverse_scaffolds": 3
+        }
+      }
+    }
+  }
+}

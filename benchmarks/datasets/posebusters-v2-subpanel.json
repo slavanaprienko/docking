@@ -1,0 +1,359 @@
+{
+  "dataset": "PoseBusters v2",
+  "paper": "https://doi.org/10.1039/D3SC04185A",
+  "archive": "https://zenodo.org/records/8278563",
+  "source_ids_sha256": "a69a7b6b9a5a52531933078ef983e6c069e3a987a1d7a733bd7d72cbe1793de6",
+  "sort_salt": "fixed-dock-posebusters-v2-human-bovine-1",
+  "selection": "Sort the 308 v2 identifiers by SHA-256 of salt:ID. Keep the first five eligible entries in each ligand-size tier, with unique UniProt accessions and ligand connectivity. Require a single contacting human or bovine polypeptide chain with at most 4200 heavy sites, an ideal CCD ligand with at most seven strict RDKit rotors and every reference atom observed. The nearest chain must contact within 4 \u00c5 and every other chain stay at least 4.5 \u00c5 away. Require each ligand heavy atom within 8 \u00c5 on each axis from the deposited centroid. Exclude Astex/development PDB IDs, CCD IDs, UniProt identifiers and available InChIKey connectivity. No docking or scoring results used.",
+  "ligand_heavy_atom_bins": [
+    [
+      14,
+      21
+    ],
+    [
+      22,
+      28
+    ],
+    [
+      29,
+      36
+    ]
+  ],
+  "cases_per_bin": 5,
+  "taxa": {
+    "9606": "human",
+    "9913": "bovine"
+  },
+  "cases": [
+    {
+      "entry": "7P1M",
+      "component": "4IU",
+      "title": "Galectin-8 N-terminal carbohydrate recognition domain in complex with benzimidazole D-galactal ligand",
+      "ligand_chain": "C",
+      "ligand_sequence": "201",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "O00214"
+      ],
+      "ccd_connectivity_key": "QQZYRRIGHJNGGY",
+      "heavy_atoms": 24,
+      "strict_rotors": 5,
+      "ligand_size_bin": 1,
+      "receptor_heavy_sites": 1236,
+      "structures_sha256": "13a3325978cf46ea6631878ea5bcca971b6d3e5e7c58378f9e4f068980f3ce81",
+      "components_sha256": "036fad1511c20bfd28aea68e6dd14dbde2615e2572743b76599e137fc1bdf9ae"
+    },
+    {
+      "entry": "7FHA",
+      "component": "ADX",
+      "title": "Crystal structure of the ATP sulfurylase domain of human PAPSS2 in complex with APS",
+      "ligand_chain": "C",
+      "ligand_sequence": "1001",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "O95340"
+      ],
+      "ccd_connectivity_key": "IRLPACMLTUPBCL",
+      "heavy_atoms": 27,
+      "strict_rotors": 6,
+      "ligand_size_bin": 1,
+      "receptor_heavy_sites": 3142,
+      "structures_sha256": "8b86e0596eb3bab7bdb1f4d19475c161eb258fb48fe2e4a8b6364b4487fc5b3d",
+      "components_sha256": "b0474cdb847c7e7338248bee65cc0f89521ede07c710f7f7937caf0454567e22"
+    },
+    {
+      "entry": "8F8E",
+      "component": "XJI",
+      "title": "Crystal structure of the WDR domain of human DCAF1 in complex with OICR-8268 compound",
+      "ligand_chain": "C",
+      "ligand_sequence": "1401",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "Q9Y4B6"
+      ],
+      "ccd_connectivity_key": "IPDMIUDPUBUHSU",
+      "heavy_atoms": 29,
+      "strict_rotors": 6,
+      "ligand_size_bin": 2,
+      "receptor_heavy_sites": 2328,
+      "structures_sha256": "eba81772bab2d8fdc78f0893704a86658d567ea8960acbf6bd56370043fc8188",
+      "components_sha256": "a90f722e99f770042ca75b2693347b6140ed8b3d1d123aaf8dc3349da495c10e"
+    },
+    {
+      "entry": "7SZA",
+      "component": "DUI",
+      "title": "Crystal Structure Analysis of human PRPK complex with a compound",
+      "ligand_chain": "E",
+      "ligand_sequence": "501",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "Q96S44"
+      ],
+      "ccd_connectivity_key": "UVSMNLNDYGZFPF",
+      "heavy_atoms": 20,
+      "strict_rotors": 1,
+      "ligand_size_bin": 0,
+      "receptor_heavy_sites": 1802,
+      "structures_sha256": "98f9174f9d8a67ce96adc548778c820cf143912c5a1dbaed39d55ba312085722",
+      "components_sha256": "a7e5f96579a3995566df6fd9f503cc82fa84551c5dc2aecdae49ccf8c0e7ef31"
+    },
+    {
+      "entry": "8FAV",
+      "component": "4Y5",
+      "title": "HUMAN RETENOID-RELATED ORPHAN RECEPTOR-GAMMA (RORC2) LIGAND-BINDING DOMAIN IN COMPLEX WITH COMPOUND 5 ANDINDAZOLE ACID BOUND IN H12-POCKET",
+      "ligand_chain": "D",
+      "ligand_sequence": "602",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "P51449"
+      ],
+      "ccd_connectivity_key": "PFVOSXMQCIFOSO",
+      "heavy_atoms": 33,
+      "strict_rotors": 3,
+      "ligand_size_bin": 2,
+      "receptor_heavy_sites": 2037,
+      "structures_sha256": "347c33f8ee38909a100905c97cba67c64ec9a028235d2d0b15d6ad06bf0982b0",
+      "components_sha256": "f64de14c37d62337cd99a4b4680832c1b2ad2259cd38df46628e80b4ed3562df"
+    },
+    {
+      "entry": "7QFM",
+      "component": "AY3",
+      "title": "Pim1 in complex with (E)-4-((2-oxoindolin-3-ylidene)methyl)benzoic acid and Pimtide",
+      "ligand_chain": "D",
+      "ligand_sequence": "402",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "P11309"
+      ],
+      "ccd_connectivity_key": "YILTUWKDVMACDH",
+      "heavy_atoms": 20,
+      "strict_rotors": 2,
+      "ligand_size_bin": 0,
+      "receptor_heavy_sites": 2158,
+      "structures_sha256": "c1fce4917157c6c4f94157b6cb3ef1616af92af1515ad4064d083036a5d25631",
+      "components_sha256": "f512e9c63b0077f1684d564ee5269b7b95d1f3dff75a8307aaf3f64b9bea2cb8"
+    },
+    {
+      "entry": "6Z2C",
+      "component": "Q5E",
+      "title": "Engineered lipocalin C3A5 in complex with a transition state analog",
+      "ligand_chain": "D",
+      "ligand_sequence": "201",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "P80188"
+      ],
+      "ccd_connectivity_key": "JIUILXIUOXTHCP",
+      "heavy_atoms": 26,
+      "strict_rotors": 6,
+      "ligand_size_bin": 1,
+      "receptor_heavy_sites": 1476,
+      "structures_sha256": "cc05829f16f9b97051d0789bfc7cca935fb4eb80111f33f2a96389277bf12495",
+      "components_sha256": "8896b09c21819c523a3bb88ff190ba6013bd11603220aac158b2b64202eadf96"
+    },
+    {
+      "entry": "7ZHP",
+      "component": "IQY",
+      "title": "Crystal structure of TTBK1 in complex with compound 9 (7-005)",
+      "ligand_chain": "I",
+      "ligand_sequence": "408",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "Q5TCY1"
+      ],
+      "ccd_connectivity_key": "HLOKNMXIRZIMSC",
+      "heavy_atoms": 27,
+      "strict_rotors": 2,
+      "ligand_size_bin": 1,
+      "receptor_heavy_sites": 2399,
+      "structures_sha256": "a0104b8b3411a6283c5dca26875b1699cc6c1c8271808199ab59455f100c416e",
+      "components_sha256": "1851b34d1e7cc86e68ac5a92b583bb8403da40d2f810dd94e0fef2f5d35a72df"
+    },
+    {
+      "entry": "6YT6",
+      "component": "PKE",
+      "title": "FOCAL ADHESION KINASE CATALYTIC DOMAIN IN COMPLEX WITH N-Methyl-N-(3-{[2-(2-oxo-2,3-dihydro-1H-indol-5-ylamino)-pyrimidin-4-ylamino]-methyl}-pyridin-2-yl)-methanesulfonamide",
+      "ligand_chain": "C",
+      "ligand_sequence": "701",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "Q05397"
+      ],
+      "ccd_connectivity_key": "BTIZXJFJJCRTBP",
+      "heavy_atoms": 31,
+      "strict_rotors": 7,
+      "ligand_size_bin": 2,
+      "receptor_heavy_sites": 2066,
+      "structures_sha256": "1d0cb8cb84dac100c19008bb1afbcd34b4784131d2da9320dacbc9dfa433d7b5",
+      "components_sha256": "329fe075820afa7ac612ed212d22ffe3c376b0c70e6564bc835244d076b1c8ff"
+    },
+    {
+      "entry": "8AAU",
+      "component": "LH0",
+      "title": "LIM Domain Kinase 1 (LIMK1) bound to LIMKi3",
+      "ligand_chain": "C",
+      "ligand_sequence": "702",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "P53667"
+      ],
+      "ccd_connectivity_key": "IVUGBSGLHRJSSP",
+      "heavy_atoms": 27,
+      "strict_rotors": 5,
+      "ligand_size_bin": 1,
+      "receptor_heavy_sites": 2286,
+      "structures_sha256": "72804bde988ea7b143f6172a5e72f0c59f06d84ddf51f500369921b122f04a1b",
+      "components_sha256": "977448b060d936a191dacc9e57533d9918a5a9b37304d325307e1bdaabe7033b"
+    },
+    {
+      "entry": "6ZCY",
+      "component": "QF8",
+      "title": "SYK Kinase domain in complex with diamine inhibitor 16",
+      "ligand_chain": "B",
+      "ligand_sequence": "701",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "P43405"
+      ],
+      "ccd_connectivity_key": "APXVIACNUKLHFZ",
+      "heavy_atoms": 33,
+      "strict_rotors": 6,
+      "ligand_size_bin": 2,
+      "receptor_heavy_sites": 2061,
+      "structures_sha256": "0b27b61c63d5eea3ddfb90f3cee28b36bc25d879fe785fdd9923ce7849e63303",
+      "components_sha256": "acfa1f90eeb12ed5581b8b8c5e1dac794610aec8f64679a6c319dc6ff38f580c"
+    },
+    {
+      "entry": "7VBU",
+      "component": "6I4",
+      "title": "Crystal structure of human pyruvate dehydrogenase kinase 2 in complex with compound 5",
+      "ligand_chain": "H",
+      "ligand_sequence": "507",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "Q15119"
+      ],
+      "ccd_connectivity_key": "QMVQHFCXSBAHPD",
+      "heavy_atoms": 17,
+      "strict_rotors": 1,
+      "ligand_size_bin": 0,
+      "receptor_heavy_sites": 2761,
+      "structures_sha256": "bd877c368fa010245bf20623cf6476999953017fd9fe81dc4595c2378f1d2195",
+      "components_sha256": "32357525e294fb4755f0fb123d926e1832bef129a7477e72209ee7b930344428"
+    },
+    {
+      "entry": "5SB2",
+      "component": "1K2",
+      "title": "DDR1, 3-chloro-N-[(1R,2S)-2-phenylcyclopropyl]-5-(1H-pyrrolo[2,3-b]pyridin-5-yloxymethyl)benzamide, 1.600A, P212121, Rfree=23.2%",
+      "ligand_chain": "G",
+      "ligand_sequence": "1006",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "Q08345"
+      ],
+      "ccd_connectivity_key": "GICBMJSVILMECB",
+      "heavy_atoms": 30,
+      "strict_rotors": 6,
+      "ligand_size_bin": 2,
+      "receptor_heavy_sites": 2301,
+      "structures_sha256": "124e91e6e36982b1fbf2ee56d74de891bcd7f7396f42022b27bd921f17fdbe1b",
+      "components_sha256": "032a5a9056aea236cac02bf1a11ac098a2a0b7abfdbfbc0da4c0190baaad09ac"
+    },
+    {
+      "entry": "7OPG",
+      "component": "06N",
+      "title": "Crystal structure of CLK1 in complex with compound 2 (CC513)",
+      "ligand_chain": "D",
+      "ligand_sequence": "501",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "P49759"
+      ],
+      "ccd_connectivity_key": "CEHVGUOOKBVMCH",
+      "heavy_atoms": 19,
+      "strict_rotors": 4,
+      "ligand_size_bin": 0,
+      "receptor_heavy_sites": 2787,
+      "structures_sha256": "7706f97bc437763b86ed59685755e685b32b204d359cc4ce72742f13a73335e5",
+      "components_sha256": "28880d79e4cf0f2b334deb1bacef2a1e987daf23832df95420b0ca36e07daafc"
+    },
+    {
+      "entry": "6ZC3",
+      "component": "JOR",
+      "title": "Small-molecule inhibitors of the PDZ domain of Dishevelled proteins interrupt Wnt signalling",
+      "ligand_chain": "D",
+      "ligand_sequence": "402",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "taxon": [
+        "9606"
+      ],
+      "uniprot_accessions": [
+        "Q9UG07"
+      ],
+      "ccd_connectivity_key": "QDIQHFNTURTELA",
+      "heavy_atoms": 15,
+      "strict_rotors": 3,
+      "ligand_size_bin": 0,
+      "receptor_heavy_sites": 666,
+      "structures_sha256": "49386400635d4d012d840d7e7036dd02442d92a8558e313f680630cbd2d72b2a",
+      "components_sha256": "c458d35285040eb59a7bf8b749abd1732d56b20e19cf57816ae2fac4ca7b802e"
+    }
+  ]
+}

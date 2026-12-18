@@ -1,0 +1,133 @@
+# Docking and screening workflows
+
+The examples run from the source directory after the [installation steps](installation.md). Commands using the six-compound [sample library](../examples/ligands.smi) illustrate the software. Its IDs carry no activity labels.
+
+| What you have | Where to start |
+| --- | --- |
+| One receptor and a co-crystal | [Redock at the observed pocket](#redock-at-a-co-crystal-pocket) |
+| One receptor and a known binder or measured labels | [Rank by ligand evidence](#rank-with-known-binders) |
+| One receptor and no known ligands | [Dock at a supplied or predicted pocket](#dock-without-known-ligands) |
+| Several structures of the same pocket | [Compare receptor states](#compare-receptor-states) |
+| Co-crystals and measured active and inactive controls | [Fit and qualify a campaign](#fit-and-qualify-a-pocket-campaign) |
+| A library and no usable receptor | Use [ligand-only ranking](#rank-with-known-binders). With no binders or labels, use the diversity sampler. |
+
+## Redock at a co-crystal pocket
+
+Supply the receptor mmCIF and its bound ligand's mmCIF label chain. The center comes from the selected deposited ligand's heavy atoms. The query starts from the CIF's ideal geometry or a conformer prepared from the supplied molecule.
+
+```sh
+. build/.venv/bin/activate
+python -m fixed_dock --receptor benchmarks/structures/3PTB.cif --chain A \
+  --cocrystal-instance C --ligand benchmarks/components/BEN.cif \
+  --threads 2 --seed 1 --out-dir build/redock
+```
+
+Use [`pose_reference.py`](command-reference.md#evaluate-poses-and-benchmarks) to compare the output with the observed pose. The same co-crystal can define the pocket for an unrelated query. Supply `--smiles 'NC(=N)c1ccccc1'`, `--ligand candidate.sdf`, or a prepared CCD file.
+
+For other input formats, this command reads a protein PDB and a multi-record ligand SDF. Repeat `--ligand` to add a SMILES library in the same run. Replace the center with coordinates in the receptor's frame.
+
+```sh
+python -m fixed_dock --receptor protein.pdb --chain A \
+  --center 10 20 30 --ligand candidates.sdf --ligand candidates.smi \
+  --keep-prepared --grid-cache build/maps --out-dir build/mixed-input
+```
+
+Open the result's `scores.tsv` for original input IDs and the corresponding pose files. `--keep-prepared` also saves `prepared/receptor.cif` and `prepared/library.cif` for use by the native and campaign tools.
+
+## Rank with known binders
+
+When you have binder structures or SMILES and few reliable inactive labels, rank candidates by maximum Morgan Tanimoto similarity to the binders. This path can run without a receptor. The example uses the BEN CCD as a reference.
+
+```sh
+mkdir -p build/screening
+python benchmarks/fingerprint_screen.py build --source examples/ligands.smi \
+  --cache build/screening/fingerprints
+python benchmarks/fingerprint_screen.py similarity --cache build/screening/fingerprints \
+  --ccd benchmarks/components/BEN.cif --keep 4 > build/screening/similar.json
+python benchmarks/dock_shortlist.py --shortlist build/screening/similar.json \
+  --source examples/ligands.smi --fixed-dock build/fixed-dock \
+  --receptor benchmarks/structures/3PTB.cif --chain A --cocrystal-instance C \
+  --threads 2 --workers 1 --pose-dir build/screening/poses > build/screening/docking.json
+```
+
+For your own data, supply `--references known-binders.smi` or repeated `--ccd` or `--smiles` values. The fingerprints and docking shortlist must use the same SMILES source.
+
+When you have measured actives **and** inactives, put them in a JSON `compounds` array with `id`, `smiles`, and Boolean `active` fields. Use consistent assay endpoints and preserve separate scaffolds or later publications for evaluation. Fit and scan the cached library, then pass `ranked.json` to the same docking command.
+
+```sh
+python benchmarks/fingerprint_screen.py fit --known measured.json --weights build/screening/model.npz
+python benchmarks/fingerprint_screen.py scan --cache build/screening/fingerprints \
+  --weights build/screening/model.npz --keep 100 > build/screening/ranked.json
+```
+
+A similarity or model score ranks candidates for follow-up. The docking poses provide geometries for inspection. A co-crystal, a binding measurement, and a docking score answer different questions.
+
+## Dock without known ligands
+
+Use an annotated pocket center or a set of mmCIF `label_seq_id` residues. For a small library, dock directly at the chosen box. To reduce a large SMILES library before docking, sample a diverse subset with `fingerprint_screen.py diverse`.
+
+```sh
+python -m fixed_dock --receptor benchmarks/structures/3PTB.cif --chain A \
+  --center -1.7591 14.4610 16.9158 --ligand examples/ligands.smi \
+  --scores-only --out-dir build/at-supplied-site
+python benchmarks/fingerprint_screen.py diverse --cache build/screening/fingerprints \
+  --keep 4 --pool-size 6 --seed 42 > build/screening/diverse.json
+```
+
+The example center is supplied to make the run reproducible. When the receptor is the only evidence, use an installed P2Rank launcher or supply a P2Rank predictions CSV. The repository's Python helper builds a protein-only receptor and emits a reusable `site.json`.
+
+```sh
+python benchmarks/predict_site.py --receptor benchmarks/structures/3PTB.cif --chain A \
+  --prank /path/to/prank --out-dir build/predicted-site
+python -m fixed_dock --site-manifest build/predicted-site/site.json \
+  --ligand examples/ligands.smi --out-dir build/predicted-docking
+```
+
+Use `--predicted-pockets results.csv --pocket-rank 2` to test a different box with the receptor that generated those coordinates. A predicted pocket and its poses remain hypotheses without external evidence.
+
+## Compare receptor states
+
+Use independent pocket centers in each structure's coordinate frame. The [CA II example](../examples/ca2-sites.json) gives two human carbonic anhydrase II structures with reference-derived boxes. Run the same exploratory shortlist through both. Keep the site IDs and per-state rankings when you inspect the result.
+
+```sh
+python benchmarks/dock_panel.py --targets examples/ca2-sites.json \
+  --shortlist build/screening/diverse.json --source examples/ligands.smi \
+  --fixed-dock build/fixed-dock --rescore-top 2 --threads 1 --workers 1 \
+  --grid-cache build/ca2-maps > build/screening/ca2-panel.json
+```
+
+For independently predicted pockets, predict each state separately or verify a structural alignment before transferring any site. A panel can also cover different targets. Treat raw energies as receptor-specific. For a calibrated same-pocket ensemble, use the campaign below.
+
+## Fit and qualify a pocket campaign
+
+Use co-crystals to fit pose scoring and verify predicted contacts. Use measured actives and inactives, or declared matched decoys, to test whether the same recipe can prioritize your library. Reserve ligand scaffolds before selection and use separate train, tune, and test splits.
+
+1. Use `pocket_evidence.py` to collect structures and binding evidence for a UniProt accession, with ChEMBL and optional BindingDB. Use `pocket_campaign.py catalog` and `review` to inspect aligned structures, contacts, waters, and metals.
+2. Register receptor states and observed ligands in a campaign manifest. Include measured tuning and test controls where available. Each state can use an independently prepared receptor. `prepare_receptor.py` can write histidine annotations before you register a state.
+3. Run `prepare`. It fits native coefficients, compares eligible states, seals the selected recipe and then measures pose and screening performance on the test split.
+4. Read `report.json`. A qualified recipe can screen a CCD library with `screen`. The library command verifies the recipe and its recorded artifact hashes.
+
+The [CA II campaign example](../examples/ca2-campaign.json) runs locally with two co-crystals and no assay controls. It illustrates alignment, fitting and a held-out pose check. It will report an unqualified campaign because it has too little assay evidence.
+
+```sh
+cmake --build build --target fixed-dock-pose-terms
+python benchmarks/pocket_campaign.py prepare --manifest examples/ca2-campaign.json \
+  --binary build/fixed-dock --pose-terms build/fixed-dock-pose-terms \
+  --prior benchmarks/weights/casf-two-range.fdweights \
+  --starts 24 --box-restart 0 --rounds 1 --seeds 1729 --threads 1 \
+  --output build/ca2-campaign
+```
+
+For your own qualified bundle, use the **same workspace** and binary used during qualification. Recipe files reference the prepared artifacts by path and digest.
+
+```sh
+python benchmarks/pocket_campaign.py screen --bundle build/my-qualified-pocket \
+  --library prepared-library.cif --output build/my-campaign-screen
+python benchmarks/pocket_screen_model.py fit --bundle build/my-qualified-pocket \
+  --output build/my-ligand-model.json
+python benchmarks/pocket_screen_model.py shortlist --bundle build/my-qualified-pocket \
+  --model build/my-ligand-model.json --library prepared-library.cif \
+  --count 100 --output build/my-ligand-shortlist.tsv
+```
+
+The [campaign protocol](../benchmarks/README.md#prepare-and-qualify-a-target) documents manifest fields, evaluation thresholds, and cohort results. For pose supervision from one known receptor and too little screening evidence to qualify a full campaign, see [single-pocket calibration](../benchmarks/README.md#fit-a-known-pocket).

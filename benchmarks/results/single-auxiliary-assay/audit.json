@@ -1,0 +1,29 @@
+{
+  "activity_routes": {
+    "hidden": 2338,
+    "training": 5775,
+    "visible": 1169
+  },
+  "all_distinct": true,
+  "budgets": 152,
+  "by_family": {
+    "AD": {
+      "blind_scores": 770,
+      "every_rank_reproduced": true,
+      "hits": 201,
+      "max_abs": 4.3298697960381105e-15,
+      "shuffles": 499
+    },
+    "CA": {
+      "blind_scores": 399,
+      "every_rank_reproduced": true,
+      "hits": 37,
+      "max_abs": 3.574918139293004e-14,
+      "shuffles": 499
+    }
+  },
+  "decision": false,
+  "labels_hidden_for_fit": true,
+  "max_morgan": 0.5974025974025974,
+  "total": 9282
+}

@@ -1,0 +1,24 @@
+{
+  "total": {
+    "fixed": {
+      "attempts": 15,
+      "completed": 15,
+      "top1_under_2_angstrom": 8,
+      "any_returned_pose_under_2_angstrom": 12,
+      "median_wall_seconds": 0.033931750105693936
+    },
+    "vina": {
+      "attempts": 15,
+      "completed": 15,
+      "top1_under_2_angstrom": 9,
+      "any_returned_pose_under_2_angstrom": 12,
+      "median_wall_seconds": 4.695600457955152
+    }
+  },
+  "paired_cases": 15,
+  "paired_fixed_top1": 8,
+  "paired_vina_top1": 9,
+  "paired_fixed_any_of_nine": 12,
+  "paired_vina_any_of_nine": 12,
+  "median_case_paired_speedup": 187.13032748164795
+}

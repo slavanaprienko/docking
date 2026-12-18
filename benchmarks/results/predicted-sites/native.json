@@ -1,0 +1,698 @@
+{
+  "rows": [
+    {
+      "key": "13SF",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "29MO",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "7H63",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.826285527785839,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 2,
+              "rmsd_A": 1.4642942740446678,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 4,
+              "rmsd_A": 0.7531479914332906,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "multisite": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.826285527785839,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 2,
+              "rmsd_A": 0.7531479914332906,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 3
+    },
+    {
+      "key": "9CYZ",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9D6X",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9F0I",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9GEU",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9GJS",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9GPX",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9HFC",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9I5J",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 8,
+              "slot": 8,
+              "rmsd_A": 1.3650861564897652,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 3,
+              "slot": 3,
+              "rmsd_A": 1.3650861564897652,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 1
+    },
+    {
+      "key": "9IEN",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9IXT",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 4,
+              "slot": 4,
+              "rmsd_A": 1.944748623344416,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            },
+            {
+              "rank": 8,
+              "slot": 8,
+              "rmsd_A": 1.5879293976748463,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 9,
+              "slot": 9,
+              "rmsd_A": 1.8258974419642053,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 3
+    },
+    {
+      "key": "9OJS",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.7157408131219878,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 2,
+              "rmsd_A": 0.9556628762932041,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 3,
+              "rmsd_A": 1.0193886961066418,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 5,
+              "slot": 5,
+              "rmsd_A": 1.5217449359206028,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "multisite": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.7157408131219878,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 2,
+              "rmsd_A": 0.8788013071792736,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 3,
+              "rmsd_A": 1.4272458081476365,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 7,
+              "slot": 7,
+              "rmsd_A": 1.4558228493707606,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 7
+    },
+    {
+      "key": "9OU4",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 3,
+              "slot": 3,
+              "rmsd_A": 1.8781900727546026,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 1
+    },
+    {
+      "key": "9Q51",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9QAD",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 7,
+              "slot": 7,
+              "rmsd_A": 1.9271954607903445,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 1
+    },
+    {
+      "key": "9R9K",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.6393648830126784,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 4,
+              "rmsd_A": 1.2250964513753242,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 9,
+              "rmsd_A": 1.3679792326766085,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 3
+    },
+    {
+      "key": "9RIS",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.8541030995111742,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 2,
+              "rmsd_A": 1.7805217226602057,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 3,
+              "rmsd_A": 1.144232703132942,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 9,
+              "rmsd_A": 0.9829904699711258,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "multisite": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.8541030995111742,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 2,
+              "rmsd_A": 1.144232703132942,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 4
+    },
+    {
+      "key": "9XSQ",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9Y1Z",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.7839969558507789,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 2,
+              "rmsd_A": 1.4338575767150061,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 2
+    },
+    {
+      "key": "9Y8Q",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.0799609361321494,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 1
+    },
+    {
+      "key": "9Z2A",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9ZU3",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "fixed384": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    }
+  ],
+  "totals": {
+    "fixed384": {
+      "first": 4,
+      "nine": 4
+    },
+    "multisite": {
+      "first": 5,
+      "nine": 7
+    }
+  },
+  "input": "6232109b6f852a5a9ef603153f537c38e87551b901d958acf7a6d18c068ebec5"
+}

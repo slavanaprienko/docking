@@ -1,0 +1,50 @@
+{
+  "summary": {
+    "original": {
+      "runs": 84,
+      "tuned": {
+        "physical": 21,
+        "top9": 41,
+        "first": 27,
+        "raw": 48
+      },
+      "box": {
+        "physical": 22,
+        "top9": 42,
+        "first": 27,
+        "raw": 49
+      }
+    },
+    "additional": {
+      "runs": 18,
+      "tuned": {
+        "physical": 5,
+        "top9": 12,
+        "first": 7,
+        "raw": 12
+      },
+      "box": {
+        "physical": 5,
+        "top9": 12,
+        "first": 7,
+        "raw": 12
+      }
+    },
+    "new_scaffolds": {
+      "runs": 26,
+      "tuned": {
+        "physical": 6,
+        "top9": 13,
+        "first": 7,
+        "raw": 14
+      },
+      "box": {
+        "physical": 3,
+        "top9": 10,
+        "first": 5,
+        "raw": 13
+      }
+    }
+  },
+  "decisions_sha256": "3f78ed4b1cada9a5341272742efbcb5ccf991966d28c144ac3c7bcf9784c1587"
+}

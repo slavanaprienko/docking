@@ -1,0 +1,191 @@
+data_1K2
+# 
+_chem_comp.id                                    1K2 
+_chem_comp.name                                  "3-chloro-N-[(1R,2S)-2-phenylcyclopropyl]-5-{[(1H-pyrrolo[2,3-b]pyridin-5-yl)oxy]methyl}benzamide" 
+_chem_comp.type                                  non-polymer 
+_chem_comp.pdbx_type                             HETAIN 
+_chem_comp.formula                               "C24 H20 Cl N3 O2" 
+_chem_comp.mon_nstd_parent_comp_id               ? 
+_chem_comp.pdbx_synonyms                         ? 
+_chem_comp.pdbx_formal_charge                    0 
+_chem_comp.pdbx_initial_date                     2021-06-22 
+_chem_comp.pdbx_modified_date                    2022-06-24 
+_chem_comp.pdbx_ambiguous_flag                   N 
+_chem_comp.pdbx_release_status                   REL 
+_chem_comp.pdbx_replaced_by                      ? 
+_chem_comp.pdbx_replaces                         ? 
+_chem_comp.formula_weight                        417.888 
+_chem_comp.one_letter_code                       ? 
+_chem_comp.three_letter_code                     1K2 
+_chem_comp.pdbx_model_coordinates_details        ? 
+_chem_comp.pdbx_model_coordinates_missing_flag   N 
+_chem_comp.pdbx_ideal_coordinates_details        Corina 
+_chem_comp.pdbx_ideal_coordinates_missing_flag   N 
+_chem_comp.pdbx_model_coordinates_db_code        5SB2 
+_chem_comp.pdbx_subcomponent_list                ? 
+_chem_comp.pdbx_processing_site                  RCSB 
+# 
+loop_
+_chem_comp_atom.comp_id 
+_chem_comp_atom.atom_id 
+_chem_comp_atom.alt_atom_id 
+_chem_comp_atom.type_symbol 
+_chem_comp_atom.charge 
+_chem_comp_atom.pdbx_align 
+_chem_comp_atom.pdbx_aromatic_flag 
+_chem_comp_atom.pdbx_leaving_atom_flag 
+_chem_comp_atom.pdbx_stereo_config 
+_chem_comp_atom.model_Cartn_x 
+_chem_comp_atom.model_Cartn_y 
+_chem_comp_atom.model_Cartn_z 
+_chem_comp_atom.pdbx_model_Cartn_x_ideal 
+_chem_comp_atom.pdbx_model_Cartn_y_ideal 
+_chem_comp_atom.pdbx_model_Cartn_z_ideal 
+_chem_comp_atom.pdbx_component_atom_id 
+_chem_comp_atom.pdbx_component_comp_id 
+_chem_comp_atom.pdbx_ordinal 
+1K2 C10  C1  C  0 1 Y N N -25.744 4.212  -5.508 -7.186 -1.726 -0.743 C10  1K2 1  
+1K2 C11  C2  C  0 1 N N N -24.667 1.682  -1.860 -2.081 0.302  -0.845 C11  1K2 2  
+1K2 O12  O1  O  0 1 N N N -23.929 2.545  -2.345 -1.957 -0.773 -1.399 O12  1K2 3  
+1K2 C13  C3  C  0 1 Y N N -24.134 0.345  -1.446 -0.886 1.110  -0.524 C13  1K2 4  
+1K2 C15  C4  C  0 1 Y N N -24.323 -1.973 -1.025 0.096  3.094  0.410  C15  1K2 5  
+1K2 C16  C5  C  0 1 Y N N -22.952 -2.110 -0.960 1.355  2.623  0.078  C16  1K2 6  
+1K2 C17  C6  C  0 1 Y N N -22.163 -0.988 -1.130 1.499  1.397  -0.547 C17  1K2 7  
+1K2 C18  C7  C  0 1 N N N -20.671 -1.118 -1.025 2.873  0.892  -0.904 C18  1K2 8  
+1K2 C20  C8  C  0 1 Y N N -19.042 -2.474 -2.130 4.640  -0.402 0.024  C20  1K2 9  
+1K2 C21  C9  C  0 1 Y N N -18.098 -1.837 -1.326 5.216  -1.154 1.036  C21  1K2 10 
+1K2 C22  C10 C  0 1 Y N N -16.766 -2.173 -1.570 6.491  -1.681 0.816  C22  1K2 11 
+1K2 C23  C11 C  0 1 Y N N -16.490 -3.125 -2.608 7.141  -1.437 -0.408 C23  1K2 12 
+1K2 C25  C12 C  0 1 Y N N -14.517 -2.528 -1.669 8.504  -2.696 0.861  C25  1K2 13 
+1K2 C26  C13 C  0 1 Y N N -15.497 -1.810 -0.998 7.408  -2.501 1.610  C26  1K2 14 
+1K2 C28  C14 C  0 1 Y N N -18.655 -3.392 -3.145 5.343  -0.201 -1.160 C28  1K2 15 
+1K2 N1   N1  N  0 1 N N N -26.006 1.939  -1.703 -3.309 0.757  -0.524 N1   1K2 16 
+1K2 C2   C15 C  0 1 N N R -26.507 3.210  -2.144 -4.493 -0.044 -0.842 C2   1K2 17 
+1K2 C3   C16 C  0 1 N N S -27.008 3.233  -3.600 -5.746 0.178  0.008  C3   1K2 18 
+1K2 C4   C17 C  0 1 N N N -27.991 3.414  -2.452 -5.700 0.685  -1.435 C4   1K2 19 
+1K2 C5   C18 C  0 1 Y N N -26.630 4.368  -4.451 -6.612 -1.020 0.297  C5   1K2 20 
+1K2 C6   C19 C  0 1 Y N N -27.193 5.603  -4.193 -6.834 -1.413 1.604  C6   1K2 21 
+1K2 C7   C20 C  0 1 Y N N -26.883 6.698  -4.984 -7.629 -2.512 1.870  C7   1K2 22 
+1K2 C8   C21 C  0 1 Y N N -26.006 6.553  -6.050 -8.202 -3.218 0.829  C8   1K2 23 
+1K2 C9   C22 C  0 1 Y N N -25.440 5.303  -6.309 -7.985 -2.822 -0.477 C9   1K2 24 
+1K2 C14  C23 C  0 1 Y N N -24.956 -0.771 -1.248 -1.025 2.344  0.112  C14  1K2 25 
+1K2 O19  O2  O  0 1 N N N -20.368 -2.182 -1.915 3.398  0.130  0.184  O19  1K2 26 
+1K2 N24  N2  N  0 1 Y N N -15.116 -3.332 -2.657 8.362  -2.068 -0.346 N24  1K2 27 
+1K2 N27  N3  N  0 1 Y N N -17.414 -3.736 -3.405 6.543  -0.709 -1.341 N27  1K2 28 
+1K2 C29  C24 C  0 1 Y N N -22.755 0.232  -1.375 0.387  0.639  -0.850 C29  1K2 29 
+1K2 CL30 CL1 CL 0 0 N N N -25.269 -3.408 -0.839 -0.074 4.633  1.195  CL30 1K2 30 
+1K2 H40  H1  H  0 1 N N N -25.295 3.250  -5.705 -7.013 -1.419 -1.764 H40  1K2 31 
+1K2 H42  H2  H  0 1 N N N -22.504 -3.076 -0.780 2.229  3.215  0.309  H42  1K2 32 
+1K2 H44  H3  H  0 1 N N N -20.172 -0.189 -1.338 2.810  0.262  -1.792 H44  1K2 33 
+1K2 H43  H4  H  0 1 N N N -20.369 -1.367 0.003  3.530  1.738  -1.106 H43  1K2 34 
+1K2 H45  H5  H  0 1 N N N -18.380 -1.128 -0.562 4.695  -1.326 1.966  H45  1K2 35 
+1K2 H47  H6  H  0 1 N N N -13.458 -2.478 -1.465 9.370  -3.265 1.166  H47  1K2 36 
+1K2 H48  H7  H  0 1 N N N -15.336 -1.107 -0.194 7.235  -2.876 2.608  H48  1K2 37 
+1K2 H49  H8  H  0 1 N N N -19.436 -3.837 -3.744 4.893  0.384  -1.948 H49  1K2 38 
+1K2 H31  H9  H  0 1 N N N -26.615 1.260  -1.293 -3.408 1.615  -0.082 H31  1K2 39 
+1K2 H32  H10 H  0 1 N N N -25.962 4.109  -1.819 -4.296 -1.058 -1.191 H32  1K2 40 
+1K2 H33  H11 H  0 1 N N N -27.041 2.250  -4.092 -5.689 0.921  0.804  H33  1K2 41 
+1K2 H34  H12 H  0 1 N N N -28.714 2.618  -2.219 -5.613 1.761  -1.589 H34  1K2 42 
+1K2 H35  H13 H  0 1 N N N -28.457 4.395  -2.279 -6.297 0.151  -2.175 H35  1K2 43 
+1K2 H36  H14 H  0 1 N N N -27.881 5.716  -3.368 -6.386 -0.861 2.417  H36  1K2 44 
+1K2 H37  H15 H  0 1 N N N -27.323 7.661  -4.772 -7.801 -2.820 2.891  H37  1K2 45 
+1K2 H38  H16 H  0 1 N N N -25.763 7.400  -6.674 -8.823 -4.078 1.037  H38  1K2 46 
+1K2 H39  H17 H  0 1 N N N -24.760 5.185  -7.140 -8.433 -3.374 -1.290 H39  1K2 47 
+1K2 H41  H18 H  0 1 N N N -26.033 -0.693 -1.269 -2.007 2.713  0.370  H41  1K2 48 
+1K2 H46  H19 H  0 1 N N N -14.637 -3.945 -3.285 9.025  -2.068 -1.055 H46  1K2 49 
+1K2 H50  H20 H  0 1 N N N -22.138 1.108  -1.513 0.501  -0.318 -1.338 H50  1K2 50 
+# 
+loop_
+_chem_comp_bond.comp_id 
+_chem_comp_bond.atom_id_1 
+_chem_comp_bond.atom_id_2 
+_chem_comp_bond.value_order 
+_chem_comp_bond.pdbx_aromatic_flag 
+_chem_comp_bond.pdbx_stereo_config 
+_chem_comp_bond.pdbx_ordinal 
+1K2 N1  C2   SING N N 1  
+1K2 N1  C11  SING N N 2  
+1K2 C2  C3   SING N N 3  
+1K2 C2  C4   SING N N 4  
+1K2 C3  C4   SING N N 5  
+1K2 C3  C5   SING N N 6  
+1K2 C5  C6   DOUB Y N 7  
+1K2 C5  C10  SING Y N 8  
+1K2 C6  C7   SING Y N 9  
+1K2 C7  C8   DOUB Y N 10 
+1K2 C8  C9   SING Y N 11 
+1K2 C9  C10  DOUB Y N 12 
+1K2 C11 O12  DOUB N N 13 
+1K2 C11 C13  SING N N 14 
+1K2 C13 C14  DOUB Y N 15 
+1K2 C13 C29  SING Y N 16 
+1K2 C14 C15  SING Y N 17 
+1K2 C15 C16  DOUB Y N 18 
+1K2 C15 CL30 SING N N 19 
+1K2 C16 C17  SING Y N 20 
+1K2 C17 C18  SING N N 21 
+1K2 C17 C29  DOUB Y N 22 
+1K2 C18 O19  SING N N 23 
+1K2 O19 C20  SING N N 24 
+1K2 C20 C21  DOUB Y N 25 
+1K2 C20 C28  SING Y N 26 
+1K2 C21 C22  SING Y N 27 
+1K2 C22 C23  DOUB Y N 28 
+1K2 C22 C26  SING Y N 29 
+1K2 C23 N24  SING Y N 30 
+1K2 C23 N27  SING Y N 31 
+1K2 N24 C25  SING Y N 32 
+1K2 C25 C26  DOUB Y N 33 
+1K2 N27 C28  DOUB Y N 34 
+1K2 C10 H40  SING N N 35 
+1K2 C16 H42  SING N N 36 
+1K2 C18 H44  SING N N 37 
+1K2 C18 H43  SING N N 38 
+1K2 C21 H45  SING N N 39 
+1K2 C25 H47  SING N N 40 
+1K2 C26 H48  SING N N 41 
+1K2 C28 H49  SING N N 42 
+1K2 N1  H31  SING N N 43 
+1K2 C2  H32  SING N N 44 
+1K2 C3  H33  SING N N 45 
+1K2 C4  H34  SING N N 46 
+1K2 C4  H35  SING N N 47 
+1K2 C6  H36  SING N N 48 
+1K2 C7  H37  SING N N 49 
+1K2 C8  H38  SING N N 50 
+1K2 C9  H39  SING N N 51 
+1K2 C14 H41  SING N N 52 
+1K2 N24 H46  SING N N 53 
+1K2 C29 H50  SING N N 54 
+# 
+loop_
+_pdbx_chem_comp_descriptor.comp_id 
+_pdbx_chem_comp_descriptor.type 
+_pdbx_chem_comp_descriptor.program 
+_pdbx_chem_comp_descriptor.program_version 
+_pdbx_chem_comp_descriptor.descriptor 
+1K2 SMILES           ACDLabs              12.01 "O=C(NC1CC1c1ccccc1)c1cc(cc(Cl)c1)COc1cc2cc[NH]c2nc1"                                                                                                                              
+1K2 InChI            InChI                1.03  "InChI=1S/C24H20ClN3O2/c25-19-9-15(14-30-20-11-17-6-7-26-23(17)27-13-20)8-18(10-19)24(29)28-22-12-21(22)16-4-2-1-3-5-16/h1-11,13,21-22H,12,14H2,(H,26,27)(H,28,29)/t21-,22+/m0/s1" 
+1K2 InChIKey         InChI                1.03  GICBMJSVILMECB-FCHUYYIVSA-N                                                                                                                                                        
+1K2 SMILES_CANONICAL CACTVS               3.385 "Clc1cc(COc2cnc3[nH]ccc3c2)cc(c1)C(=O)N[C@@H]4C[C@H]4c5ccccc5"                                                                                                                     
+1K2 SMILES           CACTVS               3.385 "Clc1cc(COc2cnc3[nH]ccc3c2)cc(c1)C(=O)N[CH]4C[CH]4c5ccccc5"                                                                                                                        
+1K2 SMILES_CANONICAL "OpenEye OEToolkits" 2.0.7 "c1ccc(cc1)[C@@H]2C[C@H]2NC(=O)c3cc(cc(c3)Cl)COc4cc5cc[nH]c5nc4"                                                                                                                   
+1K2 SMILES           "OpenEye OEToolkits" 2.0.7 "c1ccc(cc1)C2CC2NC(=O)c3cc(cc(c3)Cl)COc4cc5cc[nH]c5nc4"                                                                                                                            
+# 
+loop_
+_pdbx_chem_comp_identifier.comp_id 
+_pdbx_chem_comp_identifier.type 
+_pdbx_chem_comp_identifier.program 
+_pdbx_chem_comp_identifier.program_version 
+_pdbx_chem_comp_identifier.identifier 
+1K2 "SYSTEMATIC NAME" ACDLabs              12.01 "3-chloro-N-[(1R,2S)-2-phenylcyclopropyl]-5-{[(1H-pyrrolo[2,3-b]pyridin-5-yl)oxy]methyl}benzamide"            
+1K2 "SYSTEMATIC NAME" "OpenEye OEToolkits" 2.0.7 "3-chloranyl-~{N}-[(1~{R},2~{S})-2-phenylcyclopropyl]-5-(1~{H}-pyrrolo[2,3-b]pyridin-5-yloxymethyl)benzamide" 
+# 
+loop_
+_pdbx_chem_comp_audit.comp_id 
+_pdbx_chem_comp_audit.action_type 
+_pdbx_chem_comp_audit.date 
+_pdbx_chem_comp_audit.processing_site 
+1K2 "Create component" 2021-06-22 RCSB 
+1K2 "Initial release"  2022-06-29 RCSB 
+# 

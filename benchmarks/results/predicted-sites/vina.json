@@ -1,0 +1,402 @@
+{
+  "rows": [
+    {
+      "key": "13SF",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "29MO",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "7H63",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.9439719562449111,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 2,
+              "rmsd_A": 0.5906084715500335,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 2
+    },
+    {
+      "key": "9CYZ",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9D6X",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9F0I",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9GEU",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9GJS",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9GPX",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9HFC",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9I5J",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9IEN",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9IXT",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 5,
+              "slot": 5,
+              "rmsd_A": 1.4156864362260047,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 1
+    },
+    {
+      "key": "9OJS",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.8192843294607801,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 1
+    },
+    {
+      "key": "9OU4",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.4712593379831995,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 1
+    },
+    {
+      "key": "9Q51",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9QAD",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 2,
+              "slot": 2,
+              "rmsd_A": 0.5840763103941435,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 1
+    },
+    {
+      "key": "9R9K",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 2,
+              "slot": 2,
+              "rmsd_A": 1.5917551037596294,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 1
+    },
+    {
+      "key": "9RIS",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.0221376513847724,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 1
+    },
+    {
+      "key": "9XSQ",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9Y1Z",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9Y8Q",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      },
+      "unique": 0
+    },
+    {
+      "key": "9Z2A",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 7,
+              "slot": 7,
+              "rmsd_A": 1.8025216938743067,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 1
+    },
+    {
+      "key": "9ZU3",
+      "seed": 1,
+      "panel": "dated-holo-predicted",
+      "arms": {
+        "vina_multisite": {
+          "first": false,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 6,
+              "slot": 6,
+              "rmsd_A": 0.7271857388590619,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "unique": 1
+    }
+  ],
+  "totals": {
+    "vina_multisite": {
+      "first": 4,
+      "nine": 9
+    }
+  },
+  "input": "046c133c70f499439b5a8d03bb0a4c775f0795660cd9d4da0042b62e2ee09840"
+}

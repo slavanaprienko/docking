@@ -1,0 +1,189 @@
+data_IQY
+# 
+_chem_comp.id                                    IQY 
+_chem_comp.name                                  "1-(4-azanyl-3,5,12-triazatetracyclo[9.7.0.0^{2,7}.0^{13,18}]octadeca-1(11),2,4,6,13(18),14,16-heptaen-16-yl)-3-ethyl-pent-1-yn-3-ol" 
+_chem_comp.type                                  non-polymer 
+_chem_comp.pdbx_type                             HETAIN 
+_chem_comp.formula                               "C22 H24 N4 O" 
+_chem_comp.mon_nstd_parent_comp_id               ? 
+_chem_comp.pdbx_synonyms                         ? 
+_chem_comp.pdbx_formal_charge                    0 
+_chem_comp.pdbx_initial_date                     2022-04-07 
+_chem_comp.pdbx_modified_date                    2023-04-14 
+_chem_comp.pdbx_ambiguous_flag                   N 
+_chem_comp.pdbx_release_status                   REL 
+_chem_comp.pdbx_replaced_by                      ? 
+_chem_comp.pdbx_replaces                         ? 
+_chem_comp.formula_weight                        360.452 
+_chem_comp.one_letter_code                       ? 
+_chem_comp.three_letter_code                     IQY 
+_chem_comp.pdbx_model_coordinates_details        ? 
+_chem_comp.pdbx_model_coordinates_missing_flag   N 
+_chem_comp.pdbx_ideal_coordinates_details        Corina 
+_chem_comp.pdbx_ideal_coordinates_missing_flag   N 
+_chem_comp.pdbx_model_coordinates_db_code        7ZHP 
+_chem_comp.pdbx_subcomponent_list                ? 
+_chem_comp.pdbx_processing_site                  PDBE 
+# 
+loop_
+_chem_comp_atom.comp_id 
+_chem_comp_atom.atom_id 
+_chem_comp_atom.alt_atom_id 
+_chem_comp_atom.type_symbol 
+_chem_comp_atom.charge 
+_chem_comp_atom.pdbx_align 
+_chem_comp_atom.pdbx_aromatic_flag 
+_chem_comp_atom.pdbx_leaving_atom_flag 
+_chem_comp_atom.pdbx_stereo_config 
+_chem_comp_atom.model_Cartn_x 
+_chem_comp_atom.model_Cartn_y 
+_chem_comp_atom.model_Cartn_z 
+_chem_comp_atom.pdbx_model_Cartn_x_ideal 
+_chem_comp_atom.pdbx_model_Cartn_y_ideal 
+_chem_comp_atom.pdbx_model_Cartn_z_ideal 
+_chem_comp_atom.pdbx_component_atom_id 
+_chem_comp_atom.pdbx_component_comp_id 
+_chem_comp_atom.pdbx_ordinal 
+IQY N1  N1  N 0 1 Y N N 71.613 38.203 0.768  2.408  1.761  0.721  N1  IQY 1  
+IQY C2  C1  C 0 1 N N N 66.561 34.887 4.304  -5.157 0.574  -0.091 C2  IQY 2  
+IQY N3  N2  N 0 1 Y N N 73.784 37.759 -0.154 4.100  3.033  -0.224 N3  IQY 3  
+IQY C4  C2  C 0 1 N N N 67.164 37.046 2.822  -2.789 -0.588 0.126  C4  IQY 4  
+IQY C5  C3  C 0 1 Y N N 67.450 38.201 2.011  -1.508 -1.217 0.243  C5  IQY 5  
+IQY C6  C4  C 0 1 Y N N 66.459 39.175 1.822  -1.441 -2.601 0.422  C6  IQY 6  
+IQY O   O1  O 0 1 N N N 65.126 34.744 4.315  -4.982 1.982  -0.265 O   IQY 7  
+IQY C1  C5  C 0 1 N N N 67.165 33.604 3.729  -5.970 0.315  1.179  C1  IQY 8  
+IQY C   C6  C 0 1 N N N 67.239 33.554 2.241  -7.382 0.879  1.004  C   IQY 9  
+IQY C20 C7  C 0 1 N N N 67.025 35.125 5.728  -5.898 -0.001 -1.299 C20 IQY 10 
+IQY C21 C8  C 0 1 N N N 66.969 33.901 6.616  -5.029 0.147  -2.549 C21 IQY 11 
+IQY C3  C9  C 0 1 N N N 66.935 36.064 3.467  -3.840 -0.072 0.030  C3  IQY 12 
+IQY C12 C10 C 0 1 Y N N 68.731 38.380 1.462  -0.354 -0.432 0.176  C12 IQY 13 
+IQY C11 C11 C 0 1 Y N N 69.022 39.548 0.739  0.864  -1.098 0.296  C11 IQY 14 
+IQY C8  C12 C 0 1 Y N N 68.016 40.521 0.597  0.919  -2.505 0.480  C8  IQY 15 
+IQY C7  C13 C 0 1 Y N N 66.740 40.343 1.131  -0.248 -3.265 0.543  C7  IQY 16 
+IQY C10 C14 C 0 1 Y N N 70.206 40.053 0.027  2.243  -0.656 0.272  C10 IQY 17 
+IQY C13 C15 C 0 1 Y N N 71.472 39.249 -0.062 2.842  0.681  0.089  C13 IQY 18 
+IQY C16 C16 C 0 1 Y N N 72.470 39.580 -0.996 3.931  0.783  -0.790 C16 IQY 19 
+IQY C15 C17 C 0 1 Y N N 73.607 38.806 -0.959 4.571  1.996  -0.906 C15 IQY 20 
+IQY C14 C18 C 0 1 Y N N 72.761 37.493 0.679  3.036  2.919  0.557  C14 IQY 21 
+IQY N2  N3  N 0 1 N N N 72.860 36.399 1.433  2.565  4.039  1.220  N2  IQY 22 
+IQY C17 C19 C 0 1 N N N 72.334 40.645 -2.057 4.288  -0.397 -1.638 C17 IQY 23 
+IQY C18 C20 C 0 1 N N N 72.108 42.024 -1.504 5.119  -1.455 -0.901 C18 IQY 24 
+IQY C19 C21 C 0 1 N N N 70.622 42.326 -1.282 4.530  -1.690 0.493  C19 IQY 25 
+IQY C9  C22 C 0 1 Y N N 69.842 41.323 -0.486 3.030  -1.755 0.446  C9  IQY 26 
+IQY N   N4  N 0 1 Y N N 68.523 41.585 -0.139 2.238  -2.859 0.566  N   IQY 27 
+IQY H1  H1  H 0 1 N N N 65.468 39.013 2.219  -2.360 -3.166 0.466  H1  IQY 28 
+IQY H2  H2  H 0 1 N N N 64.886 33.995 4.848  -4.518 2.414  0.465  H2  IQY 29 
+IQY H3  H3  H 0 1 N N N 66.552 32.756 4.069  -6.028 -0.759 1.360  H3  IQY 30 
+IQY H4  H4  H 0 1 N N N 68.186 33.500 4.125  -5.487 0.801  2.026  H4  IQY 31 
+IQY H5  H5  H 0 1 N N N 67.685 32.599 1.927  -7.962 0.694  1.908  H5  IQY 32 
+IQY H6  H6  H 0 1 N N N 66.226 33.641 1.821  -7.324 1.952  0.822  H6  IQY 33 
+IQY H7  H7  H 0 1 N N N 67.860 34.385 1.877  -7.865 0.393  0.156  H7  IQY 34 
+IQY H8  H8  H 0 1 N N N 68.066 35.480 5.696  -6.110 -1.056 -1.127 H8  IQY 35 
+IQY H9  H9  H 0 1 N N N 66.386 35.902 6.173  -6.835 0.539  -1.441 H9  IQY 36 
+IQY H10 H10 H 0 1 N N N 67.321 34.163 7.625  -5.557 -0.262 -3.410 H10 IQY 37 
+IQY H11 H11 H 0 1 N N N 65.933 33.536 6.673  -4.818 1.203  -2.721 H11 IQY 38 
+IQY H12 H12 H 0 1 N N N 67.612 33.114 6.196  -4.093 -0.392 -2.407 H12 IQY 39 
+IQY H13 H13 H 0 1 N N N 69.489 37.622 1.596  -0.404 0.638  0.039  H13 IQY 40 
+IQY H14 H14 H 0 1 N N N 65.983 41.103 1.008  -0.214 -4.336 0.681  H14 IQY 41 
+IQY H15 H15 H 0 1 N N N 74.413 39.065 -1.630 5.439  2.101  -1.539 H15 IQY 42 
+IQY H16 H16 H 0 1 N N N 73.726 35.938 1.240  3.013  4.892  1.109  H16 IQY 43 
+IQY H17 H17 H 0 1 N N N 72.828 36.656 2.399  1.786  3.971  1.795  H17 IQY 44 
+IQY H18 H18 H 0 1 N N N 71.482 40.386 -2.702 3.368  -0.861 -1.994 H18 IQY 45 
+IQY H19 H19 H 0 1 N N N 73.256 40.658 -2.656 4.855  -0.047 -2.501 H19 IQY 46 
+IQY H20 H20 H 0 1 N N N 72.634 42.110 -0.542 5.102  -2.388 -1.465 H20 IQY 47 
+IQY H21 H21 H 0 1 N N N 72.517 42.760 -2.212 6.148  -1.107 -0.806 H21 IQY 48 
+IQY H22 H22 H 0 1 N N N 70.553 43.292 -0.760 4.915  -2.630 0.889  H22 IQY 49 
+IQY H23 H23 H 0 1 N N N 70.147 42.408 -2.271 4.832  -0.876 1.151  H23 IQY 50 
+IQY H24 H24 H 0 1 N N N 68.016 42.412 -0.382 2.563  -3.764 0.693  H24 IQY 51 
+# 
+loop_
+_chem_comp_bond.comp_id 
+_chem_comp_bond.atom_id_1 
+_chem_comp_bond.atom_id_2 
+_chem_comp_bond.value_order 
+_chem_comp_bond.pdbx_aromatic_flag 
+_chem_comp_bond.pdbx_stereo_config 
+_chem_comp_bond.pdbx_ordinal 
+IQY C17 C18 SING N N 1  
+IQY C17 C16 SING N N 2  
+IQY C18 C19 SING N N 3  
+IQY C19 C9  SING N N 4  
+IQY C16 C15 DOUB Y N 5  
+IQY C16 C13 SING Y N 6  
+IQY C15 N3  SING Y N 7  
+IQY C9  N   SING Y N 8  
+IQY C9  C10 DOUB Y N 9  
+IQY N3  C14 DOUB Y N 10 
+IQY N   C8  SING Y N 11 
+IQY C13 C10 SING N N 12 
+IQY C13 N1  DOUB Y N 13 
+IQY C10 C11 SING Y N 14 
+IQY C8  C11 DOUB Y N 15 
+IQY C8  C7  SING Y N 16 
+IQY C14 N1  SING Y N 17 
+IQY C14 N2  SING N N 18 
+IQY C11 C12 SING Y N 19 
+IQY C7  C6  DOUB Y N 20 
+IQY C12 C5  DOUB Y N 21 
+IQY C6  C5  SING Y N 22 
+IQY C5  C4  SING N N 23 
+IQY C   C1  SING N N 24 
+IQY C4  C3  TRIP N N 25 
+IQY C3  C2  SING N N 26 
+IQY C1  C2  SING N N 27 
+IQY C2  O   SING N N 28 
+IQY C2  C20 SING N N 29 
+IQY C20 C21 SING N N 30 
+IQY C6  H1  SING N N 31 
+IQY O   H2  SING N N 32 
+IQY C1  H3  SING N N 33 
+IQY C1  H4  SING N N 34 
+IQY C   H5  SING N N 35 
+IQY C   H6  SING N N 36 
+IQY C   H7  SING N N 37 
+IQY C20 H8  SING N N 38 
+IQY C20 H9  SING N N 39 
+IQY C21 H10 SING N N 40 
+IQY C21 H11 SING N N 41 
+IQY C21 H12 SING N N 42 
+IQY C12 H13 SING N N 43 
+IQY C7  H14 SING N N 44 
+IQY C15 H15 SING N N 45 
+IQY N2  H16 SING N N 46 
+IQY N2  H17 SING N N 47 
+IQY C17 H18 SING N N 48 
+IQY C17 H19 SING N N 49 
+IQY C18 H20 SING N N 50 
+IQY C18 H21 SING N N 51 
+IQY C19 H22 SING N N 52 
+IQY C19 H23 SING N N 53 
+IQY N   H24 SING N N 54 
+# 
+loop_
+_pdbx_chem_comp_descriptor.comp_id 
+_pdbx_chem_comp_descriptor.type 
+_pdbx_chem_comp_descriptor.program 
+_pdbx_chem_comp_descriptor.program_version 
+_pdbx_chem_comp_descriptor.descriptor 
+IQY InChI            InChI                1.06  "InChI=1S/C22H24N4O/c1-3-22(27,4-2)11-10-14-8-9-17-16(12-14)19-18(25-17)7-5-6-15-13-24-21(23)26-20(15)19/h8-9,12-13,25,27H,3-7H2,1-2H3,(H2,23,24,26)" 
+IQY InChIKey         InChI                1.06  HLOKNMXIRZIMSC-UHFFFAOYSA-N                                                                                                                           
+IQY SMILES_CANONICAL CACTVS               3.385 "CCC(O)(CC)C#Cc1ccc2[nH]c3CCCc4cnc(N)nc4c3c2c1"                                                                                                       
+IQY SMILES           CACTVS               3.385 "CCC(O)(CC)C#Cc1ccc2[nH]c3CCCc4cnc(N)nc4c3c2c1"                                                                                                       
+IQY SMILES_CANONICAL "OpenEye OEToolkits" 2.0.7 "CCC(CC)(C#Cc1ccc2c(c1)c-3c([nH]2)CCCc4c3nc(nc4)N)O"                                                                                                  
+IQY SMILES           "OpenEye OEToolkits" 2.0.7 "CCC(CC)(C#Cc1ccc2c(c1)c-3c([nH]2)CCCc4c3nc(nc4)N)O"                                                                                                  
+# 
+_pdbx_chem_comp_identifier.comp_id           IQY 
+_pdbx_chem_comp_identifier.type              "SYSTEMATIC NAME" 
+_pdbx_chem_comp_identifier.program           "OpenEye OEToolkits" 
+_pdbx_chem_comp_identifier.program_version   3.1.0.0 
+_pdbx_chem_comp_identifier.identifier        "1-(4-azanyl-3,5,12-triazatetracyclo[9.7.0.0^{2,7}.0^{13,18}]octadeca-1(11),2,4,6,13(18),14,16-heptaen-16-yl)-3-ethyl-pent-1-yn-3-ol" 
+# 
+loop_
+_pdbx_chem_comp_audit.comp_id 
+_pdbx_chem_comp_audit.action_type 
+_pdbx_chem_comp_audit.date 
+_pdbx_chem_comp_audit.processing_site 
+IQY "Create component"  2022-04-07 PDBE 
+IQY "Modify descriptor" 2022-08-22 RCSB 
+IQY "Initial release"   2023-04-19 RCSB 
+# 

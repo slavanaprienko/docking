@@ -1,0 +1,4214 @@
+{
+  "results": [
+    {
+      "target": "FABP4",
+      "ligand": "KL3",
+      "seed": 1729,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/KL3/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/KL3/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/KL3/primary-hotspots/1729.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -8.114,
+          "rmsd": 5.942070097428382
+        },
+        {
+          "score": -8.048,
+          "rmsd": 5.747033401179873
+        },
+        {
+          "score": -7.632,
+          "rmsd": 6.089236672771389
+        },
+        {
+          "score": -7.606,
+          "rmsd": 6.049896239510498
+        },
+        {
+          "score": -7.601,
+          "rmsd": 6.321759066309018
+        },
+        {
+          "score": -7.494,
+          "rmsd": 6.725197783464579
+        },
+        {
+          "score": -7.492,
+          "rmsd": 3.258444506876431
+        },
+        {
+          "score": -7.488,
+          "rmsd": 4.5702325819094165
+        },
+        {
+          "score": -7.344,
+          "rmsd": 4.212838745158823
+        }
+      ],
+      "sha256": "9228c1a058fcd5df0212e217481670f24a83853bf87bc382a3e0631e4600bf19",
+      "seconds": 14.859534583985806
+    },
+    {
+      "target": "FABP4",
+      "ligand": "KL3",
+      "seed": 1730,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/KL3/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/KL3/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/KL3/primary-hotspots/1730.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -8.118,
+          "rmsd": 5.944364881952062
+        },
+        {
+          "score": -8.031,
+          "rmsd": 5.77668226994596
+        },
+        {
+          "score": -7.671,
+          "rmsd": 5.742364186803635
+        },
+        {
+          "score": -7.631,
+          "rmsd": 6.090454290114386
+        },
+        {
+          "score": -7.579,
+          "rmsd": 6.330059652511874
+        },
+        {
+          "score": -7.562,
+          "rmsd": 6.057486776925228
+        },
+        {
+          "score": -7.475,
+          "rmsd": 6.770404315569514
+        },
+        {
+          "score": -7.459,
+          "rmsd": 4.542738362546172
+        },
+        {
+          "score": -7.388,
+          "rmsd": 4.23399964234526
+        }
+      ],
+      "sha256": "455a5dfeb8f5aff9e8132402b5e6bfe91b83551907d63f858f73f15d0c3d61b3",
+      "seconds": 20.6025589578785
+    },
+    {
+      "target": "FABP4",
+      "ligand": "KL3",
+      "seed": 1729,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/KL3/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/KL3/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/KL3/state-1-9OB7-prior/1729.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -7.65,
+          "rmsd": 4.286590100212546
+        },
+        {
+          "score": -7.643,
+          "rmsd": 2.7332656928246104
+        },
+        {
+          "score": -7.619,
+          "rmsd": 6.72855427058389
+        },
+        {
+          "score": -7.529,
+          "rmsd": 3.69216735386007
+        },
+        {
+          "score": -7.497,
+          "rmsd": 4.179989983072516
+        },
+        {
+          "score": -7.476,
+          "rmsd": 4.091884074932733
+        },
+        {
+          "score": -7.135,
+          "rmsd": 6.206135838636366
+        },
+        {
+          "score": -7.071,
+          "rmsd": 6.045240834706409
+        },
+        {
+          "score": -7.059,
+          "rmsd": 6.1053362057013025
+        }
+      ],
+      "sha256": "cb751006a5acf1a72bd8c993d38843ae73f46f1bbfd49cbd3af7f56de4ccf828",
+      "seconds": 25.330045250011608
+    },
+    {
+      "target": "FABP4",
+      "ligand": "KL3",
+      "seed": 1730,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/KL3/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/KL3/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/KL3/state-1-9OB7-prior/1730.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -7.69,
+          "rmsd": 6.727507032761797
+        },
+        {
+          "score": -7.661,
+          "rmsd": 2.717432156049429
+        },
+        {
+          "score": -7.639,
+          "rmsd": 4.356225219499433
+        },
+        {
+          "score": -7.566,
+          "rmsd": 3.732862115810298
+        },
+        {
+          "score": -7.534,
+          "rmsd": 4.171930994962255
+        },
+        {
+          "score": -7.51,
+          "rmsd": 4.070690441797606
+        },
+        {
+          "score": -7.108,
+          "rmsd": 6.067226691064005
+        },
+        {
+          "score": -7.037,
+          "rmsd": 6.520788104382945
+        },
+        {
+          "score": -7.035,
+          "rmsd": 6.012034543358879
+        }
+      ],
+      "sha256": "789bd05e2e48639d45e2933f1fcd822b121f187189c12c2d875d39936377cb5f",
+      "seconds": 13.904868958052248
+    },
+    {
+      "target": "FABP4",
+      "ligand": "K7C",
+      "seed": 1729,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/K7C/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/K7C/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/K7C/primary-hotspots/1729.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -9.083,
+          "rmsd": 5.151181226287834
+        },
+        {
+          "score": -8.629,
+          "rmsd": 5.956553563471017
+        },
+        {
+          "score": -8.608,
+          "rmsd": 6.49388828579567
+        },
+        {
+          "score": -8.598,
+          "rmsd": 5.989845022385893
+        },
+        {
+          "score": -8.403,
+          "rmsd": 1.9866706792868585
+        },
+        {
+          "score": -8.373,
+          "rmsd": 2.123401252631949
+        },
+        {
+          "score": -8.067,
+          "rmsd": 4.838472620468185
+        },
+        {
+          "score": -8.037,
+          "rmsd": 6.254576213766022
+        },
+        {
+          "score": -8.027,
+          "rmsd": 6.184347077638741
+        }
+      ],
+      "sha256": "d73ba93318b66257000b085b37a0caa91bde22e748150bac8cd287c090c29696",
+      "seconds": 74.59279150003567
+    },
+    {
+      "target": "FABP4",
+      "ligand": "K7C",
+      "seed": 1730,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/K7C/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/K7C/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/K7C/primary-hotspots/1730.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -9.05,
+          "rmsd": 5.15538428625918
+        },
+        {
+          "score": -8.622,
+          "rmsd": 5.9901247121232535
+        },
+        {
+          "score": -8.614,
+          "rmsd": 5.95635690547174
+        },
+        {
+          "score": -8.574,
+          "rmsd": 6.465138539877573
+        },
+        {
+          "score": -8.383,
+          "rmsd": 2.1264092790035547
+        },
+        {
+          "score": -8.04,
+          "rmsd": 6.191883761081673
+        },
+        {
+          "score": -7.576,
+          "rmsd": 5.685382314917621
+        },
+        {
+          "score": -7.287,
+          "rmsd": 5.9622299138280805
+        },
+        {
+          "score": -6.891,
+          "rmsd": 5.8984893386424675
+        }
+      ],
+      "sha256": "b490a37c9119e7f015f0ec51c72b0e99d83b0f8fa8dc514c961a2aa4a4f5995c",
+      "seconds": 47.036038582911715
+    },
+    {
+      "target": "FABP4",
+      "ligand": "K7C",
+      "seed": 1729,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/K7C/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/K7C/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/K7C/state-1-9OB7-prior/1729.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -8.307,
+          "rmsd": 5.0508190417449725
+        },
+        {
+          "score": -8.02,
+          "rmsd": 6.115021300888381
+        },
+        {
+          "score": -7.879,
+          "rmsd": 6.1721923747378735
+        },
+        {
+          "score": -7.846,
+          "rmsd": 5.99815899722324
+        },
+        {
+          "score": -7.839,
+          "rmsd": 1.8656928409934426
+        },
+        {
+          "score": -7.771,
+          "rmsd": 5.377174755868183
+        },
+        {
+          "score": -7.489,
+          "rmsd": 5.126182411254981
+        },
+        {
+          "score": -7.474,
+          "rmsd": 6.213156751587757
+        },
+        {
+          "score": -5.616,
+          "rmsd": 5.592239578403964
+        }
+      ],
+      "sha256": "1234f93a28db1602b5d328fa36084d43b257b0230fdb5bd0eda269670c2f0c10",
+      "seconds": 57.169109917012975
+    },
+    {
+      "target": "FABP4",
+      "ligand": "K7C",
+      "seed": 1730,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/K7C/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/K7C/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/K7C/state-1-9OB7-prior/1730.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -8.294,
+          "rmsd": 5.055068619648563
+        },
+        {
+          "score": -8.017,
+          "rmsd": 6.106376757836886
+        },
+        {
+          "score": -7.908,
+          "rmsd": 6.0251329887710625
+        },
+        {
+          "score": -7.866,
+          "rmsd": 6.180611425536691
+        },
+        {
+          "score": -7.846,
+          "rmsd": 1.8706308961995826
+        },
+        {
+          "score": -7.784,
+          "rmsd": 5.3740473772616255
+        },
+        {
+          "score": -7.491,
+          "rmsd": 5.128378540169937
+        },
+        {
+          "score": -7.457,
+          "rmsd": 6.237517325454616
+        },
+        {
+          "score": -7.258,
+          "rmsd": 6.034459983712758
+        }
+      ],
+      "sha256": "b9a762c62e545db7fea11ac06bb37f5cd84b3f5628b06c2cf779ce882158acd2",
+      "seconds": 57.44715020805597
+    },
+    {
+      "target": "FABP4",
+      "ligand": "IWI",
+      "seed": 1729,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/IWI/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/IWI/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/IWI/primary-hotspots/1729.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -6.846,
+          "rmsd": 5.322541831314949
+        },
+        {
+          "score": -6.814,
+          "rmsd": 4.751856645688306
+        },
+        {
+          "score": -6.796,
+          "rmsd": 5.833070448284912
+        },
+        {
+          "score": -6.76,
+          "rmsd": 6.013207179484332
+        },
+        {
+          "score": -6.725,
+          "rmsd": 5.113263635964218
+        },
+        {
+          "score": -6.681,
+          "rmsd": 4.697941811059511
+        },
+        {
+          "score": -6.455,
+          "rmsd": 4.327497482601274
+        },
+        {
+          "score": -6.366,
+          "rmsd": 5.126038511623616
+        },
+        {
+          "score": -6.347,
+          "rmsd": 5.532633707350521
+        }
+      ],
+      "sha256": "dfc067799d7d1900f75f252d8ee37970d5ec7de38d868da7aeaf13dac6b0fc31",
+      "seconds": 14.19540858315304
+    },
+    {
+      "target": "FABP4",
+      "ligand": "IWI",
+      "seed": 1730,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/IWI/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/IWI/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/IWI/primary-hotspots/1730.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -6.924,
+          "rmsd": 5.346795554643544
+        },
+        {
+          "score": -6.802,
+          "rmsd": 4.7378551139523095
+        },
+        {
+          "score": -6.758,
+          "rmsd": 6.043216713132063
+        },
+        {
+          "score": -6.706,
+          "rmsd": 5.744972711753678
+        },
+        {
+          "score": -6.581,
+          "rmsd": 4.337147701096131
+        },
+        {
+          "score": -6.471,
+          "rmsd": 7.034371326840825
+        },
+        {
+          "score": -6.449,
+          "rmsd": 6.0303085223094595
+        },
+        {
+          "score": -6.417,
+          "rmsd": 5.567645526352041
+        },
+        {
+          "score": -6.299,
+          "rmsd": 3.980330054291482
+        }
+      ],
+      "sha256": "e8e0b732ffccbc392834caeb3b741ed19a3059bc8f38c9c2fcc1712ac3a7bba0",
+      "seconds": 17.457312165992334
+    },
+    {
+      "target": "FABP4",
+      "ligand": "IWI",
+      "seed": 1729,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/IWI/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/IWI/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/IWI/state-1-9OB7-prior/1729.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -6.537,
+          "rmsd": 3.3959903980723944
+        },
+        {
+          "score": -6.511,
+          "rmsd": 3.6094001146956147
+        },
+        {
+          "score": -6.442,
+          "rmsd": 4.051872806518131
+        },
+        {
+          "score": -6.398,
+          "rmsd": 4.788682799675454
+        },
+        {
+          "score": -6.349,
+          "rmsd": 6.782397551756446
+        },
+        {
+          "score": -6.313,
+          "rmsd": 4.939798470289859
+        },
+        {
+          "score": -6.153,
+          "rmsd": 4.536427410969134
+        },
+        {
+          "score": -6.15,
+          "rmsd": 4.0591988683819125
+        },
+        {
+          "score": -6.11,
+          "rmsd": 3.854634307120044
+        }
+      ],
+      "sha256": "e0600ce183214606e0e8082f43f778009f21d57d4bf162bbd5fd9aa46e9ae738",
+      "seconds": 26.96180291706696
+    },
+    {
+      "target": "FABP4",
+      "ligand": "IWI",
+      "seed": 1730,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/IWI/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/IWI/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/IWI/state-1-9OB7-prior/1730.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -6.582,
+          "rmsd": 3.4220750720591586
+        },
+        {
+          "score": -6.571,
+          "rmsd": 4.86511384614745
+        },
+        {
+          "score": -6.54,
+          "rmsd": 4.256888210069974
+        },
+        {
+          "score": -6.502,
+          "rmsd": 3.619128217388253
+        },
+        {
+          "score": -6.409,
+          "rmsd": 4.804276724651658
+        },
+        {
+          "score": -6.398,
+          "rmsd": 4.110215154934682
+        },
+        {
+          "score": -6.346,
+          "rmsd": 6.80732860755419
+        },
+        {
+          "score": -6.296,
+          "rmsd": 2.36325463219065
+        },
+        {
+          "score": -6.262,
+          "rmsd": 2.303899003170883
+        }
+      ],
+      "sha256": "455f42246b34dc7244ad55bea63726d3ba4e36fc10b9967c8d6db730c01b3ec2",
+      "seconds": 12.825199000071734
+    },
+    {
+      "target": "FABP4",
+      "ligand": "WQC",
+      "seed": 1729,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/WQC/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/WQC/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/WQC/primary-hotspots/1729.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -6.924,
+          "rmsd": 4.3681668680413805
+        },
+        {
+          "score": -6.788,
+          "rmsd": 4.735949947554982
+        },
+        {
+          "score": -6.743,
+          "rmsd": 3.0447132224726166
+        },
+        {
+          "score": -6.534,
+          "rmsd": 5.357772076591742
+        },
+        {
+          "score": -6.519,
+          "rmsd": 4.929701120530314
+        },
+        {
+          "score": -6.492,
+          "rmsd": 5.297801513072841
+        },
+        {
+          "score": -6.428,
+          "rmsd": 5.094974115274659
+        },
+        {
+          "score": -6.397,
+          "rmsd": 6.977617170198747
+        },
+        {
+          "score": -6.357,
+          "rmsd": 4.62888625634938
+        }
+      ],
+      "sha256": "476cbd8912608cba31e2d7d8cd7b85a133db01338998d8adaba25509382af280",
+      "seconds": 21.27381645794958
+    },
+    {
+      "target": "FABP4",
+      "ligand": "WQC",
+      "seed": 1730,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/WQC/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/WQC/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/WQC/primary-hotspots/1730.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -7.122,
+          "rmsd": 4.6863283852528
+        },
+        {
+          "score": -6.719,
+          "rmsd": 5.210171615722315
+        },
+        {
+          "score": -6.718,
+          "rmsd": 5.717031053642104
+        },
+        {
+          "score": -6.676,
+          "rmsd": 5.407397225541951
+        },
+        {
+          "score": -6.525,
+          "rmsd": 4.975903863511271
+        },
+        {
+          "score": -6.47,
+          "rmsd": 5.0033898411485715
+        },
+        {
+          "score": -6.404,
+          "rmsd": 5.504501132833262
+        },
+        {
+          "score": -6.382,
+          "rmsd": 3.594914731083444
+        },
+        {
+          "score": -6.313,
+          "rmsd": 4.318593028287637
+        }
+      ],
+      "sha256": "1e2be7ba4b88a5eed449d7c9d0b59aca386ed4072b0000dbf689a2c1e619844c",
+      "seconds": 39.835980584146455
+    },
+    {
+      "target": "FABP4",
+      "ligand": "WQC",
+      "seed": 1729,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/WQC/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/WQC/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/WQC/state-1-9OB7-prior/1729.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -6.734,
+          "rmsd": 4.740806005206936
+        },
+        {
+          "score": -6.649,
+          "rmsd": 5.162241097571711
+        },
+        {
+          "score": -6.63,
+          "rmsd": 5.681346067821532
+        },
+        {
+          "score": -6.625,
+          "rmsd": 5.028733459077389
+        },
+        {
+          "score": -6.601,
+          "rmsd": 4.615685248367053
+        },
+        {
+          "score": -6.54,
+          "rmsd": 4.298523385116089
+        },
+        {
+          "score": -6.534,
+          "rmsd": 4.372600782181041
+        },
+        {
+          "score": -6.529,
+          "rmsd": 4.784694294024622
+        },
+        {
+          "score": -6.324,
+          "rmsd": 4.951429613839947
+        }
+      ],
+      "sha256": "11fbddc116374505d9543edf1a78e2384c51507eab5c7e033bb6906cc14f958b",
+      "seconds": 19.583120834082365
+    },
+    {
+      "target": "FABP4",
+      "ligand": "WQC",
+      "seed": 1730,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/WQC/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/WQC/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/WQC/state-1-9OB7-prior/1730.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -6.712,
+          "rmsd": 4.77708924894677
+        },
+        {
+          "score": -6.619,
+          "rmsd": 5.1055786692034
+        },
+        {
+          "score": -6.607,
+          "rmsd": 5.63563896020874
+        },
+        {
+          "score": -6.581,
+          "rmsd": 4.843117236231057
+        },
+        {
+          "score": -6.548,
+          "rmsd": 4.29826879805969
+        },
+        {
+          "score": -6.539,
+          "rmsd": 5.151131148796015
+        },
+        {
+          "score": -6.491,
+          "rmsd": 4.369833166742572
+        },
+        {
+          "score": -6.486,
+          "rmsd": 5.017191921937378
+        },
+        {
+          "score": -6.473,
+          "rmsd": 5.065708678153569
+        }
+      ],
+      "sha256": "45e96b7956e67b056bfa2d31451e0cce8d0480f168a3ff7fc97f9f31d4071f98",
+      "seconds": 18.705650583142415
+    },
+    {
+      "target": "FABP4",
+      "ligand": "GFS",
+      "seed": 1729,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/GFS/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/GFS/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/GFS/primary-hotspots/1729.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -10.019,
+          "rmsd": 5.312566843526838
+        },
+        {
+          "score": -10.007,
+          "rmsd": 5.528652412647048
+        },
+        {
+          "score": -9.85,
+          "rmsd": 4.579653563944823
+        },
+        {
+          "score": -9.714,
+          "rmsd": 4.731098794392054
+        },
+        {
+          "score": -9.654,
+          "rmsd": 5.682473162444707
+        },
+        {
+          "score": -9.499,
+          "rmsd": 6.361998432590763
+        },
+        {
+          "score": -9.479,
+          "rmsd": 6.3526024606893206
+        },
+        {
+          "score": -9.443,
+          "rmsd": 5.4899974052006355
+        },
+        {
+          "score": -9.269,
+          "rmsd": 6.098849463478073
+        }
+      ],
+      "sha256": "4d99fa83e2ee590fa6140254445bf545ab02b61786b5f0e4525514b1336abb94",
+      "seconds": 38.003536333097145
+    },
+    {
+      "target": "FABP4",
+      "ligand": "GFS",
+      "seed": 1730,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/GFS/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/GFS/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/GFS/primary-hotspots/1730.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -10.29,
+          "rmsd": 5.528884936692317
+        },
+        {
+          "score": -10.256,
+          "rmsd": 5.321054658127455
+        },
+        {
+          "score": -10.103,
+          "rmsd": 5.814339811992186
+        },
+        {
+          "score": -10.09,
+          "rmsd": 4.5616955933304535
+        },
+        {
+          "score": -9.949,
+          "rmsd": 4.733829352428606
+        },
+        {
+          "score": -9.783,
+          "rmsd": 5.409701487484907
+        },
+        {
+          "score": -9.74,
+          "rmsd": 6.410035910670333
+        },
+        {
+          "score": -9.688,
+          "rmsd": 5.803357420629786
+        },
+        {
+          "score": -9.678,
+          "rmsd": 6.226909787374165
+        }
+      ],
+      "sha256": "f7f782b34b2344314e7c58465a33523d1bd65a7ab28a522ce74b25d56260ee1d",
+      "seconds": 39.77207649988122
+    },
+    {
+      "target": "FABP4",
+      "ligand": "GFS",
+      "seed": 1729,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/GFS/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/GFS/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/GFS/state-1-9OB7-prior/1729.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -9.954,
+          "rmsd": 4.507927090698103
+        },
+        {
+          "score": -9.414,
+          "rmsd": 5.158528679478146
+        },
+        {
+          "score": -9.373,
+          "rmsd": 6.357360263853662
+        },
+        {
+          "score": -9.156,
+          "rmsd": 4.196894291773766
+        },
+        {
+          "score": -8.993,
+          "rmsd": 3.4973979921678793
+        },
+        {
+          "score": -8.95,
+          "rmsd": 6.418672986135177
+        },
+        {
+          "score": -8.89,
+          "rmsd": 6.114055799291438
+        },
+        {
+          "score": -8.675,
+          "rmsd": 4.7411322927478565
+        },
+        {
+          "score": -8.609,
+          "rmsd": 6.154144943686994
+        }
+      ],
+      "sha256": "afd061f257c6b8ee457e6e62c03c8ef38d63aba426564371d9d18176c714f4b4",
+      "seconds": 46.57064116722904
+    },
+    {
+      "target": "FABP4",
+      "ligand": "GFS",
+      "seed": 1730,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/GFS/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/GFS/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/GFS/state-1-9OB7-prior/1730.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -9.976,
+          "rmsd": 4.481185274947129
+        },
+        {
+          "score": -9.468,
+          "rmsd": 5.174592639548651
+        },
+        {
+          "score": -9.404,
+          "rmsd": 6.489381966562568
+        },
+        {
+          "score": -9.231,
+          "rmsd": 4.266705935284046
+        },
+        {
+          "score": -9.176,
+          "rmsd": 6.485537666440545
+        },
+        {
+          "score": -9.125,
+          "rmsd": 6.21328817279241
+        },
+        {
+          "score": -8.979,
+          "rmsd": 6.416551570197497
+        },
+        {
+          "score": -8.608,
+          "rmsd": 6.149922119603585
+        },
+        {
+          "score": -8.452,
+          "rmsd": 4.726585641078526
+        }
+      ],
+      "sha256": "1cfb22ce68fd1d427fea4d79f3c7744160da4a631b4b021c61aba969b7b56830",
+      "seconds": 51.55053895898163
+    },
+    {
+      "target": "FABP4",
+      "ligand": "Q29",
+      "seed": 1729,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/Q29/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/Q29/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/Q29/primary-hotspots/1729.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -7.707,
+          "rmsd": 4.802358271472624
+        },
+        {
+          "score": -7.541,
+          "rmsd": 4.778782945184926
+        },
+        {
+          "score": -7.43,
+          "rmsd": 4.871720204553345
+        },
+        {
+          "score": -7.162,
+          "rmsd": 6.230747966549823
+        },
+        {
+          "score": -7.014,
+          "rmsd": 6.011829991218907
+        },
+        {
+          "score": -6.999,
+          "rmsd": 5.730657802661948
+        },
+        {
+          "score": -6.984,
+          "rmsd": 4.173882213995346
+        },
+        {
+          "score": -6.956,
+          "rmsd": 6.40035308936481
+        },
+        {
+          "score": -6.942,
+          "rmsd": 5.5240428390343395
+        }
+      ],
+      "sha256": "e344821cde5a6ce7f73eb98e3fc726a55cad34d64613d06fdb82db7dc5ff70f7",
+      "seconds": 18.719231290975586
+    },
+    {
+      "target": "FABP4",
+      "ligand": "Q29",
+      "seed": 1730,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/Q29/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/Q29/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/Q29/primary-hotspots/1730.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -7.712,
+          "rmsd": 4.815626990711138
+        },
+        {
+          "score": -7.243,
+          "rmsd": 4.843584851541735
+        },
+        {
+          "score": -7.059,
+          "rmsd": 6.061580963167989
+        },
+        {
+          "score": -7.004,
+          "rmsd": 4.439737129514298
+        },
+        {
+          "score": -6.926,
+          "rmsd": 5.5202436744151555
+        },
+        {
+          "score": -6.919,
+          "rmsd": 6.876010979888781
+        },
+        {
+          "score": -6.827,
+          "rmsd": 5.831876453730778
+        },
+        {
+          "score": -6.742,
+          "rmsd": 5.186770270864283
+        },
+        {
+          "score": -6.721,
+          "rmsd": 5.386104946131956
+        }
+      ],
+      "sha256": "12de85dc3e48766b8b1e317b522aa789926934ec9be5a3930649894fa2d374ec",
+      "seconds": 16.945650374982506
+    },
+    {
+      "target": "FABP4",
+      "ligand": "Q29",
+      "seed": 1729,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/Q29/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/Q29/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/Q29/state-1-9OB7-prior/1729.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -7.547,
+          "rmsd": 4.161087576500579
+        },
+        {
+          "score": -7.308,
+          "rmsd": 6.089272612299003
+        },
+        {
+          "score": -7.113,
+          "rmsd": 2.8281898301027666
+        },
+        {
+          "score": -7.088,
+          "rmsd": 6.187407766852301
+        },
+        {
+          "score": -6.892,
+          "rmsd": 3.347673831114374
+        },
+        {
+          "score": -6.877,
+          "rmsd": 6.279829225738963
+        },
+        {
+          "score": -6.718,
+          "rmsd": 2.9065526120132366
+        },
+        {
+          "score": -6.699,
+          "rmsd": 5.301673271614954
+        },
+        {
+          "score": -6.363,
+          "rmsd": 3.4298731530044813
+        }
+      ],
+      "sha256": "3378dc293916f2aab80a47cada5c62fca2a59c818d971ce5d07d006d57419d36",
+      "seconds": 17.06373691605404
+    },
+    {
+      "target": "FABP4",
+      "ligand": "Q29",
+      "seed": 1730,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/Q29/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/Q29/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/Q29/state-1-9OB7-prior/1730.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -7.575,
+          "rmsd": 4.161722143118125
+        },
+        {
+          "score": -7.229,
+          "rmsd": 6.1134542871032185
+        },
+        {
+          "score": -7.188,
+          "rmsd": 3.555100712547209
+        },
+        {
+          "score": -7.051,
+          "rmsd": 2.914393264373934
+        },
+        {
+          "score": -6.933,
+          "rmsd": 2.1757423299922345
+        },
+        {
+          "score": -6.749,
+          "rmsd": 3.548073024731384
+        },
+        {
+          "score": -6.738,
+          "rmsd": 5.221828330776205
+        },
+        {
+          "score": -6.697,
+          "rmsd": 6.399829220205978
+        },
+        {
+          "score": -6.491,
+          "rmsd": 6.3994299922744124
+        }
+      ],
+      "sha256": "12516187e4fcd96e048830f5e69cf4e4d9e275f090f9d74f41a577af579174da",
+      "seconds": 20.360452582826838
+    },
+    {
+      "target": "FABP4",
+      "ligand": "PLM",
+      "seed": 1729,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/PLM/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/PLM/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/PLM/primary-hotspots/1729.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -5.553,
+          "rmsd": 4.46235231344292
+        },
+        {
+          "score": -5.528,
+          "rmsd": 3.619798315535028
+        },
+        {
+          "score": -5.483,
+          "rmsd": 5.681421793283213
+        },
+        {
+          "score": -5.48,
+          "rmsd": 3.9906443281572495
+        },
+        {
+          "score": -5.387,
+          "rmsd": 4.996680656507807
+        },
+        {
+          "score": -5.371,
+          "rmsd": 4.755032541132882
+        },
+        {
+          "score": -5.336,
+          "rmsd": 5.076094232117731
+        },
+        {
+          "score": -5.303,
+          "rmsd": 5.184130950729345
+        },
+        {
+          "score": -5.294,
+          "rmsd": 5.278183041670169
+        }
+      ],
+      "sha256": "075f938b45ecfa10097b30a3f02f3352c08b4d9a234e8937c68d6e9887cdb753",
+      "seconds": 47.19950779201463
+    },
+    {
+      "target": "FABP4",
+      "ligand": "PLM",
+      "seed": 1730,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/PLM/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/PLM/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/PLM/primary-hotspots/1730.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -5.959,
+          "rmsd": 4.378395528418632
+        },
+        {
+          "score": -5.68,
+          "rmsd": 5.770533594803141
+        },
+        {
+          "score": -5.585,
+          "rmsd": 3.822367004231193
+        },
+        {
+          "score": -5.576,
+          "rmsd": 4.57443284136835
+        },
+        {
+          "score": -5.564,
+          "rmsd": 5.5026185125409945
+        },
+        {
+          "score": -5.554,
+          "rmsd": 4.706462765304895
+        },
+        {
+          "score": -5.548,
+          "rmsd": 4.647034638364939
+        },
+        {
+          "score": -5.523,
+          "rmsd": 5.7869387925013065
+        },
+        {
+          "score": -5.5,
+          "rmsd": 5.047320477941877
+        }
+      ],
+      "sha256": "4645fbcc9180249d20014e943fc2f9a48e5397f0479a9bab9bf197a76a036418",
+      "seconds": 53.333311332855374
+    },
+    {
+      "target": "FABP4",
+      "ligand": "PLM",
+      "seed": 1729,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/PLM/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/PLM/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/PLM/state-1-9OB7-prior/1729.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -5.413,
+          "rmsd": 4.975238467810392
+        },
+        {
+          "score": -5.322,
+          "rmsd": 1.989460181119155
+        },
+        {
+          "score": -5.178,
+          "rmsd": 5.189290324451586
+        },
+        {
+          "score": -5.172,
+          "rmsd": 4.696147767059578
+        },
+        {
+          "score": -5.042,
+          "rmsd": 4.910378557426858
+        },
+        {
+          "score": -5.027,
+          "rmsd": 4.833772430749625
+        },
+        {
+          "score": -4.948,
+          "rmsd": 5.0581056898611765
+        },
+        {
+          "score": -4.922,
+          "rmsd": 4.7081061256610255
+        },
+        {
+          "score": -4.879,
+          "rmsd": 6.07584660556542
+        }
+      ],
+      "sha256": "8e1c593dbdae1e40d09affc83324b20491c3b83699243085ab4c1831f0a03fde",
+      "seconds": 62.3744257921353
+    },
+    {
+      "target": "FABP4",
+      "ligand": "PLM",
+      "seed": 1730,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/PLM/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/PLM/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/PLM/state-1-9OB7-prior/1730.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -5.682,
+          "rmsd": 4.624848042956953
+        },
+        {
+          "score": -5.527,
+          "rmsd": 5.012512043684238
+        },
+        {
+          "score": -5.501,
+          "rmsd": 5.776319079309547
+        },
+        {
+          "score": -5.495,
+          "rmsd": 3.503712922445068
+        },
+        {
+          "score": -5.459,
+          "rmsd": 5.0377132624586105
+        },
+        {
+          "score": -5.402,
+          "rmsd": 4.59327435867977
+        },
+        {
+          "score": -5.399,
+          "rmsd": 1.697313831368398
+        },
+        {
+          "score": -5.343,
+          "rmsd": 2.0260275806119155
+        },
+        {
+          "score": -5.336,
+          "rmsd": 5.134719851709868
+        }
+      ],
+      "sha256": "11e492ca1a67fb5808a5e478e526a4dc8dfb5b8617daff5a8df2171e89abe2f8",
+      "seconds": 49.237703333143145
+    },
+    {
+      "target": "FABP4",
+      "ligand": "WPQ",
+      "seed": 1729,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/WPQ/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/WPQ/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/WPQ/primary-hotspots/1729.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -7.537,
+          "rmsd": 6.94092488140612
+        },
+        {
+          "score": -7.194,
+          "rmsd": 5.418999333375178
+        },
+        {
+          "score": -7.192,
+          "rmsd": 6.191261545259648
+        },
+        {
+          "score": -7.142,
+          "rmsd": 6.183963999119962
+        },
+        {
+          "score": -7.134,
+          "rmsd": 7.227564002628072
+        },
+        {
+          "score": -7.015,
+          "rmsd": 6.432962675199467
+        },
+        {
+          "score": -6.987,
+          "rmsd": 3.3633666776081927
+        },
+        {
+          "score": -6.968,
+          "rmsd": 6.651859067486153
+        },
+        {
+          "score": -6.933,
+          "rmsd": 5.910356705147666
+        }
+      ],
+      "sha256": "df6a400fd982151f013385ae767b0e6cc75bb3f54b3a909f2595430e8760c957",
+      "seconds": 33.37282433290966
+    },
+    {
+      "target": "FABP4",
+      "ligand": "WPQ",
+      "seed": 1730,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {
+        "A:54": "GLU",
+        "A:79": "LYS"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/WPQ/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/WPQ/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/WPQ/primary-hotspots/1730.pdbqt",
+        "--center_x",
+        "4.56938888888889",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "7.666916666666667",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "17.542805555555557",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -7.531,
+          "rmsd": 6.942690058746443
+        },
+        {
+          "score": -7.361,
+          "rmsd": 6.173324456210339
+        },
+        {
+          "score": -7.17,
+          "rmsd": 3.5007074441714505
+        },
+        {
+          "score": -7.092,
+          "rmsd": 5.447719267533872
+        },
+        {
+          "score": -7.088,
+          "rmsd": 7.44772687142145
+        },
+        {
+          "score": -7.077,
+          "rmsd": 6.273793824206497
+        },
+        {
+          "score": -7.072,
+          "rmsd": 6.190465685216157
+        },
+        {
+          "score": -7.049,
+          "rmsd": 6.545768012557624
+        },
+        {
+          "score": -6.889,
+          "rmsd": 5.107998612593048
+        }
+      ],
+      "sha256": "fa5790d0567448a9fc5f1d8ad5db39616779fb7f9aacd54e0ee47b480353e59b",
+      "seconds": 26.71318908291869
+    },
+    {
+      "target": "FABP4",
+      "ligand": "WPQ",
+      "seed": 1729,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/WPQ/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/WPQ/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/WPQ/state-1-9OB7-prior/1729.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -7.79,
+          "rmsd": 6.58536889937651
+        },
+        {
+          "score": -7.327,
+          "rmsd": 5.823699686428054
+        },
+        {
+          "score": -7.32,
+          "rmsd": 5.837431201469175
+        },
+        {
+          "score": -7.276,
+          "rmsd": 5.767520803471895
+        },
+        {
+          "score": -7.246,
+          "rmsd": 6.026121668634269
+        },
+        {
+          "score": -7.24,
+          "rmsd": 4.022230454060104
+        },
+        {
+          "score": -7.201,
+          "rmsd": 5.253324480018233
+        },
+        {
+          "score": -7.126,
+          "rmsd": 6.356112864029824
+        },
+        {
+          "score": -7.025,
+          "rmsd": 4.401268350842339
+        }
+      ],
+      "sha256": "24cdcb8fc87a5875ac7f00ccceff3793e2d60ae855a4c9304f1b4ab3c43baa62",
+      "seconds": 35.32271504099481
+    },
+    {
+      "target": "FABP4",
+      "ligand": "WPQ",
+      "seed": 1730,
+      "profile": "state-1-9OB7-prior",
+      "state": "state-1-9OB7",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/FABP4/WPQ/state-1-9OB7-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/FABP4/WPQ/state-1-9OB7-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/FABP4/WPQ/state-1-9OB7-prior/1730.pdbqt",
+        "--center_x",
+        "4.488269616237255",
+        "--size_x",
+        "22.38477983975841",
+        "--center_y",
+        "-7.6487622406013145",
+        "--size_y",
+        "22.402520336520322",
+        "--center_z",
+        "-17.708719838107303",
+        "--size_z",
+        "22.347789952750663"
+      ],
+      "poses": [
+        {
+          "score": -7.93,
+          "rmsd": 6.6341904027224246
+        },
+        {
+          "score": -7.572,
+          "rmsd": 5.804794858885496
+        },
+        {
+          "score": -7.372,
+          "rmsd": 5.675780235611104
+        },
+        {
+          "score": -7.33,
+          "rmsd": 6.297265054015053
+        },
+        {
+          "score": -7.239,
+          "rmsd": 6.502412232301535
+        },
+        {
+          "score": -7.209,
+          "rmsd": 6.4914709968213185
+        },
+        {
+          "score": -7.16,
+          "rmsd": 2.698025146724128
+        },
+        {
+          "score": -7.149,
+          "rmsd": 5.810113771854069
+        },
+        {
+          "score": -7.113,
+          "rmsd": 4.818886358179567
+        }
+      ],
+      "sha256": "8384802b407401678b9318c3eb00533f50bd516c01e43621c57eb3bf485857f3",
+      "seconds": 33.279416708042845
+    },
+    {
+      "target": "PARP1",
+      "ligand": "09L",
+      "seed": 1729,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/09L/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/09L/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/09L/primary-hotspots/1729.pdbqt",
+        "--center_x",
+        "26.365078",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "11.2219591",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "27.0234776",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -12.164,
+          "rmsd": 2.3567477796347114
+        },
+        {
+          "score": -11.656,
+          "rmsd": 2.4449083147301542
+        },
+        {
+          "score": -11.58,
+          "rmsd": 3.2472156919135147
+        },
+        {
+          "score": -11.572,
+          "rmsd": 3.09902860127521
+        },
+        {
+          "score": -11.164,
+          "rmsd": 3.280882396462312
+        },
+        {
+          "score": -10.489,
+          "rmsd": 3.7587656128987703
+        },
+        {
+          "score": -10.161,
+          "rmsd": 5.532525711202633
+        },
+        {
+          "score": -10.07,
+          "rmsd": 7.198433697634118
+        },
+        {
+          "score": -10.061,
+          "rmsd": 7.546100808885853
+        }
+      ],
+      "sha256": "201fe42669c4599235dd8b5b41a8ef436d7c9574eafb61230188ce8719368853",
+      "seconds": 50.819536374881864
+    },
+    {
+      "target": "PARP1",
+      "ligand": "09L",
+      "seed": 1730,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/09L/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/09L/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/09L/primary-hotspots/1730.pdbqt",
+        "--center_x",
+        "26.365078",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "11.2219591",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "27.0234776",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -12.218,
+          "rmsd": 2.336446254090751
+        },
+        {
+          "score": -11.663,
+          "rmsd": 2.4223130917336078
+        },
+        {
+          "score": -11.647,
+          "rmsd": 3.086475030275646
+        },
+        {
+          "score": -11.607,
+          "rmsd": 3.1299241262595077
+        },
+        {
+          "score": -11.114,
+          "rmsd": 3.335205150848078
+        },
+        {
+          "score": -10.972,
+          "rmsd": 2.8590363137464108
+        },
+        {
+          "score": -10.731,
+          "rmsd": 3.5234060431204295
+        },
+        {
+          "score": -10.491,
+          "rmsd": 4.017754629532074
+        },
+        {
+          "score": -10.19,
+          "rmsd": 5.502049057506902
+        }
+      ],
+      "sha256": "f994b9fffe9cee5716a8d84e7b7eafa260d8122b097143bfe71de6d2de069553",
+      "seconds": 40.31935670902021
+    },
+    {
+      "target": "PARP1",
+      "ligand": "09L",
+      "seed": 1729,
+      "profile": "state-2-9ETQ-hotspots",
+      "state": "state-2-9ETQ",
+      "omitted": {
+        "A:662": "LYS",
+        "A:664": "LYS",
+        "A:809": "GLU",
+        "A:846": "GLN"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/09L/state-2-9ETQ-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/09L/state-2-9ETQ-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/09L/state-2-9ETQ-hotspots/1729.pdbqt",
+        "--center_x",
+        "13.612163155923652",
+        "--size_x",
+        "34.91185118848081",
+        "--center_y",
+        "40.21734107535506",
+        "--size_y",
+        "27.665168369701313",
+        "--center_z",
+        "8.9680590450691",
+        "--size_z",
+        "32.78475220457461"
+      ],
+      "poses": [
+        {
+          "score": -11.65,
+          "rmsd": 5.717123299853612
+        },
+        {
+          "score": -11.562,
+          "rmsd": 9.214969773954524
+        },
+        {
+          "score": -10.912,
+          "rmsd": 5.696975193464599
+        },
+        {
+          "score": -10.779,
+          "rmsd": 9.315747441825563
+        },
+        {
+          "score": -10.753,
+          "rmsd": 4.991690715242484
+        },
+        {
+          "score": -10.696,
+          "rmsd": 4.963057725221236
+        },
+        {
+          "score": -10.323,
+          "rmsd": 8.968201118465487
+        },
+        {
+          "score": -10.096,
+          "rmsd": 9.356243288649063
+        },
+        {
+          "score": -9.907,
+          "rmsd": 5.317266227931914
+        }
+      ],
+      "sha256": "4b34bb256727da604932d409b49e7d4d215c903d0bac9d453bac9699d8de5055",
+      "seconds": 49.70690125017427
+    },
+    {
+      "target": "PARP1",
+      "ligand": "09L",
+      "seed": 1730,
+      "profile": "state-2-9ETQ-hotspots",
+      "state": "state-2-9ETQ",
+      "omitted": {
+        "A:662": "LYS",
+        "A:664": "LYS",
+        "A:809": "GLU",
+        "A:846": "GLN"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/09L/state-2-9ETQ-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/09L/state-2-9ETQ-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/09L/state-2-9ETQ-hotspots/1730.pdbqt",
+        "--center_x",
+        "13.612163155923652",
+        "--size_x",
+        "34.91185118848081",
+        "--center_y",
+        "40.21734107535506",
+        "--size_y",
+        "27.665168369701313",
+        "--center_z",
+        "8.9680590450691",
+        "--size_z",
+        "32.78475220457461"
+      ],
+      "poses": [
+        {
+          "score": -12.267,
+          "rmsd": 2.2439092983453945
+        },
+        {
+          "score": -11.665,
+          "rmsd": 2.9388854688179724
+        },
+        {
+          "score": -11.068,
+          "rmsd": 5.682524302692288
+        },
+        {
+          "score": -10.942,
+          "rmsd": 9.236053834875829
+        },
+        {
+          "score": -10.477,
+          "rmsd": 5.764302518782124
+        },
+        {
+          "score": -10.403,
+          "rmsd": 9.139434236030766
+        },
+        {
+          "score": -10.19,
+          "rmsd": 5.0442139865949915
+        },
+        {
+          "score": -10.161,
+          "rmsd": 5.035779881629853
+        },
+        {
+          "score": -9.823,
+          "rmsd": 4.8662721007255945
+        }
+      ],
+      "sha256": "81f9c870944e30540a24ea939bcb68c20988c2b66aedf73e4b28e4b5cb2c7598",
+      "seconds": 61.08346379105933
+    },
+    {
+      "target": "PARP1",
+      "ligand": "VKQ",
+      "seed": 1729,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/VKQ/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/VKQ/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/VKQ/primary-hotspots/1729.pdbqt",
+        "--center_x",
+        "26.365078",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "11.2219591",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "27.0234776",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -10.614,
+          "rmsd": 1.4475769621983654
+        },
+        {
+          "score": -9.663,
+          "rmsd": 3.0650189746071264
+        },
+        {
+          "score": -9.398,
+          "rmsd": 9.023655307366104
+        },
+        {
+          "score": -9.192,
+          "rmsd": 9.959142103572049
+        },
+        {
+          "score": -8.951,
+          "rmsd": 9.473366814565075
+        },
+        {
+          "score": -8.951,
+          "rmsd": 6.622767913218719
+        },
+        {
+          "score": -8.083,
+          "rmsd": 6.948623226170881
+        },
+        {
+          "score": -7.972,
+          "rmsd": 6.9476145944124985
+        },
+        {
+          "score": -7.958,
+          "rmsd": 10.684219513635323
+        }
+      ],
+      "sha256": "7890ca1d08477ef8464247891ca107973a3197a894c1a36b98de81961109d83c",
+      "seconds": 41.719123374903575
+    },
+    {
+      "target": "PARP1",
+      "ligand": "VKQ",
+      "seed": 1730,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/VKQ/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/VKQ/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/VKQ/primary-hotspots/1730.pdbqt",
+        "--center_x",
+        "26.365078",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "11.2219591",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "27.0234776",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -10.761,
+          "rmsd": 1.4126727821992509
+        },
+        {
+          "score": -9.714,
+          "rmsd": 3.0601661710660837
+        },
+        {
+          "score": -9.633,
+          "rmsd": 3.8633544483093014
+        },
+        {
+          "score": -9.298,
+          "rmsd": 9.144192739489814
+        },
+        {
+          "score": -9.26,
+          "rmsd": 2.7604058110661533
+        },
+        {
+          "score": -8.681,
+          "rmsd": 10.617492306297036
+        },
+        {
+          "score": -8.545,
+          "rmsd": 5.968041086683575
+        },
+        {
+          "score": -8.497,
+          "rmsd": 10.873391981140275
+        },
+        {
+          "score": -8.317,
+          "rmsd": 9.913177892411767
+        }
+      ],
+      "sha256": "4b483cf12fedbc54468f48c7eecc1c4d892023ecaa027cd58a3c3b8e9ba22b1e",
+      "seconds": 36.21938124997541
+    },
+    {
+      "target": "PARP1",
+      "ligand": "VKQ",
+      "seed": 1729,
+      "profile": "state-2-9ETQ-hotspots",
+      "state": "state-2-9ETQ",
+      "omitted": {
+        "A:662": "LYS",
+        "A:664": "LYS",
+        "A:809": "GLU",
+        "A:846": "GLN"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/VKQ/state-2-9ETQ-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/VKQ/state-2-9ETQ-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/VKQ/state-2-9ETQ-hotspots/1729.pdbqt",
+        "--center_x",
+        "13.612163155923652",
+        "--size_x",
+        "34.91185118848081",
+        "--center_y",
+        "40.21734107535506",
+        "--size_y",
+        "27.665168369701313",
+        "--center_z",
+        "8.9680590450691",
+        "--size_z",
+        "32.78475220457461"
+      ],
+      "poses": [
+        {
+          "score": -10.756,
+          "rmsd": 3.90809870582627
+        },
+        {
+          "score": -10.272,
+          "rmsd": 4.70847976320979
+        },
+        {
+          "score": -10.07,
+          "rmsd": 8.775781325474643
+        },
+        {
+          "score": -9.272,
+          "rmsd": 10.77687762753074
+        },
+        {
+          "score": -9.156,
+          "rmsd": 10.640066508321139
+        },
+        {
+          "score": -9.151,
+          "rmsd": 10.694983382447157
+        },
+        {
+          "score": -9.024,
+          "rmsd": 10.377915720739141
+        },
+        {
+          "score": -8.938,
+          "rmsd": 9.86077995425556
+        },
+        {
+          "score": -8.617,
+          "rmsd": 13.437595685686736
+        }
+      ],
+      "sha256": "7748aa7d12c7cb7f4bfd1da4019013ee25568c152648a21bebc7c0e82ee02549",
+      "seconds": 36.65642208303325
+    },
+    {
+      "target": "PARP1",
+      "ligand": "VKQ",
+      "seed": 1730,
+      "profile": "state-2-9ETQ-hotspots",
+      "state": "state-2-9ETQ",
+      "omitted": {
+        "A:662": "LYS",
+        "A:664": "LYS",
+        "A:809": "GLU",
+        "A:846": "GLN"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/VKQ/state-2-9ETQ-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/VKQ/state-2-9ETQ-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/VKQ/state-2-9ETQ-hotspots/1730.pdbqt",
+        "--center_x",
+        "13.612163155923652",
+        "--size_x",
+        "34.91185118848081",
+        "--center_y",
+        "40.21734107535506",
+        "--size_y",
+        "27.665168369701313",
+        "--center_z",
+        "8.9680590450691",
+        "--size_z",
+        "32.78475220457461"
+      ],
+      "poses": [
+        {
+          "score": -10.823,
+          "rmsd": 3.7824987219441324
+        },
+        {
+          "score": -10.12,
+          "rmsd": 8.715928174220254
+        },
+        {
+          "score": -10.016,
+          "rmsd": 4.866681975752489
+        },
+        {
+          "score": -9.471,
+          "rmsd": 4.76093855495536
+        },
+        {
+          "score": -9.222,
+          "rmsd": 10.56719207142506
+        },
+        {
+          "score": -8.964,
+          "rmsd": 10.983679429356325
+        },
+        {
+          "score": -8.637,
+          "rmsd": 13.474402217134935
+        },
+        {
+          "score": -8.392,
+          "rmsd": 9.872259673425836
+        },
+        {
+          "score": -8.188,
+          "rmsd": 8.93673480661967
+        }
+      ],
+      "sha256": "5b5e203df261252c31233c00871e048a66294a1cc6c0b38320aafd87e63e0b10",
+      "seconds": 37.37951958295889
+    },
+    {
+      "target": "PARP1",
+      "ligand": "KYJ",
+      "seed": 1729,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/KYJ/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/KYJ/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/KYJ/primary-hotspots/1729.pdbqt",
+        "--center_x",
+        "26.365078",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "11.2219591",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "27.0234776",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -12.324,
+          "rmsd": 3.5104913333491083
+        },
+        {
+          "score": -11.831,
+          "rmsd": 4.6744369096628295
+        },
+        {
+          "score": -10.691,
+          "rmsd": 7.88334560540761
+        },
+        {
+          "score": -10.4,
+          "rmsd": 6.804951935901965
+        },
+        {
+          "score": -10.383,
+          "rmsd": 7.721609319585562
+        },
+        {
+          "score": -10.227,
+          "rmsd": 8.634466323618204
+        },
+        {
+          "score": -10.187,
+          "rmsd": 7.436665399629197
+        },
+        {
+          "score": -9.958,
+          "rmsd": 6.846053196745076
+        },
+        {
+          "score": -9.737,
+          "rmsd": 6.392947061249215
+        }
+      ],
+      "sha256": "2de3e47a4b6c71f0591e3f575b69e303215fe87a668fd035e7d8b5675acc3df3",
+      "seconds": 59.71082470798865
+    },
+    {
+      "target": "PARP1",
+      "ligand": "KYJ",
+      "seed": 1730,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/KYJ/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/KYJ/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/KYJ/primary-hotspots/1730.pdbqt",
+        "--center_x",
+        "26.365078",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "11.2219591",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "27.0234776",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -12.353,
+          "rmsd": 3.47723765590131
+        },
+        {
+          "score": -11.81,
+          "rmsd": 4.67330082632752
+        },
+        {
+          "score": -10.722,
+          "rmsd": 7.8677069327697735
+        },
+        {
+          "score": -10.434,
+          "rmsd": 7.327721830508059
+        },
+        {
+          "score": -10.301,
+          "rmsd": 2.9671361976473962
+        },
+        {
+          "score": -10.038,
+          "rmsd": 6.899945580175084
+        },
+        {
+          "score": -10.01,
+          "rmsd": 6.002833645599999
+        },
+        {
+          "score": -9.969,
+          "rmsd": 8.58846087350172
+        },
+        {
+          "score": -9.765,
+          "rmsd": 6.879742820924284
+        }
+      ],
+      "sha256": "0909b740d694e5b4936a6097d42dd2a7253b41fafdd5a280dde465717421c0b5",
+      "seconds": 58.72501133289188
+    },
+    {
+      "target": "PARP1",
+      "ligand": "KYJ",
+      "seed": 1729,
+      "profile": "state-2-9ETQ-hotspots",
+      "state": "state-2-9ETQ",
+      "omitted": {
+        "A:662": "LYS",
+        "A:664": "LYS",
+        "A:809": "GLU",
+        "A:846": "GLN"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/KYJ/state-2-9ETQ-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/KYJ/state-2-9ETQ-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/KYJ/state-2-9ETQ-hotspots/1729.pdbqt",
+        "--center_x",
+        "13.612163155923652",
+        "--size_x",
+        "34.91185118848081",
+        "--center_y",
+        "40.21734107535506",
+        "--size_y",
+        "27.665168369701313",
+        "--center_z",
+        "8.9680590450691",
+        "--size_z",
+        "32.78475220457461"
+      ],
+      "poses": [
+        {
+          "score": -10.834,
+          "rmsd": 10.94554873096519
+        },
+        {
+          "score": -10.758,
+          "rmsd": 9.06004678471885
+        },
+        {
+          "score": -10.671,
+          "rmsd": 10.508333642658144
+        },
+        {
+          "score": -10.652,
+          "rmsd": 5.264741972496202
+        },
+        {
+          "score": -10.622,
+          "rmsd": 7.094841058811393
+        },
+        {
+          "score": -10.29,
+          "rmsd": 9.702496689874554
+        },
+        {
+          "score": -10.269,
+          "rmsd": 6.3453552126505794
+        },
+        {
+          "score": -10.165,
+          "rmsd": 8.38728719512657
+        },
+        {
+          "score": -10.142,
+          "rmsd": 8.120948881263843
+        }
+      ],
+      "sha256": "c9a0e1293760c1e975cb09dccb6b8b8059f83f87df7dc44ead22c13682f8ec37",
+      "seconds": 63.034232292091474
+    },
+    {
+      "target": "PARP1",
+      "ligand": "KYJ",
+      "seed": 1730,
+      "profile": "state-2-9ETQ-hotspots",
+      "state": "state-2-9ETQ",
+      "omitted": {
+        "A:662": "LYS",
+        "A:664": "LYS",
+        "A:809": "GLU",
+        "A:846": "GLN"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/KYJ/state-2-9ETQ-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/KYJ/state-2-9ETQ-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/KYJ/state-2-9ETQ-hotspots/1730.pdbqt",
+        "--center_x",
+        "13.612163155923652",
+        "--size_x",
+        "34.91185118848081",
+        "--center_y",
+        "40.21734107535506",
+        "--size_y",
+        "27.665168369701313",
+        "--center_z",
+        "8.9680590450691",
+        "--size_z",
+        "32.78475220457461"
+      ],
+      "poses": [
+        {
+          "score": -10.835,
+          "rmsd": 10.963358406737507
+        },
+        {
+          "score": -10.725,
+          "rmsd": 9.077166377099187
+        },
+        {
+          "score": -10.673,
+          "rmsd": 10.531076178606286
+        },
+        {
+          "score": -10.65,
+          "rmsd": 7.139217190328586
+        },
+        {
+          "score": -10.417,
+          "rmsd": 8.335297796918308
+        },
+        {
+          "score": -10.366,
+          "rmsd": 9.000190110860679
+        },
+        {
+          "score": -10.304,
+          "rmsd": 9.699948886855585
+        },
+        {
+          "score": -10.239,
+          "rmsd": 8.241744781315985
+        },
+        {
+          "score": -10.026,
+          "rmsd": 9.544395447397516
+        }
+      ],
+      "sha256": "b5dbf78e72bb3483586737e2e1f152cf3a63e54f0e4d039f14aa1de39410170f",
+      "seconds": 40.36120954202488
+    },
+    {
+      "target": "PARP1",
+      "ligand": "UHB",
+      "seed": 1729,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/UHB/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/UHB/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/UHB/primary-hotspots/1729.pdbqt",
+        "--center_x",
+        "26.365078",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "11.2219591",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "27.0234776",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -11.506,
+          "rmsd": 3.528817115304495
+        },
+        {
+          "score": -11.245,
+          "rmsd": 5.498989559816252
+        },
+        {
+          "score": -11.232,
+          "rmsd": 3.7153198676504484
+        },
+        {
+          "score": -11.227,
+          "rmsd": 3.6824130601239546
+        },
+        {
+          "score": -10.977,
+          "rmsd": 8.669119076838758
+        },
+        {
+          "score": -10.885,
+          "rmsd": 4.095205940573011
+        },
+        {
+          "score": -10.86,
+          "rmsd": 6.766552923852158
+        },
+        {
+          "score": -10.414,
+          "rmsd": 11.070963060815304
+        },
+        {
+          "score": -10.347,
+          "rmsd": 8.767021148655413
+        }
+      ],
+      "sha256": "7e82794f56c67d15d4647508f37462f5ec618c8647da5ae182f75a468f4b7f0c",
+      "seconds": 96.23115099989809
+    },
+    {
+      "target": "PARP1",
+      "ligand": "UHB",
+      "seed": 1730,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/UHB/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/UHB/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/UHB/primary-hotspots/1730.pdbqt",
+        "--center_x",
+        "26.365078",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "11.2219591",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "27.0234776",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -11.504,
+          "rmsd": 3.53326934856116
+        },
+        {
+          "score": -11.285,
+          "rmsd": 5.461909225775263
+        },
+        {
+          "score": -11.258,
+          "rmsd": 3.7109670379286035
+        },
+        {
+          "score": -11.035,
+          "rmsd": 2.626964372823136
+        },
+        {
+          "score": -10.976,
+          "rmsd": 8.670133264470538
+        },
+        {
+          "score": -10.925,
+          "rmsd": 3.392503073751448
+        },
+        {
+          "score": -10.875,
+          "rmsd": 4.089875472970723
+        },
+        {
+          "score": -10.739,
+          "rmsd": 9.480687237895676
+        },
+        {
+          "score": -10.612,
+          "rmsd": 11.031808700940891
+        }
+      ],
+      "sha256": "ca3b14266708bcabb13a7c0d2146c7ae4f8f561b48d801092d80725e1a475645",
+      "seconds": 84.07092466694303
+    },
+    {
+      "target": "PARP1",
+      "ligand": "UHB",
+      "seed": 1729,
+      "profile": "state-2-9ETQ-hotspots",
+      "state": "state-2-9ETQ",
+      "omitted": {
+        "A:662": "LYS",
+        "A:664": "LYS",
+        "A:809": "GLU",
+        "A:846": "GLN"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/UHB/state-2-9ETQ-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/UHB/state-2-9ETQ-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/UHB/state-2-9ETQ-hotspots/1729.pdbqt",
+        "--center_x",
+        "13.612163155923652",
+        "--size_x",
+        "34.91185118848081",
+        "--center_y",
+        "40.21734107535506",
+        "--size_y",
+        "27.665168369701313",
+        "--center_z",
+        "8.9680590450691",
+        "--size_z",
+        "32.78475220457461"
+      ],
+      "poses": [
+        {
+          "score": -11.127,
+          "rmsd": 11.472532682651574
+        },
+        {
+          "score": -11.018,
+          "rmsd": 5.007106873479369
+        },
+        {
+          "score": -10.966,
+          "rmsd": 11.460363584296129
+        },
+        {
+          "score": -10.933,
+          "rmsd": 11.062772502733635
+        },
+        {
+          "score": -10.644,
+          "rmsd": 5.096678484862803
+        },
+        {
+          "score": -10.476,
+          "rmsd": 11.124798560565356
+        },
+        {
+          "score": -10.265,
+          "rmsd": 6.01895588794882
+        },
+        {
+          "score": -10.165,
+          "rmsd": 7.5664184128101555
+        },
+        {
+          "score": -10.067,
+          "rmsd": 11.819068303049622
+        }
+      ],
+      "sha256": "10662041af8e8f9956fef9a92b5e962f9fc8cbfc98e2acef510f05c67345f468",
+      "seconds": 67.20599974994548
+    },
+    {
+      "target": "PARP1",
+      "ligand": "UHB",
+      "seed": 1730,
+      "profile": "state-2-9ETQ-hotspots",
+      "state": "state-2-9ETQ",
+      "omitted": {
+        "A:662": "LYS",
+        "A:664": "LYS",
+        "A:809": "GLU",
+        "A:846": "GLN"
+      },
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PARP1/UHB/state-2-9ETQ-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PARP1/UHB/state-2-9ETQ-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/PARP1/UHB/state-2-9ETQ-hotspots/1730.pdbqt",
+        "--center_x",
+        "13.612163155923652",
+        "--size_x",
+        "34.91185118848081",
+        "--center_y",
+        "40.21734107535506",
+        "--size_y",
+        "27.665168369701313",
+        "--center_z",
+        "8.9680590450691",
+        "--size_z",
+        "32.78475220457461"
+      ],
+      "poses": [
+        {
+          "score": -11.137,
+          "rmsd": 11.480466573360623
+        },
+        {
+          "score": -10.924,
+          "rmsd": 11.458341721237572
+        },
+        {
+          "score": -10.598,
+          "rmsd": 5.312298141120956
+        },
+        {
+          "score": -10.528,
+          "rmsd": 5.463059051078031
+        },
+        {
+          "score": -10.477,
+          "rmsd": 11.826566910620164
+        },
+        {
+          "score": -10.385,
+          "rmsd": 10.813161319926154
+        },
+        {
+          "score": -9.969,
+          "rmsd": 9.76352898628633
+        },
+        {
+          "score": -9.932,
+          "rmsd": 11.789262012065697
+        },
+        {
+          "score": -9.604,
+          "rmsd": 7.877539081301436
+        }
+      ],
+      "sha256": "296e024ef9ce227baf4c0baeaeec01eb0b2af352d659defb648c80aba543df90",
+      "seconds": 69.82647650013678
+    },
+    {
+      "target": "PPARG",
+      "ligand": "A1IQ8",
+      "seed": 1729,
+      "profile": "state-1-8BF1-prior",
+      "state": "state-1-8BF1",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PPARG/A1IQ8/state-1-8BF1-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PPARG/A1IQ8/state-1-8BF1-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/PPARG/A1IQ8/state-1-8BF1-prior/1729.pdbqt",
+        "--center_x",
+        "48.7024988591963",
+        "--size_x",
+        "22.10954791549892",
+        "--center_y",
+        "6.4662218320037175",
+        "--size_y",
+        "22.289854605691627",
+        "--center_z",
+        "6.172618046520534",
+        "--size_z",
+        "22.186208613652596"
+      ],
+      "poses": [
+        {
+          "score": -9.826,
+          "rmsd": 11.570159488291702
+        },
+        {
+          "score": -9.496,
+          "rmsd": 12.143668279245146
+        },
+        {
+          "score": -9.348,
+          "rmsd": 12.125741277639746
+        },
+        {
+          "score": -9.196,
+          "rmsd": 12.078899580097561
+        },
+        {
+          "score": -9.136,
+          "rmsd": 12.012828118742387
+        },
+        {
+          "score": -9.059,
+          "rmsd": 10.461933458255418
+        },
+        {
+          "score": -8.925,
+          "rmsd": 13.16712890135586
+        },
+        {
+          "score": -8.822,
+          "rmsd": 12.988009684709366
+        },
+        {
+          "score": -8.688,
+          "rmsd": 12.503859542940996
+        }
+      ],
+      "sha256": "f188709ed6ad6e51100a1425a3a9bab3a5de7a2afe556e6d0f8ca279ded197ec",
+      "seconds": 121.38597312499769
+    },
+    {
+      "target": "PPARG",
+      "ligand": "A1IQ8",
+      "seed": 1730,
+      "profile": "state-1-8BF1-prior",
+      "state": "state-1-8BF1",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PPARG/A1IQ8/state-1-8BF1-prior/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PPARG/A1IQ8/state-1-8BF1-prior/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/PPARG/A1IQ8/state-1-8BF1-prior/1730.pdbqt",
+        "--center_x",
+        "48.7024988591963",
+        "--size_x",
+        "22.10954791549892",
+        "--center_y",
+        "6.4662218320037175",
+        "--size_y",
+        "22.289854605691627",
+        "--center_z",
+        "6.172618046520534",
+        "--size_z",
+        "22.186208613652596"
+      ],
+      "poses": [
+        {
+          "score": -9.815,
+          "rmsd": 11.551609503559137
+        },
+        {
+          "score": -9.533,
+          "rmsd": 12.141347578963163
+        },
+        {
+          "score": -9.347,
+          "rmsd": 11.559392094808416
+        },
+        {
+          "score": -9.346,
+          "rmsd": 12.131008178318817
+        },
+        {
+          "score": -9.076,
+          "rmsd": 10.474460682392298
+        },
+        {
+          "score": -9.048,
+          "rmsd": 12.088551148339091
+        },
+        {
+          "score": -8.976,
+          "rmsd": 12.606253013229242
+        },
+        {
+          "score": -8.856,
+          "rmsd": 11.775030921060745
+        },
+        {
+          "score": -8.687,
+          "rmsd": 11.73144016345606
+        }
+      ],
+      "sha256": "edd74b63a02824e63d9849ae85b6a0e1282834dfea44fe7b6d53d86860dfc368",
+      "seconds": 103.98497720900923
+    },
+    {
+      "target": "PPARG",
+      "ligand": "A1IQ8",
+      "seed": 1729,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PPARG/A1IQ8/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PPARG/A1IQ8/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1729",
+        "--out",
+        "build-native-basin-restart-next/vina/PPARG/A1IQ8/primary-hotspots/1729.pdbqt",
+        "--center_x",
+        "10.164566666666667",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "49.379400000000004",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "88.89886666666669",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -10.34,
+          "rmsd": 11.59414414531222
+        },
+        {
+          "score": -9.986,
+          "rmsd": 10.878611765539361
+        },
+        {
+          "score": -9.775,
+          "rmsd": 11.209754280291747
+        },
+        {
+          "score": -9.677,
+          "rmsd": 12.029490976208626
+        },
+        {
+          "score": -9.535,
+          "rmsd": 11.892524086140147
+        },
+        {
+          "score": -9.476,
+          "rmsd": 11.19476714359423
+        },
+        {
+          "score": -9.434,
+          "rmsd": 12.70485914440844
+        },
+        {
+          "score": -9.322,
+          "rmsd": 12.484233836437149
+        },
+        {
+          "score": -9.166,
+          "rmsd": 11.246207707290184
+        }
+      ],
+      "sha256": "f8203518b6bd4763689083cbe4c77baff121e837a1480c56920c7e859de3cac6",
+      "seconds": 59.74359062500298
+    },
+    {
+      "target": "PPARG",
+      "ligand": "A1IQ8",
+      "seed": 1730,
+      "profile": "primary-hotspots",
+      "state": "primary",
+      "omitted": {},
+      "command": [
+        "build-benchmark/vina",
+        "--receptor",
+        "build-native-basin-restart-next/vina/PPARG/A1IQ8/primary-hotspots/receptor.pdbqt",
+        "--ligand",
+        "build-native-basin-restart-next/vina/PPARG/A1IQ8/primary-hotspots/ligand.pdbqt",
+        "--cpu",
+        "1",
+        "--exhaustiveness",
+        "8",
+        "--energy_range",
+        "3",
+        "--num_modes",
+        "9",
+        "--seed",
+        "1730",
+        "--out",
+        "build-native-basin-restart-next/vina/PPARG/A1IQ8/primary-hotspots/1730.pdbqt",
+        "--center_x",
+        "10.164566666666667",
+        "--size_x",
+        "22.0",
+        "--center_y",
+        "49.379400000000004",
+        "--size_y",
+        "22.0",
+        "--center_z",
+        "88.89886666666669",
+        "--size_z",
+        "22.0"
+      ],
+      "poses": [
+        {
+          "score": -10.34,
+          "rmsd": 11.584494553415222
+        },
+        {
+          "score": -9.97,
+          "rmsd": 10.847508834726693
+        },
+        {
+          "score": -9.789,
+          "rmsd": 11.142270121938704
+        },
+        {
+          "score": -9.647,
+          "rmsd": 12.063470662112314
+        },
+        {
+          "score": -9.436,
+          "rmsd": 11.866622566610136
+        },
+        {
+          "score": -9.366,
+          "rmsd": 12.100009437284118
+        },
+        {
+          "score": -9.25,
+          "rmsd": 11.210367633358231
+        },
+        {
+          "score": -9.235,
+          "rmsd": 12.820467853276968
+        },
+        {
+          "score": -9.06,
+          "rmsd": 12.617397425834877
+        }
+      ],
+      "sha256": "1aa3183fa997e5c97b3c5030fd6eba38d7be3bb16e4e6abf191967dc73720a8f",
+      "seconds": 55.011636917013675
+    }
+  ],
+  "summary": {
+    "primary": {
+      "runs": 26,
+      "first": 2,
+      "top9": 3,
+      "valid": 26
+    },
+    "ensemble": {
+      "runs": 26,
+      "first": 0,
+      "top9": 4,
+      "valid": 26
+    }
+  }
+}

@@ -1,0 +1,212 @@
+[
+  {
+    "record": "prepared-pockets/protocol.md",
+    "source_in_original_workspace": "build-native-basin-restart-next/protocol.md",
+    "source_sha256": "cd6a601b8d585ad27c5dcb400c7525da15e762e53bb768d9aa8465a77df93dff",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "prepared-pockets/vina-protocol.md",
+    "source_in_original_workspace": "build-native-basin-restart-next/vina_protocol.md",
+    "source_sha256": "50d938a0292da247513dc747747fb69d0d73a756cbbd0d5d5162cae7aa7114e8",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "prepared-pockets/policy-protocol.md",
+    "source_in_original_workspace": "build-native-basin-restart-next/policy_protocol.md",
+    "source_sha256": "fed2506f13f3c64b946ce21cc9e0d3d3357a8d678bafa88f10ca12e1df131256",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "prepared-pockets/native-policy.json",
+    "source_in_original_workspace": "build-native-basin-restart-next/selection/results.json",
+    "source_sha256": "f036f269dcb5eba8ee0962bfa9e477aeb2babc84dafe74dc5b764618a54fdc93",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "prepared-pockets/native-predictions.json",
+    "source_in_original_workspace": "build-native-basin-restart-next/selection/predictions.json",
+    "source_sha256": "72d06751caf7cda6e8d35020fda54a1c18a7f4db2e4fbc230dd34c08a48e9b72",
+    "removed_absolute_workspace_prefix": true
+  },
+  {
+    "record": "prepared-pockets/vina.json",
+    "source_in_original_workspace": "build-native-basin-restart-next/vina-results.json",
+    "source_sha256": "99af51dc4ac63c83a4fb753bcb2372c11d7af0d8785f20673408d7d763755a72",
+    "removed_absolute_workspace_prefix": true
+  },
+  {
+    "record": "predicted-sites/protocol.md",
+    "source_in_original_workspace": "build-dated-human-pose-next/protocol.md",
+    "source_sha256": "b3eb505104e3f30fc6c04d331b56a30248891fb135eab5d91ee834dd1487fcb7",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "predicted-sites/native-protocol.md",
+    "source_in_original_workspace": "build-dated-human-pose-next/sites.md",
+    "source_sha256": "1cd70b2a3690f71adda0f8f02f6edd45ed0366cc9420d9df551b08c8fd317d89",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "predicted-sites/vina-protocol.md",
+    "source_in_original_workspace": "build-dated-human-pose-next/sites-vina.md",
+    "source_sha256": "7e2ae171b06ee88d415cd6539fae28c68ae0f5c801f95f9d8718e386d9f0fd65",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "predicted-sites/native.json",
+    "source_in_original_workspace": "build-dated-human-pose-next/sites-physical-results.json",
+    "source_sha256": "78f72fa54cf6dfcf7982a76248d007941c02fa35ee301f9dfd147c9a4b2e7538",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "predicted-sites/vina.json",
+    "source_in_original_workspace": "build-dated-human-pose-next/sites-vina-physical-results.json",
+    "source_sha256": "45a732f9cbabb372d481874359f7117bbb36ceabbe46dbacdb65f5fd17f02537",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "activity-ranking/protocol.md",
+    "source_in_original_workspace": "build-multitarget-affinity-next/protocol.md",
+    "source_sha256": "b846622517770bad4fdefdbffb28ee5b8065a9211c4dc86e9dfa867565508db0",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "activity-ranking/results.json",
+    "source_in_original_workspace": "build-multitarget-affinity-next/combined-audit.json",
+    "source_sha256": "5b84ecbe2283825d584d7402c57272009f3bf7dc1d8bb6c5bcc27a810d6c4834",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "crystal-start/protocol.md",
+    "source_in_original_workspace": "build-pocket-continuation-next/reference-probe.md",
+    "source_sha256": "2f7e4395d3ba3cb73b9617c31b5ebbf8b649612ca8a4815ee34c5dc559751b8d",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "crystal-start/results.json",
+    "source_in_original_workspace": "build-pocket-continuation-next/probe-results.json",
+    "source_sha256": "eccd28584c2d1b1df674ca31fd543f84eb2f1527a3381801cd3495cd0c0bbc74",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "pose-reranking/protocol.md",
+    "source_in_original_workspace": "build-gnina-human-multisite-next/protocol.md",
+    "source_sha256": "44fe5ba190452074c7cc80bfb273996d4366ee5801527ea0b83d39c93e8c75e5",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "pose-reranking/summary.tsv",
+    "source_in_original_workspace": "build-gnina-human-multisite-next/summary.tsv",
+    "source_sha256": "5f915509a03386821fb51f50a565f6a6dac652983bcf4fdf7c318370a2dc2aed",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "pose-reranking/by-case.tsv",
+    "source_in_original_workspace": "build-gnina-human-multisite-next/by_case.tsv",
+    "source_sha256": "c2642a5d92d56af9f46d9730375c46f8446278fcb562c516c7feb44be52499ca",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "pose-reranking/paired.tsv",
+    "source_in_original_workspace": "build-gnina-human-multisite-next/paired.tsv",
+    "source_sha256": "9f6bb610bd5d9410d707fc8cbaa4025bb154dfc40b48ab3c939af8315af5df7b",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "proposal-replay/protocol.md",
+    "source_in_original_workspace": "build-start-concentration-next/protocol.md",
+    "source_sha256": "ed206290840d271894115e060a050b2f7bf1769a49b24320f6cd9731eb628edc",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "proposal-replay/results.json",
+    "source_in_original_workspace": "build-start-concentration-next/report.json",
+    "source_sha256": "3b5f919821105cacf48e79caaa98adffa437c483595669973849a35220bbfc13",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "proposal-replay/stages.tsv",
+    "source_in_original_workspace": "build-start-concentration-next/stages.tsv",
+    "source_sha256": "ff099a47f2ee03c4fc852afafbaf480d93960e58a12fa702b66057340519432f",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "proposal-replay/verification.log",
+    "source_in_original_workspace": "build-start-concentration-next/verification.log",
+    "source_sha256": "0dab0626a4617cbd916386362b21d2231b71b61cd9a275f574d08bf946251a62",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "start-allocation/README.md",
+    "source_in_original_workspace": "build-native-placement-allocation-next/README.md",
+    "source_sha256": "4a3691dc86ef5ce34775ff7af9fe096926f0431538ea8eba2b24294e47bdb82f",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "start-allocation/protocol.md",
+    "source_in_original_workspace": "build-native-placement-allocation-next/protocol.md",
+    "source_sha256": "04a6ffe07a9d4bc520036e66d20e1566b2efdc01b216186147a459a96a0521be",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "start-allocation/results.json",
+    "source_in_original_workspace": "build-native-placement-allocation-next/results.json",
+    "source_sha256": "12a021481cbd2d63eeb01a73175b50f0ad049d5326a05de1c1ef4c382fee0b49",
+    "removed_absolute_workspace_prefix": true
+  },
+  {
+    "record": "start-allocation/physical-results.json",
+    "source_in_original_workspace": "build-native-placement-allocation-next/physical-results.json",
+    "source_sha256": "3be4bbaad4eb0fee0e1217621a87ad12676ffdd11a6412065f33304a2e96d418",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "start-allocation/independent-audit.json",
+    "source_in_original_workspace": "build-native-placement-allocation-next/independent-audit.json",
+    "source_sha256": "cc0475a3089c2e1acc6e5e09d226e799566863dac1c3de8e937f22b6751222e7",
+    "removed_absolute_workspace_prefix": true
+  },
+  {
+    "record": "single-auxiliary-assay/protocol.md",
+    "source_in_original_workspace": "build-single-counterprofile-next/protocol.md",
+    "source_sha256": "9d73f2ce0efb4d9e7fdad953ce59bb24525b2c2b8b325c6c11e49937b13033f6",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "single-auxiliary-assay/results.json",
+    "source_in_original_workspace": "build-single-counterprofile-next/summary.json",
+    "source_sha256": "3f0fa51618e13838991397218473e6434bc684eb762d16445bf75a98b9c555f0",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "single-auxiliary-assay/audit.json",
+    "source_in_original_workspace": "build-single-counterprofile-next/audit.json",
+    "source_sha256": "64270e70503c104265dfdc6af672e65a3b2144e916c2affef1598f0057cddc8f",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "single-auxiliary-assay/intervals.tsv",
+    "source_in_original_workspace": "build-single-counterprofile-next/intervals.tsv",
+    "source_sha256": "277fc2c57e168f6cc3f15a95bdbe09978aca4f02d29076a1b8aac009473f36a5",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "single-auxiliary-assay/shortlists.tsv",
+    "source_in_original_workspace": "build-single-counterprofile-next/shortlists.tsv",
+    "source_sha256": "c795cce54c6db0bc0a14342ae4583c2d2a1d99a5127e0f05a0ebe8d930ee8134",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "runtime/astex-vina.json",
+    "source_in_original_workspace": "build-benchmark/astex-v0.2.1/comparison.json",
+    "source_sha256": "a6631c2938adb581ed257b98c018c5d429c7a5dfd83db1c16d89b147dd45a46e",
+    "removed_absolute_workspace_prefix": false
+  },
+  {
+    "record": "runtime/posebusters-vina.json",
+    "source_in_original_workspace": "build-benchmark/posebusters-v2-subpanel/comparison.json",
+    "source_sha256": "80109d3897127c48bea1d4e556848b1e2bf7429febd07846f927b795ef980d53",
+    "removed_absolute_workspace_prefix": false
+  }
+]

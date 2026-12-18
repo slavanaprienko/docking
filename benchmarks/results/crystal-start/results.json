@@ -1,0 +1,1767 @@
+{
+  "predictions": "a4b6b254ae1436b423ce74777070e85a849e4eb41ca4091e36e068fd70235ca9",
+  "summary": {
+    "dated": {
+      "all": {
+        "n": 24,
+        "geometry": {
+          "1": 23,
+          "36": 23
+        },
+        "valid": {
+          "1": 15,
+          "36": 23
+        },
+        "long_valid": [
+          "dated-13SF",
+          "dated-29MO",
+          "dated-7H63",
+          "dated-9CYZ",
+          "dated-9D6X",
+          "dated-9F0I",
+          "dated-9GEU",
+          "dated-9GJS",
+          "dated-9HFC",
+          "dated-9I5J",
+          "dated-9IEN",
+          "dated-9IXT",
+          "dated-9OJS",
+          "dated-9OU4",
+          "dated-9Q51",
+          "dated-9QAD",
+          "dated-9R9K",
+          "dated-9RIS",
+          "dated-9XSQ",
+          "dated-9Y1Z",
+          "dated-9Y8Q",
+          "dated-9Z2A",
+          "dated-9ZU3"
+        ]
+      },
+      "missed": {
+        "n": 11,
+        "geometry": {
+          "1": 10,
+          "36": 10
+        },
+        "valid": {
+          "1": 8,
+          "36": 10
+        },
+        "long_valid": [
+          "dated-13SF",
+          "dated-9CYZ",
+          "dated-9GJS",
+          "dated-9HFC",
+          "dated-9IEN",
+          "dated-9IXT",
+          "dated-9Q51",
+          "dated-9XSQ",
+          "dated-9Y8Q",
+          "dated-9Z2A"
+        ]
+      },
+      "no_near_native_raw": {
+        "n": 10,
+        "geometry": {
+          "1": 9,
+          "36": 9
+        },
+        "valid": {
+          "1": 8,
+          "36": 9
+        },
+        "long_valid": [
+          "dated-13SF",
+          "dated-9CYZ",
+          "dated-9GJS",
+          "dated-9HFC",
+          "dated-9IEN",
+          "dated-9Q51",
+          "dated-9XSQ",
+          "dated-9Y8Q",
+          "dated-9Z2A"
+        ]
+      }
+    },
+    "local": {
+      "all": {
+        "n": 15,
+        "geometry": {
+          "1": 15,
+          "36": 15
+        },
+        "valid": {
+          "1": 12,
+          "36": 15
+        },
+        "long_valid": [
+          "local-3UO9",
+          "local-5HL1",
+          "local-5I96",
+          "local-5J89",
+          "local-5J8O",
+          "local-5N2D",
+          "local-5NIU",
+          "local-7FB7",
+          "local-7KCC",
+          "local-7KCE",
+          "local-7PJQ",
+          "local-7WPW",
+          "local-8DYI",
+          "local-8USR",
+          "local-9YIC"
+        ]
+      },
+      "missed": {
+        "n": 7,
+        "geometry": {
+          "1": 7,
+          "36": 7
+        },
+        "valid": {
+          "1": 4,
+          "36": 7
+        },
+        "long_valid": [
+          "local-3UO9",
+          "local-5HL1",
+          "local-5NIU",
+          "local-7KCC",
+          "local-8DYI",
+          "local-8USR",
+          "local-9YIC"
+        ]
+      },
+      "no_near_native_raw": {
+        "n": 7,
+        "geometry": {
+          "1": 7,
+          "36": 7
+        },
+        "valid": {
+          "1": 4,
+          "36": 7
+        },
+        "long_valid": [
+          "local-3UO9",
+          "local-5HL1",
+          "local-5NIU",
+          "local-7KCC",
+          "local-8DYI",
+          "local-8USR",
+          "local-9YIC"
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "key": "dated-13SF",
+      "cohort": "dated",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 0.9416702278398739,
+        "36": 1.1211707508968767
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.9416702278398739,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.121170750896877,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-29MO",
+      "cohort": "dated",
+      "prior": "additional physically valid candidate",
+      "geometry": {
+        "1": 1.3922865224987662,
+        "36": 1.391282192273223
+      },
+      "passes": {
+        "1": false,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.3922865224987662,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.3912821922732233,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-7H63",
+      "cohort": "dated",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 0.5977680271922657,
+        "36": 0.7083018687913601
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.5977680271922657,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.7083018687913601,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9CYZ",
+      "cohort": "dated",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 1.3919751115129284,
+        "36": 1.4183499724277204
+      },
+      "passes": {
+        "1": false,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.3919751115129284,
+              "failed": [
+                "internal_steric_clash"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.4183499724277204,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9D6X",
+      "cohort": "dated",
+      "prior": "additional physically valid candidate",
+      "geometry": {
+        "1": 0.3412804902573586,
+        "36": 0.5081059532193751
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.3412804902573586,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.5081059532193751,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9F0I",
+      "cohort": "dated",
+      "prior": "additional physically valid candidate",
+      "geometry": {
+        "1": 0.5644434202291672,
+        "36": 1.1309318098394203
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.5644434202291672,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.1309318098394203,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9GEU",
+      "cohort": "dated",
+      "prior": "additional physically valid candidate",
+      "geometry": {
+        "1": 1.115365876135297,
+        "36": 1.4128051750496453
+      },
+      "passes": {
+        "1": false,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.115365876135297,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.4128051750496453,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9GJS",
+      "cohort": "dated",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 0.31864895638838536,
+        "36": 0.7998334916996446
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.31864895638838536,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.7998334916996446,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9GPX",
+      "cohort": "dated",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 3.1374989937391673,
+        "36": 3.4112737177803614
+      },
+      "passes": {
+        "1": false,
+        "36": false
+      },
+      "checks": {
+        "1": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        },
+        "36": {
+          "first": false,
+          "nine": false,
+          "checks": []
+        }
+      }
+    },
+    {
+      "key": "dated-9HFC",
+      "cohort": "dated",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 1.7723122377278782,
+        "36": 1.7712402626408428
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.7723122377278782,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.7712402626408428,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9I5J",
+      "cohort": "dated",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 1.5691434074965873,
+        "36": 1.9606825614540462
+      },
+      "passes": {
+        "1": false,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.5691434074965873,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.9606825614540462,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9IEN",
+      "cohort": "dated",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 0.5180885307689085,
+        "36": 1.0303582248075527
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.5180885307689085,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.0303582248075527,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9IXT",
+      "cohort": "dated",
+      "prior": "all near-native modes failed",
+      "geometry": {
+        "1": 1.5933202941387166,
+        "36": 1.3713679777090153
+      },
+      "passes": {
+        "1": false,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.5933202941387166,
+              "failed": [
+                "minimum_distance_to_protein",
+                "volume_overlap_with_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.3713679777090153,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9OJS",
+      "cohort": "dated",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 0.7214854396919596,
+        "36": 1.3900879654045282
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.7214854396919596,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.3900879654045282,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9OU4",
+      "cohort": "dated",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 0.6861426344780542,
+        "36": 0.6567923280011818
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.6861426344780542,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.6567923280011818,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9Q51",
+      "cohort": "dated",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 0.5865425297452859,
+        "36": 1.3955371436117343
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.5865425297452859,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.3955371436117345,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9QAD",
+      "cohort": "dated",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 1.2178458571667359,
+        "36": 1.3427124065927822
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.2178458571667359,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.3427124065927822,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9R9K",
+      "cohort": "dated",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 0.9237537744778465,
+        "36": 0.9729186213620863
+      },
+      "passes": {
+        "1": false,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.9237537744778465,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.9729186213620863,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9RIS",
+      "cohort": "dated",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 0.567775469991725,
+        "36": 0.8448423256058701
+      },
+      "passes": {
+        "1": false,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.567775469991725,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.8448423256058701,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9XSQ",
+      "cohort": "dated",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 0.7258899641130189,
+        "36": 0.9929015420765868
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.7258899641130189,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.9929015420765868,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9Y1Z",
+      "cohort": "dated",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 0.4834644209904551,
+        "36": 1.1229898578834496
+      },
+      "passes": {
+        "1": false,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.4834644209904551,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.1229898578834496,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9Y8Q",
+      "cohort": "dated",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 0.6631167067611209,
+        "36": 0.9487642545513005
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.6631167067611209,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.9487642545513005,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9Z2A",
+      "cohort": "dated",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 0.27737270047867596,
+        "36": 1.060462033645791
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.27737270047867596,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.060462033645791,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "dated-9ZU3",
+      "cohort": "dated",
+      "prior": "additional physically valid candidate",
+      "geometry": {
+        "1": 0.46385647072298014,
+        "36": 0.7384488598335527
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.46385647072298014,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.7384488598335527,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-3UO9",
+      "cohort": "local",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 1.1961989139412752,
+        "36": 1.5757012503281558
+      },
+      "passes": {
+        "1": false,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.1961989139412752,
+              "failed": [
+                "minimum_distance_to_protein",
+                "volume_overlap_with_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.5757012503281558,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-5HL1",
+      "cohort": "local",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 1.1299938330583938,
+        "36": 1.0818641515920566
+      },
+      "passes": {
+        "1": false,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 1.1299938330583938,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.0818641515920566,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-5I96",
+      "cohort": "local",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 0.7351674789605511,
+        "36": 1.0530378710563013
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.7351674789605511,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.0530378710563013,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-5J89",
+      "cohort": "local",
+      "prior": "additional physically valid candidate",
+      "geometry": {
+        "1": 0.9969100629186091,
+        "36": 1.2938989421823637
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.9969100629186091,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.2938989421823637,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-5J8O",
+      "cohort": "local",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 0.5429603827053135,
+        "36": 0.8648747945873437
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.5429603827053135,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.8648747945873438,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-5N2D",
+      "cohort": "local",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 0.7264766168628449,
+        "36": 0.9586927840775815
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.7264766168628449,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.9586927840775815,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-5NIU",
+      "cohort": "local",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 0.5622656984752114,
+        "36": 0.7837816045534381
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.5622656984752114,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.7837816045534381,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-7FB7",
+      "cohort": "local",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 0.34025445318336695,
+        "36": 0.5584770282951077
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.34025445318336695,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.5584770282951077,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-7KCC",
+      "cohort": "local",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 0.5300204818301454,
+        "36": 1.0092138317723058
+      },
+      "passes": {
+        "1": false,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": false,
+          "nine": false,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.5300204818301454,
+              "failed": [
+                "minimum_distance_to_protein"
+              ],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.0092138317723058,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-7KCE",
+      "cohort": "local",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 0.7704973678876126,
+        "36": 0.7051834809096322
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.7704973678876126,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.7051834809096322,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-7PJQ",
+      "cohort": "local",
+      "prior": "baseline physically valid candidate",
+      "geometry": {
+        "1": 0.7594775153419616,
+        "36": 0.5578705513916284
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.7594775153419616,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.5578705513916284,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-7WPW",
+      "cohort": "local",
+      "prior": "additional physically valid candidate",
+      "geometry": {
+        "1": 0.5849292134146508,
+        "36": 1.3991054938571204
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.5849292134146508,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.3991054938571204,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-8DYI",
+      "cohort": "local",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 0.5444059819484439,
+        "36": 1.4909123278612828
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.5444059819484439,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 1.4909123278612828,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-8USR",
+      "cohort": "local",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 0.31606642008612795,
+        "36": 0.40790181078219534
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.31606642008612795,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.40790181078219534,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "local-9YIC",
+      "cohort": "local",
+      "prior": "no near-native raw mode",
+      "geometry": {
+        "1": 0.49006890635192635,
+        "36": 0.663127928630464
+      },
+      "passes": {
+        "1": true,
+        "36": true
+      },
+      "checks": {
+        "1": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 1,
+              "rmsd_A": 0.49006890635192635,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "36": {
+          "first": true,
+          "nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 36,
+              "rmsd_A": 0.663127928630464,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

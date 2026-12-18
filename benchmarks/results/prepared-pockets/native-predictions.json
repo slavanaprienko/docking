@@ -1,0 +1,2481 @@
+{
+  "registration": "858c4ffb772344ebfc72d4f4457de25e143110892cbd067826ce3c963442acda",
+  "targets": {
+    "ABL1": [
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "6CI",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ABL1/primary-hotspots/box/6CI-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ABL1/primary-hotspots/box/6CI-1729.pool.cif",
+        "ranked_hash": "1096051fd674f3e9096b3ffb25c2dd73381d8094aa9c1666d00852c057f4b9b4",
+        "raw_hash": "310908fb8c7c8888a384c2f0050c4c0f0d7db906f62824c6e088d0175f8f8231"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "6CI",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ABL1/primary-hotspots/box/6CI-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ABL1/primary-hotspots/box/6CI-1730.pool.cif",
+        "ranked_hash": "2908203a38c9201d49b68240b2e000ef0e86023ddb67aa75a5f5107c98024003",
+        "raw_hash": "25c7875adfb2df4e24bc8536e1d15a322523870ebfceadda9f8a0cab6b0b5a4c"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "6CI",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ABL1/primary-hotspots/basin/6CI-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ABL1/primary-hotspots/basin/6CI-1729.pool.cif",
+        "ranked_hash": "f5304c4b7f1262a7a4c8a7dc256374c5be8e6d4f9f701d94df07e589abe1960c",
+        "raw_hash": "17d14a175e776ac29fff4412a7b5eaff8c65a9e7479481ceb71239965c8db7d7"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "6CI",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ABL1/primary-hotspots/basin/6CI-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ABL1/primary-hotspots/basin/6CI-1730.pool.cif",
+        "ranked_hash": "adc9e0b64035e7dd925157fbf11285bc41086ee284dd60915948bc0e03c46591",
+        "raw_hash": "40219bf936cce07419a9943a599edee8f5153e0bac26d56bfde670e2704d255c"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "6CI",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ABL1/primary-hotspots/mixed/6CI-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ABL1/primary-hotspots/mixed/6CI-1729.pool.cif",
+        "ranked_hash": "f31919d8dab518ab6639ee86e5f0e4cac006d478009ba8838146b712942bb87e",
+        "raw_hash": "b0c15d3136a930f07637a8b17eb5fd149ed2294fbb7daad057c832235b118976"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "6CI",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ABL1/primary-hotspots/mixed/6CI-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ABL1/primary-hotspots/mixed/6CI-1730.pool.cif",
+        "ranked_hash": "3b6d451348aeb1f4fb6d8278c8da75f63b3c3e16de992461ff050cd9cdf1fa47",
+        "raw_hash": "ce24fe1e0195308481a13ec218cf23c4c61db50d16b3fb925a3ea3447ac4299b"
+      }
+    ],
+    "FABP4": [
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "LE5",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/LE5-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/LE5-1729.pool.cif",
+        "ranked_hash": "2db80d0937d9cabda803b316e3bc3ac1f84e63254f0458ebbd90b905c914b2f7",
+        "raw_hash": "00eacdd2bc3e7046f697fcb128c40a11d96cafd8200c8cc4e5f5a9fa0261701a"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "LE5",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/LE5-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/LE5-1730.pool.cif",
+        "ranked_hash": "8939eff887d18a33c487b03e7f34a9c10fc7f0d8992eafade60a15675b33147e",
+        "raw_hash": "e27f6c8086e9c6b13f8288157be8ca3cdbd88a7a3ac668cd91fcd5ad7e770e42"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "L8T",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/L8T-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/L8T-1729.pool.cif",
+        "ranked_hash": "354a41e2abfd959d150f03b7163d8e95debb2e9e555228fdec63586e3201c1cb",
+        "raw_hash": "86174b8e78202b8d16eac7735f000fa5dbb451cebdeab414956f6d62fa610077"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "L8T",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/L8T-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/L8T-1730.pool.cif",
+        "ranked_hash": "0c5e37ab4e7b34881dfc040590c4cb358555b2e0974b418517852f5bcd423c3f",
+        "raw_hash": "9758b4a09e3bc22dc7e3255f489255e6578be4cd2e4443f8eb5a3bf05f597d20"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "U8H",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/U8H-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/U8H-1729.pool.cif",
+        "ranked_hash": "54f76840954c7a8e1b7f5f603566085e05769a101bff27c000d0b88efd8a8916",
+        "raw_hash": "3768ec133f4087dc99390f94bef7415184291161c59d067772a32acfe334526c"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "U8H",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/U8H-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/U8H-1730.pool.cif",
+        "ranked_hash": "eb511ffaa46cecbeaf5b03d5bbd6adfa012006d32506a0d64fe50e18672def26",
+        "raw_hash": "7e5988f69a17d4a6ef5513d6eb9e3a3891e57ceea1c5bcb9f1b66608bb51c537"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "VS5",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/VS5-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/VS5-1729.pool.cif",
+        "ranked_hash": "2b4c61f5fad6476c39d66ffc38cf4e767de6c0d8cbd4fe15dfc1cd035be592c6",
+        "raw_hash": "c1c46a1b8c4949533f0806968c4c6968e0716cb67ce29a1a8f43e4c7a44cd316"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "VS5",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/VS5-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/box/VS5-1730.pool.cif",
+        "ranked_hash": "13e9b557d6f06a7bfb030ec8797f91178e6939107688923c50dd4f4fda1763de",
+        "raw_hash": "3199c4d45f61bc523fbc2124ec6804a19c19228be4915536668469340c619be0"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "LE5",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/LE5-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/LE5-1729.pool.cif",
+        "ranked_hash": "5324efbdaa56194ad7f056c0e20ebb0ad4b91ac42d7dcc5b71ce18a19d48c6fc",
+        "raw_hash": "c15b9463076455ee15d30b4b655154bca020bf52d8df536ffac95e0d179edeae"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "LE5",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/LE5-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/LE5-1730.pool.cif",
+        "ranked_hash": "3582bded5b729a332b19933bf59d3524a38d7851bede68fb186a0a4a5fd171c1",
+        "raw_hash": "1cfe97515c4b415360b11c5cca36e5fe33ecc78e9147ebbfb47b1355ca3f335c"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "L8T",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/L8T-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/L8T-1729.pool.cif",
+        "ranked_hash": "2c2fe68a57eeeee5d9672f09c0eb622405e0ae3f91191d9ac15e204f5c51e3df",
+        "raw_hash": "6dda511708fa8dcfd9b28e06796beb0054684b4b9ff30b666029a318ea17d53e"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "L8T",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/L8T-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/L8T-1730.pool.cif",
+        "ranked_hash": "751042db2acdfb78c2bc9a0c56aa8a47adf74d73dd71433a3743d183f0f97570",
+        "raw_hash": "68931bb3b79deb4c9f9ae6f6ffc1a69b2d76bf580d84689f1965f6c47cf061c6"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "U8H",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/U8H-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/U8H-1729.pool.cif",
+        "ranked_hash": "d48fbbac874d54b94ec980192d6672cb0fc87c0fbc826371bd27d80b8b375be1",
+        "raw_hash": "ffd233173ebc72bed96328083574a6343d2c38e77eb99a512fa30176a030ebdf"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "U8H",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/U8H-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/U8H-1730.pool.cif",
+        "ranked_hash": "2c09202e292a36854fb328963719126d800c668732f0f5bf9de709f05f38a953",
+        "raw_hash": "ca31772dd81f226b08c3a058344f7074c150ff1cac54745fa9cb005f4d3b5a8d"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "VS5",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/VS5-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/VS5-1729.pool.cif",
+        "ranked_hash": "0b70221e83dcbaa64297c1012256fff50a05f56a6e6c293a6941b4abbc419298",
+        "raw_hash": "e0914b2ae0939ecd7638532bf6ee92ed77100c8a9753febc2f7008476c1fb32d"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "VS5",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/VS5-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/basin/VS5-1730.pool.cif",
+        "ranked_hash": "187ef26e4b1e0de51c5ca90f74c4bef7a6d9bc0ddececfeaea373a346eebbc10",
+        "raw_hash": "0b2f500f5022986fb2f397370baf7e6832ab5e9794381dff0e8577185098e5a4"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "LE5",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/LE5-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/LE5-1729.pool.cif",
+        "ranked_hash": "fc3c573eada996a1b878234540f4ce1d6e45ece9b95e035a812332ed894c5170",
+        "raw_hash": "d62476643d16a08e5b9d3fbda76ca7545028892dd9420a601b84e753db4e2f2c"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "LE5",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/LE5-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/LE5-1730.pool.cif",
+        "ranked_hash": "c3f518a8a4548e97cf023ee8b586b3ff503bf75ca4242e9ad5db9e3c1a4a8f6c",
+        "raw_hash": "2923b50899d88b9a96df6467e516f99b905fa01b4702577c06b3395f34560f39"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "L8T",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/L8T-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/L8T-1729.pool.cif",
+        "ranked_hash": "fb8479af12df2e515c5e7c8018cbdc41827f2c8097aeb919a32c237e1a23295e",
+        "raw_hash": "28a59342ba8bc6cf0a16d02aa4de9ae1080862062e777230581cc7fb627a33b8"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "L8T",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/L8T-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/L8T-1730.pool.cif",
+        "ranked_hash": "ab0aacedadfb74f37af46a28ac1600c27e22d87c6bf6d50db8852f1232762efc",
+        "raw_hash": "1d7736e61273777a1d5942cdc4d19a96cbae0d24d9c03d8c59282bbd1e2a75ce"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "U8H",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/U8H-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/U8H-1729.pool.cif",
+        "ranked_hash": "733722a72472d76decd0201ce804b342870e3b861143cd0635ea0818a5e26125",
+        "raw_hash": "633f572df3f3cb15eaef5145b6fafacb9eeb5724ae881f9af752328ef245630e"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "U8H",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/U8H-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/U8H-1730.pool.cif",
+        "ranked_hash": "c70217a12227640d23f7fbfe47701695a787eb602eccbbb0c5a17946f825eb73",
+        "raw_hash": "29457af15f396c123bffb4c4a8bf6a7d2b34ab3796845c173a9f6c6f54876968"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "VS5",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/VS5-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/VS5-1729.pool.cif",
+        "ranked_hash": "7396ecb5751087d29b7cfc4e2252b585159fe46ca935c5ac2689708815c23648",
+        "raw_hash": "713cd508655c706c32578dc87fed32ed9ad1bb68a216dc91d1fc18c527cb9759"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "VS5",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/VS5-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/primary-hotspots/mixed/VS5-1730.pool.cif",
+        "ranked_hash": "13b7f737474f107c449997d46d2ada72485f2c2490255cb80ad922da7aee6f9f",
+        "raw_hash": "4dec6dc86beec4bc76b2f056cea88d9959ed1591f5b80702a71f1ad40bd38525"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "LE5",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/LE5-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/LE5-1729.pool.cif",
+        "ranked_hash": "c29a87f82b5d3c57aedc57273742fa2bae1f9dd9ef281e82696470696434684b",
+        "raw_hash": "c7f4dcc3d2cf6e05169214fa6c77495ac3227279e7f9aaab7d3a8bef3b550743"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "LE5",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/LE5-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/LE5-1730.pool.cif",
+        "ranked_hash": "5437cb10f68b60cd5d3de57fb77e34568ec1c48b956d76837d0010eab83bc838",
+        "raw_hash": "0b38c4b5074e929d22f024613d8711950dd05b38958492a9954335df6ce566f3"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "L8T",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/L8T-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/L8T-1729.pool.cif",
+        "ranked_hash": "3f81d182714e2afb75b20abd9efdc3b51d361bf39f806bd39108092857f89d28",
+        "raw_hash": "3854d429a122dd7b6818378ecd090b8b0d21b69b26bc4d5e5579e49d47022706"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "L8T",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/L8T-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/L8T-1730.pool.cif",
+        "ranked_hash": "25bf06543e2f53152f079c5aadfd7b4da5f699c45345f0ca4512c1dcb9ed7618",
+        "raw_hash": "57304d0e11b0641c5198c4fe928ef262c139c0b50bacd61d43b7e6e0efa04cc4"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "U8H",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/U8H-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/U8H-1729.pool.cif",
+        "ranked_hash": "74c183bec4ca90c8b0ddef11f60cc69f0248e7864ba9dfa8f1ba6de62ff31cc6",
+        "raw_hash": "6283401b6b654f2a4f927ebec89b75cf81b3acdc0360482264d526e98e774961"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "U8H",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/U8H-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/U8H-1730.pool.cif",
+        "ranked_hash": "d005a2ff6a6e5546ad1de4dd6969c6f002f906827b36023c19dc86fb2f569105",
+        "raw_hash": "70f84abc232d719c06b5ea6f09f6de712965d79a0ee5749f2a7c81a020f87091"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "VS5",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/VS5-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/VS5-1729.pool.cif",
+        "ranked_hash": "80776ed9a4a11afabe04fd7d6ed6ed8d2fbc59c9c88f4f0dc046eac2bf55f6f3",
+        "raw_hash": "6aa8197e4b3cd67a99d24dfeccb022b2593b1e0d87aba0382a4b5549342c3759"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "VS5",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/VS5-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/box/VS5-1730.pool.cif",
+        "ranked_hash": "ae9d516e217dbc04ffcbdb9cfe2ee79dc2b11a418041cf20c2ae91a346da25d1",
+        "raw_hash": "8c5f1976a7d3c6b1f1553dbb0304e66b85ea92c16de46e8edb193975bbd05c9a"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "LE5",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/LE5-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/LE5-1729.pool.cif",
+        "ranked_hash": "3915b41a66448c1bb1c80016a4188ab6fd0da4437d78d39394d6896a120c3164",
+        "raw_hash": "7d78336ad824204ea511e3c6e259e1f69e2a2c54dd18c7cd61914a1c9baa0859"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "LE5",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/LE5-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/LE5-1730.pool.cif",
+        "ranked_hash": "96efa1e2aadd15296fa98f44be48ad0aa25f8034cd103f1bd46c21a6d09a5f29",
+        "raw_hash": "65844d8816db9e9ee531e39ec57735b3af2ced52d9512f71116d87923b840252"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "L8T",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/L8T-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/L8T-1729.pool.cif",
+        "ranked_hash": "b46c3f5dd126b2ae4f31b764fa31f19f2289b79f4bbe54474ea1e0b2d141cf49",
+        "raw_hash": "31572bc7073944795736fd87c05ff5f400e89fa86c08caf1cd47a5080ca3af6a"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "L8T",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/L8T-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/L8T-1730.pool.cif",
+        "ranked_hash": "5ca401a7c5d8e17dac41471e71f0dc6206b39012879433e1454520caf113fb47",
+        "raw_hash": "d5cd4ced3034aea412daf752fcd10ef10420f2e77cc419153b904f16453ba0f9"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "U8H",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/U8H-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/U8H-1729.pool.cif",
+        "ranked_hash": "403d274a4fd3b66c099f7dc72907181b0b0c5dd0611fa95632bedfed529b1b3b",
+        "raw_hash": "b56a4a3e5205dfbfe8ab89285f363e4595493a71f85a503b7fc28c6ac635d6e3"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "U8H",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/U8H-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/U8H-1730.pool.cif",
+        "ranked_hash": "ca6d9bdd4b46cc27f6f2256620ab45c22ec3f9dbdb0f7a9ca10b4699485b5303",
+        "raw_hash": "daaf16f6269f6717e81e8d7a0cd46f2ae3d07a22373af78b35372a03866e4bbf"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "VS5",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/VS5-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/VS5-1729.pool.cif",
+        "ranked_hash": "1c62db09a2b5a07ff2323532131c1bc3166e06ac238101411a1000e323355c1b",
+        "raw_hash": "3f25772528ec57911430a000c175a8ce8e6b980041d79ee66a86f3995c09cc73"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "VS5",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/VS5-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/basin/VS5-1730.pool.cif",
+        "ranked_hash": "ac128c3b21e03d9bede71c8116691094bb77c8f347791d68ec9b3d477ed7ad88",
+        "raw_hash": "9e4da7bf28eb477316302897415916a74b757ff141d5ce27b59d4a3c52968664"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "LE5",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/LE5-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/LE5-1729.pool.cif",
+        "ranked_hash": "8a5b667f8cacdd6f6999747f9faf5cbaa999442aaef2c2e6cf0c6b13d50946f8",
+        "raw_hash": "a4497ee92cdf574da8ce91ec66a01d23e18f4ecd28b4c6fccba87c91458eae75"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "LE5",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/LE5-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/LE5-1730.pool.cif",
+        "ranked_hash": "1650a1e74b2b03462e673a9ea9e9ef6aeeca61e027b3548e598113b7065dd7ab",
+        "raw_hash": "39672b9df4fd2895183aec1589c3ee69d8bf678ee213746028b7183e453d2204"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "L8T",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/L8T-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/L8T-1729.pool.cif",
+        "ranked_hash": "ac95d16c0842513267a631c0e6ca301cf69ff5f56b794ed87b7ee6b71467959d",
+        "raw_hash": "592ae9d00c37b06502220693774d3e315d85b6a2abdf4cd67c4fb9d88eecb69c"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "L8T",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/L8T-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/L8T-1730.pool.cif",
+        "ranked_hash": "9bdda140f197337c8b06244924dab230d3c4de3daa119f2e51f3eebb907cfff9",
+        "raw_hash": "4996d0bebe35a9ad314833f3cf19dc9695eda5368083e97b4f49b6a72bd5744d"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "U8H",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/U8H-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/U8H-1729.pool.cif",
+        "ranked_hash": "b08d945d25bbec555ac2cffb0f97d40a8c5f86fadd6ca7ccb0026895965d337e",
+        "raw_hash": "7574f52b7542e4d8c0a6f82d35e7816b18e88e4a1e068c0f80b9d7f99bd1299f"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "U8H",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/U8H-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/U8H-1730.pool.cif",
+        "ranked_hash": "0419db15d640d66d85b194a39e087af4f999410d7a05878b589992990e70640c",
+        "raw_hash": "d22c1694532414a11599a66c1e89699811126a9eaf40c3f8c65f0d7765b535c5"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "VS5",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/VS5-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/VS5-1729.pool.cif",
+        "ranked_hash": "283ecd4a9e76021ea4e3346899a0b1f90e5a72a3559702087dc49fe3b050273e",
+        "raw_hash": "1016bde919fb284f4bb497662971b3f956f45f24f97487bd02ef7a4b9c436979"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-9OB7-prior",
+        "ligand": "VS5",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/VS5-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/FABP4/state-1-9OB7-prior/mixed/VS5-1730.pool.cif",
+        "ranked_hash": "41d7d2653ebe2185aa95544f4404abf75257ad7fe0469adf7efadd7f96dc00d3",
+        "raw_hash": "d8d0b3be0e00a40f90085e7fdff708cb571e66d736dcd17964b43faae0a215c6"
+      }
+    ],
+    "HDAC8": [
+      {
+        "arm": "box",
+        "profile": "state-1-5VI6-hotspots",
+        "ligand": "GOK",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/box/GOK-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/box/GOK-1729.pool.cif",
+        "ranked_hash": "ccc38b4c0efe5c4e685a9d61af4d067c39f64788756063e420b2a1f55e54884d",
+        "raw_hash": "1cebf6828ed6c3c07fc03408c875a63808e6b32519a28100a0c47e251a8f3f1d"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-5VI6-hotspots",
+        "ligand": "GOK",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/box/GOK-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/box/GOK-1730.pool.cif",
+        "ranked_hash": "ad1a7fa1247b785dfd03968751e11f21f483e36f61b8846827360890b49fee09",
+        "raw_hash": "3b64b28d9caf1c175572d5d7c1ed4a65b8355a53b5361da0bf76eab3a4d9e1ce"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-5VI6-hotspots",
+        "ligand": "L7G",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/box/L7G-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/box/L7G-1729.pool.cif",
+        "ranked_hash": "eee7bc41135df467af5984c1b1ea666d6dcb8f7bc8b4b257b083d8e943db722c",
+        "raw_hash": "7557fb383b91f127a96101c1deb3a00a4db80d74a154f9724226449d8885005a"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-5VI6-hotspots",
+        "ligand": "L7G",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/box/L7G-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/box/L7G-1730.pool.cif",
+        "ranked_hash": "e5655721146064b3c2f352ecd711678b4856616add363654271c73ac96f48889",
+        "raw_hash": "b7e401decaa5c69f3f58480c15c60a4e5b11efc184fb739cbea96249fd388b74"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-5VI6-hotspots",
+        "ligand": "GOK",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/basin/GOK-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/basin/GOK-1729.pool.cif",
+        "ranked_hash": "50e9ec70dd9d1e88699872e6c97bf1db5c3a07796f61f39f43168f29856a3d20",
+        "raw_hash": "cc10e60601917b7506bbaeacd515c5641573bd23e51a5607ff97dcbc055c60fe"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-5VI6-hotspots",
+        "ligand": "GOK",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/basin/GOK-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/basin/GOK-1730.pool.cif",
+        "ranked_hash": "3026eab7d72bf237e00d359e8386cca79111700bfbe4e62e9e23336e68af50e9",
+        "raw_hash": "ef776d60fe25c477d65fa8c5ea0c4afeca9544f15956eb6caf78b4281e3c62cb"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-5VI6-hotspots",
+        "ligand": "L7G",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/basin/L7G-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/basin/L7G-1729.pool.cif",
+        "ranked_hash": "0170810901ca41fd8b9f96def9eb48909bdd0e406e2ce7b005f6d9f6ff0c4d93",
+        "raw_hash": "045266897cd4ff92fe80aab45d6a779dd3f68d1a058dccc25f4913a6c7801ce1"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-5VI6-hotspots",
+        "ligand": "L7G",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/basin/L7G-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/basin/L7G-1730.pool.cif",
+        "ranked_hash": "3ae6fd27495f8dd9cce582c443a13d8f2bf051f904eb8637cff41a064e5cd1e1",
+        "raw_hash": "864a1447a9d30c4965c60446c9389385df1e308e4f8c7cd712eeb39b7432f8f2"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-5VI6-hotspots",
+        "ligand": "GOK",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/mixed/GOK-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/mixed/GOK-1729.pool.cif",
+        "ranked_hash": "3ca90e85ad5474c85451f441744bc37238b9ff484f781b14f448d70b62f6fe47",
+        "raw_hash": "23a60448de0eace5b6d2dc2887cc2c2af62030e3e4873904e85cc0036393c559"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-5VI6-hotspots",
+        "ligand": "GOK",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/mixed/GOK-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/mixed/GOK-1730.pool.cif",
+        "ranked_hash": "3b9f4f8c2aed2b87519fdd441b453c4923e40619b2137816c1d767a6904f02f0",
+        "raw_hash": "ae4c9d57f1231f897477d561441c037973c5700a610ab1c4795f6e807369ffe8"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-5VI6-hotspots",
+        "ligand": "L7G",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/mixed/L7G-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/mixed/L7G-1729.pool.cif",
+        "ranked_hash": "7c43800e2f3e9810b454db0795cc0b781c06829dec0977d6642b21936458ac4e",
+        "raw_hash": "457bfb54e8418529f002c37a9c4b204597e679dff775a0c120ee19cedbb3e30d"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-5VI6-hotspots",
+        "ligand": "L7G",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/mixed/L7G-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HDAC8/state-1-5VI6-hotspots/mixed/L7G-1730.pool.cif",
+        "ranked_hash": "d642b29b6394bb63a908f080d1d8d2defd361bbc33c877aeddb8eeba0cd6570a",
+        "raw_hash": "bfbb8f542e741fc2e902f335722cc6fb0976741eca1e6cb4c87e3813aaf098bf"
+      }
+    ],
+    "HSP90AA1": [
+      {
+        "arm": "box",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "KFY",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/box/KFY-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/box/KFY-1729.pool.cif",
+        "ranked_hash": "e311072edabfa89efe39592dfa98374b1ce76c4e3a6588721c33ef99262b3442",
+        "raw_hash": "4bd845aa696ae5a0d89b93b840c3b741f44ea82b1af37eb0ca4bd96da274e349"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "KFY",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/box/KFY-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/box/KFY-1730.pool.cif",
+        "ranked_hash": "12f82c29a7e1f7da167880509d4ff2ec0a24449eda5173cac17fa90b04575823",
+        "raw_hash": "197034ea71f611f7783fed4ad94d7b0de526f7bbcfddacb8b3a37e37eefd61dd"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "72Y",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/box/72Y-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/box/72Y-1729.pool.cif",
+        "ranked_hash": "9a87b5362c7583b345c82a05098b1dc386a6bc47d88af1bcd079ca04a2659cd6",
+        "raw_hash": "507806f60450250136ff37de6469f25b848b0687691a9fb2861b26b8d07d0f25"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "72Y",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/box/72Y-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/box/72Y-1730.pool.cif",
+        "ranked_hash": "3caf8257019b0ce87bc002b8c6bbb7c5cacf3be488a2b7b11b229cda64050a9c",
+        "raw_hash": "0e8a6fac82de2b00d09f8b7e896e32ad30ed08c74a58e5fed90f0ad188ffda45"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "A1AXZ",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/box/A1AXZ-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/box/A1AXZ-1729.pool.cif",
+        "ranked_hash": "282790b2694ebfa0882ce05c3ea5f49bc4b4bf3e8036086a5510b1a75348259f",
+        "raw_hash": "7a68ec3882bea8b0638856bc190a934f66ea40cb08a6e1c59cc1dd176cd7156d"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "A1AXZ",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/box/A1AXZ-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/box/A1AXZ-1730.pool.cif",
+        "ranked_hash": "cec118034985dbcabbe08d642c576389565816b709e3b3c39261d0c7cfc7b8f2",
+        "raw_hash": "cc0aa6c12acf60834d7b079b6add7fc4678c1d2641a72af02e6b3fcfcf0e95eb"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "KFY",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/basin/KFY-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/basin/KFY-1729.pool.cif",
+        "ranked_hash": "58e4e590d9c36c3bb00cfd47ba424a8cfb14f18cfc5138fbdd1028046a2dcf87",
+        "raw_hash": "8e44680eeb1faf5a41f61809088f903d844bcebc188134bddfbb91fbc72283b3"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "KFY",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/basin/KFY-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/basin/KFY-1730.pool.cif",
+        "ranked_hash": "717a88b4c1d6d3148589e87c4ec5a2a9a81775f86cb6fe990d38ac05ca573063",
+        "raw_hash": "ce6ac404ed50126f03efddb6e9a18bd7de8c45940fa83db8433472267d222e97"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "72Y",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/basin/72Y-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/basin/72Y-1729.pool.cif",
+        "ranked_hash": "76e98eabae61efbd0393c910f189464b1aefe6e766b2b43142787c82cfd2bece",
+        "raw_hash": "811727cde8275ab5c193cde47fb3c41f48567868f71f8498d02ec7161f9a91cb"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "72Y",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/basin/72Y-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/basin/72Y-1730.pool.cif",
+        "ranked_hash": "06a982e8041b6408284e9ad4a071532308a82c7d2216c0c045295503b0254d22",
+        "raw_hash": "c152f0d6a6d3a17dc3837d6fefad20c73afa28536e78613276ec9bd23ad7c4a0"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "A1AXZ",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/basin/A1AXZ-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/basin/A1AXZ-1729.pool.cif",
+        "ranked_hash": "630f0263332ac2fbf0cc13837d457c9b1be76da95e72373e2cb9885a4fca54e2",
+        "raw_hash": "283a862a78b7a7e794a9a16c069e0211cda6c867a407761e0889fea4c960382b"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "A1AXZ",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/basin/A1AXZ-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/basin/A1AXZ-1730.pool.cif",
+        "ranked_hash": "34b7fadbee39b02c5e4d78553145036bf8e022ba1f97973823cd335ed3e9fa4a",
+        "raw_hash": "5a9fc2b59cb01a542242a446c17a93faabcf25f187a3e0f87e52644d01135c0d"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "KFY",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/mixed/KFY-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/mixed/KFY-1729.pool.cif",
+        "ranked_hash": "c05111f1ca4c06803165ff11d7135701a2ecdaa552fb69915aed3c2c47497830",
+        "raw_hash": "00126df96e3acc8c431893a0689c88dc7c7d5d9d7aeed1ece70541488253f693"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "KFY",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/mixed/KFY-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/mixed/KFY-1730.pool.cif",
+        "ranked_hash": "97339ce6a780088f880ec8554de3c0d7f80bd8f99fc0821fef3e83f67ee6c07d",
+        "raw_hash": "18b32751a7988d76090af980e9d3d24ed1e3e123203f5890850172e56164feb3"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "72Y",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/mixed/72Y-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/mixed/72Y-1729.pool.cif",
+        "ranked_hash": "7ee1339701a20c2898f866323e243ea342ad06cd7fb45ff7dc4146ef3961796a",
+        "raw_hash": "35437a5301e392eed33c2d0912be9b5e120d5e47b71504aa02cc07d8e95af358"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "72Y",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/mixed/72Y-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/mixed/72Y-1730.pool.cif",
+        "ranked_hash": "18f9cbc0298ee2cfde258c84d5334b8d8621ea56880881f8c0458c7d5e662bfc",
+        "raw_hash": "0c777f733d53a2833c3a8ff4649c62e98e888381dc17348c476273714563305a"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "A1AXZ",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/mixed/A1AXZ-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/mixed/A1AXZ-1729.pool.cif",
+        "ranked_hash": "2cacca0fd900fa67202089da72bf0b04388cf91667162cb0beb34d37f0baba60",
+        "raw_hash": "99b5e5b50ce6f9933bc8b9305a100ed649449d4a4fceb92b4759f76cec3ede59"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-3T10-fitted",
+        "ligand": "A1AXZ",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/mixed/A1AXZ-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-2-3T10-fitted/mixed/A1AXZ-1730.pool.cif",
+        "ranked_hash": "3032f1d9f5d8c4b9da5f4ce2ac29091d5e9a43a7da66189429758a87a33dc1f1",
+        "raw_hash": "e42f512e4de0ec627a75c371a85c3b5da8d0e07c473e1f95034823726cc5f3ec"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-5J80-prior",
+        "ligand": "KFY",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/box/KFY-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/box/KFY-1729.pool.cif",
+        "ranked_hash": "a95838bbebbf82d52129fdb93fb8305483fd8ed10ca165fd740a517571a7eb2b",
+        "raw_hash": "914bbcd9ad12eb7f378194a66c468c214f1ec04f71b11acf368d791a54207f90"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-5J80-prior",
+        "ligand": "KFY",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/box/KFY-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/box/KFY-1730.pool.cif",
+        "ranked_hash": "0b7e7de361d89bf818da3fc3a28022bc153d88ccad73be94637d50e86349e644",
+        "raw_hash": "1fb4f0c30e61ee84e2c680988ab1a7600585cd434ab5155a0faac4bc6632ee45"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-5J80-prior",
+        "ligand": "72Y",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/box/72Y-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/box/72Y-1729.pool.cif",
+        "ranked_hash": "dadb014e8c94a2b7c1976e5e9bb625186f3e2437b40bc8db4d7e4b8693ba35a7",
+        "raw_hash": "b0a5b7ab3fd3c71801f5cfce1c57f632961a66f508c2fa025877a1f6c4085d45"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-5J80-prior",
+        "ligand": "72Y",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/box/72Y-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/box/72Y-1730.pool.cif",
+        "ranked_hash": "339d9a9f5d40848f2b5898b61dea9004e3f0413bf6b8de3354c7e2dda9fa3437",
+        "raw_hash": "8701b06f1079256eaadb3b1254697ee42737bc84528d071e49edaacacd29b96a"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-5J80-prior",
+        "ligand": "A1AXZ",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/box/A1AXZ-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/box/A1AXZ-1729.pool.cif",
+        "ranked_hash": "4027280dd55c9d33c418d236029877843a4bdaf0fb1fcbc075f8c3b086cf877e",
+        "raw_hash": "aeee275a817c70c2972656866a41e1c72f080b1f1844c20258b2284d14a73234"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-5J80-prior",
+        "ligand": "A1AXZ",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/box/A1AXZ-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/box/A1AXZ-1730.pool.cif",
+        "ranked_hash": "4d7077d4309e62a8f14e9f0c1c1bba0ecb52634d8be728bc0a32ce37f6613924",
+        "raw_hash": "70e6e840f8d3f322790f8c9b756f48a6de99e767a1e9de07bae6ac9886d03e52"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-5J80-prior",
+        "ligand": "KFY",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/basin/KFY-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/basin/KFY-1729.pool.cif",
+        "ranked_hash": "0b04320928cab645a99bd0d8b94642ac88e7f1b2f3dcd9e2db7b7221360c5127",
+        "raw_hash": "516447fd7bd9d0da07e20dd56970e77ec68ebce36db4a51c2ccff846d7fa0081"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-5J80-prior",
+        "ligand": "KFY",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/basin/KFY-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/basin/KFY-1730.pool.cif",
+        "ranked_hash": "f25c59381365de6a69d6d21ab45cbe83515d66f05ee057310bf5ffda91965908",
+        "raw_hash": "268903865ea5b53855c3c5f62ac270f4035d976c05810e889a6a964ca751e694"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-5J80-prior",
+        "ligand": "72Y",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/basin/72Y-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/basin/72Y-1729.pool.cif",
+        "ranked_hash": "c2d546c0102d48ba314e4ec6c3864d1a593e27fab02b5a83a30627fdc6845011",
+        "raw_hash": "11156c54c53ad4d82dc80e2d624d28bc145625ce4efe3a7fee7c76365bcf0128"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-5J80-prior",
+        "ligand": "72Y",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/basin/72Y-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/basin/72Y-1730.pool.cif",
+        "ranked_hash": "3fd3a5550e8fcf304be4b8e7f2754063a7f41ff5584f696681908829f0a8c623",
+        "raw_hash": "390a5a80d2d69371b0e2442f2137a8e0cb1f8efd26702fd70b5d25aeb9935090"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-5J80-prior",
+        "ligand": "A1AXZ",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/basin/A1AXZ-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/basin/A1AXZ-1729.pool.cif",
+        "ranked_hash": "1f79516a1c88462d508b7d34901f0682b97484c105181b37d44e06e4227c7b4b",
+        "raw_hash": "30cb82299392e6f66dfa2f7455af88f6e7fe72239c06b680ed46a30d87c266f4"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-5J80-prior",
+        "ligand": "A1AXZ",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/basin/A1AXZ-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/basin/A1AXZ-1730.pool.cif",
+        "ranked_hash": "63f397ecf1e62396d38a063a16874ab64b2e1aac9d2d9fa52746075dc8034d6d",
+        "raw_hash": "a539f1d35bacf1606b642aea2ea0c2772caba013b0f0879f52740943594df4f8"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-5J80-prior",
+        "ligand": "KFY",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/mixed/KFY-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/mixed/KFY-1729.pool.cif",
+        "ranked_hash": "7e492b0b0909867844e2c60c1f6a5f523399f450147a0eceb974d9b571618d7f",
+        "raw_hash": "1957c057728fe0b7d7294a771207ac0d18bbb68ca70974c4aed00be771b054ae"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-5J80-prior",
+        "ligand": "KFY",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/mixed/KFY-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/mixed/KFY-1730.pool.cif",
+        "ranked_hash": "0351df84c0cba082d8d4caad7ce9fdca63aa7e772ba711d1011509fc5302f3dc",
+        "raw_hash": "2653269683c1f2f62282673d8c8ce6be7adf8832ef9d20dba1fc9777de0535dd"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-5J80-prior",
+        "ligand": "72Y",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/mixed/72Y-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/mixed/72Y-1729.pool.cif",
+        "ranked_hash": "84753f977eb9d9b74eb43d8636407c4d905904cee3dc93b1e699fdc76924ce6a",
+        "raw_hash": "861de5b178234ee25ef1a74982b6a7dcb6ddd6cefffb63913633b0f76ec7bd3b"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-5J80-prior",
+        "ligand": "72Y",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/mixed/72Y-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/mixed/72Y-1730.pool.cif",
+        "ranked_hash": "686ce3780d6c5a1ab4457f5f949812f561dbf0de693c018f042e2a3b0b425c67",
+        "raw_hash": "5453d9f743d8d2aa044c1f93e36e257aebcfbdaec57405cea4ddc55c2456aa7c"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-5J80-prior",
+        "ligand": "A1AXZ",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/mixed/A1AXZ-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/mixed/A1AXZ-1729.pool.cif",
+        "ranked_hash": "899c9dcbc81af7d6ee5830d7775af3d4920dd78d4b2d4f7af91225c0cc6f099f",
+        "raw_hash": "5c04d013c6df7e227188048614f019d8e9373a0ce9ddd33275b3a09b2ea69770"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-5J80-prior",
+        "ligand": "A1AXZ",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/mixed/A1AXZ-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/HSP90AA1/state-1-5J80-prior/mixed/A1AXZ-1730.pool.cif",
+        "ranked_hash": "f3e07203bf11340e4651986a4d57d7c9ac295d6d0ff9510fb06af1e7f618cf97",
+        "raw_hash": "120498297a82d12f89fd7a0e11f51e56011eff3d1fa8aa5e65120fd32e101fce"
+      }
+    ],
+    "PARP1": [
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "3JD",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/3JD-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/3JD-1729.pool.cif",
+        "ranked_hash": "ca500dad828d8f6cc42ed63f969ee9af4c256c39fec604e71cf947c67000fe7a",
+        "raw_hash": "6a9f50c7a2f9fd7aff2bfcfcdbbd0d983b644d9740ea174d209eb887069057f7"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "3JD",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/3JD-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/3JD-1730.pool.cif",
+        "ranked_hash": "f624007d20793e6fe7b19c04bbe295d0a468382867901884958cf5eec1310afa",
+        "raw_hash": "b56c5a1ebee9d1a9933495f1cd5a928b59a733e0bbd70fa26b1959f08d9da5d8"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "A1H64",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/A1H64-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/A1H64-1729.pool.cif",
+        "ranked_hash": "4ca6559daee983422758674b4aef2421c101cba08f13b428da69080e30afc6bd",
+        "raw_hash": "b5ee48ae4b8284b79b8254cf2e470305a07cc62edd21cddf9f722a248a6bff8e"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "A1H64",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/A1H64-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/A1H64-1730.pool.cif",
+        "ranked_hash": "613ecf07d413f31951ef3c952a4fcbb0dc84caf87c946279f7785fdd911d358c",
+        "raw_hash": "e975e73284ac56e90a81f7d2bcce44015050144d2746260c5feb8ded2dce22c5"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "7U9",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/7U9-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/7U9-1729.pool.cif",
+        "ranked_hash": "4b7a9f40534c2e8075972293f6b906d9bad22d7b27a02f5589edcaf73f7d7c5d",
+        "raw_hash": "0ef458677c808711ea695f3c1b906d12fe197ced7a1242bebc3cd3015ed55f00"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "7U9",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/7U9-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/7U9-1730.pool.cif",
+        "ranked_hash": "bdf3ff4ab58271381aa863d4ae930a970fae7eb6f04459b5c164e08c243798bb",
+        "raw_hash": "e4089deabdfaba789de3e27ee5b789bfd58b4f9a99bded20d4017ed98aaa298c"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "78P",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/78P-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/78P-1729.pool.cif",
+        "ranked_hash": "714437046568e9a18998ee679e03b9306f7158dd987e90c4c0190bd04f833a05",
+        "raw_hash": "ce4138b7ffafcdd0a38423dbff855d8619b18ac24f046a61ca7cf523914472c2"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "78P",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/78P-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/box/78P-1730.pool.cif",
+        "ranked_hash": "831ce5f3a6899f780a03033f900f1ca65dc46991b62dfcbe8b0d5fca30ccb651",
+        "raw_hash": "feedd12f91b15d25cd6a0685b151a9bc0d8f8820fd0c2d25d0723a9935a33b87"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "3JD",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/3JD-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/3JD-1729.pool.cif",
+        "ranked_hash": "00af9761dddf14cf6e0a968c0c0e8e4446aa174d39a99e7d07c5d8af3b17683c",
+        "raw_hash": "4c6cdb08a253be9e64d3211ebf5d817aca9f406795df3e42176db11e72bdedef"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "3JD",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/3JD-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/3JD-1730.pool.cif",
+        "ranked_hash": "1803e71d1dfc291b39b7c93b9f52335262526bdc358fb9628f7c0bfc46d0da13",
+        "raw_hash": "a505e5bc662cc9b5bee1c6f1ff20f0c2230ae724f4c9bdea778675d63f8c8a21"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "A1H64",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/A1H64-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/A1H64-1729.pool.cif",
+        "ranked_hash": "64773006f957b59dc863ec74d3cccec36e94efc6f2b86a1d2ab4fbb082ca62ed",
+        "raw_hash": "4df5d33c69cc1b3cd1ed3614a6f557eb18cf11f09f4fcfd3e784bb308bb84894"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "A1H64",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/A1H64-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/A1H64-1730.pool.cif",
+        "ranked_hash": "b2223a47eb5db04eca7c3d56bbf8a84f03e152aa798ffeea19a4f93ebbe291f2",
+        "raw_hash": "745783a0ba8cddbe03ccbdf937ac7ff42c95c9563fe1a5cd019fa6b2ab4db58f"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "7U9",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/7U9-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/7U9-1729.pool.cif",
+        "ranked_hash": "1f8d3c516deb6cc06b9bbfa4e955bc3ae1bc351a5b0b4bf6d094de7dd24f3854",
+        "raw_hash": "f40cea6f162138f91f3abe5cb24a93cdb26a4cacab09398081acf1349a724391"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "7U9",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/7U9-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/7U9-1730.pool.cif",
+        "ranked_hash": "6be87f6a04718080e48828996decf16fc72996bae9448c2f729d02735e340b85",
+        "raw_hash": "96b966ddba85e297489317480c0bfaacd69ddbe5d9ff22480fe1a50a7e796c61"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "78P",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/78P-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/78P-1729.pool.cif",
+        "ranked_hash": "8810afce4e7177dba8add018a6bdff4c060d772cb34eb8a75de7e81567e05167",
+        "raw_hash": "edd7100645e552514e8a08f7a186e520c6fdd9344de83c5aedd4c187d923a5bf"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "78P",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/78P-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/basin/78P-1730.pool.cif",
+        "ranked_hash": "581c3f3c81381450f5969a772f11c6d16409053b51c443e4372a4464c01d9f73",
+        "raw_hash": "5327477b25821498a5afe03087e9cddec35c72987df93c33cab7bc7c081b46c0"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "3JD",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/3JD-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/3JD-1729.pool.cif",
+        "ranked_hash": "9349a2c72951ef8bbcb5813b4bc8de8ea04a2409d960009628fddce849e49872",
+        "raw_hash": "2c2ce6bcbbd7c4eee6a4668e27d9e2de10bca1d1fea92edc5766b05ff3aceebf"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "3JD",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/3JD-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/3JD-1730.pool.cif",
+        "ranked_hash": "01c0e873acfc2288735425cbdc8bbba5c08327e79df72f99d8e8437932e6037a",
+        "raw_hash": "e2b4c8ec1f397891f80768a2e277e4b8298a57ed865015d08064083fdca5c83c"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "A1H64",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/A1H64-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/A1H64-1729.pool.cif",
+        "ranked_hash": "c9eeaabb89fd5770468b99553e801e18d63087e1352824ba87442dd6cac0e376",
+        "raw_hash": "d5cd73a82eea007e1524fb73de5571eaa750905ee59f74e53794745be277455f"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "A1H64",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/A1H64-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/A1H64-1730.pool.cif",
+        "ranked_hash": "7a9d7f220aa300e4c140ce8ae59b1d7debe1e067d802481d2b47a31f47f3e578",
+        "raw_hash": "d73477350fdb0567fdc1757e2336c175465479d014dd5b6967ae5a6ed6bf03a5"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "7U9",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/7U9-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/7U9-1729.pool.cif",
+        "ranked_hash": "dd590b3e7b172ca139037c1dff538a3a2639d27312961555c58ebd47a061990d",
+        "raw_hash": "0fa72d32d2656c376ce3e0e7f8326947ee3219d292b216d55b4655129f3634c6"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "7U9",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/7U9-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/7U9-1730.pool.cif",
+        "ranked_hash": "e1ed27a56fcadd62ed74b040ca1fb39bafd0c2c238b8d6459c727a78be485603",
+        "raw_hash": "3df99e4b3e45e6c5a3d7a59c7a144b7af6b8dc3c7ef65bbc269c9831c6b2c019"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "78P",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/78P-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/78P-1729.pool.cif",
+        "ranked_hash": "45811dea13c06b61659ab3cba6ffd4f93d11c420f43abda842c6498c9f814fa6",
+        "raw_hash": "d2ab5c09a62f547b556fc57408d2068b9e2274e2404b6baf78babd1768621c3e"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "78P",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/78P-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/primary-hotspots/mixed/78P-1730.pool.cif",
+        "ranked_hash": "8628ff5838d61bef13e4e5fa0aacbe300cbc336387a388fb70c23cf372c3dd62",
+        "raw_hash": "0b0f45779dad9bc8626fd84e1eff31564137655ca32d0f98259325f2e91ef502"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "3JD",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/3JD-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/3JD-1729.pool.cif",
+        "ranked_hash": "31458f0b4a41ffa2fe9c32c9eee5bfc66a0776efe3a79c101490ea183909f6a9",
+        "raw_hash": "56a4c171e10b30668b94907086c484dc0988d41e3f7de3e9d093863bcfff4c79"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "3JD",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/3JD-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/3JD-1730.pool.cif",
+        "ranked_hash": "2f3d5611063eff510f1aeb4619ea38ce4cbcd6a7354d21ae3310992f2fe3cfed",
+        "raw_hash": "022c1b37b335bc008a82ff7a78f80b2368dfae32a47a1f8d2b82368ffdf62369"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "A1H64",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/A1H64-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/A1H64-1729.pool.cif",
+        "ranked_hash": "9c36e30a208ce7d3b9932f36fd7c19cfebdf6bd7573dcff1863c6ea6456179f1",
+        "raw_hash": "dbd7943b61450b597f57e26dab0b84b58591197f3a6d32d1726d33025f10d5e1"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "A1H64",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/A1H64-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/A1H64-1730.pool.cif",
+        "ranked_hash": "21f0415d924e2b9047a6a16d46c3ee39a6c805feeb6c64bab38bfe6b72bf16fc",
+        "raw_hash": "000c3db2a755f8a633417281758ea3189a8b742100e361565284733e76508ea3"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "7U9",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/7U9-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/7U9-1729.pool.cif",
+        "ranked_hash": "4de55edad75ff5c9779053815c48121ca36ee7fcd37eaf9a5a9df94b104905b0",
+        "raw_hash": "f4b27915538b047a52ebf43c64cee61562f9b7df6bc91c18239f14c98cc34643"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "7U9",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/7U9-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/7U9-1730.pool.cif",
+        "ranked_hash": "039b78e8dc35c45baeb7b4d803f08c9ce538f3745d721361927020ed73fcd94b",
+        "raw_hash": "86e0c483e35aebbd51b727090e04be0438477080e843804580c21288d3fd8558"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "78P",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/78P-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/78P-1729.pool.cif",
+        "ranked_hash": "fe8d6bb187295911a2b07b4779748cbe06633f1b5d14adc10bf38c6d2b63afef",
+        "raw_hash": "592b6ffa39454a9092cbb516d55568d07d037b54f59dbff660d5ec3fef4a959c"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "78P",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/78P-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/box/78P-1730.pool.cif",
+        "ranked_hash": "7fe16e4136167f997c8bf96a9f46e4e51d080236d465fc888e11497ea9a9fda9",
+        "raw_hash": "bd0bd42ffb6e9e7f7c596f6ee2e2ad44f84cdffcd8f512e08be47288ce8102ed"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "3JD",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/3JD-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/3JD-1729.pool.cif",
+        "ranked_hash": "73e8362bcf498218b295a3dfdedd2365cd6fcdb0b185cfe6166863d1cd54fac3",
+        "raw_hash": "25491ab3563ba6ebee4b8592bcdcdca6dc2072f0625c8c3e6cac90758721f69a"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "3JD",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/3JD-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/3JD-1730.pool.cif",
+        "ranked_hash": "a462e86869bc5ba90401be6e3ed405d4fc65dc6bee681cb3b55dfd88b5a40a9e",
+        "raw_hash": "25a2d89a1fee9f7867dc17ae7094d989f25b12b37a267bfc8ab47cd8f8731050"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "A1H64",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/A1H64-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/A1H64-1729.pool.cif",
+        "ranked_hash": "b1bcd80df35a02cd699754898dd16bb11f975880f29c71e47cd46f48bc372dbe",
+        "raw_hash": "7ba07fb257d63512ab05128e8ae93fa51a30af607ba48680c2b5c31ee95a3ea8"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "A1H64",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/A1H64-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/A1H64-1730.pool.cif",
+        "ranked_hash": "bf36b361dc6e495884460dd5e60b9b9d77b9678c6135cacd6dedb1a902659c01",
+        "raw_hash": "8807aada812f1399249490a39c85905ada099f4523640056f5e3872b526e1b58"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "7U9",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/7U9-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/7U9-1729.pool.cif",
+        "ranked_hash": "44d52d31c4946c4ef9350284b7cd87cf00275957886ade74f74c0def1b4b1918",
+        "raw_hash": "44821f30b7a81bd00798c573684ec32bace95b36d0a2ce17e323156400fe577a"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "7U9",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/7U9-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/7U9-1730.pool.cif",
+        "ranked_hash": "081dcf86f4c2ef0a4902ef439ace2823a0cc46f8085c055418810468c25cadb3",
+        "raw_hash": "6f8fec73ee6646966f3cdf6086e12ef84c8df85ef694d0353715e3624cff98c4"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "78P",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/78P-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/78P-1729.pool.cif",
+        "ranked_hash": "b58287f7636cbd4becb93107a1fd63be82fbb80bd21bcaae25cce5f31317998b",
+        "raw_hash": "752213bca2ae36cfb24d921d07446e59c16ee40ad7eed2144def6a9530d13dfe"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "78P",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/78P-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/basin/78P-1730.pool.cif",
+        "ranked_hash": "a3b423feb270c72f53dbcc4539ceb5ac1be8f55355786840c614101141e8a127",
+        "raw_hash": "8cb1177227d2f18d446a3baec36d26f1bfd24aa47dab6f4ee693a2ff82d40377"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "3JD",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/3JD-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/3JD-1729.pool.cif",
+        "ranked_hash": "d6ab19ed7c0acd1b9864b48dc5fc093242113d8e075f7f67ef53a14ba03da520",
+        "raw_hash": "1e0f531735a4061e403899d9cd6d9dba9abb4028a2a9f8228eec5c085c61ba8b"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "3JD",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/3JD-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/3JD-1730.pool.cif",
+        "ranked_hash": "03c275053d888af170bb75283ed58b36baaeea838e6c7371155b6fa792e1fb61",
+        "raw_hash": "b700419122ce39f5d099304038ee1fc70cf6d1913ef5e2e19114feaaab38acf6"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "A1H64",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/A1H64-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/A1H64-1729.pool.cif",
+        "ranked_hash": "c76ac3b284311b73e70cd7d3095ba8f5743369ceaf34e012ebca88480d8b2247",
+        "raw_hash": "697c41e7ad96446f2050008b000bf8b97f6e89f239c590dda0aefbf857fea292"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "A1H64",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/A1H64-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/A1H64-1730.pool.cif",
+        "ranked_hash": "63138c3b163114491eff7a4058d1b0bac4df9051d6c311d5bf5ef203d086b212",
+        "raw_hash": "b15b63e5cfa9e527dfa78b9476e0eb0a9a66274bed0d03f86ac325b263370a1e"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "7U9",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/7U9-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/7U9-1729.pool.cif",
+        "ranked_hash": "3fd94bdfff65adf7e8c5772ee10d1bffd3138fd159e96a3086ad8e5e8f58596a",
+        "raw_hash": "48c094e356fff87e98569269f2a78c451b6780d64c5dcc4c60d9d3ba5af5d4ff"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "7U9",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/7U9-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/7U9-1730.pool.cif",
+        "ranked_hash": "4d54a817f354da84c1a89a3a4df8cbacedb01f611e57866150a36f222e54a241",
+        "raw_hash": "a1aafb301716f27057e03e511f3b604828400c92f54328b5b312d49a04a16100"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "78P",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/78P-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/78P-1729.pool.cif",
+        "ranked_hash": "b978e696779281285c8f0a4053ff1ff322488e78880946f3143ae7e52acda289",
+        "raw_hash": "de19a17d9d4a0c7a4bf6e8ac16e7419e9d2ef7225095f5a2bdcfebf568171f4d"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-9ETQ-hotspots",
+        "ligand": "78P",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/78P-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PARP1/state-2-9ETQ-hotspots/mixed/78P-1730.pool.cif",
+        "ranked_hash": "44e222ceb86846e109580a85650177194a99e92e3269793a21b361fa3f25bd2f",
+        "raw_hash": "16292f7494852c9ad12ad8bf057e41b3e6157a6248a3da842c7040487bb723b9"
+      }
+    ],
+    "ESR1": [
+      {
+        "arm": "box",
+        "profile": "state-2-9B2B-prior",
+        "ligand": "A1ETI",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/box/A1ETI-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/box/A1ETI-1729.pool.cif",
+        "ranked_hash": "1e7a692acf3ba76c28013f1ad0571d4d5f973d5357fc59d0e0d2060fc8d3c65b",
+        "raw_hash": "4e2d8e780129ab27a94e3217e458efe2e135f03e96495658927921f59ddeed25"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-9B2B-prior",
+        "ligand": "A1ETI",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/box/A1ETI-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/box/A1ETI-1730.pool.cif",
+        "ranked_hash": "383fbf559ae1f93eb646c381a72bf64e004412dd73a7744cd1712f543062a3f6",
+        "raw_hash": "0d084f77af4f6d4d4f2bcc87822568015c2395349d005595fb54ecbe46bc2587"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-9B2B-prior",
+        "ligand": "AEJ",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/box/AEJ-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/box/AEJ-1729.pool.cif",
+        "ranked_hash": "ba4f6e2e4314f2e0b2c2e1fd85867eca437c1e9f061519e811c640bb6c7671d4",
+        "raw_hash": "1f6c14d963be7aef6137bc05ab45740ab00d7b74d9ddbe220a0a41d30ad9604c"
+      },
+      {
+        "arm": "box",
+        "profile": "state-2-9B2B-prior",
+        "ligand": "AEJ",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/box/AEJ-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/box/AEJ-1730.pool.cif",
+        "ranked_hash": "0ff565d890adeb1b06fe8542b80479fccb57b985067b89807f94506381c6c16f",
+        "raw_hash": "533f52c090ac0b6c542cad41d0f9f882565b57c401438ef95b31fc12a1cc30ba"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-9B2B-prior",
+        "ligand": "A1ETI",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/basin/A1ETI-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/basin/A1ETI-1729.pool.cif",
+        "ranked_hash": "d8f31ab8f9b88b256336dd20855fd36492d1e645b143ad6d1bbedbdf07d506ac",
+        "raw_hash": "23c22a7b72c4e10a27b1c978e88efb43627e4e6f0282f4105f1e6db99148a038"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-9B2B-prior",
+        "ligand": "A1ETI",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/basin/A1ETI-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/basin/A1ETI-1730.pool.cif",
+        "ranked_hash": "b396db51f3a54cdaab2391fd868c60fcc4e3d46eeac24c8e3e0d11b953334e03",
+        "raw_hash": "81cc0d89624ce000b2c7e5b8fa770be2f077cc214357545a88ba06a3a6138d56"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-9B2B-prior",
+        "ligand": "AEJ",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/basin/AEJ-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/basin/AEJ-1729.pool.cif",
+        "ranked_hash": "ae6123dd2a19f33ea869b7c35eb7221c4c09596e340cfd187b0161c5d763270d",
+        "raw_hash": "e7d218942767398f3bbd4873a5b3799fa52988eed370270099406616f14a3fc5"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-2-9B2B-prior",
+        "ligand": "AEJ",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/basin/AEJ-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/basin/AEJ-1730.pool.cif",
+        "ranked_hash": "e8232ce5bbd98998b1ed77ec9b9165aaeee9690f9cee358baf4e69217539b806",
+        "raw_hash": "af146133fcd4b4f8af4ca5d91df45cdba2d06919bfc177f5979caa832ff0a141"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-9B2B-prior",
+        "ligand": "A1ETI",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/mixed/A1ETI-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/mixed/A1ETI-1729.pool.cif",
+        "ranked_hash": "36c9f9afb40d5e13b1cbffdb66493a276b45aceab63c97b6beec0eb7752880de",
+        "raw_hash": "426fd8f020f3e041c2c98e8f7c8860f57d47212caa8c99e2c40818f501302aee"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-9B2B-prior",
+        "ligand": "A1ETI",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/mixed/A1ETI-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/mixed/A1ETI-1730.pool.cif",
+        "ranked_hash": "2e1fd0524e814562107f4bcf0963cb7f5f7cd27ced8836844bf01c0e4f5bb9da",
+        "raw_hash": "683a1ee07f56cf30c1b2c1a69beb5c0cfae86c048811867dd480b3ea16efda3f"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-9B2B-prior",
+        "ligand": "AEJ",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/mixed/AEJ-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/mixed/AEJ-1729.pool.cif",
+        "ranked_hash": "c4f62ff3bd006de2c602bbeeb21bec8e5f8bac9e083f763c16de59d8e8b8ad46",
+        "raw_hash": "b43db74e8fbe78509b13f4be24dac9b8b7b49a3aac68b89974f1deb1a8347d3f"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-2-9B2B-prior",
+        "ligand": "AEJ",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/mixed/AEJ-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-2-9B2B-prior/mixed/AEJ-1730.pool.cif",
+        "ranked_hash": "034acdbfbdd915147c7633fb9af0fd7d4cdab3a030ef745a635300cfdb6ecd6f",
+        "raw_hash": "18152fd53a1d87d0bd09fd5c57596ee4832c8810f89e895f218d16d55601d7a7"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-9B2B-prior",
+        "ligand": "A1ETI",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/box/A1ETI-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/box/A1ETI-1729.pool.cif",
+        "ranked_hash": "66dde67bd25f6c8d02ba9ff4828a45298794863aa6a369feba2e80ad51299c83",
+        "raw_hash": "7e239d676af87ea4118a82bc6167ee4d5109f3d6196cb840f6bde2b2f9378c59"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-9B2B-prior",
+        "ligand": "A1ETI",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/box/A1ETI-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/box/A1ETI-1730.pool.cif",
+        "ranked_hash": "3b69e917069b1811a5fd514ee4a6f9ff554c919eb8599f40ecb7ed658b6c6396",
+        "raw_hash": "828ae0033a83a43b86a92c86b7f667beba233fc64cb8ad3d07e79afde07d9d2c"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-9B2B-prior",
+        "ligand": "AEJ",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/box/AEJ-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/box/AEJ-1729.pool.cif",
+        "ranked_hash": "77fe227b6772532c8beae0d64a7237340c09a587bb53dad44b9ed30b765857c9",
+        "raw_hash": "0942e7ef3b5b897df7e31d31234e50338baab74b0c653115c21f8db038368ac7"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-9B2B-prior",
+        "ligand": "AEJ",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/box/AEJ-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/box/AEJ-1730.pool.cif",
+        "ranked_hash": "2aeacaf54c8aedbb81d90bd434838d5a91394553a2cda117a743f55d6a502028",
+        "raw_hash": "84230543400c415e0669654ccbb457ae829d3fa47868db22843542b49e89050f"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-9B2B-prior",
+        "ligand": "A1ETI",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/basin/A1ETI-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/basin/A1ETI-1729.pool.cif",
+        "ranked_hash": "92432f887c98a2ece65fea9ee07e930d3a4f2f916d01d0d9b85036c3e91d13f5",
+        "raw_hash": "a4083f326a1c41bc50d23223f15d0905140bcc97ed3189c2c76ba5585000df58"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-9B2B-prior",
+        "ligand": "A1ETI",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/basin/A1ETI-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/basin/A1ETI-1730.pool.cif",
+        "ranked_hash": "1cdf248b7e66ec5c86e751889a795409f9ce38769f5d0079771dfac49ce08c32",
+        "raw_hash": "ebbdd46b1f01d03a10958bf5dd2aba44dc410258be0b4dc01c4c61a4deaedcee"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-9B2B-prior",
+        "ligand": "AEJ",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/basin/AEJ-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/basin/AEJ-1729.pool.cif",
+        "ranked_hash": "10da52dcaf8808edf0bc484ed9cd4113405597e8114e90fe8f1c3b02ca64c3c8",
+        "raw_hash": "e8a07b82546eb6ab3244191894c596e470fb26f8cd2e64feac1f99ec764809b2"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-9B2B-prior",
+        "ligand": "AEJ",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/basin/AEJ-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/basin/AEJ-1730.pool.cif",
+        "ranked_hash": "eae7eb2ef04a7e9b84968b2ef68eff84f1101c0e81762cddd7c1845d9e190538",
+        "raw_hash": "858e52e1984aae9174096d35cb60b0bb8e630535a4a4963fd717eb7fe225e045"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-9B2B-prior",
+        "ligand": "A1ETI",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/mixed/A1ETI-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/mixed/A1ETI-1729.pool.cif",
+        "ranked_hash": "4972a77320344f1f2f034f656e98b79c4b06717848d263996f0b08ae43716ee6",
+        "raw_hash": "38a6dcdfce901edd85df00e00a7087974dac3e0a0ac1b993a62b724630261c78"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-9B2B-prior",
+        "ligand": "A1ETI",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/mixed/A1ETI-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/mixed/A1ETI-1730.pool.cif",
+        "ranked_hash": "dccc4cee6090464fd3f882c5a0eea9886f41b8e6559215c100e9002e17e132fb",
+        "raw_hash": "0b9c365b70ae444d0b7f5e64395ec4682ba9fb56285723e938d320103afdbeea"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-9B2B-prior",
+        "ligand": "AEJ",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/mixed/AEJ-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/mixed/AEJ-1729.pool.cif",
+        "ranked_hash": "a323f75a2653e44f9e6bceb5f1d3ae92cb73a5b6f9f2ab30c7a37e31e86c6209",
+        "raw_hash": "5d3d6c9ccabab5ed746a2571c20afcc6702d21a8f0edfe5d122a1ad005af81b8"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-9B2B-prior",
+        "ligand": "AEJ",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/mixed/AEJ-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/ESR1/state-1-9B2B-prior/mixed/AEJ-1730.pool.cif",
+        "ranked_hash": "91f681fdbc7d175a5e3095df2cd10c54d470eac61606155de24d4bcf9ff15824",
+        "raw_hash": "11129bb68220e948eac51035ddbf92e74432693c6179d930731c8fcb0b0f7d06"
+      }
+    ],
+    "PPARG": [
+      {
+        "arm": "box",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "B1O",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/B1O-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/B1O-1729.pool.cif",
+        "ranked_hash": "5db54e43fc641eab14524071fc78c2d7256cc2b2286674fbc9a68cdd5d921ff3",
+        "raw_hash": "7c58a727bdfdb60a1ef7e2f602d1a816771ee203f570d847fc55190a82c73276"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "B1O",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/B1O-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/B1O-1730.pool.cif",
+        "ranked_hash": "04f83e99f56f35c1bf2161f4c5c19f4fc8425a42c4c0c8c2f15a8215f3d2cf3b",
+        "raw_hash": "2617bb75446c81d4754ac63cf5d1ad34d2de38e2e05a60ff0051f31ddc94dd58"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "8LX",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/8LX-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/8LX-1729.pool.cif",
+        "ranked_hash": "16bade463a599c5785221123d38ef14f40fe1ad667b97cbfaf837e5687107f62",
+        "raw_hash": "b99c72d1fb97ec92d3a7c0f75121ca56e3807d463f9285e7f8312bb2ba8f4c89"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "8LX",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/8LX-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/8LX-1730.pool.cif",
+        "ranked_hash": "00845006c9f7e8516671b048a448c5c124c3adbc1b067a08fd267f11679bd067",
+        "raw_hash": "cef93badf91da9b9039a8df42ee7949a90ede9324bdf5d1f871759239b5cb13e"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "A1A74",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/A1A74-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/A1A74-1729.pool.cif",
+        "ranked_hash": "10b767b007f01dfb65ca0a90f52311368c13b91a2227375c3810be3b3c9d27a7",
+        "raw_hash": "e28dad5b63613fe6ebf185f2825d5876a5519d0d800358b9e4ff3b363b02dcf6"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "A1A74",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/A1A74-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/A1A74-1730.pool.cif",
+        "ranked_hash": "d917c9a1fa9b1e621b7726cf8f08d62cbb1a1336b15116d62bba5cd6e001a259",
+        "raw_hash": "ce8457af1a329f93f12ea933c95929d30d1aaf83590b64f4272a1bc4b6396057"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "A1I6R",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/A1I6R-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/A1I6R-1729.pool.cif",
+        "ranked_hash": "e1953daf0db865863671c9c6a1ed8f48119faff6b9c65d34b082416e05a612d3",
+        "raw_hash": "3efb5f1c5aec34eaf9b115998671ae20f540bac1fbe05b8c2ecbb117293d734b"
+      },
+      {
+        "arm": "box",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "A1I6R",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/A1I6R-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/box/A1I6R-1730.pool.cif",
+        "ranked_hash": "c5384acf5a85d1ef81a2774e2ca030b2c78263bd2212b069fe77fcb0a2827541",
+        "raw_hash": "cb6b720db33912024102e9ff733003c7953756b2a0f0a5c8a857cee540968bac"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "B1O",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/B1O-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/B1O-1729.pool.cif",
+        "ranked_hash": "f67d719c6501f61d6d8e018e53c4f34ab5122b592aaff52ca66a47cd574ccd3a",
+        "raw_hash": "fb0513847835fd5c9e52512e4ad0f8665007a583214285f592d7bcf19b7897e3"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "B1O",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/B1O-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/B1O-1730.pool.cif",
+        "ranked_hash": "0a7d62cdbda2074d07b24206c02e1383813ae6908d1a5caba4c93c2a586ec30f",
+        "raw_hash": "501355c27001382541114549dc9c56c4262717cd5ee70f962077c25bab3b1f02"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "8LX",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/8LX-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/8LX-1729.pool.cif",
+        "ranked_hash": "f153da393d2d501878b8247ac60c7492f28cbfb27c49b36e98f0261495bb4bea",
+        "raw_hash": "6cef4a2caafd7176a50f13654450454e831dfed1216280d562f24067db737c86"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "8LX",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/8LX-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/8LX-1730.pool.cif",
+        "ranked_hash": "31a6b4c29fa5a0a3831436232510591049bdb5a3b11fc699ef505f85de75034f",
+        "raw_hash": "0b3d2c1489cebdc73198dc10499b5f519e3b66c1c3cdf3dd5f8cfefdbaf3fe10"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "A1A74",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/A1A74-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/A1A74-1729.pool.cif",
+        "ranked_hash": "9c63bf0191c6190ca2b284b42088b1e053a5f182bc070a0cf399a5761e5c5e1a",
+        "raw_hash": "af4d8a252b636eae9edcfce8c5418dd01012d93bf7a2600167c588481f8054d6"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "A1A74",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/A1A74-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/A1A74-1730.pool.cif",
+        "ranked_hash": "c047c617fa626ecf11799ec21859ffa6ec1379a302b82bb89de45093b9a57f78",
+        "raw_hash": "2e6ea2d0a5f91c66cdc49edc15e4f7c60431fdabfa119a4536b9f887a24cfaf1"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "A1I6R",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/A1I6R-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/A1I6R-1729.pool.cif",
+        "ranked_hash": "d5aeca8902088323d2ea95d0a3355bcad53309e8ac91a584d418c8d4822e4348",
+        "raw_hash": "99ac5db93af5e319e09a8b526f3e46fbd3858b31673ddea5b0e36257077bd804"
+      },
+      {
+        "arm": "basin",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "A1I6R",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/A1I6R-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/basin/A1I6R-1730.pool.cif",
+        "ranked_hash": "3fc44d47e61a8436356f849064942cc7e8f217eaf8f06b1b222153a32655cfde",
+        "raw_hash": "ba0de4602ffe5ac066cc9941e83921592ff5343b6580d20a21482ab84e7f991c"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "B1O",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/B1O-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/B1O-1729.pool.cif",
+        "ranked_hash": "03d1e6dc198f91660c78cfc904a3b53a38571bd9178634b6ea22ba33ee0ec483",
+        "raw_hash": "1433948b3d505b9868f02b86d6c2e24a6d3f7150d7f228217739f9f700a439b8"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "B1O",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/B1O-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/B1O-1730.pool.cif",
+        "ranked_hash": "e5c4f2e692f72bd1053eb5eddc41c17f8ffb97f851bfd9b1f556e27a0876ecf4",
+        "raw_hash": "fbb25a42c5aeb6c3426d9753f0220987045af2c24ada827e9d16d6944f176243"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "8LX",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/8LX-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/8LX-1729.pool.cif",
+        "ranked_hash": "d19b9bda872a255a247eb1b54b818d68de75b6e8476eb4e76a362e336e8b83c9",
+        "raw_hash": "afeb7f66f5d5640e1d990e7016ac5c48768dc900432ede2276dd4d7e5452b788"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "8LX",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/8LX-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/8LX-1730.pool.cif",
+        "ranked_hash": "268bb22791d81e24d86b83cd0dca1f68136fad9c604fc5b81efad2d3ac780ae9",
+        "raw_hash": "093c710449d6f97b6103a4cc7614b8755f7418e9f39c95abebcef1e91028596f"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "A1A74",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/A1A74-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/A1A74-1729.pool.cif",
+        "ranked_hash": "30ee535b750680ac29da5f71edce380db812900c78771387ecbe5ac7d79ac01d",
+        "raw_hash": "0a23d04a0f81cbf0ab69980ebde8fef3326692217c4cad61a0812657e6efae01"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "A1A74",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/A1A74-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/A1A74-1730.pool.cif",
+        "ranked_hash": "b6b83f823f80f4564b750c691b18378233a3afdf397b78240f44409e111f9aeb",
+        "raw_hash": "13174b8c05cde35280c552acc5df4e2e23375a8c71caa47047c83b4ad37c8bc4"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "A1I6R",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/A1I6R-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/A1I6R-1729.pool.cif",
+        "ranked_hash": "c7f761cd4b06511df9e8d7853ccf0eac9506ba3af46ec0eeaa02256fe970a97a",
+        "raw_hash": "d8a0ea4d288c8991fbfb85f1bcebb0ab5d9016514539df3a7006a1c7091ea19a"
+      },
+      {
+        "arm": "mixed",
+        "profile": "state-1-8BF1-prior",
+        "ligand": "A1I6R",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/A1I6R-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/state-1-8BF1-prior/mixed/A1I6R-1730.pool.cif",
+        "ranked_hash": "880ff9038b05eed54cb55f9888afa93c7d37147d9c66dadf09bb56feb1948009",
+        "raw_hash": "dbfa1d856d47dcd2324bb2a1a22805951c780f73f0afcb9c5a2db7e92c38352f"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "B1O",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/B1O-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/B1O-1729.pool.cif",
+        "ranked_hash": "56bc478cf98f7cdf97c6e956785bd556515362842f933581d5576b3eddcf9025",
+        "raw_hash": "80fd532320016873ab1e04668b6cdd4c23265c159ab3f03952abcecce6356801"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "B1O",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/B1O-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/B1O-1730.pool.cif",
+        "ranked_hash": "f8eb9f9605951f9a4425a98254986881b03a81342b96a824bad29fe02a31f19a",
+        "raw_hash": "2d92b5322da46a439bf5c0407b41e25b3bfbba88e46688f1e5cd6f183627a8e2"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "8LX",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/8LX-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/8LX-1729.pool.cif",
+        "ranked_hash": "bb3fed2ddd1768d9c0e107812c6405df59c90781d4758d6257f79f7608920cb2",
+        "raw_hash": "93ab817934bd65bcd92a8d03a0d31d48612b21b8575a5ddcaef89200995f15a3"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "8LX",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/8LX-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/8LX-1730.pool.cif",
+        "ranked_hash": "81d0e54027b45ef1ff0444dc163d7026cac1af7db1a92f1194d9e33b6f28ade0",
+        "raw_hash": "42aa7f7be2cb9cf41f5f125e221681e74b0b6cec9569ccf2746a5b6ee052df9a"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "A1A74",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/A1A74-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/A1A74-1729.pool.cif",
+        "ranked_hash": "c2668a0fa3974c7ec8bff989c4c339ee377547d44efb00cf0841fbe7788cc897",
+        "raw_hash": "10fa03556aebcf85c0900553c02e991d647b2cf3e0efe72da410f5723c3a3041"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "A1A74",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/A1A74-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/A1A74-1730.pool.cif",
+        "ranked_hash": "51411028614de8065c97d185a59c1105a53e3d7ed76cd44ccbd09fd936d3c59b",
+        "raw_hash": "4e699f33d0447048d3242d95221099f95136f17fa8a766cdb1fb29152e645f35"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "A1I6R",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/A1I6R-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/A1I6R-1729.pool.cif",
+        "ranked_hash": "ccb448eaad2d8d05d38a851393c59ebf15e15e76d619db92f744be7926082ae0",
+        "raw_hash": "673c19053fde2a8174546bf67a2344634fd213a6feb893f752185f3a5b0a4f4c"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "A1I6R",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/A1I6R-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/box/A1I6R-1730.pool.cif",
+        "ranked_hash": "3f15d69a92092f12af8c74e82abe55ce89ec189fdf27e4316ea4872b9932be99",
+        "raw_hash": "1c2d517255dff16f21ff7f1e894705048634eb082b08bb5931f4b78473e20a05"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "B1O",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/B1O-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/B1O-1729.pool.cif",
+        "ranked_hash": "8e391f1b24fa72dddfef2d897663e0a15a74e2f90d5b72bb04bde89f9e13d8a8",
+        "raw_hash": "5de1aa90553bb5ecd97d40a03b88c035a74f74ea9a7e76c47ccf211dc47f6f40"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "B1O",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/B1O-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/B1O-1730.pool.cif",
+        "ranked_hash": "8587c4d609667f45d0092bb31b29575dfc0befbd89584c611967c4b0a1300d05",
+        "raw_hash": "f38c36bcc66d94f8e934aa69db1846e32107bc4ba79ed2cfc9346c885a203765"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "8LX",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/8LX-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/8LX-1729.pool.cif",
+        "ranked_hash": "28fdc2c66eb8a16df83c4ee13726e851a89e5a8ac96d49c20def2c7c3e4b56b0",
+        "raw_hash": "e3fad4939cb4cdcf2cdc618de059b8c9541ff6b1723a6f4ad73fbc4c9ceeb899"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "8LX",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/8LX-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/8LX-1730.pool.cif",
+        "ranked_hash": "4cb1c02f231b7fea7221963be63e08f7ccb2c3f306ea02707da18db114f6ae30",
+        "raw_hash": "c0afe3d5a6716d9510419e540ed99a33508926b9a49b35c5a6f94afaa51d8e13"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "A1A74",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/A1A74-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/A1A74-1729.pool.cif",
+        "ranked_hash": "4e9f8e2fc0d54da1e987cad196eebe173cfb6cbac57097779a9778a249616707",
+        "raw_hash": "bb4b9b3b36a5aebf6fe5fcf2f7c0602dac3198da6ec1c186a79fc9aee41676d7"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "A1A74",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/A1A74-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/A1A74-1730.pool.cif",
+        "ranked_hash": "7117ecc2220ec2e3316c832374261d250cc0e4781f47ae6f1b8d5b1fa6091ed9",
+        "raw_hash": "2920540b15c1106e523de7d2cf5d644fdd5a8cde4371dad82d0084188601aa8d"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "A1I6R",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/A1I6R-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/A1I6R-1729.pool.cif",
+        "ranked_hash": "fb86ee9a1e534a5e963eb7fdbbb77f0933f16348349a78a36231e842e975594c",
+        "raw_hash": "4c7b067f5e8a2da8fe0d8b4292ff748dcf6a6e07a30c86b22294cf6c914baa02"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "A1I6R",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/A1I6R-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/basin/A1I6R-1730.pool.cif",
+        "ranked_hash": "3926245b42e8d2a8341d2da23f474174a329358c3871aa2942355dbd694cce84",
+        "raw_hash": "d1ee39fc08524ef1350734d612526db2edb4f19f4ef1d7c273296e8f5cf53c22"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "B1O",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/B1O-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/B1O-1729.pool.cif",
+        "ranked_hash": "6494b03a55ce7b77f8c3d88ca13f2a87327da5cec50b1b6e733c7c36667af81a",
+        "raw_hash": "f1b50007f58bf14bc497c9c467f6726b40702cf68e630dd2acbace5c8b5f3310"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "B1O",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/B1O-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/B1O-1730.pool.cif",
+        "ranked_hash": "38ced92c90554ce54fccd3b6f29df532b4cbd1f0a21ea9d5463cba0ad3aed8ad",
+        "raw_hash": "e12ee100caaee8a33e53677e01ebf4547d71f64911cb4114ec7fb8252cbf0e2f"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "8LX",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/8LX-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/8LX-1729.pool.cif",
+        "ranked_hash": "9225510f64cedac01be24d67eec4f69f5e61b4b9753708e7bc3f4f05a6a12abe",
+        "raw_hash": "d235af06baf8aee49b8c8a089e7aefc3bafe142a62ef78769f776b5ff4de9819"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "8LX",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/8LX-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/8LX-1730.pool.cif",
+        "ranked_hash": "99677c719130fbd3b2c85cb978654374295c246eaeb29fa1ebee06527a21c3ee",
+        "raw_hash": "a5c1ca641a2f45eea88addca0fb8b4ac3d624dbb51cbd8f0004bc99357655ebb"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "A1A74",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/A1A74-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/A1A74-1729.pool.cif",
+        "ranked_hash": "1e6cdcbd81a62542673f977ca778a6868d6c2f5580b9cfb419f8eb9bd0bf8bc2",
+        "raw_hash": "4848848f8e445cb9694d49a10b55a3b28fdeb22787da2115feea14c923c156ea"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "A1A74",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/A1A74-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/A1A74-1730.pool.cif",
+        "ranked_hash": "735836feda26d48c80dc55c805d5e62d50910eb629f163895888a6ffc20d10f4",
+        "raw_hash": "f12cf8cc12b33d38e657cc9be2d02a60da03a5d27ff75e78b2cbff32203285d1"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "A1I6R",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/A1I6R-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/A1I6R-1729.pool.cif",
+        "ranked_hash": "041bef0beacdd37f81c8cb3b7549bcbe4d544bc47184b1f9ad202f2a97aba26c",
+        "raw_hash": "7183e0aa03e18df17286020ee5abd73a964403193e66a8d1b9881776d73d968a"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "A1I6R",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/A1I6R-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/PPARG/primary-hotspots/mixed/A1I6R-1730.pool.cif",
+        "ranked_hash": "6f0259a0e31cccaf4a5470f33b5311ca24e786be4b8dafedf224f73b994c0993",
+        "raw_hash": "40bc87c922819a27570ec53e4ee867ad61095e97b890f3678e84a116156b4740"
+      }
+    ],
+    "TP53": [
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "GOH",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/GOH-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/GOH-1729.pool.cif",
+        "ranked_hash": "512ea501e8ad61aa06e8134524daf5cdebc31c520b867b44d5c1e54e9adfdaec",
+        "raw_hash": "931c8000a3f3d343ffa06a3f4b0eb45efe54b91a10d156412fe74754b1d360a1"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "GOH",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/GOH-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/GOH-1730.pool.cif",
+        "ranked_hash": "3309ed15e7b7ab6b5db871db5813f7cc159d317ffac8196aedbcdec40ebaf15d",
+        "raw_hash": "40d47fac067c8c350810d1695e6f7581824e3ebb073dbc016a6537f29c1b6979"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "92O",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/92O-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/92O-1729.pool.cif",
+        "ranked_hash": "5d157ba9818b99f928af93e583bb43931d7f477b20165afe73f37ca6141bcf00",
+        "raw_hash": "862abc00a4a607540c46745b0a240e2f17c848c8c2a7bd38ed3911a7027d3841"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "92O",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/92O-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/92O-1730.pool.cif",
+        "ranked_hash": "cc7325d270883247f35c08edc277cd834126811a0b432d2b59bb8865a9cfe266",
+        "raw_hash": "ce65b5f7abe638723104a643e9298b52f7fd994438f0b98ece38d3b8028e018f"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "A1JMP",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/A1JMP-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/A1JMP-1729.pool.cif",
+        "ranked_hash": "dcd7b207304315b158c0e11ae8e52adc6a1c857094a3d2c8a4b4c228709da652",
+        "raw_hash": "09801c9bc0b0fb5899b8580593a411f35842804ba6c01c7e4827e1a72c781f13"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "A1JMP",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/A1JMP-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/A1JMP-1730.pool.cif",
+        "ranked_hash": "0155c32b63b263fbf004c2e41a0a251178a6486c3a1c83e9382ba37260173135",
+        "raw_hash": "e613c80079de57837016587883e80042465b6ef3391f47b8b37d86d8e28b9bbb"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "O83",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/O83-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/O83-1729.pool.cif",
+        "ranked_hash": "b0e7c4cd8c277441c11e12b52e652e0ef7bf992d070f97b470d484e1a0235366",
+        "raw_hash": "f9f15b6c3a6194dc4abc267ff6e38faf8854fbb0a64729d1fbd33a58f216d189"
+      },
+      {
+        "arm": "box",
+        "profile": "primary-hotspots",
+        "ligand": "O83",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/O83-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/box/O83-1730.pool.cif",
+        "ranked_hash": "3f9ede0a42d38e4efbc65643b0f7e5434398e5f5a934890ed6ad9aa0b5b27ea8",
+        "raw_hash": "a6a7e651f1c502f9115b9625e6fb723b936b95117616d6b520c2cffb7797bea4"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "GOH",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/GOH-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/GOH-1729.pool.cif",
+        "ranked_hash": "e72e2061ff9f070b20aacc70b5eb8dbc2e079368622a1a4f02ab22c9a5670406",
+        "raw_hash": "2b94de5a6323714a67407d56c95c7e73619e9f79d395123e55b54d23ba2dcdd7"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "GOH",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/GOH-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/GOH-1730.pool.cif",
+        "ranked_hash": "b122fe24014ee312ceca09792869ca7b9dca7e0e7189dd76d0934d81cc14947d",
+        "raw_hash": "50d99edfc405d7a9936ae5b90fb5dfbcc6dacc6dff3d601e49ebe7cb6080f3df"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "92O",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/92O-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/92O-1729.pool.cif",
+        "ranked_hash": "da9a2d07c6122a92e7fbc6f0ca1dff8cd36f7e086f322551257e778e9590384d",
+        "raw_hash": "68ded21db71d7b47dfe8a6458dd9517fc19b5d2595b35871e5cf51a2571c2edd"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "92O",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/92O-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/92O-1730.pool.cif",
+        "ranked_hash": "d5967d8471021b4a6e7ccac856f3624ce4114cf00cf93b8d628e0e1cfb1edb1f",
+        "raw_hash": "3c63a519dad773ae0da31d08d33a72517501439863c81ae2cd4f604ec05f8bec"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "A1JMP",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/A1JMP-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/A1JMP-1729.pool.cif",
+        "ranked_hash": "e2e9bd364e892366179a7c4c8d04cb82e06f8be08594288b88855ae10afab1e0",
+        "raw_hash": "6d7b8c52871f01f371df8f7c0d47628934a54cb46f94fb2ae0958634fd2b4e37"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "A1JMP",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/A1JMP-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/A1JMP-1730.pool.cif",
+        "ranked_hash": "91382d2149f0f22d9080c6d0392c6134ef2b6162a161d6f4e8203f8cfd369f69",
+        "raw_hash": "96f60cbb6aba99134e010318113310795faa9babaec8cbe4a32b7b294aa88297"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "O83",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/O83-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/O83-1729.pool.cif",
+        "ranked_hash": "cead5c8de2d51c428e98048b9cf89032214b192f8ebb677e2e778956428492ae",
+        "raw_hash": "66d16ae673b2a9da7c07cd7ddb54f6fb45b8d6ea7ae0853cade899633b0c0565"
+      },
+      {
+        "arm": "basin",
+        "profile": "primary-hotspots",
+        "ligand": "O83",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/O83-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/basin/O83-1730.pool.cif",
+        "ranked_hash": "3f3a377a8bf8174ec6e9e150996ac559a6686e0aec5bcbb387feabd04e0fd5b2",
+        "raw_hash": "6564907ba6fc03bed60ae2e5e493b9789e2ecbfda6bc380d4fb8ad93f9a7e884"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "GOH",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/GOH-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/GOH-1729.pool.cif",
+        "ranked_hash": "a7c9b5c0c5bd0bcaa2ae78db4bc57a7093dfe412036aa1088fd0da3ebd1a1fe0",
+        "raw_hash": "305d3a09583caca8e071a855fc533e43ae3200738246ff71c573703b823026a5"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "GOH",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/GOH-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/GOH-1730.pool.cif",
+        "ranked_hash": "3efa628c817564ac024bcf7cc6aea745f7ece511a8da4e54f06758e43125dc50",
+        "raw_hash": "cbea98e186e08256f1da54e8a46d707877d850a288c19934af5504721d26328a"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "92O",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/92O-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/92O-1729.pool.cif",
+        "ranked_hash": "23af561dcf96d7f1d52ab9037fb35078307a35fe84775f01b299a0854338b3a7",
+        "raw_hash": "a8c7b4fe92eace6656a37ae03008de1c3a5142b45d81076f38cf1a6a90d39187"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "92O",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/92O-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/92O-1730.pool.cif",
+        "ranked_hash": "9f9412e37d8eed7f15aa0fa5ee11c5916f6a70df66972057bdf0bc6638161ca9",
+        "raw_hash": "fe1b3189c5f367c89fd4db05721d201712b3e9fae96bad5b6fdf768ff0c95dc4"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "A1JMP",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/A1JMP-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/A1JMP-1729.pool.cif",
+        "ranked_hash": "f5fc0225128a787bdcb636f9216154c5c67690825aae10ed0b24462b0987e765",
+        "raw_hash": "40c2ba0045d54ec51390f10de51890488b569ab1f795c074490ef1c984420caa"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "A1JMP",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/A1JMP-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/A1JMP-1730.pool.cif",
+        "ranked_hash": "edcfe789e29d526d28c4f79da0a6fee7a37978e3c28274c54d97276a8f5f4c65",
+        "raw_hash": "235fd6f501030dad901c2df65fc70f3cd979a335a8c7216faac066426316cf88"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "O83",
+        "seed": 1729,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/O83-1729.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/O83-1729.pool.cif",
+        "ranked_hash": "a6ddb14d5e4e6463a403e8d37bd9e42bb427421d9db63e46eff1650e256b6cab",
+        "raw_hash": "95834a9f1083b45d457152203101470f8d66642e8e5c15add7fd7ff0a402831a"
+      },
+      {
+        "arm": "mixed",
+        "profile": "primary-hotspots",
+        "ligand": "O83",
+        "seed": 1730,
+        "ranked": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/O83-1730.cif",
+        "raw": "build-native-basin-restart-next/poses/TP53/primary-hotspots/mixed/O83-1730.pool.cif",
+        "ranked_hash": "f7642878d64590a5f0b9a493d5906cc5e483f9710501dc2df0019baf3616b029",
+        "raw_hash": "b11ebd2374e05ee09ba93b1d7bb3f9cb88cb0c7a0c303ef81eff0181a6ce9673"
+      }
+    ]
+  }
+}

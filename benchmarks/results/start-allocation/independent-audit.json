@@ -1,0 +1,36 @@
+{
+  "n": 133,
+  "archive_lanes": 218,
+  "max_archived_error": [
+    4.921874960928108e-07,
+    4.999999987376214e-07
+  ],
+  "arms": {
+    "native": {
+      "lanes": 311,
+      "starts": 23904,
+      "raw": 22716,
+      "alternatives": 0,
+      "fallback": 0
+    },
+    "energy": {
+      "lanes": 311,
+      "starts": 23904,
+      "raw": 22907,
+      "alternatives": 7869,
+      "fallback": 33
+    },
+    "coverage": {
+      "lanes": 311,
+      "starts": 23904,
+      "raw": 22799,
+      "alternatives": 7869,
+      "fallback": 33
+    }
+  },
+  "files": {
+    "build-native-placement-allocation-next/registration.json": "d5bb98daa3aebd0937cd224a33b4250bcf671269d4c1b4516543cd07cdf5b7d0",
+    "build-native-placement-allocation-next/results.json": "12a021481cbd2d63eeb01a73175b50f0ad049d5326a05de1c1ef4c382fee0b49",
+    "build-native-placement-allocation-next/physical-results.json": "3be4bbaad4eb0fee0e1217621a87ad12676ffdd11a6412065f33304a2e96d418"
+  }
+}

@@ -1,3 +1,18 @@
+# Fixed Dock 0.7.0
+
+**The new pose ranker selects nine poses from the full search pool.** On 612 matched human PoseX cross-docking cases, it returned a pose within 2 Å of the experimental structure that passed all physical checks in 394 cases. Vina 1.2.7 did so in 263. Both engines received the pocket and starting ligand geometry. The first-pose counts were 222 and 159. On the 236 cases with no receptor overlap with an earlier PoseBusters study, those counts were 87 and 88.
+
+[Compare all 860 cases and inspect the paired data](../benchmarks/results/external07/README.md). A [separate first-pose comparison](../benchmarks/results/external07/ALIGNED.md) uses local alignment and includes 24 published methods. Several recover more first poses. Neither experiment measures the ability to identify active molecules in a library.
+
+## Using 0.7
+
+Pass `--pose-ranker benchmarks/weights/pose-pool.fdpose` when docking. The flag enables the thorough search unless you select the iterative preset. With no ranker, ordinary runs use energy ordering.
+
+- [Prepare a pocket](preparation.md) from earlier co-crystals, search from shared ligand cores and compare residue contacts. Use the included two-receptor demo to trace consensus poses back to the receptor that generated them.
+- [Inspect ligand and receptor chemistry](preparation.md#try-alternative-ligand-states) with explicit protonation, optional Open Babel and Dimorphite-DL state enumeration, PROPKA histidine preparation, OpenMM relaxation, PLIP and ProLIF. Check the saved parent identities, rejected inputs and preparation diagnostics.
+- [Rebuild the model](../benchmarks/pose_ranking/README.md) or [recalculate paired results](../benchmarks/results/preparation/README.md#recalculate-paired-results). Grouped development tests found 466 qualifying first poses in 905 complexes, up from 235 with energy ordering. The distributed file is fitted to all development cases. Use the fold-specific models when reproducing these estimates.
+- Keep the original receptor and ligand chemistry as controls. In the 38-receptor follow-up, restrained minimization fixed six short contacts but reduced first-pose hits from 24 to 21. Neither ligand preparation program improved first-pose recovery in the 881-case follow-up.
+
 # Fixed Dock 0.6.0
 
 Fixed Dock 0.6 adds an optional interaction profile, a pose selector and a command for ranking a library from measured actives and inactives. The default docking score and search are unchanged.

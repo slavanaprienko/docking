@@ -69,11 +69,39 @@ bool resonance_bond(std::span<const ChemicalAtom> atoms, std::span<const Bond> b
         || (second == "N" && bonded_to_multiple(atoms, bonds, graph, a, "N"));
 }
 
+// In a supplied microstate, the choice of which terminal atom carries a
+// formal charge can be an arbitrary choice of resonance structure. Share
+// the native group's electrostatic weight across equivalent terminal sites.
+Type terminal_oxygen(std::span<const ChemicalAtom> atoms, std::span<const Bond> bonds,
+                     const Graph& graph, unsigned index) {
+    const auto fallback = atoms[index].charge < 0 ? Type::negative_oxygen : Type::oxygen_acceptor;
+    if (graph[index].size() != 1) return fallback;
+    const unsigned center = graph[index].front().atom;
+    const auto& group = atoms[center];
+    if (group.element != "C" && group.element != "P" && group.element != "S" &&
+        !(group.element == "N" && group.charge == 1)) return fallback;
+    unsigned oxo = 0, anions = 0;
+    for (const auto [other, bond] : graph[center]) {
+        if (atoms[other].element != "O" || graph[other].size() != 1 || bonds[bond].aromatic) continue;
+        oxo += atoms[other].charge == 0 && bonds[bond].order == 2;
+        anions += atoms[other].charge == -1 && bonds[bond].order == 1;
+    }
+    if (!oxo || !anions) return fallback;
+    if (group.element == "N" && oxo == 1 && anions == 1) return Type::oxygen_acceptor;
+    if (group.charge != 0) return fallback;
+    if (oxo == anions) return Type::carboxylate_oxygen;
+    if (oxo == 2 && anions == 1) return Type::sulfonate_oxygen;
+    if (oxo == 1 && anions == 2) return Type::phosphate_oxygen;
+    return fallback;
+}
+
 Type ligand_type(std::span<const ChemicalAtom> atoms, std::span<const Bond> bonds,
-                 const Graph& graph, unsigned index, Type base) {
+                 const Graph& graph, unsigned index, Type base, LigandProtonation protonation) {
     const auto& atom = atoms[index];
+    const bool supplied = protonation == LigandProtonation::supplied;
     bool has_hydrogen = false, has_hetero = false, conjugated = false, sulfonamide = false;
-    bool amidine = false;
+    bool amidine = false, acidic_oxygen = false;
+    unsigned positive_group_size = 0;
     unsigned heavy_degree = 0, heavy_order = 0;
     for (const auto [neighbor, bond] : graph[index]) {
         if (atoms[neighbor].element == "H" || atoms[neighbor].element == "D") {
@@ -88,24 +116,52 @@ Type ligand_type(std::span<const ChemicalAtom> atoms, std::span<const Bond> bond
             const auto count_nitrogen = std::ranges::count_if(graph[neighbor], [&](Neighbor next) {
                 return atoms[next.atom].element == "N" && !atoms[next.atom].aromatic;
             });
-            amidine |= count_nitrogen >= 2 && bonded_to_multiple(atoms, bonds, graph, neighbor, "N");
+            if (count_nitrogen >= 2 && bonded_to_multiple(atoms, bonds, graph, neighbor, "N")) {
+                amidine = true;
+                if (supplied && std::ranges::any_of(graph[neighbor], [&](Neighbor next) {
+                        const auto& candidate = atoms[next.atom];
+                        return candidate.element == "N" && candidate.charge == 1 && bonds[next.bond].order == 2;
+                    })) positive_group_size = static_cast<unsigned>(count_nitrogen);
+            }
         }
         if (bonds[bond].order == 1 && !bonds[bond].aromatic) {
             conjugated |= resonance_bond(atoms, bonds, graph, neighbor, index);
             sulfonamide |= atoms[neighbor].element == "S"
                 && bonded_to_multiple(atoms, bonds, graph, neighbor, "O");
+            if (supplied && base == Type::oxygen) {
+                const auto& element = atoms[neighbor].element;
+                acidic_oxygen |= (element == "C" || element == "P" || element == "S")
+                    && bonded_to_multiple(atoms, bonds, graph, neighbor, "O");
+            }
         }
     }
     if (base == Type::carbon) return has_hetero ? Type::polar_carbon : Type::carbon;
     if (base == Type::oxygen) {
+        if (supplied && !has_hydrogen) return terminal_oxygen(atoms, bonds, graph, index);
+        if (supplied && acidic_oxygen) return Type::oxygen_donor;
         if (atom.charge < 0) return Type::negative_oxygen;
         return has_hydrogen ? Type::oxygen_both : Type::oxygen_acceptor;
     }
+    if (supplied && base == Type::sulfur && atom.charge < 0) return Type::negative_sulfur;
     if (base == Type::sulfur && !atom.aromatic && graph[index].size() <= 2) {
         return Type::sulfur_acceptor;
     }
     if (base != Type::nitrogen) return base;
-    if (atom.charge > 0 || amidine) {
+    if (supplied && atom.charge < 0) {
+        return has_hydrogen ? Type::negative_nitrogen_donor : Type::negative_nitrogen;
+    }
+    if (positive_group_size == 2) {
+        return has_hydrogen ? Type::histidinium_nitrogen : Type::shared_aprotic_nitrogen;
+    }
+    if (positive_group_size == 3) {
+        return has_hydrogen ? Type::guanidinium_donor : Type::guanidinium_aprotic;
+    }
+    // A nitro group is polar but is not an exposed cationic amine.
+    if (supplied && atom.charge == 1 && bonded_to_multiple(atoms, bonds, graph, index, "O") &&
+        std::ranges::any_of(graph[index], [&](Neighbor next) {
+            return atoms[next.atom].element == "O" && atoms[next.atom].charge == -1;
+        })) return Type::nitrogen;
+    if (atom.charge > 0 || (!supplied && amidine)) {
         return has_hydrogen ? Type::positive_nitrogen : Type::positive_aprotic_nitrogen;
     }
     if (sulfonamide && has_hydrogen) return Type::sulfonamide_nitrogen;
@@ -116,7 +172,7 @@ Type ligand_type(std::span<const ChemicalAtom> atoms, std::span<const Bond> bond
             return !bonded.aromatic && (bonded.element == "C" || bonded.element == "H"
                                       || bonded.element == "D");
         });
-    if (alkyl_amine) return Type::positive_nitrogen;
+    if (!supplied && alkyl_amine) return Type::positive_nitrogen;
     if (conjugated || (atom.aromatic && has_hydrogen)) {
         return has_hydrogen ? Type::nitrogen_donor : Type::nitrogen;
     }
@@ -161,7 +217,16 @@ Chemistry chemistry(Type type) {
         {1.53f, false, false, true,  -0.60f},
         {1.61f, false, true,  false},
         {1.61f, false, false, false,  0.65f},
-        {1.61f, false, true,  false,  0.325f}, // Ring nitrogens share the protonated group charge.
+        {1.61f, false, true,  false,  0.325f}, // Histidinium or amidinium donor
+        {1.61f, false, false, false,  0.325f},
+        {1.61f, false, true,  false,  0.65f / 3},
+        {1.61f, false, false, false,  0.65f / 3},
+        {1.61f, false, false, true,  -0.60f},
+        {1.61f, false, true,  true,  -0.60f},
+        {1.86f, false, false, true,  -0.60f},
+        {1.53f, false, false, true,  -0.30f},
+        {1.53f, false, false, true,  -0.20f},
+        {1.53f, false, false, true,  -0.40f},
     }};
     return properties[type_index(type)];
 }
@@ -251,7 +316,7 @@ std::vector<Atom> prepare_receptor(std::span<const ChemicalAtom> input) {
 }
 
 Ligand prepare_ligand(std::string id, std::span<const ChemicalAtom> input,
-                      std::span<const Bond> bonds) {
+                      std::span<const Bond> bonds, LigandProtonation protonation) {
     Graph graph(input.size());
     for (unsigned i = 0; i < bonds.size(); ++i) {
         const auto& bond = bonds[i];
@@ -266,14 +331,18 @@ Ligand prepare_ligand(std::string id, std::span<const ChemicalAtom> input,
         const auto& atom = input[i];
         const auto base = element_of(atom).type;
         hydrogen.push_back(base == Type::hydrogen);
-        ligand.atoms.push_back({atom.position, ligand_type(input, bonds, graph, i, base), 0});
+        ligand.atoms.push_back({atom.position, ligand_type(input, bonds, graph, i, base, protonation), 0});
         ligand.names.push_back(atom.name);
         ligand.elements.push_back(atom.element);
+        ligand.aromatic.push_back(atom.aromatic);
         if (hydrogen.back()) continue;
         ligand.heavy_atoms.push_back(i);
         center += atom.position;
     }
     if (ligand.heavy_atoms.empty()) throw std::runtime_error(ligand.id + " has no heavy atoms");
+    for (const auto& bond : bonds) {
+        if (bond.aromatic) ligand.aromatic[bond.a] = ligand.aromatic[bond.b] = true;
+    }
     for (const auto i : ligand.heavy_atoms) {
         const auto c = chemistry(ligand.atoms[i].type);
         if (!c.donor && !c.acceptor && c.charge == 0) continue;

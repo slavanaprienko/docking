@@ -1,0 +1,54 @@
+{
+  "cases": 905,
+  "groups": 279,
+  "input_fingerprints": {
+    "features": {
+      "dtype": "<f4",
+      "sha256": "87682b0fecac9758c06f93d17161898245e781dd9c22390895872142f969d4db",
+      "shape": [
+        106033,
+        195
+      ]
+    },
+    "group_lengths": {
+      "dtype": "<i8",
+      "sha256": "76ccf7b81f1df5098da3193eccd033599f33b0f4b0fb1e1f0df94317a2902c1a",
+      "shape": [
+        905
+      ]
+    },
+    "rmsd_A": {
+      "dtype": "<f8",
+      "sha256": "ae6961d254132e04e5d7650b932a6a564d608979b937eba469971e69dadac2f3",
+      "shape": [
+        106033
+      ]
+    },
+    "weights": {
+      "dtype": "<f8",
+      "sha256": "f65ef34a05acbf5f15c85da94cd65d8e87346cdf23d1e12482598964899d8005",
+      "shape": [
+        106033
+      ]
+    }
+  },
+  "matching_full_cases": 905,
+  "matching_sample_cases": 905,
+  "model_bytes_equal": true,
+  "poses": 1023813,
+  "provenance": {
+    "environment": "macOS arm64, Apple M2",
+    "gemmi": "0.7.5",
+    "label_rdkit": "2026.09.3",
+    "lightgbm": "4.6.0",
+    "manifest": "b4d3aef9813da4b156975aaf3351be8e4247af6fe16052d3a28d08f76f3cfe42",
+    "numpy": "1.26.4",
+    "preparation_rdkit": "2023.09.5",
+    "python": "3.12",
+    "trainer": "d05f545d97c5ea1c4cead03493679c583482067a97b920f6aec3e7460e76bdb1",
+    "training_features": "901ff1449cdbfab9c4ed66d072ca409cb5a5d89c3977d36bf54a3ed24feeae0c"
+  },
+  "refitted_model_sha256": "6ece142c14639e08f1d0bebc46d3774ef8d784d24504edfbb87c33863c3c9616",
+  "sampled_poses": 106033,
+  "seed": 167
+}

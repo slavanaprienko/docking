@@ -1,0 +1,11 @@
+# Optional state enumeration and contact analysis. Install in a separate Python 3.12 environment.
+gemmi==0.7.5
+numpy==2.3.5
+rdkit==2026.9.3
+scipy==1.18.1
+openbabel==3.2.1
+dimorphite-dl==2.1.0
+plip==3.0.2
+prolif==2.2.3
+pdb2pqr==3.8.0
+propka==3.5.1

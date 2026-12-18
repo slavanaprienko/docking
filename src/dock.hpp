@@ -74,7 +74,10 @@ enum class Type : unsigned {
     nitrogen_both, oxygen, oxygen_donor, oxygen_acceptor, oxygen_both,
     sulfur, phosphorus, fluorine, chlorine, bromine, iodine, metal,
     sulfur_acceptor, positive_nitrogen, negative_oxygen, sulfonamide_nitrogen,
-    positive_aprotic_nitrogen, histidinium_nitrogen, count
+    positive_aprotic_nitrogen, histidinium_nitrogen,
+    shared_aprotic_nitrogen, guanidinium_donor, guanidinium_aprotic,
+    negative_nitrogen, negative_nitrogen_donor, negative_sulfur,
+    carboxylate_oxygen, sulfonate_oxygen, phosphate_oxygen, count
 };
 inline constexpr auto type_count = static_cast<unsigned>(Type::count);
 inline constexpr auto type_index(Type type) { return static_cast<unsigned>(type); }
@@ -161,6 +164,9 @@ struct Ligand {
     std::vector<HydrogenRotor> hydrogen_rotors;
     std::vector<ClashPair> one_four_pairs;
     std::vector<PolarNeighbors> polar_neighbors;
+    // Indexed by atom, including hydrogens. Preserve both CCD aromatic flags
+    // for pose contacts without changing atom typing or rotatable bonds.
+    std::vector<bool> aromatic;
 };
 
 struct Box {
@@ -187,6 +193,19 @@ struct SearchOptions {
     float hydration_weight = 1;
     float water_bridge = 0;
     std::span<const ContactTriplet> contact_triplets;
+
+    void thorough(bool walks = false) {
+        starts = 768;
+        conformers = 120;
+        orientations = 128;
+        steps = 64;
+        box_restart = 256;
+        iterative = walks;
+        basin_restart = walks ? 1536 : 128;
+        diverse_conformers = true;
+        relax_box = true;
+        staged = false;
+    }
 };
 
 struct Result {
@@ -194,10 +213,14 @@ struct Result {
     std::vector<Vec> coordinates;
 };
 
+enum class LigandProtonation { from_file, infer, supplied };
+
 std::vector<Atom> read_receptor(const std::filesystem::path& path, const std::string& chain);
-Ligand read_ligand(const std::filesystem::path& path);
+Ligand read_ligand(const std::filesystem::path& path,
+                   LigandProtonation protonation = LigandProtonation::from_file);
 void read_ligand_batches(std::istream& input, const std::string& source, std::size_t batch_size,
-                         const std::function<void(std::span<const Ligand>)>& consume);
+                         const std::function<void(std::span<const Ligand>)>& consume,
+                         LigandProtonation protonation = LigandProtonation::from_file);
 void write_poses(const std::filesystem::path& path, const Ligand& ligand,
                  std::span<const Result> results, std::span<const float> packing_scores = {});
 

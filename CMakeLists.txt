@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(fixed_dock VERSION 0.6.0 LANGUAGES CXX)
+project(fixed_dock VERSION 0.7.0 LANGUAGES CXX)
 
 find_package(Threads REQUIRED)
 find_path(GEMMI_INCLUDE_DIR gemmi/cif.hpp REQUIRED)
@@ -9,6 +9,8 @@ include(CheckIPOSupported)
 
 option(FIXED_DOCK_NATIVE "Tune release builds for this CPU" ON)
 option(FIXED_DOCK_BUILD_PARALLEL_REFINE "Also build fixed-dock-parallel-refine" OFF)
+option(FIXED_DOCK_BUILD_POSE_ARCHIVE "Build and install the archive exporter for history workflows" OFF)
+option(FIXED_DOCK_BUILD_TESTS "Build native regression tests for CTest" OFF)
 
 set(dock_interaction_sources
     src/structure.cpp
@@ -17,8 +19,9 @@ set(dock_interaction_sources
     src/grid.cpp
     src/hydrogen.cpp
     src/score_model.cpp)
-set(dock_command_sources
-    src/main.cpp
+set(dock_search_sources
+    src/pose_ranker.cpp
+    src/pose_contacts.cpp
     src/search.cpp
     src/template_packing.cpp
     ${dock_interaction_sources})
@@ -40,6 +43,7 @@ check_ipo_supported(RESULT fixed_dock_has_ipo LANGUAGES CXX)
 
 set(grid_cache_sources
     CMakeLists.txt
+    src/structure.cpp
     src/grid.cpp
     src/grid_cache.hpp
     src/dock.hpp
@@ -60,7 +64,7 @@ string(APPEND grid_cache_inputs
 string(SHA256 grid_cache_abi "${grid_cache_inputs}")
 
 function(add_dock_command target abi)
-    add_executable(${target} ${dock_command_sources})
+    add_executable(${target} ${ARGN} ${dock_search_sources})
     target_include_directories(${target} SYSTEM PRIVATE ${GEMMI_INCLUDE_DIR})
     target_compile_features(${target} PRIVATE cxx_std_20)
     target_compile_definitions(${target} PRIVATE FIXED_DOCK_VERSION="${PROJECT_VERSION}"
@@ -78,8 +82,16 @@ function(add_dock_command target abi)
     endif()
 endfunction()
 
-add_dock_command(fixed-dock "${grid_cache_abi}")
+add_dock_command(fixed-dock "${grid_cache_abi}" src/main.cpp)
 install(TARGETS fixed-dock RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+
+add_dock_command(fixed-dock-pose-archive "${grid_cache_abi}" EXCLUDE_FROM_ALL
+                 benchmarks/pose_ranking/archive.cpp)
+target_include_directories(fixed-dock-pose-archive PRIVATE src)
+if(FIXED_DOCK_BUILD_POSE_ARCHIVE)
+    set_target_properties(fixed-dock-pose-archive PROPERTIES EXCLUDE_FROM_ALL FALSE)
+    install(TARGETS fixed-dock-pose-archive RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+endif()
 
 add_executable(fixed-dock-pose-terms EXCLUDE_FROM_ALL benchmarks/pose_terms.cpp ${dock_interaction_sources})
 target_include_directories(fixed-dock-pose-terms PRIVATE src)
@@ -112,7 +124,7 @@ if(FIXED_DOCK_BUILD_PARALLEL_REFINE)
     else()
         message(STATUS "fixed-dock-parallel-refine: standard implementation on this configuration")
     endif()
-    add_dock_command(fixed-dock-parallel-refine "${parallel_abi}")
+    add_dock_command(fixed-dock-parallel-refine "${parallel_abi}" src/main.cpp)
     if(enable_parallel_refine)
         target_compile_definitions(fixed-dock-parallel-refine PRIVATE
                                    $<$<CONFIG:Release>:FIXED_DOCK_PARALLEL_REFINE>)
@@ -131,5 +143,13 @@ if(tune_for_host AND FIXED_DOCK_HAS_NATIVE_FLAG)
     target_compile_options(fixed-dock-template-matcher PRIVATE $<$<CONFIG:Release>:${native_flag}>)
 endif()
 install(TARGETS fixed-dock-template-matcher LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+
+if(FIXED_DOCK_BUILD_TESTS)
+    enable_testing()
+    add_dock_command(fixed-dock-pose-tests "${grid_cache_abi}" tests/pose_contacts.cpp)
+    target_include_directories(fixed-dock-pose-tests PRIVATE src)
+    add_test(NAME pose-contacts-and-ranking COMMAND fixed-dock-pose-tests
+             "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/weights/pose-pool.fdpose")
+endif()
 
 include(cmake/Packaging.cmake)

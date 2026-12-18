@@ -5,6 +5,9 @@ The examples run from the source directory after the [installation steps](instal
 | What you have | Where to start |
 | --- | --- |
 | One receptor and a co-crystal | [Redock at the observed pocket](#redock-at-a-co-crystal-pocket) |
+| Earlier co-crystals and a new compound | [Transfer a binding pattern to a new ligand](preparation.md#prepare-a-reusable-pocket) |
+| Ambiguous ligand or receptor chemistry | [Compare chemical states and contacts](preparation.md#try-alternative-ligand-states) |
+| Several pockets already prepared | [Merge predicted poses across receptor states](preparation.md#compare-receptor-states) |
 | Measured assay labels and a candidate library | [Fit the TSV ensemble](#rank-an-unlabeled-library-with-measured-controls) |
 | One receptor and a known binder or measured labels | [Rank by ligand evidence](#rank-with-known-binders) |
 | One receptor and no known ligands | [Dock at a supplied or predicted pocket](#dock-without-known-ligands) |
@@ -37,7 +40,9 @@ Open the result's `scores.tsv` for original input IDs and the corresponding pose
 
 ### Spend more CPU time on pose accuracy
 
-For a known pocket or a shortlist, try the fitted thorough search. It samples more ligand shapes and refines up to 1,152 placements per ligand.
+If the first pose matters most, [rank the whole pool](preparation.md#rank-a-pose-pool) with `--pose-ranker benchmarks/weights/pose-pool.fdpose`. It uses the thorough search and may keep a placement that would otherwise be discarded. Check alternatives in the pose file. This model ranks poses of the same ligand. It has no cross-molecule activity scale.
+
+For a separate energy-based comparison, try the fitted thorough search. It samples more ligand shapes and refines up to 1,152 placements per ligand.
 
 ```sh
 python -m fixed_dock --native build/fixed-dock \

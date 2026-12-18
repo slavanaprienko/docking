@@ -2,7 +2,7 @@
 
 Fixed Dock is an independently implemented, CPU-based molecular docking engine. AI coding agents created it autonomously as a research artifact. The author does not maintain it or provide support, fixes, or updates.
 
-This archive contains the `fixed-dock` executable, its template-matcher library, two optional score profiles, and a redocking example. The companion source archive adds automatic input conversion, Python screening and calibration, benchmark records, and agent skills.
+This archive contains the `fixed-dock` executable, its template-matcher library, two energy profiles, a pose ranker and a redocking example. The companion source archive adds automatic input conversion, Python screening and calibration, benchmark records, and agent skills.
 
 ## Run the included example
 
@@ -17,6 +17,19 @@ bin/fixed-dock \
 ```
 
 The output contains up to nine ranked poses. Read `bin/fixed-dock --help` for native input, search, and output options. The receptor chain uses mmCIF `label_asym_id`. Box centers and sizes use Å. The example uses RCSB PDB entry [3PTB](https://www.rcsb.org/structure/3PTB) and its CCD component [BEN](https://www.rcsb.org/ligand/BEN).
+
+## Rank the full pose pool
+
+```sh
+bin/fixed-dock \
+  --receptor share/fixed-dock/examples/3PTB.cif --chain A \
+  --ligand share/fixed-dock/examples/BEN.cif \
+  --center -1.7591 14.4610 16.9158 --size 20 20 20 \
+  --threads 1 --seed 1 --pose-ranker share/fixed-dock/weights/pose-pool.fdpose \
+  --out benzamidine-ranked.cif
+```
+
+The ranker enables the thorough search. It chooses among placements of a single molecule. The energy printed for each pose stays on the native scale, so ranked poses can appear out of energy order. Use the source workflows to assess activity on a library.
 
 ## Try the refitted interaction weights
 
@@ -36,4 +49,4 @@ Use `casf-two-range.fdweights` in the same directory to test the earlier fit. Co
 
 ## Score a library
 
-Use `--ligand-batch library.cif` with `--scores-out scores.tsv`. Each CIF block needs atom elements, ideal Cartesian coordinates, and bond orders. Add `--grid-cache maps` to reuse receptor maps across invocations. A lower score ranks a pose earlier. Native scores are in arbitrary units. For models that rank activity or combine scores across receptor states, use the workflows in the source archive.
+Use `--ligand-batch library.cif` with `--scores-out scores.tsv`. Each CIF block needs atom elements, ideal Cartesian coordinates, and bond orders. Add `--grid-cache maps` to reuse receptor maps across invocations. With energy ordering, a lower score ranks a pose earlier. Native scores are in arbitrary units. For models that rank activity or combine scores across receptor states, use the workflows in the source archive.

@@ -16,6 +16,23 @@ Use `--center X Y Z`, `--site-residues`, `--cocrystal-instance`, `--predicted-po
 
 The frontend reserves a new output directory. `scores.tsv` preserves original ligand IDs and identifies rejected preparations and missing poses. A partial run returns status 1 and retains successful results. Invocation or input setup errors return status 2. The native TSV and log retain the engine's original output. Use `--scores-only` for libraries where pose files would be large.
 
+### Select poses and control protonation
+
+Use `--pose-ranker benchmarks/weights/pose-pool.fdpose` in the Python frontend or the native CLI to select placements from the entire refined pool. This option enables the thorough preset unless you select `--iterative`. Do not supply individual search budgets with a preset. The reported score is the native energy of the returned placement. The pose order can differ from energy order.
+
+Use `--ligand-protonation auto` to honor the `_fixed_dock_ligand.protonation supplied` tag on individual CCD records and infer roles on the rest. Use `supplied` to rely on each formal charge and its explicit bonded hydrogens or `infer` to force the default rules. See [state preparation and diagnostics](preparation.md).
+
+| Command | Inputs and outputs |
+| --- | --- |
+| `python -m fixed_dock.history prepare` | Align earlier co-crystals or import positioned binders. Write `pocket.json`, receptor, ligand files and residue contacts. |
+| `python -m fixed_dock.history dock` | Screen against a prepared pocket. Add `--guided` for shared-core starts and `--contact-prior` for the mapped contact profile. Inspect `ranking.jsonl`, `scores.tsv` and pose files. |
+| `python -m fixed_dock.ensemble` | Align runs from several prepared pockets and trace each retained pose to its receptor. |
+| `python -m fixed_dock.ligand_states` | Enumerate supplied or pH-dependent states with parent identities and a record of failures. |
+| `python -m fixed_dock.interactions` | Inspect contacts with `--run DIR` or [`--ensemble DIR`](preparation.md#trace-an-interaction-to-the-receptor-that-generated-the-pose). Add `--plip` or `--prolif` for interaction types. |
+| `python benchmarks/receptor_relaxation/prepare.py` | Prepare a standard receptor with PDBFixer and restrained OpenMM minimization. Read `quality.json` before using a variant. |
+| `python examples/pocket_demo.py` | Exercise a two-structure workflow with the included examples. |
+| `python benchmarks/pose_ranking/fetch.py` | Retrieve or verify the registered development inputs. See [training and archives](../benchmarks/pose_ranking/README.md). |
+
 ## Set up the protein and search
 
 | Command | Purpose |
@@ -54,6 +71,7 @@ The original [local development notes](../benchmarks/local-workflows.md) describ
 | Command | Purpose |
 | --- | --- |
 | `pose_reference.py` | Compare predicted poses to complete deposited ligand copies in the receptor frame. |
+| `reference_stereo.py` | Check the input ligand and optional poses for tetrahedral geometry that disagrees with a deposited ligand. |
 | `pose_checks.py` | Apply the recorded PoseBusters checks to a benchmark report. |
 | `pose_selector.py --receptor protein.cif --ligand query.cif --poses poses.cif` | [Rank up to nine poses](../benchmarks/results/transfer/README.md#reproduce-the-coefficient-fit) from the CASF thorough profile using a frozen model. Build `fixed-dock-pose-terms` first. |
 | `pose_diagnostics.py` | Diagnose ranking, geometry, and native energy contributions in a pose set. |
@@ -66,5 +84,15 @@ python benchmarks/pose_reference.py \
   --structure benchmarks/structures/3PTB.cif --component benchmarks/components/BEN.cif \
   --label-asym-id C --poses build/redock/poses/ligand-1-poses.cif
 ```
+
+A low RMSD can hide a reversed stereocenter. Check the ligand before interpreting a redocking result. This example uses the bundled BRD4 complex.
+
+```sh
+python benchmarks/reference_stereo.py \
+  --structure benchmarks/structures/3MXF.cif --component benchmarks/components/JQ1.cif \
+  --label-asym-id B > stereo.json
+```
+
+Use `--query prepared.cif` for a separately prepared ligand CCD. Add `--poses poses.cif` to compare each ranked model with each complete deposited alternative. The JSON lists the atoms and geometry behind each flag. Review `opposite`, `ambiguous` and `unknown` before interpreting the result. A ligand with `no_assessable_center` had no eligible tetrahedral center. The checker leaves inputs unchanged. See the [905-case diagnostic](../benchmarks/results/preparation/README.md#can-the-input-reproduce-the-reference-stereochemistry).
 
 The [benchmark protocols](../benchmarks/README.md) give inputs and budgets. The [research snapshot](../benchmarks/results/README.md) gives measured comparisons and limits.

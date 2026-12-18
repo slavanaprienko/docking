@@ -1,0 +1,56 @@
+{
+  "agreement": {
+    "all_ranked_rmsds_exact": true,
+    "arm_totals_and_statuses": true,
+    "paired_comparisons": 96
+  },
+  "geometry_and_26_check_groups": {
+    "cross": 638,
+    "self": 222
+  },
+  "prediction_digests": {
+    "primary": "684210d37521a813ccc32dc6e4684b308bc845b37b2954df1933ec9daabb22a9",
+    "pxplus": "64bcc9e4e4e83d78d2d71056d088c4bfbd595d488a7a235a911f085aba9ee9be",
+    "water": "1759c4e461e0c2339e2f963ed4455a206f22bfdda224644a79ff9c73dd896147"
+  },
+  "reference_archive_sha256": "66e2314ddcd9eea769a8fb000ffe21be5d6bbf799eb3ebe288ad657490eae186",
+  "reports": {
+    "production": {
+      "cached_from_predecessor": 0,
+      "case_count": 860,
+      "evaluator": "4c6a7c22d06a661ec43041df8b85e6836cd3886fcbdd7bf8faa332eeef80cc1f",
+      "experiment": "a93492054fb6a04ec7482d4d0620e8bdb2307d1a5894a1de15a752408cae744b",
+      "per_case_unique": 44461,
+      "provisional_geometry": "8ad29471a89236b115dd2d4c281d07d738735087e0a3bd0724b6b1c312cc4819",
+      "report": "f6590df8e61e29e5b8b850a6ca3a6ef432aa2a8f594305b6159cf5ff83a6b42f",
+      "selected_slots": 52531
+    },
+    "supplementary": {
+      "cached_from_predecessor": 10900,
+      "case_count": 860,
+      "evaluator": "f6cfe1d7553e11e06be22ade33dd36acf9b07c9e2fea513b47384f0a73fdabeb",
+      "experiment": "abb462b5903617df5d9a09d546b382a70b01898826b16641adfe5979b7799511",
+      "per_case_unique": 20973,
+      "provisional_geometry": "d165825ffbcb86ddf9f47ad6650099b505cdcdd757c2636a8a0bc2f6982f3168",
+      "report": "6159845520118ac122f7d594497cbdbdcc3ae1e0c03c7a8f5512c508d7f2bd42",
+      "selected_slots": 60624
+    },
+    "water": {
+      "cached_from_predecessor": 8942,
+      "case_count": 860,
+      "evaluator": "5843765b68b781955ad996af4d0c7627624ef65cf5931f397527f4c19c205cf1",
+      "experiment": "29c6a27ddf441480103dd4ec251b1348270b76e39467628c2a928ee6bc00f7c8",
+      "per_case_unique": 12834,
+      "provisional_geometry": "b96899328316140fff39dcd90de4fcf286eeb34a1488d7df25f97fa9705415a4",
+      "report": "1f65159d1f68418c3e62d5cd3e045d0201e3ebc331f60887a900c02e2b500415",
+      "selected_slots": 45468
+    }
+  },
+  "schema": 1,
+  "versions": {
+    "gemmi": "0.7.5",
+    "numpy": "2.5.5",
+    "posebusters": "0.6.5",
+    "rdkit": "2026.9.3"
+  }
+}

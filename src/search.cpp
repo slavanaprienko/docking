@@ -1,5 +1,6 @@
 #include "dock.hpp"
 #include "guide_fit.hpp"
+#include "historical_search.hpp"
 #include "hydration.hpp"
 #include "placement_guide.hpp"
 #include "parallel_refine.hpp"
@@ -1129,7 +1130,16 @@ Vec rotation_gradient(Vec r, Vec torque) {
 
 struct Wrench { Vec force, torque; };
 
-class Objective {
+struct NoHistoricalTether {};
+
+struct HistoricalTether {
+    std::span<const HistoricalTarget> targets;
+    float spring{};
+};
+
+template<class Tether>
+class SearchObjective {
+    [[no_unique_address]] Tether tether;
     const Grid& grid;
     const Ligand& ligand;
     const Conformer& shape;
@@ -1157,10 +1167,11 @@ class Objective {
     }
 
 public:
-    Objective(const Grid& grid, const Ligand& ligand, const Conformer& c,
-              const Vector& scale, Transform start, std::span<const ClashBlock> blocks = {},
-              std::span<const HydrationSite> sites = {}, float weight = 0, float bridge = 0)
-        : grid(grid), ligand(ligand), shape(c), scale(scale), start(start), blocks(blocks),
+    SearchObjective(const Grid& grid, const Ligand& ligand, const Conformer& c,
+                    const Vector& scale, Transform start, std::span<const ClashBlock> blocks = {},
+                    std::span<const HydrationSite> sites = {}, float weight = 0, float bridge = 0,
+                    Tether tether = {})
+        : tether(tether), grid(grid), ligand(ligand), shape(c), scale(scale), start(start), blocks(blocks),
           hydration_sites(weight > 0 ? sites : std::span<const HydrationSite>{}),
           hydration_weight(weight), water_bridge(bridge), geometry(ligand),
           angles(c.angles.size()), gradients(ligand.atoms.size()),
@@ -1209,6 +1220,19 @@ public:
             score += detail::hydration_energy(ligand, geometry.points, offset, hydration_sites,
                                               hydration_weight, water_bridge, gradients, hydration_gradients, total);
         }
+        if constexpr (std::is_same_v<Tether, HistoricalTether>) {
+            if (tether.spring > 0) {
+                constexpr float variance = 1.2f * 1.2f;
+                for (const auto& target : tether.targets) {
+                    const Vec delta = (geometry.points[target.atom] + offset) - target.reference;
+                    const float value = std::sqrt(1.f + dot(delta, delta) / variance);
+                    score += tether.spring * variance * (value - 1.f);
+                    const Vec grad = delta * (tether.spring / value);
+                    gradients[target.atom] += grad;
+                    total += grad;
+                }
+            }
+        }
         // A trial must improve strictly. All remaining clash and torsion
         // penalties are nonnegative, and rejected gradients are never used.
         // The initial evaluation has no finite cutoff and always writes g.
@@ -1254,6 +1278,9 @@ public:
     }
 };
 
+using Objective = SearchObjective<NoHistoricalTether>;
+using HistoricalObjective = SearchObjective<HistoricalTether>;
+
 float inner(std::span<const float> a, std::span<const float> b) {
     return std::inner_product(a.begin(), a.end(), b.begin(), 0.0f);
 }
@@ -1271,7 +1298,8 @@ struct Refinement {
     float gamma{1};
     bool ended{};
 
-    Refinement(Objective& objective, std::span<float> workspace, std::size_t n,
+    template<class ObjectiveType>
+    Refinement(ObjectiveType& objective, std::span<float> workspace, std::size_t n,
                std::span<const float> initial = {}) {
         const auto block = [&](std::size_t i) { return workspace.subspan(i * n, n); };
         x = block(0);
@@ -1288,7 +1316,8 @@ struct Refinement {
         score = objective.evaluate(x, g);
     }
 
-    void advance(Objective& objective, const Vector& scale, unsigned steps) {
+    template<class ObjectiveType>
+    void advance(ObjectiveType& objective, const Vector& scale, unsigned steps) {
         if (ended) return;
         const auto n = x.size();
         for (unsigned iteration = 0; iteration < steps; ++iteration) {
@@ -1355,7 +1384,8 @@ struct Refinement {
     }
 };
 
-Result refine(Objective objective, const Vector& scale, unsigned steps,
+template<class ObjectiveType>
+Result refine(ObjectiveType objective, const Vector& scale, unsigned steps,
               std::uint8_t* finished = nullptr, std::span<float> parameters = {}) {
     // Six rigid coordinates plus up to eighteen torsions fit without an allocation.
     std::array<float, state_vectors * 24> local;
@@ -1407,6 +1437,77 @@ bool in_box(const Grid& grid, const Ligand& ligand, const Result& pose) {
     return std::isfinite(pose.score) && std::ranges::all_of(ligand.heavy_atoms, [&](unsigned i) {
         return grid.contains(pose.coordinates[i], 0.1f);
     });
+}
+
+std::vector<Seed> historical_seeds(const Grid& grid, const Ligand& ligand,
+                                   std::span<const Conformer> shapes, const HistoricalMapping& mapping) {
+    std::vector<Seed> pool;
+    std::vector<std::array<double, 3>> from, to;
+    from.reserve(mapping.targets.size());
+    to.reserve(mapping.targets.size());
+    for (const auto& target : mapping.targets) {
+        const auto p = target.reference;
+        to.push_back({p.x, p.y, p.z});
+    }
+    for (unsigned i = 0; i < shapes.size(); ++i) {
+        const auto& shape = shapes[i];
+        from.clear();
+        for (const auto& target : mapping.targets) {
+            const auto p = shape.points[target.atom];
+            from.push_back({p.x, p.y, p.z});
+        }
+        const auto fit = detail::fit_guide(from, to);
+        if (!fit) continue;
+        const Transform pose{fit->rotation, fit->translation};
+        float score = shape.strain;
+        for (const auto atom : ligand.heavy_atoms) {
+            const auto energy = grid.sample(ligand.atoms[atom].type, pose(shape.points[atom])).score;
+            score += energy > 1 ? std::sqrt(energy) : energy;
+        }
+        for (const auto& target : mapping.targets) {
+            const auto delta = pose(shape.points[target.atom]) - target.reference;
+            score += 2.0f * (std::sqrt(1.0f + dot(delta, delta)) - 1.0f);
+        }
+        if (std::isfinite(score)) pool.push_back({pose, i, score});
+    }
+    std::stable_sort(pool.begin(), pool.end(), [](const Seed& a, const Seed& b) { return a.score < b.score; });
+    std::vector<std::vector<Vec>> kept;
+    std::vector<Seed> result;
+    std::vector<bool> used(pool.size());
+    for (const float radius : {0.8f, 0.0f}) {
+        for (std::size_t i = 0; i < pool.size() && result.size() < mapping.starts; ++i) {
+            if (used[i]) continue;
+            const auto& candidate = pool[i];
+            std::vector<Vec> trial(ligand.atoms.size());
+            for (const auto atom : ligand.heavy_atoms)
+                trial[atom] = candidate.pose(shapes[candidate.conformer].points[atom]);
+            if (radius > 0 && std::ranges::any_of(kept, [&](const auto& pose) {
+                    return close(ligand, trial, pose, radius);
+                })) continue;
+            used[i] = true;
+            result.push_back(candidate);
+            kept.push_back(std::move(trial));
+        }
+    }
+    return result;
+}
+
+void historical_stages(const Grid& grid, const Ligand& ligand, const Conformer& shape,
+                       const Vector& scale, Transform start, std::span<const ClashBlock> blocks,
+                       const HistoricalMapping& mapping, bool release, std::vector<HistoricalCandidate>& output) {
+    constexpr std::array spring{5.0f, 0.65f, 0.0f};
+    constexpr std::array steps{48u, 32u, 32u};
+    Vector parameters(scale.size(), 0.f), gradient(scale.size());
+    for (unsigned stage = 0; stage < historical_stage_count; ++stage) {
+        const HistoricalTether tether{mapping.targets, release ? spring[stage] : 0.f};
+        HistoricalObjective objective(grid, ligand, shape, scale, start, blocks, {}, 0, 0, tether);
+        refine(std::move(objective), scale, steps[stage], nullptr, parameters);
+        HistoricalObjective unbiased(grid, ligand, shape, scale, start, blocks);
+        const auto score = unbiased.evaluate(parameters, gradient);
+        auto pose = unbiased.finish(parameters, score);
+        if (!std::isfinite(score)) throw std::runtime_error("nonfinite historical pose energy");
+        if (in_box(grid, ligand, pose)) output.push_back({std::move(pose), stage});
+    }
 }
 
 Vec random_direction(std::uint64_t seed, std::uint64_t stream) {
@@ -1699,6 +1800,69 @@ std::vector<Result> search_guided(const Grid& grid, Box box, const Ligand& ligan
                                   const SearchOptions& options, const PlacementGuide& guide,
                                   std::vector<Result>* candidates) {
     return search_impl(grid, box, ligand, options, &guide, candidates);
+}
+
+void validate_historical_mappings(const Ligand& ligand, std::span<const HistoricalMapping> mappings) {
+    if (mappings.empty() || mappings.size() > historical_mapping_limit)
+        throw std::invalid_argument("invalid number of historical mappings");
+    std::vector<bool> heavy(ligand.atoms.size());
+    for (const auto index : ligand.heavy_atoms) heavy.at(index) = true;
+    unsigned budget = 0;
+    for (const auto& mapping : mappings) {
+        if (!mapping.starts || mapping.starts > historical_start_limit - budget)
+            throw std::invalid_argument("invalid total historical start budget");
+        budget += mapping.starts;
+        if (mapping.targets.size() < historical_min_mapped || mapping.targets.size() > ligand.heavy_atoms.size())
+            throw std::invalid_argument("invalid number of mapped historical atoms");
+        std::vector<bool> seen(ligand.atoms.size());
+        for (const auto& target : mapping.targets) {
+            if (target.atom >= heavy.size() || !heavy[target.atom] || seen[target.atom])
+                throw std::invalid_argument("historical mapping must use distinct query heavy atoms");
+            for (const float coordinate : {target.reference.x, target.reference.y, target.reference.z}) {
+                if (!std::isfinite(coordinate) || std::abs(coordinate) > 10000.f)
+                    throw std::invalid_argument("historical coordinates must be finite and within 10000 angstroms");
+            }
+            seen[target.atom] = true;
+        }
+    }
+}
+
+HistoricalCandidates search_historical(const Grid& grid, const Ligand& ligand,
+                                       const SearchOptions& options, std::span<const HistoricalMapping> mappings,
+                                       HistoricalArms arms) {
+    validate_historical_mappings(ligand, mappings);
+    const auto count = std::min(options.conformers, 1u + static_cast<unsigned>(ligand.alternate_geometries.size()));
+    if (!count || (arms != HistoricalArms::free && arms != HistoricalArms::release && arms != HistoricalArms::both))
+        throw std::invalid_argument("invalid historical search options");
+    std::vector<Ligand> alternates;
+    std::vector<Vector> geometry_scales;
+    std::vector<Conformer> shapes;
+    for (unsigned i = 0; i < count; ++i) {
+        if (i) alternates.push_back(alternate(ligand, ligand.alternate_geometries[i - 1]));
+        const auto& model = i ? alternates.back() : ligand;
+        geometry_scales.push_back(scales(model));
+        auto budget = options;
+        budget.conformers = options.conformers / count + (i < options.conformers % count);
+        for (auto& shape : conformers(model, budget, grid.strain_weights())) {
+            shape.geometry = i;
+            shapes.push_back(std::move(shape));
+        }
+    }
+    const auto blocks = clash_blocks(ligand);
+    HistoricalCandidates result;
+    for (const auto& mapping : mappings) {
+        for (const auto& seed : historical_seeds(grid, ligand, shapes, mapping)) {
+            ++result.starts;
+            const auto& shape = shapes.at(seed.conformer);
+            const auto& scale = geometry_scales.at(shape.geometry);
+            const auto& model = shape.geometry ? alternates.at(shape.geometry - 1) : ligand;
+            if (arms != HistoricalArms::release)
+                historical_stages(grid, model, shape, scale, seed.pose, blocks, mapping, false, result.free);
+            if (arms != HistoricalArms::free)
+                historical_stages(grid, model, shape, scale, seed.pose, blocks, mapping, true, result.release);
+        }
+    }
+    return result;
 }
 
 } // namespace dock

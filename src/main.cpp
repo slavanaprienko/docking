@@ -1,5 +1,6 @@
 #include "dock.hpp"
 #include "placement_guide.hpp"
+#include "pose_ranker.hpp"
 #include "template_packing.hpp"
 
 #include <cerrno>
@@ -37,7 +38,7 @@ Usage:
       --center X Y Z --size X Y Z --scores-out -
 
 Batch inputs repeat --ligand or stream CCD data blocks with --ligand-batch.
-Use --out-dir for pose files or --scores-out for the best score per ligand.
+Use --out-dir for pose files or --scores-out for the first pose's score per ligand.
 Use - for standard input with --ligand-batch or standard output with --scores-out.
 With --ligand-list, read one CCD file path per line from a file or standard input.
 An empty line flushes pending scores. Use --scores-out - to receive the scores.
@@ -45,11 +46,18 @@ Stream poses and counts with --ligand-list, --scores-out - and --out-dir.
 Use a new or empty output directory for indexed pose files in this mode.
 The entire batch shares one set of receptor interaction maps.
 
+  --ligand-protonation MODE
+                       auto (default) follows prepared CCD tags, otherwise uses infer.
+                       supplied uses explicit H atoms and formal charges. infer applies
+                       the original amine and amidine rules to every record.
   --chain ID           Restrict the receptor to a label_asym_id.
   --spacing A          Maximum grid cell width in angstroms (default 0.375).
   --grid-cache DIR     Reuse prepared receptor interaction maps across runs.
   --prepare-maps       Populate all heavy-atom maps in --grid-cache and exit.
   --score-weights FILE  Use calibrated interaction coefficients from an FDWEIGHTS file.
+  --pose-ranker FILE   Select poses from the entire refinement pool with an FDPOSE1 model.
+                       Implies --thorough unless --iterative is set. Scores stay native
+                       energies. The first pose may have a higher energy than later poses.
   --hotspots FILE      Add experimentally anchored contact fields to a weighted score.
   --water-sites FILE   Use FDWATER1 crystallographic water sites during refinement.
   --water-weight W     Scale the occupancy term (default 1, range 0–4).
@@ -84,10 +92,11 @@ The entire batch shares one set of receptor interaction maps.
 
 struct Options {
     fs::path receptor, ligand_batch, ligand_list, output, output_directory, scores_output, grid_cache;
-    fs::path score_weights, hotspots, hydration_sites, contact_triplets;
+    fs::path score_weights, pose_ranker, hotspots, hydration_sites, contact_triplets;
     fs::path guide, candidates_output, candidates_directory;
     std::vector<fs::path> ligands;
     std::string chain;
+    dock::LigandProtonation protonation = dock::LigandProtonation::from_file;
     std::optional<Vec> center, size;
     float spacing = 0.375f;
     dock::SearchOptions search;
@@ -132,6 +141,12 @@ Options parse(int argc, char** argv) {
         };
         if (option == "--receptor") options.receptor = value();
         else if (option == "--ligand") options.ligands.emplace_back(value());
+        else if (option == "--ligand-protonation") {
+            const std::string_view mode(value());
+            if (mode == "supplied") options.protonation = dock::LigandProtonation::supplied;
+            else if (mode == "infer") options.protonation = dock::LigandProtonation::infer;
+            else if (mode != "auto") throw std::runtime_error("--ligand-protonation expects auto, infer or supplied");
+        }
         else if (option == "--ligand-batch") options.ligand_batch = value();
         else if (option == "--ligand-list") options.ligand_list = value();
         else if (option == "--out") options.output = value();
@@ -151,6 +166,10 @@ Options parse(int argc, char** argv) {
         else if (option == "--score-weights") {
             options.score_weights = value();
             if (options.score_weights.empty()) throw std::runtime_error("--score-weights requires a file path");
+        }
+        else if (option == "--pose-ranker") {
+            options.pose_ranker = value();
+            if (options.pose_ranker.empty()) throw std::runtime_error("--pose-ranker requires a file path");
         }
         else if (option == "--hotspots") {
             options.hotspots = value();
@@ -192,22 +211,17 @@ Options parse(int argc, char** argv) {
     }
     if (seen.contains("--thorough") && seen.contains("--iterative"))
         throw std::runtime_error("select only one search preset");
-    if (seen.contains("--thorough") || seen.contains("--iterative")) {
+    if (!options.pose_ranker.empty() && (options.prepare_maps || options.search.guide_tail ||
+                                        options.search.guide_score > 0)) {
+        throw std::runtime_error("--pose-ranker conflicts with --prepare-maps, --guide-score and --guide-tail");
+    }
+    if (seen.contains("--thorough") || seen.contains("--iterative") || !options.pose_ranker.empty()) {
         for (auto flag : {"--starts", "--box-restart", "--basin-restart", "--conformers",
                           "--orientations", "--steps", "--staged"}) {
             if (seen.contains(flag))
                 throw std::runtime_error(std::string("search preset conflicts with ") + flag);
         }
-        auto& search = options.search;
-        search.starts = 768;
-        search.conformers = 120;
-        search.orientations = 128;
-        search.steps = 64;
-        search.box_restart = 256;
-        search.iterative = seen.contains("--iterative");
-        search.basin_restart = search.iterative ? 1536 : 128;
-        search.diverse_conformers = true;
-        search.relax_box = true;
+        options.search.thorough(seen.contains("--iterative"));
     }
     if (options.search.relax_box && !options.search.box_restart) {
         throw std::runtime_error("--relax-box requires a positive --box-restart");
@@ -305,6 +319,7 @@ public:
         add_input(options.receptor);
         if (!options.guide.empty()) add_input(options.guide);
         if (!options.score_weights.empty()) add_input(options.score_weights);
+        if (!options.pose_ranker.empty()) add_input(options.pose_ranker);
         for (const auto& ligand : options.ligands) add_input(ligand);
         if (!options.ligand_batch.empty() && options.ligand_batch != "-") add_input(options.ligand_batch);
     }
@@ -495,7 +510,7 @@ dock::PlacementGuide read_guide(const fs::path& path, const dock::Ligand& ligand
 }
 
 void read_ligand_list(std::istream& input, const std::string& source, std::size_t batch_size,
-                      unsigned readers, const PoseStreamOutputs* pose_stream,
+                      unsigned readers, dock::LigandProtonation protonation, const PoseStreamOutputs* pose_stream,
                       const PoseStreamOutputs* candidate_stream, const auto& consume) {
     std::vector<dock::Ligand> batch;
     batch.reserve(batch_size);
@@ -510,7 +525,7 @@ void read_ligand_list(std::istream& input, const std::string& source, std::size_
         // Store each result separately and report the first error in file order.
         dock::parallel_for(static_cast<unsigned>(paths.size()), readers, [&](unsigned i) {
             try {
-                batch[start + i] = dock::read_ligand(paths[i]);
+                batch[start + i] = dock::read_ligand(paths[i], protonation);
             } catch (...) {
                 errors[i] = std::current_exception();
             }
@@ -540,7 +555,7 @@ void read_ligand_list(std::istream& input, const std::string& source, std::size_
             // Finish preceding reads before opening it or any later path.
             read_paths();
             ordered = true;
-            batch.push_back(dock::read_ligand(line));
+            batch.push_back(dock::read_ligand(line, protonation));
         }
         ++count;
         if (batch.size() + paths.size() == batch_size) flush();
@@ -594,9 +609,11 @@ int main(int argc, char** argv) {
         }
         const auto started = Clock::now();
         const auto receptor = dock::read_receptor(options.receptor, options.chain);
+        std::optional<dock::PoseRanker> ranker;
+        if (!options.pose_ranker.empty()) ranker.emplace(options.pose_ranker);
         std::vector<dock::Ligand> ligands;
         ligands.reserve(options.ligands.size());
-        for (const auto& path : options.ligands) ligands.push_back(dock::read_ligand(path));
+        for (const auto& path : options.ligands) ligands.push_back(dock::read_ligand(path, options.protonation));
         std::optional<dock::PlacementGuide> guide;
         if (!options.guide.empty()) {
             guide = read_guide(options.guide, ligands.front());
@@ -680,9 +697,14 @@ int main(int argc, char** argv) {
                 const auto i = jobs.empty() ? job : jobs[job];
                 const auto search_start = Clock::now();
                 std::vector<dock::Result> candidates;
-                auto* pool = packing ? &candidates : nullptr;
+                auto* pool = (packing || ranker) ? &candidates : nullptr;
                 auto results = guide ? dock::search_guided(grid, box, batch[i], search_options, *guide, pool)
                                      : dock::search(grid, box, batch[i], search_options, pool);
+                if (ranker) {
+                    const auto ranked = ranker->rank(receptor, batch[i], candidates, search_options.modes);
+                    results.clear();
+                    for (auto j : ranked.indices) results.push_back(candidates[j]);
+                }
                 const double seconds = elapsed(search_start);
                 if (results.empty()) return;
                 if (packing) {
@@ -710,7 +732,7 @@ int main(int argc, char** argv) {
                     scores << '\n';
                 } else if (run.poses) {
                     log << "Ligand " << ligand.id << " rotors " << ligand.torsions.size()
-                        << " poses " << run.poses << " best " << run.best
+                        << " poses " << run.poses << (ranker ? " first energy " : " best ") << run.best
                         << " search seconds " << run.seconds << " output " << batch_outputs[i].string() << '\n';
                 }
                 if (!run.poses) {
@@ -733,7 +755,8 @@ int main(int argc, char** argv) {
                 // waiting for an error before sending the rest of its batch.
                 const unsigned readers = options.search.threads > 1 && batch_input != "-" &&
                     regular_file(batch_input) ? std::min(4u, options.search.threads) : 1u;
-                read_ligand_list(input, source, batch_size, readers, pose_stream ? &*pose_stream : nullptr,
+                read_ligand_list(input, source, batch_size, readers, options.protonation,
+                    pose_stream ? &*pose_stream : nullptr,
                     candidate_stream ? &*candidate_stream : nullptr,
                     [&](std::span<const dock::Ligand> batch, bool balance) {
                         std::vector<fs::path> pose_outputs;
@@ -753,7 +776,7 @@ int main(int argc, char** argv) {
                         }
                     }
                     run_batch(batch, pose_outputs);
-                });
+                }, options.protonation);
             }
             log << "Grid seconds " << grid_seconds << " maps " << maps << '\n';
         }

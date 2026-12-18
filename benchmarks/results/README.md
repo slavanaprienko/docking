@@ -1,8 +1,14 @@
 # Fixed Dock research snapshot
 
-Start with the [0.6 pose and screening comparisons](transfer/README.md) for refitted interaction weights, ligand ensembles, official validation splits and matched controls. The [selectivity report](selectivity/README.md) covers alternate pose ranking, kinase selectivity and additional decoy panels. The [0.5 report](comparison/README.md) records comparisons with Vina, DOCK and published neural rescoring. The earlier experiments below use different protocols.
+The [human PoseX comparison](external07/README.md) covers 222 redocking and 638 cross-docking cases. On the 612 cross cases that all five methods finished, Fixed Dock recovered a physically valid first pose for 222, versus 159 for Vina. The counts within nine were 394 and 263. The advantage at rank one disappeared after excluding receptors shared with an earlier PoseBusters panel. The [comparison script](../pose_ranking/external.py) reproduces the matched and all-case statistics.
 
-The strongest prepared-pocket comparison favored Fixed Dock on 13 new ligand scaffolds. A broader predicted-pocket comparison favored Vina on physically valid top-nine recovery. Separately, a target-specific ligand model improved early recovery of measured actives across eight human targets.
+The [0.7 development report](preparation/README.md) compares full-pool pose ranking, earlier co-crystals, residue contacts, conserved waters, protonation and OpenMM. It includes binary outcomes and paired uncertainty for 905 redocks, the overlapping 455 earlier-receptor requests and two preparation studies.
+
+See the [0.6 pose and screening comparisons](transfer/README.md) for refitted interaction weights, ligand ensembles, official validation splits and matched controls. The [selectivity report](selectivity/README.md) covers alternate pose ranking, kinase selectivity and additional decoy panels. The [0.5 report](comparison/README.md) records comparisons with Vina, DOCK and published neural rescoring. The earlier experiments below use different protocols.
+
+An earlier prepared-pocket comparison favored Fixed Dock on 13 new ligand scaffolds. A broader predicted-pocket comparison favored Vina on physically valid top-nine recovery. Separately, a target-specific ligand model improved early recovery of measured actives across eight human targets.
+
+The protocol files preserve their original text and checksums. Three references in those files point outside this snapshot. The orientation archive in `proposal-replay/protocol.md` and the mask and cohort files in `single-auxiliary-assay/protocol.md` are unavailable here.
 
 ## Pose accuracy
 

@@ -35,7 +35,9 @@ Vec position(const gemmi::cif::Table::Row& row, int column) {
     return p;
 }
 
-using Residue = std::tuple<std::string, std::string, std::string>;
+// Only use author identifiers when a site has no label sequence number.
+// An annotation must still identify the residue by its actual label number.
+using Residue = std::tuple<std::string, std::string, std::string, std::string, std::string>;
 
 enum class HistidineState { delta, epsilon, protonated };
 
@@ -64,7 +66,7 @@ std::map<Residue, HistidineSite> histidine_overrides(gemmi::cif::Block& block,
     std::set<std::pair<std::string, Residue>> keys;
     for (const auto& row : rows) {
         const auto row_model = row.str(0);
-        Residue key{row.str(1), row.str(2), row.str(3)};
+        Residue key{row.str(1), row.str(2), row.str(3), "", ""};
         if (row_model.empty() || row.str(1).empty() || row.str(2).empty() || !keys.emplace(row_model, key).second)
             throw std::runtime_error("missing or repeated annotated histidine identity");
         const auto code = row.str(4);
@@ -112,16 +114,22 @@ std::vector<Atom> read_receptor(const std::filesystem::path& path, const std::st
     }
     auto rows = block.find("_atom_site.", {
         "group_PDB", "type_symbol", "label_atom_id", "label_comp_id", "label_asym_id",
-        "label_entity_id", "label_seq_id", "label_alt_id", "Cartn_x", "Cartn_y", "Cartn_z",
-        "occupancy", "pdbx_PDB_model_num", "auth_asym_id", "?pdbx_PDB_ins_code"
+        "?label_entity_id", "?label_seq_id", "?label_alt_id", "Cartn_x", "Cartn_y", "Cartn_z",
+        "?occupancy", "?pdbx_PDB_model_num", "?auth_asym_id", "?pdbx_PDB_ins_code", "?auth_seq_id"
     });
     if (rows.length() == 0) throw std::runtime_error(path.string() + " has no mmCIF atom sites");
 
+    const auto protein_site = [&](const auto& row) {
+        return (row.has2(5) && protein_entities.contains(row.str(5)))
+            || (polymers.length() == 0 && row.str(0) == "ATOM");
+    };
+    const auto author_chain = [](const auto& row) { return row.has2(13) ? row.str(13) : row.str(4); };
+    const auto model_id = [](const auto& row) { return row.has2(12) ? row.str(12) : "1"; };
     std::unordered_set<std::string> author_chains;
     if (!chain.empty()) {
         for (const auto& row : rows) {
-            if (row.str(4) == chain && protein_entities.contains(row.str(5))) {
-                author_chains.insert(row.str(13));
+            if (row.str(4) == chain && protein_site(row)) {
+                author_chains.insert(author_chain(row));
             }
         }
     }
@@ -132,21 +140,25 @@ std::vector<Atom> read_receptor(const std::filesystem::path& path, const std::st
     };
     std::vector<Site> sites;
     std::map<Residue, std::map<std::string, float>> occupancies;
-    const std::string model = rows[0].str(12);
+    const std::string model = model_id(rows[0]);
     auto overrides = histidine_overrides(block, model, chain);
     for (const auto& row : rows) {
-        if (row.str(12) != model) continue;
+        if (model_id(row) != model) continue;
         const auto element = upper(row.str(1));
         const auto asym = row.str(4);
-        const bool protein = protein_entities.contains(row.str(5))
-                          || (polymers.length() == 0 && row.str(0) == "ATOM");
+        const bool protein = protein_site(row);
         const bool metal = metal_element(element) && row.str(0) == "HETATM";
         if (!(protein && (chain.empty() || asym == chain))
-            && !(metal && (chain.empty() || author_chains.contains(row.str(13))))) continue;
-        const auto alternate = row.str(7);
-        const auto occupancy = static_cast<float>(gemmi::cif::as_number(row[11], 1));
+            && !(metal && (chain.empty() || author_chains.contains(author_chain(row))))) continue;
+        const auto alternate = row.has2(7) ? row.str(7) : "";
+        const auto occupancy = row.has2(11) ? static_cast<float>(gemmi::cif::as_number(row[11], 1)) : 1.f;
         if (occupancy <= 0) continue;
-        Residue residue{asym, row.str(6), row.has2(14) ? row.str(14) : ""};
+        const auto label = row.has2(6) ? row.str(6) : "";
+        const auto author_id = label.empty() && row.has2(15) ? row.str(15) : "";
+        if (protein && label.empty() && author_id.empty())
+            throw std::runtime_error("protein atom has neither label_seq_id nor auth_seq_id");
+        Residue residue{asym, label, row.has2(14) ? row.str(14) : "",
+                        label.empty() ? author_chain(row) : "", author_id};
         if (!alternate.empty()) occupancies[residue][alternate] += occupancy;
         sites.push_back({{position(row, 8), row.str(2), element, row.str(3)},
                          std::move(residue), alternate});
@@ -190,7 +202,15 @@ std::vector<Atom> read_receptor(const std::filesystem::path& path, const std::st
 
 namespace {
 
-Ligand ligand_from_block(gemmi::cif::Block& block, const std::string& source) {
+Ligand ligand_from_block(gemmi::cif::Block& block, const std::string& source,
+                         LigandProtonation protonation) {
+    const auto tag = block.find_values("_fixed_dock_ligand.protonation");
+    if (tag.length() && (tag.length() != 1 || tag.str(0) != "supplied")) {
+        throw std::runtime_error(source + " has invalid _fixed_dock_ligand.protonation");
+    }
+    if (protonation == LigandProtonation::from_file) {
+        protonation = tag.length() ? LigandProtonation::supplied : LigandProtonation::infer;
+    }
     auto atom_rows = block.find("_chem_comp_atom.", {
         "atom_id", "type_symbol", "pdbx_model_Cartn_x_ideal", "pdbx_model_Cartn_y_ideal",
         "pdbx_model_Cartn_z_ideal", "?charge", "?pdbx_aromatic_flag"
@@ -204,6 +224,9 @@ Ligand ligand_from_block(gemmi::cif::Block& block, const std::string& source) {
         const auto name = row.str(0);
         if (!by_name.emplace(name, static_cast<unsigned>(atoms.size())).second) {
             throw std::runtime_error(source + " has duplicate CCD atom " + name);
+        }
+        if (protonation == LigandProtonation::supplied && !row.has2(5)) {
+            throw std::runtime_error(source + " needs an explicit formal charge for atom " + name);
         }
         const auto charge = row.has2(5) ? gemmi::cif::as_int(row[5]) : 0;
         atoms.push_back({position(row, 2), name, upper(row.str(1)), block.name,
@@ -235,18 +258,40 @@ Ligand ligand_from_block(gemmi::cif::Block& block, const std::string& source) {
         }
         bonds.push_back({a->second, b->second, value, aromatic});
     }
-    return prepare_ligand(block.name, atoms, bonds);
+    if (protonation == LigandProtonation::supplied) {
+        // The supplied-state donor rules inspect explicit bonds only. Catch
+        // truncated CCD files before a missing donor becomes an acceptor.
+        std::vector<int> valence(atoms.size());
+        std::vector<bool> aromatic(atoms.size());
+        for (const auto& bond : bonds) {
+            valence[bond.a] += bond.order;
+            valence[bond.b] += bond.order;
+            if (bond.aromatic) aromatic[bond.a] = aromatic[bond.b] = true;
+        }
+        for (std::size_t i = 0; i < atoms.size(); ++i) {
+            const auto& atom = atoms[i];
+            if (atom.aromatic || aromatic[i]) continue;
+            int minimum = 0;
+            if (atom.element == "N") minimum = 3;
+            if (atom.element == "O" || atom.element == "S" || atom.element == "SE") minimum = 2;
+            if (minimum && atom.charge >= -1 && atom.charge <= 1 && valence[i] < minimum + atom.charge) {
+                throw std::runtime_error(source + " needs explicit bonded hydrogens for supplied atom " + atom.name);
+            }
+        }
+    }
+    return prepare_ligand(block.name, atoms, bonds, protonation);
 }
 
 } // namespace
 
-Ligand read_ligand(const std::filesystem::path& path) {
+Ligand read_ligand(const std::filesystem::path& path, LigandProtonation protonation) {
     auto document = gemmi::cif::read_file(path.string());
-    return ligand_from_block(document.sole_block(), document.source);
+    return ligand_from_block(document.sole_block(), document.source, protonation);
 }
 
 void read_ligand_batches(std::istream& input, const std::string& source, std::size_t batch_size,
-                         const std::function<void(std::span<const Ligand>)>& consume) {
+                         const std::function<void(std::span<const Ligand>)>& consume,
+                         LigandProtonation protonation) {
     gemmi::cif::pegtl::istream_input<> parser(input, 256 * 1024, source);
     std::vector<Ligand> batch;
     batch.reserve(batch_size);
@@ -260,7 +305,7 @@ void read_ligand_batches(std::istream& input, const std::string& source, std::si
         }
         gemmi::cif::check_for_missing_values(document);
         gemmi::cif::check_for_duplicates(document);
-        batch.push_back(ligand_from_block(document.sole_block(), document.source));
+        batch.push_back(ligand_from_block(document.sole_block(), document.source, protonation));
         parser.discard();
         if (batch.size() == batch_size) {
             consume(batch);

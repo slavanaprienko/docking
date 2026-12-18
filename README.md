@@ -44,7 +44,9 @@ build/.venv/bin/python -m fixed_dock \
   --out-dir build/first-docking
 ```
 
-Open `build/first-docking/scores.tsv`. Each row links the original ligand ID to its pose file or explains why preparation failed. The first row points to `poses/ligand-1-poses.cif`. Overlay those nine predictions on the receptor and compare them with the observed benzamidine. The score in the table is the energy of the first selected pose. A later pose can have a lower energy.
+Check `build/first-docking/scores.tsv` for six rows with `status` set to `docked`. The `pose_file` column links each ligand to its predictions. If a molecule fails preparation, its row explains why.
+
+Start with the first row, benzamidine. Open `build/first-docking/poses/ligand-1-poses.cif` alongside the original trypsin structure. Compare the nine predictions with the benzamidine already in the pocket. The table reports the energy of the first selected pose. A later pose can have a lower energy.
 
 For your own experiment, use a PDB or mmCIF receptor and a SMILES, SDF or CCD ligand file. If you know the pocket coordinates, replace `--cocrystal-instance C` with `--center X Y Z` in Å. Choose a fresh output directory for each run. [Input formats and options](docs/command-reference.md) · [Build and verification guide](docs/installation.md)
 
@@ -58,7 +60,7 @@ Try the same workflow on two carbonic anhydrase structures.
 build/.venv/bin/python examples/pocket_demo.py --out-dir build/ca-demo
 ```
 
-Open `build/ca-demo/ensemble/ensemble.sdf` to inspect the poses. Its companion `ensemble.tsv` identifies the receptor that produced each one. Use that structure to [check residue contacts with PLIP or ProLIF](docs/preparation.md#read-residue-contacts).
+The example produced 81 poses for nine ligands in our release test. Open `build/ca-demo/ensemble/ensemble.sdf` and find the corresponding row in `ensemble.tsv`. The `receptor` column tells you which structure to load alongside that pose. This matters when you [check residue contacts with PLIP or ProLIF](docs/preparation.md#read-residue-contacts), because the two receptors can place the same side chain differently.
 
 **If you have assay results**, use them to decide which compounds to test. A model that chooses a pose for one molecule has a different job from a model that ranks thousands of molecules. Across five assays with held-out chemical scaffolds, a ligand-only model found 48 actives in 492 shortlist slots. Adding docking rank reduced that to 40. [Compare both rankings on your own controls](docs/workflows.md#rank-an-unlabeled-library-with-measured-controls) before committing to a screen.
 

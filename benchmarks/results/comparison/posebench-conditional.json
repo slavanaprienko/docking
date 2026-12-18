@@ -1,0 +1,450 @@
+{
+  "scope": "Published PoseBench run 1 unrelaxed outputs, conditional on common mol_id keys",
+  "criterion": "Unaligned RMSD strictly below 2 angstrom; blank RMSD does not count as a hit",
+  "datasets": {
+    "astex": {
+      "observed_union_keys": 84,
+      "shared_keys": [
+        "1GM8_SOX",
+        "1GPK_HUP",
+        "1HNN_SKF",
+        "1HP0_AD3",
+        "1HVY_D16",
+        "1HWW_SWA",
+        "1IG3_VIB",
+        "1JD0_AZM",
+        "1JLA_TNK",
+        "1KE5_LS1",
+        "1L2S_STC",
+        "1LPZ_CMB",
+        "1MEH_MOA",
+        "1N2V_BDI",
+        "1N46_PFA",
+        "1NAV_IH5",
+        "1OF1_SCT",
+        "1OPK_P16",
+        "1OQ5_CEL",
+        "1OWE_675",
+        "1P62_GEO",
+        "1Q41_IXM",
+        "1R1H_BIR",
+        "1R58_AO5",
+        "1S19_MC9",
+        "1S3V_TQD",
+        "1SJ0_E4D",
+        "1SQN_NDR",
+        "1T46_STI",
+        "1TOW_CRZ",
+        "1TT1_KAI",
+        "1U4D_DBQ",
+        "1UML_FR4",
+        "1UNL_RRC",
+        "1UOU_CMU",
+        "1V0P_PVB",
+        "1V48_HA1",
+        "1VCJ_IBA",
+        "1W2G_THM",
+        "1X8X_TYR",
+        "1XM6_5RM",
+        "1XOZ_CIA",
+        "1Y6B_AAX",
+        "1YGC_905",
+        "1YQY_915",
+        "1YWR_LI9",
+        "1Z95_198",
+        "2BM2_PM2",
+        "2BR1_PFP",
+        "2BSM_BSM"
+      ],
+      "exact_matching_crystal_inchi": 50,
+      "shared_keys_with_missing_rmsd": [
+        "1GPK_HUP",
+        "1V0P_PVB",
+        "1Z95_198"
+      ],
+      "methods": {
+        "vina_p2rank": {
+          "input": {
+            "file": "Vina/inference/vina_p2rank_astex_diverse_outputs_1/bust_results.csv",
+            "sha256": "715560be1059923753855288716d6d45d581000b9e815eac13177f15ab6e4f4d"
+          },
+          "original": {
+            "keys": 53,
+            "numeric_rmsd": 53,
+            "rmsd_below_2": 4,
+            "percent_below_2": 7.547169811320755
+          },
+          "original_coverage_percent_of_observed_union": 63.095238095238095,
+          "shared": {
+            "keys": 50,
+            "numeric_rmsd": 50,
+            "rmsd_below_2": 4,
+            "percent_below_2": 8.0
+          },
+          "shared_numeric_only": {
+            "keys": 47,
+            "numeric_rmsd": 47,
+            "rmsd_below_2": 3,
+            "percent_below_2": 6.382978723404255
+          }
+        },
+        "diffdock": {
+          "input": {
+            "file": "DiffDock/inference/diffdock_astex_diverse_output_1/bust_results.csv",
+            "sha256": "9b2ae4f48f405407ec1b36eea934e9374c5e86b34e671e83a3c82e300435f454"
+          },
+          "original": {
+            "keys": 75,
+            "numeric_rmsd": 75,
+            "rmsd_below_2": 47,
+            "percent_below_2": 62.666666666666664
+          },
+          "original_coverage_percent_of_observed_union": 89.28571428571429,
+          "shared": {
+            "keys": 50,
+            "numeric_rmsd": 50,
+            "rmsd_below_2": 35,
+            "percent_below_2": 70.0
+          },
+          "shared_numeric_only": {
+            "keys": 47,
+            "numeric_rmsd": 47,
+            "rmsd_below_2": 32,
+            "percent_below_2": 68.08510638297872
+          }
+        },
+        "rfaa": {
+          "input": {
+            "file": "RoseTTAFold-All-Atom/inference/rfaa_astex_diverse_outputs_1/bust_results.csv",
+            "sha256": "9f3267e68f8f447252404cb8425c8d1e1cd37b455fe0cb50cdf47d5b6fda154a"
+          },
+          "original": {
+            "keys": 78,
+            "numeric_rmsd": 73,
+            "rmsd_below_2": 14,
+            "percent_below_2": 17.94871794871795
+          },
+          "original_coverage_percent_of_observed_union": 92.85714285714286,
+          "shared": {
+            "keys": 50,
+            "numeric_rmsd": 47,
+            "rmsd_below_2": 11,
+            "percent_below_2": 22.0
+          },
+          "shared_numeric_only": {
+            "keys": 47,
+            "numeric_rmsd": 47,
+            "rmsd_below_2": 11,
+            "percent_below_2": 23.404255319148938
+          }
+        }
+      }
+    },
+    "posebusters": {
+      "observed_union_keys": 296,
+      "shared_keys": [
+        "5SAK_ZRY",
+        "5SB2_1K2",
+        "5SIS_JSM",
+        "6M2B_EZO",
+        "6WTN_RXT",
+        "6YQW_82I",
+        "6YSP_PAL",
+        "6YT6_PKE",
+        "6Z0R_Q4H",
+        "6Z1C_7EY",
+        "6Z2C_Q5E",
+        "6ZAE_ACV",
+        "6ZCY_QF8",
+        "6ZK5_IMH",
+        "6ZPB_3D1",
+        "7A1P_QW2",
+        "7A9E_R4W",
+        "7A9H_TPP",
+        "7AKL_RK5",
+        "7AN5_RDH",
+        "7BCP_GCO",
+        "7BJJ_TVW",
+        "7BMI_U4B",
+        "7BTT_F8R",
+        "7C3U_AZG",
+        "7C8Q_DSG",
+        "7CIJ_G0C",
+        "7CNS_PMV",
+        "7CUO_PHB",
+        "7DQL_4CL",
+        "7DUA_HJ0",
+        "7E4L_MDN",
+        "7EBG_J0L",
+        "7ED2_A3P",
+        "7ELT_TYM",
+        "7ES1_UDP",
+        "7F51_BA7",
+        "7F5D_EUO",
+        "7FHA_ADX",
+        "7JG0_GAR",
+        "7JMV_4NC",
+        "7KC5_BJZ",
+        "7L5F_XNG",
+        "7LMO_NYO",
+        "7LOE_Y84",
+        "7LT0_ONJ",
+        "7M3H_YPV",
+        "7MGT_ZD4",
+        "7MOI_HPS",
+        "7MY1_IPE",
+        "7MYU_ZR7",
+        "7N03_ZRP",
+        "7N4W_P4V",
+        "7NGW_UAW",
+        "7NLV_UJE",
+        "7NP6_UK8",
+        "7NSW_HC4",
+        "7NUT_GLP",
+        "7NXO_UU8",
+        "7OEO_V9Z",
+        "7OZ9_NGK",
+        "7OZC_G6S",
+        "7P1M_4IU",
+        "7PIH_7QW",
+        "7PJQ_OWH",
+        "7PRM_81I",
+        "7Q2B_M6H",
+        "7QGP_DJ8",
+        "7QPP_VDX",
+        "7R3D_APR",
+        "7R59_I5F",
+        "7R7R_AWJ",
+        "7R9N_F97",
+        "7RH3_59O",
+        "7SCW_GSP",
+        "7SDD_4IP",
+        "7SIU_9ID",
+        "7SZA_DUI",
+        "7T3E_SLB",
+        "7TBU_S3P",
+        "7TE8_P0T",
+        "7THI_PGA",
+        "7TUO_KL9",
+        "7TYP_KUR",
+        "7U3J_L6U",
+        "7UAS_MBU",
+        "7UAW_MF6",
+        "7UJ4_OQ4",
+        "7ULC_56B",
+        "7UQ3_O2U",
+        "7V14_ORU",
+        "7V3N_AKG",
+        "7V3S_5I9",
+        "7VBU_6I4",
+        "7W05_GMP",
+        "7W06_ITN",
+        "7WCF_ACP",
+        "7WDT_NGS",
+        "7WL4_JFU",
+        "7WUX_6OI",
+        "7XBV_APC",
+        "7XG5_PLP",
+        "7XI7_4RI",
+        "7XQZ_FPF",
+        "7YZU_DO7",
+        "7Z1Q_NIO",
+        "7Z2O_IAJ",
+        "7ZOC_T8E",
+        "7ZU2_DHT",
+        "7ZXV_45D",
+        "8A2D_KXY",
+        "8AAU_LH0",
+        "8AIE_M7L",
+        "8B8H_OJQ",
+        "8BOM_QU6",
+        "8C3N_ADP",
+        "8D19_GSH",
+        "8EX2_Q2Q",
+        "8F8E_XJI",
+        "8FLV_ZB9",
+        "8GFD_ZHR",
+        "8HFN_XGC"
+      ],
+      "exact_matching_crystal_inchi": 122,
+      "shared_keys_with_missing_rmsd": [
+        "7OZ9_NGK",
+        "7WCF_ACP",
+        "8A2D_KXY",
+        "8F8E_XJI"
+      ],
+      "methods": {
+        "vina_p2rank": {
+          "input": {
+            "file": "Vina/inference/vina_p2rank_posebusters_benchmark_outputs_1/bust_results.csv",
+            "sha256": "83c3aa5de091d3df30abac279c9ef9de39e3af77a7271c57bd8e090d989781dc"
+          },
+          "original": {
+            "keys": 141,
+            "numeric_rmsd": 141,
+            "rmsd_below_2": 8,
+            "percent_below_2": 5.673758865248227
+          },
+          "original_coverage_percent_of_observed_union": 47.63513513513514,
+          "shared": {
+            "keys": 122,
+            "numeric_rmsd": 122,
+            "rmsd_below_2": 7,
+            "percent_below_2": 5.737704918032787
+          },
+          "shared_numeric_only": {
+            "keys": 118,
+            "numeric_rmsd": 118,
+            "rmsd_below_2": 7,
+            "percent_below_2": 5.932203389830509
+          }
+        },
+        "diffdock": {
+          "input": {
+            "file": "DiffDock/inference/diffdock_posebusters_benchmark_output_1/bust_results.csv",
+            "sha256": "8277b7b487089d5763d0d488eddf3ecf629a94e3fe2b186ea1a1bc80408ad9f9"
+          },
+          "original": {
+            "keys": 280,
+            "numeric_rmsd": 280,
+            "rmsd_below_2": 85,
+            "percent_below_2": 30.357142857142858
+          },
+          "original_coverage_percent_of_observed_union": 94.5945945945946,
+          "shared": {
+            "keys": 122,
+            "numeric_rmsd": 122,
+            "rmsd_below_2": 40,
+            "percent_below_2": 32.78688524590164
+          },
+          "shared_numeric_only": {
+            "keys": 118,
+            "numeric_rmsd": 118,
+            "rmsd_below_2": 40,
+            "percent_below_2": 33.898305084745765
+          }
+        },
+        "rfaa": {
+          "input": {
+            "file": "RoseTTAFold-All-Atom/inference/rfaa_posebusters_benchmark_outputs_1/bust_results.csv",
+            "sha256": "8b4c10fe0a81e359fe2c8e6a2865a6a372f88155ac114ba004c579bc20333985"
+          },
+          "original": {
+            "keys": 250,
+            "numeric_rmsd": 237,
+            "rmsd_below_2": 69,
+            "percent_below_2": 27.6
+          },
+          "original_coverage_percent_of_observed_union": 84.45945945945945,
+          "shared": {
+            "keys": 122,
+            "numeric_rmsd": 118,
+            "rmsd_below_2": 34,
+            "percent_below_2": 27.868852459016395
+          },
+          "shared_numeric_only": {
+            "keys": 118,
+            "numeric_rmsd": 118,
+            "rmsd_below_2": 34,
+            "percent_below_2": 28.8135593220339
+          }
+        }
+      }
+    },
+    "dockgen": {
+      "observed_union_keys": 62,
+      "shared_keys": [
+        "1u8u_1_OCA_0",
+        "1v2g_1_OCA_0",
+        "2hs3_1_FGR_0",
+        "3ub7_1_ACM_1",
+        "4fyv_1_DCP_2",
+        "4pfx_1_UDP_0",
+        "4uoc_1_NCN_1",
+        "5k3o_2_ASP_0",
+        "5k45_2_GLU_1",
+        "6paa_1_ASP_2",
+        "6ur1_2_AT3_0"
+      ],
+      "exact_matching_crystal_inchi": 11,
+      "shared_keys_with_missing_rmsd": [],
+      "methods": {
+        "vina_p2rank": {
+          "input": {
+            "file": "Vina/inference/vina_p2rank_dockgen_outputs_1/bust_results.csv",
+            "sha256": "77caa6c34e8587258a1f1f434577d7f0d340c9aa92faf5892719a30918059866"
+          },
+          "original": {
+            "keys": 28,
+            "numeric_rmsd": 28,
+            "rmsd_below_2": 0,
+            "percent_below_2": 0.0
+          },
+          "original_coverage_percent_of_observed_union": 45.16129032258065,
+          "shared": {
+            "keys": 11,
+            "numeric_rmsd": 11,
+            "rmsd_below_2": 0,
+            "percent_below_2": 0.0
+          },
+          "shared_numeric_only": {
+            "keys": 11,
+            "numeric_rmsd": 11,
+            "rmsd_below_2": 0,
+            "percent_below_2": 0.0
+          }
+        },
+        "diffdock": {
+          "input": {
+            "file": "DiffDock/inference/diffdock_dockgen_output_1/bust_results.csv",
+            "sha256": "998a5a5abccaf80f969de298d97bb838a4e36e63376e498db87627e2f6042eb6"
+          },
+          "original": {
+            "keys": 58,
+            "numeric_rmsd": 58,
+            "rmsd_below_2": 13,
+            "percent_below_2": 22.413793103448278
+          },
+          "original_coverage_percent_of_observed_union": 93.54838709677419,
+          "shared": {
+            "keys": 11,
+            "numeric_rmsd": 11,
+            "rmsd_below_2": 3,
+            "percent_below_2": 27.272727272727273
+          },
+          "shared_numeric_only": {
+            "keys": 11,
+            "numeric_rmsd": 11,
+            "rmsd_below_2": 3,
+            "percent_below_2": 27.272727272727273
+          }
+        },
+        "rfaa": {
+          "input": {
+            "file": "RoseTTAFold-All-Atom/inference/rfaa_dockgen_outputs_1/bust_results.csv",
+            "sha256": "d9afd1aa1f17e7f3e35504c9e3c026a57fbde8e0c08e4867cccf7132dc9fe776"
+          },
+          "original": {
+            "keys": 25,
+            "numeric_rmsd": 25,
+            "rmsd_below_2": 12,
+            "percent_below_2": 48.0
+          },
+          "original_coverage_percent_of_observed_union": 40.32258064516129,
+          "shared": {
+            "keys": 11,
+            "numeric_rmsd": 11,
+            "rmsd_below_2": 6,
+            "percent_below_2": 54.54545454545455
+          },
+          "shared_numeric_only": {
+            "keys": 11,
+            "numeric_rmsd": 11,
+            "rmsd_below_2": 6,
+            "percent_below_2": 54.54545454545455
+          }
+        }
+      }
+    }
+  }
+}

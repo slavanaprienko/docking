@@ -1,0 +1,9 @@
+{
+  "cohorts": "Four LIT-PCBA and five DUDE-Z raw native default target runs, evaluated on each existing exact published-score intersection.",
+  "reference_population": "All valid native-scored parent IDs within the same target, before intersecting with external comparator availability. A parent's lowest valid native energy is paired with its scored state's heavy-atom count.",
+  "neighborhood": "For each heavy-atom count include the nearest ceil(5% of all scored parent IDs), at least 100, including all ties at the count-distance boundary. The query compound is part of the empirical reference distribution.",
+  "percentile": "For both full reference and size neighborhood use (number of energies strictly smaller plus half the number equal) / number in reference.",
+  "order": "Equal-weight mean of global and size-local percentiles, ascending; ties use raw native energy then SHA256 of fixed-dock-size-calibration-v1, dataset, target and ID. Baseline uses raw energy then the same SHA256. Unscored IDs follow scored IDs.",
+  "endpoints": "Compare top ceil(1%) hit count and EF1, average precision, and AUROC on the previously frozen common IDs. Both arms apply the registered ties to all endpoints.",
+  "activity_use": "Activity labels enter only measurement. No external scores enter ranking or calibration."
+}

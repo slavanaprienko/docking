@@ -61,6 +61,9 @@ The entire batch shares one set of receptor interaction maps.
   --candidates-out FILE  With --out, save all valid refinements before diversity filtering.
   --candidates-dir DIR   With --out-dir, save matching files in a separate new or empty directory.
                        Candidate files contain native and signed packing scores in start order.
+  --thorough           Use 120 diverse conformers, 128 orientations, 64 steps, 768 starts,
+                       256 relaxed box restarts and 128 basin restarts. Keeps scoring unchanged.
+  --iterative          As --thorough, with 1,536 basin trials in up to 24 independent walks.
   --conformers N       Conformer budget (default 24).
   --diverse-conformers Keep low-strain conformers and widen ligand shape coverage.
   --orientations N     Orientation budget per conformer (default 64).
@@ -68,6 +71,7 @@ The entire batch shares one set of receptor interaction maps.
   --box-restart N      Up to N additional refinements from rotations at the supplied box center.
                        Uses seed + 102 with 64-bit wraparound (default 0).
                        --guide and --staged apply to the primary search.
+  --relax-box          Allow box restart placements to translate up to 3 Å before selection.
   --basin-restart N    Use up to N additional refinements around distinct primary poses (default 0).
   --steps N            Refinement iteration budget (default 36).
   --staged             Probe more starts briefly, then refine distinct low-score poses.
@@ -168,11 +172,13 @@ Options parse(int argc, char** argv) {
         }
         else if (option == "--guide-score") options.search.guide_score = number(value(), option);
         else if (option == "--guide-tail") options.search.guide_tail = true;
+        else if (option == "--thorough" || option == "--iterative") continue; // Apply the preset after parsing.
         else if (option == "--conformers") options.search.conformers = integer<unsigned>(value(), option);
         else if (option == "--diverse-conformers") options.search.diverse_conformers = true;
         else if (option == "--orientations") options.search.orientations = integer<unsigned>(value(), option);
         else if (option == "--starts") options.search.starts = integer<unsigned>(value(), option);
         else if (option == "--box-restart") options.search.box_restart = integer<unsigned>(value(), option);
+        else if (option == "--relax-box") options.search.relax_box = true;
         else if (option == "--basin-restart") options.search.basin_restart = integer<unsigned>(value(), option);
         else if (option == "--steps") options.search.steps = integer<unsigned>(value(), option);
         else if (option == "--staged") options.search.staged = true;
@@ -183,6 +189,28 @@ Options parse(int argc, char** argv) {
     }
     if (options.receptor.empty() || !options.center || !options.size) {
         throw std::runtime_error("--receptor, --center and --size are required");
+    }
+    if (seen.contains("--thorough") && seen.contains("--iterative"))
+        throw std::runtime_error("select only one search preset");
+    if (seen.contains("--thorough") || seen.contains("--iterative")) {
+        for (auto flag : {"--starts", "--box-restart", "--basin-restart", "--conformers",
+                          "--orientations", "--steps", "--staged"}) {
+            if (seen.contains(flag))
+                throw std::runtime_error(std::string("search preset conflicts with ") + flag);
+        }
+        auto& search = options.search;
+        search.starts = 768;
+        search.conformers = 120;
+        search.orientations = 128;
+        search.steps = 64;
+        search.box_restart = 256;
+        search.iterative = seen.contains("--iterative");
+        search.basin_restart = search.iterative ? 1536 : 128;
+        search.diverse_conformers = true;
+        search.relax_box = true;
+    }
+    if (options.search.relax_box && !options.search.box_restart) {
+        throw std::runtime_error("--relax-box requires a positive --box-restart");
     }
     if (!options.hotspots.empty() && options.score_weights.empty()) {
         throw std::runtime_error("--hotspots requires --score-weights");

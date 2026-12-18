@@ -1,0 +1,6420 @@
+{
+  "evidence": {
+    "engine": "fixed-dock 0.4.0",
+    "engine_sha256": "58e15ef0c0af559ea85bbd8d94df7bd6f49f03aaeffed60f4703970e491a1bcb",
+    "weights_sha256": "7e92920c03e6b51d44064bf89316ce019f70b711dcc36f7518706ee1398eda2a",
+    "rdkit": "2023.09.5",
+    "gemmi": "0.7.5",
+    "registration_sha256": "712b2c465eff7d9e6fe55105989cf342b59e1b38b60ec9b74b5f9a8851e7a919",
+    "archived_results_sha256": "e267950714afe54c5dd3f80c800d3e16ecff5050bc04415b341f6494db0e8ae8",
+    "reference_manifest_sha256": "ff196c43006c31929dbaf57bbb6a8fcdad6342b9a5af6084ca035423bffe8430",
+    "archived_vina": "AutoDock Vina v1.2.7",
+    "settings": {
+      "default": [],
+      "thorough": [
+        "--thorough"
+      ],
+      "thorough_fitted": [
+        "--thorough",
+        "--score-weights",
+        "casf-two-range.fdweights"
+      ],
+      "iterative": [
+        "--iterative"
+      ],
+      "iterative_fitted": [
+        "--iterative",
+        "--score-weights",
+        "casf-two-range.fdweights"
+      ]
+    }
+  },
+  "summary": {
+    "known": {
+      "intended": 21,
+      "by_arm": {
+        "default": {
+          "paired": 21,
+          "missing": {},
+          "first": {
+            "native": 1,
+            "vina": 3,
+            "native_only": [
+              "2BTZ"
+            ],
+            "vina_only": [
+              "5J80",
+              "8AWI",
+              "3RZY"
+            ],
+            "native_intended": 1,
+            "vina_intended": 3
+          },
+          "top9": {
+            "native": 7,
+            "vina": 5,
+            "native_only": [
+              "1PDB",
+              "3AP5",
+              "5ANO",
+              "2BTZ"
+            ],
+            "vina_only": [
+              "1XQZ",
+              "8AWI"
+            ],
+            "native_intended": 7,
+            "vina_intended": 5
+          }
+        },
+        "thorough": {
+          "paired": 21,
+          "missing": {},
+          "first": {
+            "native": 2,
+            "vina": 3,
+            "native_only": [
+              "2BTZ"
+            ],
+            "vina_only": [
+              "8AWI",
+              "3RZY"
+            ],
+            "native_intended": 2,
+            "vina_intended": 3
+          },
+          "top9": {
+            "native": 9,
+            "vina": 5,
+            "native_only": [
+              "1XBA",
+              "5K38",
+              "1C5M",
+              "5ANO",
+              "6XVD",
+              "2BTZ"
+            ],
+            "vina_only": [
+              "1XQZ",
+              "8AWI"
+            ],
+            "native_intended": 9,
+            "vina_intended": 5
+          }
+        },
+        "thorough_fitted": {
+          "paired": 21,
+          "missing": {},
+          "first": {
+            "native": 3,
+            "vina": 3,
+            "native_only": [
+              "1C5M",
+              "2BTZ"
+            ],
+            "vina_only": [
+              "8AWI",
+              "3RZY"
+            ],
+            "native_intended": 3,
+            "vina_intended": 3
+          },
+          "top9": {
+            "native": 7,
+            "vina": 5,
+            "native_only": [
+              "5K38",
+              "1C5M",
+              "6XVD",
+              "2BTZ"
+            ],
+            "vina_only": [
+              "1XQZ",
+              "8AWI"
+            ],
+            "native_intended": 7,
+            "vina_intended": 5
+          }
+        },
+        "iterative": {
+          "paired": 21,
+          "missing": {},
+          "first": {
+            "native": 2,
+            "vina": 3,
+            "native_only": [
+              "2BTZ"
+            ],
+            "vina_only": [
+              "8AWI",
+              "3RZY"
+            ],
+            "native_intended": 2,
+            "vina_intended": 3
+          },
+          "top9": {
+            "native": 8,
+            "vina": 5,
+            "native_only": [
+              "1XBA",
+              "1C5M",
+              "5ANO",
+              "6XVD",
+              "2BTZ"
+            ],
+            "vina_only": [
+              "1XQZ",
+              "8AWI"
+            ],
+            "native_intended": 8,
+            "vina_intended": 5
+          }
+        },
+        "iterative_fitted": {
+          "paired": 21,
+          "missing": {},
+          "first": {
+            "native": 3,
+            "vina": 3,
+            "native_only": [
+              "1C5M",
+              "2BTZ"
+            ],
+            "vina_only": [
+              "8AWI",
+              "3RZY"
+            ],
+            "native_intended": 3,
+            "vina_intended": 3
+          },
+          "top9": {
+            "native": 6,
+            "vina": 5,
+            "native_only": [
+              "5K38",
+              "1C5M",
+              "6XVD",
+              "2BTZ"
+            ],
+            "vina_only": [
+              "1XQZ",
+              "8AWI",
+              "3RZY"
+            ],
+            "native_intended": 6,
+            "vina_intended": 5
+          }
+        },
+        "historical_fixed": {
+          "paired": 21,
+          "missing": {},
+          "first": {
+            "native": 2,
+            "vina": 3,
+            "native_only": [
+              "2BTZ"
+            ],
+            "vina_only": [
+              "8AWI",
+              "3RZY"
+            ],
+            "native_intended": 2,
+            "vina_intended": 3
+          },
+          "top9": {
+            "native": 8,
+            "vina": 5,
+            "native_only": [
+              "5K38",
+              "1PDB",
+              "5ANO",
+              "6XVD",
+              "2BTZ"
+            ],
+            "vina_only": [
+              "1XQZ",
+              "8AWI"
+            ],
+            "native_intended": 8,
+            "vina_intended": 5
+          }
+        }
+      }
+    },
+    "predicted": {
+      "intended": 21,
+      "by_arm": {
+        "default": {
+          "paired": 20,
+          "missing": {
+            "8AWI": {
+              "default": "no predicted site",
+              "vina": "no predicted site"
+            }
+          },
+          "first": {
+            "native": 2,
+            "vina": 3,
+            "native_only": [],
+            "vina_only": [
+              "1I09"
+            ],
+            "native_intended": 2,
+            "vina_intended": 3
+          },
+          "top9": {
+            "native": 4,
+            "vina": 6,
+            "native_only": [
+              "5ANO"
+            ],
+            "vina_only": [
+              "1IA8",
+              "1I09",
+              "1XQZ"
+            ],
+            "native_intended": 4,
+            "vina_intended": 6
+          }
+        },
+        "thorough": {
+          "paired": 20,
+          "missing": {
+            "8AWI": {
+              "thorough": "no predicted site",
+              "vina": "no predicted site"
+            }
+          },
+          "first": {
+            "native": 1,
+            "vina": 3,
+            "native_only": [],
+            "vina_only": [
+              "1I09",
+              "3RZY"
+            ],
+            "native_intended": 1,
+            "vina_intended": 3
+          },
+          "top9": {
+            "native": 5,
+            "vina": 6,
+            "native_only": [
+              "1XBA",
+              "5ANO"
+            ],
+            "vina_only": [
+              "1IA8",
+              "1I09",
+              "1XQZ"
+            ],
+            "native_intended": 5,
+            "vina_intended": 6
+          }
+        },
+        "thorough_fitted": {
+          "paired": 20,
+          "missing": {
+            "8AWI": {
+              "thorough_fitted": "no predicted site",
+              "vina": "no predicted site"
+            }
+          },
+          "first": {
+            "native": 2,
+            "vina": 3,
+            "native_only": [
+              "5ANO"
+            ],
+            "vina_only": [
+              "1I09",
+              "3RZY"
+            ],
+            "native_intended": 2,
+            "vina_intended": 3
+          },
+          "top9": {
+            "native": 5,
+            "vina": 6,
+            "native_only": [
+              "5ANO"
+            ],
+            "vina_only": [
+              "1IA8",
+              "1XQZ"
+            ],
+            "native_intended": 5,
+            "vina_intended": 6
+          }
+        },
+        "iterative": {
+          "paired": 20,
+          "missing": {
+            "8AWI": {
+              "iterative": "no predicted site",
+              "vina": "no predicted site"
+            }
+          },
+          "first": {
+            "native": 1,
+            "vina": 3,
+            "native_only": [],
+            "vina_only": [
+              "1I09",
+              "3RZY"
+            ],
+            "native_intended": 1,
+            "vina_intended": 3
+          },
+          "top9": {
+            "native": 5,
+            "vina": 6,
+            "native_only": [
+              "1XBA",
+              "5ANO"
+            ],
+            "vina_only": [
+              "1IA8",
+              "1I09",
+              "1XQZ"
+            ],
+            "native_intended": 5,
+            "vina_intended": 6
+          }
+        },
+        "iterative_fitted": {
+          "paired": 20,
+          "missing": {
+            "8AWI": {
+              "iterative_fitted": "no predicted site",
+              "vina": "no predicted site"
+            }
+          },
+          "first": {
+            "native": 1,
+            "vina": 3,
+            "native_only": [],
+            "vina_only": [
+              "1I09",
+              "3RZY"
+            ],
+            "native_intended": 1,
+            "vina_intended": 3
+          },
+          "top9": {
+            "native": 5,
+            "vina": 6,
+            "native_only": [
+              "1C5M"
+            ],
+            "vina_only": [
+              "1IA8",
+              "1XQZ"
+            ],
+            "native_intended": 5,
+            "vina_intended": 6
+          }
+        },
+        "historical_fixed": {
+          "paired": 20,
+          "missing": {
+            "8AWI": {
+              "historical_fixed": "no predicted site",
+              "vina": "no predicted site"
+            }
+          },
+          "first": {
+            "native": 1,
+            "vina": 3,
+            "native_only": [],
+            "vina_only": [
+              "1I09",
+              "3RZY"
+            ],
+            "native_intended": 1,
+            "vina_intended": 3
+          },
+          "top9": {
+            "native": 3,
+            "vina": 6,
+            "native_only": [
+              "5ANO"
+            ],
+            "vina_only": [
+              "1IA8",
+              "1I09",
+              "1XQZ",
+              "3RZY"
+            ],
+            "native_intended": 3,
+            "vina_intended": 6
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "1VR2",
+      "panel": "predicted",
+      "site": [
+        32.6898,
+        31.2663,
+        17.7382
+      ],
+      "chain": "A",
+      "accession": "P35968",
+      "component": "AAX",
+      "receipt_sha256": "896387cdb4925ef7e007e62ff81539c4c783569117244de2b4b23c3d8b26ae4b",
+      "input_sha256": {
+        "apo-1VR2-receptor.cif": "b603f73685005904a223d2588e7cdd3e7901a8d629df8a077e884cab8dde3af6",
+        "apo-1VR2-ideal.cif": "9c73871104547dd816cba90ea8b50f1c0bf4e06e25bc7cb4cae6aa4b8ba44cb7"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.5164212320295665,
+            5.005534265073856,
+            6.578271818315998,
+            9.355448140657442,
+            6.444664340729003,
+            9.740422058074932,
+            7.522381542965904,
+            7.569159716893108,
+            8.604495770201963
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.202975459724002,
+            9.366978407266926,
+            8.131647443549124,
+            5.756439954184326,
+            3.103282680648775,
+            9.016184600583243,
+            6.432418680621134,
+            3.8974544655248025,
+            4.24328953206797
+          ],
+          "modes": 9
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.909463165363375,
+            9.68719913413515,
+            9.307376756508987,
+            9.583157514705194,
+            10.60256466638153,
+            4.584931714086021,
+            9.197101442386607,
+            5.312245629609083,
+            5.097349201826981
+          ],
+          "modes": 9,
+          "pose_sha256": "4b85448ab0552dcce5f4f89bdd2ab0a795f6a2ad85c29bccd11dae1d79322f31",
+          "seconds": 0.19016716699115932
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.024211120403976,
+            9.857717252830284,
+            10.582799897446193,
+            9.740583663386493,
+            9.907734723854727,
+            7.792660192447671,
+            9.68719913413515,
+            7.578497026686093,
+            6.120513765330471
+          ],
+          "modes": 9,
+          "pose_sha256": "f9e79dd4889e3ddea27ead3e4687ca3fe704e7fc828a6639039f90bbe4272243",
+          "seconds": 0.24449566705152392
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.07130748565958,
+            9.680926438716392,
+            2.078478452935147,
+            10.14515873536377,
+            7.459013844821789,
+            9.513718981156806,
+            9.37071555223316,
+            4.0184242071354435,
+            10.614540324586994
+          ],
+          "modes": 9,
+          "pose_sha256": "71216dd80ae7a139ed99eb64a1bf928ec12590875318ab1e8127a7d2b726c6d0",
+          "seconds": 0.43157654209062457
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.85692504145949,
+            8.645596605719364,
+            9.159692689346446,
+            6.244771647485979,
+            5.638821544245927,
+            5.109706638296864,
+            8.705080517507165,
+            9.063545471128565,
+            6.910523960597074
+          ],
+          "modes": 9,
+          "pose_sha256": "2c9d42853391da87aee59f821dc8e6f0a72070137e8b7e9f3d1c607b6369fa1f",
+          "seconds": 0.0864114579744637
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.039461453078223,
+            9.666837155147938,
+            9.387207716576246,
+            9.891432671380443,
+            3.1228643896188797,
+            7.450147909971125,
+            9.204176112024948,
+            4.512799816466226,
+            5.847491311675185
+          ],
+          "modes": 9,
+          "pose_sha256": "e733942c9a8b52338bea34746369721c4c2b558d507bf7ac172fa07a356c70ed",
+          "seconds": 0.4285999999847263
+        }
+      },
+      "reference_sha256": "fb441ae1a7586aa70e98e1511db8de83fe6536d3864df7c13a3bff75fbf501dd",
+      "receptor_adapter_omissions": 55,
+      "receptor_adapter_nearest_omitted_A": 4.114279673801362
+    },
+    {
+      "id": "1XBA",
+      "panel": "predicted",
+      "site": [
+        4.3865,
+        2.4135,
+        13.5255
+      ],
+      "chain": "A",
+      "accession": "P43405",
+      "component": "QF8",
+      "receipt_sha256": "f7fbd299a6513031025b933a9e12d6f62208574998e3a45c0f2da7a6a48fe571",
+      "input_sha256": {
+        "apo-1XBA-receptor.cif": "651cb6ab7057f1ef64ae599cb2848f70103618756057f9863cc82ae4f6787120",
+        "apo-1XBA-ideal.cif": "ca2a54a8d1e0b02b27de53e2365e1de5223fe5845b72ef4fc7eddd7da6a470f8"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.775160978697781,
+            6.929009736406884,
+            5.528841227116063,
+            8.317059910253766,
+            7.722727418510407,
+            9.305881069236719,
+            6.819558299354239,
+            8.151438529410953,
+            10.791157230887485
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.679692374800224,
+            2.7851645868825745,
+            7.199490500953763,
+            9.385687482860451,
+            6.359100078844153,
+            9.946538980775262,
+            4.355198956476141,
+            7.425020479733677,
+            7.847093782788833
+          ],
+          "modes": 9
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.52751302168363,
+            6.397774059969397,
+            6.498106344239123,
+            6.655734281173348,
+            5.2757715594413,
+            3.5761440987852176,
+            5.420869228665637,
+            7.513066572888163,
+            5.742438550395936
+          ],
+          "modes": 9,
+          "pose_sha256": "11f11e9e1d1ff9b645b10b4653560d561da5cfae633e70b85a4d63ae5d6c735b",
+          "seconds": 0.41864154185168445
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            5.791210843477148,
+            8.679692374800224,
+            7.057237908823163,
+            8.432706075452883,
+            8.938207491892026,
+            9.314735061433662,
+            9.385687482860451,
+            6.881057366781621,
+            6.1218688454910195
+          ],
+          "modes": 9,
+          "pose_sha256": "938fbbec6f24852bff95e4c771429715eab6be60e308f7265eb7f7a9589bfc72",
+          "seconds": 0.08633862505666912
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.024233972443958,
+            2.8336656300729612,
+            1.7711346303218685,
+            8.815575188394398,
+            5.431278434727902,
+            9.127368111400095,
+            6.615231439194473,
+            5.765708978966276,
+            2.183040011628524
+          ],
+          "modes": 9,
+          "pose_sha256": "1a573a228ffa9ed5857c78d3f1625bd03cef1f9586a40723f9959f6582e9de3a",
+          "seconds": 0.18158716708421707
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.066558947314776,
+            2.579364489229559,
+            6.8067477257752,
+            1.519938804490179,
+            8.089429556603612,
+            6.264020703139114,
+            6.231807170364422,
+            2.2643736044501095,
+            8.770648344000234
+          ],
+          "modes": 9,
+          "pose_sha256": "522c062d9c845b3b6031abbdd7260563f3ede06cae420f0ba5d7ca48a818010a",
+          "seconds": 0.23046212503686547
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.560894119485277,
+            3.5442284662755346,
+            6.341939740478018,
+            2.5481975388365163,
+            6.4977258690982165,
+            5.446858108371831,
+            8.062074227487269,
+            3.7252030794857647,
+            5.2520597767401656
+          ],
+          "modes": 9,
+          "pose_sha256": "31fea5662be18eafb80da55ff2c9671fadf86181b476bdcb5637d0d7383ce5b7",
+          "seconds": 0.38937145797535777
+        }
+      },
+      "reference_sha256": "0b27b61c63d5eea3ddfb90f3cee28b36bc25d879fe785fdd9923ce7849e63303",
+      "receptor_adapter_omissions": 151,
+      "receptor_adapter_nearest_omitted_A": 3.7219031349339344
+    },
+    {
+      "id": "4H39",
+      "panel": "predicted",
+      "site": [
+        -1.3867,
+        0.1065,
+        -14.8915
+      ],
+      "chain": "A",
+      "accession": "P53779",
+      "component": "984",
+      "receipt_sha256": "097289ccbe20c0ec2720f7121498f1f5f02cc75026413297f24b98afbe54c5c5",
+      "input_sha256": {
+        "apo-4H39-receptor.cif": "4f1a1ed982ffef561c32eddcca44e6b31819129500262f2e3f141d248c0ef35d",
+        "apo-4H39-ideal.cif": "8bde1169e823ea4726211e3c5aec6d6ae00b72fe1117ed832ab3ab42acce82b2"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.670967120526372,
+            3.620988359548794,
+            7.1948070603522725,
+            7.555370034337616,
+            8.453744336324599,
+            7.774085401929103,
+            8.269613260589873,
+            7.732332535057782,
+            6.271633162502401
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.685187046072449,
+            6.656925819192619,
+            7.7120611464178355,
+            6.470786473303016,
+            8.80434603382204,
+            7.0256325671694695,
+            8.444426568997992,
+            6.435255588765646,
+            9.35140100704886
+          ],
+          "modes": 9
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.93471764865064,
+            9.178835655191618,
+            10.552957561755184,
+            3.3765013113176088,
+            9.855957294575852,
+            7.872942619369142,
+            7.662227545932235,
+            5.941578754858266,
+            7.5311238497604345
+          ],
+          "modes": 9,
+          "pose_sha256": "819a6b4baf651d54e9abf21c84933944435324a1ab55959cc08e0fbe854c246f",
+          "seconds": 0.3265834590420127
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.746480773215755,
+            10.142631329282384,
+            7.588340989760872,
+            8.401119520251514,
+            7.0430632039827845,
+            7.8737512740376285,
+            8.103657060175596,
+            7.628224935661906,
+            5.137884967682807
+          ],
+          "modes": 9,
+          "pose_sha256": "190869357a02f768fee6b99badd0b65852d987c49095a086568c5b752e47af32",
+          "seconds": 0.2831547921523452
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.379231163921296,
+            9.037250326091478,
+            6.952956486819433,
+            10.828706663955181,
+            7.558791478766258,
+            6.552023196264426,
+            7.788176645307196,
+            5.3882509274249,
+            9.75354285863191
+          ],
+          "modes": 9,
+          "pose_sha256": "1e8f5340a13d3da2373f7e4724ab9880f6926ad563a353f467d945d5ae1ff8f4",
+          "seconds": 0.06966720800846815
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.899169834750682,
+            6.505472675375184,
+            10.508403281166377,
+            6.113093277669348,
+            8.579068596161257,
+            8.61383251943506,
+            8.357048686862116,
+            10.201403877346523,
+            10.78587629960459
+          ],
+          "modes": 9,
+          "pose_sha256": "b1656285baea10c4ea01e4649912d5c4b5ced480793c3328381da14b6aedbbf3",
+          "seconds": 0.22874966589733958
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.618478805220423,
+            8.388156294382062,
+            8.539988339115116,
+            8.740007674046192,
+            8.653273225935086,
+            10.691163503730749,
+            7.109714314556309,
+            9.602532740378871,
+            11.17371069439981
+          ],
+          "modes": 9,
+          "pose_sha256": "ed31524947f77aa671f52498f159df10a5457ecb0d9544bd16ec4d2137f43820",
+          "seconds": 0.15946374996565282
+        }
+      },
+      "reference_sha256": "12fa52500487ed55339657e534f5cac0342f658e73ef3d36fb749a059105a13f",
+      "receptor_adapter_omissions": 98,
+      "receptor_adapter_nearest_omitted_A": 6.901841393039498
+    },
+    {
+      "id": "5K38",
+      "panel": "predicted",
+      "site": [
+        26.4318,
+        62.507,
+        0.9506
+      ],
+      "chain": "A",
+      "accession": "P51449",
+      "component": "4Y5",
+      "receipt_sha256": "4b1e3229325b86c023e1e8667ec02b131ca98309971454c157d5c39778a5070e",
+      "input_sha256": {
+        "apo-5K38-receptor.cif": "41d7545c54b239d880fdf9799114768121133f956754b16b2d7fa6335f105ac3",
+        "apo-5K38-ideal.cif": "751b7382eb8eb2f6cb87db5617d7ce71d1088b0cd9e47ed837baa4f20ac975bc"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            14.65265435467265,
+            14.80567970567611,
+            14.068631785116494,
+            15.044677633595704,
+            14.886314628361726,
+            14.18924266205884,
+            14.329500749746682,
+            16.279203741079595,
+            15.717269431959588
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            15.85189367458885,
+            15.003024679266654,
+            14.727323014337829,
+            15.853792482011656,
+            13.826198865235249,
+            13.801701309898913,
+            14.649193838763981,
+            14.656360844570576,
+            14.307945199611767
+          ],
+          "modes": 9
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            15.855724985993549,
+            15.144446939728812,
+            15.571516549229772,
+            15.622455866131455,
+            15.052460358834335,
+            15.354657582956584,
+            14.889652980103449,
+            15.530305619307667,
+            15.833341345322491
+          ],
+          "modes": 9,
+          "pose_sha256": "7303f606af8e6a0222e6759db03a6b02df6948d3551e138b3070c51b92462444",
+          "seconds": 0.15986600005999207
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            15.722270016553592,
+            13.901240718337137,
+            14.727323014337829,
+            14.56250750549704,
+            14.592269300306086,
+            14.300986509549224,
+            13.332998505859008,
+            14.453365651288294,
+            14.075952711030974
+          ],
+          "modes": 9,
+          "pose_sha256": "8689f6fdd23acd442136a15f1602d01e84b9b91d1169742f1ebf152879e72bba",
+          "seconds": 0.08091691695153713
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            16.001979928897867,
+            15.82371413665179,
+            15.301734679822959,
+            15.041880358107047,
+            15.501437879880896,
+            14.888814740321099,
+            16.207570674452054,
+            15.628653041279525,
+            15.565324359376453
+          ],
+          "modes": 9,
+          "pose_sha256": "9cd41c666084c74a8a751af5e012fb2c05516f8525a0643394ed55bfcb4938cd",
+          "seconds": 0.4834270409774035
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            15.301734679822959,
+            15.059471259137341,
+            15.738515390509056,
+            16.333523771265543,
+            15.75845641252502,
+            15.541979042827595,
+            15.654590366605659,
+            15.78682790318747,
+            15.004656248266471
+          ],
+          "modes": 9,
+          "pose_sha256": "0fadc765ea1e8dcb069247cc83ce3cd8c10a98b034830837637ac1469b9edd4c",
+          "seconds": 0.46856308286078274
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            15.94775790746208,
+            15.149259343633057,
+            16.271524596169975,
+            15.578944283007843,
+            15.52360715272957,
+            15.422860500747102,
+            15.715733709370914,
+            15.045119329936547,
+            15.880922563700503
+          ],
+          "modes": 9,
+          "pose_sha256": "c3bfc50b55e9aaed8ea998a27c7752e484e70b93de651b46b069bbc282414f4c",
+          "seconds": 0.23390054097399116
+        }
+      },
+      "reference_sha256": "347c33f8ee38909a100905c97cba67c64ec9a028235d2d0b15d6ad06bf0982b0",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "1C5M",
+      "panel": "predicted",
+      "site": [
+        10.1963,
+        61.905,
+        67.8682
+      ],
+      "chain": "A",
+      "accession": "P00742",
+      "component": "CMB",
+      "receipt_sha256": "515f411935083621b0d93b8e58df60d60265b53bc1075a53ed206b7f88944e69",
+      "input_sha256": {
+        "apo-1C5M-receptor.cif": "9a8e73914173ff055b9ab9d3a1f1060d6e67d3a530302f52a90536f4d3b6fb21",
+        "apo-1C5M-ideal.cif": "3ce441abad9b2aafcfb1964cfbdac8d55df1a7d0ce334943e4f42a7646bf25c3"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.9217087905814125,
+            3.904558381066343,
+            5.745671840633404,
+            8.213719459350882,
+            4.285726163706847,
+            2.990128245913599,
+            8.339175941780328,
+            7.2876680683333035,
+            6.937360389623867
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.360056841331275,
+            4.546704556479885,
+            5.527917708135854,
+            7.065008332494432,
+            8.129220749721327,
+            7.081845203789859,
+            5.598003390664046,
+            5.919189566845395,
+            6.078319562484598
+          ],
+          "modes": 9
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.52653672355625,
+            2.022994166264977,
+            3.3287248434065666,
+            3.221093460679168,
+            8.027144094071506,
+            3.5693355933594018,
+            2.844391573094579,
+            7.882960883018636,
+            3.613413296739038
+          ],
+          "modes": 9,
+          "pose_sha256": "99e00ed76f9c851eab74f0d57ed2f642f5ec3f94168fb8ecaa1e9ec350004432",
+          "seconds": 0.32060883310623467
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.568935016690235,
+            7.36898868430568,
+            4.546704556479885,
+            7.420510661332603,
+            5.847492837448895,
+            7.853624626212946,
+            8.135549123740478,
+            6.397823617930405,
+            8.466873701594746
+          ],
+          "modes": 9,
+          "pose_sha256": "9a1638c8eeb1e7cefe135b9df1720803d8217d66b20a58f29ebef623266ba704",
+          "seconds": 0.08582295896485448
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.6097965918547072,
+            3.610362014178236,
+            1.8958827106807798,
+            1.874706601210026,
+            3.365272758975381,
+            3.345598312967153,
+            3.555713132829715,
+            3.5249675114433185,
+            3.4054029422603254
+          ],
+          "modes": 9,
+          "pose_sha256": "974453b54ad4d96d23b3f1de7dbc10f93ffba08d0eae3322cc11d1cd50607b87",
+          "seconds": 0.371756459120661
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.5402120911704382,
+            3.560154544106882,
+            9.075241025788989,
+            7.620827622950197,
+            7.4954399895682,
+            2.0448000867323697,
+            3.4534832760202296,
+            3.426669632500147,
+            3.4210057580890014
+          ],
+          "modes": 9,
+          "pose_sha256": "c731c22821eef99bc04f497a105c043f0c78df0ab344e1fedffbd17042f08dd1",
+          "seconds": 0.235471332911402
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.616752569537379,
+            2.0448000867323697,
+            3.624144308840219,
+            7.675482656272558,
+            7.738496353142947,
+            5.648698606289112,
+            7.830133941794264,
+            6.266666422720205,
+            7.6251214008688555
+          ],
+          "modes": 9,
+          "pose_sha256": "c063cb636b673d1607880e9beeb524dc5be69431a6eb6086aa432f782dcc3aa4",
+          "seconds": 0.15630466607399285
+        }
+      },
+      "reference_sha256": "a8db0eb3209d48df381d1d4ba968874cbb2d1f65e0ce15573a8bbbf3c3b65621",
+      "receptor_adapter_omissions": 21,
+      "receptor_adapter_nearest_omitted_A": 6.153948973360979
+    },
+    {
+      "id": "3EDW",
+      "panel": "predicted",
+      "site": [
+        51.3672,
+        -10.4452,
+        36.0429
+      ],
+      "chain": "A",
+      "accession": "P04818",
+      "component": "D16",
+      "receipt_sha256": "dd745b906d753f68b1eddb96f9e3ff7390e57f264799d85f2554ef4aa43b0988",
+      "input_sha256": {
+        "apo-3EDW-receptor.cif": "1ac0af32f88fc0203eaa214908561b587bf6d3fba3ef0b7fba0f049dd45afc06",
+        "apo-3EDW-ideal.cif": "77d20a19e61653cacab81dc40c74656b075d6435f9550e6f19bb91b0c6ba1da9"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            11.685871850628095,
+            9.514767333502899,
+            11.495040130935562,
+            9.185128084653932,
+            12.20097270968618,
+            11.538912368466944,
+            9.9765715427304,
+            11.921963276615301,
+            11.178739645667948
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.506222949839383,
+            12.313239581106217,
+            10.031987137098339,
+            12.784698831398412,
+            10.483918763758577,
+            11.303310513638504,
+            10.904196758228553,
+            10.786234717481024,
+            10.03706815020559
+          ],
+          "modes": 9
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            12.973510311475133,
+            12.465944582200944,
+            12.168207376437932,
+            11.464999554757052,
+            11.67452008180064,
+            12.65042417918381,
+            10.43204837875345,
+            12.780453274812,
+            10.302846907446316
+          ],
+          "modes": 9,
+          "pose_sha256": "e1c83633dc7dab45131bacff53e4e090dc626f3d653eec7f292ea9cae8f1bf9d",
+          "seconds": 0.2153245839290321
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            12.707920039767389,
+            11.621596831390553,
+            12.2303778089027,
+            11.679695808145853,
+            10.579791019123673,
+            12.706462845213474,
+            9.937381686997503,
+            11.880606459591442,
+            11.528331948143151
+          ],
+          "modes": 9,
+          "pose_sha256": "ce4b6b9ed2242c5966065ad07360c5cc0291e8dd5bb76f68cc9c19a763591482",
+          "seconds": 0.16893979185260832
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            11.468295934607019,
+            10.758256677946974,
+            11.368453091260374,
+            12.273989890204932,
+            11.708009741943345,
+            12.929623106609382,
+            12.870866561232036,
+            11.804793107922,
+            12.253360153505849
+          ],
+          "modes": 9,
+          "pose_sha256": "3050850b5bdbf032a2d128492c19367bc5dc4dcc9c8790d94cebd858b906c3f8",
+          "seconds": 0.4261416669469327
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            12.241432318133764,
+            12.740983292713173,
+            11.64029729503948,
+            12.765099188430012,
+            10.578420574833624,
+            11.185576206187953,
+            11.302539726034327,
+            11.590234237286639,
+            11.891305979191158
+          ],
+          "modes": 9,
+          "pose_sha256": "e32801ce473361317d84f959f483b5596edfce93e204f6a19e960e0f3c66c6bf",
+          "seconds": 0.4433094998821616
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            11.417774040281815,
+            11.529159156061187,
+            12.30689177937385,
+            12.399159658668765,
+            9.826319747607625,
+            11.586947311497996,
+            10.771119167758716,
+            9.345102239988517,
+            10.97218190798879
+          ],
+          "modes": 9,
+          "pose_sha256": "85152bbfe7f353462454b5a257161870f82ccc90b7ee172d30edbf928a97aabc",
+          "seconds": 0.09286641608923674
+        }
+      },
+      "reference_sha256": "2ea0cd5a6f7404de857cf0079256701575e5d7535494b33ede5bb72371214f51",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "6Y23",
+      "panel": "predicted",
+      "site": [
+        1.4137,
+        -42.1886,
+        -52.4466
+      ],
+      "chain": "A",
+      "accession": "Q08345",
+      "component": "1K2",
+      "receipt_sha256": "f159a0ba86954e5dbf280c3ef60f3a66bceb0638e99b50a72fa9dcb5faace473",
+      "input_sha256": {
+        "apo-6Y23-receptor.cif": "77f90aa775aa35517ca63220185dd8bf64095f00255c6feef096f0c605748e8a",
+        "apo-6Y23-ideal.cif": "4360eafeb69d67f20b4a2184c89f8c487ab6961e859b5fe54ac7f2b8aa37cfec"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            20.991733307244928,
+            18.70169511390638,
+            18.973299148557608,
+            19.92644118853617,
+            18.924732403803812,
+            19.203557233901336,
+            19.649430327064138,
+            19.62495288198943,
+            18.027543588118338
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            20.224284945060816,
+            18.01688366598265,
+            18.32009571790213,
+            18.689400069179378,
+            21.68723581901679,
+            21.54133897090432,
+            19.15126405839679,
+            20.61088803759281,
+            21.595870256874132
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            18.164195487581114,
+            19.672684036353974,
+            20.389844380746187,
+            18.119570985195587,
+            20.12754494699225,
+            21.68723581901679,
+            23.093261444838774,
+            19.063977673926438,
+            21.209219933086366
+          ],
+          "modes": 9,
+          "pose_sha256": "23795c881c263612dc7745bef223cc1c8682d19faaf6278e29ed235e56c2a047",
+          "seconds": 0.059833332896232605
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            17.24925912909658,
+            20.802050219918073,
+            20.97606603013316,
+            20.515202416843547,
+            20.376840989894387,
+            20.78915774176277,
+            18.48028330689912,
+            22.19272835380564,
+            21.232389553524612
+          ],
+          "modes": 9,
+          "pose_sha256": "ebc58a43715c689c7089d94520cb8ce172681a3530cb11d66a780c5f174b6795",
+          "seconds": 0.21054570795968175
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            17.25667003108819,
+            20.459497953932594,
+            20.91049335065498,
+            20.717643067325366,
+            18.45672708115188,
+            22.46034027378468,
+            18.58844919799865,
+            18.645328394925414,
+            21.335275520244316
+          ],
+          "modes": 9,
+          "pose_sha256": "59aa0e323dc0241ebcfe76fa8e201efcbf01f66dec52b7a76812d10fdda606e8",
+          "seconds": 0.15974629111588
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            21.032650208021646,
+            20.84016368545503,
+            20.59371064633716,
+            20.62186917988786,
+            20.84595710773436,
+            20.45589365152574,
+            18.200983820408037,
+            17.542570507024482,
+            17.56038271293679
+          ],
+          "modes": 9,
+          "pose_sha256": "6c65fda6547dbe7ff02968836706b8a7be444d0c2b6166d7b55791c99a2fcee4",
+          "seconds": 0.29095100006088614
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            20.485407929882825,
+            17.56038271293679,
+            20.433542386092295,
+            20.537556831679208,
+            17.699665826684353,
+            20.51551623485537,
+            21.055397047071285,
+            18.318954608222107,
+            20.603690051230206
+          ],
+          "modes": 9,
+          "pose_sha256": "89ea820c75603db2b8bef9c3b1da54d1092526cfe8773c1317b2cacb78b7d555",
+          "seconds": 0.2602759168948978
+        }
+      },
+      "reference_sha256": "124e91e6e36982b1fbf2ee56d74de891bcd7f7396f42022b27bd921f17fdbe1b",
+      "receptor_adapter_omissions": 40,
+      "receptor_adapter_nearest_omitted_A": 11.873224523544962
+    },
+    {
+      "id": "1IA8",
+      "panel": "predicted",
+      "site": [
+        14.3493,
+        -2.2378,
+        11.4589
+      ],
+      "chain": "A",
+      "accession": "O14757",
+      "component": "PFP",
+      "receipt_sha256": "8073042a46f54bdf1a2ce1873ba732562dd9e5644def1ef311ec1579b6cf3cfa",
+      "input_sha256": {
+        "apo-1IA8-receptor.cif": "a60edd21073022710f36a2a506c3fc728ef2a1916e5f2e861e1f8c1e8f193e37",
+        "apo-1IA8-ideal.cif": "8f01cd6877430fc0ebacfa5758fcdcaf1fa9f992c81b91507cc088c82447ca57"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            7.252824442297407,
+            4.43830555907368,
+            6.730915410398882,
+            1.980001897368191,
+            6.850284552783535,
+            7.067934286794859,
+            7.5416408978730995,
+            8.10080396040561,
+            6.002960029453337
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.265005278206779,
+            3.9540621927276085,
+            7.487466281669483,
+            8.12657348129456,
+            6.767912746849789,
+            7.846240707501853,
+            6.659052859885707,
+            6.551151354817368,
+            6.503186023339535
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.8766987988511445,
+            7.423954748810437,
+            8.019956042071296,
+            8.16615054430182,
+            6.727446801442162,
+            8.394003709887405,
+            6.443308183569491,
+            7.97952376826832,
+            3.1232725043760405
+          ],
+          "modes": 9,
+          "pose_sha256": "cb18ea25069d840c89b4da93bbb758a2a70ae597e684e281a72b722b775c76e4",
+          "seconds": 0.07280225004069507
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.292998342296498,
+            9.299039536087376,
+            8.106789000169051,
+            7.4045705311327525,
+            7.13020063804398,
+            7.0729318051046155,
+            7.253187349720613,
+            8.1621115311474,
+            9.384689903268507
+          ],
+          "modes": 9,
+          "pose_sha256": "13d0e38d5705a24c7d316555ca6d3091b07535438d582293e9be4754f1eada87",
+          "seconds": 0.3651209168601781
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.053854073247761,
+            9.318778532486263,
+            8.268651398467636,
+            7.822790740494081,
+            7.138400938236164,
+            7.90290923999764,
+            5.749122326223383,
+            7.101367257770468,
+            4.9581672881949155
+          ],
+          "modes": 9,
+          "pose_sha256": "367d54a047fb8eedf50d3d9436e8b5e6f06d73e579f3a813ce61800f763b90ca",
+          "seconds": 0.22132187499664724
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.381253388840366,
+            9.29927153408377,
+            7.96970574588874,
+            7.312525646347765,
+            8.1553417858857,
+            4.11717080820834,
+            7.403614153011835,
+            6.945195921502771,
+            3.6638181653691855
+          ],
+          "modes": 9,
+          "pose_sha256": "e1ce23a9b83303dc02c439e7980c077f51e1a4831daa7e8a9605c19223d800c6",
+          "seconds": 0.3642985001206398
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.028458085112945,
+            9.321521293902256,
+            7.823912255250324,
+            8.241815882269742,
+            7.787334459786308,
+            7.123260380934647,
+            7.108875160498901,
+            6.2432093049277855,
+            3.6227875860249945
+          ],
+          "modes": 9,
+          "pose_sha256": "4e091f140fcfd6bd8ec34ebc30f6ae245e9133fcfe262f561ecf777098d997bf",
+          "seconds": 0.11154895881190896
+        }
+      },
+      "reference_sha256": "932ccf21d2e77cd47b1cdd880d8604b042721ed7ad5527922e2c64accebf5fbe",
+      "receptor_adapter_omissions": 30,
+      "receptor_adapter_nearest_omitted_A": 13.323652742331069
+    },
+    {
+      "id": "4Z8L",
+      "panel": "predicted",
+      "site": [
+        23.5582,
+        46.1223,
+        -1.1709
+      ],
+      "chain": "A",
+      "accession": "Q9Y4B6",
+      "component": "XJI",
+      "receipt_sha256": "9740d08564a30b76476f5fdb0fb3a5cd3221b4f7055d300d1d91d1d022aa8e2d",
+      "input_sha256": {
+        "apo-4Z8L-receptor.cif": "0c515804d7139498982006b05bee3ba65df77b8aafd0480270100d31bf84c2ab",
+        "apo-4Z8L-ideal.cif": "0855f0a2cb215645fb204c4db556b0a056ac81eb4d4ebf8840ee12516ab9e91e"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.510045047561514,
+            5.884320868969733,
+            6.703062523913054,
+            9.619576804456756,
+            7.8631872643742335,
+            5.955442121387338,
+            5.159900048967195,
+            6.306736296520987,
+            9.50933540077361
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.586736600863085,
+            7.95690893423869,
+            9.315966941653638,
+            7.060999359198294,
+            7.774680152872413,
+            7.35849853621858,
+            4.6988254470118935,
+            8.297864334531289,
+            7.69453635110417
+          ],
+          "modes": 9
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.223991389274375,
+            8.499836562646017,
+            8.702259046056666,
+            6.318828364061374,
+            7.44092404049127,
+            11.679599514995708,
+            7.3751052790540825,
+            7.839213413307587,
+            12.30004001090139
+          ],
+          "modes": 9,
+          "pose_sha256": "0f6c922ac1a3ac79eebeeaa5f7bcea2cb426b70ba08de4054ff3a683fec8c7e8",
+          "seconds": 0.4565472090616822
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.242652493810095,
+            7.930196993573968,
+            7.774680152872413,
+            7.373887232774659,
+            12.35082805109522,
+            12.72030533138732,
+            6.944276599901254,
+            9.653004142952089,
+            9.360766899817774
+          ],
+          "modes": 9,
+          "pose_sha256": "9a8b6558a7405c84660a83989aba33f82a6b2a5941f56ac6957bb4f55033e288",
+          "seconds": 0.08421654207631946
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.699767665468379,
+            11.399556338799236,
+            9.27636168001743,
+            6.411904313982934,
+            6.683317142790648,
+            8.052021005675002,
+            8.271253677467087,
+            7.615304312885603,
+            7.5608390236117025
+          ],
+          "modes": 9,
+          "pose_sha256": "eaceb9bfa216e88a5adbe127318bc9f83fe527ebf63bc89eafb45a3ea91bd8d4",
+          "seconds": 0.20428812503814697
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.276431810080393,
+            6.911859230795624,
+            9.379944918808189,
+            6.272554150539593,
+            11.365715040384123,
+            7.9513866637454225,
+            8.543125315923636,
+            7.016652299039286,
+            11.370940240155397
+          ],
+          "modes": 9,
+          "pose_sha256": "d5bc3dcdfd5c0c02961950953a72d3bb7cb8f1e36d2f8a85cda11d2bd8280511",
+          "seconds": 0.3527044579386711
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.29114592292023,
+            8.253556252242593,
+            6.699874781339179,
+            8.695036183204987,
+            7.531040819623985,
+            9.285336870551614,
+            7.74119073931165,
+            6.361282162371309,
+            9.307300766522037
+          ],
+          "modes": 9,
+          "pose_sha256": "fc508b6a2c74910ec73d5a232600224b1bbc6ee5fecbf31a2da2983c519d2d62",
+          "seconds": 0.17767716688103974
+        }
+      },
+      "reference_sha256": "eba81772bab2d8fdc78f0893704a86658d567ea8960acbf6bd56370043fc8188",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "1XGD",
+      "panel": "predicted",
+      "site": [
+        -1.9013,
+        24.0343,
+        46.3939
+      ],
+      "chain": "A",
+      "accession": "P15121",
+      "component": "ID5",
+      "receipt_sha256": "5c99c016c8f58de3cd2eea75f07242e0bb88afd0cda67e1f5252818ff98342cf",
+      "input_sha256": {
+        "apo-1XGD-receptor.cif": "08434b011df9cf3e48e0c0c53890345f1c8089ecbf849ba6823d042749f43175",
+        "apo-1XGD-ideal.cif": "2d2cce62bc79fbcc8de3295019ed4c38d547048caf44dffcc1a49d72c97fd07c"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            5.3077505383297865,
+            7.747822181019413,
+            10.225168924657451,
+            4.48012969542251,
+            7.430033712074312,
+            9.098285922423173,
+            7.6531173610445,
+            7.718923981237,
+            7.1099530521129735
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.640627717017891,
+            6.364598745136457,
+            7.9411869179911045,
+            7.983730964899168,
+            9.270009765291835,
+            8.048357693307567,
+            7.173531710589006,
+            7.149052596222886,
+            6.8533774212532865
+          ],
+          "modes": 9
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            12.136035449298559,
+            5.534490162543735,
+            8.29306839782074,
+            7.873649569507487,
+            6.544793608114509,
+            10.081016282952694,
+            8.216321763747093,
+            6.12930506846465,
+            8.069241155037771
+          ],
+          "modes": 9,
+          "pose_sha256": "2230e767ee2d3dcaa402c455049fa6a866172647909bec5bdf9be5a78386b750",
+          "seconds": 0.2036000001244247
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.150311488253267,
+            12.127455265780826,
+            12.592746396918383,
+            9.387129555340973,
+            8.52794312450733,
+            6.505160195978408,
+            6.335445465782963,
+            7.889759676076571,
+            7.272794655161289
+          ],
+          "modes": 9,
+          "pose_sha256": "46ccdc5317e910282c3f4fbe0f94951bc7b50848935650629e984685e213a5c2",
+          "seconds": 0.3652144579682499
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            11.932902443725245,
+            7.687250817517281,
+            8.180992800215027,
+            7.994575123798009,
+            7.439776754834258,
+            7.905817586443917,
+            8.29787731397608,
+            9.558278984001092,
+            5.395732178864391
+          ],
+          "modes": 9,
+          "pose_sha256": "dad66ba6e1939cb8a5b411cf34cf1022d65c436fb91bb79dfa67687aaef6c75e",
+          "seconds": 0.1295361660886556
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.262346593552202,
+            8.147855289497812,
+            6.984961034689036,
+            6.9307570264171465,
+            6.333354582868848,
+            13.087444418920056,
+            7.156923465270919,
+            7.627981725730351,
+            7.306893876928995
+          ],
+          "modes": 9,
+          "pose_sha256": "03af9b16cbb9321a2cbc5de847cccca859612706347d8644fc6d0a3f0f00aefa",
+          "seconds": 0.06530074984766543
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.218933224737428,
+            5.66960376763346,
+            6.4191420802909205,
+            5.2858199653021645,
+            7.900502364727472,
+            8.651169987995312,
+            12.175488843506463,
+            8.182730283226453,
+            9.449459110458791
+          ],
+          "modes": 9,
+          "pose_sha256": "d0ec9893e8df9b7cd10f1e293bc4b371d0b640970fb3c6e6406f9e45cdcc9be0",
+          "seconds": 0.395306000020355
+        }
+      },
+      "reference_sha256": "7fd76b1f14c54d0379bd6236bd166ea216e3568fc0f22e86d3bd6bd2c7898442",
+      "receptor_adapter_omissions": 33,
+      "receptor_adapter_nearest_omitted_A": 6.393365924747864
+    },
+    {
+      "id": "1PDB",
+      "panel": "predicted",
+      "site": [
+        46.7936,
+        9.2243,
+        0.3017
+      ],
+      "chain": "A",
+      "accession": "P00374",
+      "component": "TQD",
+      "receipt_sha256": "043fae773c90a18aab3734af0e7b4ae23f555d942a01a1af869649af1eb846e2",
+      "input_sha256": {
+        "apo-1PDB-receptor.cif": "ebe8e81373e4930f37f58371e10129bbd70e75ade31b6ff146b0eb647eb47032",
+        "apo-1PDB-ideal.cif": "7e6ed69aecfec323cb8690695b9f21c031afee62a9340b1506e4617d8c88d672"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.067872662708833,
+            7.119498520542996,
+            7.495673376809166,
+            7.5048177617776535,
+            7.971696434041552,
+            7.5468142031106025,
+            7.97173367949798,
+            7.740013520598266,
+            9.887741901555364
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            5.82671446362909,
+            6.959397575426849,
+            6.047195099979955,
+            6.6693576964727574,
+            4.961680088357044,
+            5.008293257128462,
+            4.875587340488186,
+            7.100946113138063,
+            7.194434334215728
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.0551783066087275,
+            7.185895432296717,
+            2.0525920315286865,
+            6.047195099979955,
+            6.4865011435111795,
+            5.008293257128462,
+            8.448960860909152,
+            6.960295648751486,
+            4.875587340488186
+          ],
+          "modes": 9,
+          "pose_sha256": "c2f0c0a58455fd360fd459ede1c33d60e71e8174e0e7ec5ba8d80e7b78cdde6a",
+          "seconds": 0.07407000008970499
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.912852104080834,
+            8.447325507929568,
+            6.938761264080348,
+            7.282293482186569,
+            7.586304080811585,
+            4.98915565192393,
+            6.132188103796265,
+            5.358892520452818,
+            7.0366845642667135
+          ],
+          "modes": 9,
+          "pose_sha256": "d9718d5e99f47370bdddbd666d53bef5ad22dbbef7998f2d232e0203478daa36",
+          "seconds": 0.21250329189933836
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.908597888033556,
+            7.4066300977505595,
+            6.938080569118314,
+            7.187322487835748,
+            7.399070930676545,
+            7.135813406329326,
+            5.27683631014221,
+            8.538212822539128,
+            6.38156307888853
+          ],
+          "modes": 9,
+          "pose_sha256": "e4298e8bfe42a6fd3c9cd4a921bb1c1012500ef2279ea9d568ab200eabefa36a",
+          "seconds": 0.376943500014022
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.282293482186569,
+            7.586304080811585,
+            7.0366845642667135,
+            6.99031624781094,
+            6.15698368613017,
+            6.2822946235382116,
+            7.654304572474703,
+            5.21675578221838,
+            6.789006226143988
+          ],
+          "modes": 9,
+          "pose_sha256": "f0677bb3e18c2834d2b563f6fd548b2832030107946f6afcff0806b5668f60ea",
+          "seconds": 0.14996966696344316
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.115368555764755,
+            6.984336853555833,
+            8.41713001548602,
+            7.293854434012491,
+            6.1637948160807925,
+            6.410011604690616,
+            5.569854363960152,
+            5.023650814910359,
+            7.081873420559186
+          ],
+          "modes": 9,
+          "pose_sha256": "d56a88b2b5298b6c368224c0611ffa03d5627484472088815ab4fda00c42ffd2",
+          "seconds": 0.3293616659939289
+        }
+      },
+      "reference_sha256": "fe72b4506de103cea61d8058ecda9b88fa50c5a5ae7e6162813edf173259541b",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "5J80",
+      "panel": "predicted",
+      "site": [
+        -0.2865,
+        9.513,
+        -24.0098
+      ],
+      "chain": "A",
+      "accession": "P07900",
+      "component": "BSM",
+      "receipt_sha256": "245fc8f1c085d40ad70b38a0a384524813cbb5e348e600a54b46fb411f11b1d8",
+      "input_sha256": {
+        "apo-5J80-receptor.cif": "ec3574f6d79f36e165ab90db43d7685f555ece9dc5bbc0fdece6ca2f57fb555a",
+        "apo-5J80-ideal.cif": "ebdd4122479d1d1aa2b3c90e22c39fced998ffc5bd3ac2e41be39b2abde4ea19"
+      },
+      "arms": {
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.3121482656040855,
+            1.859168211404521,
+            4.004522483214083,
+            6.085319332773835,
+            6.245862843035375,
+            7.3818180190591125,
+            6.1133176080796074,
+            5.4797665200984715,
+            7.468521847013038
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.9536996752483327,
+            5.348042527946637,
+            8.736916411997871,
+            3.7787059203338873,
+            6.335717123127003,
+            4.674399366657474,
+            2.3930430442235617,
+            9.856290894443738,
+            7.396329927810159
+          ],
+          "modes": 9
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.4647164960527073,
+            7.096877921492386,
+            2.3092155831902255,
+            1.1030026483833952,
+            2.16682111962275,
+            5.429141361896484,
+            7.526824083105039,
+            6.22695436890889,
+            7.227295136260086
+          ],
+          "modes": 9,
+          "pose_sha256": "45d425e93b2fc91cd450d7494243786fba4e78d891e17cb7e0f4edda75cb7e27",
+          "seconds": 0.17484579212032259
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.3521100411643454,
+            1.970346055548762,
+            6.1592473828499585,
+            1.1110084154302906,
+            2.275191493827856,
+            7.669988609322539,
+            5.817684390666517,
+            3.8704105231271653,
+            2.02347863530267
+          ],
+          "modes": 9,
+          "pose_sha256": "7af76894ee6ef6ccd07471a1ba9dae7ecf84ccf8a03c1fe8f3a7367196706c7e",
+          "seconds": 0.351720874896273
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.273985847836672,
+            1.9550151942658023,
+            6.256385883585835,
+            1.2745674495856683,
+            2.692288358422457,
+            5.818184170019639,
+            3.8346324127122347,
+            4.244326467115729,
+            5.508036263877511
+          ],
+          "modes": 9,
+          "pose_sha256": "1643579b2abd9f586cf586500fd16d5a76d2555409fcb3b44fc1f831c3ecba5d",
+          "seconds": 0.3467686250805855
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0484263006052725,
+            1.9910662682181755,
+            6.995059898016098,
+            4.0093078680267835,
+            4.495341185418518,
+            6.282099673620939,
+            7.051033809155296,
+            5.497704474017288,
+            5.2071364627455
+          ],
+          "modes": 9,
+          "pose_sha256": "c26a735698edaa41147cb1bdf74961f39ee98e4d9f379a042f27e1c8ed8bb65d",
+          "seconds": 0.06626183306798339
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.3768583465901014,
+            2.355449367615855,
+            7.068373880208518,
+            2.1726939940538204,
+            5.447457481269608,
+            7.434966675720231,
+            6.276119136204597,
+            7.229830087649671,
+            1.6215915842119741
+          ],
+          "modes": 9,
+          "pose_sha256": "0c558ffa61152df99826ad097028bd9726959b3fccd383c8285c07e0b929e58f",
+          "seconds": 0.23501479206606746
+        }
+      },
+      "reference_sha256": "ea85d237c17ebb57658986da081b84ea5f12415c68e7113e4a182a0193f67bda",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "3AP5",
+      "panel": "predicted",
+      "site": [
+        9.4688,
+        1.9483,
+        10.2771
+      ],
+      "chain": "A",
+      "accession": "O00214",
+      "component": "4IU",
+      "receipt_sha256": "c94f5ff5c5ae7f086682640e4b3a0de6cbba2d0d6d0cfbd681f511772628aef1",
+      "input_sha256": {
+        "apo-3AP5-receptor.cif": "a815f53c4c133e2c68adc2280f5dd68bb35f53d7c0f949a32efcd9a7bd008c72",
+        "apo-3AP5-ideal.cif": "174fa2e1775df28081d8b929dc869b48eaeb8bdef507cecc16e737b55ba120d4"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.328993026456381,
+            6.2368842051355555,
+            8.440997573016837,
+            8.829170829558624,
+            10.966672521509368,
+            8.647662525543804,
+            6.082663923724952,
+            6.817481179511822,
+            8.547389152868957
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.349735110030607,
+            7.000619329359996,
+            7.066057943807117,
+            8.551085903273448,
+            9.057745120969205,
+            8.219555565327626,
+            9.671944082698003,
+            8.432098162367852,
+            9.974151302311725
+          ],
+          "modes": 9
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.066705526344363,
+            9.389019276680134,
+            8.916330824304485,
+            8.219337657683514,
+            9.229418603203062,
+            4.967852895185864,
+            6.838781267824559,
+            8.113729473434578,
+            8.610907118161284
+          ],
+          "modes": 9,
+          "pose_sha256": "eaaa1a0d07d77bcea8743c5a5bc26caee5ffc2d31ee10d27ff05c69a82d93d77",
+          "seconds": 0.1397426670882851
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.1304344578542125,
+            6.5623361058438325,
+            6.253159389293792,
+            6.352386160827008,
+            8.969120598005365,
+            9.500408107702336,
+            6.866706281152492,
+            9.197439695927866,
+            6.894955460875447
+          ],
+          "modes": 9,
+          "pose_sha256": "f8b22b70218716fef4506a39212215448e03ec1e826fdd9c4af0683ed32eca45",
+          "seconds": 0.16692337510176003
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.313019375825682,
+            5.949986965735706,
+            9.00335898680995,
+            9.399565171418928,
+            6.466934931410658,
+            7.241736525897771,
+            6.433370587368992,
+            6.391785414154534,
+            8.745585547178512
+          ],
+          "modes": 9,
+          "pose_sha256": "b9883e78c0b488a2a6a143aa8317674b49d6ee8bb40f6ffd3f217294d8f2ff97",
+          "seconds": 0.17149662505835295
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.053274914795447,
+            9.186615463384648,
+            8.142810306250823,
+            8.017514907794236,
+            9.335940991903136,
+            10.547613670023136,
+            8.995004093466402,
+            6.947797058825874,
+            16.512816900751606
+          ],
+          "modes": 9,
+          "pose_sha256": "fdecb862f850f2bf96d059d34dd2c1aae18ee176cca3f481d52c1a0a2bf0846c",
+          "seconds": 0.05470049986615777
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.0704053631483195,
+            9.3223286795982,
+            6.309909419534734,
+            4.848300795003247,
+            6.420771800281388,
+            8.592637043807422,
+            8.888145610660539,
+            6.39139044819397,
+            6.149809968822023
+          ],
+          "modes": 9,
+          "pose_sha256": "df8dddb359064652cf5e601bfb02767c4b92405f9afc4da7957ff5d99ecfde16",
+          "seconds": 0.25785950012505054
+        }
+      },
+      "reference_sha256": "13a3325978cf46ea6631878ea5bcca971b6d3e5e7c58378f9e4f068980f3ce81",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "5ANO",
+      "panel": "predicted",
+      "site": [
+        -1.6511,
+        7.1853,
+        25.0689
+      ],
+      "chain": "A",
+      "accession": "P24941",
+      "component": "LS1",
+      "receipt_sha256": "d6be537392ed177091f1f816df399e1496833b185df3a1fdfc48ddfbd7fe7f60",
+      "input_sha256": {
+        "apo-5ANO-receptor.cif": "a2a07f406197ab78f551023d3dda4bb73e783be580c843b82f7a1209a0ef4ef7",
+        "apo-5ANO-ideal.cif": "02498859de537ecbe4a68b86f891fd904b3361789c2f19ddae1451b5927a5ce9"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.887528485036018,
+            7.9289297101888225,
+            3.6401974112463025,
+            8.341808725945487,
+            2.781838623665887,
+            6.665773480527008,
+            6.590030619546124,
+            8.294041857312967,
+            4.520904917790377
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            7.308583227524517,
+            8.73353126692689,
+            1.6149169659922802,
+            9.90746346287263,
+            8.322615847106695,
+            7.88918661017798,
+            8.709112217315484,
+            9.020119374260638,
+            7.415228381055461
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            8.91547223548618,
+            8.589334289496948,
+            8.415913457397755,
+            1.6149169659922802,
+            8.109830280869318,
+            8.678008951820962,
+            8.328391166254208,
+            5.94627288309031,
+            8.060748317788674
+          ],
+          "modes": 9,
+          "pose_sha256": "8ee95fce62d4bf72748f1e1ca255ca215f968945127d8d26f668a8cffa74fe58",
+          "seconds": 0.06852925010025501
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.5382642768469785,
+            1.6553511466562247,
+            7.044241852172736,
+            8.939887625885362,
+            9.237825967047637,
+            8.608554397597205,
+            2.003176241188455,
+            2.6253509122812657,
+            9.342093382848134
+          ],
+          "modes": 9,
+          "pose_sha256": "24ac172658e93e94b63583c67991c4885bf997cca293af6c7daf3f811697934e",
+          "seconds": 0.17762425006367266
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.4918597801165268,
+            1.6937476975327728,
+            8.988490410475501,
+            7.043750865183002,
+            1.9645941657925172,
+            8.953522775847954,
+            8.617995832331987,
+            8.635111316341746,
+            6.344442801807169
+          ],
+          "modes": 9,
+          "pose_sha256": "d572b9e426a50a5bf40b2f798aa8238694492dd8cb975036d32b1102146134b0",
+          "seconds": 0.15896925004199147
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.9797195872045434,
+            8.919857101301998,
+            8.627371130343203,
+            8.686141474976571,
+            7.053701062914336,
+            9.347185061769677,
+            2.8653439338375066,
+            5.574264314826866,
+            6.53393426175782
+          ],
+          "modes": 9,
+          "pose_sha256": "05b95a64e874b20892d2c9aa862e64ae9de68b1bc906a6cf2bdfd2a058b0a7fe",
+          "seconds": 0.3222906670998782
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.0127586448829717,
+            8.932233547274457,
+            8.63462531038841,
+            8.680612586858208,
+            7.049504521229578,
+            2.2574835368974218,
+            2.536891078559724,
+            9.301281923242582,
+            8.39776428156039
+          ],
+          "modes": 9,
+          "pose_sha256": "e894b8a1046517bd9364d28219b4f3e2136fdf49e2d54e4067773adc36013e42",
+          "seconds": 0.3432664161082357
+        }
+      },
+      "reference_sha256": "163dcfd25da03225d1f44958d210c49513c6d85b18cdc0d76b81255e4e31c39d",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "6XVD",
+      "panel": "predicted",
+      "site": [
+        -27.1363,
+        -15.4686,
+        -4.2626
+      ],
+      "chain": "A",
+      "accession": "P00749",
+      "component": "675",
+      "receipt_sha256": "d7a38e9054fc410e2d9a2a77e40220bc3db7b2e6d4c935c2845b1af63c8cba2a",
+      "input_sha256": {
+        "apo-6XVD-receptor.cif": "086e29c8f379fdf52929c6275e89bd329520c8371965f4903b1e778b4cdbda46",
+        "apo-6XVD-ideal.cif": "08383e21b03600f77e782904582d4494e14d2a8f9c73ce4652094bf186823dbc"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.770073604156362,
+            1.8722962234691694,
+            9.90308068256441,
+            10.318983777353091,
+            5.999290206786996,
+            9.404261018146379,
+            8.804247844051975,
+            4.607820793446494,
+            5.326474625819181
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.9454711336774433,
+            2.5903930719655412,
+            2.3274887522384393,
+            3.351048648181223,
+            3.2556461349923254,
+            3.4692503650811353,
+            3.4229619746285547,
+            1.734946912399893,
+            2.4972767696475056
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.568164059249225,
+            3.2556461349923254,
+            3.399306295587875,
+            2.5538422064905735,
+            2.0458118315636376,
+            3.5456930828395685,
+            2.2743354295873344,
+            3.7563820441182894,
+            1.734946912399893
+          ],
+          "modes": 9,
+          "pose_sha256": "dcb961a30040c8e4c185f16f5d738b9a61b0002daa525b8879c17278bdfcabdb",
+          "seconds": 0.044918542029336095
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.5202468268530054,
+            3.0717750713826586,
+            3.548262925011156,
+            3.245075208154539,
+            2.6137496918030267,
+            3.221025411718922,
+            2.486030672010046,
+            1.9344986840591094,
+            1.4846219111415122
+          ],
+          "modes": 9,
+          "pose_sha256": "15e4ff76c547699a3ed83e08bd8d2b8c59e3866023371a603f796f492812d4b4",
+          "seconds": 0.12919408292509615
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.9601644309656527,
+            2.115080979025819,
+            2.479929748521664,
+            3.481942839611363,
+            2.32952581502761,
+            1.9655244178254485,
+            0.9814635215265671,
+            2.801902483185505,
+            2.5616489294116604
+          ],
+          "modes": 9,
+          "pose_sha256": "2afe5ac81d9730f33b46dcf9f06d283332b9d785e520ce88db46e0cacfb93fe7",
+          "seconds": 0.19375920784659684
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.546590456968104,
+            3.0443621866459174,
+            3.556650795157072,
+            2.496052725521007,
+            3.231714736462887,
+            3.254343654631361,
+            2.763224626186545,
+            1.4506820930811157,
+            2.045269058222069
+          ],
+          "modes": 9,
+          "pose_sha256": "c2ed83f5fb32c8ca69f49fabbc6bb68c84aa84a2f8e8dd62f1180c40e5ea8ef8",
+          "seconds": 0.14828212489373982
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.2443001234718714,
+            2.9596024428300853,
+            2.469058173798816,
+            3.427187855216048,
+            2.4361716462580603,
+            1.9655244178254485,
+            0.9912224531694163,
+            3.0093134581722834,
+            3.0656501931411144
+          ],
+          "modes": 9,
+          "pose_sha256": "d45cc4b1b1716bb6a9d171ccd02140073ca2a3a9a1e5d49d0a5c3220ac16911f",
+          "seconds": 0.25467495899647474
+        }
+      },
+      "reference_sha256": "d38c387b669770a4313a5d00079cb4f5a4299b81df90fe8ca2130072b25c4642",
+      "receptor_adapter_omissions": 1,
+      "receptor_adapter_nearest_omitted_A": 25.024022501755404
+    },
+    {
+      "id": "1I09",
+      "panel": "predicted",
+      "site": [
+        38.3418,
+        33.9033,
+        55.2618
+      ],
+      "chain": "A",
+      "accession": "P49841",
+      "component": "IXM",
+      "receipt_sha256": "82487c1560bb65ff412dbf9e5b7728a94b2616efeda4a52d272ef9edb93b42f0",
+      "input_sha256": {
+        "apo-1I09-receptor.cif": "fde978584f35bb5366a41f292d4f8108d8899c3ec79c1003f1d511cc6ebd5ef4",
+        "apo-1I09-ideal.cif": "41dec4b77dddb66ae1c5130d5b451fccf29cd787790adcfb7f8d7706cd7c2309"
+      },
+      "arms": {
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.542352572011733,
+            6.768707689752705,
+            6.2348584591363645,
+            3.609759544001272,
+            4.132257289557983,
+            6.781452638912284,
+            7.290222430607471,
+            6.917459155882208,
+            6.822276763207041
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            11.944658914685357,
+            11.990514335156506,
+            12.846664480701774,
+            12.54910590459223,
+            6.355547036708486,
+            12.10732679861754,
+            9.983123329939087,
+            4.542154701370989,
+            6.721777006579579
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            11.944658914685357,
+            11.990514335156506,
+            12.846664480701774,
+            12.54910590459223,
+            6.355547036708486,
+            12.10732679861754,
+            9.983123329939087,
+            4.542154701370989,
+            6.721777006579579
+          ],
+          "modes": 9,
+          "pose_sha256": "e420bdc6b47288d81114c194a6ba02919afbe63913020482f6f9b33791af2afe",
+          "seconds": 0.08534137485548854
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            12.058012165819994,
+            12.592853312210059,
+            12.186926999549193,
+            11.719093478077404,
+            15.066878714704231,
+            12.861669826079032,
+            14.205436954016562,
+            12.448587079658289,
+            14.57414028025174
+          ],
+          "modes": 9,
+          "pose_sha256": "01e1836bc0647156b322c87235b989db7122f050f35f8159c1e10d99736fcf34",
+          "seconds": 0.08767116698436439
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            12.054339907856468,
+            12.584897935261745,
+            12.18669822847363,
+            11.72827510320403,
+            14.905861350927632,
+            12.866811714200937,
+            14.20648567899179,
+            12.458785634535142,
+            14.57498088206129
+          ],
+          "modes": 9,
+          "pose_sha256": "17ba8468b78877a28d41f5f81acb22758424c2a3ac97adb23c45eb3cc6e32869",
+          "seconds": 0.09411079110577703
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            11.819871498802149,
+            12.385925307461966,
+            1.1977561347484802,
+            11.714459337851466,
+            14.8707889223441,
+            12.842873463934739,
+            2.1448479143911188,
+            14.206336239590614,
+            6.338437062151408
+          ],
+          "modes": 9,
+          "pose_sha256": "b9b505ce5aeba1e8860551bc2b20262ee8d5c7037ba32ee8b2fbb18e360558a3",
+          "seconds": 0.24224362499080598
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            12.054021019084827,
+            12.386291845035172,
+            1.197471486804481,
+            11.72819467048682,
+            14.909695806598256,
+            12.863928707653324,
+            2.143851034442423,
+            14.204145342019508,
+            6.338437062151408
+          ],
+          "modes": 9,
+          "pose_sha256": "f78d2c96c2fed1e2e1c23b29b13cf5a63ca289785dbec068382f3320f1810b2d",
+          "seconds": 0.20325658307410777
+        }
+      },
+      "reference_sha256": "ee227c8bac6bf4b83671aebeaa56f7bb0bd2e27ad220f1b761728f6e7de93e3a",
+      "receptor_adapter_omissions": 395,
+      "receptor_adapter_nearest_omitted_A": 5.37570328871703
+    },
+    {
+      "id": "1XQZ",
+      "panel": "predicted",
+      "site": [
+        74.5029,
+        34.5453,
+        0.8001
+      ],
+      "chain": "A",
+      "accession": "P11309",
+      "component": "AY3",
+      "receipt_sha256": "f19a06c96914f06bfb0cf7df604fa8a109db0e4f0b10a08c74d560c8946c7222",
+      "input_sha256": {
+        "apo-1XQZ-receptor.cif": "93b02e833354d35b21a2abca0be7b3254b9d05d48c72871f20c8d9e1da68f37f",
+        "apo-1XQZ-ideal.cif": "526e7b8b407dced29be21e47383516818356ba847e311cfd95b1f3cc39bced45"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            6.14600657976731,
+            4.879134205956839,
+            0.6608786368403166,
+            6.1280856245053,
+            6.840862910247419,
+            6.091213231508725,
+            3.6747193492533934,
+            6.578187716135785,
+            6.092133441955532
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.754175042876465,
+            6.570800912617857,
+            4.26093330255953,
+            4.119637118593606,
+            3.781271960330617,
+            2.528257473896401,
+            4.0725198193829595,
+            7.093257758186429,
+            6.941810567730805
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.738915925206767,
+            6.55689982998409,
+            4.295064087761002,
+            7.094202294246147,
+            4.0725198193829595,
+            2.5548222740612387,
+            6.720303543088075,
+            3.7564778588939247,
+            6.923030522245349
+          ],
+          "modes": 9,
+          "pose_sha256": "ca42f0fc5f3448dd2d8243e62ed9c50660c226526958b6100f1b2209e0e3face",
+          "seconds": 0.04562466708011925
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.72533682005129,
+            6.551790322082401,
+            4.04161876299688,
+            4.312592243870495,
+            4.104294660854709,
+            2.4916679386537233,
+            3.923123457763091,
+            7.034834683906273,
+            3.4175591752496186
+          ],
+          "modes": 9,
+          "pose_sha256": "645959f382a6eb8d53a1b3119880e6a12c3a326950143eea9bc7323d2bab3927",
+          "seconds": 0.1267157499678433
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.725001657727366,
+            6.555050031062124,
+            4.032209947532255,
+            4.33736404726708,
+            4.067908612972359,
+            2.854618821709404,
+            2.53132374794402,
+            4.007725362942258,
+            3.3821273559652756
+          ],
+          "modes": 9,
+          "pose_sha256": "6e2450907a72bab32b475519ebae41388d385a3ecfc2fb64e5d55bb6d550480d",
+          "seconds": 0.12501362501643598
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.652093370938872,
+            6.436603471922924,
+            4.313634675102175,
+            3.92423890578792,
+            3.9034540714894392,
+            2.4363467218574413,
+            3.374029231589971,
+            3.3760816800375006,
+            3.0727705235574216
+          ],
+          "modes": 9,
+          "pose_sha256": "5ebbcd08a2644ff471b43bac22e2a272248e49938b6712a4dbf33e4a001fb119",
+          "seconds": 0.20912916585803032
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.6487514615040775,
+            3.9876681160321024,
+            6.434294401033227,
+            3.9344858710491866,
+            3.910869872390314,
+            2.4363467218574413,
+            3.384639183980785,
+            4.123350193368424,
+            3.3760816800375006
+          ],
+          "modes": 9,
+          "pose_sha256": "b42d11625a98839fb78983cb5104dc0352f2eb890b1322803dd3dcc1506514a8",
+          "seconds": 0.23859091685153544
+        }
+      },
+      "reference_sha256": "c1fce4917157c6c4f94157b6cb3ef1616af92af1515ad4064d083036a5d25631",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "8AWI",
+      "panel": "predicted",
+      "site": null,
+      "chain": "A",
+      "accession": "P02766",
+      "component": "DES",
+      "receipt_sha256": "cb791243dc8e4e20f6e33b7045d4aa58b2471187fcc909db4c6fe3baef7352f1",
+      "input_sha256": {
+        "apo-8AWI-receptor.cif": "bfcf21a1307713a81a428c3c9696183ebba9f58758a0ccd44253626f0432932b",
+        "apo-8AWI-ideal.cif": "1eaa47ac96250be9d3f0fc236a04e633677c5706bb841f7d9152f4da1b4fb284"
+      },
+      "arms": {
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [],
+          "modes": 0,
+          "error": "no predicted site"
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [],
+          "modes": 0,
+          "error": "no predicted site"
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [],
+          "modes": 0,
+          "error": "no predicted site"
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [],
+          "modes": 0,
+          "error": "no predicted site"
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [],
+          "modes": 0,
+          "error": "no predicted site"
+        },
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [],
+          "modes": 0,
+          "error": "no predicted site"
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [],
+          "modes": 0,
+          "error": "no predicted site"
+        }
+      }
+    },
+    {
+      "id": "3RZY",
+      "panel": "predicted",
+      "site": [
+        5.1182,
+        8.0405,
+        18.3933
+      ],
+      "chain": "A",
+      "accession": "P15090",
+      "component": "CRZ",
+      "receipt_sha256": "e382c5de6c5149ef65cb9add1b752970119ab6af35e5fafa8ae67c1e7532df2f",
+      "input_sha256": {
+        "apo-3RZY-receptor.cif": "10f262fec32aadbba1dd2ff30f677b6142a1aea04c9c6b45dc7c7a1f82e7c638",
+        "apo-3RZY-ideal.cif": "e337af6c3428620625e3048692bef82149c8bd7c3c48f2ade3e8b48bd3c439d2"
+      },
+      "arms": {
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.3685426372713634,
+            1.3391969729217283,
+            3.6880103710725716,
+            3.1843504993018077,
+            0.8094190837270651,
+            4.25508984812377,
+            4.2723852559110265,
+            3.388388824434545,
+            4.560658014693016
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.762380010527325,
+            4.879353808025612,
+            4.395563158648472,
+            4.619723660153811,
+            6.962808810955304,
+            4.763847646295746,
+            4.233516297628988,
+            2.651870292358027,
+            4.5288841360842556
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2477047194715354,
+            6.962808810955304,
+            4.768073726822608,
+            2.3489803224607217,
+            5.912728424443524,
+            2.033538241449519,
+            4.597113990864756,
+            4.583673888933992,
+            2.651870292358027
+          ],
+          "modes": 9,
+          "pose_sha256": "f04ff36ff3836b162983cc5deece99ef16dabdb6b852cb3414d07d41054b1180",
+          "seconds": 0.0653402500320226
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.145264789394499,
+            4.002134879544919,
+            5.316105052121332,
+            1.863336982741618,
+            4.652930308907521,
+            3.4165128791639083,
+            3.9865743172817427,
+            1.4054527005684725,
+            4.629312708727679
+          ],
+          "modes": 9,
+          "pose_sha256": "4928fa67980092146b0a58b15588ff6281b45382a5bf7f07b0469a5b1144ce22",
+          "seconds": 0.15656895795837045
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.532468878220077,
+            3.320993560108465,
+            4.364213781228355,
+            3.5414559129730065,
+            4.705351319891534,
+            1.9678582739553117,
+            1.2509812678281425,
+            4.832054476787738,
+            3.3546510068267605
+          ],
+          "modes": 9,
+          "pose_sha256": "4e24f1c01b1f41af7bc0b4264212374a5e8f7eebc2da124dc113b3d0e3d1a81a",
+          "seconds": 0.27384075010195374
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.262346073494083,
+            5.281162371486846,
+            4.543954988574531,
+            4.058944555623326,
+            4.728631884506744,
+            1.8935220050798884,
+            4.828557214615617,
+            3.3758526628131458,
+            3.9672828388436803
+          ],
+          "modes": 9,
+          "pose_sha256": "9b80828e6faf650aeee50d366a7921ae219e2190f670d262e79c3b1c12aaafa4",
+          "seconds": 0.1657225419767201
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.667598928849989,
+            4.824068102577413,
+            4.510591695768914,
+            3.9708495472653635,
+            3.4043985282154203,
+            3.3240650765897803,
+            1.8909663907718988,
+            1.8906036877347896,
+            3.831743966128152
+          ],
+          "modes": 9,
+          "pose_sha256": "2e23ccd1c5dbdfdeae4d7909fc5304204ed82748f1b3fcddf3a85e8a2adcb505",
+          "seconds": 0.28103258297778666
+        }
+      },
+      "reference_sha256": "e2853a55121e0ccacb73af379ca2cff61c14849bb8f5a2fbf1fe776491c2c992",
+      "receptor_adapter_omissions": 10,
+      "receptor_adapter_nearest_omitted_A": 30.84513217698795
+    },
+    {
+      "id": "1U46",
+      "panel": "predicted",
+      "site": [
+        66.9861,
+        8.784,
+        22.987
+      ],
+      "chain": "A",
+      "accession": "Q07912",
+      "component": "DBQ",
+      "receipt_sha256": "d17b0df98890676c3cdccd7c88478ab7d027ad6a3fcf7ee12d2df39b0079c773",
+      "input_sha256": {
+        "apo-1U46-receptor.cif": "aed855a52fdc353a861eb0465c1e8242eaf3304b3901a897fba98fcd481fd0b9",
+        "apo-1U46-ideal.cif": "8d37ae40a3a94f71ef94679b089be09e74cb1c693a9a1d389077cc3178b99418"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            5.112161388847672,
+            3.8194388078937265,
+            4.405024565347798,
+            4.620360495194929,
+            3.9957165039850615,
+            3.5907387492163627,
+            4.397785426154567,
+            5.413468942535453,
+            5.177752953113285
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.847459405920175,
+            5.6734805388592076,
+            6.7547677525037395,
+            5.972055879988038,
+            5.737835054151446,
+            3.8410847544645086,
+            4.760860657359898,
+            5.269278679442319,
+            6.981660871036341
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.847459405920175,
+            5.6734805388592076,
+            6.7547677525037395,
+            5.972055879988038,
+            5.737835054151446,
+            3.8410847544645086,
+            4.760860657359898,
+            5.269278679442319,
+            6.981660871036341
+          ],
+          "modes": 9,
+          "pose_sha256": "302b28c7dedf37c40112636411d30feeacec5a5b3dcd442c106248d641442eb0",
+          "seconds": 0.04268741700798273
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.696364621795788,
+            5.124933359261918,
+            5.672982827033928,
+            4.6285071448317225,
+            3.9473321655399256,
+            5.92839420089202,
+            5.991604840895273,
+            6.791871913828963,
+            5.954004484522905
+          ],
+          "modes": 9,
+          "pose_sha256": "c8d9c7dc5b6f80b32346bda51cf83ba396588002c73e206ee6599543d47a8e6b",
+          "seconds": 0.06979254214093089
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.6959073489900565,
+            5.149187914122501,
+            5.672443363518239,
+            4.6285071448317225,
+            3.950051473771651,
+            5.928314368067336,
+            5.977745445781325,
+            6.792543235192024,
+            5.239524541085054
+          ],
+          "modes": 9,
+          "pose_sha256": "11cece992306600cf454b8ddfe3a2f00f99c731b5f8c3da077130cbb430e970c",
+          "seconds": 0.08273699996061623
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.6686077498351,
+            5.625867000861317,
+            5.116834514637915,
+            4.334196757952046,
+            3.8806348922310545,
+            5.893752049882612,
+            7.880274631548879,
+            5.869170832289487,
+            5.917696216497626
+          ],
+          "modes": 9,
+          "pose_sha256": "613535621565b159431156bcda6f2ff55da6f074b232be8daaf03bc6fca76d91",
+          "seconds": 0.17748083313927054
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.663199244479013,
+            5.630415035562507,
+            5.111329618085515,
+            4.375023863853562,
+            3.8787039054381163,
+            5.892517974168862,
+            5.197987509050136,
+            8.114177111498508,
+            5.907332641211311
+          ],
+          "modes": 9,
+          "pose_sha256": "08eb3615388295069d4829a70275fce4f5a6743d9310b7cbb019c1a8cadef808",
+          "seconds": 0.24596845894120634
+        }
+      },
+      "reference_sha256": "def4ab3fe68eae4b5122b5728105ef7d4e45fe516c699a1c00a795064ffbbb51",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "2BTZ",
+      "panel": "predicted",
+      "site": [
+        41.5251,
+        34.7846,
+        86.8188
+      ],
+      "chain": "A",
+      "accession": "Q15119",
+      "component": "6I4",
+      "receipt_sha256": "026744aed0998c361e7ea666a02825839ada43083561c027044e2cc27ce39fd2",
+      "input_sha256": {
+        "apo-2BTZ-receptor.cif": "18ddd3fd83c6c5d420b4fa173279d8679f7a3504c2ba7a16737d8654b2f6b83e",
+        "apo-2BTZ-ideal.cif": "96d45f8cb652d5e23939dab9da1782b137c35b6eaf14dc6d80f0048e886ffd76"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            27.7184051644595,
+            27.72218457699436,
+            27.21239077220084,
+            33.4617702955836,
+            26.887070028788095,
+            28.999156456164794,
+            28.40962093828249
+          ],
+          "modes": 7
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            27.524925055636036,
+            27.059191469313003,
+            26.842037710352706,
+            27.595770835925325,
+            27.02567410794516,
+            26.691595993186894,
+            26.870308029553097,
+            29.396779962790696,
+            27.08086717364429
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            27.519022497820536,
+            27.042446884358895,
+            27.595770835925325,
+            27.01441851797103,
+            27.05685429302881,
+            27.143407096376233,
+            26.691595993186894,
+            27.163385440834904,
+            28.716390943725443
+          ],
+          "modes": 9,
+          "pose_sha256": "28a72d6e272e910366b06f1d3d47dc9276a3e5db244732722437d4025d090929",
+          "seconds": 0.052221667021512985
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            27.52418320042922,
+            27.04071856270325,
+            26.84114109591536,
+            27.60623207213908,
+            26.989236506975313,
+            28.009903701108865,
+            28.330277584866316,
+            26.92463361605453,
+            27.060558260576666
+          ],
+          "modes": 9,
+          "pose_sha256": "4391fd91d3c4d7101320800e1d304387c87371ce43c0bc1d8d78c96ab7ba051f",
+          "seconds": 0.07763812504708767
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            27.540331635734038,
+            27.021299654537497,
+            27.587050156931873,
+            26.864047682092675,
+            27.431721326656767,
+            27.0532881178628,
+            27.024344895680592,
+            28.32334727463061,
+            28.343091154259387
+          ],
+          "modes": 9,
+          "pose_sha256": "bcd752460fe9fa0d09b4d40a33ead53af9747a6130d7fceb9d2b947059c12144",
+          "seconds": 0.14478270802646875
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            27.52924115078134,
+            27.038369974921377,
+            26.840472691328014,
+            27.61132590821613,
+            26.98613923804948,
+            27.935479300888346,
+            28.33627058561128,
+            26.993747014023203,
+            26.889791390763918
+          ],
+          "modes": 9,
+          "pose_sha256": "76cc7e681ce3db27704e259fa95922bc9061983de1e14b462a37d6f4b6198e14",
+          "seconds": 0.08289708290249109
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            27.53931613882801,
+            27.058061855025898,
+            27.61668794610832,
+            26.86520069985223,
+            27.431721326656767,
+            27.11480655188119,
+            27.019308567853468,
+            28.337557753201533,
+            28.32334727463061
+          ],
+          "modes": 9,
+          "pose_sha256": "15d343e135276ea9c49ac6cd800be00a550277ea470d370d99f6b66a80748d8c",
+          "seconds": 0.17451170785352588
+        }
+      },
+      "reference_sha256": "bd877c368fa010245bf20623cf6476999953017fd9fe81dc4595c2378f1d2195",
+      "receptor_adapter_omissions": 11,
+      "receptor_adapter_nearest_omitted_A": 28.135752710108022
+    },
+    {
+      "id": "1VR2",
+      "panel": "known",
+      "site": [
+        30.97899011032257,
+        30.481760787570266,
+        18.580984606985123
+      ],
+      "chain": "A",
+      "accession": "P35968",
+      "component": "AAX",
+      "receipt_sha256": "a7ca3534ef91a3d1c9bb85f434058b19d2be24da9a0dfef2c9880e5e4b2f7d17",
+      "input_sha256": {
+        "apo-1VR2-receptor.cif": "b603f73685005904a223d2588e7cdd3e7901a8d629df8a077e884cab8dde3af6",
+        "apo-1VR2-ideal.cif": "9c73871104547dd816cba90ea8b50f1c0bf4e06e25bc7cb4cae6aa4b8ba44cb7"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.739573849280557,
+            7.736547806837803,
+            3.7130192970661615,
+            7.521482590623884,
+            5.3891320417007895,
+            3.3430878471200733,
+            8.771366607444902,
+            3.234422288801515,
+            8.046715126944559
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.754518863939802,
+            3.037287655271465,
+            8.08752958329771,
+            3.6591971296814543,
+            9.491554164873364,
+            5.378207318457429,
+            5.40161356745304,
+            6.7649476994329065,
+            9.001692006362417
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.535253076675256,
+            9.695297103804617,
+            7.907054874608141,
+            10.670124197712596,
+            8.704850864850329,
+            6.705587646462143,
+            8.897129949152141,
+            7.985973459062328,
+            3.0989695773463897
+          ],
+          "modes": 9,
+          "pose_sha256": "23805bf6f25319fdc9339fb0d2f860b2872faf5a62a89a8c35cfb5ac19ada5ca",
+          "seconds": 0.07657962501980364
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.588306133545276,
+            9.955091776273076,
+            2.027279815455864,
+            9.582494660876902,
+            7.515614588490438,
+            9.06210007246951,
+            4.638569269156697,
+            4.988066808780286,
+            8.987815896727296
+          ],
+          "modes": 9,
+          "pose_sha256": "be681858a03c44af05a0d10e03c764c01342058b33caae1371d6de52e3ca48b2",
+          "seconds": 0.1656963329296559
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.81566344711646,
+            10.13648369115287,
+            7.806818423773362,
+            8.898208168164178,
+            8.394490084542046,
+            10.11345156500663,
+            5.085694627622776,
+            3.406742793258506,
+            9.044792307678865
+          ],
+          "modes": 9,
+          "pose_sha256": "cb8a82db6a823a1069cf992af25df9dc47d80cc9f9ba0518fd1032b78fe69670",
+          "seconds": 0.20807099994271994
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.636735250655256,
+            10.261026595014224,
+            2.4491120838231835,
+            9.316383004928024,
+            8.26414600385104,
+            2.590626455757781,
+            10.528885151088147,
+            5.6231694766544615,
+            4.072282315252851
+          ],
+          "modes": 9,
+          "pose_sha256": "d993bde58b5a29bf9e203fd9ba47a54854223c691eedaf0ad2f27afe67851d2c",
+          "seconds": 0.31441945815458894
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.728420850811526,
+            9.809298162057413,
+            2.240182468450136,
+            9.621198221643848,
+            2.7697419942622084,
+            3.4646998256757366,
+            9.740329597562335,
+            10.228627915952611,
+            9.51907106026609
+          ],
+          "modes": 9,
+          "pose_sha256": "2b7b7c6f6f5dd99d011b2686d2936f4071e7c5c3884041eccb2f4dfe4f385642",
+          "seconds": 0.38740433286875486
+        }
+      },
+      "reference_sha256": "fb441ae1a7586aa70e98e1511db8de83fe6536d3864df7c13a3bff75fbf501dd",
+      "receptor_adapter_omissions": 55,
+      "receptor_adapter_nearest_omitted_A": 4.114279673801362
+    },
+    {
+      "id": "1XBA",
+      "panel": "known",
+      "site": [
+        1.5524923645274515,
+        1.2163125631058405,
+        13.964676533337707
+      ],
+      "chain": "A",
+      "accession": "P43405",
+      "component": "QF8",
+      "receipt_sha256": "6a7c9176bfef7ab1983d4d206a480f106d54b795195d0d22d7d2f2ed324d5998",
+      "input_sha256": {
+        "apo-1XBA-receptor.cif": "651cb6ab7057f1ef64ae599cb2848f70103618756057f9863cc82ae4f6787120",
+        "apo-1XBA-ideal.cif": "ca2a54a8d1e0b02b27de53e2365e1de5223fe5845b72ef4fc7eddd7da6a470f8"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.744220336651238,
+            6.898475041641774,
+            9.026767690004807,
+            4.874182103576331,
+            9.019141527408614,
+            8.922076289242682,
+            3.655452501410108,
+            4.338953802476401,
+            6.237386005849824
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.388990733985734,
+            8.785704805144903,
+            8.663402965883032,
+            8.555410856620496,
+            8.499521863526038,
+            8.152646498943584,
+            3.5500627449540354,
+            4.556524684555655,
+            5.4561860996854135
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.765041539127111,
+            9.546505810067059,
+            8.555410856620496,
+            7.400538770501923,
+            5.322781128101537,
+            8.3478450917218,
+            8.708952839426184,
+            4.365876819474772,
+            8.300552245537215
+          ],
+          "modes": 9,
+          "pose_sha256": "ddc6d25f7147382d0d76f4f07f87f8a3cfceeaf2eea4835c1b34805e1ca0bf85",
+          "seconds": 0.05536512518301606
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.084748261313501,
+            3.370139665321858,
+            3.5394658822988747,
+            1.791810696050195,
+            10.360719310537796,
+            3.9082863625660407,
+            4.687274167127395,
+            6.45872248748722,
+            8.205347158368385
+          ],
+          "modes": 9,
+          "pose_sha256": "5af2b45b0a0d143062d78e1007665b745bea548386a8394ec2f35e2dbcd62ec5",
+          "seconds": 0.15996816707774997
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.3347093944603667,
+            4.2923628968002285,
+            5.620847735123836,
+            3.8953788550547097,
+            7.505825384734873,
+            8.274389341395187,
+            3.6822035552722725,
+            8.907157013466145,
+            8.286770285661103
+          ],
+          "modes": 9,
+          "pose_sha256": "4a572b319acea798ef5f88ddcc4ff23a1b3da12acffa1982212335015cb47ef6",
+          "seconds": 0.3003299590200186
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.081343684082113,
+            2.224052260096812,
+            3.819382561778594,
+            3.3774981003713087,
+            4.534877727193645,
+            1.3420277094805615,
+            2.820177409233441,
+            8.63615563118288,
+            3.508246112670654
+          ],
+          "modes": 9,
+          "pose_sha256": "7720e4e0f53a335ac59484983e5cf640d3e0092f2c84fce21a3d8b9988298b1e",
+          "seconds": 0.22874220903031528
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.074842933433584,
+            3.81336384751773,
+            3.547502371169474,
+            7.382482128877569,
+            3.876636493669025,
+            4.234248578620429,
+            5.186338988443333,
+            3.511463986055042,
+            8.310455512617793
+          ],
+          "modes": 9,
+          "pose_sha256": "2ca77d7dcb3ed73fa956c4a56860acf1b30b3e731a09ed4f099a977bb92724ff",
+          "seconds": 0.3267465000972152
+        }
+      },
+      "reference_sha256": "0b27b61c63d5eea3ddfb90f3cee28b36bc25d879fe785fdd9923ce7849e63303",
+      "receptor_adapter_omissions": 151,
+      "receptor_adapter_nearest_omitted_A": 3.7219031349339344
+    },
+    {
+      "id": "4H39",
+      "panel": "known",
+      "site": [
+        -2.741113385276655,
+        0.14427582384901977,
+        -13.792402233887977
+      ],
+      "chain": "A",
+      "accession": "P53779",
+      "component": "984",
+      "receipt_sha256": "b6ce1d4200d3dac6a8865183e143e0d5ce7c9f4ba6fc48725b22327c8a5005f1",
+      "input_sha256": {
+        "apo-4H39-receptor.cif": "4f1a1ed982ffef561c32eddcca44e6b31819129500262f2e3f141d248c0ef35d",
+        "apo-4H39-ideal.cif": "8bde1169e823ea4726211e3c5aec6d6ae00b72fe1117ed832ab3ab42acce82b2"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.755341096490797,
+            7.135842789102279,
+            8.462945692779083,
+            8.396809285171635,
+            8.255622121296481,
+            6.725619537163718,
+            6.334739045635994,
+            7.393051744663481,
+            8.251262787256577
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.449735562501352,
+            10.48855038494486,
+            6.180801832035683,
+            5.811198821361241,
+            6.516513646840031,
+            6.836519126007582,
+            8.115094798560232,
+            8.00112648029445,
+            10.73703718675303
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.501749403277211,
+            8.32145225070206,
+            5.966880293381584,
+            6.743883648990395,
+            6.653570716594441,
+            7.133928325209307,
+            6.7233075564948725,
+            8.075506529069214,
+            7.679511115168579
+          ],
+          "modes": 9,
+          "pose_sha256": "fd8c2c4e7e8ccaf371cd00ffa1e6578a6c77ace511f1ff9058405454bb23ef3d",
+          "seconds": 0.048023957991972566
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.749615947583549,
+            8.92713400853096,
+            8.366190064196118,
+            10.690316082906143,
+            7.775366627633269,
+            8.60166386096058,
+            8.672414704069329,
+            10.447763463767105,
+            7.329698085199372
+          ],
+          "modes": 9,
+          "pose_sha256": "0c9c539c948f064f2b342f5271c9f0b2e1a501a0c9fe1eef5ff0ebbbf04e51a1",
+          "seconds": 0.1642072091344744
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.7355048180793275,
+            7.787601123997484,
+            8.422980612070223,
+            8.837876363619575,
+            10.512516026238021,
+            8.068717708602914,
+            8.654303091676601,
+            8.433765852977372,
+            9.073343120649842
+          ],
+          "modes": 9,
+          "pose_sha256": "e740c8254c28f9ca7411eacf40415a931a7405648e56dd5553fcad30262b1e91",
+          "seconds": 0.22690991591662169
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.78039374007454,
+            7.095704032076229,
+            5.627921317957649,
+            7.662152361035167,
+            7.007823757562543,
+            5.02337942865529,
+            6.9953276576520365,
+            7.941047079722045,
+            6.836067335267315
+          ],
+          "modes": 9,
+          "pose_sha256": "459586e084cbc736c15c98a9bd0d91bf37a19fe165501ee07b15fdec234432fc",
+          "seconds": 0.3831651248037815
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.771007027374202,
+            6.48870156437016,
+            5.850967421859015,
+            7.360127170777634,
+            5.6090959105223,
+            7.773675263951786,
+            6.745318140376634,
+            8.033111617701564,
+            6.482023342280518
+          ],
+          "modes": 9,
+          "pose_sha256": "56a2505dc51a8a4c40c49d0fe439c2c944579b4781aa91a76b770b554bfda965",
+          "seconds": 0.4217923330143094
+        }
+      },
+      "reference_sha256": "12fa52500487ed55339657e534f5cac0342f658e73ef3d36fb749a059105a13f",
+      "receptor_adapter_omissions": 98,
+      "receptor_adapter_nearest_omitted_A": 6.901841393039498
+    },
+    {
+      "id": "5K38",
+      "panel": "known",
+      "site": [
+        25.97825384774812,
+        52.976864773146325,
+        -7.581076173302738
+      ],
+      "chain": "A",
+      "accession": "P51449",
+      "component": "4Y5",
+      "receipt_sha256": "57f8ca3eecaf525e88ebac01923ce9c01fbb2e2aec0f3b92f0474b29aa29e3d2",
+      "input_sha256": {
+        "apo-5K38-receptor.cif": "41d7545c54b239d880fdf9799114768121133f956754b16b2d7fa6335f105ac3",
+        "apo-5K38-ideal.cif": "751b7382eb8eb2f6cb87db5617d7ce71d1088b0cd9e47ed837baa4f20ac975bc"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            5.584637163416041,
+            6.363457833070928,
+            6.99363292278675,
+            8.111084725233518,
+            9.972917908092347,
+            6.861793080456633,
+            9.030319697780111,
+            3.53411912911821,
+            9.691184417987078
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.375574958399811,
+            6.3199281935358105,
+            6.010428940397826,
+            1.610416385594029,
+            6.522971549575386,
+            6.996360437954019,
+            7.960848219933673,
+            7.997275363156005,
+            9.242557518031608
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            5.375574958399811,
+            6.308836153335608,
+            6.3199281935358105,
+            6.44036297032554,
+            7.960848219933673,
+            7.997275363156005,
+            9.127013858231482,
+            2.5837808302192604,
+            8.061340167143166
+          ],
+          "modes": 9,
+          "pose_sha256": "f0ae5b61614139e5678e6cbf15a1a109d151d108be7c76aac3134d419e89a1a5",
+          "seconds": 0.05707291699945927
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.643836029991123,
+            7.420694528050371,
+            6.055299935613041,
+            5.998489512430113,
+            5.792186900590175,
+            7.212390763923628,
+            5.275471359254983,
+            1.9590433744001647,
+            7.286944230179757
+          ],
+          "modes": 9,
+          "pose_sha256": "5fdf323fba0355d3c151f4ba6db9669c4aaf0d79b39d54d2b84297d47851c4f3",
+          "seconds": 0.13840404199436307
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.572305588923342,
+            6.210532908248383,
+            7.381920979494677,
+            5.243486401661269,
+            1.9412648854536119,
+            6.48588377182079,
+            6.370202974012828,
+            8.157686523816194,
+            9.146767465541517
+          ],
+          "modes": 9,
+          "pose_sha256": "17465b16c50def1b86c672286679175b837588595569cf23a3e92d6ba63a1803",
+          "seconds": 0.3269303748384118
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.252763607607186,
+            5.64850852344596,
+            6.493539815238372,
+            7.391464708203593,
+            5.995035167708641,
+            6.280250447272606,
+            5.8001390606174015,
+            5.462937155588579,
+            6.424755595053143
+          ],
+          "modes": 9,
+          "pose_sha256": "f2f3a45f8ae9ffe1ce2e20a0041ff350c85509068ea599daac88973020909837",
+          "seconds": 0.1922071671579033
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            6.207743050992311,
+            5.5742569312450625,
+            7.372693426093586,
+            6.208332489121531,
+            5.790936665369486,
+            6.36647878005436,
+            5.258103362123948,
+            1.949231134454676,
+            6.5048379317414105
+          ],
+          "modes": 9,
+          "pose_sha256": "d1aae58a200b42dc42e380d1465eb75b8925c74c52694e98c22b18a5751d6924",
+          "seconds": 0.30253562494181097
+        }
+      },
+      "reference_sha256": "347c33f8ee38909a100905c97cba67c64ec9a028235d2d0b15d6ad06bf0982b0",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "1C5M",
+      "panel": "known",
+      "site": [
+        8.61046202811049,
+        59.56757829142386,
+        70.40135747554939
+      ],
+      "chain": "A",
+      "accession": "P00742",
+      "component": "CMB",
+      "receipt_sha256": "d9a196cd1daf548b02a12c6ef9fbc282fd84713c88dd7b777de7b7ad60c99550",
+      "input_sha256": {
+        "apo-1C5M-receptor.cif": "9a8e73914173ff055b9ab9d3a1f1060d6e67d3a530302f52a90536f4d3b6fb21",
+        "apo-1C5M-ideal.cif": "3ce441abad9b2aafcfb1964cfbdac8d55df1a7d0ce334943e4f42a7646bf25c3"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.9132267950302393,
+            3.9041333965571403,
+            8.192533768104813,
+            6.794799583089633,
+            8.64616955790939,
+            8.180139547920378,
+            4.316390823022108,
+            8.579310117080986,
+            9.495088248445434
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.1375985844187015,
+            5.908900799006935,
+            6.262326229639709,
+            8.59340222056352,
+            9.030086474175455,
+            4.1132892033086454,
+            8.626711352714663,
+            5.424635411357247,
+            8.516059066703368
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.687512871146312,
+            4.1375985844187015,
+            7.6300410233902145,
+            8.164661307391441,
+            6.262326229639709,
+            5.93121319103552,
+            8.727113755898296,
+            7.683497066082412,
+            7.3965226163088005
+          ],
+          "modes": 9,
+          "pose_sha256": "c80aaa2d170f5d9189d2721a319cc02704af30e459b8b8b64e2ccc0e0d61f6bd",
+          "seconds": 0.05291520897299051
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            8.851607586186676,
+            7.661048761228318,
+            3.603016106625152,
+            1.9641306088413752,
+            7.503081636909487,
+            3.500826414542111,
+            7.4318485741938245,
+            4.838790474642196,
+            2.5402294479245477
+          ],
+          "modes": 9,
+          "pose_sha256": "c2796e608f4847fc885dc49488ba5dbd24225e8360d11a52e407cd62e0b737df",
+          "seconds": 0.17087566596455872
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.9605482125104439,
+            3.632116415304486,
+            8.98726114832785,
+            4.775179677412396,
+            1.8649032600339874,
+            5.832896415708489,
+            3.4954913366804723,
+            4.057841641689812,
+            8.901853726116201
+          ],
+          "modes": 9,
+          "pose_sha256": "9d8d456432daa8eff4205f9c34c67d504ebcb9e6139677e15b28c7dfde7a3a28",
+          "seconds": 0.2985911660362035
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.606931993283866,
+            3.6332763288892216,
+            1.8838840666510812,
+            1.8769371963133488,
+            8.734935708584716,
+            8.834533449793598,
+            8.806775133890136,
+            8.743973237310895,
+            4.903235308034661
+          ],
+          "modes": 9,
+          "pose_sha256": "408a9f7de1648b5a305f2a226625bb1bf8d63a416cd2a63a6fe16256037052a9",
+          "seconds": 0.2224267921410501
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.9150209175441655,
+            2.085289186329916,
+            3.555476250629981,
+            8.66829654067587,
+            3.5477357466710076,
+            3.3203128982576477,
+            9.01123142278613,
+            5.707131048656725,
+            5.748948138969849
+          ],
+          "modes": 9,
+          "pose_sha256": "47372f0d7b437fa9397f90c0fa1c72326fe9a6ff7188f6d6612f11da0a585177",
+          "seconds": 0.38444566703401506
+        }
+      },
+      "reference_sha256": "a8db0eb3209d48df381d1d4ba968874cbb2d1f65e0ce15573a8bbbf3c3b65621",
+      "receptor_adapter_omissions": 21,
+      "receptor_adapter_nearest_omitted_A": 6.153948973360979
+    },
+    {
+      "id": "3EDW",
+      "panel": "known",
+      "site": [
+        47.07486825940724,
+        -19.716417330183457,
+        36.510157450277
+      ],
+      "chain": "A",
+      "accession": "P04818",
+      "component": "D16",
+      "receipt_sha256": "254ff162f65c7b33e223187d75e013ba24864b2270498bcd43661589c5c5ac09",
+      "input_sha256": {
+        "apo-3EDW-receptor.cif": "1ac0af32f88fc0203eaa214908561b587bf6d3fba3ef0b7fba0f049dd45afc06",
+        "apo-3EDW-ideal.cif": "77d20a19e61653cacab81dc40c74656b075d6435f9550e6f19bb91b0c6ba1da9"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.271165160664111,
+            10.250134080760414,
+            6.62381913469814,
+            9.986640806918624,
+            9.224913899546774,
+            10.068850277405348,
+            10.54687251469155,
+            10.288645776800445,
+            9.454934742094384
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.964643165972082,
+            6.088507514208673,
+            7.8241143499662975,
+            9.471653008645239,
+            6.35245909511168,
+            5.327105067092477,
+            8.763306582247436,
+            9.748638036241568,
+            6.3631230836990955
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.964643165972082,
+            10.342992927044001,
+            4.3355192986228435,
+            6.748735214046529,
+            11.541487634180752,
+            6.456831230888628,
+            9.720820604671326,
+            9.36642720630117,
+            10.428006874795631
+          ],
+          "modes": 9,
+          "pose_sha256": "dbd18606e8b5e32e620eca4913d7057828df567ff95dafc3893d8a5eded04496",
+          "seconds": 0.05627979221753776
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.44864140515403,
+            7.798694669972075,
+            11.292531892308032,
+            9.907544535371509,
+            9.990530742738004,
+            9.566961673167144,
+            10.025458258241356,
+            6.776313504669131,
+            10.401956424827937
+          ],
+          "modes": 9,
+          "pose_sha256": "d887595f102c588a44d92cc467e6f5b8dd6b496dcd91e53fe5b2cd491a298737",
+          "seconds": 0.15114862518385053
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.865684424048871,
+            10.30569948653111,
+            5.591524503568827,
+            10.240041681634423,
+            5.718799798952243,
+            4.6643390213192095,
+            6.698450060102138,
+            10.125339144534905,
+            5.677531670592012
+          ],
+          "modes": 9,
+          "pose_sha256": "68ecfd8c049ca7e8822c932d671f4c7053cf014f8d60162f8d373733a7360576",
+          "seconds": 0.31105108419433236
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            11.208027824257766,
+            10.298695832562371,
+            10.585168424514732,
+            7.25662404525347,
+            9.276776851100355,
+            10.37189680310316,
+            8.867724778639172,
+            10.451254537187902,
+            6.6598143548535855
+          ],
+          "modes": 9,
+          "pose_sha256": "f5ce0d2101054d3a77f82af85c12f87591239a0de5ff26c6c93984181b3c6d61",
+          "seconds": 0.21032149996608496
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.814363960466729,
+            8.283404598416855,
+            10.31925278163625,
+            4.922125693010885,
+            6.0874752876221505,
+            10.781659248807566,
+            5.82907747534731,
+            8.964681193003686,
+            6.064838502403792
+          ],
+          "modes": 9,
+          "pose_sha256": "1e5667bcf8f74d279ac3fa395d8abda68ece224c72383d40c77db2a69652d5c7",
+          "seconds": 0.319853583117947
+        }
+      },
+      "reference_sha256": "2ea0cd5a6f7404de857cf0079256701575e5d7535494b33ede5bb72371214f51",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "6Y23",
+      "panel": "known",
+      "site": [
+        -12.071590065124015,
+        -36.3686684141526,
+        -53.90719584897911
+      ],
+      "chain": "A",
+      "accession": "Q08345",
+      "component": "1K2",
+      "receipt_sha256": "11fcedd1277645be926f9bef8647ef061f4a89ebf34ae94e86ad00f114a8cc23",
+      "input_sha256": {
+        "apo-6Y23-receptor.cif": "77f90aa775aa35517ca63220185dd8bf64095f00255c6feef096f0c605748e8a",
+        "apo-6Y23-ideal.cif": "4360eafeb69d67f20b4a2184c89f8c487ab6961e859b5fe54ac7f2b8aa37cfec"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.811075866896067,
+            10.468362511505264,
+            8.494394814130212,
+            9.730530738506978,
+            10.191064056959481,
+            8.266149318395888
+          ],
+          "modes": 6
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.985387051877007,
+            6.299924567078722,
+            9.619523428391442,
+            11.166217622720307,
+            7.224605117064983,
+            9.277725374587934,
+            11.394236512183033,
+            9.25074155548529,
+            8.11113563853374
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.016995525539125,
+            10.335661468718673,
+            6.299924567078722,
+            10.311295464118789,
+            9.79772050900704,
+            10.532342690783793,
+            10.002156830246536,
+            11.394236512183033,
+            9.50972794501089
+          ],
+          "modes": 9,
+          "pose_sha256": "cf84aa2db1c3eef7511f3ef79e748cda49fa8a0525bb5f82d20c0f7352a6f761",
+          "seconds": 0.11697241687215865
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.073978576787407,
+            10.310384706851769,
+            8.322642520181276,
+            8.615982263041575,
+            9.955196905076626,
+            5.942899453779484,
+            8.143558630184916,
+            10.346063926056988,
+            6.113100112095834
+          ],
+          "modes": 9,
+          "pose_sha256": "589c5b482700d2d8b0d6934613e322c1ed59bffe6d7c156220d38715cf05fced",
+          "seconds": 0.1424328749999404
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.087585510765111,
+            8.260331379245097,
+            10.29029106899167,
+            8.324948604628844,
+            5.908207470835374,
+            9.961098998164713,
+            6.263713857250898,
+            9.887465038800858,
+            8.143558630184916
+          ],
+          "modes": 9,
+          "pose_sha256": "e19fdb0d28ecbccf0c683ce9d39d190c7cbe14c1592cc142e6c2e20fc65e1e45",
+          "seconds": 0.24994012503884733
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.244069279520431,
+            10.488611222461891,
+            10.317081284626177,
+            8.580087385050087,
+            10.030990295384333,
+            8.143857743389319,
+            6.1123127854112305,
+            10.056739906193817,
+            10.225583543543582
+          ],
+          "modes": 9,
+          "pose_sha256": "98fcdcb87a3bdf4d249b487cb7b3ba5440ef9cdaf2b9b0f8dff9c955e466709f",
+          "seconds": 0.36965362494811416
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.467856339158006,
+            10.262145644358021,
+            10.299798824631731,
+            8.340724565270676,
+            6.282307767549154,
+            10.066934346724421,
+            5.926204764321702,
+            9.887853631018585,
+            8.143857743389319
+          ],
+          "modes": 9,
+          "pose_sha256": "5bff0100dca57886ddd707efc4f4f2650428ad23fd56123886ff7121b9b97074",
+          "seconds": 0.4107309589162469
+        }
+      },
+      "reference_sha256": "124e91e6e36982b1fbf2ee56d74de891bcd7f7396f42022b27bd921f17fdbe1b",
+      "receptor_adapter_omissions": 40,
+      "receptor_adapter_nearest_omitted_A": 11.873224523544962
+    },
+    {
+      "id": "1IA8",
+      "panel": "known",
+      "site": [
+        17.97942075203537,
+        -2.6249712250130104,
+        10.079919762193352
+      ],
+      "chain": "A",
+      "accession": "O14757",
+      "component": "PFP",
+      "receipt_sha256": "562a4d9a8478eb76c7eff5464d06c5502a3b27f3f7090139c7c60b8258477ab2",
+      "input_sha256": {
+        "apo-1IA8-receptor.cif": "a60edd21073022710f36a2a506c3fc728ef2a1916e5f2e861e1f8c1e8f193e37",
+        "apo-1IA8-ideal.cif": "8f01cd6877430fc0ebacfa5758fcdcaf1fa9f992c81b91507cc088c82447ca57"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.163844847392137,
+            4.441570752935528,
+            2.0312814045562715,
+            6.820702434556131,
+            6.480512103086915,
+            7.084899437769435,
+            6.711831182717506,
+            6.87753694754556,
+            7.986390540011476
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.18157043071527,
+            6.411449421095988,
+            2.403904167007851,
+            7.003837013903516,
+            9.14671501158256,
+            7.48063311711724,
+            7.631580254930968,
+            5.992017350391435,
+            5.939679017261931
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.3485586949478625,
+            6.527209772993222,
+            7.536232295403667,
+            6.076206625646354,
+            2.5595223928007327,
+            7.584282053838677,
+            5.0537764697262615,
+            6.675847323243013,
+            7.215187067675593
+          ],
+          "modes": 9,
+          "pose_sha256": "1a63c19f61a0977ff1aea443dd19feb5e70631f7ebdcc0ba21940b2c7e458c38",
+          "seconds": 0.07902162498794496
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.064353051686757,
+            7.8489007694037936,
+            7.254369455748069,
+            8.157221529837202,
+            7.072761397182359,
+            6.855769712091505,
+            4.841892526519638,
+            6.8208500930406535,
+            6.2727359239692495
+          ],
+          "modes": 9,
+          "pose_sha256": "51850d0606f0c9d4f1dbc0475fc10f613e59aa443d7459e375b1f9d7a43b7df9",
+          "seconds": 0.16254912479780614
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.349693867616869,
+            7.771928305694233,
+            7.803850535813116,
+            6.941609045572022,
+            6.9378886894893705,
+            8.01590070344029,
+            3.9992341424347044,
+            6.5921004296029455,
+            7.151784057614046
+          ],
+          "modes": 9,
+          "pose_sha256": "f4513060ffd0d6d32c41400420ad16b754be556a03fb3d00f15b62f1f25d2a7c",
+          "seconds": 0.2888111248612404
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.968590114018889,
+            7.792413622636964,
+            7.502775643263225,
+            7.26676358533815,
+            8.179408045505937,
+            6.947440164027743,
+            4.592640106498499,
+            4.764690525941641,
+            6.364527621021672
+          ],
+          "modes": 9,
+          "pose_sha256": "0a39e512d47fb4b673ed35437174ea7b3b4e5544017549c65130ac0f6df0a196",
+          "seconds": 0.2274497919715941
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.296429880590162,
+            7.13911315126389,
+            7.853652297897737,
+            7.17245897483068,
+            9.322303001979588,
+            6.965646959979368,
+            8.042677744968765,
+            7.328299487555461,
+            5.7909923210356125
+          ],
+          "modes": 9,
+          "pose_sha256": "e23e5cef32847413855e15788c96cebc35843ee6679d9316cc6a79fbb6a1a234",
+          "seconds": 0.2617969170678407
+        }
+      },
+      "reference_sha256": "932ccf21d2e77cd47b1cdd880d8604b042721ed7ad5527922e2c64accebf5fbe",
+      "receptor_adapter_omissions": 30,
+      "receptor_adapter_nearest_omitted_A": 13.323652742331069
+    },
+    {
+      "id": "4Z8L",
+      "panel": "known",
+      "site": [
+        21.51522477792068,
+        43.07274992092705,
+        2.9836100753635093
+      ],
+      "chain": "A",
+      "accession": "Q9Y4B6",
+      "component": "XJI",
+      "receipt_sha256": "c0a0f5b4c183d26266b10ecb886b130e987d485e088c237c163ad81b4f56439b",
+      "input_sha256": {
+        "apo-4Z8L-receptor.cif": "0c515804d7139498982006b05bee3ba65df77b8aafd0480270100d31bf84c2ab",
+        "apo-4Z8L-ideal.cif": "0855f0a2cb215645fb204c4db556b0a056ac81eb4d4ebf8840ee12516ab9e91e"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.520913611182444,
+            8.332969519307587,
+            6.799604152381211,
+            5.900825191551224,
+            6.159833923138995,
+            6.9866931253866245,
+            4.966355077177087,
+            6.761525570505427,
+            5.625862742837881
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.3402627897370625,
+            7.942965770337187,
+            7.307021926419367,
+            7.556197206147487,
+            7.308213407984238,
+            7.3807569228259435,
+            8.279279868609121,
+            7.283794196126279,
+            5.591650060149999
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.3402627897370625,
+            7.942965770337187,
+            7.307021926419367,
+            7.3807569228259435,
+            7.283794196126279,
+            5.066779244246343,
+            5.591650060149999,
+            6.48636658964333,
+            6.556928969553469
+          ],
+          "modes": 9,
+          "pose_sha256": "1102b8309b1c7af347ded63fcbf0fd5d46e510fe15bfa5b273865f712757335d",
+          "seconds": 0.08382516703568399
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.415699911901164,
+            7.729686349089019,
+            8.388618927121136,
+            6.265375069351483,
+            7.3253620459240905,
+            7.006628950685436,
+            6.9340073548359165,
+            6.299817191489598,
+            7.847161062814025
+          ],
+          "modes": 9,
+          "pose_sha256": "f2d6fffa1f5c41dc92d11a802c67e6da3d98a134576a9a139b9b2ef0dc8f5420",
+          "seconds": 0.18799941707402468
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.449541802724507,
+            7.357465038631888,
+            6.2982172448028315,
+            7.605901538903823,
+            6.720515704807976,
+            7.867035313279167,
+            7.149320942980682,
+            7.7225812948683,
+            6.993110851359657
+          ],
+          "modes": 9,
+          "pose_sha256": "dc8391d9526c0388baaa74cc144dad67eac576f4e6dcda316062bbecb52e67ac",
+          "seconds": 0.23979549994692206
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.544740717885675,
+            7.656215162377705,
+            7.3237627044314095,
+            7.132480338770656,
+            7.1963951252677525,
+            8.232199135702338,
+            6.81925987366989,
+            6.638635739087303,
+            8.84688970934568
+          ],
+          "modes": 9,
+          "pose_sha256": "828fb581556a5648d897e8e0c1b0c880495462e76707623a4ec0afeac48efe14",
+          "seconds": 0.32596508297137916
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.395080874643764,
+            7.794161580973661,
+            6.894812198027103,
+            7.7929605369888995,
+            6.675555688501368,
+            6.916222184707939,
+            6.938336793247385,
+            8.473487449869056,
+            8.188893972432378
+          ],
+          "modes": 9,
+          "pose_sha256": "47c1b0bb8b823e8e342c276e7948eeded316d9caf7b1f1ff54e1edf795b7c39a",
+          "seconds": 0.4302411249373108
+        }
+      },
+      "reference_sha256": "eba81772bab2d8fdc78f0893704a86658d567ea8960acbf6bd56370043fc8188",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "1XGD",
+      "panel": "known",
+      "site": [
+        -6.197634013201352,
+        22.500870258837278,
+        46.361744525010906
+      ],
+      "chain": "A",
+      "accession": "P15121",
+      "component": "ID5",
+      "receipt_sha256": "a7899d3f49a750df9fdb26588b7ceaf7c2091b28ae3344620ed1136b1ec14f10",
+      "input_sha256": {
+        "apo-1XGD-receptor.cif": "08434b011df9cf3e48e0c0c53890345f1c8089ecbf849ba6823d042749f43175",
+        "apo-1XGD-ideal.cif": "2d2cce62bc79fbcc8de3295019ed4c38d547048caf44dffcc1a49d72c97fd07c"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            5.323714553768596,
+            5.52302566742599,
+            7.485682565396438,
+            9.168125762706692,
+            8.817527871572182,
+            8.508040068206967,
+            6.400716619605932,
+            7.842204425572961,
+            8.491936858101205
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            5.5432602480299416,
+            5.3105351445295375,
+            3.9949290433762523,
+            7.892988826895882,
+            6.936835421006197,
+            6.455509481897202,
+            7.900146186498447,
+            9.040764697195836,
+            9.442975582510627
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            5.623929066982956,
+            5.731520847600193,
+            7.892988826895882,
+            7.592056290226122,
+            7.0513879336271135,
+            8.106678277055853,
+            9.040764697195836,
+            7.450822000840612,
+            6.990636194642971
+          ],
+          "modes": 9,
+          "pose_sha256": "aa190721cc98b294625144ab2e6bec095d55504ce9bc16be2725a118fd80fad6",
+          "seconds": 0.06277412502095103
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.646817018811494,
+            7.781518030073159,
+            5.147414721065175,
+            8.237144140490694,
+            5.713755878101598,
+            4.93160408379938,
+            6.2416627849410835,
+            5.108595741837795,
+            5.223592320542846
+          ],
+          "modes": 9,
+          "pose_sha256": "ee6a795566b32e3bac186a4cb940ec6abe3430996793c64c3aca143a86818495",
+          "seconds": 0.16231945902109146
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            5.51866620917977,
+            8.271397636125819,
+            7.722619368791167,
+            7.832271410316189,
+            7.268522831654463,
+            5.988546297681054,
+            5.181894938371208,
+            8.789921783559711,
+            5.671176732045131
+          ],
+          "modes": 9,
+          "pose_sha256": "8b286a31b8bd8549bf14cf87b8649687ebcad0c7fa797d28bbf06ebc2e6fd535",
+          "seconds": 0.34887966606765985
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            5.318453811241354,
+            7.9887700595767805,
+            5.516221681034379,
+            5.1499594954469945,
+            4.73280544247096,
+            8.025254051058914,
+            6.191029279365515,
+            5.2453599953480525,
+            7.781518030073159
+          ],
+          "modes": 9,
+          "pose_sha256": "f5a1123864d077a9d93e3c6731fae9c3d64e6ea07c7c4249c19c8d467f71b9e7",
+          "seconds": 0.19752495898865163
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.842024344723309,
+            5.254013470048661,
+            7.835170090480295,
+            5.614444181910607,
+            9.429379929336214,
+            7.8925442690751675,
+            4.8920685336085175,
+            7.764263424162361,
+            9.561659730425205
+          ],
+          "modes": 9,
+          "pose_sha256": "a8ef83a94e8cac6a8b7d610063c56e641183b4f8504b40131cbd2823758e5c4b",
+          "seconds": 0.3544365840498358
+        }
+      },
+      "reference_sha256": "7fd76b1f14c54d0379bd6236bd166ea216e3568fc0f22e86d3bd6bd2c7898442",
+      "receptor_adapter_omissions": 33,
+      "receptor_adapter_nearest_omitted_A": 6.393365924747864
+    },
+    {
+      "id": "1PDB",
+      "panel": "known",
+      "site": [
+        51.4842456043813,
+        9.085066085242655,
+        -2.2996860487194883
+      ],
+      "chain": "A",
+      "accession": "P00374",
+      "component": "TQD",
+      "receipt_sha256": "0d53e7385872cf18908fd93869c61c634cecfe3507fa1890a58910a6dc5faa00",
+      "input_sha256": {
+        "apo-1PDB-receptor.cif": "ebe8e81373e4930f37f58371e10129bbd70e75ade31b6ff146b0eb647eb47032",
+        "apo-1PDB-ideal.cif": "7e6ed69aecfec323cb8690695b9f21c031afee62a9340b1506e4617d8c88d672"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.2602781345306715,
+            3.2938171759047385,
+            7.034079899576497,
+            7.34302968403935,
+            3.456355120041209,
+            7.6194779585312755,
+            7.636116554844703,
+            7.608374354916522,
+            7.580595450284204
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.1290383741911465,
+            2.276376865583175,
+            3.199900434149669,
+            1.8495860369937602,
+            7.896725106574349,
+            4.411843450034845,
+            6.057448556661215,
+            6.816398005432402,
+            2.2488098742214317
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.1449525740388338,
+            7.306338893708071,
+            2.276376865583175,
+            1.8495860369937602,
+            7.896725106574349,
+            2.2488098742214317,
+            4.369366615069517,
+            7.44923073667266,
+            6.632159914082943
+          ],
+          "modes": 9,
+          "pose_sha256": "6a765a798e7dbe0b04edc2e54cb1e7128f890f99884736aae39fc3e95dde2650",
+          "seconds": 0.06728320894762874
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.07361446361856,
+            6.201716545302156,
+            3.181322923371068,
+            3.036937224710138,
+            6.287536536017433,
+            4.888523961057008,
+            8.15557988542928,
+            2.732062063323644,
+            2.0851908141632305
+          ],
+          "modes": 9,
+          "pose_sha256": "08830d92c0a4f7c7b9ed36dbcd13cdf1e7a7ecb10ae8cd18486393e245509873",
+          "seconds": 0.14740391704253852
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.396718024537886,
+            7.595506306066587,
+            5.353371892655087,
+            6.679072476616099,
+            7.338935862572718,
+            5.145913719770095,
+            7.313153882220001,
+            5.143035979765132,
+            5.055420334363514
+          ],
+          "modes": 9,
+          "pose_sha256": "b3d56826307daacc2d264c03506f1766eabd7bce233a6c287fb15983dd76f19b",
+          "seconds": 0.17130620800890028
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.681637375331201,
+            8.524486016372801,
+            5.196429913722005,
+            7.219108148897567,
+            6.368181857767779,
+            5.130012945876948,
+            6.694824660023831,
+            3.0925435513062722,
+            6.59930835523343
+          ],
+          "modes": 9,
+          "pose_sha256": "b6ff6b7cc9400c699becf52a4f346c7ef1779491dc4581617e83753ab29972f6",
+          "seconds": 0.3309756671078503
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.454112519201584,
+            7.245943326518985,
+            7.075623737662647,
+            7.065769152168941,
+            8.52810300429251,
+            5.256258715473733,
+            6.500560742945321,
+            6.201308496526116,
+            5.3928033516934075
+          ],
+          "modes": 9,
+          "pose_sha256": "7b4e36d6da62ab5b8ffb379257f47d2a3838e90f8df8e39bc20239551266a4b3",
+          "seconds": 0.28512499993667006
+        }
+      },
+      "reference_sha256": "fe72b4506de103cea61d8058ecda9b88fa50c5a5ae7e6162813edf173259541b",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "5J80",
+      "panel": "known",
+      "site": [
+        0.6496884453597012,
+        8.461171391027623,
+        -25.49752345155623
+      ],
+      "chain": "A",
+      "accession": "P07900",
+      "component": "BSM",
+      "receipt_sha256": "15b0db474f60a55f406cd5e7b7a75da79581f246ac1f4ee30732f598b8c79420",
+      "input_sha256": {
+        "apo-5J80-receptor.cif": "ec3574f6d79f36e165ab90db43d7685f555ece9dc5bbc0fdece6ca2f57fb555a",
+        "apo-5J80-ideal.cif": "ebdd4122479d1d1aa2b3c90e22c39fced998ffc5bd3ac2e41be39b2abde4ea19"
+      },
+      "arms": {
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.3240875359116167,
+            1.8557539028351462,
+            4.142607783629956,
+            6.097440340731324,
+            7.315674341149194,
+            6.24376903253713,
+            6.126060701833298,
+            7.45814713065005,
+            5.038648025535253
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.9379370334850394,
+            7.573280835080098,
+            6.504312354537423,
+            8.615833411470627,
+            5.326620641461849,
+            4.724600185203255,
+            4.2534762517205245,
+            2.4621669185825934,
+            4.8721969444099535
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.0171274670215644,
+            0.8554514317632438,
+            6.2317366507697285,
+            0.8950510540903694,
+            3.99375982793107,
+            5.3841342556144625,
+            5.4422118167770455,
+            5.990278293909266,
+            2.1351277904811656
+          ],
+          "modes": 9,
+          "pose_sha256": "736e0a338becd1ac8cc59505f5b61ecbf567c512a33a178ab8bfc80a111a8ddf",
+          "seconds": 0.07560083316639066
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.449970273537944,
+            2.134843326545703,
+            2.473907061054966,
+            1.2090091173350817,
+            6.306698577092118,
+            6.973613206477564,
+            5.419321321563454,
+            6.2446002379985766,
+            7.829764163837869
+          ],
+          "modes": 9,
+          "pose_sha256": "b33e79aaaaf77ac2d66ead9c19a2d70ccb28993c934b3a563c6ba992b7569c2a",
+          "seconds": 0.1821960830129683
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.450410464048412,
+            2.470415771182263,
+            2.1364093954498746,
+            7.01821418358782,
+            1.069815491050103,
+            5.444786449825537,
+            7.649591368417492,
+            6.334622295261202,
+            6.232879771966606
+          ],
+          "modes": 9,
+          "pose_sha256": "a14209e81e91fae02c7d8c81c663437e25dd9579cdd70aea94aebff4900abbe6",
+          "seconds": 0.2105167501140386
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0976568268090487,
+            2.1483602574974645,
+            1.2934409194524537,
+            6.221796392201903,
+            1.9862266189357078,
+            2.7780218147273317,
+            3.9070170704414147,
+            1.7347241911096596,
+            6.969182095767991
+          ],
+          "modes": 9,
+          "pose_sha256": "f8d82e1b2a2fb3d4426febe3c0df94b294043aa0da6c1a6babe9eb91d710572d",
+          "seconds": 0.34837420796975493
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0165164976685301,
+            2.1043316723598053,
+            6.182934435874632,
+            2.355280000758257,
+            1.2661294982215978,
+            3.921071456038637,
+            2.7772295362298305,
+            1.951345015914899,
+            5.332703467097217
+          ],
+          "modes": 9,
+          "pose_sha256": "ab014de923e72466d5ada4055b49b4610f7f469b8e0fe69a4553dac7931ca336",
+          "seconds": 0.389698333106935
+        }
+      },
+      "reference_sha256": "ea85d237c17ebb57658986da081b84ea5f12415c68e7113e4a182a0193f67bda",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "3AP5",
+      "panel": "known",
+      "site": [
+        9.580584438982813,
+        -4.216654882383582,
+        13.199179922345822
+      ],
+      "chain": "A",
+      "accession": "O00214",
+      "component": "4IU",
+      "receipt_sha256": "5a36c1fb2f11104593c20165d4c8ab524f21cf15f73f7f78291a3379c643d72c",
+      "input_sha256": {
+        "apo-3AP5-receptor.cif": "a815f53c4c133e2c68adc2280f5dd68bb35f53d7c0f949a32efcd9a7bd008c72",
+        "apo-3AP5-ideal.cif": "174fa2e1775df28081d8b929dc869b48eaeb8bdef507cecc16e737b55ba120d4"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.305273263940747,
+            6.012035960819865,
+            6.875199704876713,
+            7.668720232034272,
+            8.48622208147778,
+            8.803748401399453,
+            8.4570350972784,
+            7.761494758236693,
+            5.79245458176908
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.980706530522083,
+            6.825475191362517,
+            6.197056856879328,
+            8.129669341573234,
+            7.996585352495668,
+            9.892924978355271,
+            7.946895971843227,
+            7.288277055425246,
+            8.191603159006661
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            6.825475191362517,
+            3.5423852403047165,
+            8.830292779171542,
+            3.7466038689810226,
+            7.814144014595708,
+            1.6099091255276585,
+            8.72764161961967,
+            8.166212046217337,
+            8.23913065464595
+          ],
+          "modes": 9,
+          "pose_sha256": "eabaa4a74f885b5eb5e44ed1943db3b869bfe31472e6f12f90fd789eb7e45c9d",
+          "seconds": 0.03669054200872779
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.212308610174092,
+            10.299627384377088,
+            8.821968818560014,
+            9.74125257930039,
+            6.043562621143003,
+            4.776879407088,
+            8.803061232685204,
+            6.815550097121391,
+            4.459704549052974
+          ],
+          "modes": 9,
+          "pose_sha256": "8de2388f7e46b618a286a3635236db473d92573bdfb8089f09cb606da5cd67ce",
+          "seconds": 0.11937775020487607
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.75371194786019,
+            5.978587256524394,
+            5.431717154005557,
+            8.896897540404487,
+            8.329769077431356,
+            6.106041721345064,
+            8.818626287156528,
+            5.067868079445762,
+            8.70737280641818
+          ],
+          "modes": 9,
+          "pose_sha256": "e2bb20653a5f4991e85c5ff0cb35c871dddd290c9a548295fe3445b0262492a9",
+          "seconds": 0.1665387919638306
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.122794152413296,
+            4.469863241800564,
+            4.207877143562371,
+            10.187816637926518,
+            6.493529332247633,
+            8.894676515431208,
+            8.660859062452042,
+            8.688815469768167,
+            8.426519928603351
+          ],
+          "modes": 9,
+          "pose_sha256": "fb96a594cbac199038466fef3d56df06731ac70a6a0ec11727c1fa7dc1ec42a9",
+          "seconds": 0.1534857500810176
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.2644264785888195,
+            5.593904457972302,
+            8.740771879167477,
+            5.424447456620256,
+            9.225800241625164,
+            4.468285819834203,
+            8.897278608959459,
+            8.636107394064144,
+            8.818367987963818
+          ],
+          "modes": 9,
+          "pose_sha256": "a8c90064d75491a73f26b8b5a0d91cf5c0b6c488bd93edf174d08f80855c8f6c",
+          "seconds": 0.24092162516899407
+        }
+      },
+      "reference_sha256": "13a3325978cf46ea6631878ea5bcca971b6d3e5e7c58378f9e4f068980f3ce81",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "5ANO",
+      "panel": "known",
+      "site": [
+        2.4483870865837507,
+        7.1391254282290815,
+        27.897055876958596
+      ],
+      "chain": "A",
+      "accession": "P24941",
+      "component": "LS1",
+      "receipt_sha256": "2237b3652f201ddf3da0cd2cf20a81a5ac8668336782c2e6812a977f2ef2f9fd",
+      "input_sha256": {
+        "apo-5ANO-receptor.cif": "a2a07f406197ab78f551023d3dda4bb73e783be580c843b82f7a1209a0ef4ef7",
+        "apo-5ANO-ideal.cif": "02498859de537ecbe4a68b86f891fd904b3361789c2f19ddae1451b5927a5ce9"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.023853764615325,
+            7.939291567714484,
+            2.6644583727814473,
+            3.6397561874715594,
+            8.006503612437923,
+            6.400032796109459,
+            6.3915422593027165,
+            6.930034845791218,
+            5.2747817676812945
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.4874977673856145,
+            8.661985826840306,
+            9.408369270605043,
+            2.551809610334991,
+            8.57959963734855,
+            6.063493977279691,
+            2.8930441270425704,
+            1.6530666166130892,
+            8.708786901388985
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            8.661985826840306,
+            9.408369270605043,
+            2.6325863268474716,
+            8.648712332754735,
+            1.8985595985282437,
+            8.197959605650667,
+            1.731167248822248,
+            6.302746022677642,
+            6.388808335364807
+          ],
+          "modes": 9,
+          "pose_sha256": "5616312f5295d3f01f99f2ff632b373e98b9a58a8f5cb50860928c36bf4008a5",
+          "seconds": 0.05544145894236863
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.4817185731640463,
+            7.0578496180956565,
+            8.892863685918476,
+            8.655452741171445,
+            1.6530836392996813,
+            8.665665589181824,
+            2.612585815220477,
+            2.201121825327655,
+            6.402844726059781
+          ],
+          "modes": 9,
+          "pose_sha256": "cf6fb3a7c75e25436fba54ad5c7d9d87867fc580c1cef97a63ebc29b7b5d70fd",
+          "seconds": 0.17393904202617705
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.480979930084242,
+            7.055594622444168,
+            8.894882502013207,
+            8.666682990508388,
+            1.9116721611090075,
+            1.564978291200829,
+            8.657236545130607,
+            2.596356482515329,
+            6.3788284824283155
+          ],
+          "modes": 9,
+          "pose_sha256": "a8f3a64aec3f4c41f01d3793ef190b8bbb74437ee499c79366644f1b26054734",
+          "seconds": 0.18226879206486046
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.664477186948968,
+            8.650665298196841,
+            2.1963448437760307,
+            8.896284006050433,
+            2.1001888072724264,
+            2.46436317120722,
+            7.022803801683514,
+            9.325068416158885,
+            6.427329130402984
+          ],
+          "modes": 9,
+          "pose_sha256": "f8391f695540d08f13ca908aca3192b8800434c881ca1ea01a2301aedc846993",
+          "seconds": 0.4837515000253916
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.857115595607567,
+            8.650679711140688,
+            8.664946973824167,
+            2.231553300077766,
+            7.056568553145541,
+            2.1025979132858565,
+            2.5710252742393207,
+            9.369654186844105,
+            6.317446341613554
+          ],
+          "modes": 9,
+          "pose_sha256": "24067d9678f2916cf7960b66d7d8a80f58642dc42d16189a4a364098a6d04548",
+          "seconds": 0.6971789579838514
+        }
+      },
+      "reference_sha256": "163dcfd25da03225d1f44958d210c49513c6d85b18cdc0d76b81255e4e31c39d",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "6XVD",
+      "panel": "known",
+      "site": [
+        -28.09153846070312,
+        -15.557622504889347,
+        -3.154453131898599
+      ],
+      "chain": "A",
+      "accession": "P00749",
+      "component": "675",
+      "receipt_sha256": "db180f05fca67d3400a2c84957426594a45ef9e5fdb52ced153748948468853e",
+      "input_sha256": {
+        "apo-6XVD-receptor.cif": "086e29c8f379fdf52929c6275e89bd329520c8371965f4903b1e778b4cdbda46",
+        "apo-6XVD-ideal.cif": "08383e21b03600f77e782904582d4494e14d2a8f9c73ce4652094bf186823dbc"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.5057881998338316,
+            9.6528637333054,
+            8.768184439074593,
+            5.792638662004209,
+            9.398140971394769,
+            5.060867448307673,
+            5.839676720144109,
+            5.551732913962714,
+            7.8710119770812295
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.076859537150646,
+            3.5054474126302186,
+            3.1328327541994967,
+            2.7158616575028467,
+            2.0320086938312185,
+            2.606575359562967,
+            1.0660321483168682,
+            2.2523596751654824,
+            3.0477787553210196
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.076859537150646,
+            2.1694237674325803,
+            3.5955708015697336,
+            2.6664947814573634,
+            2.0320086938312185,
+            3.222090464989757,
+            2.4560842771537215,
+            2.59691271213615,
+            2.580625455580986
+          ],
+          "modes": 9,
+          "pose_sha256": "087f907f7f293b37be1f014d1394adfdd20a71a2c9dc61e247ea276d2bb7cefe",
+          "seconds": 0.11629466712474823
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.944603338609275,
+            3.633287746397937,
+            2.2024321286963398,
+            3.353903984958061,
+            3.2568394662323215,
+            2.511799499576735,
+            2.460934357730604,
+            1.435663617651513,
+            3.088404489656588
+          ],
+          "modes": 9,
+          "pose_sha256": "21037fef4dea0fc1e2589b6af772f0586b7d78f4665f1b0ced24dd572accb8ee",
+          "seconds": 0.2800078329164535
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.8726132551502293,
+            2.090617163139768,
+            2.3433867127602768,
+            3.3692906739933997,
+            1.9128272182837045,
+            1.417765195704193,
+            1.1243411403836978,
+            2.782699280201727,
+            2.5360706934689765
+          ],
+          "modes": 9,
+          "pose_sha256": "c5c27c9710aa62eff645479de87fb4152130414eb32edefa23a75ba19568ae73",
+          "seconds": 0.5407595001161098
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.9445350040364753,
+            3.6258868233783086,
+            3.026851023652621,
+            3.353903984958061,
+            2.641364976494602,
+            2.037894381197697,
+            3.2522186935065336,
+            2.5908933363023623,
+            1.4707845345730075
+          ],
+          "modes": 9,
+          "pose_sha256": "73b0bada4d26e655b6b9208e2ae493675e5eb2a652b0e97b7da562ad7cc05fe0",
+          "seconds": 0.24802645784802735
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.2514071710161754,
+            3.108402640916287,
+            3.572615924320128,
+            2.5068454840213974,
+            2.3997343739935704,
+            3.2042658043833367,
+            1.4120240770568946,
+            2.0725460224176167,
+            2.6043609242348946
+          ],
+          "modes": 9,
+          "pose_sha256": "f24a5ce0a8976c46f09129b119607fd6b2c5d19c7b04a9f2f423b7d010b52509",
+          "seconds": 0.38232308393344283
+        }
+      },
+      "reference_sha256": "d38c387b669770a4313a5d00079cb4f5a4299b81df90fe8ca2130072b25c4642",
+      "receptor_adapter_omissions": 1,
+      "receptor_adapter_nearest_omitted_A": 25.024022501755404
+    },
+    {
+      "id": "1I09",
+      "panel": "known",
+      "site": [
+        39.822276778157274,
+        35.973949916558404,
+        53.39108165812211
+      ],
+      "chain": "A",
+      "accession": "P49841",
+      "component": "IXM",
+      "receipt_sha256": "9d29953fdc5f1a0ea6902d2ea20e95c744a953c77e89cd7c865813a9d441c1dd",
+      "input_sha256": {
+        "apo-1I09-receptor.cif": "fde978584f35bb5366a41f292d4f8108d8899c3ec79c1003f1d511cc6ebd5ef4",
+        "apo-1I09-ideal.cif": "41dec4b77dddb66ae1c5130d5b451fccf29cd787790adcfb7f8d7706cd7c2309"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            6.777458636896067,
+            1.6293687693828054,
+            6.278063284207451,
+            3.571956422836867,
+            6.832623275785641,
+            4.307257060259647,
+            6.900191025519181,
+            7.227257867707191,
+            3.8526129840220125
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            6.326726463082936,
+            1.0766491626936099,
+            2.101840581052537,
+            12.764785480601411,
+            5.019624151117313,
+            6.698923122861674,
+            3.8559792535401476,
+            11.216480734510817,
+            2.1307069996609638
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            6.326726463082936,
+            1.0766491626936099,
+            2.101840581052537,
+            12.764785480601411,
+            5.019624151117313,
+            6.698923122861674,
+            3.8559792535401476,
+            11.216480734510817,
+            2.1307069996609638
+          ],
+          "modes": 9,
+          "pose_sha256": "ca9d2a393b780b9c1b5111072fa5495ca2b02e058d3142a5442f4f6dd784b399",
+          "seconds": 0.077395792119205
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            11.842664612880608,
+            12.435837747593613,
+            12.245227975852426,
+            11.742740063442422,
+            12.88727742461914,
+            1.2355724956457717,
+            6.311980912047083,
+            12.078349539609372,
+            8.488323260774399
+          ],
+          "modes": 9,
+          "pose_sha256": "030ef3a1f733ce45eb3cebd7321e3d8fedc95cdfdf358df0815fff754512296a",
+          "seconds": 0.07937512500211596
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            11.848757099953982,
+            12.435515051022549,
+            12.229763324002471,
+            11.731887065335432,
+            12.886544882822726,
+            12.531660594851685,
+            1.23324402958774,
+            6.310154786658385,
+            12.078651341047793
+          ],
+          "modes": 9,
+          "pose_sha256": "5a71b3cdd33fa47117e22462e49d56dc7e30b8902d0c44edb30984de9130bbe7",
+          "seconds": 0.11577987507916987
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            12.421577248072422,
+            11.357425352348177,
+            1.233771060802751,
+            11.536324872445357,
+            2.0312831623385104,
+            12.803745092386283,
+            6.323635414981229,
+            12.208261342176087,
+            9.94655014803946
+          ],
+          "modes": 9,
+          "pose_sha256": "5b3e8efa1c35e26c9dc3dc8ec3430f2b9ab52de99d41f64033d0a7bf1ec3aca6",
+          "seconds": 0.3462107921950519
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            12.460294047011564,
+            11.495191932905662,
+            1.2339617202660393,
+            11.772775033454435,
+            2.0666358491014676,
+            12.798117464542175,
+            6.322891343571181,
+            12.222298134706303,
+            9.977839621242667
+          ],
+          "modes": 9,
+          "pose_sha256": "ea52af8d722d63e5463bf3b04d7979503da7db19c624f385744c8aef6af774ee",
+          "seconds": 0.355687125120312
+        }
+      },
+      "reference_sha256": "ee227c8bac6bf4b83671aebeaa56f7bb0bd2e27ad220f1b761728f6e7de93e3a",
+      "receptor_adapter_omissions": 395,
+      "receptor_adapter_nearest_omitted_A": 5.37570328871703
+    },
+    {
+      "id": "1XQZ",
+      "panel": "known",
+      "site": [
+        73.68637434196394,
+        35.56647936043261,
+        0.7494879054980754
+      ],
+      "chain": "A",
+      "accession": "P11309",
+      "component": "AY3",
+      "receipt_sha256": "2dea57db154eebe1c2eb74144ea12caf9af0eb27d2eb87e94a05ffaf0f829fea",
+      "input_sha256": {
+        "apo-1XQZ-receptor.cif": "93b02e833354d35b21a2abca0be7b3254b9d05d48c72871f20c8d9e1da68f37f",
+        "apo-1XQZ-ideal.cif": "526e7b8b407dced29be21e47383516818356ba847e311cfd95b1f3cc39bced45"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            6.163129149342034,
+            4.904893411928184,
+            6.600177394177417,
+            0.7746847253294762,
+            6.138240412089003,
+            6.8031785440053065,
+            6.816049061607974,
+            3.7060294443462025,
+            6.117628973505322
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.585028462754919,
+            6.781902467078212,
+            3.9511645840323326,
+            4.114911011601045,
+            6.175343729533033,
+            2.345034760129792,
+            6.83066428904855,
+            3.416826416953293,
+            5.649735511018579
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.767256793345422,
+            6.585028462754919,
+            4.288183068459168,
+            4.138190359170373,
+            3.978236056166045,
+            7.061470029778264,
+            3.9185380307753497,
+            3.1290408806710115,
+            6.926939455168455
+          ],
+          "modes": 9,
+          "pose_sha256": "6b7ca2447c2124116cbabfb6733a10ae7af4b6bdb41878e0faaca2b914797b6f",
+          "seconds": 0.059565250063315034
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.771223233081376,
+            6.577430925446403,
+            3.9523958634471863,
+            4.397080523191284,
+            4.059202657809578,
+            2.876402929758527,
+            2.588757964441185,
+            7.09535840104968,
+            3.822084328168185
+          ],
+          "modes": 9,
+          "pose_sha256": "2b881db24a7c508cc3813a52ad04e134cb8cf9ddef7e266f9abfcb7427215d8b",
+          "seconds": 0.12964558298699558
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.770909271475179,
+            6.582310782928176,
+            6.448257092791694,
+            4.3936520577056974,
+            3.9514708034828563,
+            4.158334126232057,
+            4.349869676684408,
+            3.0657613486412045,
+            2.5600038212846687
+          ],
+          "modes": 9,
+          "pose_sha256": "56857bec34b4afb4654222f8ed7c220e118e4c9fc5468ac34cc34cc4f98d5546",
+          "seconds": 0.13896745792590082
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.758345908565992,
+            6.488986754266197,
+            4.103170298232873,
+            6.332188944814579,
+            3.972210228643446,
+            3.8035583836868794,
+            2.5446226776161747,
+            3.3075222261014483,
+            2.8858366526042873
+          ],
+          "modes": 9,
+          "pose_sha256": "069de53cb9350e044441608365dc2dc948b0c3005901a188f9facc3490d1a075",
+          "seconds": 0.3157830419950187
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.769829337404701,
+            4.047395655364333,
+            6.516070992592564,
+            3.897135051936096,
+            3.9644318454982908,
+            2.545422962964585,
+            3.3075222261014483,
+            3.428819058302811,
+            6.251882213638825
+          ],
+          "modes": 9,
+          "pose_sha256": "1051940406e54845ffab24163e0c360e0ccc634c785dbf7e4caff49d910043fd",
+          "seconds": 0.2944430001080036
+        }
+      },
+      "reference_sha256": "c1fce4917157c6c4f94157b6cb3ef1616af92af1515ad4064d083036a5d25631",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "8AWI",
+      "panel": "known",
+      "site": [
+        21.768350338330134,
+        25.2716483853805,
+        0.41079149678792853
+      ],
+      "chain": "A",
+      "accession": "P02766",
+      "component": "DES",
+      "receipt_sha256": "843076dc591784daba2a62eed52cf67f6871c00628449f5f51beeb8c69177e21",
+      "input_sha256": {
+        "apo-8AWI-receptor.cif": "bfcf21a1307713a81a428c3c9696183ebba9f58758a0ccd44253626f0432932b",
+        "apo-8AWI-ideal.cif": "1eaa47ac96250be9d3f0fc236a04e633677c5706bb841f7d9152f4da1b4fb284"
+      },
+      "arms": {
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.7604020405705145,
+            1.766001770431538,
+            2.704965040004433,
+            2.7076272283656055,
+            3.626495113857866,
+            3.397611190607555,
+            3.7379992637276924,
+            3.1416483068055565
+          ],
+          "modes": 8
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.8815786054788752,
+            2.3063072312486455,
+            2.153143163872323,
+            3.7218760212282107,
+            3.880862136915304,
+            7.628248418328804,
+            3.6498503915403475,
+            2.9066723696486463,
+            7.8229976220922115
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.2058172888576277,
+            3.331258240045929,
+            3.8185467197197203,
+            3.3929612208108075,
+            7.628248418328804,
+            3.838834432927042,
+            4.11450820882335,
+            3.021540299154944,
+            2.0398438452677046
+          ],
+          "modes": 9,
+          "pose_sha256": "564ff6fea67ecff6fb5793a45d1574254e8a8ae3747fce1c22b9df13efcdec73",
+          "seconds": 0.0507661250885576
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.2896482165786494,
+            3.3480185894420744,
+            3.2904890723184415,
+            3.2585947906535275,
+            2.8177226625582175,
+            2.8692529458076326,
+            3.1973655979861375,
+            3.7751322728153633,
+            3.7743904824470302
+          ],
+          "modes": 9,
+          "pose_sha256": "62dd6af167593d7de880640cbc2ff5d448c5bde8b17cf7396eefc8eede3bb3a7",
+          "seconds": 0.11671716719865799
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.3323497875350094,
+            3.31576367403813,
+            3.3540552928561285,
+            2.287935937820231,
+            2.3192178658874933,
+            2.1674204191357003,
+            3.245997470160613,
+            3.183277680468904,
+            2.1143900918710083
+          ],
+          "modes": 9,
+          "pose_sha256": "216a90ee374163813fe6f022958ff15e773acf3fe0e3eb2f7827103e676f3c0e",
+          "seconds": 0.14968845900148153
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.2760391069726804,
+            3.279642989752545,
+            3.278429779855335,
+            3.282243008014951,
+            2.850375959561795,
+            3.262986800220673,
+            2.8364987867371343,
+            3.7751322728153633,
+            3.27181184368285
+          ],
+          "modes": 9,
+          "pose_sha256": "95c3e521125204cd3fa05657c561fe3b9085597f8bd3ed7010dd889177c58d56",
+          "seconds": 0.14642620901577175
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.2927527823341816,
+            3.283463394831544,
+            3.275345216724709,
+            2.3142491566444128,
+            2.2982602222257458,
+            3.3511341928651057,
+            3.187166467479832,
+            2.2992392697530515,
+            3.258130380466046
+          ],
+          "modes": 9,
+          "pose_sha256": "5a3010b3e4b9bac2a8dc629c81f2a27a36639dfb93be50737ee1d91a83986cdf",
+          "seconds": 0.24825520906597376
+        }
+      },
+      "reference_sha256": "48ab12d7bc07c2e0c11a4917d3b12c74c0e9033bffbe7838deb6cd2c4d3d5ec0",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "3RZY",
+      "panel": "known",
+      "site": [
+        4.931499041577934,
+        6.656665847139691,
+        19.006305095155415
+      ],
+      "chain": "A",
+      "accession": "P15090",
+      "component": "CRZ",
+      "receipt_sha256": "4b835735152be541c5211cb584529262d408d42a9af0f4dfe2e6210a055391ac",
+      "input_sha256": {
+        "apo-3RZY-receptor.cif": "10f262fec32aadbba1dd2ff30f677b6142a1aea04c9c6b45dc7c7a1f82e7c638",
+        "apo-3RZY-ideal.cif": "e337af6c3428620625e3048692bef82149c8bd7c3c48f2ade3e8b48bd3c439d2"
+      },
+      "arms": {
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.394164670620326,
+            1.349592796947865,
+            3.634197135414961,
+            4.536900373089156,
+            4.542800332582712,
+            3.5215272798271453,
+            4.817950705194714,
+            3.415443854447326,
+            4.551954230949403
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.359859207071334,
+            4.685180201678524,
+            1.6189828008901899,
+            4.269089038325674,
+            4.309937328732923,
+            1.2497882013745796,
+            4.809655430443212,
+            4.887123659875272,
+            1.3833129284684664
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.658248180040637,
+            4.755395897268931,
+            4.620284984149169,
+            4.450075130878949,
+            4.44765242247269,
+            1.2497882013745796,
+            4.633329935321249,
+            3.2212197699073553,
+            4.529476523308389
+          ],
+          "modes": 9,
+          "pose_sha256": "6be37e54db25d7b8c313756089fb125c9976a454da36bb33ce3fff949fdca3b5",
+          "seconds": 0.07022729190066457
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.4041765563002095,
+            1.4180472937117534,
+            4.652512303288712,
+            3.9834693020986323,
+            1.391125331861832,
+            3.318396120441386,
+            2.1390622021638825,
+            3.876735856494374,
+            4.661624364560046
+          ],
+          "modes": 9,
+          "pose_sha256": "45b248270d87f3aeecc285f71e4ed6a66c0545a6447feba4a926ad76db202bf6",
+          "seconds": 0.15089508285745978
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.4099498359760245,
+            4.424965343461656,
+            4.158356470930432,
+            4.786542972758336,
+            1.4385871950649274,
+            3.394558221598371,
+            4.0409855063916185,
+            4.748478326989423,
+            3.465882889763787
+          ],
+          "modes": 9,
+          "pose_sha256": "c72705f9f3249bff1cabed32861c65ca5f85f1cb7514fb334d16bcd57e8963c3",
+          "seconds": 0.2072981670498848
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.653894986891021,
+            4.734569746445036,
+            3.345701769240211,
+            1.3030731699466716,
+            3.413133970597446,
+            4.787966953210554,
+            1.2386004600651264,
+            4.438429477046182,
+            1.8228293193920768
+          ],
+          "modes": 9,
+          "pose_sha256": "1e9c0ba4ac64eef7cd6f58e2f53c98cd0447564aff8a3b43f40afab5ea7f53c5",
+          "seconds": 0.4814427080564201
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.667054392209322,
+            4.470307499214129,
+            3.89538422778387,
+            4.39768480008928,
+            3.2757520585947058,
+            4.806627305112974,
+            4.096696575143888,
+            3.3080371282138374,
+            3.8725953032946645
+          ],
+          "modes": 9,
+          "pose_sha256": "f76dac19ecb1a141ae16ce71403c7b3eee33b921a71f4f079250445189acd783",
+          "seconds": 0.5648696247953922
+        }
+      },
+      "reference_sha256": "e2853a55121e0ccacb73af379ca2cff61c14849bb8f5a2fbf1fe776491c2c992",
+      "receptor_adapter_omissions": 10,
+      "receptor_adapter_nearest_omitted_A": 30.84513217698795
+    },
+    {
+      "id": "1U46",
+      "panel": "known",
+      "site": [
+        67.29548560878335,
+        7.934440423328971,
+        22.57246696278511
+      ],
+      "chain": "A",
+      "accession": "Q07912",
+      "component": "DBQ",
+      "receipt_sha256": "1a7aa3a85719daa028ae0b3ab4c6951144140abf83eaa465c506a9eaed28be69",
+      "input_sha256": {
+        "apo-1U46-receptor.cif": "aed855a52fdc353a861eb0465c1e8242eaf3304b3901a897fba98fcd481fd0b9",
+        "apo-1U46-ideal.cif": "8d37ae40a3a94f71ef94679b089be09e74cb1c693a9a1d389077cc3178b99418"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.982122287619978,
+            3.83788510953685,
+            4.382756832324641,
+            4.088192059093742,
+            3.5510997498343793,
+            5.303849763796628,
+            4.6334055077344685,
+            4.351425391677449,
+            5.81461940294838
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.758254602871532,
+            3.9767550646374037,
+            5.954660147782581,
+            3.8917021430317,
+            4.653195111778691,
+            8.539722575556677,
+            5.7195431501776355,
+            3.8296944406599702,
+            4.373266773052124
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.758254602871532,
+            3.9767550646374037,
+            5.954660147782581,
+            3.8917021430317,
+            4.653195111778691,
+            8.539722575556677,
+            5.7195431501776355,
+            3.8296944406599702,
+            4.373266773052124
+          ],
+          "modes": 9,
+          "pose_sha256": "b36aa771f83af7be7e2888d408206a62092a0437644551d766662b52b2a89b49",
+          "seconds": 0.05405412497930229
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.669272439814208,
+            5.131144380197527,
+            5.717792079998298,
+            4.612511294483524,
+            3.8688089065732214,
+            6.738345285596747,
+            5.9894157265441335,
+            6.009528562660335,
+            5.92567465545043
+          ],
+          "modes": 9,
+          "pose_sha256": "e139666e374d565de4cdbb0fbc565042e6a857fb0a3eac73d1ede28071b3f0c9",
+          "seconds": 0.08415000000968575
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.669260532475089,
+            5.130758338609046,
+            5.69058283568382,
+            4.489198878513914,
+            3.8669765393084417,
+            6.739473741932627,
+            5.9984409418607,
+            6.027737260995473,
+            5.904477746326645
+          ],
+          "modes": 9,
+          "pose_sha256": "25f377aa85f6d71d7b0faa5b4657134fefd085c8356d62c3cb89942dbb679e6b",
+          "seconds": 0.08917187503539026
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.5766279880981156,
+            5.57831233550887,
+            5.10510312478177,
+            4.392067951452087,
+            5.924151518131376,
+            3.884620290158486,
+            5.52812905844182,
+            6.750078334350731,
+            8.324168905553105
+          ],
+          "modes": 9,
+          "pose_sha256": "a0d5c99bb82178433a4b0470c852935761a299dd4ba6bfb6e8bd67c60d44f35b",
+          "seconds": 0.33481670799665153
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.667046612701318,
+            5.576143227886345,
+            5.0845616848062,
+            4.3980854530039695,
+            5.922889340197371,
+            3.8855412128775244,
+            5.517713974813158,
+            8.114497958527348,
+            6.750078334350731
+          ],
+          "modes": 9,
+          "pose_sha256": "f017a4ff19509a1c4c1d666d442b74af49b6919b99f8303dce230dde0c13e63e",
+          "seconds": 0.2390055840369314
+        }
+      },
+      "reference_sha256": "def4ab3fe68eae4b5122b5728105ef7d4e45fe516c699a1c00a795064ffbbb51",
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null
+    },
+    {
+      "id": "2BTZ",
+      "panel": "known",
+      "site": [
+        33.71563521346863,
+        36.8440890072744,
+        61.792266397497286
+      ],
+      "chain": "A",
+      "accession": "Q15119",
+      "component": "6I4",
+      "receipt_sha256": "c11a67f2d964bff206f71b8964e0cce7638fa8e4ac8e3bb0070195ca00d874d5",
+      "input_sha256": {
+        "apo-2BTZ-receptor.cif": "18ddd3fd83c6c5d420b4fa173279d8679f7a3504c2ba7a16737d8654b2f6b83e",
+        "apo-2BTZ-ideal.cif": "96d45f8cb652d5e23939dab9da1782b137c35b6eaf14dc6d80f0048e886ffd76"
+      },
+      "arms": {
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.100953593354642,
+            5.599257413905628,
+            4.319954868375722,
+            6.54632154494909,
+            4.473777315473712,
+            6.380332412155943,
+            3.94576608929015,
+            5.010605288371496,
+            5.708878496044496
+          ],
+          "modes": 9
+        },
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0214400222278996,
+            2.1666800634008774,
+            5.437524610019682,
+            3.303877092659219,
+            12.085427442737593,
+            5.297093605249751,
+            3.4575522255356446,
+            4.058421206310025,
+            1.1065811537396633
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0857897996943249,
+            2.2277848584229574,
+            5.447434273468798,
+            3.3463716692457415,
+            12.085427442737593,
+            3.078365569950752,
+            5.261594491740139,
+            3.402777074622471,
+            4.0518867478144855
+          ],
+          "modes": 9,
+          "pose_sha256": "494627bb16181fe1ee85c26591979ebcc6ce34b2eb4b83118bf98c4d86f6562c",
+          "seconds": 0.04897020780481398
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0861605706358564,
+            11.006463525497505,
+            2.2396709262537313,
+            5.42381856339321,
+            11.685745420156467,
+            3.3212553165404195,
+            9.186264733602165,
+            11.834044981379058,
+            2.5137390098885177
+          ],
+          "modes": 9,
+          "pose_sha256": "4b23c8facaa343be11e2788462cba4b1e82e1711a7e672a32bbd3c194229b6b9",
+          "seconds": 0.15195533307269216
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0856262916637214,
+            11.04547278723521,
+            2.277434869095164,
+            5.423484764949534,
+            11.685745420156467,
+            3.3223584021609365,
+            12.043448008597718,
+            9.180958664600336,
+            2.1776364244782895
+          ],
+          "modes": 9,
+          "pose_sha256": "399b7713592af0e28b5902190021d9b084f29aed51d030c50fb4b5aa9bab0b53",
+          "seconds": 0.181650459067896
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.045178131285142,
+            2.102627354786622,
+            5.420112446319215,
+            3.3277110902801303,
+            5.308460865008083,
+            2.0949021772717114,
+            1.509782031988499,
+            2.2587770502224185,
+            3.8055074457366107
+          ],
+          "modes": 9,
+          "pose_sha256": "db2e6b852c0dce565c570d6bf82a6c40b9c88c6a865c63641c31f2035b47747a",
+          "seconds": 0.23528329096734524
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0734048014284423,
+            11.094024224698893,
+            2.2155428773989776,
+            5.421863638110523,
+            3.3277110902801303,
+            5.308460865008083,
+            2.126440454234988,
+            2.2306864259107617,
+            1.4419802128755261
+          ],
+          "modes": 9,
+          "pose_sha256": "71880c0b7a4c68cfb9ca0b0b665615bae5e45749dcbbb34b8eb7b9922a0641fd",
+          "seconds": 0.24871808290481567
+        }
+      },
+      "reference_sha256": "bd877c368fa010245bf20623cf6476999953017fd9fe81dc4595c2378f1d2195",
+      "receptor_adapter_omissions": 11,
+      "receptor_adapter_nearest_omitted_A": 28.135752710108022
+    }
+  ]
+}

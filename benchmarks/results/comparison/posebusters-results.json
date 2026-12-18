@@ -1,0 +1,4037 @@
+{
+  "dataset": "PoseBusters v2 308-case cohort from Zenodo record 8278563",
+  "roster_count": 308,
+  "human_receptor_count": 115,
+  "strategy": "Archive processed PDB receptor, independent archive RDKit conformer input, separate crystal SDF reference for the center and symmetry-aware heavy-atom RMSD without alignment",
+  "seed": 1,
+  "threads": 4,
+  "modes": 9,
+  "box_A": 20,
+  "success_threshold_A": 2,
+  "fixed_dock": {
+    "version": "fixed-dock 0.4.0",
+    "sha256": "58e15ef0c0af559ea85bbd8d94df7bd6f49f03aaeffed60f4703970e491a1bcb"
+  },
+  "weights_file": "benchmarks/weights/casf-two-range.fdweights",
+  "totals": {
+    "default": {
+      "attempted": 115,
+      "completed": 115,
+      "first": 41,
+      "top9": 82
+    },
+    "thorough": {
+      "attempted": 115,
+      "completed": 115,
+      "first": 55,
+      "top9": 93
+    }
+  },
+  "paired": {
+    "pairs": 115,
+    "ids": [
+      "5SB2_1K2",
+      "5SIS_JSM",
+      "6M2B_EZO",
+      "6WTN_RXT",
+      "6YQV_8K2",
+      "6YQW_82I",
+      "6YT6_PKE",
+      "6YYO_Q1K",
+      "6Z2C_Q5E",
+      "6ZC3_JOR",
+      "6ZCY_QF8",
+      "7A1P_QW2",
+      "7AKL_RK5",
+      "7B94_ANP",
+      "7BJJ_TVW",
+      "7BMI_U4B",
+      "7BTT_F8R",
+      "7CD9_FVR",
+      "7DUA_HJ0",
+      "7EBG_J0L",
+      "7F5D_EUO",
+      "7FB7_8NF",
+      "7FHA_ADX",
+      "7FRX_O88",
+      "7FT9_4MB",
+      "7JG0_GAR",
+      "7JXX_VP7",
+      "7JY3_VUD",
+      "7K0V_VQP",
+      "7KC5_BJZ",
+      "7LCU_XTA",
+      "7LMO_NYO",
+      "7LT0_ONJ",
+      "7LZD_YHY",
+      "7MSR_DCA",
+      "7MYU_ZR7",
+      "7N03_ZRP",
+      "7N4N_0BK",
+      "7N6F_0I1",
+      "7NFB_GEN",
+      "7NP6_UK8",
+      "7NPL_UKZ",
+      "7NR8_UOE",
+      "7NUT_GLP",
+      "7NXO_UU8",
+      "7OEO_V9Z",
+      "7OFK_VCH",
+      "7OPG_06N",
+      "7P1M_4IU",
+      "7PJQ_OWH",
+      "7PL1_SFG",
+      "7POM_7VZ",
+      "7PRM_81I",
+      "7PUV_84Z",
+      "7Q25_8J9",
+      "7Q27_8KC",
+      "7QFM_AY3",
+      "7QGP_DJ8",
+      "7QHG_T3B",
+      "7QHL_D5P",
+      "7QPP_VDX",
+      "7R59_I5F",
+      "7R7R_AWJ",
+      "7R9N_F97",
+      "7RH3_59O",
+      "7ROU_66I",
+      "7RSV_7IQ",
+      "7SCW_GSP",
+      "7SFO_98L",
+      "7SIU_9ID",
+      "7SZA_DUI",
+      "7T1D_E7K",
+      "7THI_PGA",
+      "7TS6_KMI",
+      "7TUO_KL9",
+      "7TYP_KUR",
+      "7U3J_L6U",
+      "7UAS_MBU",
+      "7UJ4_OQ4",
+      "7UJF_R3V",
+      "7UQ3_O2U",
+      "7USH_82V",
+      "7V14_ORU",
+      "7V3S_5I9",
+      "7VBU_6I4",
+      "7VWF_K55",
+      "7WL4_JFU",
+      "7WPW_F15",
+      "7WQQ_5Z6",
+      "7XFA_D9J",
+      "7XI7_4RI",
+      "7Z2O_IAJ",
+      "7Z7F_IF3",
+      "7ZHP_IQY",
+      "7ZL5_IWE",
+      "7ZTL_BCN",
+      "7ZU2_DHT",
+      "7ZZW_KKW",
+      "8A2D_KXY",
+      "8AAU_LH0",
+      "8AEM_LVF",
+      "8AQL_PLG",
+      "8BOM_QU6",
+      "8BTI_RFO",
+      "8CNH_V6U",
+      "8D19_GSH",
+      "8DHG_T78",
+      "8DSC_NCA",
+      "8EAB_VN2",
+      "8EX2_Q2Q",
+      "8EXL_799",
+      "8F8E_XJI",
+      "8FAV_4Y5",
+      "8FLV_ZB9",
+      "8FO5_Y4U"
+    ],
+    "totals": {
+      "default": {
+        "attempted": 115,
+        "completed": 115,
+        "first": 41,
+        "top9": 82
+      },
+      "thorough": {
+        "attempted": 115,
+        "completed": 115,
+        "first": 55,
+        "top9": 93
+      }
+    }
+  },
+  "cases": [
+    {
+      "key": "5SB2_1K2",
+      "pdb": "5sb2",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-22.439667",
+        "0.412667",
+        "-2.535667"
+      ],
+      "heavy_atoms": 30,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.0295263702305055,
+          "top9_best_rmsd_A": 1.0295263702305055,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.4919012112880659,
+          "top9_best_rmsd_A": 0.4919012112880659,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "5SIS_JSM",
+      "pdb": "5sis",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "32.256719",
+        "108.568281",
+        "58.360719"
+      ],
+      "heavy_atoms": 32,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 4.5019852331707515,
+          "top9_best_rmsd_A": 1.2529579025749435,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 10.670415008579212,
+          "top9_best_rmsd_A": 1.3387553893448945,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "6M2B_EZO",
+      "pdb": "6m2b",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "27.402280",
+        "-22.631480",
+        "22.528800"
+      ],
+      "heavy_atoms": 25,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.862307510034517,
+          "top9_best_rmsd_A": 2.862307510034517,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 9.239228678910377,
+          "top9_best_rmsd_A": 6.25395210621252,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "6WTN_RXT",
+      "pdb": "6wtn",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "20.836565",
+        "13.280435",
+        "9.232826"
+      ],
+      "heavy_atoms": 23,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.1316509671266948,
+          "top9_best_rmsd_A": 1.165441671642129,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 2.7016798996984788,
+          "top9_best_rmsd_A": 1.0699377328489321,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "6YQV_8K2",
+      "pdb": "6yqv",
+      "reason": "Human thrombin with synthesized medicinal-leech hirudin peptide",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "H": [
+          9606
+        ],
+        "I": [
+          6421
+        ],
+        "L": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "12.187600",
+        "-11.049700",
+        "22.298500"
+      ],
+      "heavy_atoms": 10,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 9.138042217619702,
+          "top9_best_rmsd_A": 0.7383018447762407,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.3011103008584637,
+          "top9_best_rmsd_A": 1.3011103008584637,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "6YQW_82I",
+      "pdb": "6yqw",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-0.156455",
+        "13.573182",
+        "11.303455"
+      ],
+      "heavy_atoms": 11,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 7.410971283294666,
+          "top9_best_rmsd_A": 0.6558128003408513,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 7.209449018538733,
+          "top9_best_rmsd_A": 0.6416243335897925,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "6YT6_PKE",
+      "pdb": "6yt6",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "2.505290",
+        "6.104710",
+        "-21.643355"
+      ],
+      "heavy_atoms": 31,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 4.169876011307461,
+          "top9_best_rmsd_A": 2.1154279258999633,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.5018924790775394,
+          "top9_best_rmsd_A": 1.5018924790775394,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "6YYO_Q1K",
+      "pdb": "6yyo",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL label chain IDs",
+      "center_A": [
+        "13.713895",
+        "19.723789",
+        "22.567632"
+      ],
+      "heavy_atoms": 19,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 6.652329295303855,
+          "top9_best_rmsd_A": 1.3951565963794363,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 7.538565085541634,
+          "top9_best_rmsd_A": 4.628273799217838,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "6Z2C_Q5E",
+      "pdb": "6z2c",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-19.672231",
+        "5.853962",
+        "-11.941423"
+      ],
+      "heavy_atoms": 26,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 3.0975900596580415,
+          "top9_best_rmsd_A": 1.7015325196376987,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 2.8949634490186305,
+          "top9_best_rmsd_A": 1.3529784835403247,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "6ZC3_JOR",
+      "pdb": "6zc3",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-20.217200",
+        "35.187133",
+        "4.881667"
+      ],
+      "heavy_atoms": 15,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.0115662650892756,
+          "top9_best_rmsd_A": 1.0115662650892756,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 5.2455327853962235,
+          "top9_best_rmsd_A": 0.919608435875472,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "6ZCY_QF8",
+      "pdb": "6zcy",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "1.390333",
+        "0.926848",
+        "13.687121"
+      ],
+      "heavy_atoms": 33,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 5.553540828129111,
+          "top9_best_rmsd_A": 3.603421979342986,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 3.1914085440207254,
+          "top9_best_rmsd_A": 2.6824909859488755,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7A1P_QW2",
+      "pdb": "7a1p",
+      "reason": "Human HIF-1 alpha inhibitor with a synthetic ankyrin-repeat peptide",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          32630
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "19.824538",
+        "-25.134769",
+        "7.843615"
+      ],
+      "heavy_atoms": 13,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 3.6308283997541846,
+          "top9_best_rmsd_A": 1.1475059604336575,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 3.4251570250360555,
+          "top9_best_rmsd_A": 0.7501038717814608,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7AKL_RK5",
+      "pdb": "7akl",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "42.976632",
+        "5.463474",
+        "13.375842"
+      ],
+      "heavy_atoms": 19,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.0467484493973656,
+          "top9_best_rmsd_A": 1.0467484493973656,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.0248259010038832,
+          "top9_best_rmsd_A": 1.023277127149517,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7B94_ANP",
+      "pdb": "7b94",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-30.842742",
+        "-3.903935",
+        "16.587516"
+      ],
+      "heavy_atoms": 31,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 3.176166070656114,
+          "top9_best_rmsd_A": 2.334825961532286,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 2.8983311184085716,
+          "top9_best_rmsd_A": 1.5507588462926272,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7BJJ_TVW",
+      "pdb": "7bjj",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "5.613300",
+        "-3.023600",
+        "19.028900"
+      ],
+      "heavy_atoms": 10,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 6.697581450643209,
+          "top9_best_rmsd_A": 1.4011309182228475,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 6.706854669589911,
+          "top9_best_rmsd_A": 6.532268676424753,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7BMI_U4B",
+      "pdb": "7bmi",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "57.953615",
+        "17.442077",
+        "14.831462"
+      ],
+      "heavy_atoms": 13,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.5661593299797125,
+          "top9_best_rmsd_A": 0.5661593299797125,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.47632713629314916,
+          "top9_best_rmsd_A": 0.47632713629314916,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7BTT_F8R",
+      "pdb": "7btt",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "5.140675",
+        "18.869850",
+        "7.297500"
+      ],
+      "heavy_atoms": 40,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 7.698833090978786,
+          "top9_best_rmsd_A": 4.69059394003041,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 7.122523709928947,
+          "top9_best_rmsd_A": 4.409588403212934,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7CD9_FVR",
+      "pdb": "7cd9",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "17.485485",
+        "8.313061",
+        "13.220818"
+      ],
+      "heavy_atoms": 33,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 9.593440156785167,
+          "top9_best_rmsd_A": 3.0110024220776666,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 6.7692604665457665,
+          "top9_best_rmsd_A": 3.8055976510685126,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7DUA_HJ0",
+      "pdb": "7dua",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "25.195000",
+        "13.155609",
+        "-25.513087"
+      ],
+      "heavy_atoms": 23,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 6.9912216053574925,
+          "top9_best_rmsd_A": 0.635456514778087,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.8039863524982664,
+          "top9_best_rmsd_A": 0.5187546915450499,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7EBG_J0L",
+      "pdb": "7ebg",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-14.650429",
+        "10.199714",
+        "24.224143"
+      ],
+      "heavy_atoms": 14,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.9939022767426822,
+          "top9_best_rmsd_A": 0.9939022767426822,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.0076120341820916,
+          "top9_best_rmsd_A": 1.0076120341820916,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7F5D_EUO",
+      "pdb": "7f5d",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "7.480048",
+        "-5.083286",
+        "29.650286"
+      ],
+      "heavy_atoms": 21,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 6.157858167376366,
+          "top9_best_rmsd_A": 0.5027266662435774,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 6.121268513960158,
+          "top9_best_rmsd_A": 0.9924277553171363,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7FB7_8NF",
+      "pdb": "7fb7",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "15.034333",
+        "21.773222",
+        "41.355222"
+      ],
+      "heavy_atoms": 9,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.5661859088085234,
+          "top9_best_rmsd_A": 0.5661859088085234,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.5417336091967473,
+          "top9_best_rmsd_A": 0.5417336091967473,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7FHA_ADX",
+      "pdb": "7fha",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-4.043407",
+        "-0.347222",
+        "-2.420963"
+      ],
+      "heavy_atoms": 27,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 3.0066703160854913,
+          "top9_best_rmsd_A": 1.553797902631556,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 7.388017682707588,
+          "top9_best_rmsd_A": 0.754052637665548,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7FRX_O88",
+      "pdb": "7frx",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ],
+        "E": [
+          9606
+        ],
+        "F": [
+          9606
+        ],
+        "G": [
+          9606
+        ],
+        "H": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "83.383800",
+        "-43.062733",
+        "65.724800"
+      ],
+      "heavy_atoms": 30,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 9.72260050980875,
+          "top9_best_rmsd_A": 1.5216129660111786,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 4.0694470830404805,
+          "top9_best_rmsd_A": 2.138992737403911,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7FT9_4MB",
+      "pdb": "7ft9",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "1.096571",
+        "6.755000",
+        "-31.533714"
+      ],
+      "heavy_atoms": 14,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 5.8095768037415105,
+          "top9_best_rmsd_A": 1.71050960890106,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 5.807346489515302,
+          "top9_best_rmsd_A": 2.0170723460713336,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7JG0_GAR",
+      "pdb": "7jg0",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-31.664444",
+        "19.825111",
+        "35.195333"
+      ],
+      "heavy_atoms": 18,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.8098877204278596,
+          "top9_best_rmsd_A": 1.8098877204278596,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.7538224794557864,
+          "top9_best_rmsd_A": 1.7538224794557864,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7JXX_VP7",
+      "pdb": "7jxx",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "178.930880",
+        "19.636640",
+        "46.213640"
+      ],
+      "heavy_atoms": 25,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.9391634111271585,
+          "top9_best_rmsd_A": 0.9391634111271585,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.5914697696154945,
+          "top9_best_rmsd_A": 0.5823158184353225,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7JY3_VUD",
+      "pdb": "7jy3",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "4.736481",
+        "-22.119111",
+        "44.041556"
+      ],
+      "heavy_atoms": 27,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 6.343489770272791,
+          "top9_best_rmsd_A": 3.60754565018215,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 5.024513864268088,
+          "top9_best_rmsd_A": 4.9444483697113,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7K0V_VQP",
+      "pdb": "7k0v",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "3.975031",
+        "1.370437",
+        "-23.891687"
+      ],
+      "heavy_atoms": 32,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.5814017310023248,
+          "top9_best_rmsd_A": 0.5814017310023248,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.2034494074326514,
+          "top9_best_rmsd_A": 0.4977279038289897,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7KC5_BJZ",
+      "pdb": "7kc5",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "C": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-3.099054",
+        "-18.236595",
+        "16.804784"
+      ],
+      "heavy_atoms": 37,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.430637560292235,
+          "top9_best_rmsd_A": 0.9829029641968867,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.6361548715765823,
+          "top9_best_rmsd_A": 0.9407113001714553,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7LCU_XTA",
+      "pdb": "7lcu",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-65.309462",
+        "-36.329615",
+        "96.807846"
+      ],
+      "heavy_atoms": 39,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 5.192319306412461,
+          "top9_best_rmsd_A": 3.9926613820923103,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.050105206573034,
+          "top9_best_rmsd_A": 1.001627736774956,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7LMO_NYO",
+      "pdb": "7lmo",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-5.026054",
+        "-18.653378",
+        "38.253459"
+      ],
+      "heavy_atoms": 37,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 5.976285941094998,
+          "top9_best_rmsd_A": 2.63431101444207,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 2.568720273715025,
+          "top9_best_rmsd_A": 1.8660136184723641,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7LT0_ONJ",
+      "pdb": "7lt0",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-32.385259",
+        "-10.752556",
+        "-25.081630"
+      ],
+      "heavy_atoms": 27,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.5479039146177287,
+          "top9_best_rmsd_A": 1.5479039146177287,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.6041699966487801,
+          "top9_best_rmsd_A": 0.8273250706902291,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7LZD_YHY",
+      "pdb": "7lzd",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-5.133448",
+        "28.783828",
+        "10.343931"
+      ],
+      "heavy_atoms": 29,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.4327100588599981,
+          "top9_best_rmsd_A": 1.020035929049425,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.7246512330083554,
+          "top9_best_rmsd_A": 0.9632031230259258,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7MSR_DCA",
+      "pdb": "7msr",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "15.718830",
+        "16.668979",
+        "19.088191"
+      ],
+      "heavy_atoms": 47,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 10.857035664685611,
+          "top9_best_rmsd_A": 4.136165172506451,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 11.210224467612383,
+          "top9_best_rmsd_A": 3.1431065924140396,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7MYU_ZR7",
+      "pdb": "7myu",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "23.499886",
+        "55.545371",
+        "87.469600"
+      ],
+      "heavy_atoms": 35,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 5.230358083398443,
+          "top9_best_rmsd_A": 4.4886518832336675,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.5210352668025613,
+          "top9_best_rmsd_A": 1.5210352668025613,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7N03_ZRP",
+      "pdb": "7n03",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-43.910821",
+        "12.064857",
+        "3.737893"
+      ],
+      "heavy_atoms": 28,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 6.6549352738883085,
+          "top9_best_rmsd_A": 1.5188397376192884,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 2.785377302090329,
+          "top9_best_rmsd_A": 1.0811760100200414,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7N4N_0BK",
+      "pdb": "7n4n",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "22.081625",
+        "-8.220500",
+        "-17.517813"
+      ],
+      "heavy_atoms": 32,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.0329377512912195,
+          "top9_best_rmsd_A": 1.4835167504109954,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.603585008660283,
+          "top9_best_rmsd_A": 1.3043570142506995,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7N6F_0I1",
+      "pdb": "7n6f",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-17.147038",
+        "-0.316577",
+        "22.019500"
+      ],
+      "heavy_atoms": 26,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 7.444052590129612,
+          "top9_best_rmsd_A": 1.3638707845404838,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 8.093174463849627,
+          "top9_best_rmsd_A": 1.6104325711292131,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7NFB_GEN",
+      "pdb": "7nfb",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "15.433150",
+        "-3.563250",
+        "33.623550"
+      ],
+      "heavy_atoms": 20,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.1226140258343473,
+          "top9_best_rmsd_A": 1.0012844600811497,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 7.054005608092469,
+          "top9_best_rmsd_A": 0.9747674527804054,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7NP6_UK8",
+      "pdb": "7np6",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-1.397375",
+        "44.195062",
+        "14.649875"
+      ],
+      "heavy_atoms": 32,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.501071146778915,
+          "top9_best_rmsd_A": 0.9780549748096986,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.6076519205618458,
+          "top9_best_rmsd_A": 0.6076519205618458,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7NPL_UKZ",
+      "pdb": "7npl",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-18.777963",
+        "1.819519",
+        "8.167741"
+      ],
+      "heavy_atoms": 27,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.258466517925956,
+          "top9_best_rmsd_A": 0.9417770975562536,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.7054578437151715,
+          "top9_best_rmsd_A": 0.7054578437151715,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7NR8_UOE",
+      "pdb": "7nr8",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "4.523978",
+        "9.489578",
+        "45.409511"
+      ],
+      "heavy_atoms": 45,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 11.89682151068558,
+          "top9_best_rmsd_A": 7.547258993686237,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.1139780773825347,
+          "top9_best_rmsd_A": 1.1139780773825347,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7NUT_GLP",
+      "pdb": "7nut",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "4.019812",
+        "3.545750",
+        "-36.639187"
+      ],
+      "heavy_atoms": 16,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.4185932831946584,
+          "top9_best_rmsd_A": 1.4185932831946584,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.482930372396155,
+          "top9_best_rmsd_A": 1.482930372396155,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7NXO_UU8",
+      "pdb": "7nxo",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "41.462353",
+        "-1.104618",
+        "11.239118"
+      ],
+      "heavy_atoms": 34,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.3141805611684194,
+          "top9_best_rmsd_A": 1.3141805611684194,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.9717005053118637,
+          "top9_best_rmsd_A": 0.5865704217789053,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7OEO_V9Z",
+      "pdb": "7oeo",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL label chain IDs",
+      "center_A": [
+        "-16.840156",
+        "-7.439594",
+        "-22.139437"
+      ],
+      "heavy_atoms": 32,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 5.518255734633227,
+          "top9_best_rmsd_A": 1.2358338943300589,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 6.465837627339941,
+          "top9_best_rmsd_A": 1.3223265947280194,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7OFK_VCH",
+      "pdb": "7ofk",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "C": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-27.075914",
+        "3.303886",
+        "-14.501114"
+      ],
+      "heavy_atoms": 35,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.2124301907444281,
+          "top9_best_rmsd_A": 0.9501825427629308,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.6154975072713669,
+          "top9_best_rmsd_A": 0.5551792686022368,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7OPG_06N",
+      "pdb": "7opg",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "55.492421",
+        "2.581158",
+        "56.510105"
+      ],
+      "heavy_atoms": 19,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 5.593427907210202,
+          "top9_best_rmsd_A": 1.2670247584088694,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 5.6010404687550315,
+          "top9_best_rmsd_A": 1.143962167436632,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7P1M_4IU",
+      "pdb": "7p1m",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "39.212833",
+        "-7.826958",
+        "-27.673167"
+      ],
+      "heavy_atoms": 24,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 7.6056110424585,
+          "top9_best_rmsd_A": 6.460077541685033,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.49632562941748914,
+          "top9_best_rmsd_A": 0.49632562941748914,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7PJQ_OWH",
+      "pdb": "7pjq",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "11.142500",
+        "25.889600",
+        "-6.263600"
+      ],
+      "heavy_atoms": 10,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 4.310049145659479,
+          "top9_best_rmsd_A": 2.382388892267591,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 4.272694654313599,
+          "top9_best_rmsd_A": 3.2578150991116734,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7PL1_SFG",
+      "pdb": "7pl1",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "44.267630",
+        "-16.814148",
+        "-7.554407"
+      ],
+      "heavy_atoms": 27,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 8.583795994952522,
+          "top9_best_rmsd_A": 2.4937310115864837,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 7.696673821540392,
+          "top9_best_rmsd_A": 1.6748072318042169,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7POM_7VZ",
+      "pdb": "7pom",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-42.268636",
+        "20.374591",
+        "-61.409364"
+      ],
+      "heavy_atoms": 22,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.9204501039647386,
+          "top9_best_rmsd_A": 1.3208374616128962,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.5489234438796509,
+          "top9_best_rmsd_A": 1.0788453187636229,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7PRM_81I",
+      "pdb": "7prm",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "124.361969",
+        "20.652531",
+        "-7.531156"
+      ],
+      "heavy_atoms": 32,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 10.22997338857426,
+          "top9_best_rmsd_A": 3.7817560382050037,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 10.179857976170398,
+          "top9_best_rmsd_A": 2.586405274398717,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7PUV_84Z",
+      "pdb": "7puv",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "25.749208",
+        "6.486708",
+        "10.732708"
+      ],
+      "heavy_atoms": 24,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.3402726492690262,
+          "top9_best_rmsd_A": 1.5154230728028837,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 2.706693359140756,
+          "top9_best_rmsd_A": 1.7053556512010428,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7Q25_8J9",
+      "pdb": "7q25",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-51.816152",
+        "95.266000",
+        "24.213606"
+      ],
+      "heavy_atoms": 33,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 9.717342832541801,
+          "top9_best_rmsd_A": 2.720401569343183,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 9.485587262118923,
+          "top9_best_rmsd_A": 1.6659879184872433,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7Q27_8KC",
+      "pdb": "7q27",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-13.281514",
+        "-7.791686",
+        "21.754371"
+      ],
+      "heavy_atoms": 35,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 8.66783690808398,
+          "top9_best_rmsd_A": 2.0367116764880735,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 2.4932342626166744,
+          "top9_best_rmsd_A": 1.9859237364870928,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7QFM_AY3",
+      "pdb": "7qfm",
+      "reason": "Human PIM1 kinase with the synthetic Pimtide peptide",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "D": [
+          32630
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-119.262250",
+        "203.361700",
+        "-0.569200"
+      ],
+      "heavy_atoms": 20,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 3.614904737126555,
+          "top9_best_rmsd_A": 0.6883358021343924,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 3.5947487756448306,
+          "top9_best_rmsd_A": 0.5608816804817224,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7QGP_DJ8",
+      "pdb": "7qgp",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-26.648600",
+        "4.088457",
+        "11.829657"
+      ],
+      "heavy_atoms": 35,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.7748499141308406,
+          "top9_best_rmsd_A": 0.7748499141308406,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.6151307670499243,
+          "top9_best_rmsd_A": 0.6151307670499243,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7QHG_T3B",
+      "pdb": "7qhg",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "45.736405",
+        "-10.347381",
+        "109.977905"
+      ],
+      "heavy_atoms": 42,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.9675197176963204,
+          "top9_best_rmsd_A": 1.9675197176963204,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.6682657212406742,
+          "top9_best_rmsd_A": 1.442285433410658,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7QHL_D5P",
+      "pdb": "7qhl",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "23.865867",
+        "-14.805133",
+        "37.988267"
+      ],
+      "heavy_atoms": 30,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 3.4722368162804416,
+          "top9_best_rmsd_A": 1.5899055908030095,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 8.569856592110122,
+          "top9_best_rmsd_A": 1.098933486006621,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7QPP_VDX",
+      "pdb": "7qpp",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "11.374167",
+        "22.414167",
+        "34.232933"
+      ],
+      "heavy_atoms": 30,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.2095976614836297,
+          "top9_best_rmsd_A": 1.2095976614836297,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.8233129570464124,
+          "top9_best_rmsd_A": 1.3524983307445027,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7R59_I5F",
+      "pdb": "7r59",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "1.632615",
+        "4.246846",
+        "10.666538"
+      ],
+      "heavy_atoms": 13,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.1058122527533536,
+          "top9_best_rmsd_A": 0.4494373131611775,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 2.0986806164826506,
+          "top9_best_rmsd_A": 0.45770720318360036,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7R7R_AWJ",
+      "pdb": "7r7r",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "31.096788",
+        "47.125212",
+        "8.120667"
+      ],
+      "heavy_atoms": 33,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 5.387677714034409,
+          "top9_best_rmsd_A": 3.170846055674712,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.9858100991139981,
+          "top9_best_rmsd_A": 0.9858100991139981,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7R9N_F97",
+      "pdb": "7r9n",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-38.940226",
+        "-113.871903",
+        "222.939581"
+      ],
+      "heavy_atoms": 31,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.5987356467110245,
+          "top9_best_rmsd_A": 1.5987356467110245,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.5356489628482077,
+          "top9_best_rmsd_A": 1.1802386280037855,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7RH3_59O",
+      "pdb": "7rh3",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "17.405735",
+        "-9.663059",
+        "0.253941"
+      ],
+      "heavy_atoms": 34,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 5.341043169093248,
+          "top9_best_rmsd_A": 5.069524806133214,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 5.494398578927237,
+          "top9_best_rmsd_A": 5.308042773692855,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7ROU_66I",
+      "pdb": "7rou",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "62.241718",
+        "17.753872",
+        "44.640179"
+      ],
+      "heavy_atoms": 39,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 11.122420831492596,
+          "top9_best_rmsd_A": 4.432850728397745,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 9.094290859894407,
+          "top9_best_rmsd_A": 5.708914593030168,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7RSV_7IQ",
+      "pdb": "7rsv",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "0.764450",
+        "-38.561150",
+        "-0.126450"
+      ],
+      "heavy_atoms": 20,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 6.436990094446317,
+          "top9_best_rmsd_A": 0.6160474717909324,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.6396029858435622,
+          "top9_best_rmsd_A": 0.6396029858435622,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7SCW_GSP",
+      "pdb": "7scw",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "28.941906",
+        "22.258250",
+        "-5.183156"
+      ],
+      "heavy_atoms": 32,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 5.419006055916758,
+          "top9_best_rmsd_A": 1.7257551032084482,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.9072935267872244,
+          "top9_best_rmsd_A": 0.9072935267872244,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7SFO_98L",
+      "pdb": "7sfo",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "3.212040",
+        "4.021520",
+        "-6.077200"
+      ],
+      "heavy_atoms": 25,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 4.524797605993002,
+          "top9_best_rmsd_A": 1.5560003142673202,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.9912459720977432,
+          "top9_best_rmsd_A": 0.9194316531423096,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7SIU_9ID",
+      "pdb": "7siu",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-30.453839",
+        "3.919710",
+        "-20.946355"
+      ],
+      "heavy_atoms": 31,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.0316089333125817,
+          "top9_best_rmsd_A": 1.0316089333125817,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.7121668167211312,
+          "top9_best_rmsd_A": 0.6986812471802073,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7SZA_DUI",
+      "pdb": "7sza",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-56.498950",
+        "-14.937500",
+        "24.341900"
+      ],
+      "heavy_atoms": 20,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.5023282320670885,
+          "top9_best_rmsd_A": 0.7545625835542072,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.7886198964564832,
+          "top9_best_rmsd_A": 0.7718369235142871,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7T1D_E7K",
+      "pdb": "7t1d",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "23.825794",
+        "-8.017441",
+        "20.990265"
+      ],
+      "heavy_atoms": 34,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.1801587926556127,
+          "top9_best_rmsd_A": 1.1801587926556127,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.1773098633799703,
+          "top9_best_rmsd_A": 1.1773098633799703,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7THI_PGA",
+      "pdb": "7thi",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "37.848111",
+        "35.761667",
+        "114.861111"
+      ],
+      "heavy_atoms": 9,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 6.1240631477620955,
+          "top9_best_rmsd_A": 0.8786068517829803,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 6.164325475670473,
+          "top9_best_rmsd_A": 0.8828426234486986,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7TS6_KMI",
+      "pdb": "7ts6",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-14.418471",
+        "-1.031471",
+        "-4.038471"
+      ],
+      "heavy_atoms": 17,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 8.579386093798938,
+          "top9_best_rmsd_A": 4.748339979031681,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 9.525889231426731,
+          "top9_best_rmsd_A": 6.855834430829057,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7TUO_KL9",
+      "pdb": "7tuo",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-0.487667",
+        "24.022833",
+        "-11.154567"
+      ],
+      "heavy_atoms": 30,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.1575502724863975,
+          "top9_best_rmsd_A": 1.1575502724863975,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.21939786356491,
+          "top9_best_rmsd_A": 1.21939786356491,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7TYP_KUR",
+      "pdb": "7typ",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-33.626162",
+        "8.911189",
+        "21.193027"
+      ],
+      "heavy_atoms": 37,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.802089273692756,
+          "top9_best_rmsd_A": 0.802089273692756,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.729695395538625,
+          "top9_best_rmsd_A": 0.729695395538625,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7U3J_L6U",
+      "pdb": "7u3j",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "13.364158",
+        "6.370921",
+        "-6.012289"
+      ],
+      "heavy_atoms": 38,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 7.537882535950628,
+          "top9_best_rmsd_A": 2.3032843948770654,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 2.16050968377469,
+          "top9_best_rmsd_A": 1.859546379319996,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7UAS_MBU",
+      "pdb": "7uas",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "5.299700",
+        "-32.533325",
+        "26.597125"
+      ],
+      "heavy_atoms": 40,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.8463975358837004,
+          "top9_best_rmsd_A": 0.8463975358837004,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.2837959480579455,
+          "top9_best_rmsd_A": 1.2837959480579455,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7UJ4_OQ4",
+      "pdb": "7uj4",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-20.319227",
+        "-2.218841",
+        "23.791932"
+      ],
+      "heavy_atoms": 44,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 4.30132592699359,
+          "top9_best_rmsd_A": 4.30132592699359,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 4.206524190874112,
+          "top9_best_rmsd_A": 2.731749050392108,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7UJF_R3V",
+      "pdb": "7ujf",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-2.155406",
+        "-15.182063",
+        "-62.515875"
+      ],
+      "heavy_atoms": 32,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 4.371583458828162,
+          "top9_best_rmsd_A": 2.2263910744885993,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 4.131851944043978,
+          "top9_best_rmsd_A": 2.3729236820060184,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7UQ3_O2U",
+      "pdb": "7uq3",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "8.646500",
+        "141.967417",
+        "100.494083"
+      ],
+      "heavy_atoms": 12,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.3452222094434205,
+          "top9_best_rmsd_A": 0.5921641804995175,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.5464741042965043,
+          "top9_best_rmsd_A": 0.5464741042965043,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7USH_82V",
+      "pdb": "7ush",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "18.426000",
+        "-5.210500",
+        "8.329962"
+      ],
+      "heavy_atoms": 26,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 7.839766105027526,
+          "top9_best_rmsd_A": 4.404841974507669,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 7.437267895822415,
+          "top9_best_rmsd_A": 4.859503881214466,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7V14_ORU",
+      "pdb": "7v14",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "32.309057",
+        "5.204943",
+        "-4.403371"
+      ],
+      "heavy_atoms": 35,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.6138042879516217,
+          "top9_best_rmsd_A": 1.8888318732562128,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 8.701974480459675,
+          "top9_best_rmsd_A": 1.245261249009907,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7V3S_5I9",
+      "pdb": "7v3s",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-10.032737",
+        "-16.780579",
+        "28.967974"
+      ],
+      "heavy_atoms": 38,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.4380507994650624,
+          "top9_best_rmsd_A": 1.0749628371789366,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.0235550409441132,
+          "top9_best_rmsd_A": 1.0229840192711765,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7VBU_6I4",
+      "pdb": "7vbu",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "33.756353",
+        "36.917412",
+        "61.941941"
+      ],
+      "heavy_atoms": 17,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.377639360730992,
+          "top9_best_rmsd_A": 1.2014622678954472,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.3187738668038225,
+          "top9_best_rmsd_A": 1.3187738668038225,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7VWF_K55",
+      "pdb": "7vwf",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "15.468758",
+        "2.622030",
+        "37.806727"
+      ],
+      "heavy_atoms": 33,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.6403786988855888,
+          "top9_best_rmsd_A": 1.2579071653610472,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.336804899524961,
+          "top9_best_rmsd_A": 0.9401185192852177,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7WL4_JFU",
+      "pdb": "7wl4",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "4.345029",
+        "11.129235",
+        "32.356294"
+      ],
+      "heavy_atoms": 34,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.9743439521333436,
+          "top9_best_rmsd_A": 0.9743439521333436,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 6.607694301743545,
+          "top9_best_rmsd_A": 4.51199801072912,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7WPW_F15",
+      "pdb": "7wpw",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "6.814294",
+        "-20.656000",
+        "-2.696235"
+      ],
+      "heavy_atoms": 17,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 5.795267072361721,
+          "top9_best_rmsd_A": 1.5478160585730045,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 3.9943319420811045,
+          "top9_best_rmsd_A": 1.9303512432593564,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7WQQ_5Z6",
+      "pdb": "7wqq",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "C": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "29.086074",
+        "-6.035111",
+        "9.438481"
+      ],
+      "heavy_atoms": 27,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.5722945204596566,
+          "top9_best_rmsd_A": 0.5126184975925799,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.9670696977831383,
+          "top9_best_rmsd_A": 0.6050216577084632,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7XFA_D9J",
+      "pdb": "7xfa",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-18.287049",
+        "-8.819976",
+        "1.387122"
+      ],
+      "heavy_atoms": 41,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 6.190170659769661,
+          "top9_best_rmsd_A": 3.859204983621595,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 5.697343994353861,
+          "top9_best_rmsd_A": 2.2274832101965027,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7XI7_4RI",
+      "pdb": "7xi7",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-2.823450",
+        "-16.568600",
+        "0.713800"
+      ],
+      "heavy_atoms": 20,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.5130307607548303,
+          "top9_best_rmsd_A": 1.4027956025380177,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 4.11205691351664,
+          "top9_best_rmsd_A": 1.0281130010849975,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7Z2O_IAJ",
+      "pdb": "7z2o",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-7.691786",
+        "15.225429",
+        "11.229643"
+      ],
+      "heavy_atoms": 14,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.5944995551672543,
+          "top9_best_rmsd_A": 1.2218814125882147,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 3.156013315538631,
+          "top9_best_rmsd_A": 1.0839276409033425,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7Z7F_IF3",
+      "pdb": "7z7f",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "16.355857",
+        "28.164714",
+        "4.067571"
+      ],
+      "heavy_atoms": 14,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 3.569501306105058,
+          "top9_best_rmsd_A": 0.9930718554062437,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.6699270450685549,
+          "top9_best_rmsd_A": 0.6699270450685549,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7ZHP_IQY",
+      "pdb": "7zhp",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "69.363111",
+        "38.168074",
+        "1.342667"
+      ],
+      "heavy_atoms": 27,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.7397185020142613,
+          "top9_best_rmsd_A": 0.7397185020142613,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.8164503917705118,
+          "top9_best_rmsd_A": 0.8164503917705118,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7ZL5_IWE",
+      "pdb": "7zl5",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL label chain IDs",
+      "center_A": [
+        "-17.961391",
+        "35.939609",
+        "43.786696"
+      ],
+      "heavy_atoms": 23,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 3.384851795291332,
+          "top9_best_rmsd_A": 1.2219846403716983,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 6.1495219890230715,
+          "top9_best_rmsd_A": 1.9502751307577542,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7ZTL_BCN",
+      "pdb": "7ztl",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-37.102909",
+        "26.471000",
+        "5.401909"
+      ],
+      "heavy_atoms": 11,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 3.724615320344566,
+          "top9_best_rmsd_A": 2.2956873690386583,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 3.8152371403718446,
+          "top9_best_rmsd_A": 1.237517351944463,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7ZU2_DHT",
+      "pdb": "7zu2",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-27.275619",
+        "2.137286",
+        "-4.782524"
+      ],
+      "heavy_atoms": 21,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.8561522275078576,
+          "top9_best_rmsd_A": 0.8561522275078576,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.8596987955369126,
+          "top9_best_rmsd_A": 0.8596987955369126,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "7ZZW_KKW",
+      "pdb": "7zzw",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "23.168621",
+        "-18.512931",
+        "0.455966"
+      ],
+      "heavy_atoms": 29,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.6206273290161284,
+          "top9_best_rmsd_A": 2.6206273290161284,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 9.690069784311545,
+          "top9_best_rmsd_A": 2.2816406301546297,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8A2D_KXY",
+      "pdb": "8a2d",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-2.671510",
+        "-10.604776",
+        "21.108347"
+      ],
+      "heavy_atoms": 49,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 13.057603802062332,
+          "top9_best_rmsd_A": 4.299683383193964,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 2.4650336045231858,
+          "top9_best_rmsd_A": 1.5849939350299207,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8AAU_LH0",
+      "pdb": "8aau",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "L": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-13.944296",
+        "43.309593",
+        "-13.775741"
+      ],
+      "heavy_atoms": 27,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.1448160364911935,
+          "top9_best_rmsd_A": 1.1071815833541117,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.0835584702813772,
+          "top9_best_rmsd_A": 1.0835584702813772,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8AEM_LVF",
+      "pdb": "8aem",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-107.936538",
+        "-176.661000",
+        "311.558308"
+      ],
+      "heavy_atoms": 13,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 4.495374359443102,
+          "top9_best_rmsd_A": 1.2756256703160358,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 3.331047382754237,
+          "top9_best_rmsd_A": 1.1203837443552007,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8AQL_PLG",
+      "pdb": "8aql",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "2.586700",
+        "52.899650",
+        "8.301250"
+      ],
+      "heavy_atoms": 20,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 4.33366191788192,
+          "top9_best_rmsd_A": 0.8637699305949476,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 4.282687528643667,
+          "top9_best_rmsd_A": 0.8016265296258605,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8BOM_QU6",
+      "pdb": "8bom",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-83.032371",
+        "-19.057029",
+        "87.192200"
+      ],
+      "heavy_atoms": 35,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 3.966617845217763,
+          "top9_best_rmsd_A": 1.437678638043186,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.8437921147151355,
+          "top9_best_rmsd_A": 0.9286237803484095,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8BTI_RFO",
+      "pdb": "8bti",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "26.698533",
+        "66.952200",
+        "72.222467"
+      ],
+      "heavy_atoms": 15,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 3.216569352379436,
+          "top9_best_rmsd_A": 1.2667075229375797,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 3.184827658445587,
+          "top9_best_rmsd_A": 1.2966412808997438,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8CNH_V6U",
+      "pdb": "8cnh",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-29.022760",
+        "1.902120",
+        "1.060280"
+      ],
+      "heavy_atoms": 25,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.5273985089095341,
+          "top9_best_rmsd_A": 0.5273985089095341,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.5071973048035646,
+          "top9_best_rmsd_A": 0.5071973048035646,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8D19_GSH",
+      "pdb": "8d19",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "24.480000",
+        "30.593150",
+        "31.032800"
+      ],
+      "heavy_atoms": 20,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 7.39787507176892,
+          "top9_best_rmsd_A": 2.1953122025124348,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 4.455341785261822,
+          "top9_best_rmsd_A": 1.4898686413573512,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8DHG_T78",
+      "pdb": "8dhg",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "26.946429",
+        "-23.223857",
+        "22.936571"
+      ],
+      "heavy_atoms": 35,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.6102574386014894,
+          "top9_best_rmsd_A": 1.3643280979504686,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.846973002436998,
+          "top9_best_rmsd_A": 0.846973002436998,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8DSC_NCA",
+      "pdb": "8dsc",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "14.937889",
+        "9.380889",
+        "6.124556"
+      ],
+      "heavy_atoms": 9,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 3.4981817701009574,
+          "top9_best_rmsd_A": 0.3277583035646168,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 3.722376342398018,
+          "top9_best_rmsd_A": 0.3967318433848681,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8EAB_VN2",
+      "pdb": "8eab",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "6.515592",
+        "-17.181571",
+        "19.774939"
+      ],
+      "heavy_atoms": 49,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 4.260164112964166,
+          "top9_best_rmsd_A": 3.9132038265808937,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 2.0123409421236103,
+          "top9_best_rmsd_A": 0.6297710311157965,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8EX2_Q2Q",
+      "pdb": "8ex2",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "19.749962",
+        "13.164385",
+        "22.388654"
+      ],
+      "heavy_atoms": 26,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.8529891159464327,
+          "top9_best_rmsd_A": 0.8529891159464327,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.8123688322525577,
+          "top9_best_rmsd_A": 0.7921937649046764,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8EXL_799",
+      "pdb": "8exl",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-17.452088",
+        "14.071706",
+        "29.666971"
+      ],
+      "heavy_atoms": 34,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.1015500473263597,
+          "top9_best_rmsd_A": 1.1015500473263597,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.9950574715295508,
+          "top9_best_rmsd_A": 1.0597144218525825,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8F8E_XJI",
+      "pdb": "8f8e",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-22.262276",
+        "-20.392103",
+        "0.247034"
+      ],
+      "heavy_atoms": 29,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.583709088468129,
+          "top9_best_rmsd_A": 1.583709088468129,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.2121559827644812,
+          "top9_best_rmsd_A": 1.2121559827644812,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8FAV_4Y5",
+      "pdb": "8fav",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "0.552394",
+        "11.381606",
+        "-7.236818"
+      ],
+      "heavy_atoms": 33,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 1.2470433393844138,
+          "top9_best_rmsd_A": 1.2470433393844138,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 0.5184458336453699,
+          "top9_best_rmsd_A": 0.5184458336453699,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8FLV_ZB9",
+      "pdb": "8flv",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-14.056966",
+        "6.764586",
+        "-14.701448"
+      ],
+      "heavy_atoms": 29,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.290195209116915,
+          "top9_best_rmsd_A": 2.290195209116915,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 2.2358972796558465,
+          "top9_best_rmsd_A": 2.082554447191535,
+          "modes": 9
+        }
+      }
+    },
+    {
+      "key": "8FO5_Y4U",
+      "pdb": "8fo5",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ],
+        "C": [
+          9606
+        ],
+        "D": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "23.114882",
+        "-4.087118",
+        "-23.329353"
+      ],
+      "heavy_atoms": 17,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 5.393438871607307,
+          "top9_best_rmsd_A": 1.620589606938674,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 5.394570133667633,
+          "top9_best_rmsd_A": 1.4062863330731172,
+          "modes": 9
+        }
+      }
+    }
+  ]
+}

@@ -86,9 +86,19 @@ def dock(args):
                        "--center", *map(str, center), "--size", *map(str, args.size),
                        "--seed", str(args.seed), "--threads", str(args.threads), "--modes", str(args.modes)]
             for flag, value in (("--chain", args.chain), ("--grid-cache", args.grid_cache),
-                                ("--starts", args.starts), ("--score-weights", args.score_weights)):
+                                ("--score-weights", args.score_weights)):
                 if value is not None:
                     command.extend((flag, str(value)))
+            if args.preset:
+                command.append("--" + args.preset)
+            else:
+                command.extend(("--starts", str(args.starts), "--box-restart", str(args.box_restart)))
+            if args.relax_box:
+                command.append("--relax-box")
+            if args.diverse_conformers:
+                command.append("--diverse-conformers")
+            if args.staged:
+                command.append("--staged")
             if not args.scores_only:
                 command.extend(("--out-dir", str(out / "poses")))
             with (out / "native.tsv").open("w") as stdout, (out / "native.log").open("w") as stderr:
@@ -119,6 +129,12 @@ def dock(args):
             writer.writerows(rows)
         report = dict(receptor=str(source), native=binary, label_chain=args.chain, center=center, size=args.size,
                       threads=args.threads, seed=args.seed, requested=len(rows),
+                      search_preset=args.preset, modes=args.modes, staged=args.staged,
+                      starts=args.starts, box_restart=args.box_restart,
+                      basin_restart={"thorough": 128, "iterative": 1536}.get(args.preset, 0),
+                      relax_box=args.relax_box or bool(args.preset),
+                      diverse_conformers=args.diverse_conformers or bool(args.preset),
+                      score_weights=str(args.score_weights) if args.score_weights else None,
                       docked=sum(row["status"] == "docked" for row in rows), native_exit=rc)
         (out / "run.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(f"Docked {report['docked']}/{report['requested']} ligands. Results: {out / 'scores.tsv'}")
@@ -146,7 +162,20 @@ def main():
     parser.add_argument("--native", type=Path, help="Path to the fixed-dock executable")
     parser.add_argument("--grid-cache", type=Path)
     parser.add_argument("--score-weights", type=Path)
-    parser.add_argument("--starts", type=int)
+    presets = parser.add_mutually_exclusive_group()
+    presets.add_argument("--thorough", dest="preset", action="store_const", const="thorough",
+                         help="Expand conformer sampling and refinement to up to 1,152 starts per ligand")
+    presets.add_argument("--iterative", dest="preset", action="store_const", const="iterative",
+                         help="Run independent basin walks with up to 2,560 refinements per ligand")
+    parser.add_argument("--starts", type=int, help="Primary search budget (default 96)")
+    parser.add_argument("--box-restart", type=int,
+                        help="Additional refinements from rotations at the pocket center")
+    parser.add_argument("--relax-box", action="store_true",
+                        help="Let box restart placements move up to 3 angstroms before selection")
+    parser.add_argument("--diverse-conformers", action="store_true",
+                        help="Include more varied ligand shapes alongside low-strain conformers")
+    parser.add_argument("--staged", action="store_true",
+                        help="Probe more primary placements briefly and refine promising ones")
     parser.add_argument("--modes", type=int, default=9)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--seed", type=int, default=1)
@@ -159,8 +188,19 @@ def main():
         parser.error("Supply --receptor or --site-manifest.")
     if args.site_residues and args.chain is None:
         parser.error("--site-residues requires --chain.")
-    if min(args.threads, args.modes, args.pocket_rank, args.starts if args.starts is not None else 1) < 1 or args.seed < 0:
+    if args.preset:
+        if args.starts is not None or args.box_restart is not None or args.staged:
+            parser.error("The preset sets the search budget. Omit --starts, --box-restart and --staged.")
+        args.starts, args.box_restart = 768, 256
+    else:
+        args.starts = 96 if args.starts is None else args.starts
+        args.box_restart = 0 if args.box_restart is None else args.box_restart
+    if min(args.threads, args.modes, args.pocket_rank, args.starts) < 1 or args.seed < 0:
         parser.error("Use positive thread, mode, pocket rank, and start counts and a nonnegative seed.")
+    if args.relax_box and not args.box_restart:
+        parser.error("--relax-box requires a positive --box-restart.")
+    if args.box_restart < 0 or args.starts + args.box_restart > 100000:
+        parser.error("Use nonnegative --box-restart and at most 100000 total starts.")
     try:
         return dock(args)
     except (OSError, RuntimeError, ValueError, KeyError, IndexError, AttributeError) as error:

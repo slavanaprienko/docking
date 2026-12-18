@@ -1,0 +1,8 @@
+{
+  "cohort": "All 645 PKIS2 sample IDs with five measured single-dose displacement values. Join available native energy rows on the exact kinase and sample ID. No extra filtering.",
+  "scores": "Historical receptor, full 48-start native score only. No fitting.",
+  "primary": "For each unordered receptor pair, cross every A with >80% displacement on X and <20% on Y against every B satisfying the reverse. Count energy ties as 0.5.",
+  "comparison": "Compare E(A,X)-E(A,Y) < E(B,X)-E(B,Y) with both E(A,X) < E(B,X) and E(B,Y) < E(A,Y) on identical crosses. Require all four energies.",
+  "aggregation": "Report directional compounds with and without valid scores, cross counts, accuracies and unweighted mean over evaluable kinase pairs. Crosses reuse compounds and are descriptive, with no independent-cross inference.",
+  "sensitivity": "Use <50% as the low cutoff if any primary receptor pair has fewer than five score-complete compounds in either direction."
+}

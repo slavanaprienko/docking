@@ -1,0 +1,5027 @@
+{
+  "method": "PoseBench Astex IDs, first RCSB model, complete highest-occupancy ligand, deposited heavy-atom centroid, all asymmetric-unit protein chains and metals, CCD ideal input, symmetry-aware heavy-atom RMSD without alignment, success strictly below 2 \u00c5",
+  "seeds": [
+    1
+  ],
+  "box_A": [
+    20,
+    20,
+    20
+  ],
+  "threads": 4,
+  "modes": 9,
+  "fixed_dock": {
+    "version": "fixed-dock 0.4.0",
+    "sha256": "58e15ef0c0af559ea85bbd8d94df7bd6f49f03aaeffed60f4703970e491a1bcb"
+  },
+  "weights": {
+    "file": "benchmarks/weights/casf-two-range.fdweights",
+    "sha256": "7e92920c03e6b51d44064bf89316ce019f70b711dcc36f7518706ee1398eda2a"
+  },
+  "fixed_flags": {
+    "default": [],
+    "thorough": [
+      "--thorough",
+      "--score-weights",
+      "benchmarks/weights/casf-two-range.fdweights"
+    ],
+    "iterative": [
+      "--iterative",
+      "--score-weights",
+      "benchmarks/weights/casf-two-range.fdweights"
+    ]
+  },
+  "vina": {
+    "version": "AutoDock Vina v1.2.7",
+    "sha256": "823c2bbacf26d72183861322345f0a89736aca66c8e81054c66f93af5ad623f1",
+    "exhaustiveness": 8,
+    "source": "astex-vina-repaired/results.json",
+    "original_source": "astex-vina/results.json",
+    "historical_comparison": "benchmarks/results/runtime/astex-vina.json"
+  },
+  "groups": {
+    "all_eligible": {
+      "eligible": 63,
+      "totals": {
+        "default": {
+          "attempted": 63,
+          "status_counts": {
+            "ok": 61,
+            "preparation_failed": 2
+          },
+          "top1_A": 29,
+          "top9_best_A": 48
+        },
+        "thorough": {
+          "attempted": 63,
+          "status_counts": {
+            "ok": 61,
+            "preparation_failed": 2
+          },
+          "top1_A": 31,
+          "top9_best_A": 46
+        },
+        "iterative": {
+          "attempted": 63,
+          "status_counts": {
+            "ok": 61,
+            "preparation_failed": 2
+          },
+          "top1_A": 30,
+          "top9_best_A": 45
+        },
+        "vina_repaired": {
+          "attempted": 63,
+          "status_counts": {
+            "ok": 60,
+            "preparation_failed": 3
+          },
+          "top1_A": 32,
+          "top9_best_A": 46
+        },
+        "vina_original": {
+          "attempted": 63,
+          "status_counts": {
+            "ok": 57,
+            "preparation_failed": 6
+          },
+          "top1_A": 31,
+          "top9_best_A": 44
+        }
+      },
+      "paired": {
+        "default_vs_vina_repaired": {
+          "paired_count": 60,
+          "paired_ids": [
+            "1G9V",
+            "1GKC",
+            "1GM8",
+            "1GPK",
+            "1HNN",
+            "1HVY",
+            "1HWI",
+            "1HWW",
+            "1IG3",
+            "1JD0",
+            "1KE5",
+            "1LPZ",
+            "1LRH",
+            "1M2Z",
+            "1MMV",
+            "1MZC",
+            "1N1M",
+            "1N46",
+            "1NAV",
+            "1OF6",
+            "1OPK",
+            "1OQ5",
+            "1OWE",
+            "1P62",
+            "1PMN",
+            "1Q41",
+            "1Q4G",
+            "1R1H",
+            "1R55",
+            "1R58",
+            "1R9O",
+            "1S3V",
+            "1SG0",
+            "1SJ0",
+            "1SQN",
+            "1T40",
+            "1T46",
+            "1T9B",
+            "1TOW",
+            "1TT1",
+            "1TZ8",
+            "1U1C",
+            "1U4D",
+            "1UML",
+            "1UNL",
+            "1UOU",
+            "1V48",
+            "1V4S",
+            "1X8X",
+            "1XM6",
+            "1XOQ",
+            "1XOZ",
+            "1Y6B",
+            "1YGC",
+            "1YV3",
+            "1YWR",
+            "1Z95",
+            "2BM2",
+            "2BR1",
+            "2BSM"
+          ],
+          "top1_A": {
+            "default": 28,
+            "vina_repaired": 32,
+            "left_only": [
+              "1N1M",
+              "1Q41",
+              "1T46",
+              "1T9B",
+              "1TT1",
+              "1V4S",
+              "1XOZ"
+            ],
+            "right_only": [
+              "1GKC",
+              "1HWI",
+              "1JD0",
+              "1OWE",
+              "1TOW",
+              "1TZ8",
+              "1UML",
+              "1X8X",
+              "1Y6B",
+              "1YGC",
+              "2BM2"
+            ]
+          },
+          "top9_best_A": {
+            "default": 47,
+            "vina_repaired": 46,
+            "left_only": [
+              "1GM8",
+              "1MMV",
+              "1OQ5",
+              "1R58",
+              "1SJ0",
+              "1T46",
+              "1T9B",
+              "1V4S"
+            ],
+            "right_only": [
+              "1PMN",
+              "1R55",
+              "1R9O",
+              "1Y6B",
+              "1YGC",
+              "1YWR",
+              "2BM2"
+            ]
+          }
+        },
+        "thorough_vs_vina_repaired": {
+          "paired_count": 60,
+          "paired_ids": [
+            "1G9V",
+            "1GKC",
+            "1GM8",
+            "1GPK",
+            "1HNN",
+            "1HVY",
+            "1HWI",
+            "1HWW",
+            "1IG3",
+            "1JD0",
+            "1KE5",
+            "1LPZ",
+            "1LRH",
+            "1M2Z",
+            "1MMV",
+            "1MZC",
+            "1N1M",
+            "1N46",
+            "1NAV",
+            "1OF6",
+            "1OPK",
+            "1OQ5",
+            "1OWE",
+            "1P62",
+            "1PMN",
+            "1Q41",
+            "1Q4G",
+            "1R1H",
+            "1R55",
+            "1R58",
+            "1R9O",
+            "1S3V",
+            "1SG0",
+            "1SJ0",
+            "1SQN",
+            "1T40",
+            "1T46",
+            "1T9B",
+            "1TOW",
+            "1TT1",
+            "1TZ8",
+            "1U1C",
+            "1U4D",
+            "1UML",
+            "1UNL",
+            "1UOU",
+            "1V48",
+            "1V4S",
+            "1X8X",
+            "1XM6",
+            "1XOQ",
+            "1XOZ",
+            "1Y6B",
+            "1YGC",
+            "1YV3",
+            "1YWR",
+            "1Z95",
+            "2BM2",
+            "2BR1",
+            "2BSM"
+          ],
+          "top1_A": {
+            "thorough": 30,
+            "vina_repaired": 32,
+            "left_only": [
+              "1IG3",
+              "1N1M",
+              "1PMN",
+              "1Q41",
+              "1R1H",
+              "1T46",
+              "1TT1",
+              "1V4S",
+              "1XOZ"
+            ],
+            "right_only": [
+              "1GKC",
+              "1JD0",
+              "1OWE",
+              "1P62",
+              "1TOW",
+              "1UML",
+              "1UNL",
+              "1X8X",
+              "1Y6B",
+              "1YGC",
+              "2BM2"
+            ]
+          },
+          "top9_best_A": {
+            "thorough": 45,
+            "vina_repaired": 46,
+            "left_only": [
+              "1R58",
+              "1SJ0",
+              "1T46",
+              "1T9B",
+              "1V4S"
+            ],
+            "right_only": [
+              "1JD0",
+              "1R9O",
+              "1TOW",
+              "1UML",
+              "1UOU",
+              "1YGC"
+            ]
+          }
+        },
+        "iterative_vs_vina_repaired": {
+          "paired_count": 60,
+          "paired_ids": [
+            "1G9V",
+            "1GKC",
+            "1GM8",
+            "1GPK",
+            "1HNN",
+            "1HVY",
+            "1HWI",
+            "1HWW",
+            "1IG3",
+            "1JD0",
+            "1KE5",
+            "1LPZ",
+            "1LRH",
+            "1M2Z",
+            "1MMV",
+            "1MZC",
+            "1N1M",
+            "1N46",
+            "1NAV",
+            "1OF6",
+            "1OPK",
+            "1OQ5",
+            "1OWE",
+            "1P62",
+            "1PMN",
+            "1Q41",
+            "1Q4G",
+            "1R1H",
+            "1R55",
+            "1R58",
+            "1R9O",
+            "1S3V",
+            "1SG0",
+            "1SJ0",
+            "1SQN",
+            "1T40",
+            "1T46",
+            "1T9B",
+            "1TOW",
+            "1TT1",
+            "1TZ8",
+            "1U1C",
+            "1U4D",
+            "1UML",
+            "1UNL",
+            "1UOU",
+            "1V48",
+            "1V4S",
+            "1X8X",
+            "1XM6",
+            "1XOQ",
+            "1XOZ",
+            "1Y6B",
+            "1YGC",
+            "1YV3",
+            "1YWR",
+            "1Z95",
+            "2BM2",
+            "2BR1",
+            "2BSM"
+          ],
+          "top1_A": {
+            "iterative": 30,
+            "vina_repaired": 32,
+            "left_only": [
+              "1IG3",
+              "1N1M",
+              "1PMN",
+              "1Q41",
+              "1T46",
+              "1TT1",
+              "1V4S",
+              "1XOZ"
+            ],
+            "right_only": [
+              "1HWI",
+              "1JD0",
+              "1OWE",
+              "1P62",
+              "1TOW",
+              "1TZ8",
+              "1UML",
+              "1UNL",
+              "1X8X",
+              "1YGC"
+            ]
+          },
+          "top9_best_A": {
+            "iterative": 44,
+            "vina_repaired": 46,
+            "left_only": [
+              "1R58",
+              "1SJ0",
+              "1T46",
+              "1T9B",
+              "1V4S"
+            ],
+            "right_only": [
+              "1R9O",
+              "1S3V",
+              "1TOW",
+              "1UML",
+              "1UOU",
+              "1YGC",
+              "2BR1"
+            ]
+          }
+        },
+        "thorough_vs_default": {
+          "paired_count": 61,
+          "paired_ids": [
+            "1G9V",
+            "1GKC",
+            "1GM8",
+            "1GPK",
+            "1HNN",
+            "1HVY",
+            "1HWI",
+            "1HWW",
+            "1IG3",
+            "1JD0",
+            "1KE5",
+            "1LPZ",
+            "1LRH",
+            "1M2Z",
+            "1MMV",
+            "1MZC",
+            "1N1M",
+            "1N46",
+            "1NAV",
+            "1OF6",
+            "1OPK",
+            "1OQ5",
+            "1OWE",
+            "1OYT",
+            "1P62",
+            "1PMN",
+            "1Q41",
+            "1Q4G",
+            "1R1H",
+            "1R55",
+            "1R58",
+            "1R9O",
+            "1S3V",
+            "1SG0",
+            "1SJ0",
+            "1SQN",
+            "1T40",
+            "1T46",
+            "1T9B",
+            "1TOW",
+            "1TT1",
+            "1TZ8",
+            "1U1C",
+            "1U4D",
+            "1UML",
+            "1UNL",
+            "1UOU",
+            "1V48",
+            "1V4S",
+            "1X8X",
+            "1XM6",
+            "1XOQ",
+            "1XOZ",
+            "1Y6B",
+            "1YGC",
+            "1YV3",
+            "1YWR",
+            "1Z95",
+            "2BM2",
+            "2BR1",
+            "2BSM"
+          ],
+          "top1_A": {
+            "thorough": 31,
+            "default": 29,
+            "left_only": [
+              "1HWI",
+              "1IG3",
+              "1PMN",
+              "1R1H",
+              "1TZ8"
+            ],
+            "right_only": [
+              "1P62",
+              "1T9B",
+              "1UNL"
+            ]
+          },
+          "top9_best_A": {
+            "thorough": 46,
+            "default": 48,
+            "left_only": [
+              "1PMN",
+              "1R55",
+              "1Y6B",
+              "1YWR",
+              "2BM2"
+            ],
+            "right_only": [
+              "1GM8",
+              "1JD0",
+              "1MMV",
+              "1OQ5",
+              "1TOW",
+              "1UML",
+              "1UOU"
+            ]
+          }
+        },
+        "iterative_vs_default": {
+          "paired_count": 61,
+          "paired_ids": [
+            "1G9V",
+            "1GKC",
+            "1GM8",
+            "1GPK",
+            "1HNN",
+            "1HVY",
+            "1HWI",
+            "1HWW",
+            "1IG3",
+            "1JD0",
+            "1KE5",
+            "1LPZ",
+            "1LRH",
+            "1M2Z",
+            "1MMV",
+            "1MZC",
+            "1N1M",
+            "1N46",
+            "1NAV",
+            "1OF6",
+            "1OPK",
+            "1OQ5",
+            "1OWE",
+            "1OYT",
+            "1P62",
+            "1PMN",
+            "1Q41",
+            "1Q4G",
+            "1R1H",
+            "1R55",
+            "1R58",
+            "1R9O",
+            "1S3V",
+            "1SG0",
+            "1SJ0",
+            "1SQN",
+            "1T40",
+            "1T46",
+            "1T9B",
+            "1TOW",
+            "1TT1",
+            "1TZ8",
+            "1U1C",
+            "1U4D",
+            "1UML",
+            "1UNL",
+            "1UOU",
+            "1V48",
+            "1V4S",
+            "1X8X",
+            "1XM6",
+            "1XOQ",
+            "1XOZ",
+            "1Y6B",
+            "1YGC",
+            "1YV3",
+            "1YWR",
+            "1Z95",
+            "2BM2",
+            "2BR1",
+            "2BSM"
+          ],
+          "top1_A": {
+            "iterative": 30,
+            "default": 29,
+            "left_only": [
+              "1GKC",
+              "1IG3",
+              "1PMN",
+              "1Y6B",
+              "2BM2"
+            ],
+            "right_only": [
+              "1OYT",
+              "1P62",
+              "1T9B",
+              "1UNL"
+            ]
+          },
+          "top9_best_A": {
+            "iterative": 45,
+            "default": 48,
+            "left_only": [
+              "1PMN",
+              "1R55",
+              "1Y6B",
+              "1YWR",
+              "2BM2"
+            ],
+            "right_only": [
+              "1GM8",
+              "1MMV",
+              "1OQ5",
+              "1S3V",
+              "1TOW",
+              "1UML",
+              "1UOU",
+              "2BR1"
+            ]
+          }
+        }
+      }
+    },
+    "human_receptor": {
+      "eligible": 44,
+      "totals": {
+        "default": {
+          "attempted": 44,
+          "status_counts": {
+            "ok": 43,
+            "preparation_failed": 1
+          },
+          "top1_A": 18,
+          "top9_best_A": 32
+        },
+        "thorough": {
+          "attempted": 44,
+          "status_counts": {
+            "ok": 43,
+            "preparation_failed": 1
+          },
+          "top1_A": 21,
+          "top9_best_A": 32
+        },
+        "iterative": {
+          "attempted": 44,
+          "status_counts": {
+            "ok": 43,
+            "preparation_failed": 1
+          },
+          "top1_A": 20,
+          "top9_best_A": 31
+        },
+        "vina_repaired": {
+          "attempted": 44,
+          "status_counts": {
+            "ok": 42,
+            "preparation_failed": 2
+          },
+          "top1_A": 21,
+          "top9_best_A": 32
+        },
+        "vina_original": {
+          "attempted": 44,
+          "status_counts": {
+            "ok": 41,
+            "preparation_failed": 3
+          },
+          "top1_A": 21,
+          "top9_best_A": 31
+        }
+      },
+      "paired": {
+        "default_vs_vina_repaired": {
+          "paired_count": 42,
+          "paired_ids": [
+            "1G9V",
+            "1GKC",
+            "1HNN",
+            "1HVY",
+            "1HWI",
+            "1JD0",
+            "1KE5",
+            "1LPZ",
+            "1M2Z",
+            "1MZC",
+            "1N1M",
+            "1N46",
+            "1NAV",
+            "1OQ5",
+            "1OWE",
+            "1PMN",
+            "1Q41",
+            "1R1H",
+            "1R55",
+            "1R58",
+            "1R9O",
+            "1S3V",
+            "1SG0",
+            "1SJ0",
+            "1SQN",
+            "1T40",
+            "1T46",
+            "1TOW",
+            "1TZ8",
+            "1U4D",
+            "1UNL",
+            "1UOU",
+            "1V4S",
+            "1XM6",
+            "1XOQ",
+            "1XOZ",
+            "1Y6B",
+            "1YGC",
+            "1Z95",
+            "2BM2",
+            "2BR1",
+            "2BSM"
+          ],
+          "top1_A": {
+            "default": 17,
+            "vina_repaired": 21,
+            "left_only": [
+              "1N1M",
+              "1Q41",
+              "1T46",
+              "1V4S",
+              "1XOZ"
+            ],
+            "right_only": [
+              "1GKC",
+              "1HWI",
+              "1JD0",
+              "1OWE",
+              "1TOW",
+              "1TZ8",
+              "1Y6B",
+              "1YGC",
+              "2BM2"
+            ]
+          },
+          "top9_best_A": {
+            "default": 31,
+            "vina_repaired": 32,
+            "left_only": [
+              "1OQ5",
+              "1R58",
+              "1SJ0",
+              "1T46",
+              "1V4S"
+            ],
+            "right_only": [
+              "1PMN",
+              "1R55",
+              "1R9O",
+              "1Y6B",
+              "1YGC",
+              "2BM2"
+            ]
+          }
+        },
+        "thorough_vs_vina_repaired": {
+          "paired_count": 42,
+          "paired_ids": [
+            "1G9V",
+            "1GKC",
+            "1HNN",
+            "1HVY",
+            "1HWI",
+            "1JD0",
+            "1KE5",
+            "1LPZ",
+            "1M2Z",
+            "1MZC",
+            "1N1M",
+            "1N46",
+            "1NAV",
+            "1OQ5",
+            "1OWE",
+            "1PMN",
+            "1Q41",
+            "1R1H",
+            "1R55",
+            "1R58",
+            "1R9O",
+            "1S3V",
+            "1SG0",
+            "1SJ0",
+            "1SQN",
+            "1T40",
+            "1T46",
+            "1TOW",
+            "1TZ8",
+            "1U4D",
+            "1UNL",
+            "1UOU",
+            "1V4S",
+            "1XM6",
+            "1XOQ",
+            "1XOZ",
+            "1Y6B",
+            "1YGC",
+            "1Z95",
+            "2BM2",
+            "2BR1",
+            "2BSM"
+          ],
+          "top1_A": {
+            "thorough": 20,
+            "vina_repaired": 21,
+            "left_only": [
+              "1N1M",
+              "1PMN",
+              "1Q41",
+              "1R1H",
+              "1T46",
+              "1V4S",
+              "1XOZ"
+            ],
+            "right_only": [
+              "1GKC",
+              "1JD0",
+              "1OWE",
+              "1TOW",
+              "1UNL",
+              "1Y6B",
+              "1YGC",
+              "2BM2"
+            ]
+          },
+          "top9_best_A": {
+            "thorough": 31,
+            "vina_repaired": 32,
+            "left_only": [
+              "1R58",
+              "1SJ0",
+              "1T46",
+              "1V4S"
+            ],
+            "right_only": [
+              "1JD0",
+              "1R9O",
+              "1TOW",
+              "1UOU",
+              "1YGC"
+            ]
+          }
+        },
+        "iterative_vs_vina_repaired": {
+          "paired_count": 42,
+          "paired_ids": [
+            "1G9V",
+            "1GKC",
+            "1HNN",
+            "1HVY",
+            "1HWI",
+            "1JD0",
+            "1KE5",
+            "1LPZ",
+            "1M2Z",
+            "1MZC",
+            "1N1M",
+            "1N46",
+            "1NAV",
+            "1OQ5",
+            "1OWE",
+            "1PMN",
+            "1Q41",
+            "1R1H",
+            "1R55",
+            "1R58",
+            "1R9O",
+            "1S3V",
+            "1SG0",
+            "1SJ0",
+            "1SQN",
+            "1T40",
+            "1T46",
+            "1TOW",
+            "1TZ8",
+            "1U4D",
+            "1UNL",
+            "1UOU",
+            "1V4S",
+            "1XM6",
+            "1XOQ",
+            "1XOZ",
+            "1Y6B",
+            "1YGC",
+            "1Z95",
+            "2BM2",
+            "2BR1",
+            "2BSM"
+          ],
+          "top1_A": {
+            "iterative": 20,
+            "vina_repaired": 21,
+            "left_only": [
+              "1N1M",
+              "1PMN",
+              "1Q41",
+              "1T46",
+              "1V4S",
+              "1XOZ"
+            ],
+            "right_only": [
+              "1HWI",
+              "1JD0",
+              "1OWE",
+              "1TOW",
+              "1TZ8",
+              "1UNL",
+              "1YGC"
+            ]
+          },
+          "top9_best_A": {
+            "iterative": 30,
+            "vina_repaired": 32,
+            "left_only": [
+              "1R58",
+              "1SJ0",
+              "1T46",
+              "1V4S"
+            ],
+            "right_only": [
+              "1R9O",
+              "1S3V",
+              "1TOW",
+              "1UOU",
+              "1YGC",
+              "2BR1"
+            ]
+          }
+        },
+        "thorough_vs_default": {
+          "paired_count": 43,
+          "paired_ids": [
+            "1G9V",
+            "1GKC",
+            "1HNN",
+            "1HVY",
+            "1HWI",
+            "1JD0",
+            "1KE5",
+            "1LPZ",
+            "1M2Z",
+            "1MZC",
+            "1N1M",
+            "1N46",
+            "1NAV",
+            "1OQ5",
+            "1OWE",
+            "1OYT",
+            "1PMN",
+            "1Q41",
+            "1R1H",
+            "1R55",
+            "1R58",
+            "1R9O",
+            "1S3V",
+            "1SG0",
+            "1SJ0",
+            "1SQN",
+            "1T40",
+            "1T46",
+            "1TOW",
+            "1TZ8",
+            "1U4D",
+            "1UNL",
+            "1UOU",
+            "1V4S",
+            "1XM6",
+            "1XOQ",
+            "1XOZ",
+            "1Y6B",
+            "1YGC",
+            "1Z95",
+            "2BM2",
+            "2BR1",
+            "2BSM"
+          ],
+          "top1_A": {
+            "thorough": 21,
+            "default": 18,
+            "left_only": [
+              "1HWI",
+              "1PMN",
+              "1R1H",
+              "1TZ8"
+            ],
+            "right_only": [
+              "1UNL"
+            ]
+          },
+          "top9_best_A": {
+            "thorough": 32,
+            "default": 32,
+            "left_only": [
+              "1PMN",
+              "1R55",
+              "1Y6B",
+              "2BM2"
+            ],
+            "right_only": [
+              "1JD0",
+              "1OQ5",
+              "1TOW",
+              "1UOU"
+            ]
+          }
+        },
+        "iterative_vs_default": {
+          "paired_count": 43,
+          "paired_ids": [
+            "1G9V",
+            "1GKC",
+            "1HNN",
+            "1HVY",
+            "1HWI",
+            "1JD0",
+            "1KE5",
+            "1LPZ",
+            "1M2Z",
+            "1MZC",
+            "1N1M",
+            "1N46",
+            "1NAV",
+            "1OQ5",
+            "1OWE",
+            "1OYT",
+            "1PMN",
+            "1Q41",
+            "1R1H",
+            "1R55",
+            "1R58",
+            "1R9O",
+            "1S3V",
+            "1SG0",
+            "1SJ0",
+            "1SQN",
+            "1T40",
+            "1T46",
+            "1TOW",
+            "1TZ8",
+            "1U4D",
+            "1UNL",
+            "1UOU",
+            "1V4S",
+            "1XM6",
+            "1XOQ",
+            "1XOZ",
+            "1Y6B",
+            "1YGC",
+            "1Z95",
+            "2BM2",
+            "2BR1",
+            "2BSM"
+          ],
+          "top1_A": {
+            "iterative": 20,
+            "default": 18,
+            "left_only": [
+              "1GKC",
+              "1PMN",
+              "1Y6B",
+              "2BM2"
+            ],
+            "right_only": [
+              "1OYT",
+              "1UNL"
+            ]
+          },
+          "top9_best_A": {
+            "iterative": 31,
+            "default": 32,
+            "left_only": [
+              "1PMN",
+              "1R55",
+              "1Y6B",
+              "2BM2"
+            ],
+            "right_only": [
+              "1OQ5",
+              "1S3V",
+              "1TOW",
+              "1UOU",
+              "2BR1"
+            ]
+          }
+        }
+      }
+    },
+    "other_benign": {
+      "eligible": 19,
+      "totals": {
+        "default": {
+          "attempted": 19,
+          "status_counts": {
+            "ok": 18,
+            "preparation_failed": 1
+          },
+          "top1_A": 11,
+          "top9_best_A": 16
+        },
+        "thorough": {
+          "attempted": 19,
+          "status_counts": {
+            "ok": 18,
+            "preparation_failed": 1
+          },
+          "top1_A": 10,
+          "top9_best_A": 14
+        },
+        "iterative": {
+          "attempted": 19,
+          "status_counts": {
+            "ok": 18,
+            "preparation_failed": 1
+          },
+          "top1_A": 10,
+          "top9_best_A": 14
+        },
+        "vina_repaired": {
+          "attempted": 19,
+          "status_counts": {
+            "ok": 18,
+            "preparation_failed": 1
+          },
+          "top1_A": 11,
+          "top9_best_A": 14
+        },
+        "vina_original": {
+          "attempted": 19,
+          "status_counts": {
+            "ok": 16,
+            "preparation_failed": 3
+          },
+          "top1_A": 10,
+          "top9_best_A": 13
+        }
+      },
+      "paired": {
+        "default_vs_vina_repaired": {
+          "paired_count": 18,
+          "paired_ids": [
+            "1GM8",
+            "1GPK",
+            "1HWW",
+            "1IG3",
+            "1LRH",
+            "1MMV",
+            "1OF6",
+            "1OPK",
+            "1P62",
+            "1Q4G",
+            "1T9B",
+            "1TT1",
+            "1U1C",
+            "1UML",
+            "1V48",
+            "1X8X",
+            "1YV3",
+            "1YWR"
+          ],
+          "top1_A": {
+            "default": 11,
+            "vina_repaired": 11,
+            "left_only": [
+              "1T9B",
+              "1TT1"
+            ],
+            "right_only": [
+              "1UML",
+              "1X8X"
+            ]
+          },
+          "top9_best_A": {
+            "default": 16,
+            "vina_repaired": 14,
+            "left_only": [
+              "1GM8",
+              "1MMV",
+              "1T9B"
+            ],
+            "right_only": [
+              "1YWR"
+            ]
+          }
+        },
+        "thorough_vs_vina_repaired": {
+          "paired_count": 18,
+          "paired_ids": [
+            "1GM8",
+            "1GPK",
+            "1HWW",
+            "1IG3",
+            "1LRH",
+            "1MMV",
+            "1OF6",
+            "1OPK",
+            "1P62",
+            "1Q4G",
+            "1T9B",
+            "1TT1",
+            "1U1C",
+            "1UML",
+            "1V48",
+            "1X8X",
+            "1YV3",
+            "1YWR"
+          ],
+          "top1_A": {
+            "thorough": 10,
+            "vina_repaired": 11,
+            "left_only": [
+              "1IG3",
+              "1TT1"
+            ],
+            "right_only": [
+              "1P62",
+              "1UML",
+              "1X8X"
+            ]
+          },
+          "top9_best_A": {
+            "thorough": 14,
+            "vina_repaired": 14,
+            "left_only": [
+              "1T9B"
+            ],
+            "right_only": [
+              "1UML"
+            ]
+          }
+        },
+        "iterative_vs_vina_repaired": {
+          "paired_count": 18,
+          "paired_ids": [
+            "1GM8",
+            "1GPK",
+            "1HWW",
+            "1IG3",
+            "1LRH",
+            "1MMV",
+            "1OF6",
+            "1OPK",
+            "1P62",
+            "1Q4G",
+            "1T9B",
+            "1TT1",
+            "1U1C",
+            "1UML",
+            "1V48",
+            "1X8X",
+            "1YV3",
+            "1YWR"
+          ],
+          "top1_A": {
+            "iterative": 10,
+            "vina_repaired": 11,
+            "left_only": [
+              "1IG3",
+              "1TT1"
+            ],
+            "right_only": [
+              "1P62",
+              "1UML",
+              "1X8X"
+            ]
+          },
+          "top9_best_A": {
+            "iterative": 14,
+            "vina_repaired": 14,
+            "left_only": [
+              "1T9B"
+            ],
+            "right_only": [
+              "1UML"
+            ]
+          }
+        },
+        "thorough_vs_default": {
+          "paired_count": 18,
+          "paired_ids": [
+            "1GM8",
+            "1GPK",
+            "1HWW",
+            "1IG3",
+            "1LRH",
+            "1MMV",
+            "1OF6",
+            "1OPK",
+            "1P62",
+            "1Q4G",
+            "1T9B",
+            "1TT1",
+            "1U1C",
+            "1UML",
+            "1V48",
+            "1X8X",
+            "1YV3",
+            "1YWR"
+          ],
+          "top1_A": {
+            "thorough": 10,
+            "default": 11,
+            "left_only": [
+              "1IG3"
+            ],
+            "right_only": [
+              "1P62",
+              "1T9B"
+            ]
+          },
+          "top9_best_A": {
+            "thorough": 14,
+            "default": 16,
+            "left_only": [
+              "1YWR"
+            ],
+            "right_only": [
+              "1GM8",
+              "1MMV",
+              "1UML"
+            ]
+          }
+        },
+        "iterative_vs_default": {
+          "paired_count": 18,
+          "paired_ids": [
+            "1GM8",
+            "1GPK",
+            "1HWW",
+            "1IG3",
+            "1LRH",
+            "1MMV",
+            "1OF6",
+            "1OPK",
+            "1P62",
+            "1Q4G",
+            "1T9B",
+            "1TT1",
+            "1U1C",
+            "1UML",
+            "1V48",
+            "1X8X",
+            "1YV3",
+            "1YWR"
+          ],
+          "top1_A": {
+            "iterative": 10,
+            "default": 11,
+            "left_only": [
+              "1IG3"
+            ],
+            "right_only": [
+              "1P62",
+              "1T9B"
+            ]
+          },
+          "top9_best_A": {
+            "iterative": 14,
+            "default": 16,
+            "left_only": [
+              "1YWR"
+            ],
+            "right_only": [
+              "1GM8",
+              "1MMV",
+              "1UML"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "excluded_count": 22,
+  "fallback_1S19": {
+    "default": {
+      "status": "ok",
+      "top1_A": 9.487485888650024,
+      "top9_best_A": 2.795864255109679,
+      "modes": 9
+    },
+    "thorough": {
+      "status": "ok",
+      "top1_A": 3.0529556329891196,
+      "top9_best_A": 2.334297288050517,
+      "modes": 9
+    },
+    "iterative": {
+      "status": "ok",
+      "top1_A": 3.0517178694411884,
+      "top9_best_A": 2.3087384859846445,
+      "modes": 9
+    },
+    "vina": {
+      "status": "ok",
+      "top1_A": 2.661251190699592,
+      "top9_best_A": 2.106406228627328,
+      "modes": 9,
+      "receptor_coverage": {
+        "input_heavy_sites": 1992,
+        "matching_heavy_sites": 1992,
+        "closest_omitted_site_to_crystal_angstrom": null
+      }
+    }
+  },
+  "cases": [
+    {
+      "entry": "1MMV",
+      "component": "3AR",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "10116",
+          "species": "Rattus norvegicus"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 3.2088369729025916,
+          "top9_best_A": 1.9313913939610132,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 2.356952638189123,
+          "top9_best_A": 2.356952638189123,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 3.154946436418005,
+          "top9_best_A": 2.2704904109024553,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 8.506782533171203,
+          "top9_best_A": 6.5784595258565925,
+          "modes": 9,
+          "preparation_recovery": "Vina-native Fe atom type at the deposited iron site retained by Fixed Dock",
+          "receptor_coverage": {
+            "input_heavy_sites": 6650,
+            "matching_heavy_sites": 6650,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 5.704655338697802,
+          "top9_best_A": 5.704655338697802,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 6650,
+            "matching_heavy_sites": 6648,
+            "closest_omitted_site_to_crystal_angstrom": 3.9405240768202394
+          }
+        }
+      }
+    },
+    {
+      "entry": "1L2S",
+      "component": "STC",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "562",
+          "species": "Escherichia coli"
+        }
+      ],
+      "reason": "Bacterial beta-lactamase target outside conservative benign target scope"
+    },
+    {
+      "entry": "1N46",
+      "component": "PFA",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 0.7443022292849312,
+          "top9_best_A": 0.7443022292849312,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.7313778483363007,
+          "top9_best_A": 0.7313778483363007,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.7166884779626671,
+          "top9_best_A": 0.7166884779626671,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.6348128333086323,
+          "top9_best_A": 0.6335444677310288,
+          "modes": 2,
+          "receptor_coverage": {
+            "input_heavy_sites": 3872,
+            "matching_heavy_sites": 3868,
+            "closest_omitted_site_to_crystal_angstrom": 30.497667943631363
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.6348128333086323,
+          "top9_best_A": 0.6335444677310288,
+          "modes": 2,
+          "receptor_coverage": {
+            "input_heavy_sites": 3872,
+            "matching_heavy_sites": 3868,
+            "closest_omitted_site_to_crystal_angstrom": 30.497667943631363
+          }
+        }
+      }
+    },
+    {
+      "entry": "1Y6B",
+      "component": "AAX",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 2.162577558146759,
+          "top9_best_A": 2.162577558146759,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 4.426727131168525,
+          "top9_best_A": 1.351500745141358,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.3290908634233007,
+          "top9_best_A": 1.3290908634233007,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 1.7032581062395058,
+          "top9_best_A": 1.7032581062395058,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2135,
+            "matching_heavy_sites": 2135,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 1.7032581062395058,
+          "top9_best_A": 1.7032581062395058,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2135,
+            "matching_heavy_sites": 2135,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1YWR",
+      "component": "LI9",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "10090",
+          "species": "Mus musculus"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 7.389380813147627,
+          "top9_best_A": 2.2166566849972185,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 8.210602505976212,
+          "top9_best_A": 0.9843573080949826,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 7.544176603504001,
+          "top9_best_A": 0.8551928891859927,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 7.2198681210749465,
+          "top9_best_A": 0.5164916815814724,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2728,
+            "matching_heavy_sites": 2723,
+            "closest_omitted_site_to_crystal_angstrom": 10.234864581419725
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 7.2198681210749465,
+          "top9_best_A": 0.5164916815814724,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2728,
+            "matching_heavy_sites": 2723,
+            "closest_omitted_site_to_crystal_angstrom": 10.234864581419725
+          }
+        }
+      }
+    },
+    {
+      "entry": "1YV3",
+      "component": "BIT",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "44689",
+          "species": "Dictyostelium discoideum"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.108435503925978,
+          "top9_best_A": 1.0117567912030305,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.1154216204483562,
+          "top9_best_A": 1.1154216204483562,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.122743039491794,
+          "top9_best_A": 1.122743039491794,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.6118884330868293,
+          "top9_best_A": 0.6118884330868293,
+          "modes": 4,
+          "receptor_coverage": {
+            "input_heavy_sites": 5463,
+            "matching_heavy_sites": 5007,
+            "closest_omitted_site_to_crystal_angstrom": 6.406457133236745
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.6118884330868293,
+          "top9_best_A": 0.6118884330868293,
+          "modes": 4,
+          "receptor_coverage": {
+            "input_heavy_sites": 5463,
+            "matching_heavy_sites": 5007,
+            "closest_omitted_site_to_crystal_angstrom": 6.406457133236745
+          }
+        }
+      }
+    },
+    {
+      "entry": "1R9O",
+      "component": "FLP",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 9.709704742364153,
+          "top9_best_A": 6.998256469213521,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 9.75260528289179,
+          "top9_best_A": 7.046467308635346,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 9.826395935664532,
+          "top9_best_A": 7.1206897886838645,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 7.400633996865103,
+          "top9_best_A": 1.7124361464170155,
+          "modes": 9,
+          "preparation_recovery": "Vina-native Fe atom type at the deposited iron site retained by Fixed Dock",
+          "receptor_coverage": {
+            "input_heavy_sites": 3647,
+            "matching_heavy_sites": 3642,
+            "closest_omitted_site_to_crystal_angstrom": 21.05877672135777
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 7.3690676781017865,
+          "top9_best_A": 3.675458845126989,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 3647,
+            "matching_heavy_sites": 3641,
+            "closest_omitted_site_to_crystal_angstrom": 4.9197636122074
+          }
+        }
+      }
+    },
+    {
+      "entry": "1IG3",
+      "component": "VIB",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "10090",
+          "species": "Mus musculus"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 2.0356087758538806,
+          "top9_best_A": 1.8774446457293434,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.1384254072084714,
+          "top9_best_A": 1.1384254072084714,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.1463236042041327,
+          "top9_best_A": 1.1463236042041327,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 9.438166688740163,
+          "top9_best_A": 1.8012479007621356,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 3887,
+            "matching_heavy_sites": 3887,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 9.438166688740163,
+          "top9_best_A": 1.8012479007621356,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 3887,
+            "matching_heavy_sites": 3887,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1R58",
+      "component": "AO5",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 2.0846841413342294,
+          "top9_best_A": 1.4806296864040207,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 2.7396031322390324,
+          "top9_best_A": 1.320178735922758,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 3.6963788595114924,
+          "top9_best_A": 0.9518328296776563,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 3.6117522484727305,
+          "top9_best_A": 3.049188737438491,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2897,
+            "matching_heavy_sites": 2897,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 3.6117522484727305,
+          "top9_best_A": 3.049188737438491,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2897,
+            "matching_heavy_sites": 2897,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1YGC",
+      "component": "905",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 2.1022200933274022,
+          "top9_best_A": 2.1022200933274022,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 3.4766387305693316,
+          "top9_best_A": 2.1588894337988735,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 3.929306317378357,
+          "top9_best_A": 2.0679881305014143,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 1.7423237810162429,
+          "top9_best_A": 1.3566958992927989,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2346,
+            "matching_heavy_sites": 2330,
+            "closest_omitted_site_to_crystal_angstrom": 16.580627099117816
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 1.7423237810162429,
+          "top9_best_A": 1.3566958992927989,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2346,
+            "matching_heavy_sites": 2330,
+            "closest_omitted_site_to_crystal_angstrom": 16.580627099117816
+          }
+        }
+      }
+    },
+    {
+      "entry": "1GPK",
+      "component": "HUP",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "7787",
+          "species": "TORPEDO CALIFORNICA"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 3.561436818117717,
+          "top9_best_A": 2.317347497799058,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 3.5514223490189285,
+          "top9_best_A": 2.30669660890971,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 3.556350564678472,
+          "top9_best_A": 2.35810083742075,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 4.23945191032992,
+          "top9_best_A": 2.3150540070494157,
+          "modes": 8,
+          "receptor_coverage": {
+            "input_heavy_sites": 4162,
+            "matching_heavy_sites": 4032,
+            "closest_omitted_site_to_crystal_angstrom": 13.663765000906595
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 4.23945191032992,
+          "top9_best_A": 2.3150540070494157,
+          "modes": 8,
+          "receptor_coverage": {
+            "input_heavy_sites": 4162,
+            "matching_heavy_sites": 4032,
+            "closest_omitted_site_to_crystal_angstrom": 13.663765000906595
+          }
+        }
+      }
+    },
+    {
+      "entry": "1HNN",
+      "component": "SKF",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 0.9959420310870081,
+          "top9_best_A": 0.9959420310870081,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.8735737878720631,
+          "top9_best_A": 0.8735737878720631,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.8735737878720631,
+          "top9_best_A": 0.8735737878720631,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 1.0196998157721306,
+          "top9_best_A": 1.0196998157721306,
+          "modes": 4,
+          "receptor_coverage": {
+            "input_heavy_sites": 4074,
+            "matching_heavy_sites": 4029,
+            "closest_omitted_site_to_crystal_angstrom": 11.852421102880204
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 1.0196998157721306,
+          "top9_best_A": 1.0196998157721306,
+          "modes": 4,
+          "receptor_coverage": {
+            "input_heavy_sites": 4074,
+            "matching_heavy_sites": 4029,
+            "closest_omitted_site_to_crystal_angstrom": 11.852421102880204
+          }
+        }
+      }
+    },
+    {
+      "entry": "1K3U",
+      "component": "IAD",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "602",
+          "species": "Salmonella typhimurium"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1Q1G",
+      "component": "MTI",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "36329",
+          "species": "Plasmodium falciparum"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1GM8",
+      "component": "SOX",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "562",
+          "species": "ESCHERICHIA COLI"
+        }
+      ],
+      "reason": "Source ATCC 11105 in mmCIF, rated BSL 1 by ATCC",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 3.0030805334550497,
+          "top9_best_A": 1.5227166560405563,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 3.455007964655557,
+          "top9_best_A": 3.1914612885400944,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 3.4448169428868067,
+          "top9_best_A": 3.4249324238467347,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 3.2811341027150966,
+          "top9_best_A": 2.9181438806771225,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 6075,
+            "matching_heavy_sites": 6075,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 3.2811341027150966,
+          "top9_best_A": 2.9181438806771225,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 6075,
+            "matching_heavy_sites": 6075,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1OPK",
+      "component": "P16",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "10090",
+          "species": "Mus musculus"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.950679312886702,
+          "top9_best_A": 0.7628477258002543,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.9015447275017365,
+          "top9_best_A": 0.8241901389681952,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.978774278218193,
+          "top9_best_A": 0.8379220754239368,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 1.7966765679039653,
+          "top9_best_A": 1.7966765679039653,
+          "modes": 6,
+          "receptor_coverage": {
+            "input_heavy_sites": 3612,
+            "matching_heavy_sites": 3612,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 1.7966765679039653,
+          "top9_best_A": 1.7966765679039653,
+          "modes": 6,
+          "receptor_coverage": {
+            "input_heavy_sites": 3612,
+            "matching_heavy_sites": 3612,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1U1C",
+      "component": "BAU",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "562",
+          "species": "Escherichia coli"
+        }
+      ],
+      "reason": "UniProt P12758 cross-reference is K-12",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.9546693980057075,
+          "top9_best_A": 0.6070808175193814,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.8032733612794254,
+          "top9_best_A": 0.8128020306323057,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.7780733670183573,
+          "top9_best_A": 0.848252313878366,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 1.6425316435308017,
+          "top9_best_A": 1.182497019023725,
+          "modes": 9,
+          "preparation_recovery": "Vina-native Na/K atom types at deposited coordinates",
+          "receptor_coverage": {
+            "input_heavy_sites": 11214,
+            "matching_heavy_sites": 11154,
+            "closest_omitted_site_to_crystal_angstrom": 11.185232496466053
+          }
+        },
+        "vina_original": {
+          "status": "preparation_failed",
+          "reason": "Vina receptor or ligand preparation failed"
+        }
+      }
+    },
+    {
+      "entry": "1T46",
+      "component": "STI",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.5918059134033726,
+          "top9_best_A": 1.5918059134033726,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.8452855532223926,
+          "top9_best_A": 0.8452855532223926,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.8302630939257356,
+          "top9_best_A": 0.8302630939257356,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 12.113335780441725,
+          "top9_best_A": 7.0458529589339935,
+          "modes": 7,
+          "receptor_coverage": {
+            "input_heavy_sites": 2359,
+            "matching_heavy_sites": 2359,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 12.113335780441725,
+          "top9_best_A": 7.0458529589339935,
+          "modes": 7,
+          "receptor_coverage": {
+            "input_heavy_sites": 2359,
+            "matching_heavy_sites": 2359,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1HQ2",
+      "component": "PH2",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "562",
+          "species": "Escherichia coli"
+        }
+      ],
+      "reason": "Gene source has no verified benign strain assignment"
+    },
+    {
+      "entry": "1N2V",
+      "component": "BDI",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "542",
+          "species": "Zymomonas mobilis"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "preparation_failed",
+          "reason": "no complete ligand reference (14/15 CCD heavy atoms observed)"
+        },
+        "thorough": {
+          "status": "preparation_failed",
+          "reason": "no complete ligand reference (14/15 CCD heavy atoms observed)"
+        },
+        "iterative": {
+          "status": "preparation_failed",
+          "reason": "no complete ligand reference (14/15 CCD heavy atoms observed)"
+        },
+        "vina_repaired": {
+          "status": "preparation_failed",
+          "reason": "no complete ligand reference (14/15 CCD heavy atoms observed)"
+        },
+        "vina_original": {
+          "status": "preparation_failed",
+          "reason": "no complete ligand reference (14/15 CCD heavy atoms observed)"
+        }
+      }
+    },
+    {
+      "entry": "1S19",
+      "component": "MC9",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "preparation_failed",
+          "reason": "CCD ideal coordinates missing"
+        },
+        "thorough": {
+          "status": "preparation_failed",
+          "reason": "CCD ideal coordinates missing"
+        },
+        "iterative": {
+          "status": "preparation_failed",
+          "reason": "CCD ideal coordinates missing"
+        },
+        "vina_repaired": {
+          "status": "preparation_failed",
+          "reason": "CCD ideal coordinates missing"
+        },
+        "vina_original": {
+          "status": "preparation_failed",
+          "reason": "CCD ideal coordinates missing"
+        }
+      }
+    },
+    {
+      "entry": "1OYT",
+      "component": "FSN",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "6421",
+          "species": "Hirudo medicinalis"
+        },
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source; synthesized medicinal-leech accessory peptide",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.0812759032735357,
+          "top9_best_A": 1.0812759032735357,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.1249566390162187,
+          "top9_best_A": 1.1249566390162187,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 4.8052765787205205,
+          "top9_best_A": 1.127724879421691,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "preparation_failed",
+          "reason": "Vina receptor or ligand preparation failed"
+        },
+        "vina_original": {
+          "status": "preparation_failed",
+          "reason": "Vina receptor or ligand preparation failed"
+        }
+      }
+    },
+    {
+      "entry": "1XM6",
+      "component": "5RM",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 2.683703218159172,
+          "top9_best_A": 1.5036276966057789,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 2.7927371211581535,
+          "top9_best_A": 1.431421967467094,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 4.789682358328599,
+          "top9_best_A": 1.4009867543233492,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 2.3144755800237586,
+          "top9_best_A": 0.7510164690884648,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 5455,
+            "matching_heavy_sites": 5435,
+            "closest_omitted_site_to_crystal_angstrom": 23.77994653063796
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 2.3144755800237586,
+          "top9_best_A": 0.7510164690884648,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 5455,
+            "matching_heavy_sites": 5435,
+            "closest_omitted_site_to_crystal_angstrom": 23.77994653063796
+          }
+        }
+      }
+    },
+    {
+      "entry": "1TZ8",
+      "component": "DES",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 2.9843635633079293,
+          "top9_best_A": 0.7634939194256898,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.6422702235040958,
+          "top9_best_A": 0.6422702235040958,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 2.4233104394608636,
+          "top9_best_A": 0.5873332669788087,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.42785254469267875,
+          "top9_best_A": 0.42141256507133446,
+          "modes": 6,
+          "receptor_coverage": {
+            "input_heavy_sites": 3424,
+            "matching_heavy_sites": 3058,
+            "closest_omitted_site_to_crystal_angstrom": 11.468449851658246
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.42785254469267875,
+          "top9_best_A": 0.42141256507133446,
+          "modes": 6,
+          "receptor_coverage": {
+            "input_heavy_sites": 3424,
+            "matching_heavy_sites": 3058,
+            "closest_omitted_site_to_crystal_angstrom": 11.468449851658246
+          }
+        }
+      }
+    },
+    {
+      "entry": "2BSM",
+      "component": "BSM",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "HOMO SAPIENS"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 0.7455634277610561,
+          "top9_best_A": 0.7455634277610561,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.884925186207956,
+          "top9_best_A": 0.884925186207956,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.9588207104640657,
+          "top9_best_A": 0.7535250436989344,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.6461593084153878,
+          "top9_best_A": 0.6461593084153878,
+          "modes": 6,
+          "receptor_coverage": {
+            "input_heavy_sites": 1628,
+            "matching_heavy_sites": 1617,
+            "closest_omitted_site_to_crystal_angstrom": 20.179844003361374
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.6461593084153878,
+          "top9_best_A": 0.6461593084153878,
+          "modes": 6,
+          "receptor_coverage": {
+            "input_heavy_sites": 1628,
+            "matching_heavy_sites": 1617,
+            "closest_omitted_site_to_crystal_angstrom": 20.179844003361374
+          }
+        }
+      }
+    },
+    {
+      "entry": "1P2Y",
+      "component": "NCT",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "303",
+          "species": "Pseudomonas putida"
+        }
+      ],
+      "reason": "Source strain has conflicting institutional risk classifications"
+    },
+    {
+      "entry": "1V0P",
+      "component": "PVB",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "5833",
+          "species": "PLASMODIUM FALCIPARUM"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1KZK",
+      "component": "JE2",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "12721",
+          "species": "Human immunodeficiency virus"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1R55",
+      "component": "097",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 2.497254684735777,
+          "top9_best_A": 2.497254684735777,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 3.265158598052288,
+          "top9_best_A": 0.8192888159330891,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 2.6215424259144773,
+          "top9_best_A": 0.6776136160148316,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 2.952670500912101,
+          "top9_best_A": 0.8304835940583053,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 1539,
+            "matching_heavy_sites": 1515,
+            "closest_omitted_site_to_crystal_angstrom": 16.768321621438446
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 2.952670500912101,
+          "top9_best_A": 0.8304835940583053,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 1539,
+            "matching_heavy_sites": 1515,
+            "closest_omitted_site_to_crystal_angstrom": 16.768321621438446
+          }
+        }
+      }
+    },
+    {
+      "entry": "1SG0",
+      "component": "STL",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 2.6916761565546303,
+          "top9_best_A": 2.582222161581901,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 2.5110056833397865,
+          "top9_best_A": 2.400450311430557,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 2.520926076453091,
+          "top9_best_A": 2.1409560180387808,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 7.466900093077448,
+          "top9_best_A": 2.269831374923749,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 3650,
+            "matching_heavy_sites": 3650,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 7.466900093077448,
+          "top9_best_A": 2.269831374923749,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 3650,
+            "matching_heavy_sites": 3650,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1L7F",
+      "component": "BCZ",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "11320",
+          "species": "Influenza A virus"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1NAV",
+      "component": "IH5",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 0.9087468533526046,
+          "top9_best_A": 0.9087468533526046,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.7859284860707046,
+          "top9_best_A": 0.7393691417864874,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.8789392111838681,
+          "top9_best_A": 0.8789392111838681,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.7726608739200892,
+          "top9_best_A": 0.7726608739200892,
+          "modes": 4,
+          "receptor_coverage": {
+            "input_heavy_sites": 1984,
+            "matching_heavy_sites": 1934,
+            "closest_omitted_site_to_crystal_angstrom": 10.252153042166311
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.7726608739200892,
+          "top9_best_A": 0.7726608739200892,
+          "modes": 4,
+          "receptor_coverage": {
+            "input_heavy_sites": 1984,
+            "matching_heavy_sites": 1934,
+            "closest_omitted_site_to_crystal_angstrom": 10.252153042166311
+          }
+        }
+      }
+    },
+    {
+      "entry": "1W2G",
+      "component": "THM",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "1773",
+          "species": "MYCOBACTERIUM TUBERCULOSIS"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1Z95",
+      "component": "198",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.0477140604257404,
+          "top9_best_A": 1.0477140604257404,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.9177553174777144,
+          "top9_best_A": 0.9177553174777144,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.575852937104964,
+          "top9_best_A": 0.575852937104964,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.5518987288412175,
+          "top9_best_A": 0.5518987288412175,
+          "modes": 4,
+          "receptor_coverage": {
+            "input_heavy_sites": 1946,
+            "matching_heavy_sites": 1946,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.5518987288412175,
+          "top9_best_A": 0.5518987288412175,
+          "modes": 4,
+          "receptor_coverage": {
+            "input_heavy_sites": 1946,
+            "matching_heavy_sites": 1946,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1YVF",
+      "component": "PH7",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "11103",
+          "species": "Hepatitis C virus"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1X8X",
+      "component": "TYR",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "562",
+          "species": "Escherichia coli"
+        }
+      ],
+      "reason": "Current RCSB UniProt P0AGJ9 cross-reference is K-12",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 4.076185314916198,
+          "top9_best_A": 1.2300054502693503,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 4.383433220310659,
+          "top9_best_A": 1.3273810550797445,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 4.389922610759959,
+          "top9_best_A": 1.1323921290110384,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.7029087368269739,
+          "top9_best_A": 0.7029087368269739,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2544,
+            "matching_heavy_sites": 2544,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.7029087368269739,
+          "top9_best_A": 0.7029087368269739,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2544,
+            "matching_heavy_sites": 2544,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1HWI",
+      "component": "115",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 6.535460111218899,
+          "top9_best_A": 1.15697394756033,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.0101348660781224,
+          "top9_best_A": 0.992630881042898,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 4.810647577059315,
+          "top9_best_A": 0.9987727405838295,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.9410411609842936,
+          "top9_best_A": 0.9410411609842936,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 11398,
+            "matching_heavy_sites": 11398,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.9410411609842936,
+          "top9_best_A": 0.9410411609842936,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 11398,
+            "matching_heavy_sites": 11398,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1S3V",
+      "component": "TQD",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 2.586532217654163,
+          "top9_best_A": 1.4846722447882044,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 2.487074136261173,
+          "top9_best_A": 1.238400235369391,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 6.984495954453535,
+          "top9_best_A": 6.639397647739953,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 8.526574015655084,
+          "top9_best_A": 1.9518310396669603,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 1502,
+            "matching_heavy_sites": 1502,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 8.526574015655084,
+          "top9_best_A": 1.9518310396669603,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 1502,
+            "matching_heavy_sites": 1502,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1W1P",
+      "component": "GIO",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "615",
+          "species": "SERRATIA MARCESCENS"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1U4D",
+      "component": "DBQ",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 4.574492492069475,
+          "top9_best_A": 3.2991287199131163,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 6.517526288060183,
+          "top9_best_A": 3.2445261832644983,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 6.518162033545618,
+          "top9_best_A": 3.244660217701283,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 4.888092027229711,
+          "top9_best_A": 2.1325083040088417,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 4168,
+            "matching_heavy_sites": 4168,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 4.888092027229711,
+          "top9_best_A": 2.1325083040088417,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 4168,
+            "matching_heavy_sites": 4168,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1V4S",
+      "component": "MRK",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.5772923287820764,
+          "top9_best_A": 1.5772923287820764,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.9610082485470501,
+          "top9_best_A": 0.8443733974657337,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.8496742761432574,
+          "top9_best_A": 0.8119026598862908,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 5.912394946212575,
+          "top9_best_A": 5.912394946212575,
+          "modes": 9,
+          "preparation_recovery": "Vina-native Na/K atom types at deposited coordinates",
+          "receptor_coverage": {
+            "input_heavy_sites": 3506,
+            "matching_heavy_sites": 3506,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "preparation_failed",
+          "reason": "Vina receptor or ligand preparation failed"
+        }
+      }
+    },
+    {
+      "entry": "1OF1",
+      "component": "SCT",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "10299",
+          "species": "HERPES SIMPLEX VIRUS (TYPE 1 / STRAIN 17)"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1V48",
+      "component": "HA1",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "9913",
+          "species": "Bos taurus"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.9349587798052588,
+          "top9_best_A": 0.7856632664073193,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.399057111057301,
+          "top9_best_A": 0.7905114411799252,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.5224107655593184,
+          "top9_best_A": 0.7507129296390692,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.9764117983719762,
+          "top9_best_A": 0.9764117983719762,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2036,
+            "matching_heavy_sites": 2003,
+            "closest_omitted_site_to_crystal_angstrom": 13.281080980100985
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.9764117983719762,
+          "top9_best_A": 0.9764117983719762,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2036,
+            "matching_heavy_sites": 2003,
+            "closest_omitted_site_to_crystal_angstrom": 13.281080980100985
+          }
+        }
+      }
+    },
+    {
+      "entry": "1Q4G",
+      "component": "BFL",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "9940",
+          "species": "Ovis aries"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.2428351416868448,
+          "top9_best_A": 0.974236848542913,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.1311983307667188,
+          "top9_best_A": 0.6356449526916355,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.1145343791704845,
+          "top9_best_A": 0.6458107212233758,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.34056527404060616,
+          "top9_best_A": 0.34056527404060616,
+          "modes": 5,
+          "preparation_recovery": "Vina-native Fe atom type at the deposited iron site retained by Fixed Dock",
+          "receptor_coverage": {
+            "input_heavy_sites": 8986,
+            "matching_heavy_sites": 8986,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.40435976991957573,
+          "top9_best_A": 0.40435976991957573,
+          "modes": 5,
+          "receptor_coverage": {
+            "input_heavy_sites": 8986,
+            "matching_heavy_sites": 8984,
+            "closest_omitted_site_to_crystal_angstrom": 14.338840748121878
+          }
+        }
+      }
+    },
+    {
+      "entry": "1JJE",
+      "component": "BYS",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "287",
+          "species": "Pseudomonas aeruginosa"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1XOQ",
+      "component": "ROF",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.526829015791074,
+          "top9_best_A": 0.8220661897831671,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.5013352915629168,
+          "top9_best_A": 1.2318007045659747,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.4944371380608104,
+          "top9_best_A": 1.4944371380608104,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.6051097484690757,
+          "top9_best_A": 0.6051097484690757,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 5257,
+            "matching_heavy_sites": 5257,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.6051097484690757,
+          "top9_best_A": 0.6051097484690757,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 5257,
+            "matching_heavy_sites": 5257,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1M2Z",
+      "component": "DEX",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source; synthesized NCOA2 has human source per mmCIF and Q15596",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.1818732290913678,
+          "top9_best_A": 1.1818732290913678,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.804825371475967,
+          "top9_best_A": 0.804825371475967,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.804825371475967,
+          "top9_best_A": 0.804825371475967,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.5545666261660026,
+          "top9_best_A": 0.5545666261660026,
+          "modes": 3,
+          "receptor_coverage": {
+            "input_heavy_sites": 4476,
+            "matching_heavy_sites": 4472,
+            "closest_omitted_site_to_crystal_angstrom": 38.255797390722364
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.5545666261660026,
+          "top9_best_A": 0.5545666261660026,
+          "modes": 3,
+          "receptor_coverage": {
+            "input_heavy_sites": 4476,
+            "matching_heavy_sites": 4472,
+            "closest_omitted_site_to_crystal_angstrom": 38.255797390722364
+          }
+        }
+      }
+    },
+    {
+      "entry": "1P62",
+      "component": "GEO",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "10090",
+          "species": "Mus musculus"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.3989699839921905,
+          "top9_best_A": 0.7918209575964047,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 9.43953727176285,
+          "top9_best_A": 1.353356406823009,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 9.437732952091832,
+          "top9_best_A": 1.3201255277013952,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.7444715127748902,
+          "top9_best_A": 0.7444715127748902,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 1893,
+            "matching_heavy_sites": 1868,
+            "closest_omitted_site_to_crystal_angstrom": 10.090956446244332
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.7444715127748902,
+          "top9_best_A": 0.7444715127748902,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 1893,
+            "matching_heavy_sites": 1868,
+            "closest_omitted_site_to_crystal_angstrom": 10.090956446244332
+          }
+        }
+      }
+    },
+    {
+      "entry": "1LRH",
+      "component": "NLA",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "4577",
+          "species": "Zea mays"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.0351121585192038,
+          "top9_best_A": 0.9703221939129302,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.9549930912240733,
+          "top9_best_A": 0.9511443979303499,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.9676701290064859,
+          "top9_best_A": 0.8483024144894148,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.6432151384146009,
+          "top9_best_A": 0.6432151384146009,
+          "modes": 8,
+          "receptor_coverage": {
+            "input_heavy_sites": 5080,
+            "matching_heavy_sites": 5080,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.6432151384146009,
+          "top9_best_A": 0.6432151384146009,
+          "modes": 8,
+          "receptor_coverage": {
+            "input_heavy_sites": 5080,
+            "matching_heavy_sites": 5080,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1SJ0",
+      "component": "E4D",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 5.350090609003315,
+          "top9_best_A": 1.280511662413021,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 5.358768757330871,
+          "top9_best_A": 1.1245158703759024,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 5.35047311230087,
+          "top9_best_A": 1.075712513695556,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 4.934412169098307,
+          "top9_best_A": 3.028168313243723,
+          "modes": 6,
+          "receptor_coverage": {
+            "input_heavy_sites": 1934,
+            "matching_heavy_sites": 1929,
+            "closest_omitted_site_to_crystal_angstrom": 19.237953763329404
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 4.934412169098307,
+          "top9_best_A": 3.028168313243723,
+          "modes": 6,
+          "receptor_coverage": {
+            "input_heavy_sites": 1934,
+            "matching_heavy_sites": 1929,
+            "closest_omitted_site_to_crystal_angstrom": 19.237953763329404
+          }
+        }
+      }
+    },
+    {
+      "entry": "1MEH",
+      "component": "MOA",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "5724",
+          "species": "Tritrichomonas foetus"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1PMN",
+      "component": "984",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 8.027726150415234,
+          "top9_best_A": 5.997247568171535,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.9601365281704846,
+          "top9_best_A": 0.9601365281704846,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.85916456245891,
+          "top9_best_A": 1.1596364057912132,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 6.586593879949935,
+          "top9_best_A": 1.4032388833111642,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2774,
+            "matching_heavy_sites": 2749,
+            "closest_omitted_site_to_crystal_angstrom": 19.209774230844047
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 6.586593879949935,
+          "top9_best_A": 1.4032388833111642,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2774,
+            "matching_heavy_sites": 2749,
+            "closest_omitted_site_to_crystal_angstrom": 19.209774230844047
+          }
+        }
+      }
+    },
+    {
+      "entry": "1SQN",
+      "component": "NDR",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 0.978631952593192,
+          "top9_best_A": 0.978631952593192,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.8414287051848723,
+          "top9_best_A": 0.8414287051848723,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.8414287051848723,
+          "top9_best_A": 0.8414287051848723,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.4822542237903534,
+          "top9_best_A": 0.4822542237903534,
+          "modes": 1,
+          "receptor_coverage": {
+            "input_heavy_sites": 3967,
+            "matching_heavy_sites": 3877,
+            "closest_omitted_site_to_crystal_angstrom": 5.999049341354012
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.4822542237903534,
+          "top9_best_A": 0.4822542237903534,
+          "modes": 1,
+          "receptor_coverage": {
+            "input_heavy_sites": 3967,
+            "matching_heavy_sites": 3877,
+            "closest_omitted_site_to_crystal_angstrom": 5.999049341354012
+          }
+        }
+      }
+    },
+    {
+      "entry": "1GKC",
+      "component": "NFH",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "HOMO SAPIENS"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 7.07018741949732,
+          "top9_best_A": 1.0971858140053332,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 2.6162496094774497,
+          "top9_best_A": 1.096847099023545,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.2139377243649552,
+          "top9_best_A": 1.089929705197876,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 1.5320224304078354,
+          "top9_best_A": 1.5320224304078354,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2526,
+            "matching_heavy_sites": 2521,
+            "closest_omitted_site_to_crystal_angstrom": 27.135579116724234
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 1.5320224304078354,
+          "top9_best_A": 1.5320224304078354,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2526,
+            "matching_heavy_sites": 2521,
+            "closest_omitted_site_to_crystal_angstrom": 27.135579116724234
+          }
+        }
+      }
+    },
+    {
+      "entry": "1T40",
+      "component": "ID5",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 0.803665326799657,
+          "top9_best_A": 0.803665326799657,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.5421247204981277,
+          "top9_best_A": 1.0010995374729583,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.5605238409631192,
+          "top9_best_A": 0.7647426236042705,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 1.0949416161865178,
+          "top9_best_A": 1.0949416161865178,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2525,
+            "matching_heavy_sites": 2525,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 1.0949416161865178,
+          "top9_best_A": 1.0949416161865178,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2525,
+            "matching_heavy_sites": 2525,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1UML",
+      "component": "FR4",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "9913",
+          "species": "Bos taurus"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 5.165362472510932,
+          "top9_best_A": 1.4698165838984911,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 8.438612929052004,
+          "top9_best_A": 4.062039391211953,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 3.8206407502042383,
+          "top9_best_A": 3.8206407502042383,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 1.8975205512521451,
+          "top9_best_A": 1.3058952113513183,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2790,
+            "matching_heavy_sites": 2790,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 1.8975205512521451,
+          "top9_best_A": 1.3058952113513183,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2790,
+            "matching_heavy_sites": 2790,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1UNL",
+      "component": "RRC",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "HOMO SAPIENS"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 0.7931714859687314,
+          "top9_best_A": 0.7931714859687314,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 6.317957212519786,
+          "top9_best_A": 0.7885232685216076,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 6.267139982725528,
+          "top9_best_A": 0.8073220675599242,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.4981437466311224,
+          "top9_best_A": 0.4981437466311224,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 7096,
+            "matching_heavy_sites": 7084,
+            "closest_omitted_site_to_crystal_angstrom": 41.202738234248464
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.4981437466311224,
+          "top9_best_A": 0.4981437466311224,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 7096,
+            "matching_heavy_sites": 7084,
+            "closest_omitted_site_to_crystal_angstrom": 41.202738234248464
+          }
+        }
+      }
+    },
+    {
+      "entry": "1OF6",
+      "component": "DTY",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "4932",
+          "species": "SACCHAROMYCES CEREVISIAE"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.0686904049061459,
+          "top9_best_A": 1.0686904049061459,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.0107937064124788,
+          "top9_best_A": 0.8241773408865168,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.0163364282483502,
+          "top9_best_A": 1.0163364282483502,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 1.1890449625968411,
+          "top9_best_A": 1.1350744468976472,
+          "modes": 3,
+          "receptor_coverage": {
+            "input_heavy_sites": 20834,
+            "matching_heavy_sites": 20749,
+            "closest_omitted_site_to_crystal_angstrom": 19.21535250782561
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 1.1890449625968411,
+          "top9_best_A": 1.1350744468976472,
+          "modes": 3,
+          "receptor_coverage": {
+            "input_heavy_sites": 20834,
+            "matching_heavy_sites": 20749,
+            "closest_omitted_site_to_crystal_angstrom": 19.21535250782561
+          }
+        }
+      }
+    },
+    {
+      "entry": "1JD0",
+      "component": "AZM",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 5.857164215596276,
+          "top9_best_A": 1.6529784143967332,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 5.341101107449662,
+          "top9_best_A": 2.07343700781688,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 5.348397885779946,
+          "top9_best_A": 1.3618270852057544,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 1.9413860631399018,
+          "top9_best_A": 1.9413860631399018,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 4169,
+            "matching_heavy_sites": 4169,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 1.9413860631399018,
+          "top9_best_A": 1.9413860631399018,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 4169,
+            "matching_heavy_sites": 4169,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1N2J",
+      "component": "PAF",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "1773",
+          "species": "Mycobacterium tuberculosis"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1J3J",
+      "component": "CP6",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "5833",
+          "species": "Plasmodium falciparum"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1MZC",
+      "component": "BNE",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 6.002874760217573,
+          "top9_best_A": 4.8568932166266805,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 4.968611710240884,
+          "top9_best_A": 4.835249813431121,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 9.227002768365713,
+          "top9_best_A": 4.829816416179811,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 4.737293886959999,
+          "top9_best_A": 4.2941240284170386,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 5878,
+            "matching_heavy_sites": 5878,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 4.737293886959999,
+          "top9_best_A": 4.2941240284170386,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 5878,
+            "matching_heavy_sites": 5878,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1OWE",
+      "component": "675",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 2.201183461644708,
+          "top9_best_A": 0.9570780468317482,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 2.6547978750316807,
+          "top9_best_A": 1.2150176521351448,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 2.607453272744394,
+          "top9_best_A": 0.6998202343849068,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 1.8050288212254517,
+          "top9_best_A": 0.8328053084714224,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 1934,
+            "matching_heavy_sites": 1929,
+            "closest_omitted_site_to_crystal_angstrom": 20.253343279567453
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 1.8050288212254517,
+          "top9_best_A": 0.8328053084714224,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 1934,
+            "matching_heavy_sites": 1929,
+            "closest_omitted_site_to_crystal_angstrom": 20.253343279567453
+          }
+        }
+      }
+    },
+    {
+      "entry": "1T9B",
+      "component": "1CS",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "4932",
+          "species": "Saccharomyces cerevisiae"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 0.853622382402857,
+          "top9_best_A": 0.853622382402857,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 2.865485348372789,
+          "top9_best_A": 1.7311686835399833,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 2.8666544094193624,
+          "top9_best_A": 1.7463127952046957,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 2.1760871645745476,
+          "top9_best_A": 2.1760871645745476,
+          "modes": 9,
+          "preparation_recovery": "Vina-native Na/K atom types at deposited coordinates",
+          "receptor_coverage": {
+            "input_heavy_sites": 8933,
+            "matching_heavy_sites": 8853,
+            "closest_omitted_site_to_crystal_angstrom": 16.53737007507542
+          }
+        },
+        "vina_original": {
+          "status": "preparation_failed",
+          "reason": "Vina receptor or ligand preparation failed"
+        }
+      }
+    },
+    {
+      "entry": "1JLA",
+      "component": "TNK",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "11706",
+          "species": "HIV-1 M:B_HXB2R"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "2BR1",
+      "component": "PFP",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "HOMO SAPIENS"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 6.995285834538611,
+          "top9_best_A": 1.2480349229751215,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 9.106100857344924,
+          "top9_best_A": 1.0619702142066265,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 9.108179460054119,
+          "top9_best_A": 6.235478934623862,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 7.185896781315756,
+          "top9_best_A": 1.7307704084876632,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2198,
+            "matching_heavy_sites": 2182,
+            "closest_omitted_site_to_crystal_angstrom": 17.166880380546722
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 7.185896781315756,
+          "top9_best_A": 1.7307704084876632,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2198,
+            "matching_heavy_sites": 2182,
+            "closest_omitted_site_to_crystal_angstrom": 17.166880380546722
+          }
+        }
+      }
+    },
+    {
+      "entry": "1G9V",
+      "component": "RQ3",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 5.4794323045001665,
+          "top9_best_A": 5.4794323045001665,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 6.6024698093062115,
+          "top9_best_A": 3.2880511465000057,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 7.4462728484524385,
+          "top9_best_A": 5.963393195756925,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 4.938977226106635,
+          "top9_best_A": 4.4984501464393265,
+          "modes": 9,
+          "preparation_recovery": "Vina-native Fe atom type at the deposited iron site retained by Fixed Dock",
+          "receptor_coverage": {
+            "input_heavy_sites": 4388,
+            "matching_heavy_sites": 4388,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 4.9811328470539715,
+          "top9_best_A": 3.0365733648308257,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 4388,
+            "matching_heavy_sites": 4384,
+            "closest_omitted_site_to_crystal_angstrom": 14.246349356940533
+          }
+        }
+      }
+    },
+    {
+      "entry": "2BM2",
+      "component": "PM2",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "HOMO SAPIENS"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 3.054617695173436,
+          "top9_best_A": 2.196863433170119,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 2.255946228821365,
+          "top9_best_A": 1.1914533984452207,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.8602098083219784,
+          "top9_best_A": 0.8602098083219784,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.5646092749267728,
+          "top9_best_A": 0.5646092749267728,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 7582,
+            "matching_heavy_sites": 7518,
+            "closest_omitted_site_to_crystal_angstrom": 14.940519569278703
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.5646092749267728,
+          "top9_best_A": 0.5646092749267728,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 7582,
+            "matching_heavy_sites": 7518,
+            "closest_omitted_site_to_crystal_angstrom": 14.940519569278703
+          }
+        }
+      }
+    },
+    {
+      "entry": "1XOZ",
+      "component": "CIA",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.2070623407607246,
+          "top9_best_A": 1.2070623407607246,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.1100449034098605,
+          "top9_best_A": 1.1100449034098605,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.1108142980838815,
+          "top9_best_A": 1.1108142980838815,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 6.922235247922899,
+          "top9_best_A": 1.0202620015094832,
+          "modes": 5,
+          "receptor_coverage": {
+            "input_heavy_sites": 2639,
+            "matching_heavy_sites": 2639,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 6.922235247922899,
+          "top9_best_A": 1.0202620015094832,
+          "modes": 5,
+          "receptor_coverage": {
+            "input_heavy_sites": 2639,
+            "matching_heavy_sites": 2639,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1SQ5",
+      "component": "PAU",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "562",
+          "species": "Escherichia coli"
+        }
+      ],
+      "reason": "Gene source has no verified benign strain assignment"
+    },
+    {
+      "entry": "1YQY",
+      "component": "915",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "1392",
+          "species": "Bacillus anthracis"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1IA1",
+      "component": "TQ3",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "5476",
+          "species": "Candida albicans"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1HVY",
+      "component": "D16",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 5.8206586096151955,
+          "top9_best_A": 3.5370950898124014,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 5.723198370311613,
+          "top9_best_A": 2.645377431305881,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 5.686996429355307,
+          "top9_best_A": 2.6020578892003923,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 10.259358008667014,
+          "top9_best_A": 2.181068287560021,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 9316,
+            "matching_heavy_sites": 9316,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 10.259358008667014,
+          "top9_best_A": 2.181068287560021,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 9316,
+            "matching_heavy_sites": 9316,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1HWW",
+      "component": "SWA",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "7227",
+          "species": "Drosophila melanogaster"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 0.3011462338576825,
+          "top9_best_A": 0.3011462338576825,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.302341002291561,
+          "top9_best_A": 0.302341002291561,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.30159371677804925,
+          "top9_best_A": 0.30159371677804925,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.31094814680264543,
+          "top9_best_A": 0.31094814680264543,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 8182,
+            "matching_heavy_sites": 8182,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.31094814680264543,
+          "top9_best_A": 0.31094814680264543,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 8182,
+            "matching_heavy_sites": 8182,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1TT1",
+      "component": "KAI",
+      "group": "other_benign",
+      "sources": [
+        {
+          "taxid": "10116",
+          "species": "Rattus norvegicus"
+        }
+      ],
+      "reason": "Nonpathogenic model, domestic, or fermentation organism",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.2650848574963924,
+          "top9_best_A": 1.1193148591884237,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 1.1937638956957393,
+          "top9_best_A": 1.1937638956957393,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 1.2304532343815429,
+          "top9_best_A": 1.2304532343815429,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 3.4953514081801087,
+          "top9_best_A": 1.073538820909612,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 4016,
+            "matching_heavy_sites": 4008,
+            "closest_omitted_site_to_crystal_angstrom": 29.049410889035254
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 3.4953514081801087,
+          "top9_best_A": 1.073538820909612,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 4016,
+            "matching_heavy_sites": 4008,
+            "closest_omitted_site_to_crystal_angstrom": 29.049410889035254
+          }
+        }
+      }
+    },
+    {
+      "entry": "1Q41",
+      "component": "IXM",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.0593359330484453,
+          "top9_best_A": 1.0593359330484453,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.9690372394436516,
+          "top9_best_A": 0.9690372394436516,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.988769519101779,
+          "top9_best_A": 0.988769519101779,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 6.72383710249976,
+          "top9_best_A": 0.6126440355424316,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 5428,
+            "matching_heavy_sites": 5400,
+            "closest_omitted_site_to_crystal_angstrom": 18.376329720594374
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 6.72383710249976,
+          "top9_best_A": 0.6126440355424316,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 5428,
+            "matching_heavy_sites": 5400,
+            "closest_omitted_site_to_crystal_angstrom": 18.376329720594374
+          }
+        }
+      }
+    },
+    {
+      "entry": "1N1M",
+      "component": "A3M",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 0.9889383676448181,
+          "top9_best_A": 0.9889383676448181,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.6924271303417643,
+          "top9_best_A": 0.6924271303417643,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.6884700604722463,
+          "top9_best_A": 0.6884700604722463,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 4.673192823612852,
+          "top9_best_A": 0.7210112689826735,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 11912,
+            "matching_heavy_sites": 11912,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 4.673192823612852,
+          "top9_best_A": 0.7210112689826735,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 11912,
+            "matching_heavy_sites": 11912,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1KE5",
+      "component": "LS1",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 0.6867245599979285,
+          "top9_best_A": 0.6867245599979285,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.6500489653797665,
+          "top9_best_A": 0.6500489653797665,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.9849207624275514,
+          "top9_best_A": 0.9849207624275514,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 1.2969444022812602,
+          "top9_best_A": 1.2969444022812602,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2246,
+            "matching_heavy_sites": 2226,
+            "closest_omitted_site_to_crystal_angstrom": 12.168042118599029
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 1.2969444022812602,
+          "top9_best_A": 1.2969444022812602,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2246,
+            "matching_heavy_sites": 2226,
+            "closest_omitted_site_to_crystal_angstrom": 12.168042118599029
+          }
+        }
+      }
+    },
+    {
+      "entry": "1HP0",
+      "component": "AD3",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "5699",
+          "species": "Trypanosoma vivax"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1UOU",
+      "component": "CMU",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "HOMO SAPIENS"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 4.820219225888487,
+          "top9_best_A": 1.5863009469753837,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 4.7785430646406235,
+          "top9_best_A": 3.4209852520874744,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 4.785111612269352,
+          "top9_best_A": 4.122977175385525,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 6.655271388155407,
+          "top9_best_A": 0.5016229286027507,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 3188,
+            "matching_heavy_sites": 3163,
+            "closest_omitted_site_to_crystal_angstrom": 15.15088637671077
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 6.655271388155407,
+          "top9_best_A": 0.5016229286027507,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 3188,
+            "matching_heavy_sites": 3163,
+            "closest_omitted_site_to_crystal_angstrom": 15.15088637671077
+          }
+        }
+      }
+    },
+    {
+      "entry": "1TOW",
+      "component": "CRZ",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 3.79290080024858,
+          "top9_best_A": 1.260840389122313,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 4.621962000230957,
+          "top9_best_A": 3.3063671617684953,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 4.389126073485173,
+          "top9_best_A": 3.3063671617684953,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.6629160858224104,
+          "top9_best_A": 0.6629160858224104,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 1022,
+            "matching_heavy_sites": 1022,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.6629160858224104,
+          "top9_best_A": 0.6629160858224104,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 1022,
+            "matching_heavy_sites": 1022,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1LPZ",
+      "component": "CMB",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 1.0454518643270958,
+          "top9_best_A": 1.0454518643270958,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.7954947776384205,
+          "top9_best_A": 0.7954947776384205,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 0.8240346496052211,
+          "top9_best_A": 0.8240346496052211,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 0.6824279723897608,
+          "top9_best_A": 0.6824279723897608,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2248,
+            "matching_heavy_sites": 2248,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 0.6824279723897608,
+          "top9_best_A": 0.6824279723897608,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2248,
+            "matching_heavy_sites": 2248,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1VCJ",
+      "component": "IBA",
+      "group": "excluded",
+      "sources": [
+        {
+          "taxid": "107412",
+          "species": "Influenza B virus (B/Lee/40)"
+        }
+      ],
+      "reason": "Pathogenic or opportunistic source organism"
+    },
+    {
+      "entry": "1R1H",
+      "component": "BIR",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 2.1682179406775197,
+          "top9_best_A": 1.2786647672070077,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 0.9279043752753685,
+          "top9_best_A": 0.9279043752753685,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 2.3363348491999627,
+          "top9_best_A": 1.06298109286718,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 2.52404273421389,
+          "top9_best_A": 1.0695430219781108,
+          "modes": 8,
+          "receptor_coverage": {
+            "input_heavy_sites": 5596,
+            "matching_heavy_sites": 5596,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 2.52404273421389,
+          "top9_best_A": 1.0695430219781108,
+          "modes": 8,
+          "receptor_coverage": {
+            "input_heavy_sites": 5596,
+            "matching_heavy_sites": 5596,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "entry": "1OQ5",
+      "component": "CEL",
+      "group": "human_receptor",
+      "sources": [
+        {
+          "taxid": "9606",
+          "species": "Homo sapiens"
+        }
+      ],
+      "reason": "Human polypeptide source",
+      "results": {
+        "default": {
+          "status": "ok",
+          "top1_A": 4.201460707850948,
+          "top9_best_A": 0.8088551990788729,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "top1_A": 5.052595307897182,
+          "top9_best_A": 3.5470659996895813,
+          "modes": 9
+        },
+        "iterative": {
+          "status": "ok",
+          "top1_A": 4.157475566836942,
+          "top9_best_A": 3.9698199762031448,
+          "modes": 9
+        },
+        "vina_repaired": {
+          "status": "ok",
+          "top1_A": 3.5920050164861324,
+          "top9_best_A": 2.7413279768978893,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2036,
+            "matching_heavy_sites": 2031,
+            "closest_omitted_site_to_crystal_angstrom": 18.679474939087555
+          }
+        },
+        "vina_original": {
+          "status": "ok",
+          "top1_A": 3.5920050164861324,
+          "top9_best_A": 2.7413279768978893,
+          "modes": 9,
+          "receptor_coverage": {
+            "input_heavy_sites": 2036,
+            "matching_heavy_sites": 2031,
+            "closest_omitted_site_to_crystal_angstrom": 18.679474939087555
+          }
+        }
+      }
+    }
+  ]
+}

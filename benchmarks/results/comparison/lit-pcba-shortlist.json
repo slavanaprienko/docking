@@ -1,0 +1,78 @@
+{
+  "ESR1_ant": {
+    "eligible": 3916,
+    "active": 80,
+    "prepared": 3915,
+    "initial_scored": 3915,
+    "shortlist": 196,
+    "reranked_scored": 196,
+    "shortlist_actives": 9,
+    "cutoff": 40,
+    "initial_top1_hits": 0,
+    "reranked_top1_hits": 0,
+    "difference": 0,
+    "file_sha256": {
+      "initial.tsv": "5c2ad5ade4face3c2fcdf5cf6dab7c1b7882ecce984916fb7f3f2b3a452f7f6a",
+      "rerank.tsv": "1fd74c1a96eee0c1acba3542af1cc67e2e6145e833a2dcb3dc09eac21294b8a9",
+      "ranks.json": "7e3a1eb469c253370b7c88fcc5a4953279319511557f3900f6fb78a6c5cd9726",
+      "shortlist.cif": "733d5627377401233191ed8d568bdd2be6343b7a89e6ffb7955dddbee354fa0d"
+    }
+  },
+  "ESR1_ago": {
+    "eligible": 4400,
+    "active": 7,
+    "prepared": 4398,
+    "initial_scored": 4398,
+    "shortlist": 220,
+    "reranked_scored": 220,
+    "shortlist_actives": 0,
+    "cutoff": 44,
+    "initial_top1_hits": 0,
+    "reranked_top1_hits": 0,
+    "difference": 0,
+    "file_sha256": {
+      "initial.tsv": "d97dcdd978ef4376de40fa085154feb44c6a47c46b05abc7684aac7383a36a7a",
+      "rerank.tsv": "88596fbce671a52aaf1ba03ce859bb411ddf5610c1c5b8e6b700ac58b2ebbc00",
+      "ranks.json": "ff041be964a0fbd70e5340d1692709ca4a4ecf69d456a9e9aaf6bbee05ea52b6",
+      "shortlist.cif": "78b9433e8599d1723e55966c5ce710fb34223db786d02806410635a09b194b1d"
+    }
+  },
+  "PPARG": {
+    "eligible": 4105,
+    "active": 22,
+    "prepared": 4104,
+    "initial_scored": 4104,
+    "shortlist": 206,
+    "reranked_scored": 206,
+    "shortlist_actives": 6,
+    "cutoff": 42,
+    "initial_top1_hits": 0,
+    "reranked_top1_hits": 1,
+    "difference": 1,
+    "file_sha256": {
+      "initial.tsv": "a2f6d6bd8abce0c079ce78c9a71fd0caeb996f5dd3e48ae99d5d38ade6348b9b",
+      "rerank.tsv": "1408b82b75169a10052fc30f739d15833019676a1e04a8bed175534d8fd7bdb2",
+      "ranks.json": "84638071ace6084ae642d07c7027037e65fd8e6a9b11bf9160ea42667a81b0d6",
+      "shortlist.cif": "4591a6cf8f589655b6b6be39479f4aa89f8805b684f2b30c462af6fca7738a2e"
+    }
+  },
+  "TP53": {
+    "eligible": 3420,
+    "active": 64,
+    "prepared": 3420,
+    "initial_scored": 3420,
+    "shortlist": 171,
+    "reranked_scored": 171,
+    "shortlist_actives": 6,
+    "cutoff": 35,
+    "initial_top1_hits": 2,
+    "reranked_top1_hits": 2,
+    "difference": 0,
+    "file_sha256": {
+      "initial.tsv": "99ab4808c24635ca88b7659e0a9abff998324046bb58a3a3185a746d1c9dd2bc",
+      "rerank.tsv": "5495a2d67bfcb7cc380bdbb85af3a7b1b9343b399f4184e9fb99b7cb75aec7bc",
+      "ranks.json": "91c6225400d305ee0b896a41c98777912d42174409188da53e10a490a6261eb0",
+      "shortlist.cif": "239a7e8c15bd6202f113e3a1ff4d568a50c652dd8208666eab42d65405714f5b"
+    }
+  }
+}

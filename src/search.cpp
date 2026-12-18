@@ -839,14 +839,29 @@ std::vector<Seed> box_starts(const Grid& grid, Box box, const Ligand& ligand,
         const unsigned ci = i / options.orientations;
         const auto rotation = schedule.empty() ? orientation(ci, i % options.orientations + 1, options.seed).rotation
                                                : schedule[i].rotation;
-        const Transform pose{rotation, box.center};
+        Transform pose{rotation, box.center};
         const auto& shape = shapes[ci];
-        float score = shape.strain;
-        for (const auto atom : ligand.heavy_atoms) {
-            const float energy = grid.sample(ligand.atoms[atom].type, pose(shape.points[atom])).score;
-            score += energy > 1 ? std::sqrt(energy) : energy;
+        pool[i] = {pose, ci, std::numeric_limits<float>::infinity()};
+        // Try short translations down the softened grid energy gradient.
+        // Keep the best placement, including the original, before diversity filtering.
+        constexpr float steps[] = {1.4f, 1.0f, 0.6f};
+        for (unsigned trial = 0; ; ++trial) {
+            const bool translate = options.relax_box && trial < std::size(steps);
+            float score = shape.strain;
+            Vec slope{};
+            for (const auto atom : ligand.heavy_atoms) {
+                const auto sample = grid.sample(ligand.atoms[atom].type, pose(shape.points[atom]));
+                const float energy = sample.score;
+                const float term = energy > 1 ? std::sqrt(energy) : energy;
+                score += term;
+                if (translate) slope += sample.gradient * (energy > 1 ? 0.5f / term : 1.0f);
+            }
+            if (score < pool[i].score) pool[i] = {pose, ci, score};
+            if (!translate) break;
+            const float norm = std::sqrt(dot(slope, slope));
+            if (!(norm > 1e-5f)) break;
+            pose.origin -= slope * (steps[trial] / norm);
         }
-        pool[i] = {pose, ci, score};
     });
     std::vector<std::size_t> order;
     order.reserve(count);
@@ -1554,14 +1569,46 @@ std::vector<Result> refine_starts(const Grid& grid, Box box, const Ligand& ligan
                                       std::min(24u, local_count / 2 + local_count % 2));
         if (!parents.empty()) {
             std::vector<Result> local(local_count);
-            parallel_for(local_count, options.threads, [&](unsigned i) {
-                const auto parent = parents[i % parents.size()];
-                const auto point = parameters(parent);
-                const auto& scale = scale_for(parent);
-                Vector trial(point.begin(), point.end());
-                perturb_basin(trial, scale, options.seed, i);
-                local[i] = refine(objective_for(parent), scale, options.steps, nullptr, trial);
-            });
+            if (options.iterative) {
+                // A walk owns one parent and a fixed sequence of output slots.
+                // Acceptance changes the next proposal, not which trials are saved.
+                const unsigned lanes = static_cast<unsigned>(parents.size());
+                parallel_for(lanes, options.threads, [&](unsigned lane) {
+                    const unsigned parent = parents[lane];
+                    const auto point = parameters(parent);
+                    const auto& scale = scale_for(parent);
+                    Vector current(point.begin(), point.end());
+                    float energy = refined[parent].score;
+                    const auto seed = options.seed + 0x1701;
+                    for (unsigned i = lane; i < local_count; i += lanes) {
+                        Vector trial = current;
+                        const auto stream = std::uint64_t(i) * 13;
+                        if (trial.size() > 6 && shift(seed, stream) < .7f) {
+                            const auto axis = 6 + std::size_t(shift(seed, stream + 1) * (trial.size() - 6));
+                            trial[axis] += tau * (shift(seed, stream + 2) - .5f) / scale[axis];
+                        } else {
+                            perturb_basin(trial, scale, options.seed, i + i / lanes);
+                        }
+                        local[i] = refine(objective_for(parent), scale, options.steps, nullptr, trial);
+                        const float temperature = .4f + 1.6f * float(lane % 4) / 3;
+                        const float delta = local[i].score - energy;
+                        if (in_box(grid, ligand, local[i]) &&
+                            (delta <= 0 || shift(seed, stream + 3) < std::exp(-delta / temperature))) {
+                            current.swap(trial);
+                            energy = local[i].score;
+                        }
+                    }
+                });
+            } else {
+                parallel_for(local_count, options.threads, [&](unsigned i) {
+                    const auto parent = parents[i % parents.size()];
+                    const auto point = parameters(parent);
+                    const auto& scale = scale_for(parent);
+                    Vector trial(point.begin(), point.end());
+                    perturb_basin(trial, scale, options.seed, i);
+                    local[i] = refine(objective_for(parent), scale, options.steps, nullptr, trial);
+                });
+            }
             refined.insert(refined.end(), std::make_move_iterator(local.begin()), std::make_move_iterator(local.end()));
         }
     }

@@ -1,0 +1,6056 @@
+{
+  "evidence": {
+    "engine": "fixed-dock 0.4.0",
+    "engine_sha256": "58e15ef0c0af559ea85bbd8d94df7bd6f49f03aaeffed60f4703970e491a1bcb",
+    "weights_sha256": "7e92920c03e6b51d44064bf89316ce019f70b711dcc36f7518706ee1398eda2a",
+    "rdkit": "2023.09.5",
+    "gemmi": "0.7.5",
+    "registration_sha256": "712b2c465eff7d9e6fe55105989cf342b59e1b38b60ec9b74b5f9a8851e7a919",
+    "archived_results_sha256": "e267950714afe54c5dd3f80c800d3e16ecff5050bc04415b341f6494db0e8ae8",
+    "reference_manifest_sha256": "00c111c6cb4c2e1c61d2d11e8be6f1051697392d44c467d205bd7debf3a979d9",
+    "archived_vina": "AutoDock Vina v1.2.7",
+    "settings": {
+      "default": [],
+      "thorough": [
+        "--thorough"
+      ],
+      "thorough_fitted": [
+        "--thorough",
+        "--score-weights",
+        "casf-two-range.fdweights"
+      ],
+      "iterative": [
+        "--iterative"
+      ],
+      "iterative_fitted": [
+        "--iterative",
+        "--score-weights",
+        "casf-two-range.fdweights"
+      ]
+    }
+  },
+  "summary": {
+    "holo": {
+      "intended": 38,
+      "by_arm": {
+        "default": {
+          "paired": 38,
+          "missing": {},
+          "first": {
+            "native": 16,
+            "vina": 24,
+            "native_only": [
+              "1XOZ",
+              "7ZHP",
+              "8AAU",
+              "8EX2",
+              "7UQ3"
+            ],
+            "vina_only": [
+              "7UAS",
+              "1YGC",
+              "7TYP",
+              "8BOM",
+              "1HWI",
+              "2BM2",
+              "8FLV",
+              "6Z2C",
+              "7N6F",
+              "1GKC",
+              "7OPG",
+              "6ZC3",
+              "8AEM"
+            ],
+            "native_intended": 16,
+            "vina_intended": 24
+          },
+          "top9": {
+            "native": 29,
+            "vina": 33,
+            "native_only": [
+              "7FHA",
+              "7ZHP",
+              "1R58"
+            ],
+            "vina_only": [
+              "7UAS",
+              "1YGC",
+              "8BOM",
+              "6YT6",
+              "7R9N",
+              "2BM2",
+              "1R55"
+            ],
+            "native_intended": 29,
+            "vina_intended": 33
+          }
+        },
+        "thorough": {
+          "paired": 38,
+          "missing": {},
+          "first": {
+            "native": 24,
+            "vina": 24,
+            "native_only": [
+              "6YT6",
+              "1XOZ",
+              "7FHA",
+              "7ZHP",
+              "8AAU",
+              "8EX2",
+              "1R55",
+              "1R58",
+              "7UQ3"
+            ],
+            "vina_only": [
+              "1YGC",
+              "2BM2",
+              "8FLV",
+              "1XOQ",
+              "6Z2C",
+              "7N6F",
+              "7OPG",
+              "6ZC3",
+              "8AEM"
+            ],
+            "native_intended": 24,
+            "vina_intended": 24
+          },
+          "top9": {
+            "native": 33,
+            "vina": 33,
+            "native_only": [
+              "7FHA",
+              "7ZHP",
+              "1R58"
+            ],
+            "vina_only": [
+              "1YGC",
+              "7N6F",
+              "1UOU"
+            ],
+            "native_intended": 33,
+            "vina_intended": 33
+          }
+        },
+        "thorough_fitted": {
+          "paired": 38,
+          "missing": {},
+          "first": {
+            "native": 22,
+            "vina": 24,
+            "native_only": [
+              "7R9N",
+              "1XOZ",
+              "7ZHP",
+              "8AAU",
+              "8EX2",
+              "7UQ3"
+            ],
+            "vina_only": [
+              "1YGC",
+              "2BM2",
+              "8FLV",
+              "7N6F",
+              "1GKC",
+              "7OPG",
+              "6ZC3",
+              "8AEM"
+            ],
+            "native_intended": 22,
+            "vina_intended": 24
+          },
+          "top9": {
+            "native": 33,
+            "vina": 33,
+            "native_only": [
+              "7FHA",
+              "7ZHP",
+              "1R58"
+            ],
+            "vina_only": [
+              "1YGC",
+              "7N6F",
+              "1UOU"
+            ],
+            "native_intended": 33,
+            "vina_intended": 33
+          }
+        },
+        "iterative": {
+          "paired": 38,
+          "missing": {},
+          "first": {
+            "native": 20,
+            "vina": 24,
+            "native_only": [
+              "1XOZ",
+              "7FHA",
+              "7ZHP",
+              "8EX2",
+              "1R55",
+              "7UQ3"
+            ],
+            "vina_only": [
+              "1YGC",
+              "1HWI",
+              "2BM2",
+              "8FLV",
+              "1XOQ",
+              "7N6F",
+              "1GKC",
+              "7OPG",
+              "6ZC3",
+              "8AEM"
+            ],
+            "native_intended": 20,
+            "vina_intended": 24
+          },
+          "top9": {
+            "native": 33,
+            "vina": 33,
+            "native_only": [
+              "7FHA",
+              "7ZHP",
+              "1R58"
+            ],
+            "vina_only": [
+              "1YGC",
+              "7N6F",
+              "1UOU"
+            ],
+            "native_intended": 33,
+            "vina_intended": 33
+          }
+        },
+        "iterative_fitted": {
+          "paired": 38,
+          "missing": {},
+          "first": {
+            "native": 24,
+            "vina": 24,
+            "native_only": [
+              "6YT6",
+              "1XOZ",
+              "7FHA",
+              "7ZHP",
+              "8AAU",
+              "8EX2",
+              "7UQ3"
+            ],
+            "vina_only": [
+              "1YGC",
+              "1HWI",
+              "8FLV",
+              "7N6F",
+              "7OPG",
+              "6ZC3",
+              "8AEM"
+            ],
+            "native_intended": 24,
+            "vina_intended": 24
+          },
+          "top9": {
+            "native": 33,
+            "vina": 33,
+            "native_only": [
+              "7FHA",
+              "7ZHP",
+              "1R58"
+            ],
+            "vina_only": [
+              "1YGC",
+              "7N6F",
+              "1UOU"
+            ],
+            "native_intended": 33,
+            "vina_intended": 33
+          }
+        },
+        "historical_fixed": {
+          "paired": 38,
+          "missing": {},
+          "first": {
+            "native": 26,
+            "vina": 24,
+            "native_only": [
+              "6YT6",
+              "7R9N",
+              "1XOZ",
+              "7ZHP",
+              "8AAU",
+              "8EX2",
+              "1R55",
+              "1R58",
+              "7UQ3"
+            ],
+            "vina_only": [
+              "1YGC",
+              "2BM2",
+              "7N6F",
+              "1GKC",
+              "7OPG",
+              "6ZC3",
+              "8AEM"
+            ],
+            "native_intended": 26,
+            "vina_intended": 24
+          },
+          "top9": {
+            "native": 34,
+            "vina": 33,
+            "native_only": [
+              "7FHA",
+              "7ZHP",
+              "1R58"
+            ],
+            "vina_only": [
+              "1YGC",
+              "1UOU"
+            ],
+            "native_intended": 34,
+            "vina_intended": 33
+          }
+        }
+      }
+    },
+    "holo_original_only": {
+      "intended": 38,
+      "by_arm": {
+        "default": {
+          "paired": 37,
+          "missing": {
+            "1XM6": {
+              "vina": "Meeko TLS failure"
+            }
+          },
+          "first": {
+            "native": 16,
+            "vina": 24,
+            "native_only": [
+              "1XOZ",
+              "7ZHP",
+              "8AAU",
+              "8EX2",
+              "7UQ3"
+            ],
+            "vina_only": [
+              "7UAS",
+              "1YGC",
+              "7TYP",
+              "8BOM",
+              "1HWI",
+              "2BM2",
+              "8FLV",
+              "6Z2C",
+              "7N6F",
+              "1GKC",
+              "7OPG",
+              "6ZC3",
+              "8AEM"
+            ],
+            "native_intended": 16,
+            "vina_intended": 24
+          },
+          "top9": {
+            "native": 28,
+            "vina": 32,
+            "native_only": [
+              "7FHA",
+              "7ZHP",
+              "1R58"
+            ],
+            "vina_only": [
+              "7UAS",
+              "1YGC",
+              "8BOM",
+              "6YT6",
+              "7R9N",
+              "2BM2",
+              "1R55"
+            ],
+            "native_intended": 29,
+            "vina_intended": 32
+          }
+        },
+        "thorough": {
+          "paired": 37,
+          "missing": {
+            "1XM6": {
+              "vina": "Meeko TLS failure"
+            }
+          },
+          "first": {
+            "native": 24,
+            "vina": 24,
+            "native_only": [
+              "6YT6",
+              "1XOZ",
+              "7FHA",
+              "7ZHP",
+              "8AAU",
+              "8EX2",
+              "1R55",
+              "1R58",
+              "7UQ3"
+            ],
+            "vina_only": [
+              "1YGC",
+              "2BM2",
+              "8FLV",
+              "1XOQ",
+              "6Z2C",
+              "7N6F",
+              "7OPG",
+              "6ZC3",
+              "8AEM"
+            ],
+            "native_intended": 24,
+            "vina_intended": 24
+          },
+          "top9": {
+            "native": 32,
+            "vina": 32,
+            "native_only": [
+              "7FHA",
+              "7ZHP",
+              "1R58"
+            ],
+            "vina_only": [
+              "1YGC",
+              "7N6F",
+              "1UOU"
+            ],
+            "native_intended": 33,
+            "vina_intended": 32
+          }
+        },
+        "thorough_fitted": {
+          "paired": 37,
+          "missing": {
+            "1XM6": {
+              "vina": "Meeko TLS failure"
+            }
+          },
+          "first": {
+            "native": 22,
+            "vina": 24,
+            "native_only": [
+              "7R9N",
+              "1XOZ",
+              "7ZHP",
+              "8AAU",
+              "8EX2",
+              "7UQ3"
+            ],
+            "vina_only": [
+              "1YGC",
+              "2BM2",
+              "8FLV",
+              "7N6F",
+              "1GKC",
+              "7OPG",
+              "6ZC3",
+              "8AEM"
+            ],
+            "native_intended": 22,
+            "vina_intended": 24
+          },
+          "top9": {
+            "native": 32,
+            "vina": 32,
+            "native_only": [
+              "7FHA",
+              "7ZHP",
+              "1R58"
+            ],
+            "vina_only": [
+              "1YGC",
+              "7N6F",
+              "1UOU"
+            ],
+            "native_intended": 33,
+            "vina_intended": 32
+          }
+        },
+        "iterative": {
+          "paired": 37,
+          "missing": {
+            "1XM6": {
+              "vina": "Meeko TLS failure"
+            }
+          },
+          "first": {
+            "native": 20,
+            "vina": 24,
+            "native_only": [
+              "1XOZ",
+              "7FHA",
+              "7ZHP",
+              "8EX2",
+              "1R55",
+              "7UQ3"
+            ],
+            "vina_only": [
+              "1YGC",
+              "1HWI",
+              "2BM2",
+              "8FLV",
+              "1XOQ",
+              "7N6F",
+              "1GKC",
+              "7OPG",
+              "6ZC3",
+              "8AEM"
+            ],
+            "native_intended": 20,
+            "vina_intended": 24
+          },
+          "top9": {
+            "native": 32,
+            "vina": 32,
+            "native_only": [
+              "7FHA",
+              "7ZHP",
+              "1R58"
+            ],
+            "vina_only": [
+              "1YGC",
+              "7N6F",
+              "1UOU"
+            ],
+            "native_intended": 33,
+            "vina_intended": 32
+          }
+        },
+        "iterative_fitted": {
+          "paired": 37,
+          "missing": {
+            "1XM6": {
+              "vina": "Meeko TLS failure"
+            }
+          },
+          "first": {
+            "native": 24,
+            "vina": 24,
+            "native_only": [
+              "6YT6",
+              "1XOZ",
+              "7FHA",
+              "7ZHP",
+              "8AAU",
+              "8EX2",
+              "7UQ3"
+            ],
+            "vina_only": [
+              "1YGC",
+              "1HWI",
+              "8FLV",
+              "7N6F",
+              "7OPG",
+              "6ZC3",
+              "8AEM"
+            ],
+            "native_intended": 24,
+            "vina_intended": 24
+          },
+          "top9": {
+            "native": 32,
+            "vina": 32,
+            "native_only": [
+              "7FHA",
+              "7ZHP",
+              "1R58"
+            ],
+            "vina_only": [
+              "1YGC",
+              "7N6F",
+              "1UOU"
+            ],
+            "native_intended": 33,
+            "vina_intended": 32
+          }
+        },
+        "historical_fixed": {
+          "paired": 37,
+          "missing": {
+            "1XM6": {
+              "vina": "Meeko TLS failure"
+            }
+          },
+          "first": {
+            "native": 26,
+            "vina": 24,
+            "native_only": [
+              "6YT6",
+              "7R9N",
+              "1XOZ",
+              "7ZHP",
+              "8AAU",
+              "8EX2",
+              "1R55",
+              "1R58",
+              "7UQ3"
+            ],
+            "vina_only": [
+              "1YGC",
+              "2BM2",
+              "7N6F",
+              "1GKC",
+              "7OPG",
+              "6ZC3",
+              "8AEM"
+            ],
+            "native_intended": 26,
+            "vina_intended": 24
+          },
+          "top9": {
+            "native": 33,
+            "vina": 32,
+            "native_only": [
+              "7FHA",
+              "7ZHP",
+              "1R58"
+            ],
+            "vina_only": [
+              "1YGC",
+              "1UOU"
+            ],
+            "native_intended": 34,
+            "vina_intended": 32
+          }
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "7UAS",
+      "panel": "holo",
+      "site": [
+        -16.536725,
+        -23.415925,
+        -24.4456
+      ],
+      "chain": "A",
+      "accession": "P61964",
+      "component": "MBU",
+      "receipt_sha256": "a801578d59ba64bc2f48c5007138e435bd6bbca2cf68d07b1da46112436f8578",
+      "input_sha256": {
+        "holo-7UAS-receptor.cif": "6d399c68af003c312ebc84a855596b9fc6e847de2e6bcbfb784b248f861ad936",
+        "holo-7UAS-ideal.cif": "43024da9c11bd420db3be90806d16dd53e4608331eceb063d68c4bee47ee9f69"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0264486595782567,
+            1.6422714219945498,
+            6.845051771060612,
+            5.294546833653473,
+            3.0656132335146253,
+            6.763693572856476,
+            7.376009727708472,
+            7.120065956418522,
+            6.05557616534133
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.4337610229146922,
+            2.4611518847889093,
+            6.430278605939248,
+            3.2232357267193477,
+            5.328521455338244
+          ],
+          "modes": 5
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.3373825751257566,
+            1.8844401265362611,
+            1.0851792831140852,
+            3.0427017931437184,
+            2.2887751943998347,
+            1.332677835975372,
+            2.809351849404058,
+            2.40524253496399,
+            2.7097266850643806
+          ],
+          "modes": 9,
+          "pose_sha256": "98b13c0c9b2ddec2e0f2c889a34a85027e03107eb9e3cd045feb874c94c2c118",
+          "seconds": 0.8879470410756767
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.29654100783585,
+            1.3347636910704457,
+            2.250474003848967,
+            2.2933806913048698,
+            1.3544194055941463,
+            3.0038789286520853,
+            2.965223475473645,
+            1.3704081483266217,
+            2.462001429477651
+          ],
+          "modes": 9,
+          "pose_sha256": "bdb368bd86d147776fc69145a5e1819fd4cc45e980b3415ad5e54f844926d082",
+          "seconds": 0.7293007920961827
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.3528173059397195,
+            2.1074625054197282,
+            3.0582979533966275,
+            1.6472425866429028,
+            2.5876309018579136,
+            4.967568899622833,
+            4.899108321827555,
+            3.564033692987483,
+            3.0285859711257994
+          ],
+          "modes": 9,
+          "pose_sha256": "34f464acf73480253a223730a0fcbf02c53f4f877730797069c6fa1e8f49a1f0",
+          "seconds": 1.051527834031731
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8075758241490396,
+            1.4927862666001455,
+            2.377630729055713,
+            3.0342255742610833,
+            1.6776403518036873,
+            2.48474005255077,
+            4.875881653480732,
+            2.7730414509613808,
+            2.8955129640100044
+          ],
+          "modes": 9,
+          "pose_sha256": "941dccd3ab1972ad0e4a54e59a40f20c1bfd9ca4041ee9ed57771bc122a8094d",
+          "seconds": 0.2943427078425884
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.2811943325944593,
+            5.294546833653473,
+            5.072646843118493,
+            2.937672611949807,
+            7.376009727708472,
+            5.357743282157144,
+            4.403709615880683,
+            7.026922388428664,
+            5.37283233143842
+          ],
+          "modes": 9,
+          "pose_sha256": "fa76fb3192557d06e20b76f6d0efadeaf0d15282921cdc38c7f2cfc0c1ff22b6",
+          "seconds": 0.13346779183484614
+        }
+      },
+      "receptor_adapter_omissions": 70,
+      "receptor_adapter_nearest_omitted_A": 9.12330559610934,
+      "reference_sha256": "6a86acc00c41c2ed2cb6a8ca5ddcfc891ef89a899e2237abfceff27fa4211203"
+    },
+    {
+      "id": "1YGC",
+      "panel": "holo",
+      "site": [
+        10.570105,
+        41.478421,
+        32.491158
+      ],
+      "chain": "",
+      "accession": "P08709",
+      "component": "905",
+      "receipt_sha256": "82941319aa7aecb877ebfc7b028827ffdbf048059196617328e56de088ebe144",
+      "input_sha256": {
+        "holo-1YGC-receptor.cif": "01af639e50be67d7f458ee8204be8b5069b752e439b61055289074b33cfbac5b",
+        "holo-1YGC-ideal.cif": "b15c588808a4520e45bf4332012227268fa013e0c94e57c20528852f9bd8ae15"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.33634616830595,
+            6.805596588006391,
+            8.170080542104447,
+            7.620008569048228,
+            8.360610199022558,
+            3.0026053185437758,
+            6.7170333352291,
+            5.4123935425047724,
+            5.570338780234012
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.7423237810162429,
+            3.8797068256031393,
+            2.4883309984595567,
+            1.3566958992927989,
+            3.0506275066304847,
+            4.429745908716376,
+            5.794810725304604,
+            2.8896733971342266,
+            5.95898959335257
+          ],
+          "modes": 9
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.7821328052192698,
+            2.1407104150995733,
+            3.2000046951034626,
+            4.575820803850099,
+            3.9784176308585684,
+            2.772651605508041,
+            3.2870501044169322,
+            7.408117618158725,
+            2.888160304725046
+          ],
+          "modes": 9,
+          "pose_sha256": "4904e7fc2a6452a21af1775846f6a4559e5620b459c2a72fc25f62b18dc1f602",
+          "seconds": 0.28053091699257493
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.9922946283071994,
+            3.607524790373296,
+            3.5766573689689647,
+            2.1383226402215842,
+            4.5684757503258995,
+            2.6674946878060846,
+            2.7619967939403627,
+            6.975666181693406,
+            4.4317994815875865
+          ],
+          "modes": 9,
+          "pose_sha256": "e70d85815f31c2d3306abfc41543ea814e6839e27ce81868f84096c8054dceaf",
+          "seconds": 0.34068054193630815
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.929306317378357,
+            2.1404407582256706,
+            3.65148950728906,
+            3.2214599533114594,
+            3.5668893004010918,
+            4.447172691130494,
+            3.1457492110281464,
+            2.0679881305014143,
+            2.748427260462359
+          ],
+          "modes": 9,
+          "pose_sha256": "d8e5fbca700bd53fe09bb6129976c48558faf06907bd2efd34e0cdb94352152c",
+          "seconds": 0.6621102499775589
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.4766387305693316,
+            2.1588894337988735,
+            3.7571075374058145,
+            3.5169848902373593,
+            4.461831212600589,
+            2.799782524590079,
+            3.342274790586417,
+            7.750645764725876,
+            2.698470902976448
+          ],
+          "modes": 9,
+          "pose_sha256": "46df9e35b18d93a6e8936137fb4ba1871c14ec5216940afcc8089167c184a1de",
+          "seconds": 0.8042995829600841
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.1022200933274022,
+            2.717135105555501,
+            2.541282463380293,
+            7.141388372000002,
+            2.7316121907266253,
+            8.078769283192374,
+            4.878512459783531,
+            6.731446079194668,
+            6.3789029382018345
+          ],
+          "modes": 9,
+          "pose_sha256": "2db739ee76c5a3628845c56e0d59be5ace5c672525b8671483d5cdfb6416dfde",
+          "seconds": 0.11212883400730789
+        }
+      },
+      "receptor_adapter_omissions": 16,
+      "receptor_adapter_nearest_omitted_A": 16.580627099117812,
+      "reference_sha256": "6312f6ff04106573e2309a12ce7180dab138ffc576a6715b2a250e06146b77a8"
+    },
+    {
+      "id": "7TYP",
+      "panel": "holo",
+      "site": [
+        -36.457405,
+        -13.067919,
+        18.292378
+      ],
+      "chain": "A",
+      "accession": "Q15562",
+      "component": "KUR",
+      "receipt_sha256": "85fa5e9a07f9065c742b80dd019bb0680b69aec337243a28412baaf025c6ac27",
+      "input_sha256": {
+        "holo-7TYP-receptor.cif": "bab82e778249244b6b398ee04144183276201b443caa170972c435f1f6cefe09",
+        "holo-7TYP-ideal.cif": "4e64b850b185955cfea08d3efb3eaf9873f4848d166d21be27dd01102cf27e40"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8398001596261503,
+            4.563918969985619,
+            1.5144878019192365,
+            1.3643077291174923,
+            4.5237547088315555,
+            4.390231175160523,
+            4.5206765266549045,
+            10.129069378426282,
+            4.118376050325162
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.7117598668849684,
+            2.0829338651254594,
+            4.0642805752795415
+          ],
+          "modes": 3
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.5832560355337517,
+            0.9575609281299446,
+            4.5374823909717135,
+            1.6372302799116132,
+            1.4738470312829695,
+            4.524063947919488,
+            2.032442727027911,
+            2.324679390623402,
+            3.955061355556474
+          ],
+          "modes": 9,
+          "pose_sha256": "dea25a2732859e0eff4176ab8f4735ff3e509363da6bef54edfef040dc154f06",
+          "seconds": 0.3031406248919666
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.5456745223102173,
+            0.74977522884114,
+            1.6404473046060304,
+            4.484899139906619,
+            1.405723017006032,
+            2.191946621773145,
+            3.933493725066195,
+            4.069896163527012,
+            2.408891227055258
+          ],
+          "modes": 9,
+          "pose_sha256": "79a7cb4a3970a848187e78c9938e27646c61dce0621644185fa4fff63632770b",
+          "seconds": 0.6861007087863982
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.587160218479403,
+            1.0270656564712417,
+            2.2455563967714287,
+            2.6018153112882656,
+            4.390231175160523,
+            2.0726104678934782,
+            4.105965732009028,
+            10.129069378426282,
+            4.208524558110147
+          ],
+          "modes": 9,
+          "pose_sha256": "da78388e0a304beff07e19a117ded780e0ac91a959c6a12ec9cef0869a2c804b",
+          "seconds": 0.07155491691082716
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.3980431267755384,
+            0.8468673938124568,
+            4.4391586940027885,
+            1.4218585060938207,
+            2.191946621773145,
+            2.625782864419882,
+            2.025630066210298,
+            1.7872321262900477,
+            3.8704309709748186
+          ],
+          "modes": 9,
+          "pose_sha256": "ad1bfbcda55834c93b8d7219b2f00ba0beb942081d890288dbb38fb951d8b893",
+          "seconds": 0.5418057080823928
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.5742199225631068,
+            0.9575609281299446,
+            4.5318275380462785,
+            1.6433407652738403,
+            1.5095355577130343,
+            4.51589321017179,
+            1.4708937122384818,
+            2.0403234372639667,
+            2.2123163482795283
+          ],
+          "modes": 9,
+          "pose_sha256": "1c1b41e38ddf7dae8476c23bb3fc2a87cc5f40c9699fc22236fcfe834c83d1b7",
+          "seconds": 0.23923191707581282
+        }
+      },
+      "receptor_adapter_omissions": 50,
+      "receptor_adapter_nearest_omitted_A": 14.590611262041081,
+      "reference_sha256": "06b856ec32653dc7cb5b8bb81fb422ba5b4a6ecc82891f5c05326db88cb34af7"
+    },
+    {
+      "id": "8BOM",
+      "panel": "holo",
+      "site": [
+        -83.032385,
+        -19.056991,
+        87.192229
+      ],
+      "chain": "A",
+      "accession": "P29317",
+      "component": "QU6",
+      "receipt_sha256": "c6d9544c6996a40099d1656ef0ed808d08f3c507d0f2bc2abab2b36ce72d1960",
+      "input_sha256": {
+        "holo-8BOM-receptor.cif": "9c47252badafbc13872a525a916979ad8783c58b35a3c88c81085ee91bed5e17",
+        "holo-8BOM-ideal.cif": "4eda82c246c534ca82f338adfbb2ff6a4941ce99258a69c4578096516d5a6273"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2193397272810054,
+            2.455269325251306,
+            1.72946172122344,
+            9.227355478591749,
+            4.676211727976885,
+            2.4607288124061375,
+            4.985529237842544,
+            8.91543442353508,
+            8.318692332114296
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2158385984566964,
+            2.1134605792612797,
+            6.491407380909452,
+            6.2815054402205215,
+            8.70005932031074,
+            9.173321336763474,
+            8.48263822943782,
+            8.650286298734198,
+            8.847683107849518
+          ],
+          "modes": 9
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.1917565049047816,
+            0.7126754711086954,
+            1.8615005090855379,
+            7.046668200655238,
+            1.6712930109110136,
+            8.652041792249635,
+            1.9229770385168055,
+            2.5268098633494387,
+            7.203899815632402
+          ],
+          "modes": 9,
+          "pose_sha256": "bc0014e111ee84dcb3b1e16d09b485b82a3d323f696abcfeba2a0c92e6d9924d",
+          "seconds": 0.2674024999141693
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2750228734575708,
+            0.7814140023828601,
+            1.8767844387401404,
+            1.6732956382898987,
+            8.708737381039803,
+            1.9165733575256514,
+            2.4807112928305752,
+            8.993361259853849,
+            8.899828759887782
+          ],
+          "modes": 9,
+          "pose_sha256": "51b2227c55501a6c93ad1c3a48655f61c18bb2b0b9d267395d57b7aeed4a68e4",
+          "seconds": 0.21371904201805592
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.9462480732233787,
+            1.1354647564562659,
+            0.6085943261366438,
+            1.8293012788743777,
+            2.453658776656376,
+            1.8635840504269487,
+            2.265276362649191,
+            2.2062994172867825,
+            2.675114138100066
+          ],
+          "modes": 9,
+          "pose_sha256": "ea7f3119693876bfd52d91192593205fb45d49067fd6b18a6e4e0e6c07d55a18",
+          "seconds": 0.5645335419103503
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.455269325251306,
+            2.2241499846984873,
+            9.227355478591749,
+            4.219899316169251,
+            2.4607288124061375,
+            10.062998226087494,
+            9.407541751437515,
+            8.781829058978547,
+            9.729707559437891
+          ],
+          "modes": 9,
+          "pose_sha256": "e23a26178ef9bf2daea02c3a7470be75f4833777bdb6e53c490bb6141aede054",
+          "seconds": 0.08139449986629188
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.8451960862768557,
+            1.0639648694039272,
+            0.6316028594253573,
+            1.6393919525691762,
+            1.906883915091395,
+            2.491112222506245,
+            2.286343277033063,
+            1.7308304112617654,
+            8.919305380578212
+          ],
+          "modes": 9,
+          "pose_sha256": "3867a8f48278ad08696f0bb1edf7e6b2330905884f9cea97de8eb6a08e81ab8d",
+          "seconds": 0.5640334999188781
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "e2300d6119f813bba4f45b0cf44e43f5851edc25e0160a854db779c6f0eb9260"
+    },
+    {
+      "id": "8DHG",
+      "panel": "holo",
+      "site": [
+        26.946429,
+        -23.223857,
+        22.936571
+      ],
+      "chain": "A",
+      "accession": "Q02127",
+      "component": "T78",
+      "receipt_sha256": "a8a1c34f91a24beedd78291feaed9330986d6913bdf5136b8c16509c1376e014",
+      "input_sha256": {
+        "holo-8DHG-receptor.cif": "b9d8a62dfb1f93fba8cfc84c85786350e536b59fa9e0eede49148cf10cfa6063",
+        "holo-8DHG-ideal.cif": "b8dff7ab4505ef22fa92388e546d016647d5ed583c5346590fc60a69fc6e9c6d"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.49213197387924923,
+            1.756550649182328,
+            1.6786147298974148,
+            1.6221324503786454,
+            2.388131031820251,
+            8.956029030243895,
+            2.086902272268637,
+            8.872495450886408,
+            3.8411264891583934
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.593419028054496,
+            2.1873957183306887
+          ],
+          "modes": 2
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.49213197387924923,
+            2.0939417107455505,
+            1.7335838704833406,
+            2.2955726350645373,
+            1.8996716708796964,
+            9.001320852154343,
+            8.919461776795407,
+            8.935242380340254,
+            8.487974756273895
+          ],
+          "modes": 9,
+          "pose_sha256": "15e41cbfc035285566fd201d35701b6e435f0fd9048e0a05dacb7810d3b3badf",
+          "seconds": 0.0801729999948293
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.6483415193509403,
+            1.6831398844336822,
+            1.7277534665405412,
+            2.1898820161304187,
+            2.2382650232458428,
+            1.638885359016914,
+            2.564461954707625,
+            9.014127504153846,
+            1.978800178390936
+          ],
+          "modes": 9,
+          "pose_sha256": "44e22fcbf77e85371247ab8e64718ca107d188f2dec4af551a33a9e4e512ccad",
+          "seconds": 0.28901549987494946
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.7182187114163565,
+            1.6660347269575657,
+            1.6326421452882522,
+            2.2977958616278955,
+            2.2016539538005775,
+            1.6198713805202467,
+            1.8769313824888296,
+            1.9284917339724323,
+            2.109491304218017
+          ],
+          "modes": 9,
+          "pose_sha256": "7afa8ad1bcbc985a94af01d76b5bac2840a5c604b344d1f1eb12467ad9cdd9c4",
+          "seconds": 0.9521155420225114
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8174746108770425,
+            1.6932801377377409,
+            2.749876490109536,
+            1.7277534665405412,
+            2.253376538188223,
+            1.6830698463564389,
+            2.2546833459648896,
+            8.963192070159572,
+            1.995354211304707
+          ],
+          "modes": 9,
+          "pose_sha256": "b5e429069debf8f3968d60acf68076c18a841aa5f7f9c13810a08f88a2177046",
+          "seconds": 0.30914495908655226
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8053859903354242,
+            1.6674842454599517,
+            1.950392248094872,
+            2.8295869569350827,
+            2.2711035779990305,
+            1.5554536035694353,
+            2.2037201433679625,
+            1.6306030774795301,
+            1.5534808823137427
+          ],
+          "modes": 9,
+          "pose_sha256": "c59bd4d8110f525d814bdeb8cb7b4369700ed7729c4b67f54a721928f7202041",
+          "seconds": 1.0706444589886814
+        }
+      },
+      "receptor_adapter_omissions": 66,
+      "receptor_adapter_nearest_omitted_A": 5.918611323612999,
+      "reference_sha256": "b15550420598987644a3ac67e1d95a2560958a0768a2c6b2c3599e7b9cd9c823"
+    },
+    {
+      "id": "6YT6",
+      "panel": "holo",
+      "site": [
+        -2.557323,
+        -5.299613,
+        21.543387
+      ],
+      "chain": "A",
+      "accession": "Q05397",
+      "component": "PKE",
+      "receipt_sha256": "89e18220293f43c3ebbe3c47c8db29cfc0550d0d89c7276bbcd4bcc92043b6a9",
+      "input_sha256": {
+        "holo-6YT6-receptor.cif": "b16fe641ac376d11e15ce42a837e9cd3e5eceea7c936b0dcdb83bdb7a9cf3446",
+        "holo-6YT6-ideal.cif": "5bfbb630a37adf5d4b7d54df2c9fd51576c9466afa6a0ec54ca2e652da79f1a0"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.553418923722975,
+            2.005527462837034,
+            7.357353914917701,
+            4.109218355270296,
+            4.8044846546507145,
+            5.375803089981819,
+            6.729237884207845,
+            2.3212764515490454,
+            7.807718224378383
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.5754420917081275,
+            1.3030994812617016,
+            6.1378585579515725,
+            2.1241377909256993,
+            8.021239000103051,
+            6.833751161366931,
+            7.530361502267917,
+            4.462515878710342,
+            5.507721143408442
+          ],
+          "modes": 9
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.6451681516175707,
+            1.024346296503917,
+            1.9004353059912527,
+            2.867864146240251,
+            2.246826729254021,
+            4.808716502419868,
+            4.449625615204483,
+            6.708250417138008,
+            3.2169535699117175
+          ],
+          "modes": 9,
+          "pose_sha256": "c21139a6be4d3b3fae02fd6c126dc64e27265625e636235a9caca27448a2edd3",
+          "seconds": 0.1697906251065433
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.1423175705070494,
+            4.233610861747886,
+            2.070747827359993,
+            8.700284298432344,
+            5.375803089981819,
+            4.708167853470351,
+            8.556581419811943,
+            3.9109587681448437,
+            7.150404038392381
+          ],
+          "modes": 9,
+          "pose_sha256": "b20e46641a3d31e37e657acad8726086c7f4f60b5d62bcf8f462272ac9802ac6",
+          "seconds": 0.06422995799221098
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.6537120437776065,
+            1.2735293413289726,
+            2.278166438452275,
+            6.690928238221679,
+            2.375400366661478,
+            6.238423299975517,
+            4.7867663662603475,
+            1.8381199485238418,
+            1.8262482773832154
+          ],
+          "modes": 9,
+          "pose_sha256": "a243e5eae09bf8a3892002af5e150c07ac5fc4c8de67a29069cfef95315fb763",
+          "seconds": 0.6284255411010236
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            10.259599636563827,
+            9.739393024821181,
+            9.968820985274618,
+            10.15867233746615,
+            10.036018032823641,
+            8.046054961845106,
+            2.5978031386961087,
+            1.5660644097494427,
+            5.345335043695094
+          ],
+          "modes": 9,
+          "pose_sha256": "17fa26294861b60a48c6605cccf0ddac4688ba183aa1bd0cc58790381c0bb25b",
+          "seconds": 0.23322079190984368
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9942098357084157,
+            2.4439757003438,
+            1.9362254787384994,
+            2.3823589017556093,
+            2.8905513600628674,
+            4.8933871133035405,
+            2.628991093556614,
+            1.5700438858670116,
+            5.387715124123554
+          ],
+          "modes": 9,
+          "pose_sha256": "08123e70ff05c73ad2b402b4c36d96cc9d9080c3326bb47f73a2297c4c65a47f",
+          "seconds": 0.8272079168818891
+        }
+      },
+      "receptor_adapter_omissions": 4,
+      "receptor_adapter_nearest_omitted_A": 9.77200066516576,
+      "reference_sha256": "1d0cb8cb84dac100c19008bb1afbcd34b4784131d2da9320dacbc9dfa433d7b5"
+    },
+    {
+      "id": "7R9N",
+      "panel": "holo",
+      "site": [
+        -40.39471,
+        -73.511516,
+        264.980968
+      ],
+      "chain": "A",
+      "accession": "Q92918",
+      "component": "F97",
+      "receipt_sha256": "68f1ce64ed4423ada35738a78f3e558f126c23416934365272472884a1a5e03b",
+      "input_sha256": {
+        "holo-7R9N-receptor.cif": "fb638ed3c769435795c1cd8b408c6ff63a7e8580c907340dea2316162ba1085b",
+        "holo-7R9N-ideal.cif": "55c66eff2c2e4e0672b884b10f12b095498910affa83b9046e5c9e1ff201b354"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2963859744839497,
+            2.4258456688405055,
+            1.6084503678405668,
+            8.126680778331531,
+            8.32080531189061,
+            2.9958661691113315,
+            4.731670629574109,
+            8.060718476101721,
+            9.368480720479704
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.668973967016401,
+            3.511591087775159,
+            1.3515356737501776,
+            5.229693372865522,
+            2.145702652039125,
+            7.719767872157814,
+            8.68408193004545,
+            6.928655322690336,
+            7.861730778824062
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.918343904850551,
+            9.108806500694632,
+            5.994328297730093,
+            7.932915512617195,
+            7.087632832321835,
+            7.320112456433892,
+            9.75136285747097,
+            7.450402021259466,
+            4.695314702393885
+          ],
+          "modes": 9,
+          "pose_sha256": "8f6087c65b919f3f3445cc49b933cb6e3371cf23e552482328c663e6091d3813",
+          "seconds": 0.0635351671371609
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            7.1647240265830705,
+            6.370602792059281,
+            4.633533322909868,
+            6.826278739453121,
+            1.789689023446575,
+            7.004804689754949,
+            1.7744036455720367,
+            2.8487957413842477,
+            8.232636035395364
+          ],
+          "modes": 9,
+          "pose_sha256": "e437bb1469915fee52b29052e89f6c4020ae787bbf89aa0c66d148337ed00519",
+          "seconds": 0.23887495789676905
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.7279261206391583,
+            4.405912386818719,
+            6.98883709051384,
+            1.6045656328115714,
+            3.989647350451889,
+            2.703605311789331,
+            4.601134558261236,
+            7.383926324052277,
+            1.4888753675173754
+          ],
+          "modes": 9,
+          "pose_sha256": "c5a99d467caa98cf672fa05c2e50af86e8ccdcef5f73d924831312a2b612e331",
+          "seconds": 0.5116566668730229
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            8.228216026340645,
+            1.803776242739371,
+            5.784443598329752,
+            1.7623066532246858,
+            1.620667886118802,
+            6.1166382430853465,
+            7.43851984027693,
+            4.497103308403269,
+            4.383307049587991
+          ],
+          "modes": 9,
+          "pose_sha256": "f76b08135fab83db0e95c5dd3b3fb3342d0394e340157251700f46868c4f32b3",
+          "seconds": 0.19764425000175834
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.626609502195586,
+            1.7313758164367248,
+            7.098123874249694,
+            1.736473547071023,
+            2.603994068919464,
+            1.509645542033179,
+            7.746985638943702,
+            2.6391596805948323,
+            6.564362239002255
+          ],
+          "modes": 9,
+          "pose_sha256": "3cf0e76eb473cfda4f37965d59c8730a24b1060f895c682843b6fb568877f17d",
+          "seconds": 0.5222525000572205
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "68a5c9a18299f4ba015ff6db6d0d9293531185ab740a3380bbc23aeac8fc9b09"
+    },
+    {
+      "id": "1HWI",
+      "panel": "holo",
+      "site": [
+        20.3998,
+        -22.7736,
+        15.8677
+      ],
+      "chain": "",
+      "accession": "P04035",
+      "component": "115",
+      "receipt_sha256": "7c457febb75c7587769f89386bc7626e087bc61599aba21ac0ec04d60337360d",
+      "input_sha256": {
+        "holo-1HWI-receptor.cif": "6567e5c68e19128c9f210d6c5f5eda6e6b9cdf2a9ac54d1cda26358460704d34",
+        "holo-1HWI-ideal.cif": "79163ae6fae3967a3eacb7635a4ff229b14c9e660400fb646af0c736dcb64222"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.15697394756033,
+            6.55715356525477,
+            5.923644677054828,
+            2.707318777868613,
+            4.578387348801614,
+            4.747481078565066,
+            2.5234734135050174,
+            1.9649944764129326,
+            6.546573351431013
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9410411609842936,
+            5.166758713158569,
+            4.936255183166013,
+            5.827190881262314,
+            6.991228194435271,
+            2.736241674267827,
+            6.9357562385078095,
+            5.1627982238317225,
+            3.1373455818573763
+          ],
+          "modes": 9
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.81596529905134,
+            6.935871458944434,
+            1.6052952608995845,
+            6.390234275335033,
+            6.393360263247072,
+            7.190661668604172,
+            6.524063679001506,
+            7.110465939913268,
+            5.823873236286426
+          ],
+          "modes": 9,
+          "pose_sha256": "ce8616409533afd8c96c174e2e8a8c05a20c8326212349526536fb3a703c1976",
+          "seconds": 0.3057294578757137
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.1400737680811124,
+            7.175416609623909,
+            6.402894248228687,
+            5.530188345496621,
+            12.315881671037605,
+            5.276157625962287,
+            4.8738525595945825,
+            0.8805994401542623,
+            5.621764321663914
+          ],
+          "modes": 9,
+          "pose_sha256": "bd791df9a3b16a72f7d19e02da131242e637de95b0cf360c825f7b2353df39b6",
+          "seconds": 0.3186711671296507
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0101348660781224,
+            4.8727059705739135,
+            6.045597045426255,
+            0.992630881042898,
+            6.45100802464235,
+            5.589077392110436,
+            6.005040091317737,
+            1.4175107387012391,
+            6.322644299526374
+          ],
+          "modes": 9,
+          "pose_sha256": "5982e52865d2594a51da7c97a84db30480d5632146a0441dc4a75480d4670b27",
+          "seconds": 0.6386043748352677
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            6.535460111218899,
+            1.15697394756033,
+            6.015225364606052,
+            2.1409811600447743,
+            4.747481078565066,
+            5.218663456480021,
+            3.4184306525558377,
+            5.110879893488661,
+            5.002130762485122
+          ],
+          "modes": 9,
+          "pose_sha256": "fbd3c35c8e7d849d61b9a2a3fdacc38e0b11dd692e9590c0d59b571019acd79d",
+          "seconds": 0.13725250004790723
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.810647577059315,
+            1.3400901554248756,
+            6.383770310717639,
+            6.274757562381727,
+            0.9987727405838295,
+            6.27518117680013,
+            5.333748436700029,
+            4.739582012020329,
+            4.66122284849516
+          ],
+          "modes": 9,
+          "pose_sha256": "d03c83f938ba00f9bbea7e0ef2bf87198ab56a127e242d76b5a79fac16579b68",
+          "seconds": 0.5435043750330806
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "5256233b8f5598640a86710a08d45595dfa4859d4a049ed4f1d8cb621e4dbaae"
+    },
+    {
+      "id": "2BM2",
+      "panel": "holo",
+      "site": [
+        26.400833,
+        75.883233,
+        83.364033
+      ],
+      "chain": "",
+      "accession": "P20231",
+      "component": "PM2",
+      "receipt_sha256": "f3aed424c6a1925f4578d2e9484022d307ba270fc281efeb454b09392f02539a",
+      "input_sha256": {
+        "holo-2BM2-receptor.cif": "1dbddd468d2919afacd2ff403652d2f75bbbdf55c80a06f72bd80e91f629f100",
+        "holo-2BM2-ideal.cif": "ecb0c839feb95c94404557e8eec496b099fe8553b4a2e2c4ca6f4b6ced92b1be"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            9.489671349068594,
+            1.818029741964268,
+            9.571762073446386,
+            1.7235196693588009,
+            9.636736508849872,
+            9.302003546817215,
+            3.9392723994412977,
+            1.8522601406569943,
+            8.092197772278348
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.5646092749267728,
+            5.080878585441696,
+            2.8511895236900684,
+            4.6401997478556885,
+            8.119009748731676,
+            10.455422071824744,
+            9.104139137410707,
+            6.339867093769922,
+            9.665972775670332
+          ],
+          "modes": 9
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            9.62622168982549,
+            9.545558739679237,
+            2.276971019578423,
+            1.4708874161539374,
+            3.35603557887378,
+            9.438317985990231,
+            10.407135180458324,
+            2.5128104361451555,
+            3.0148251201354954
+          ],
+          "modes": 9,
+          "pose_sha256": "475f8eb4e1ddc6673682adbd70fd2ab14404686a792a67d5a6d36015ae485a5f",
+          "seconds": 0.2185742089059204
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.054617695173436,
+            4.226025395293629,
+            9.41905087766278,
+            2.196863433170119,
+            9.48266491293455,
+            9.571762073446386,
+            9.636736508849872,
+            9.303448912562839,
+            3.1613755391706753
+          ],
+          "modes": 9,
+          "pose_sha256": "4492dffc761979ae2a8c43c0368bcce3f54e894d117e77d180f35a93e74dbe2d",
+          "seconds": 0.08160283300094306
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.255946228821365,
+            3.028975370759339,
+            9.169642430414976,
+            1.1914533984452207,
+            2.565695317647831,
+            2.4472858367996175,
+            9.499678316343138,
+            9.475771464793777,
+            9.335925021335592
+          ],
+          "modes": 9,
+          "pose_sha256": "b2c8cf00cd71c7ca2d426e29595d5509d732f888632bda10fcc5b035b194c25e",
+          "seconds": 0.42936549987643957
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8602098083219784,
+            2.7045596221936026,
+            6.631594162944533,
+            3.7590414548569893,
+            3.1169632323251215,
+            6.793640613078284,
+            9.629525067693285,
+            2.292381438882573,
+            1.9796362437747683
+          ],
+          "modes": 9,
+          "pose_sha256": "d95ce34f8acbd9bf96af27fda86466183c1a504f726c30c585e366a498374858",
+          "seconds": 0.40059250011108816
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.8467932431225536,
+            9.694464598934797,
+            6.400947062557749,
+            3.2786443496766577,
+            0.8103612932924832,
+            2.0587406882201886,
+            2.729644909507463,
+            9.60350362359141,
+            2.977354596897501
+          ],
+          "modes": 9,
+          "pose_sha256": "c15637c8cf9ae4d859697802a9acbd6680a4ec194acd4d5903e329b55f4f4245",
+          "seconds": 0.2249317499808967
+        }
+      },
+      "receptor_adapter_omissions": 64,
+      "receptor_adapter_nearest_omitted_A": 14.940519569278703,
+      "reference_sha256": "f8917bb85e72ea7fe262df8c9becc8827adb35f365ba9fe4cc8838b654bdfd48"
+    },
+    {
+      "id": "1XOZ",
+      "panel": "holo",
+      "site": [
+        47.314724,
+        35.037724,
+        12.047414
+      ],
+      "chain": "",
+      "accession": "O76074",
+      "component": "CIA",
+      "receipt_sha256": "f880ab7f8a3685c6a339914b15ad76c343cb37c632e5ecd482ae637909cfba42",
+      "input_sha256": {
+        "holo-1XOZ-receptor.cif": "5375e3bcfd06cd61a6198b1501eb16d3cf87d3d1b9e22a17576874eda53034bf",
+        "holo-1XOZ-ideal.cif": "f1ad027520bc8352744c525926dfa3ae5ebd811bb4716540f6f805723d318c1d"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2288115772622725,
+            6.880289490927363,
+            5.991186230507335,
+            7.558239406949123,
+            5.3331417947035495,
+            3.3136620821204383,
+            6.402734754747784,
+            5.310148952485817,
+            5.637867758476512
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            6.922235247922899,
+            1.0202620015094832,
+            6.239562946122162,
+            8.269316454259666,
+            7.024267567659205
+          ],
+          "modes": 5
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2528936372281951,
+            6.3575885194048976,
+            7.045854227450548,
+            7.55209111367907,
+            5.756723411982633,
+            5.356189245163019,
+            5.535222910348001,
+            5.258555045630981,
+            6.2710770327779
+          ],
+          "modes": 9,
+          "pose_sha256": "5d032e95a6ca5711c900e8e26fa403e3e6492b3f5ddecaa12b84fae089de1b60",
+          "seconds": 0.11739741615019739
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.251979388257127,
+            6.355410998375784,
+            7.032401690819039,
+            7.552727651832722,
+            5.754544537895305,
+            5.35533923230858,
+            5.534916540348255,
+            5.256465451035614,
+            6.2697375128469295
+          ],
+          "modes": 9,
+          "pose_sha256": "9567e750f1f84b60bf7192f4cb599a43e2f22f6ccdb87ffdeb6cdbab822ddbca",
+          "seconds": 0.16499370895326138
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2070623407607246,
+            6.4995498324486105,
+            5.954562768192543,
+            7.504429793841078,
+            5.3331417947035495,
+            7.051638862704187,
+            5.4283552404528335,
+            3.307673280002331,
+            7.040543140024903
+          ],
+          "modes": 9,
+          "pose_sha256": "e2715ea06e187d37f5c2b829990e3670282e49af179f38d60295cc9fcbd162d0",
+          "seconds": 0.09763437486253679
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.1108142980838815,
+            6.357811856345676,
+            7.03972080451471,
+            7.528329159569711,
+            5.7739522103656356,
+            6.30521804449463,
+            5.528393322906631,
+            5.3549059218047255,
+            6.509923161181148
+          ],
+          "modes": 9,
+          "pose_sha256": "91cb54cf92b442a8bdc7f4b04109b9c012f944642bb875fe8013eeb7df594b54",
+          "seconds": 0.3707450421061367
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.1100449034098605,
+            6.362605506529864,
+            7.558425757505603,
+            6.295822274525688,
+            7.0086816026932635,
+            5.5257087774111495,
+            5.354927082925431,
+            6.5281110001285985,
+            5.370517281513438
+          ],
+          "modes": 9,
+          "pose_sha256": "91f0fbcdc07c11ea4edaa719ff2dd05b893e2bc3ae3161d853bf02227b33b58e",
+          "seconds": 0.32029287493787706
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "fe211fdf50de8d34633b2cb8d861d9aa87e3750dc6858d3e031e28ff9dd4d97f"
+    },
+    {
+      "id": "1Z95",
+      "panel": "holo",
+      "site": [
+        27.977172,
+        2.357172,
+        6.252448
+      ],
+      "chain": "",
+      "accession": "P10275",
+      "component": "198",
+      "receipt_sha256": "0f5e01c40b3f6e838ce3cbffdb46f87bb8374026dfe0438d8b01abc9ec7ce2e2",
+      "input_sha256": {
+        "holo-1Z95-receptor.cif": "9696b9d7012bacded3390a60594ba86f4bc9fb1923760bf859e77fa41233ac53",
+        "holo-1Z95-ideal.cif": "71bc05337634a6af2c2162e6dce66f77b3896912c3918a35ff6430670ff72890"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.8879719722313237,
+            1.8429467750093167,
+            0.8653839612246274,
+            1.5799146838598161,
+            1.345525725224672,
+            7.298810485750164,
+            3.196196740524264,
+            7.147942518076383,
+            7.726510279193496
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.5518987288412175,
+            2.0688813569089737,
+            7.414194817584945,
+            4.262636706271738
+          ],
+          "modes": 4
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0477140604257404,
+            1.8879719722313237,
+            1.6240110156539942,
+            2.791686373243192,
+            1.5397634205874975,
+            2.401541938077457,
+            2.200982790513804,
+            7.335817078788721,
+            7.147942518076383
+          ],
+          "modes": 9,
+          "pose_sha256": "40ddb807b35ef6dc822755686624383338b108df2acb748adf71d5f27424ea62",
+          "seconds": 0.06490354100242257
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.5920692372528575,
+            0.9118593021385215,
+            1.8851930411535558,
+            4.286679147802748,
+            0.7718746367303347,
+            3.8097398305595256,
+            1.7789455972375976,
+            2.885926991453526,
+            1.78357311819029
+          ],
+          "modes": 9,
+          "pose_sha256": "5791cd00c93c53b8148b3f1a935f4af61bbbd13903692c138b202909e31c389a",
+          "seconds": 0.2327155841048807
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.575852937104964,
+            1.539710260361367,
+            1.8080313366028615,
+            1.0775706191755348,
+            1.4818382709929279,
+            1.2926623577077205,
+            3.107307331225808,
+            2.2610347738636594,
+            2.8747741006903476
+          ],
+          "modes": 9,
+          "pose_sha256": "fbbddcceb6e53523d4bc3b9ff589d2914e2834400e9a214d94b85ca60788ae67",
+          "seconds": 0.747119874926284
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.5933619068519544,
+            1.8214359237927527,
+            0.7442263064232638,
+            0.9793503411392958,
+            2.8920279530174815,
+            3.7247811621439,
+            1.851470128452448,
+            4.329558217886549,
+            1.2316267105490732
+          ],
+          "modes": 9,
+          "pose_sha256": "5aa5fe9839455630863168224e14e1e84da5923c7fc0bb8fb64cb6107df96a96",
+          "seconds": 0.1687253750860691
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9177553174777144,
+            1.497866473492812,
+            1.8237461371470045,
+            1.0002137909398203,
+            1.5535481028700189,
+            1.792895863083539,
+            3.0232912824066194,
+            2.259285030101642,
+            1.1864474639981268
+          ],
+          "modes": 9,
+          "pose_sha256": "ee7430691fd136dc0c787f312f630750ea5ace8e8aa4b55d7dfaf7f7240ac131",
+          "seconds": 0.7765835421159863
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "928bcb8dff2c2f8060b2e124194507d147622d994ded6e19fc1c87811506039b"
+    },
+    {
+      "id": "7LZD",
+      "panel": "holo",
+      "site": [
+        -5.133448,
+        28.783828,
+        10.343931
+      ],
+      "chain": "A",
+      "accession": "Q9BYW2",
+      "component": "YHY",
+      "receipt_sha256": "96a4aa65ae60049ff547832ecec7878d68aff1555cf18ea7e1d4aafe805db9c4",
+      "input_sha256": {
+        "holo-7LZD-receptor.cif": "109664c1cdead208f07ae7afb4ae662a348951b08d441e393e4cdc1c2012b1c4",
+        "holo-7LZD-ideal.cif": "1f526b89213a87e9d102a847ddab72f72a5bd7796e9aabc6a5a9765d509c2067"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.1318648111367609,
+            2.074341373993699,
+            2.3352772090489493,
+            2.0343694757327397,
+            10.01283428805251,
+            1.8437825667492023,
+            9.317797620738203,
+            2.5257322497132146,
+            2.2975667164528053
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9620721171620606,
+            2.0998964178066593,
+            2.5687470916167783,
+            2.9932280061084096,
+            10.122914778890992,
+            10.169823115811628,
+            7.366929070585281,
+            9.960393962918923,
+            7.726593800545017
+          ],
+          "modes": 9
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.341320647334379,
+            1.8379856390381142,
+            2.2376619306459298,
+            2.586077884391329,
+            1.219159390445049,
+            1.8916458474220184,
+            10.022714982753788,
+            10.033310959309837,
+            9.524812754662388
+          ],
+          "modes": 9,
+          "pose_sha256": "165a38e96c9b23565d08eb0c7a916c593f438b37c9b849773f5fc0d8952f296d",
+          "seconds": 0.13556299987249076
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2679957481164434,
+            1.7601200160882449,
+            2.102384591608891,
+            1.5504866626432112,
+            10.01283428805251,
+            9.467348871161127,
+            9.317797620738203,
+            2.5257322497132146,
+            9.769873402931605
+          ],
+          "modes": 9,
+          "pose_sha256": "ddebcadb286a1b5888b1e97fec94664e6acd7a2e7e0a39622647560ac4c837a9",
+          "seconds": 0.07426791684702039
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2980670866250756,
+            1.8422931813929337,
+            2.2202867903447316,
+            9.946415810698362,
+            2.6022411965789054,
+            1.2834849367088892,
+            1.873876672882294,
+            9.823884459334039,
+            9.663785158536214
+          ],
+          "modes": 9,
+          "pose_sha256": "2b1591e1a42af39f56d19048bffb22e3a89e2e7286b0a8dd3f5abdabdb88b1c1",
+          "seconds": 0.501925416989252
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.283542248542331,
+            1.8524543731176644,
+            2.302262039371504,
+            2.602168199790321,
+            1.3693025064381978,
+            1.3935172564909022,
+            1.875360018861666,
+            9.976856947784293,
+            9.263704844231302
+          ],
+          "modes": 9,
+          "pose_sha256": "711b1dbf4f1d46cff159ad43824314fbc8ee54de000a3bd26a5284b08b0e3e26",
+          "seconds": 0.26619387487880886
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.3183382616267214,
+            2.14009795666879,
+            1.6436341891023707,
+            9.951604418505278,
+            1.5046003200529525,
+            1.496448694121496,
+            2.5375965118388213,
+            10.048970990209344,
+            3.0544105196843825
+          ],
+          "modes": 9,
+          "pose_sha256": "fa57373a4f94cc2b2a0f0ed2d50c4b5866642c5f9b9e81079272c59f40ccd710",
+          "seconds": 0.47964824992232025
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "6e0a6399c268a4ae9585e16d4c1eb2cbd5161d04d435d02b4535643f0c89c6b7"
+    },
+    {
+      "id": "8FLV",
+      "panel": "holo",
+      "site": [
+        -14.056966,
+        6.764586,
+        -14.701448
+      ],
+      "chain": "A",
+      "accession": "Q06187",
+      "component": "ZB9",
+      "receipt_sha256": "070c882212e22297f7db3386156705c5f51ae09bb91f3b7f0a4c3cbb61f5871b",
+      "input_sha256": {
+        "holo-8FLV-receptor.cif": "a828953fda7ec3554f48985da4524eccefca9d9a43af0fb5e55bd31dc8d75df6",
+        "holo-8FLV-ideal.cif": "9254760c81430749072745e60f36205714544da59007d220085a0fcfd15bbd71"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.7160035500525932,
+            4.125831517696014,
+            4.2397208414933525,
+            9.139722714895262,
+            9.33321596804697,
+            7.501561146463977,
+            2.4457449563229834,
+            8.57861911074512,
+            8.578089105630573
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.662577282414975,
+            1.1883907548474517,
+            7.805684153451783,
+            8.009173701407052,
+            8.063990017354934,
+            7.321887864243192,
+            7.284881758915468,
+            2.146320733174605,
+            8.147811997390932
+          ],
+          "modes": 9
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.44119350127958,
+            0.8340160948996872,
+            0.763744359649583,
+            9.013975056505888,
+            2.104401878821202,
+            2.4113628285752613,
+            2.118288131633818,
+            3.214903442911059,
+            9.90283330525785
+          ],
+          "modes": 9,
+          "pose_sha256": "308c69c97e19d710a8fa613f67b5d5eb48ea2d91a58235910284927bf29d8626",
+          "seconds": 0.7068277918733656
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.368868291487265,
+            1.1265369717060731,
+            1.2313922468154659,
+            3.0088967832195515,
+            2.431681149200962,
+            3.1434355368740676,
+            2.435657969448488,
+            1.2231038705996566,
+            1.4931340634314492
+          ],
+          "modes": 9,
+          "pose_sha256": "968ac23d3865e20eb9b86b7f28d0dd4ead3761a4b3b8419978b5f49a5779d1a8",
+          "seconds": 0.5636549580376595
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            8.588293768605151,
+            1.6252779890603755,
+            1.6063451283517218,
+            4.2397208414933525,
+            9.13519857831084,
+            3.2400103568906413,
+            8.16038561798019,
+            4.369284479810996,
+            8.578089105630573
+          ],
+          "modes": 9,
+          "pose_sha256": "9bc86207e0f7be02c6bdf0e7d2dd76bc9d79acb18745f61e29734c2f58f8829f",
+          "seconds": 0.062489917036145926
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            9.841105386854286,
+            9.111017424279094,
+            9.079580154504335,
+            9.877934248058423,
+            2.4798745891538614,
+            1.4642054167410365,
+            1.4644001621235863,
+            3.3170123447942186,
+            10.06020146949834
+          ],
+          "modes": 9,
+          "pose_sha256": "6702751eda83252424b0cc58bd1365498b30856270ce357599cc6054b086e2af",
+          "seconds": 0.1918517912272364
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            9.764124867719268,
+            9.863046067763628,
+            8.993115846752083,
+            1.8930607864987616,
+            1.0969555829815913,
+            1.3520994623942784,
+            2.831648334390267,
+            2.5748330141369666,
+            3.0992334951147806
+          ],
+          "modes": 9,
+          "pose_sha256": "02a7e1f828741c4ff491942d0139965b632a4e72ecc07370e828432cb36e99da",
+          "seconds": 0.16686425008811057
+        }
+      },
+      "receptor_adapter_omissions": 120,
+      "receptor_adapter_nearest_omitted_A": 6.135081580549683,
+      "reference_sha256": "ea8991ea478c731810f667bbb17d6a2573180aedb79a4751cf6996a60a5458fc"
+    },
+    {
+      "id": "7FHA",
+      "panel": "holo",
+      "site": [
+        -4.043407,
+        -0.347222,
+        -2.420963
+      ],
+      "chain": "A",
+      "accession": "O95340",
+      "component": "ADX",
+      "receipt_sha256": "be5beffa8d36ea5c39ca7de08f58b4dad819d205c6a94d4827bac0679b654b45",
+      "input_sha256": {
+        "holo-7FHA-receptor.cif": "e6c775022af9ef42480fc0074d2fe117fa8de7905f787f6b23b5800fc6f39d22",
+        "holo-7FHA-ideal.cif": "5a8955daba0b603203ba4d2e764935d949fc3da5a2b5df031c93959b2e9ae47a"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            7.394713076421057,
+            1.971154512894335,
+            2.099928698877743,
+            7.463847382674157,
+            2.261575949543936,
+            2.7587911536140717,
+            6.074848849239881,
+            3.44273016288591,
+            7.75594560514706
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            6.886600817153178,
+            7.489493621314041,
+            2.8525771908275557,
+            7.630020901869336,
+            7.279996242876523,
+            6.3087035646530945,
+            4.736857240673242,
+            6.358718808760839,
+            8.285492381264978
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.7289244693210657,
+            7.5991895121441395,
+            2.427782613979419,
+            3.44273016288591,
+            1.6678587893197405,
+            7.754607321266309,
+            5.360012473347842,
+            7.755644459527048,
+            2.742179220714525
+          ],
+          "modes": 9,
+          "pose_sha256": "ea4f45181c2b9b5a30425cd87cc1c4fc73b94018becf67cca955cc85b0e67ba9",
+          "seconds": 0.0681855829898268
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.5262391618810138,
+            2.423656837187238,
+            5.428010744789988,
+            3.3205824417144387,
+            3.8872435296606884,
+            2.4492513841912924,
+            1.7962764160793745,
+            8.010652877702105,
+            2.378610393190232
+          ],
+          "modes": 9,
+          "pose_sha256": "53d4b3bcaa29c4e2bfbe82b0bbfdd409ae254dc48de1ef07f77c7afeb5551d0f",
+          "seconds": 0.18578987498767674
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.7522508159084564,
+            2.6441886433235964,
+            2.104315168357102,
+            2.5191818010351428,
+            2.783083455849325,
+            3.468506004084521,
+            3.424443808097136,
+            1.4860984249095073,
+            1.247650521610148
+          ],
+          "modes": 9,
+          "pose_sha256": "f3577d8e32a1b9eed6c08e258192f899724f190db5e440750fab91d1499f24d1",
+          "seconds": 0.30293783405795693
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.6911383110310747,
+            2.5769685452024755,
+            2.252239488614404,
+            7.7067654885052015,
+            7.775130224537626,
+            2.573884441131011,
+            7.325933916750314,
+            2.3939869841689556,
+            5.574342324967666
+          ],
+          "modes": 9,
+          "pose_sha256": "48467ebea6c66d8c1bf654aba29a4976c382c1e15c57470b1e070a3629c5b585",
+          "seconds": 0.6489564999938011
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            7.566354433866345,
+            1.4958593135472087,
+            2.3939869841689556,
+            1.9317751611751648,
+            2.19625038358731,
+            3.8739581416599407,
+            2.55694913563454,
+            8.00530319799643,
+            7.763812058733347
+          ],
+          "modes": 9,
+          "pose_sha256": "1bfb00fcf920257aed01186729ef692288acee3456acc05ea882242c36c9fc38",
+          "seconds": 0.7286283751018345
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "8b86e0596eb3bab7bdb1f4d19475c161eb258fb48fe2e4a8b6364b4487fc5b3d"
+    },
+    {
+      "id": "7NPL",
+      "panel": "holo",
+      "site": [
+        -18.777963,
+        1.819519,
+        8.167741
+      ],
+      "chain": "A",
+      "accession": "P01009",
+      "component": "UKZ",
+      "receipt_sha256": "ac84a5237fcd565805f4b9d287a4505a3932c19934f45adf22f1d5a127863a95",
+      "input_sha256": {
+        "holo-7NPL-receptor.cif": "136d79cfc26f6bb1ab6bc1b7ca406ab4e6cfa5ffde9bc0437dd453bfb4998c5b",
+        "holo-7NPL-ideal.cif": "1f531fdd071b5ecee68c073df4a8392cd958c3c2aa33da1d7eb87a60ed2563fa"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.5090796441364297,
+            2.588376979813727,
+            3.9262964624109498,
+            7.440341672262101,
+            1.9044527149113817,
+            7.3138386745290624,
+            8.012339089087439,
+            2.857718196134552,
+            2.5591590545854443
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.35769959463214396,
+            2.2340691325222877,
+            7.302476492665069,
+            7.681586595855679
+          ],
+          "modes": 4
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.4837638772054904,
+            3.992706312580293,
+            2.566354721375423,
+            1.983386520201879,
+            1.6877596760422011,
+            3.6840295157562135,
+            2.365413094061068,
+            1.8473832088579702,
+            2.9065246199363757
+          ],
+          "modes": 9,
+          "pose_sha256": "d02cf358e7a5fc85c16fa635c64d3ee2f2794acd389a652168447b977768fd36",
+          "seconds": 0.17302116681821644
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.4986834162368241,
+            2.5659974139012975,
+            3.991890892240863,
+            1.983386520201879,
+            1.5033142522809766,
+            1.686427268912992,
+            3.921700590871828,
+            4.281799001458252,
+            3.75455899422437
+          ],
+          "modes": 9,
+          "pose_sha256": "127e7d91c39cb0967a948830efb4f71189f0411dc12ca78ffaaad2f0fc26813e",
+          "seconds": 0.22510166699066758
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.49258240934893327,
+            2.5640116941577653,
+            1.6733820258519705,
+            3.9937633814532676,
+            3.0266174040288556,
+            2.343167306430747,
+            1.6103510778939087,
+            1.7421771390142,
+            7.455204539484853
+          ],
+          "modes": 9,
+          "pose_sha256": "c8287803d83aeaace55ce0284ded1d7b4e850b90d865ad24eac0218982d03079",
+          "seconds": 0.5320548329036683
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.48890709827199336,
+            1.7389949916866094,
+            2.5701453607832283,
+            1.6852309768056086,
+            2.349164452168756,
+            3.0028015887636466,
+            7.4674565477787,
+            1.5214941490375689,
+            3.763717467797949
+          ],
+          "modes": 9,
+          "pose_sha256": "9bc0e3e68b069af58437638789820fafbd12cd5e8aae6edb2dcf01bb55467cb9",
+          "seconds": 0.49705337500199676
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.494204320094432,
+            2.3284801908668364,
+            3.085963810966128,
+            2.666343990824778,
+            2.149049142105686,
+            1.6620627661188125,
+            7.570299217800908,
+            3.8879873955271225,
+            7.3138386745290624
+          ],
+          "modes": 9,
+          "pose_sha256": "936e7d018342c0da20b5fde7bd90808dd27274b7d79e49145c0ddb5dff0002c5",
+          "seconds": 0.07164095807820559
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "3f04e7793d23db17d4ac91c6f418df4e6e706e331e808b254e9cb54e0da2e097"
+    },
+    {
+      "id": "7ZHP",
+      "panel": "holo",
+      "site": [
+        69.363111,
+        38.168074,
+        1.342667
+      ],
+      "chain": "A",
+      "accession": "Q5TCY1",
+      "component": "IQY",
+      "receipt_sha256": "645702ac9cf7b29847762b5e748519b9fb4397fdbb77233ebe0924a55b9f9c44",
+      "input_sha256": {
+        "holo-7ZHP-receptor.cif": "4beb58394581b5df67dc1518e9a7651d0fbd02dc56fc968c8112fcc53390750b",
+        "holo-7ZHP-ideal.cif": "683672a85b651c6464cde904d85b13f04bca055f122123443dd0e11d36ddb097"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2185449597322582,
+            1.4804923814331092,
+            6.679993899337423,
+            8.627113156443125,
+            4.9351028562961305,
+            4.667946836831101,
+            4.855971707045833,
+            1.9440321330791939,
+            4.410483977516064
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            5.434046091626932,
+            4.78957946425826,
+            6.376745347136126,
+            8.824284075461557,
+            9.090717080463842,
+            8.399186031991432,
+            7.867693897150501,
+            10.793939192727384,
+            9.273194317593685
+          ],
+          "modes": 9
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2351155609451656,
+            1.5372352200791688,
+            6.550135002679971,
+            6.980554285484255,
+            4.841698541145796,
+            8.710235938591211,
+            5.758731023154064,
+            2.1934266068482042,
+            5.3652474505772725
+          ],
+          "modes": 9,
+          "pose_sha256": "325730f5fba8c9b2289b0881cc937bba0876d9b72e2d4a4f794204ab5e5bf8d4",
+          "seconds": 0.16217508306726813
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.1761437032696054,
+            1.471943066531825,
+            6.317891352957708,
+            6.70667088110095,
+            4.808693979195967,
+            8.684595284968879,
+            5.688185675656232,
+            5.1021712313920276,
+            4.4867712639698025
+          ],
+          "modes": 9,
+          "pose_sha256": "20646f2bf4b797976c3cc568487eaa290ed28bc0c128c3493d8e091f9eeff74a",
+          "seconds": 0.46886833291500807
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.1831718594054248,
+            1.469793947387788,
+            6.936359494987531,
+            6.262933282889571,
+            4.823691355751895,
+            8.637793668888849,
+            5.389535129887947,
+            5.724837167051938,
+            4.666024273523564
+          ],
+          "modes": 9,
+          "pose_sha256": "fdfba29705e83368e11eefcd2b2c079f80998c14ab79273c87f0804b783c8441",
+          "seconds": 0.4955235421657562
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2337958749773452,
+            1.4618628112408119,
+            7.024503459952801,
+            8.627113156443125,
+            4.6670800549840195,
+            4.667946836831101,
+            2.2071555770065467,
+            4.834264456020247,
+            8.762638995252006
+          ],
+          "modes": 9,
+          "pose_sha256": "311a9541eadf79ca337e44f4c7168c33e3c26f39bf00469d1ebb1ff70dcd5a6e",
+          "seconds": 0.08454625005833805
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2544130477814899,
+            1.5441383713903363,
+            6.586822327079918,
+            6.974589233198745,
+            4.840467425623121,
+            8.624153570404804,
+            5.758731023154064,
+            1.929167218526438,
+            4.875927616323856
+          ],
+          "modes": 9,
+          "pose_sha256": "53f003ac5cb36cf7fd3fb875a996484f48afd32aacc8303c072a353e1c7a522f",
+          "seconds": 0.21921258280053735
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "a0104b8b3411a6283c5dca26875b1699cc6c1c8271808199ab59455f100c416e"
+    },
+    {
+      "id": "8AAU",
+      "panel": "holo",
+      "site": [
+        -13.94434,
+        43.309502,
+        -13.775684
+      ],
+      "chain": "A",
+      "accession": "P53667",
+      "component": "LH0",
+      "receipt_sha256": "610a126916bfb219f813dbc111be6910c6681ccecdceb36333620baa86540209",
+      "input_sha256": {
+        "holo-8AAU-receptor.cif": "4cfe559602d1355bf684f5bc064c1073d7d42be000ec013e120402b80f85ef5b",
+        "holo-8AAU-ideal.cif": "c8981422ca91a362739472ee639aab5c65a083b2b7be2fae394ae8d65dd98017"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.274603659424576,
+            9.17912617078211,
+            1.101251542407799,
+            8.024354523183135,
+            6.764837446128654,
+            1.5615251653040303,
+            1.003475865673355,
+            4.630024908471116,
+            10.479218725134574
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.640779590243788,
+            4.78828916410266,
+            2.6483453160675694,
+            8.352268982770159,
+            1.127161103124259,
+            6.886716542345743,
+            6.479950293004083,
+            5.789357350168657,
+            7.119524887900409
+          ],
+          "modes": 9
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            7.439411759617626,
+            1.3066475195975273,
+            1.2969514797843495,
+            9.26124120443327,
+            9.01709874584926,
+            6.850937714959036,
+            6.798121131728645,
+            9.190334796518568,
+            5.591068683861392
+          ],
+          "modes": 9,
+          "pose_sha256": "f0058ef09e655968da13d45db7a145333d8460778ecc3b45eb5d0d116f10a14b",
+          "seconds": 0.22114999988116324
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2487590028845383,
+            1.2531454681705139,
+            6.746587781062474,
+            6.739750523481315,
+            9.084664702756363,
+            7.444575707439862,
+            4.9536122188975495,
+            4.998482718788365,
+            9.022576958309555
+          ],
+          "modes": 9,
+          "pose_sha256": "2b10dc991fb5bf0a268304b86336ab816f5a0c1cd223b35dccfbe5079baf8b69",
+          "seconds": 0.502409250009805
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.1814424222377338,
+            1.1544570025308842,
+            6.740401315211134,
+            7.437528556286791,
+            4.926897322704256,
+            6.704122224286642,
+            6.8581264967128455,
+            8.796215741999722,
+            4.956068603546864
+          ],
+          "modes": 9,
+          "pose_sha256": "0610851505ccbf7af7b35ad920981b71c0b6e914cad504de386b8d69c4908f6e",
+          "seconds": 0.44311641715466976
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.3125195492963848,
+            6.757126756534746,
+            8.978840982324932,
+            9.16109467230794,
+            8.054369942557983,
+            7.324106539808823,
+            7.848350398756133,
+            6.880601375926111,
+            7.942338792853802
+          ],
+          "modes": 9,
+          "pose_sha256": "37640b2af5d49df7dcfc435c0758e91d9b0376be781d5bed627f851ac1c88d8e",
+          "seconds": 0.06866779108531773
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2996983050023287,
+            1.2859177431313409,
+            9.050744251682248,
+            6.839476484581042,
+            8.953987410278916,
+            7.841426871050061,
+            6.750179722009875,
+            4.9902878135237545,
+            9.060236519021924
+          ],
+          "modes": 9,
+          "pose_sha256": "80c09103f9624b42b379ffcdbac73b374a9186da814c79d30089f9318c966539",
+          "seconds": 0.16809420799836516
+        }
+      },
+      "receptor_adapter_omissions": 152,
+      "receptor_adapter_nearest_omitted_A": 5.973933645672674,
+      "reference_sha256": "72804bde988ea7b143f6172a5e72f0c59f06d84ddf51f500369921b122f04a1b"
+    },
+    {
+      "id": "1XOQ",
+      "panel": "holo",
+      "site": [
+        22.368231,
+        21.116577,
+        97.385231
+      ],
+      "chain": "",
+      "accession": "Q08499",
+      "component": "ROF",
+      "receipt_sha256": "c6a94f8c566ccf1486edbcad98f109c35c5afe4a5f46084249171d19eb6ead49",
+      "input_sha256": {
+        "holo-1XOQ-receptor.cif": "92b7e455f6919e7e8f3ab52148544d19ebe67ad5aaf65de1c0cdef94bfd68d14",
+        "holo-1XOQ-ideal.cif": "552760dade36c207d9d11e8c04fd6c34722eba9e9c8574331ca363cf6050b4d4"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.412376483775866,
+            1.5677036979657164,
+            1.5517999030902059,
+            3.877789870234372,
+            4.157435065129608,
+            4.18036936029121,
+            3.851620899649314,
+            5.30149811461164,
+            4.553359213684569
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.6051097484690757,
+            0.6216951083065617,
+            3.841754186666455,
+            2.2654168235923784,
+            3.6892336446226053,
+            4.162287153255268,
+            6.080798176353042,
+            3.593754807354645,
+            4.000085229861215
+          ],
+          "modes": 9
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.4944371380608104,
+            1.5177459642255942,
+            3.7598522488871198,
+            3.7375588329303095,
+            1.6478782070846796,
+            2.1966895110772766,
+            7.125465750175428,
+            2.1660438814008005,
+            3.9964340758596673
+          ],
+          "modes": 9,
+          "pose_sha256": "303e957a3f86475d59a9d206480e33b2ad3cc16ebaefe9594cab0326e0c8aaf6",
+          "seconds": 0.6938265420030802
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            7.05188605720811,
+            1.5160795590043314,
+            1.5520137778185026,
+            7.074349373970725,
+            1.8509326925384648,
+            1.738879623272057,
+            3.847853532315627,
+            3.926764367134854,
+            7.308570191325966
+          ],
+          "modes": 9,
+          "pose_sha256": "ca3c18ee9ece3e35ec7badeba7c08f28c551d6e8ab4d9b9a8a7176d853fa9f61",
+          "seconds": 0.24851391604170203
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.526829015791074,
+            1.765742337571456,
+            3.8077769961366816,
+            1.7324997002996745,
+            4.182791720894624,
+            0.8220661897831671,
+            3.877789870234372,
+            4.271121437767117,
+            1.380836648000602
+          ],
+          "modes": 9,
+          "pose_sha256": "cfba64afdfac44b2bf4139c28e37be5fbd2222be7efcd3bb4f118fe830ee3b03",
+          "seconds": 0.10000579105690122
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.5013352915629168,
+            2.1966895110772766,
+            7.021017393429967,
+            1.801766789741499,
+            3.80516709397589,
+            1.2318007045659747,
+            4.026544076595863,
+            3.847049250999444,
+            1.4809577823411857
+          ],
+          "modes": 9,
+          "pose_sha256": "b0ecc13a64bbde405a9855ba212600ec1208ddd8134a40d5c72de77a61f01ad3",
+          "seconds": 0.5223852500785142
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            7.134813844857428,
+            7.072565343663119,
+            1.6740414056086872,
+            1.849230252439772,
+            1.2840031473122224,
+            3.8879307061429516,
+            1.712666148930464,
+            7.271787904688175,
+            4.2199764018662105
+          ],
+          "modes": 9,
+          "pose_sha256": "439e9e0acdd237d8e746e5e808ac6a6a540dbfd878c278e08fbece0142add439",
+          "seconds": 0.2148997918702662
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "605542690543e82e3ce6bd98c095e7ab0d7fc86b6e93d0c707b260bf4b0d20cf"
+    },
+    {
+      "id": "6Z2C",
+      "panel": "holo",
+      "site": [
+        -4.325192,
+        5.826,
+        31.048846
+      ],
+      "chain": "A",
+      "accession": "P80188",
+      "component": "Q5E",
+      "receipt_sha256": "e0987c98db297013e8703490261f40d4ddba8ddf37d3b46addd0ec09d7a2ece9",
+      "input_sha256": {
+        "holo-6Z2C-receptor.cif": "ce1dfda03acf366cfc9bb162adb0daad74548d3e62ce411facb64d557c193992",
+        "holo-6Z2C-ideal.cif": "e2944d3256dc495d1d303f32385245dbb2b06b9c7d3c00b2579049d812bd5d2d"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8831648809384789,
+            2.0454413536334517,
+            1.8302390517466465,
+            1.4301114904090522,
+            2.0246103718227637,
+            3.3256501361503616,
+            1.4864453305686123,
+            1.9726417937726206,
+            5.718035314551803
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.5499638581394286,
+            0.7183780609550505,
+            2.571422817759131,
+            3.542683364778304,
+            4.306518167936742,
+            4.005148695981595,
+            2.8079485668092556,
+            2.4791540585759995,
+            6.30031222669529
+          ],
+          "modes": 9
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.7550081275670535,
+            1.1323483972224746,
+            2.3176856155026058,
+            1.565671550067992,
+            4.038006485355024,
+            2.4099032178141035,
+            4.953254501840179,
+            4.1570280780310425,
+            3.9078306352561083
+          ],
+          "modes": 9,
+          "pose_sha256": "8e2196779f21da22324a9487a5c70f364251165049007ce5b558a239690976cb",
+          "seconds": 0.3114446660038084
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.522634079613431,
+            6.2088483706103474,
+            2.121437594034907,
+            6.796759940617634,
+            1.796022256907662,
+            1.392455809269806,
+            5.477842280040565,
+            4.348239727221191,
+            4.69694930537979
+          ],
+          "modes": 9,
+          "pose_sha256": "702ccedd5605c165d019ae8154f49f23f6e1cfc21400e796decd26581c426fd0",
+          "seconds": 0.10027100006118417
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.300591960862381,
+            0.9387457151392533,
+            1.5554327163204456,
+            2.173827975555493,
+            6.022931046904757,
+            4.170342416996475,
+            2.8166373905776374,
+            4.026017366455341,
+            4.3456392174313
+          ],
+          "modes": 9,
+          "pose_sha256": "191969f8b9cfe98cb1d168f8c9c9351845e4ea0af345aba863ada586346bc337",
+          "seconds": 0.16481308289803565
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.846664641892346,
+            1.1110847052802464,
+            1.3480793546889078,
+            5.899014127377558,
+            3.998259373969936,
+            1.6089247364908987,
+            4.429212795919661,
+            5.951982366857669,
+            2.895143751114163
+          ],
+          "modes": 9,
+          "pose_sha256": "6045e8a591e236350c98246b8ce4cfd371065179256a82a7545f3231e6dfe171",
+          "seconds": 0.22017804183997214
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.1212153984027267,
+            2.161904625555901,
+            4.084395954351522,
+            1.177923495948567,
+            1.7688813644612975,
+            2.844710713357742,
+            1.45923810217735,
+            4.140303123796985,
+            3.1060741361453
+          ],
+          "modes": 9,
+          "pose_sha256": "57993b1fabe26a018f954f20c1adfdfff97eb5f08b8f6a4c52bc41c0f8a5125a",
+          "seconds": 0.48116816603578627
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "cc05829f16f9b97051d0789bfc7cca935fb4eb80111f33f2a96389277bf12495"
+    },
+    {
+      "id": "7N6F",
+      "panel": "holo",
+      "site": [
+        -17.147038,
+        -0.316577,
+        22.0195
+      ],
+      "chain": "A",
+      "accession": "Q9Y6A2",
+      "component": "0I1",
+      "receipt_sha256": "cf524f2fe389a21de487d42472d9f6347b502082ad847222c8c66e0ea6711a58",
+      "input_sha256": {
+        "holo-7N6F-receptor.cif": "fdcc08715189ea8cf0174259fb192c3a737022dcafb3b438bf14acfc3c5e0a78",
+        "holo-7N6F-ideal.cif": "c401c50cc19c23e2ab2c518de17060ba79fd40ba54e4dd64c1941a341b538cda"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            10.144405859616194,
+            7.815750828861303,
+            0.6838150281269837,
+            7.859632303642552,
+            7.0303534650443815,
+            2.7468871871349494,
+            4.986884063837242,
+            7.64669836377364,
+            5.455537860002721
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.5408610656237812,
+            8.787351729791913,
+            6.538674824575577,
+            7.176499020574565,
+            7.495384256583924,
+            6.146076087165759,
+            6.158627122862817,
+            2.5914777711687087,
+            5.78795544810348
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            8.950032959909228,
+            7.815750828861303,
+            0.6838150281269837,
+            7.859632303642552,
+            4.800699960742905,
+            7.519035555048063,
+            2.1576282995990694,
+            2.098632219217665,
+            9.649840458306512
+          ],
+          "modes": 9,
+          "pose_sha256": "97341fbeb73d15b8f9136a7fe09575f5c5bd2ea85e897a28fb5822e2000e62f1",
+          "seconds": 0.08476454205811024
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            10.23139053460176,
+            7.72738135511039,
+            8.224438793175636,
+            8.0600429740933,
+            7.604057937428491,
+            9.784995124482885,
+            10.1757173305072,
+            10.025557618963338,
+            7.859099678226997
+          ],
+          "modes": 9,
+          "pose_sha256": "9c9cd0fe8b79f09e6bd5b9740203e63372f1ab59bc1d10431e046a40670ba687",
+          "seconds": 0.21412324998527765
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.730238688498166,
+            8.21833295904767,
+            8.09017544879638,
+            7.616295204463812,
+            10.025557618963338,
+            9.773055883534703,
+            10.214936760845704,
+            7.4412722019464885,
+            7.2610361172599776
+          ],
+          "modes": 9,
+          "pose_sha256": "af2d9bd4df74341a5691363b3e6fd6c11df0429384c1c208caa38f28ff3cd6f2",
+          "seconds": 0.1596677079796791
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.965143506638107,
+            7.717140454508741,
+            8.220652556822968,
+            7.772186190413964,
+            10.146280701358958,
+            8.666927054125843,
+            7.645067943150317,
+            10.201048887435357,
+            8.237327081061224
+          ],
+          "modes": 9,
+          "pose_sha256": "eec1a00460efc4c4075f994dac8cd71def87855cf4c3482f69499f9dea0b0085",
+          "seconds": 0.5155147919431329
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            8.962137977475447,
+            7.700340706223528,
+            8.030754452559714,
+            10.294594711882691,
+            8.200498452204926,
+            7.609223833965236,
+            8.602723624683772,
+            10.198517194689854,
+            7.2017871020377235
+          ],
+          "modes": 9,
+          "pose_sha256": "df3523b57264113f18f3ad3c1e86df85eae758d471dc0b54a5bba7829cd8819d",
+          "seconds": 0.6390655001159757
+        }
+      },
+      "receptor_adapter_omissions": 10,
+      "receptor_adapter_nearest_omitted_A": 23.299378661243303,
+      "reference_sha256": "0f1599fc55c6c117500dc0add04cf05de29f0d5c1a6ff746082f98ba8228ad51"
+    },
+    {
+      "id": "8EX2",
+      "panel": "holo",
+      "site": [
+        19.749971,
+        13.164477,
+        22.38869
+      ],
+      "chain": "A",
+      "accession": "O60674",
+      "component": "Q2Q",
+      "receipt_sha256": "c0d204defca4a13c58ffd64e5346bd5c2ac9c61c558ac57f51a53e6ff801556b",
+      "input_sha256": {
+        "holo-8EX2-receptor.cif": "98af2feeeafd1566e77bdec11a2141ba6bf08611e39ae3b7c79ccb06d6705cb2",
+        "holo-8EX2-ideal.cif": "a85b301b7aa7c6b72502fccac574f7aae30e70ad1acb701da8b95bdb04729891"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8429838962372795,
+            3.538400093959241,
+            3.459583856945581,
+            6.069043320897519,
+            6.013750604944408,
+            6.361609816645347,
+            0.8660836386196283,
+            4.195458426470039,
+            5.782733568405304
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.0584279442064,
+            0.4577398865076104,
+            4.70443275267797,
+            6.2918121109172205,
+            8.616299704888942,
+            6.601758416094096,
+            3.3038669206075197,
+            6.805898683879922,
+            7.605648705039513
+          ],
+          "modes": 9
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8168730202188941,
+            0.7893833831201119,
+            3.5108838371785445,
+            6.090451878202471,
+            4.184266872795869,
+            3.4340337828419805,
+            6.074021501843227,
+            4.168951810625231,
+            6.761273417423786
+          ],
+          "modes": 9,
+          "pose_sha256": "6505c96917b95e757ce31b80c317668748e6a121c9c0b252665417d69189a48a",
+          "seconds": 0.44907416589558125
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8553357250496169,
+            0.8155429589732038,
+            3.538400093959241,
+            6.066358583660065,
+            6.034633799437659,
+            3.4582176399578133,
+            6.0030539153648235,
+            6.354701861844566,
+            5.798181589251131
+          ],
+          "modes": 9,
+          "pose_sha256": "af9995bc1de85780e17f1b880071567bfd1562c1d4e572726645df3672f0efa8",
+          "seconds": 0.0857772920280695
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8996439755258742,
+            0.848940428692868,
+            3.5382169815198425,
+            3.5418123480251014,
+            6.068807397758196,
+            5.868436891522045,
+            6.06230879489185,
+            5.86436528064009,
+            6.043493181965975
+          ],
+          "modes": 9,
+          "pose_sha256": "b11beafea749caac5ecfa0731b7c52b85945a676a307372cae1ef651012f2deb",
+          "seconds": 0.1476044999435544
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8860333789553735,
+            0.8613224848184597,
+            3.5382169815198425,
+            3.5446441553105053,
+            6.071631818573602,
+            6.0590126410681036,
+            5.872166613106666,
+            5.875024629913019,
+            5.860217180263359
+          ],
+          "modes": 9,
+          "pose_sha256": "3c879c6666c54d6d17cc9daec5ba7b55b39d5d3c445b1adfabd76f2a45c2dacb",
+          "seconds": 0.21450912486761808
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8177893574518674,
+            0.8159395304281954,
+            3.528793152035671,
+            6.090451878202471,
+            4.181696175781564,
+            6.076140628633505,
+            4.179278761020301,
+            3.3932023207844417,
+            7.125601015018906
+          ],
+          "modes": 9,
+          "pose_sha256": "95cb6509a12d2957a2a77623478d400ddb60de7cbf175ca98b4ee0189254ead2",
+          "seconds": 0.416102415882051
+        }
+      },
+      "receptor_adapter_omissions": 15,
+      "receptor_adapter_nearest_omitted_A": 15.499224622906139,
+      "reference_sha256": "8f24c9f7835624db96de15046e3f74609f9fc74f9b478595a975175d34a821f6"
+    },
+    {
+      "id": "1NAV",
+      "panel": "holo",
+      "site": [
+        48.320478,
+        18.235565,
+        19.53387
+      ],
+      "chain": "",
+      "accession": "P10827",
+      "component": "IH5",
+      "receipt_sha256": "e6b4c40004fe2c9119ea62364de4a39a036ec334a336b2a4946331607714fde7",
+      "input_sha256": {
+        "holo-1NAV-receptor.cif": "ddc3aacd8ad96026ed5bbda8574a9c159bd7b81b9355103e7ecd1187e1f6eb9a",
+        "holo-1NAV-ideal.cif": "e99f87b887d39711dc946cccfc628a12dacf48fc56ca5b2a938caf031e54ebe7"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9087468533526046,
+            7.4371966167425585,
+            7.20901703285545,
+            0.980019047951531,
+            1.6197221475356163,
+            7.828499710644768,
+            2.372378186362881,
+            1.9856306442078775,
+            2.7474593596709442
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.7726608739200892,
+            8.351875556086059,
+            7.726920990925169,
+            2.1840526550429136
+          ],
+          "modes": 4
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.04266949763784,
+            7.335864832214518,
+            7.382589296063259,
+            1.084354798746802,
+            1.753250938784241,
+            1.9041765787456466,
+            1.6188063091431717,
+            6.2036419615381195,
+            6.203571607795262
+          ],
+          "modes": 9,
+          "pose_sha256": "72b501d9ed41bf31414ea18ffb08dfb4f0b017b6a6c500141cd4a02748a536e0",
+          "seconds": 0.24410316697321832
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.04266949763784,
+            1.1013580618648877,
+            7.362919146524757,
+            7.406568793425139,
+            1.981635031987474,
+            1.0296085917347002,
+            1.9041765787456466,
+            1.4938314618864263,
+            1.3357303561527023
+          ],
+          "modes": 9,
+          "pose_sha256": "5a526f3e3d154afb9ceddf1397a42a302cd99c3ea4995ea861f39350baf5b0b3",
+          "seconds": 0.21993787493556738
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.7859284860707046,
+            0.7393691417864874,
+            7.362020921063312,
+            7.388606116264715,
+            1.9560489278800945,
+            1.5302050162442697,
+            1.3718632849554275,
+            1.9304631586633605,
+            7.740385907495601
+          ],
+          "modes": 9,
+          "pose_sha256": "241c903508a4000b673d78cbcce8c24eb5de78b68e1e803ce0c657762bc484d0",
+          "seconds": 0.39184933295473456
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9087468533526046,
+            7.3725875391621285,
+            1.6197221475356163,
+            1.230401243850787,
+            7.2855746237521215,
+            1.9306264894430323,
+            7.936123300535617,
+            8.469318617836667,
+            2.372378186362881
+          ],
+          "modes": 9,
+          "pose_sha256": "89465c410a458508a797cfc32166e70abe8c01c0a5d8312a0bbe075766f385e5",
+          "seconds": 0.06533899996429682
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8789392111838681,
+            0.9069685436278557,
+            7.36566315784143,
+            7.394596764588963,
+            1.9018219373286098,
+            1.5302050162442697,
+            1.1252216477306767,
+            7.761423804526993,
+            1.3718632849554275
+          ],
+          "modes": 9,
+          "pose_sha256": "b67c254cca4f7f8594d27d1262280fcac7a2d762f746933b09b24f0ea4910d9b",
+          "seconds": 0.42915300000458956
+        }
+      },
+      "receptor_adapter_omissions": 50,
+      "receptor_adapter_nearest_omitted_A": 10.252153042166311,
+      "reference_sha256": "0b07a7fe02df40c1bc989d2fa68494282a0386a1f607ac726f4850505d759a13"
+    },
+    {
+      "id": "1R55",
+      "panel": "holo",
+      "site": [
+        9.381391,
+        13.943957,
+        25.293174
+      ],
+      "chain": "",
+      "accession": "Q9BZ11",
+      "component": "097",
+      "receipt_sha256": "ed7f403e111b72e71737dcdf9fc7514aa363f4d5a85561ecbaf5e7d34a58585b",
+      "input_sha256": {
+        "holo-1R55-receptor.cif": "628d30981c7c08d4a9b1974af6e1a54a94cc42311b0796f01c1dc1c19b07fb7b",
+        "holo-1R55-ideal.cif": "8410880578a8b97765a1ec636f2f0c6e748d690258f72b079bb755d21506aa32"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.528574108513353,
+            1.6663700362842842,
+            5.035791023999239,
+            3.8920097252324983,
+            4.01389443027483,
+            6.039879901699745,
+            2.6120908161354444,
+            5.331768790283715,
+            3.5036819734822315
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.952670500912101,
+            6.0198414214271825,
+            0.8304835940583053,
+            3.4793384616094456,
+            5.878498292413892,
+            1.67275183325327,
+            5.407839579078088,
+            2.9509076348752794,
+            5.256269097571676
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.497254684735777,
+            3.4207770026324615,
+            5.035791023999239,
+            4.01389443027483,
+            5.26556809181737,
+            4.222180506305491,
+            5.901182828264916,
+            5.331768790283715,
+            5.981873843937416
+          ],
+          "modes": 9,
+          "pose_sha256": "615e3994fe4a8afa5b67e03dddbf1c0a4b1e0acf17851e478edf5e3e083885e7",
+          "seconds": 0.05332966591231525
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8655949778344226,
+            4.052291089376907,
+            2.5206985873485293,
+            4.803515671654053,
+            1.901490231485501,
+            3.2408479967172306,
+            3.6141705867923255,
+            1.9330329526645316,
+            1.9528049738995845
+          ],
+          "modes": 9,
+          "pose_sha256": "9603fa4d60ea740a9a50520ff304856f4ab5ed1013ee1c3fd3d513bb572eaea3",
+          "seconds": 0.1441360421013087
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9088492147861448,
+            2.4231230570413085,
+            3.2156150905285257,
+            1.4871513081990886,
+            4.052291089376907,
+            1.4403801895453792,
+            3.4043078161927873,
+            1.9447225314547645,
+            4.835917943976051
+          ],
+          "modes": 9,
+          "pose_sha256": "7116203836d6877d78e299cb23f69caa52ca07816e431c3297f6ca17780ae937",
+          "seconds": 0.1720461251679808
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.265158598052288,
+            0.8192888159330891,
+            2.528460438256072,
+            1.7874357556104727,
+            3.601795375799468,
+            2.8115967969635425,
+            4.290476824367517,
+            3.7753306798443385,
+            1.5882078287778663
+          ],
+          "modes": 9,
+          "pose_sha256": "0cf2b8b177ede105390ca95b5c081925e1d6498e9bc9ab6b043f99f74566c49b",
+          "seconds": 0.28892133408226073
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.6215424259144773,
+            0.6776136160148316,
+            1.5577470261217974,
+            3.315751005494046,
+            2.4702937645234577,
+            1.8536919892122223,
+            2.514799234877236,
+            2.9992497736571737,
+            4.262212193930161
+          ],
+          "modes": 9,
+          "pose_sha256": "a6b0d89cfa67f81d475ce79ba8587e862f28679dc42a1d4916757d80cad229e7",
+          "seconds": 0.43574520805850625
+        }
+      },
+      "receptor_adapter_omissions": 24,
+      "receptor_adapter_nearest_omitted_A": 16.768321621438446,
+      "reference_sha256": "7f963c82d58241fa824c100b779696f8994679b3ed9ec65084e5c1b1d4b21a16"
+    },
+    {
+      "id": "1R58",
+      "panel": "holo",
+      "site": [
+        17.636478,
+        30.943174,
+        17.196957
+      ],
+      "chain": "",
+      "accession": "P50579",
+      "component": "AO5",
+      "receipt_sha256": "6c5bb1fd2ada8af479c6796a97a1692e7df32623974be7aa6554439633774eee",
+      "input_sha256": {
+        "holo-1R58-receptor.cif": "9b8f7b3c6b0cbe31a95696624697faacc18c296a0af7bfdcda6be533094fc0aa",
+        "holo-1R58-ideal.cif": "ef643364cd54e566a46cde82d827f72e8b14d635acb6222fbe7ab50dc1462fbb"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.4510620160240666,
+            5.789150028510981,
+            3.2650008570476263,
+            3.5095299324776414,
+            2.6815555010510956,
+            3.164390727880432,
+            3.1224569301168565,
+            8.554619430129422,
+            2.8495539796683054
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            3.6117522484727305,
+            3.049188737438491,
+            3.154128646986221,
+            3.437519618916346,
+            7.432942585427448,
+            7.059145150857119,
+            6.718442780235933,
+            7.775054122557325,
+            4.169248456934676
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.0846841413342294,
+            1.4806296864040207,
+            2.1923198506128854,
+            3.9066582761385384,
+            2.956354303206393,
+            3.7875500947182204,
+            3.417798589290557,
+            8.1777651527467,
+            2.7475253080291857
+          ],
+          "modes": 9,
+          "pose_sha256": "607c0d1fe3ee3800ca8bb870851066922e9165aaf95962521940b8473834a328",
+          "seconds": 0.15506791695952415
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.69097870965951,
+            2.6958553567184995,
+            5.8917466253188895,
+            1.7033408410736723,
+            0.8542982383219575,
+            3.7089326485849177,
+            3.223141757057383,
+            5.1157044457749645,
+            3.6710935403737555
+          ],
+          "modes": 9,
+          "pose_sha256": "3a7a5aa61955ca679d9bc2daccc5517336d26628745ffd54717263beb1bed2c1",
+          "seconds": 0.28468279098160565
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.558610107038006,
+            3.9718897492251735,
+            2.9356846460926875,
+            1.647402880425667,
+            1.9313946576187535,
+            2.4656536642792957,
+            3.4260449094114853,
+            5.895213571526738,
+            0.9333927212989783
+          ],
+          "modes": 9,
+          "pose_sha256": "3682f03177c901441d4233362fb685507aba45214cf286c196530a3acecb73eb",
+          "seconds": 0.22344095795415342
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.7396031322390324,
+            1.320178735922758,
+            1.7320886741784876,
+            2.875871843383363,
+            3.5369802713614336,
+            4.166267764569022,
+            3.360422517042087,
+            1.9199010377575738,
+            3.5992046628085226
+          ],
+          "modes": 9,
+          "pose_sha256": "103bd11c2a460b11da5c2195d59e0f404962cd364bcf54527690a7910978def2",
+          "seconds": 0.6408767078537494
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.6963788595114924,
+            1.6086791918135557,
+            3.0965582696586402,
+            2.2869728390432935,
+            3.8037023461702244,
+            2.3130106748000827,
+            0.9518328296776563,
+            1.6889057624236545,
+            2.825992891695421
+          ],
+          "modes": 9,
+          "pose_sha256": "7e7ec4fbc43d12e0ce6958332446a4ae60a02ea7a637c706a297b074c601b597",
+          "seconds": 0.676833292003721
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "582661d940818cc40c3cb9590708928498694bb5ef044a016fd5fdd554e373cf"
+    },
+    {
+      "id": "1GKC",
+      "panel": "holo",
+      "site": [
+        65.839273,
+        30.707091,
+        117.745818
+      ],
+      "chain": "",
+      "accession": "P14780",
+      "component": "NFH",
+      "receipt_sha256": "ffde964b4c1c51367f8e233a9c65a80daee2544697dc947f97ad33e8d13bbd43",
+      "input_sha256": {
+        "holo-1GKC-receptor.cif": "ae3a73b7a10561072292c5906fb5af7e65a6a34323dfbd44c592aa89ca276418",
+        "holo-1GKC-ideal.cif": "b8a02121a7db6d21a083f8b8ec1132c77a8dfeb4c01d73132ffb2b439bb07e5e"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.768226949418686,
+            7.07018741949732,
+            5.8053817422833065,
+            2.912338965349141,
+            1.4042029764570756,
+            4.966594344261925,
+            5.14720587472642,
+            6.2350134938980615,
+            6.143993286794983
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.5320224304078354,
+            6.593756264969019,
+            6.373471067993129,
+            3.463655314312271,
+            3.468372201375268,
+            2.308023377067682,
+            5.394167477259794,
+            4.137261017542007,
+            5.2688621723204205
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            7.07018741949732,
+            5.749599300465129,
+            2.7438191992516225,
+            5.369954170195496,
+            5.128639471190634,
+            1.0971858140053332,
+            2.1259082114795924,
+            6.068556073729566,
+            6.160005519256678
+          ],
+          "modes": 9,
+          "pose_sha256": "3846474e9c51b8449d8e19a2dd96d627e9ee8efe0ae72c90f7ff2c14b93712b6",
+          "seconds": 0.06337270815856755
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.046143302585958,
+            5.340573879275523,
+            7.1006841400862735,
+            6.434187177350516,
+            3.055568826897719,
+            2.1894695971440625,
+            3.3141116308625134,
+            1.20965263439927,
+            5.9415853558931255
+          ],
+          "modes": 9,
+          "pose_sha256": "9bef750eb00eda7f9af46dd1ae7c0a9775dcd580f075b6a344335d2f82ac8472",
+          "seconds": 0.13121537491679192
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.968981088320457,
+            7.98227615074912,
+            6.401980920138559,
+            7.652233304194154,
+            7.611026754709846,
+            2.618503148053031,
+            1.1831143097773786,
+            1.8442883828433427,
+            6.444474373304764
+          ],
+          "modes": 9,
+          "pose_sha256": "96d4cc0ffb826dd012bbc2a7a47661006d1ba7e686237d90a7024791a4f98b83",
+          "seconds": 0.22471133316867054
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.6162496094774497,
+            5.995449877350171,
+            5.1069529405774565,
+            1.108241937607817,
+            1.096847099023545,
+            1.5197628786336126,
+            2.23111981076768,
+            1.3817845508616744,
+            1.690295309459806
+          ],
+          "modes": 9,
+          "pose_sha256": "3f425d1f99dd274062261efd827f33dced5c7062a94ebcb05f86427e90403314",
+          "seconds": 0.43174304091371596
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2139377243649552,
+            2.7108592128360667,
+            1.089929705197876,
+            5.700107141616646,
+            5.741239476090347,
+            2.1263355589113675,
+            2.179913131401007,
+            2.272546832800754,
+            3.071514476235994
+          ],
+          "modes": 9,
+          "pose_sha256": "79dbf3369d0720e6bb785589ae9a5fcb13db971cb9cd7f53a26cf8b1f7c74fc4",
+          "seconds": 0.4190387499984354
+        }
+      },
+      "receptor_adapter_omissions": 5,
+      "receptor_adapter_nearest_omitted_A": 27.135579116724234,
+      "reference_sha256": "09e9c2542e121198f5562e570317fbb1d8033bd852ebaf3c21db01c0b1110d8c"
+    },
+    {
+      "id": "1SQN",
+      "panel": "holo",
+      "site": [
+        -2.454136,
+        1.530773,
+        25.555273
+      ],
+      "chain": "",
+      "accession": "P06401",
+      "component": "NDR",
+      "receipt_sha256": "170cebb72064230fd4300843bcc9a369439cdb9c6d03963e2a1613a2ee16c099",
+      "input_sha256": {
+        "holo-1SQN-receptor.cif": "8cffdac7479a6ad75e8ba82ba76eeec1fee1a2c3cbc1632939edcf633f45655f",
+        "holo-1SQN-ideal.cif": "5460f633b0a731225481053af7c95c06b89dee0d96b7dc17fbc50df96c01b993"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.978631952593192,
+            3.120789252882849,
+            1.4610008739341547,
+            3.910865623664873,
+            6.672925512199551,
+            2.726161896162975,
+            2.7787218125180564,
+            6.592727703965663,
+            2.1341650315329836
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.4822542237903534
+          ],
+          "modes": 1
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.978631952593192,
+            3.120789252882849,
+            1.4610008739341547,
+            3.910865623664873,
+            6.672925512199551,
+            2.726161896162975,
+            2.7787218125180564,
+            6.592727703965663,
+            2.1341650315329836
+          ],
+          "modes": 9,
+          "pose_sha256": "a04b178bd3db37f96a907513964165bcd24dc8963c3099040a739459ddf8465c",
+          "seconds": 0.05856304196640849
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0295895110983,
+            3.1156187893345595,
+            1.444462347758123,
+            3.9140165852414905,
+            6.67989151038058,
+            6.529432258104975,
+            2.726161896162975,
+            2.8075598066162857,
+            6.616099907560208
+          ],
+          "modes": 9,
+          "pose_sha256": "2e0ff82bde4f33731e4fc341deba38921b1ce5072ef6dd8885154b283655a44e",
+          "seconds": 0.08101262501440942
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0504804820565767,
+            3.1156187893345595,
+            1.4382023970915918,
+            3.913766606131839,
+            6.679907115134027,
+            6.5223027519566905,
+            2.726161896162975,
+            2.8075598066162857,
+            6.616330174342049
+          ],
+          "modes": 9,
+          "pose_sha256": "b0e3bfa709681d2c7607867524081b9dd5de56bb70b66353c1cbef9564fbc9bc",
+          "seconds": 0.08562599983997643
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8414287051848723,
+            1.4380218711195536,
+            3.106471319241935,
+            3.913481748101973,
+            6.679832890261417,
+            6.524409516437625,
+            1.9885668336312414,
+            2.76105696304546,
+            2.725995410854538
+          ],
+          "modes": 9,
+          "pose_sha256": "1ca6bfc6283daa824eaefaa3abc6ed73f770559d258c059a77a63225d837afb6",
+          "seconds": 0.2904778749216348
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8414287051848723,
+            1.4371517772695726,
+            3.106471319241935,
+            3.913481748101973,
+            6.679832890261417,
+            6.5215918475058325,
+            1.9885668336312414,
+            2.76105696304546,
+            2.725995410854538
+          ],
+          "modes": 9,
+          "pose_sha256": "0c6bff76c8f77628d99665a2206ff6c69ca998ce75322f17102c43bd292310a2",
+          "seconds": 0.20445587509311736
+        }
+      },
+      "receptor_adapter_omissions": 90,
+      "receptor_adapter_nearest_omitted_A": 5.999049341354012,
+      "reference_sha256": "cf30e2adcb71cecc9c52cd29c8ac305b16616b5c835e7aff70d01ce337915e52"
+    },
+    {
+      "id": "7F5D",
+      "panel": "holo",
+      "site": [
+        7.479952,
+        -5.083374,
+        29.65042
+      ],
+      "chain": "A",
+      "accession": "J3QQQ8",
+      "component": "EUO",
+      "receipt_sha256": "d1378561ef2482256e592b19a573261d6b5a2e9538dacecc084aef0992f2f01d",
+      "input_sha256": {
+        "holo-7F5D-receptor.cif": "e4db4f8fe40e726a966e0f7431a72d2f3ad4b0ba48ed21595ae986df72307320",
+        "holo-7F5D-ideal.cif": "65d7917da0c9d5c1bd1a9ae325f2e4ba0c8054bc8f0536726578bb210da66e52"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0945635569616645,
+            1.6967114221732968,
+            7.619038972708903,
+            6.142984912157157,
+            6.039841892754037,
+            3.661599331470958,
+            5.7394283573524065,
+            3.7874191362658,
+            2.687361851889409
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.4460271303300682,
+            5.920425871428989,
+            5.789717982032171,
+            6.233151689156786,
+            6.015898418994219,
+            6.642548837968751,
+            6.629745229324606,
+            7.170979594902937,
+            6.2171916627579265
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.4421932261200876,
+            3.5880096163193316,
+            1.6733508285103245,
+            7.619038972708903,
+            6.113736705169216,
+            6.403661943498387,
+            5.822865215889773,
+            3.758954254936439,
+            5.002826157315863
+          ],
+          "modes": 9,
+          "pose_sha256": "c688935759328d82a4fec7eb261933dccadf9774a0c5a390f50984b3bc27f7c4",
+          "seconds": 0.04985741712152958
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2594596832580152,
+            6.115618700783382,
+            1.7535153929667766,
+            1.0273992037873387,
+            3.609321270298416,
+            7.703782893051709,
+            6.13625184918363,
+            6.0753659278339525,
+            5.823748487369054
+          ],
+          "modes": 9,
+          "pose_sha256": "f4022f3744adc64578d864a5180ee3705870b562ea2503c4f488bdb97cdd1f8e",
+          "seconds": 0.15584450005553663
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2558695206490347,
+            6.13694053290555,
+            1.1707498932369311,
+            6.030514064113164,
+            1.7695823418293608,
+            7.646983372891312,
+            1.0273992037873387,
+            3.609321270298416,
+            5.898753293975002
+          ],
+          "modes": 9,
+          "pose_sha256": "82e1d688e0de809efa06e0813920af106f2df9032966ac349fab823cde33c3d7",
+          "seconds": 0.17507408396340907
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8981367367738928,
+            5.859429966979967,
+            6.085720378060666,
+            5.919108899314394,
+            6.038430167774213,
+            6.000613038224867,
+            5.503959886961041,
+            6.403501348313094,
+            7.733259266369856
+          ],
+          "modes": 9,
+          "pose_sha256": "dd5b042492adf80393e45b5b11c7100edb198becf5176c55bf069eea9f00f595",
+          "seconds": 0.3631387089844793
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.2405043732058572,
+            6.128458097957353,
+            5.960280691076473,
+            1.200980056192203,
+            1.7566412116905157,
+            6.065218196352991,
+            1.031218174753945,
+            5.880248463550305,
+            6.0124169717455
+          ],
+          "modes": 9,
+          "pose_sha256": "e304f0546f70f4d01d3fa2634eb36023a357d8c9fb733020e32aab78515ec7d4",
+          "seconds": 0.37673237500712276
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "60d1289c86ca06d86cdc2ff6a8ea877956194f540f8fb7c31a9ae3bef832192f"
+    },
+    {
+      "id": "7SZA",
+      "panel": "holo",
+      "site": [
+        -56.49895,
+        -14.9375,
+        24.3419
+      ],
+      "chain": "A",
+      "accession": "Q96S44",
+      "component": "DUI",
+      "receipt_sha256": "7d2dc9ab394721d8f248cccdf51542fa93eec6ad0c49ddf82cc370ef14627703",
+      "input_sha256": {
+        "holo-7SZA-receptor.cif": "088ea50d47cb606fdcf79377930af0b4638f1e07f353ae445028b088c6277c93",
+        "holo-7SZA-ideal.cif": "54e22299d909ddc93e334c091750a675a52b7b034c91dd38b3561f5a9e03fd1a"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.8298009308391996,
+            2.7593775558991567,
+            2.5048024851273207,
+            0.5093817620410053,
+            2.6941641584172262,
+            2.930301846568029,
+            6.419792036195566,
+            2.1092195672807517,
+            2.8876359816465795
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.32158925666135013,
+            2.257853338904013,
+            3.123148299392778,
+            2.3006092236622893,
+            5.834323084128955,
+            3.3194599786712295,
+            6.005728348834969,
+            4.411400401233151,
+            6.431480482750453
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.8376720417419423,
+            2.7614686821508587,
+            2.5048024851273207,
+            2.800222077710981,
+            2.816277978822404,
+            0.5553889380425213,
+            2.6941641584172262,
+            6.407147335554256,
+            3.0182302022045966
+          ],
+          "modes": 9,
+          "pose_sha256": "21b5de3ac8a76f8fd605f0e72b25d78e637a12b65572f02d456237b013001462",
+          "seconds": 0.058281041914597154
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.8954468328075045,
+            2.78368921514238,
+            1.7190572531186972,
+            2.8122330556872415,
+            1.1983808820654644,
+            2.496786146529174,
+            2.8178732346399125,
+            0.5640423778405308,
+            3.1732256321446797
+          ],
+          "modes": 9,
+          "pose_sha256": "56b287374715297d13725f21c834e9c2303ab36e0a5d7c32f2d4c86f87b8303c",
+          "seconds": 0.11549395904876292
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.8847540683070558,
+            2.792945283925197,
+            1.7437103163943262,
+            2.810772943337829,
+            1.1959272868782618,
+            2.5092746087265936,
+            0.46834603553355725,
+            2.816394755889167,
+            3.1871462817071956
+          ],
+          "modes": 9,
+          "pose_sha256": "5eecd44732bfb1e5b3912db3fcd203faeff08aee4777a9afbf8f3b4f35ec808a",
+          "seconds": 0.13930937508121133
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.8525396419510165,
+            2.7867088331937375,
+            2.8095797075363427,
+            1.7855034897753637,
+            1.199204226768735,
+            2.2568220895764024,
+            0.4585231962507457,
+            2.829915935147191,
+            2.401303710487285
+          ],
+          "modes": 9,
+          "pose_sha256": "acad847a2e4236237cdc57483ddb5ce28a58495a8c67b02a48acb3b5d057f647",
+          "seconds": 0.34705095808021724
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.8571489557921848,
+            2.7929860130333632,
+            2.8113723260180246,
+            1.7768282166546099,
+            1.194277922847107,
+            2.2584136201103644,
+            0.4585231962507457,
+            2.868788374819585,
+            3.1899278553754162
+          ],
+          "modes": 9,
+          "pose_sha256": "a763bc07f5ed59f8a486f4f4c1a1d7794912eea31883b6fbac22f731877a5457",
+          "seconds": 0.38443620782345533
+        }
+      },
+      "receptor_adapter_omissions": 40,
+      "receptor_adapter_nearest_omitted_A": 19.71941089383758,
+      "reference_sha256": "98f9174f9d8a67ce96adc548778c820cf143912c5a1dbaed39d55ba312085722"
+    },
+    {
+      "id": "1XM6",
+      "panel": "holo",
+      "site": [
+        46.371105,
+        1.646526,
+        -9.877947
+      ],
+      "chain": "",
+      "accession": "Q07343",
+      "component": "5RM",
+      "receipt_sha256": "dafbdab9570df8f732312f5986f1f1a44b61d090daa255cda98120c746d3012e",
+      "input_sha256": {
+        "holo-1XM6-receptor.cif": "04a3f0d796ae8ece4af4ac7e2549f585368dc32db14a71b9461375b458b35313",
+        "holo-1XM6-ideal.cif": "2e6888f5e29c5d05295e4ec79c4dad093de3dac4e01807828b39d935629f51e2"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.666059424233685,
+            5.861495337144644,
+            3.514402774373807,
+            5.127865008384144,
+            1.0358034275509589,
+            1.8624934267633915,
+            4.019902434663124,
+            2.8028185290600076,
+            5.837946339794137
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.3144755800237586,
+            0.7510164690884648,
+            3.856587249178516,
+            3.856213352636578,
+            3.309830119666662,
+            8.013115594219004,
+            6.0547546736341635,
+            5.5269785740397745,
+            7.430899552402436
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.683703218159172,
+            3.5033221928395486,
+            5.277446238575304,
+            4.012074799179412,
+            1.5036276966057789,
+            5.529142658248488,
+            4.18588401573167,
+            4.019902434663124,
+            5.337234932750142
+          ],
+          "modes": 9,
+          "pose_sha256": "279b9105d969f7dcc524f9d51e086cef51cdca4e1203aeb398a8643b86ae8400",
+          "seconds": 0.058475291822105646
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.851464781627135,
+            5.64794991609671,
+            2.750650489381892,
+            4.405523260993851,
+            4.069638758247662,
+            4.040389176539152,
+            3.555448453911412,
+            1.3974503843937016,
+            5.143006447645803
+          ],
+          "modes": 9,
+          "pose_sha256": "321723a44395c78bce44c294278d9d94fa607e61e23c02f608e2bea6bacde4fa",
+          "seconds": 0.14796112501062453
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.795033181379073,
+            5.551119583613646,
+            2.741568077329391,
+            4.419242586628809,
+            4.071613787780234,
+            4.045780320024153,
+            1.2789645168116108,
+            3.95650295063975,
+            3.5296974690698204
+          ],
+          "modes": 9,
+          "pose_sha256": "66fe06ae815a4d0f4d87b08a9a940ef6b33bfef005d72e4e2f706c80f073b2de",
+          "seconds": 0.18176712491549551
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            2.7927371211581535,
+            4.787947675207647,
+            5.674245618211241,
+            3.518908548190236,
+            3.9832361595355574,
+            4.287437815783516,
+            1.431421967467094,
+            4.026411784442164,
+            3.921531342607455
+          ],
+          "modes": 9,
+          "pose_sha256": "2bbea35fddbff9756cc9892839da01c8c1fc0d53a4be23356c59f411c7d63f9f",
+          "seconds": 0.34322320902720094
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.789682358328599,
+            2.729005044835359,
+            5.558459436987156,
+            4.071449647626493,
+            1.4009867543233492,
+            3.482038570480774,
+            4.332641577180806,
+            4.278428960740761,
+            3.9789814811542437
+          ],
+          "modes": 9,
+          "pose_sha256": "9ce798eea5222aa3256a9a378a3da592542ed1307a432766602521e81e673d22",
+          "seconds": 0.4083248330280185
+        }
+      },
+      "vina_recovery": {
+        "retry_receipt_sha256": "39524a17456fd2ea5586ecdab6dba134a59f219d15acc5312300368064359f25",
+        "scores_sha256": "8c5bf6544ab2a685cd93d983645aa48003dc14fcc159c5c4f5cd715591d5fb10",
+        "original_error": "Meeko template TLS certificate verification"
+      },
+      "receptor_adapter_omissions": 20,
+      "receptor_adapter_nearest_omitted_A": 23.77994653063796,
+      "reference_sha256": "51db42d860eb46c998ca8b37a0e92f7bb8a11a3ac51058dd9bc19371379f1fe7"
+    },
+    {
+      "id": "7OPG",
+      "panel": "holo",
+      "site": [
+        55.492421,
+        2.581158,
+        56.510105
+      ],
+      "chain": "A",
+      "accession": "P49759",
+      "component": "06N",
+      "receipt_sha256": "a68372454ab636f6c8308576f819e01547a2de068ae6246f65c32044cd01d0e5",
+      "input_sha256": {
+        "holo-7OPG-receptor.cif": "371841501a62492d5c8d85098b59e2b1faae22b271e3fd1ca0949b7aee0d4710",
+        "holo-7OPG-ideal.cif": "b8a87dbd032ff117fe1955bce0843d26213d5bdb3967bf7a4779854b79c91dbb"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.666366929245061,
+            5.272237845844769,
+            1.6964238864834404,
+            1.3821900501511513,
+            2.1663518403795328,
+            4.00241793551427,
+            4.672972157383801,
+            6.049553036904114,
+            4.5699484194946995
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.1684999831092493,
+            0.7962029627517954,
+            4.6037958480504235,
+            4.455400726262336,
+            2.5983329777297395,
+            4.837771540046534,
+            5.564119115036611,
+            6.89908891391503,
+            5.491420159523495
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.117234287704947,
+            5.364290903990161,
+            1.3539506585505519,
+            1.6964238864834404,
+            2.2259279866111905,
+            4.51175219352631,
+            2.4831543755134478,
+            5.933127956252348,
+            5.737430278626944
+          ],
+          "modes": 9,
+          "pose_sha256": "3231828df61ee4b42be982127b688da4633c0628106b2b61cba5f730194c7752",
+          "seconds": 0.06542208418250084
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.635993707039556,
+            5.097047690885175,
+            5.317276032152671,
+            1.3684148138015673,
+            1.9647943369003764,
+            5.867641551989315,
+            1.6557302465902124,
+            1.2160881575124831,
+            4.700070253898227
+          ],
+          "modes": 9,
+          "pose_sha256": "26054d54d7c57dfe151075e62e03934777bc879e6191ad253bf16e3f8b863623",
+          "seconds": 0.17213141708634794
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.6081584817872345,
+            5.08443161357864,
+            5.3862892619765805,
+            1.3820658488387283,
+            1.9407661651767165,
+            1.7017881680595173,
+            5.994113520868005,
+            6.037460018435777,
+            1.1663456206640062
+          ],
+          "modes": 9,
+          "pose_sha256": "1307ef4b15e865faed58355ad376b4cbcc3682b191679db903451b609b97c126",
+          "seconds": 0.21379695902578533
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.621287404519585,
+            5.323662624794284,
+            5.114575393190678,
+            1.2574917134811203,
+            1.8914675282770033,
+            1.5245012801430824,
+            1.5367763007090696,
+            5.861724155911807,
+            1.6275323913018893
+          ],
+          "modes": 9,
+          "pose_sha256": "e9f20eec9201afe8f0f6859c768c7153aa49618061dc0b6edf72d4f00e29c05c",
+          "seconds": 0.41885883384384215
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            5.613174580255015,
+            5.3856630444073215,
+            5.087048108781027,
+            1.18532409758504,
+            1.8654544431515034,
+            1.6151804609946683,
+            1.6049044721530457,
+            1.1821810636989671,
+            5.861724155911807
+          ],
+          "modes": 9,
+          "pose_sha256": "0f07e7a27741460fa78188d62a6617c70ed4b48e405eb3c635e53929f706d91a",
+          "seconds": 0.41160720912739635
+        }
+      },
+      "receptor_adapter_omissions": 5,
+      "receptor_adapter_nearest_omitted_A": 30.437995301924865,
+      "reference_sha256": "7706f97bc437763b86ed59685755e685b32b204d359cc4ce72742f13a73335e5"
+    },
+    {
+      "id": "1SG0",
+      "panel": "holo",
+      "site": [
+        26.201,
+        13.578412,
+        5.275176
+      ],
+      "chain": "",
+      "accession": "P16083",
+      "component": "STL",
+      "receipt_sha256": "acd1ac0a20da5b179cb744ffac8ccbec053a9c25e06036d0d13eeeaca0a37603",
+      "input_sha256": {
+        "holo-1SG0-receptor.cif": "d38867eb5b7a6db994fd0db2bf37c1334264b38f690e201a50969a742e402751",
+        "holo-1SG0-ideal.cif": "7e7c5786c9eb9ba9ece2a5d8859abf92572cd37fc4d8124429dcfdeb8333cfbb"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.6916761565546303,
+            7.482572725457781,
+            7.524029720013541,
+            2.5736342133484404,
+            7.943594194510368,
+            7.450853890820363,
+            10.305367766734337,
+            7.888047026467622,
+            10.16496801930677
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.466900093077448,
+            7.461674287750075,
+            2.3110143176688864,
+            2.269831374923749,
+            2.8464346429297454,
+            2.6577413232247546,
+            7.487110885499473,
+            8.857682275523189,
+            8.357663746174385
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.6916761565546303,
+            7.770721033507008,
+            7.524029720013541,
+            2.582222161581901,
+            2.6164080122317674,
+            8.045181721268657,
+            3.4195131631478146,
+            7.49638486103174,
+            7.888047026467622
+          ],
+          "modes": 9,
+          "pose_sha256": "e058d932cd47518ecfefd516b75382f39d2ddc74b9cd68371438d144d288ec4d",
+          "seconds": 0.05150220892392099
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.5671565758063695,
+            2.460366227402168,
+            3.9769346045445015,
+            3.9286381505854284,
+            7.527338244105712,
+            4.1658456460208155,
+            7.5220095107624,
+            2.594651208000118,
+            2.5830162308478686
+          ],
+          "modes": 9,
+          "pose_sha256": "709901bdf3a8ae7910e010100e90f4bb4f986a1ba6f3a92693cb7d51e8f1bc48",
+          "seconds": 0.15329970815218985
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.5110056833397865,
+            2.400450311430557,
+            3.688794566378179,
+            2.9390506158201735,
+            4.041870940615031,
+            2.935448093161768,
+            7.526760604239343,
+            7.77801188316821,
+            3.469449038222572
+          ],
+          "modes": 9,
+          "pose_sha256": "25a168a576518a9b39a649fbbcdd343534518bd6cea99268f244fbed128a1712",
+          "seconds": 0.23295345879159868
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.5433618009611285,
+            2.4134653744210652,
+            3.9769346045445015,
+            3.989060257312565,
+            4.121484566697952,
+            7.524946744779308,
+            7.527000715463513,
+            4.1658456460208155,
+            7.881294751088136
+          ],
+          "modes": 9,
+          "pose_sha256": "8ac0e737f5c26f67d170d4ef612c876d75d343a6c34859c6cb432f82525a29a3",
+          "seconds": 0.21229100017808378
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            2.520926076453091,
+            2.5320482126485016,
+            2.1409560180387808,
+            3.6893606881218353,
+            2.9316455301939017,
+            4.08036851687803,
+            2.6651035863324997,
+            3.4962465784962964,
+            7.522513531823694
+          ],
+          "modes": 9,
+          "pose_sha256": "bdd5378b86696bf6e2e4e146efd4739fa0d90c530227f40908646bf751b84728",
+          "seconds": 0.3783528748899698
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "baca575e2415363903051e14067c0970c53e4a5892f999e8a14a55738df16ad7"
+    },
+    {
+      "id": "7TS6",
+      "panel": "holo",
+      "site": [
+        -11.351588,
+        -0.794118,
+        -39.142588
+      ],
+      "chain": "A",
+      "accession": "P29475",
+      "component": "KMI",
+      "receipt_sha256": "6bb9450e4ddb40d64a32d12743ab40dd3cfff30cdbbe12d18721500317f04782",
+      "input_sha256": {
+        "holo-7TS6-receptor.cif": "f486a1efd966208108e265d536c487b15f88bd471bc5683f920e9369c8c74efa",
+        "holo-7TS6-ideal.cif": "18619858687c620a94c198df98879010773a47c1b763150ad380d1b965319f88"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.446381154084103,
+            7.955120970759136,
+            7.247448878784054,
+            9.209066322252601,
+            8.723706753338014,
+            7.935035563506799,
+            8.953996414352382,
+            7.4071227549608505,
+            6.843083475090657
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.5481632475566345,
+            7.297297698866503,
+            8.717630361379578,
+            8.75704919411986,
+            7.690934621549008,
+            7.554018459227707,
+            9.031517998262593,
+            8.548419011035625,
+            7.502933097051015
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.955120970759136,
+            8.52907985948143,
+            7.247448878784054,
+            8.723706753338014,
+            7.702576938577496,
+            6.843083475090657,
+            6.097585406777111,
+            5.986611257484095,
+            6.63669355437675
+          ],
+          "modes": 9,
+          "pose_sha256": "5032f9f719a6b504b1c0d9e815db891df6a90d08f4fc2c01bc73fb4763a23115",
+          "seconds": 0.07221691706217825
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.34627090788243,
+            7.9194578558131115,
+            8.740910813121317,
+            8.763267307849484,
+            9.78766995912835,
+            8.17883681338612,
+            7.2646557222988495,
+            8.119406995044432,
+            9.168881570129413
+          ],
+          "modes": 9,
+          "pose_sha256": "596d263fca73046cda87dd0e1d68da8a9efc7642df33bf325264ff38756a3f07",
+          "seconds": 0.1538636249024421
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.515290186573706,
+            9.509089126199207,
+            8.886631781170953,
+            9.130967118418894,
+            7.928876537212125,
+            9.117793389366556,
+            8.09632119305901,
+            8.283603279796711,
+            7.455994902485003
+          ],
+          "modes": 9,
+          "pose_sha256": "cf84da692d35abf132347e48a55db7b9b536955d1eff025c5f5c8981c58f955c",
+          "seconds": 0.18536212504841387
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.134763946272374,
+            9.521702537547021,
+            7.792480668076948,
+            8.613416586998245,
+            7.931140618807242,
+            7.440017231400032,
+            7.011845044972534,
+            8.770675397193832,
+            8.79464495073063
+          ],
+          "modes": 9,
+          "pose_sha256": "76ede21c7e4e413991cb1a8efb6ebdabef3f2a171e5e0d6d108104d9a277440c",
+          "seconds": 0.3270819999743253
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            9.509120756256008,
+            9.409852943277999,
+            9.132741518488816,
+            7.8482685020702645,
+            8.607018258238277,
+            8.653503003000644,
+            7.242125757676403,
+            7.952975767819829,
+            7.392218441235432
+          ],
+          "modes": 9,
+          "pose_sha256": "c74c4e9d6d8639bdd8391218b43b091bed50f50d7cbc9fbb452e61449665fe1d",
+          "seconds": 0.3605200001038611
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "bb3b9dd9bdefdfb9f0430ddfba924d1b31db8213e30157c6c85e1a8148b82509"
+    },
+    {
+      "id": "1UOU",
+      "panel": "holo",
+      "site": [
+        -3.483312,
+        2.003563,
+        29.184562
+      ],
+      "chain": "",
+      "accession": "P19971",
+      "component": "CMU",
+      "receipt_sha256": "0b86837b5f6ae5d106cc4329524634e546febd9bec92063bde797e70ce197c4d",
+      "input_sha256": {
+        "holo-1UOU-receptor.cif": "56e226e80131a736b17c7c97414ba9a93d6dce13161ec7c5e0e0289c5938e8af",
+        "holo-1UOU-ideal.cif": "fddca3c0e57349d205b26a1f47c726b203d5630cc6b9519fe4c20787a32be95d"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.820219225888487,
+            4.811914235455054,
+            5.224733381355454,
+            3.249000167070633,
+            2.871862554379997,
+            5.509620729687298,
+            4.16082441124953,
+            5.159880818088244,
+            6.69044406121522
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            6.655271388155407,
+            4.827693231503012,
+            0.5016229286027507,
+            7.050051422684802,
+            6.076451066412039,
+            6.017572750910452,
+            6.432989900699363,
+            5.1709664111266465,
+            5.594925278768251
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.820219225888487,
+            5.224733381355454,
+            3.27962269600102,
+            3.4501812543872243,
+            5.553322940535242,
+            5.5433038125404055,
+            1.5863009469753837,
+            5.307672299782174,
+            12.28183051444796
+          ],
+          "modes": 9,
+          "pose_sha256": "ff653e8189f8aeaab0a1e8504797404f4a35939fdf8940eba8a323806494aea4",
+          "seconds": 0.07868525013327599
+        },
+        "thorough": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            5.976945304145755,
+            5.590908501643539,
+            5.525220547464598,
+            7.251971196078346,
+            4.025995795141868,
+            6.597567854094037,
+            4.791069205367942,
+            3.4091239664685125,
+            4.770115589794444
+          ],
+          "modes": 9,
+          "pose_sha256": "6496c9722c2f23fedc06710ac892e4176d04d1e544114a86e9384c610249b083",
+          "seconds": 0.18755625002086163
+        },
+        "iterative": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            7.197395586903293,
+            5.9875562675852985,
+            5.634459918827624,
+            5.523174073279784,
+            7.246185960817594,
+            4.039147760434743,
+            3.5327229850888395,
+            7.269184811586509,
+            4.782034492373513
+          ],
+          "modes": 9,
+          "pose_sha256": "9e7ffd8ef83fc4badd8a4b44bf0b9eb78c7ef7e612500bd8c9d3770eacac370e",
+          "seconds": 0.20415333309210837
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.7785430646406235,
+            5.495050721501577,
+            5.819408425368509,
+            5.322801141316478,
+            4.133732180185359,
+            5.58074969106974,
+            4.763055412364001,
+            7.244942775308857,
+            3.4209852520874744
+          ],
+          "modes": 9,
+          "pose_sha256": "b71b38b9965041b27664d5e5bb62e9c4ae93a4358e831b276225df7fe6e35c71",
+          "seconds": 0.5309797918889672
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": false,
+          "rmsd_A": [
+            4.785111612269352,
+            5.491771873050173,
+            4.122977175385525,
+            5.907620437568327,
+            5.5795533719667025,
+            4.760813849542955,
+            7.249015874715339,
+            7.254459099667597,
+            7.0117632170874105
+          ],
+          "modes": 9,
+          "pose_sha256": "c8d0bdd0c6bd2e307e72a214574a88ab4453469e9e2705360d4cfd2e449ab52b",
+          "seconds": 0.4889825410209596
+        }
+      },
+      "receptor_adapter_omissions": 25,
+      "receptor_adapter_nearest_omitted_A": 15.15088637671077,
+      "reference_sha256": "3c9e9a597e799b68d71afce0695246e20ae119f106f5803851ae7624b16212a5"
+    },
+    {
+      "id": "6ZC3",
+      "panel": "holo",
+      "site": [
+        -2.5014,
+        23.897133,
+        4.947333
+      ],
+      "chain": "A",
+      "accession": "Q9UG07",
+      "component": "JOR",
+      "receipt_sha256": "924d8fbbd747d8aac20b62c6a45e5f37b7cf91472e2a14fcc6edb2ea5618ccd8",
+      "input_sha256": {
+        "holo-6ZC3-receptor.cif": "fefd2e1a6973b71e68fd13487e0027b1585b52ab091b7e60e2b87a0cb6564ed6",
+        "holo-6ZC3-ideal.cif": "a9f3d0ab28ebcb9b680369851b998efb86a368d50d890b452fc86742ec8a9e3e"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.409592346237915,
+            3.529803173455049,
+            1.2779275673266202,
+            4.023542585583009,
+            1.5532026182482863,
+            4.909615708518675,
+            3.7106191344122967,
+            5.23580159892765,
+            4.310122067799627
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9789015612750173,
+            4.303957558650721,
+            5.250255282682294,
+            3.0680807355739512,
+            4.549342912260333,
+            3.71804662871962,
+            4.088978185317207,
+            2.9978081326195642,
+            3.675266393972914
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.414532287419208,
+            3.4749549576936962,
+            1.1688309230451883,
+            4.026289861315667,
+            4.292996623649577,
+            4.982352360013624,
+            5.0104489796823595,
+            3.673085681911963,
+            3.2204893927269294
+          ],
+          "modes": 9,
+          "pose_sha256": "8de77a12fc5a33cc0e7f129ab72a661723417caf62a3485817b7e8bdb3694994",
+          "seconds": 0.044079249957576394
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.7473454176701315,
+            4.445557276352801,
+            4.017808474197511,
+            1.7531930783573155,
+            5.088696518101009,
+            4.329964870373277,
+            3.4082314490069483,
+            3.9334733651062135,
+            2.7400755247498805
+          ],
+          "modes": 9,
+          "pose_sha256": "a6ed2e44ae8fedd671b8e4517df32c3006b041142d51e16a82382e86bb17d5cd",
+          "seconds": 0.13036287506110966
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.725008252160882,
+            4.461704623795708,
+            4.023617464338941,
+            1.7668493427567615,
+            5.1140225185268795,
+            4.329964870373277,
+            3.9198414608246592,
+            3.704717533541975,
+            2.6749372356499634
+          ],
+          "modes": 9,
+          "pose_sha256": "230b4dd9e937d6ff8217c15da79b511f22caa5f2a837ce0724dbd7eac5d6568a",
+          "seconds": 0.14116383297368884
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.7459918063622797,
+            4.417627215297069,
+            1.1721394993771006,
+            4.100782112556905,
+            4.553546722208233,
+            3.2247455593684697,
+            5.226447560373426,
+            1.804982584772865,
+            2.5611536878263808
+          ],
+          "modes": 9,
+          "pose_sha256": "792008e2bf623df3f02dd7a9f93163d9824854e576cc1c119e034f1ea5378670",
+          "seconds": 0.2760240000206977
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.75852297052978,
+            4.435357770462265,
+            4.03686237218957,
+            1.176314879046706,
+            5.094852460801326,
+            3.9715855720354307,
+            3.3798638322670143,
+            1.7556587787304607,
+            4.295180212672494
+          ],
+          "modes": 9,
+          "pose_sha256": "0037fa702a406e196c7282ff59ad517e743c6610be918fe82ca9dff223981a2e",
+          "seconds": 0.32691079191863537
+        }
+      },
+      "receptor_adapter_omissions": 15,
+      "receptor_adapter_nearest_omitted_A": 11.716456375542904,
+      "reference_sha256": "49386400635d4d012d840d7e7036dd02442d92a8558e313f680630cbd2d72b2a"
+    },
+    {
+      "id": "1HNN",
+      "panel": "holo",
+      "site": [
+        28.264643,
+        44.148929,
+        16.529286
+      ],
+      "chain": "",
+      "accession": "P11086",
+      "component": "SKF",
+      "receipt_sha256": "94432ea989487f80e2dcc5b3c468ec031d1e61b49c8de17cba1249c40e6f129b",
+      "input_sha256": {
+        "holo-1HNN-receptor.cif": "2b82fa821176f28c35e2ec21ea48e6068fb19085d0b54ae747bdf9cd43bde54a",
+        "holo-1HNN-ideal.cif": "1000ad47ca48142d02136d909c27db4d5c308397c566e6fb298c650c717ba3bc"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9729023409366444,
+            6.674894932292406,
+            3.217406783198455,
+            2.0551822970933036,
+            5.49093419361145,
+            8.806059947883291,
+            5.191680663812056,
+            2.2745156966452695,
+            7.848970424247647
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0196998157721306,
+            2.1728351952493505,
+            5.481939457371425,
+            5.2054483956715965
+          ],
+          "modes": 4
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9959420310870081,
+            6.798784471926896,
+            3.217406783198455,
+            2.1054412124981567,
+            5.585968509961877,
+            8.824568619687392,
+            5.191680663812056,
+            2.1991506514691395,
+            9.045510114178983
+          ],
+          "modes": 9,
+          "pose_sha256": "da709056e7f2c397fc6d761dd352ef8de9bde7df7b3b11225707ce4fe609f0c8",
+          "seconds": 0.085131875006482
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8744792650486357,
+            1.2135772907871536,
+            6.798886872811294,
+            3.120387675433936,
+            2.107885066330026,
+            9.529581558344672,
+            8.357075839627502,
+            9.438814091369137,
+            5.585381873055516
+          ],
+          "modes": 9,
+          "pose_sha256": "c01cbe9471c7c1a76b92100a243728c1933943a61fb5a3989db1fb4ef31a09b0",
+          "seconds": 0.13724158285185695
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8757698078996397,
+            6.798886872811294,
+            1.5220835623297055,
+            3.120387675433936,
+            2.1087345348742748,
+            9.527270415834147,
+            8.355663536317321,
+            9.434869462871681,
+            5.5776099859809385
+          ],
+          "modes": 9,
+          "pose_sha256": "89ad256e19ea8e754cbebfb9afa1aa9ace6a3cf6b229ddbcd31b92f041072965",
+          "seconds": 0.12348512513563037
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8735737878720631,
+            1.2020507824428346,
+            6.796104686299561,
+            3.0664581424317077,
+            9.535717796152378,
+            2.0459375594438,
+            9.502804713308894,
+            8.356830975657834,
+            1.5470710296280141
+          ],
+          "modes": 9,
+          "pose_sha256": "b54b31a2df8dd516bc764e01b675e595ca0c0ca41a3c7d9ad83ff76214674ff7",
+          "seconds": 0.3722342911642045
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.8735737878720631,
+            1.2020507824428346,
+            6.795524177984464,
+            3.0963608995076797,
+            9.533890365502877,
+            2.0523457321527756,
+            9.50552754901063,
+            8.325308508097462,
+            5.48994257581209
+          ],
+          "modes": 9,
+          "pose_sha256": "16c3c4bc76a2800456583c595be41d37eab66a81de89bfd12ded9ae0a12d6821",
+          "seconds": 0.4490504169370979
+        }
+      },
+      "receptor_adapter_omissions": 45,
+      "receptor_adapter_nearest_omitted_A": 11.852421102880204,
+      "reference_sha256": "8cc1198f8ac370af9c007f1b6cb3406eabd7de1ba983db087876c9550e743804"
+    },
+    {
+      "id": "7EBG",
+      "panel": "holo",
+      "site": [
+        -14.650429,
+        10.199714,
+        24.224143
+      ],
+      "chain": "A",
+      "accession": "Q16654",
+      "component": "J0L",
+      "receipt_sha256": "1ebc295eef4a5eb39480293dc4d181b13799db9d54c3a224307caea6ff899ff5",
+      "input_sha256": {
+        "holo-7EBG-receptor.cif": "cef71e3ba5f70277918c07f427562bb7c215d1d242bdc9afb1626a6b81ae3f4d",
+        "holo-7EBG-ideal.cif": "ebb022fdce387b984b0d2b2595723afe478b4f5b0ce923f5ef4b1da59d5379b0"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9945172098633013,
+            1.5300381932674567,
+            4.278763496619089,
+            4.252822187929194,
+            2.206194042430798,
+            1.1993307222899654,
+            4.4223404281960415,
+            9.928355608702638,
+            5.477249903464329
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.547183176433111,
+            0.9868027375606235,
+            4.660730598767291,
+            3.7031112691125783,
+            5.45132723026499,
+            5.743665181248443,
+            5.4656365463816625,
+            2.962267242212578,
+            6.708460031929832
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.013698601656331,
+            1.6380776342146561,
+            4.0753791554546535,
+            4.252822187929194,
+            2.206194042430798,
+            1.5520658932992681,
+            9.769639133268214,
+            7.28389302473027,
+            6.694314814079182
+          ],
+          "modes": 9,
+          "pose_sha256": "8232c928a3db33a9013cada740cbfe48181fbd671201e86184cb7a9071575228",
+          "seconds": 0.05551991704851389
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0173120061501013,
+            4.206558181747707,
+            1.4931960243527493,
+            4.068268453531552,
+            1.7515112435918228,
+            0.9979416501694158,
+            4.3294739114585274,
+            4.276932335548125,
+            9.405599871619035
+          ],
+          "modes": 9,
+          "pose_sha256": "61a2417970db1fdbaf2677d76f6f3eebe302677d774c64f644c9fc9c6728b099",
+          "seconds": 0.08113020798191428
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0187501291849181,
+            4.206040381149133,
+            1.4931960243527493,
+            4.083696993971446,
+            1.7515112435918228,
+            0.9979416501694158,
+            4.32179312703155,
+            4.145300026794546,
+            4.2787400461884975
+          ],
+          "modes": 9,
+          "pose_sha256": "8d3c77fccf61fd7cd58dcc253ad34ba1ad80aaf559f24796283704c947188b75",
+          "seconds": 0.10225191689096391
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.001216503987596,
+            4.082000172796945,
+            1.459297336538572,
+            4.221804076712095,
+            1.1400988090010944,
+            4.433711023107909,
+            6.920290462215337,
+            4.269371343903321,
+            6.58911377424916
+          ],
+          "modes": 9,
+          "pose_sha256": "1d99b39aa8401fd79ebe60a31d6d462f4caa7587741f758e1c0d71ae0819d5c1",
+          "seconds": 0.3157044160179794
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9985349096122211,
+            4.085377160941553,
+            1.459297336538572,
+            4.20626290199677,
+            1.1400988090010944,
+            4.4289514708014455,
+            6.9174892525601885,
+            4.2882179008301335,
+            5.311507619849028
+          ],
+          "modes": 9,
+          "pose_sha256": "90fcb6b2f26cbee19f391a360cb83b005576352aeacbf2e8686dfe692689c25e",
+          "seconds": 0.2991075408644974
+        }
+      },
+      "receptor_adapter_omissions": 40,
+      "receptor_adapter_nearest_omitted_A": 24.75770867830866,
+      "reference_sha256": "fcbcbf77b80a86fc0b91fc6a3e9b155ebc5f463ce3cd16bb3c35bbd6f98da00d"
+    },
+    {
+      "id": "8AEM",
+      "panel": "holo",
+      "site": [
+        -107.936538,
+        -176.661,
+        311.558308
+      ],
+      "chain": "A",
+      "accession": "P68400",
+      "component": "LVF",
+      "receipt_sha256": "c01e3e1744bc708c1565f786cb9e591022f988d39f74c353818712fa818a7f9b",
+      "input_sha256": {
+        "holo-8AEM-receptor.cif": "7721dfac75742fab08d79b01d4a5018e5ae654fdb1c1de778cfe2956682ab286",
+        "holo-8AEM-ideal.cif": "5163a40fab4e93dc98bec03fafcbad4a21399e0688dce2949f87201253947bca"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.420633511050708,
+            4.949192842427798,
+            1.3477185206003637,
+            4.769837221863757,
+            1.0989515307433146,
+            3.704240306210427,
+            2.9032106322801745,
+            8.31245509332,
+            5.718806221043525
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.4990227372652381,
+            1.4153758402738,
+            4.164416461106947,
+            4.510577798566738,
+            4.985611944539861,
+            3.6379687485442536,
+            2.6693404976337707,
+            3.038594968832702,
+            4.670418413145243
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.4217579713672666,
+            5.0802153817151705,
+            1.3477185206003637,
+            4.769837221863757,
+            1.2656899109850042,
+            5.664252768561264,
+            3.7865248694446847,
+            8.31245509332,
+            4.766366827937346
+          ],
+          "modes": 9,
+          "pose_sha256": "775760828cf8ae1700c6324e707b553cbdf1a6af8d1fd1538e0626871dd3ca2e",
+          "seconds": 0.05840154201723635
+        },
+        "thorough": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.5229413753064653,
+            5.110813724838737,
+            4.335134986985368,
+            4.486621600337542,
+            1.3627842351371926,
+            1.2331496243983695,
+            6.4788707591559564,
+            5.1860295073176434,
+            3.0256552441006654
+          ],
+          "modes": 9,
+          "pose_sha256": "06f8ff5da59dfbfca93dfab2cc282413333b9162a6fd1d9a621b2ac3ca0cfd21",
+          "seconds": 0.09413604205474257
+        },
+        "iterative": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.5216403701859065,
+            5.106997109697786,
+            4.338885751682556,
+            4.767569188800518,
+            1.3627842351371926,
+            3.7336696394998734,
+            1.113723850249864,
+            6.4822671936006175,
+            5.1860295073176434
+          ],
+          "modes": 9,
+          "pose_sha256": "13dd02b0c097cd76e4da6dbec9f24aeadbf377fa4f24e49c557cab19cbd11095",
+          "seconds": 0.11418070807121694
+        },
+        "thorough_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.3606453669359033,
+            1.0862208746205957,
+            1.3752430873233892,
+            4.982073861432532,
+            3.7859235230400152,
+            4.20864472494047,
+            4.141395235257727,
+            4.417314748890922,
+            4.770248857965707
+          ],
+          "modes": 9,
+          "pose_sha256": "a589d27271ec6267dcd0f7805588e6c3ee29c3ba2020856d331795da313ffa2e",
+          "seconds": 0.41249604104086757
+        },
+        "iterative_fitted": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            3.3594671842879626,
+            1.0862208746205957,
+            1.3462666272096544,
+            4.8836204301096755,
+            4.20864472494047,
+            3.7863027618793814,
+            4.15868284427062,
+            3.337521563860043,
+            4.41346586822647
+          ],
+          "modes": 9,
+          "pose_sha256": "e153a5a084d953e82814dc696e7f6062b62837c23f460e6bf665a3209583a08a",
+          "seconds": 0.3873889590613544
+        }
+      },
+      "receptor_adapter_omissions": 0,
+      "receptor_adapter_nearest_omitted_A": null,
+      "reference_sha256": "599248e783df67e6bd6cc4032440a52e74b3b0d3ace040be4d0ee8d55324554a"
+    },
+    {
+      "id": "7UQ3",
+      "panel": "holo",
+      "site": [
+        8.6465,
+        141.967417,
+        100.494083
+      ],
+      "chain": "A",
+      "accession": "Q8N371",
+      "component": "O2U",
+      "receipt_sha256": "155ab5fb7fdf9f13225ad89ce6fb5328f43ca175c1b8f02a2c5fcc79c7751833",
+      "input_sha256": {
+        "holo-7UQ3-receptor.cif": "14bc8426ddbe0cfe221018d37d92652109af2632cd137590545e0b677d55f45a",
+        "holo-7UQ3-ideal.cif": "9bcda9da6ad7beb1927a12c77e1ffc4c2f71d6a576a62fef041ebb794b940f42"
+      },
+      "arms": {
+        "historical_fixed": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.5420852754256786,
+            2.545881266379094,
+            2.166686050746627,
+            4.407208869473588,
+            1.8649302326092514,
+            2.786899159609716,
+            2.19150733476604,
+            2.1372423836960266,
+            4.66694730025242
+          ],
+          "modes": 9
+        },
+        "vina": {
+          "first": false,
+          "top9": true,
+          "rmsd_A": [
+            4.430998194538112,
+            1.7919935360746537,
+            1.4091442438586625,
+            4.553134963956153,
+            4.194641631494482,
+            3.8568902736963273,
+            8.249663988106827,
+            8.799472219021624,
+            8.278089634692295
+          ],
+          "modes": 9
+        },
+        "default": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.93621833146263,
+            2.166686050746627,
+            4.6273455790910365,
+            2.5534665063725974,
+            4.355290950958388,
+            2.1372423836960266,
+            4.5427510360830174,
+            3.731030423466597,
+            1.651599468444656
+          ],
+          "modes": 9,
+          "pose_sha256": "3073c285244238fb5fd0b9b5df0782bd3de3c89cfc0b5d2c29c5d8277f784b75",
+          "seconds": 0.06446691718883812
+        },
+        "thorough": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9340681662312809,
+            2.1989876981617407,
+            4.658401444522932,
+            2.5432303026859406,
+            4.401430626133584,
+            1.1777703107991844,
+            1.788777744718445,
+            2.285150623226691,
+            1.909390079100308
+          ],
+          "modes": 9,
+          "pose_sha256": "9b8c60593ccb77ca160da076f413de88ebe2cbfe67c592bdf928825287b6c515",
+          "seconds": 0.14466625009663403
+        },
+        "iterative": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.9451587732580511,
+            2.1989876981617407,
+            4.660056672580998,
+            2.549784769675018,
+            4.395874498796192,
+            1.1774460794448263,
+            2.285150623226691,
+            1.8578191760323022,
+            1.7376243473489896
+          ],
+          "modes": 9,
+          "pose_sha256": "962b25df56bc242d5caff5d63d194ed323311050cc936848a67a41303ac6545c",
+          "seconds": 0.24732566601596773
+        },
+        "thorough_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            1.0032448139246313,
+            1.2194471141327405,
+            2.1253319521116403,
+            4.690680635668276,
+            2.6739577182832694,
+            4.366839917396409,
+            1.445401957934196,
+            2.3266973694846254,
+            2.778974024707678
+          ],
+          "modes": 9,
+          "pose_sha256": "7d738aedd048061219295b333065b8a34bf20601fa7e94a1786af29c3fdd4454",
+          "seconds": 0.5421445830725133
+        },
+        "iterative_fitted": {
+          "first": true,
+          "top9": true,
+          "rmsd_A": [
+            0.5488797644596968,
+            2.184401102705271,
+            2.5450557777122835,
+            4.652833439332067,
+            4.38925235888756,
+            2.1982405688034556,
+            1.7106891491442893,
+            1.6510433466447811,
+            1.7260306085544004
+          ],
+          "modes": 9,
+          "pose_sha256": "1f141a14279e7e6803599bd9825eb14ea04d6ef586d8adcdcab784c1d0318e19",
+          "seconds": 0.4750422078650445
+        }
+      },
+      "receptor_adapter_omissions": 16,
+      "receptor_adapter_nearest_omitted_A": 13.555538019569713,
+      "reference_sha256": "d6dcd30f5d06666b26524614ee6ca2bad39afd166317899d2bfb4ba0758ae13e"
+    }
+  ]
+}

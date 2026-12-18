@@ -1,0 +1,293 @@
+{
+  "protocol_sha256": "76666d004e713605dfdeaf3e21ffa3eea6f878aae7e87f0507502b0f366e3faf",
+  "panels": {
+    "litpcba": {
+      "ESR1_ant": {
+        "scored_reference_ids": 3915,
+        "common_ids": 3914,
+        "common_active_ids": 80,
+        "min_neighborhood_ids": 201,
+        "max_neighborhood_ids": 558,
+        "metrics": {
+          "native": {
+            "top1_cutoff": 40,
+            "top1_hits": 0,
+            "ef1": 0.0,
+            "ap": 0.03571097269499267,
+            "auroc": 0.6871055033907146
+          },
+          "calibrated": {
+            "top1_cutoff": 40,
+            "top1_hits": 1,
+            "ef1": 1.223125,
+            "ap": 0.026474273335255583,
+            "auroc": 0.5908678925404278
+          }
+        },
+        "calibrated_minus_native": {
+          "top1_hits": 1,
+          "ef1": 1.223125,
+          "ap": -0.009236699359737085,
+          "auroc": -0.09623761085028681
+        },
+        "native_score_sha256": "5c2ad5ade4face3c2fcdf5cf6dab7c1b7882ecce984916fb7f3f2b3a452f7f6a"
+      },
+      "ESR1_ago": {
+        "scored_reference_ids": 4398,
+        "common_ids": 4372,
+        "common_active_ids": 7,
+        "min_neighborhood_ids": 229,
+        "max_neighborhood_ids": 636,
+        "metrics": {
+          "native": {
+            "top1_cutoff": 44,
+            "top1_hits": 0,
+            "ef1": 0.0,
+            "ap": 0.002333397149260855,
+            "auroc": 0.555195549009982
+          },
+          "calibrated": {
+            "top1_cutoff": 44,
+            "top1_hits": 0,
+            "ef1": 0.0,
+            "ap": 0.0018746375177679069,
+            "auroc": 0.4632629684176076
+          }
+        },
+        "calibrated_minus_native": {
+          "top1_hits": 0,
+          "ef1": 0.0,
+          "ap": -0.0004587596314929482,
+          "auroc": -0.09193258059237441
+        },
+        "native_score_sha256": "d97dcdd978ef4376de40fa085154feb44c6a47c46b05abc7684aac7383a36a7a"
+      },
+      "PPARG": {
+        "scored_reference_ids": 4104,
+        "common_ids": 4102,
+        "common_active_ids": 22,
+        "min_neighborhood_ids": 215,
+        "max_neighborhood_ids": 603,
+        "metrics": {
+          "native": {
+            "top1_cutoff": 42,
+            "top1_hits": 0,
+            "ef1": 0.0,
+            "ap": 0.021820671419978115,
+            "auroc": 0.7781528520499108
+          },
+          "calibrated": {
+            "top1_cutoff": 42,
+            "top1_hits": 0,
+            "ef1": 0.0,
+            "ap": 0.02398466537568156,
+            "auroc": 0.760806595365419
+          }
+        },
+        "calibrated_minus_native": {
+          "top1_hits": 0,
+          "ef1": 0.0,
+          "ap": 0.0021639939557034464,
+          "auroc": -0.017346256684491856
+        },
+        "native_score_sha256": "a2f6d6bd8abce0c079ce78c9a71fd0caeb996f5dd3e48ae99d5d38ade6348b9b"
+      },
+      "TP53": {
+        "scored_reference_ids": 3420,
+        "common_ids": 3418,
+        "common_active_ids": 64,
+        "min_neighborhood_ids": 178,
+        "max_neighborhood_ids": 494,
+        "metrics": {
+          "native": {
+            "top1_cutoff": 35,
+            "top1_hits": 2,
+            "ef1": 3.0517857142857143,
+            "ap": 0.03174444876192436,
+            "auroc": 0.6250465861657721
+          },
+          "calibrated": {
+            "top1_cutoff": 35,
+            "top1_hits": 1,
+            "ef1": 1.5258928571428572,
+            "ap": 0.03110916346041071,
+            "auroc": 0.6064121198568873
+          }
+        },
+        "calibrated_minus_native": {
+          "top1_hits": -1,
+          "ef1": -1.5258928571428572,
+          "ap": -0.0006352853015136467,
+          "auroc": -0.01863446630888488
+        },
+        "native_score_sha256": "99ab4808c24635ca88b7659e0a9abff998324046bb58a3a3185a746d1c9dd2bc"
+      }
+    },
+    "dudez": {
+      "ABL1": {
+        "scored_reference_ids": 3199,
+        "common_ids": 3110,
+        "common_active_ids": 49,
+        "min_neighborhood_ids": 163,
+        "max_neighborhood_ids": 434,
+        "metrics": {
+          "native": {
+            "top1_cutoff": 32,
+            "top1_hits": 5,
+            "ef1": 9.917091836734693,
+            "ap": 0.08446633055654919,
+            "auroc": 0.7576488942522451
+          },
+          "calibrated": {
+            "top1_cutoff": 32,
+            "top1_hits": 3,
+            "ef1": 5.950255102040816,
+            "ap": 0.0600630174134683,
+            "auroc": 0.7396009040662982
+          }
+        },
+        "calibrated_minus_native": {
+          "top1_hits": -2,
+          "ef1": -3.966836734693877,
+          "ap": -0.02440331314308089,
+          "auroc": -0.01804799018594694
+        },
+        "native_score_sha256": "f0be0efb5a5262b9c4a67461a310866528b269faadb7ecce25f2a8b0c0dce0a1"
+      },
+      "FABP4": {
+        "scored_reference_ids": 2293,
+        "common_ids": 1601,
+        "common_active_ids": 39,
+        "min_neighborhood_ids": 115,
+        "max_neighborhood_ids": 318,
+        "metrics": {
+          "native": {
+            "top1_cutoff": 17,
+            "top1_hits": 10,
+            "ef1": 24.147812971342383,
+            "ap": 0.2611244208629852,
+            "auroc": 0.8250106700810926
+          },
+          "calibrated": {
+            "top1_cutoff": 17,
+            "top1_hits": 4,
+            "ef1": 9.659125188536953,
+            "ap": 0.16736387338486386,
+            "auroc": 0.8208411307002856
+          }
+        },
+        "calibrated_minus_native": {
+          "top1_hits": -6,
+          "ef1": -14.48868778280543,
+          "ap": -0.09376054747812135,
+          "auroc": -0.004169539380806997
+        },
+        "native_score_sha256": "d8a2c597ac0aa29e9fa2beb3817720a2c23466ebd71cf85dc0338080532b73e2"
+      },
+      "HDAC8": {
+        "scored_reference_ids": 4174,
+        "common_ids": 4114,
+        "common_active_ids": 74,
+        "min_neighborhood_ids": 239,
+        "max_neighborhood_ids": 511,
+        "metrics": {
+          "native": {
+            "top1_cutoff": 42,
+            "top1_hits": 6,
+            "ef1": 7.942084942084942,
+            "ap": 0.11100186559113158,
+            "auroc": 0.8715179288199091
+          },
+          "calibrated": {
+            "top1_cutoff": 42,
+            "top1_hits": 5,
+            "ef1": 6.6184041184041185,
+            "ap": 0.0996683810841937,
+            "auroc": 0.8657044420658283
+          }
+        },
+        "calibrated_minus_native": {
+          "top1_hits": -1,
+          "ef1": -1.3236808236808235,
+          "ap": -0.011333484506937885,
+          "auroc": -0.005813486754080777
+        },
+        "native_score_sha256": "11284886ed29d788c42e6852454f58ee317a78a516b912da30e1aa4971365578"
+      },
+      "HS90A": {
+        "scored_reference_ids": 3550,
+        "common_ids": 3366,
+        "common_active_ids": 49,
+        "min_neighborhood_ids": 183,
+        "max_neighborhood_ids": 549,
+        "metrics": {
+          "native": {
+            "top1_cutoff": 34,
+            "top1_hits": 0,
+            "ef1": 0.0,
+            "ap": 0.022855056318105846,
+            "auroc": 0.6618778955658235
+          },
+          "calibrated": {
+            "top1_cutoff": 34,
+            "top1_hits": 0,
+            "ef1": 0.0,
+            "ap": 0.01705636635627243,
+            "auroc": 0.5766275156429771
+          }
+        },
+        "calibrated_minus_native": {
+          "top1_hits": 0,
+          "ef1": 0.0,
+          "ap": -0.005798689961833414,
+          "auroc": -0.08525037992284645
+        },
+        "native_score_sha256": "82cf97bfec445f3568e2999166021c5afa10267d8d1939c76bdb1a2e9a857c92"
+      },
+      "PARP1": {
+        "scored_reference_ids": 6244,
+        "common_ids": 6039,
+        "common_active_ids": 93,
+        "min_neighborhood_ids": 330,
+        "max_neighborhood_ids": 867,
+        "metrics": {
+          "native": {
+            "top1_cutoff": 61,
+            "top1_hits": 17,
+            "ef1": 18.096774193548388,
+            "ap": 0.14279484410016596,
+            "auroc": 0.8178444712086195
+          },
+          "calibrated": {
+            "top1_cutoff": 61,
+            "top1_hits": 17,
+            "ef1": 18.096774193548388,
+            "ap": 0.1595848368607998,
+            "auroc": 0.881642669328617
+          }
+        },
+        "calibrated_minus_native": {
+          "top1_hits": 0,
+          "ef1": 0.0,
+          "ap": 0.016789992760633837,
+          "auroc": 0.06379819811999754
+        },
+        "native_score_sha256": "a23e6bc95a4295c09536711822d26726aea090941d3c1c1f6ede4767396ff26c"
+      }
+    }
+  },
+  "dataset_summary": {
+    "litpcba": {
+      "ef1": -0.07569196428571429,
+      "ap": -0.0020416875842600582,
+      "auroc": -0.05603772860900949,
+      "top1_hits_change": 0
+    },
+    "dudez": {
+      "ef1": -3.955841068236026,
+      "ap": -0.02370120846586794,
+      "auroc": -0.009896639624736725,
+      "top1_hits_change": -9
+    }
+  }
+}

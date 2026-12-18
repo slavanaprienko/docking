@@ -180,6 +180,8 @@ struct SearchOptions {
     bool guide_tail = false;
     float guide_score = 0;
     unsigned box_restart = 0;
+    bool relax_box = false;
+    bool iterative = false;
     unsigned basin_restart = 0;
     std::span<const HydrationSite> hydration_sites;
     float hydration_weight = 1;

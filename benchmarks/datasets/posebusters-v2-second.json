@@ -1,0 +1,154 @@
+{
+  "cases": [
+    {
+      "entry": "8EX2",
+      "component": "Q2Q",
+      "ligand_chain": "B",
+      "ligand_sequence": "901",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "8f24c9f7835624db96de15046e3f74609f9fc74f9b478595a975175d34a821f6",
+      "components_sha256": "556f1a685fa3c45ebf8af22dc3ad0179038eb2f059757083979e44efbca23124"
+    },
+    {
+      "entry": "8FLV",
+      "component": "ZB9",
+      "ligand_chain": "B",
+      "ligand_sequence": "701",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "ea8991ea478c731810f667bbb17d6a2573180aedb79a4751cf6996a60a5458fc",
+      "components_sha256": "2788ac8890edbd98605381dc4f71d94f81c2ab862af2eda4b98d1ea1eea51570"
+    },
+    {
+      "entry": "7NPL",
+      "component": "UKZ",
+      "ligand_chain": "B",
+      "ligand_sequence": "401",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "3f04e7793d23db17d4ac91c6f418df4e6e706e331e808b254e9cb54e0da2e097",
+      "components_sha256": "f4ce4cfc45c9e81de995088e3e1f647521f6e73d68ab1796c9343f69aa01cd54"
+    },
+    {
+      "entry": "7F5D",
+      "component": "EUO",
+      "ligand_chain": "B",
+      "ligand_sequence": "201",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "60d1289c86ca06d86cdc2ff6a8ea877956194f540f8fb7c31a9ae3bef832192f",
+      "components_sha256": "43d44407d9e9beed29d6929236111e14c417226b5e0c36005438371044bbc2bb"
+    },
+    {
+      "entry": "7TS6",
+      "component": "KMI",
+      "ligand_chain": "G",
+      "ligand_sequence": "803",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "bb3b9dd9bdefdfb9f0430ddfba924d1b31db8213e30157c6c85e1a8148b82509",
+      "components_sha256": "b25466c22fc5a142db6d19fef51264f48d6cced1911eee302d15744e373e7907"
+    },
+    {
+      "entry": "8AEM",
+      "component": "LVF",
+      "ligand_chain": "H",
+      "ligand_sequence": "407",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "599248e783df67e6bd6cc4032440a52e74b3b0d3ace040be4d0ee8d55324554a",
+      "components_sha256": "11afed12e7082fa61285b8f0a293110098d07690d62ebb8a0df075f3b40a4727"
+    },
+    {
+      "entry": "7TYP",
+      "component": "KUR",
+      "ligand_chain": "D",
+      "ligand_sequence": "602",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "06b856ec32653dc7cb5b8bb81fb422ba5b4a6ecc82891f5c05326db88cb34af7",
+      "components_sha256": "aa1f68addbbd0adf6c992b6536855ebf0aa22d1d3f4e4b5eb5abb2736c2ec3b6"
+    },
+    {
+      "entry": "7UAS",
+      "component": "MBU",
+      "ligand_chain": "C",
+      "ligand_sequence": "401",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "6a86acc00c41c2ed2cb6a8ca5ddcfc891ef89a899e2237abfceff27fa4211203",
+      "components_sha256": "c53a5f42d139d4fc36eb670daa3d23557d97811b51f8299998c550a2efaf16e3"
+    },
+    {
+      "entry": "8BOM",
+      "component": "QU6",
+      "ligand_chain": "B",
+      "ligand_sequence": "1001",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "e2300d6119f813bba4f45b0cf44e43f5851edc25e0160a854db779c6f0eb9260",
+      "components_sha256": "78fd5a41385fa8d20a3fa369981b787554905e1ff2ecbdca859c86874148b883"
+    },
+    {
+      "entry": "7UQ3",
+      "component": "O2U",
+      "ligand_chain": "C",
+      "ligand_sequence": "502",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "d6dcd30f5d06666b26524614ee6ca2bad39afd166317899d2bfb4ba0758ae13e",
+      "components_sha256": "b9076951e75e80e16b6cf9dbdba7d742bc4c8de1d7d899d124789acd33e21cf0"
+    },
+    {
+      "entry": "7N6F",
+      "component": "0I1",
+      "ligand_chain": "C",
+      "ligand_sequence": "502",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "0f1599fc55c6c117500dc0add04cf05de29f0d5c1a6ff746082f98ba8228ad51",
+      "components_sha256": "5d33268b3f7dd1c9edeba7c7378e3cfa597743de1e55e404db6cde06c8e393b3"
+    },
+    {
+      "entry": "7LZD",
+      "component": "YHY",
+      "ligand_chain": "F",
+      "ligand_sequence": "1805",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "6e0a6399c268a4ae9585e16d4c1eb2cbd5161d04d435d02b4535643f0c89c6b7",
+      "components_sha256": "05ffbd6998a3cca64e44a9bad9edbbacf990e008b34708dc835f80e4f4d364b7"
+    },
+    {
+      "entry": "8DHG",
+      "component": "T78",
+      "ligand_chain": "D",
+      "ligand_sequence": "403",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "b15550420598987644a3ac67e1d95a2560958a0768a2c6b2c3599e7b9cd9c823",
+      "components_sha256": "f920578bcd3ca35710da316465e45776d19772a42b882ec8633f74e11493c1b7"
+    },
+    {
+      "entry": "7R9N",
+      "component": "F97",
+      "ligand_chain": "C",
+      "ligand_sequence": "301",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "68a5c9a18299f4ba015ff6db6d0d9293531185ab740a3380bbc23aeac8fc9b09",
+      "components_sha256": "9ee4fc22e8558b58314c9ac8d003e1c1bfd8bdc32c8d53effebcb47dc73182e8"
+    },
+    {
+      "entry": "7EBG",
+      "component": "J0L",
+      "ligand_chain": "D",
+      "ligand_sequence": "502",
+      "ligand_insertion": "",
+      "receptor_chain": "A",
+      "structures_sha256": "fcbcbf77b80a86fc0b91fc6a3e9b155ebc5f463ce3cd16bb3c35bbd6f98da00d",
+      "components_sha256": "b33f1edf56f5cf1544ebf6d644f64f79ca34d89a3e2b5361d68afacd438ea992"
+    }
+  ]
+}

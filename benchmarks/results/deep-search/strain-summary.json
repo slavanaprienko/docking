@@ -1,0 +1,146 @@
+{
+  "all": {
+    "runs": 180,
+    "complexes": 30,
+    "oracle_top36": 173,
+    "fallback_runs": {},
+    "failed_poses": 0,
+    "median_rescore_seconds": 0.9499833330046386,
+    "top1": {
+      "native": 117,
+      "reranked": 113,
+      "gains": 13,
+      "losses": 17
+    },
+    "top9": {
+      "native": 170,
+      "reranked": 171,
+      "gains": 3,
+      "losses": 2
+    }
+  },
+  "subpanel": {
+    "runs": 90,
+    "complexes": 15,
+    "oracle_top36": 89,
+    "fallback_runs": {},
+    "failed_poses": 0,
+    "median_rescore_seconds": 0.8682068539783359,
+    "top1": {
+      "native": 57,
+      "reranked": 58,
+      "gains": 9,
+      "losses": 8
+    },
+    "top9": {
+      "native": 89,
+      "reranked": 88,
+      "gains": 0,
+      "losses": 1
+    },
+    "offsets": {
+      "0": {
+        "runs": 45,
+        "complexes": 15,
+        "oracle_top36": 45,
+        "fallback_runs": {},
+        "failed_poses": 0,
+        "median_rescore_seconds": 0.9584362499881536,
+        "top1": {
+          "native": 27,
+          "reranked": 26,
+          "gains": 3,
+          "losses": 4
+        },
+        "top9": {
+          "native": 45,
+          "reranked": 44,
+          "gains": 0,
+          "losses": 1
+        }
+      },
+      "3": {
+        "runs": 45,
+        "complexes": 15,
+        "oracle_top36": 44,
+        "fallback_runs": {},
+        "failed_poses": 0,
+        "median_rescore_seconds": 0.7863181249704212,
+        "top1": {
+          "native": 30,
+          "reranked": 32,
+          "gains": 6,
+          "losses": 4
+        },
+        "top9": {
+          "native": 44,
+          "reranked": 44,
+          "gains": 0,
+          "losses": 0
+        }
+      }
+    }
+  },
+  "second": {
+    "runs": 90,
+    "complexes": 15,
+    "oracle_top36": 84,
+    "fallback_runs": {},
+    "failed_poses": 0,
+    "median_rescore_seconds": 1.0646241875365376,
+    "top1": {
+      "native": 60,
+      "reranked": 55,
+      "gains": 4,
+      "losses": 9
+    },
+    "top9": {
+      "native": 81,
+      "reranked": 83,
+      "gains": 3,
+      "losses": 1
+    },
+    "offsets": {
+      "0": {
+        "runs": 45,
+        "complexes": 15,
+        "oracle_top36": 42,
+        "fallback_runs": {},
+        "failed_poses": 0,
+        "median_rescore_seconds": 1.0864884168840945,
+        "top1": {
+          "native": 32,
+          "reranked": 29,
+          "gains": 2,
+          "losses": 5
+        },
+        "top9": {
+          "native": 40,
+          "reranked": 42,
+          "gains": 2,
+          "losses": 0
+        }
+      },
+      "3": {
+        "runs": 45,
+        "complexes": 15,
+        "oracle_top36": 42,
+        "fallback_runs": {},
+        "failed_poses": 0,
+        "median_rescore_seconds": 1.0468523330055177,
+        "top1": {
+          "native": 28,
+          "reranked": 26,
+          "gains": 2,
+          "losses": 4
+        },
+        "top9": {
+          "native": 41,
+          "reranked": 41,
+          "gains": 1,
+          "losses": 1
+        }
+      }
+    }
+  }
+}

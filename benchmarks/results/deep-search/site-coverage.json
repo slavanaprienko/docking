@@ -1,0 +1,435 @@
+{
+  "box_size_A": 20,
+  "box_tolerance_A": 0.1,
+  "rmsd_threshold_A": 2.0,
+  "top_k": 9,
+  "totals": {
+    "cases": 24,
+    "nominally_contained": 15,
+    "contained_with_tolerance": 15,
+    "below_threshold_bound": 20,
+    "candidate_recovery": 12,
+    "top_k_recovery": 8
+  },
+  "outcomes": {
+    "geometrically_excluded": [
+      "13SF",
+      "9GJS",
+      "9HFC",
+      "9IEN"
+    ],
+    "miss_within_geometric_bound": [
+      "29MO",
+      "9CYZ",
+      "9D6X",
+      "9GEU",
+      "9GPX",
+      "9Q51",
+      "9XSQ",
+      "9Z2A"
+    ],
+    "recovered_below_top_k": [
+      "9F0I",
+      "9I5J",
+      "9IXT",
+      "9ZU3"
+    ],
+    "recovered_in_top_k": [
+      "7H63",
+      "9OJS",
+      "9OU4",
+      "9QAD",
+      "9R9K",
+      "9RIS",
+      "9Y1Z",
+      "9Y8Q"
+    ],
+    "inconsistent_recovery": []
+  },
+  "cases": [
+    {
+      "key": "13SF",
+      "nominal": {
+        "rmsd_lower_bound_A": 12.07028415724612,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 11.97126029163179,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "candidate_count": 88,
+      "first_recovery_rank": null,
+      "outcome": "geometrically_excluded"
+    },
+    {
+      "key": "29MO",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.039418257500684124,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.02380088131182358,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": null,
+      "outcome": "miss_within_geometric_bound"
+    },
+    {
+      "key": "7H63",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "candidate_count": 103,
+      "first_recovery_rank": 2,
+      "outcome": "recovered_in_top_k"
+    },
+    {
+      "key": "9CYZ",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.4648839140811699,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.4325013315421287,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": null,
+      "outcome": "miss_within_geometric_bound"
+    },
+    {
+      "key": "9D6X",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": null,
+      "outcome": "miss_within_geometric_bound"
+    },
+    {
+      "key": "9F0I",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "candidate_count": 53,
+      "first_recovery_rank": 40,
+      "outcome": "recovered_below_top_k"
+    },
+    {
+      "key": "9GEU",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": null,
+      "outcome": "miss_within_geometric_bound"
+    },
+    {
+      "key": "9GJS",
+      "nominal": {
+        "rmsd_lower_bound_A": 3.451049056822083,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 3.3780821683754665,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": null,
+      "outcome": "geometrically_excluded"
+    },
+    {
+      "key": "9GPX",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "candidate_count": 72,
+      "first_recovery_rank": null,
+      "outcome": "miss_within_geometric_bound"
+    },
+    {
+      "key": "9HFC",
+      "nominal": {
+        "rmsd_lower_bound_A": 4.139097724142302,
+        "site_rank": 3,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 4.025093668061236,
+        "site_rank": 3,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": null,
+      "outcome": "geometrically_excluded"
+    },
+    {
+      "key": "9I5J",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "candidate_count": 72,
+      "first_recovery_rank": 17,
+      "outcome": "recovered_below_top_k"
+    },
+    {
+      "key": "9IEN",
+      "nominal": {
+        "rmsd_lower_bound_A": 27.962496224407435,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 27.82110120471253,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": null,
+      "outcome": "geometrically_excluded"
+    },
+    {
+      "key": "9IXT",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": 50,
+      "outcome": "recovered_below_top_k"
+    },
+    {
+      "key": "9OJS",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": 1,
+      "outcome": "recovered_in_top_k"
+    },
+    {
+      "key": "9OU4",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "candidate_count": 72,
+      "first_recovery_rank": 1,
+      "outcome": "recovered_in_top_k"
+    },
+    {
+      "key": "9Q51",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 3,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 3,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": null,
+      "outcome": "miss_within_geometric_bound"
+    },
+    {
+      "key": "9QAD",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": 6,
+      "outcome": "recovered_in_top_k"
+    },
+    {
+      "key": "9R9K",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": 2,
+      "outcome": "recovered_in_top_k"
+    },
+    {
+      "key": "9RIS",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "candidate_count": 106,
+      "first_recovery_rank": 1,
+      "outcome": "recovered_in_top_k"
+    },
+    {
+      "key": "9XSQ",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.20839135020127297,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.1746686041918311,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": null,
+      "outcome": "miss_within_geometric_bound"
+    },
+    {
+      "key": "9Y1Z",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 3,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 3,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": 1,
+      "outcome": "recovered_in_top_k"
+    },
+    {
+      "key": "9Y8Q",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.0,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": 7,
+      "outcome": "recovered_in_top_k"
+    },
+    {
+      "key": "9Z2A",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.24851007789759097,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.22023720276859093,
+        "site_rank": 1,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": null,
+      "outcome": "miss_within_geometric_bound"
+    },
+    {
+      "key": "9ZU3",
+      "nominal": {
+        "rmsd_lower_bound_A": 0.07315379505930532,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "effective": {
+        "rmsd_lower_bound_A": 0.050212221672249216,
+        "site_rank": 2,
+        "reference_index": 1
+      },
+      "candidate_count": 108,
+      "first_recovery_rank": 16,
+      "outcome": "recovered_below_top_k"
+    }
+  ]
+}

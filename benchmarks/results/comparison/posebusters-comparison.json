@@ -1,0 +1,610 @@
+{
+  "archive_protocol": {
+    "strategy": "Archive processed PDB receptor, independent archive RDKit conformer input, separate crystal SDF reference for the center and symmetry-aware heavy-atom RMSD without alignment",
+    "total": {
+      "default": {
+        "attempted": 115,
+        "completed": 115,
+        "first": 41,
+        "top9": 82
+      },
+      "thorough": {
+        "attempted": 115,
+        "completed": 115,
+        "first": 55,
+        "top9": 93
+      }
+    },
+    "pair": {
+      "pair_count": 115,
+      "paired_ids": [
+        "5SB2_1K2",
+        "5SIS_JSM",
+        "6M2B_EZO",
+        "6WTN_RXT",
+        "6YQV_8K2",
+        "6YQW_82I",
+        "6YT6_PKE",
+        "6YYO_Q1K",
+        "6Z2C_Q5E",
+        "6ZC3_JOR",
+        "6ZCY_QF8",
+        "7A1P_QW2",
+        "7AKL_RK5",
+        "7B94_ANP",
+        "7BJJ_TVW",
+        "7BMI_U4B",
+        "7BTT_F8R",
+        "7CD9_FVR",
+        "7DUA_HJ0",
+        "7EBG_J0L",
+        "7F5D_EUO",
+        "7FB7_8NF",
+        "7FHA_ADX",
+        "7FRX_O88",
+        "7FT9_4MB",
+        "7JG0_GAR",
+        "7JXX_VP7",
+        "7JY3_VUD",
+        "7K0V_VQP",
+        "7KC5_BJZ",
+        "7LCU_XTA",
+        "7LMO_NYO",
+        "7LT0_ONJ",
+        "7LZD_YHY",
+        "7MSR_DCA",
+        "7MYU_ZR7",
+        "7N03_ZRP",
+        "7N4N_0BK",
+        "7N6F_0I1",
+        "7NFB_GEN",
+        "7NP6_UK8",
+        "7NPL_UKZ",
+        "7NR8_UOE",
+        "7NUT_GLP",
+        "7NXO_UU8",
+        "7OEO_V9Z",
+        "7OFK_VCH",
+        "7OPG_06N",
+        "7P1M_4IU",
+        "7PJQ_OWH",
+        "7PL1_SFG",
+        "7POM_7VZ",
+        "7PRM_81I",
+        "7PUV_84Z",
+        "7Q25_8J9",
+        "7Q27_8KC",
+        "7QFM_AY3",
+        "7QGP_DJ8",
+        "7QHG_T3B",
+        "7QHL_D5P",
+        "7QPP_VDX",
+        "7R59_I5F",
+        "7R7R_AWJ",
+        "7R9N_F97",
+        "7RH3_59O",
+        "7ROU_66I",
+        "7RSV_7IQ",
+        "7SCW_GSP",
+        "7SFO_98L",
+        "7SIU_9ID",
+        "7SZA_DUI",
+        "7T1D_E7K",
+        "7THI_PGA",
+        "7TS6_KMI",
+        "7TUO_KL9",
+        "7TYP_KUR",
+        "7U3J_L6U",
+        "7UAS_MBU",
+        "7UJ4_OQ4",
+        "7UJF_R3V",
+        "7UQ3_O2U",
+        "7USH_82V",
+        "7V14_ORU",
+        "7V3S_5I9",
+        "7VBU_6I4",
+        "7VWF_K55",
+        "7WL4_JFU",
+        "7WPW_F15",
+        "7WQQ_5Z6",
+        "7XFA_D9J",
+        "7XI7_4RI",
+        "7Z2O_IAJ",
+        "7Z7F_IF3",
+        "7ZHP_IQY",
+        "7ZL5_IWE",
+        "7ZTL_BCN",
+        "7ZU2_DHT",
+        "7ZZW_KKW",
+        "8A2D_KXY",
+        "8AAU_LH0",
+        "8AEM_LVF",
+        "8AQL_PLG",
+        "8BOM_QU6",
+        "8BTI_RFO",
+        "8CNH_V6U",
+        "8D19_GSH",
+        "8DHG_T78",
+        "8DSC_NCA",
+        "8EAB_VN2",
+        "8EX2_Q2Q",
+        "8EXL_799",
+        "8F8E_XJI",
+        "8FAV_4Y5",
+        "8FLV_ZB9",
+        "8FO5_Y4U"
+      ],
+      "first_rmsd_A": {
+        "thorough": 55,
+        "default": 41,
+        "left_only": [
+          "6YQV_8K2",
+          "6YT6_PKE",
+          "7DUA_HJ0",
+          "7LCU_XTA",
+          "7MYU_ZR7",
+          "7N4N_0BK",
+          "7NP6_UK8",
+          "7NPL_UKZ",
+          "7NR8_UOE",
+          "7P1M_4IU",
+          "7R7R_AWJ",
+          "7RSV_7IQ",
+          "7SCW_GSP",
+          "7SFO_98L",
+          "7SZA_DUI",
+          "7UQ3_O2U",
+          "7Z7F_IF3",
+          "8BOM_QU6"
+        ],
+        "right_only": [
+          "6ZC3_JOR",
+          "7NFB_GEN",
+          "7WL4_JFU",
+          "7Z2O_IAJ"
+        ]
+      },
+      "top9_best_rmsd_A": {
+        "thorough": 93,
+        "default": 82,
+        "left_only": [
+          "6YT6_PKE",
+          "7B94_ANP",
+          "7LCU_XTA",
+          "7LMO_NYO",
+          "7MYU_ZR7",
+          "7NR8_UOE",
+          "7P1M_4IU",
+          "7PL1_SFG",
+          "7Q25_8J9",
+          "7Q27_8KC",
+          "7R7R_AWJ",
+          "7U3J_L6U",
+          "7ZTL_BCN",
+          "8A2D_KXY",
+          "8D19_GSH",
+          "8EAB_VN2"
+        ],
+        "right_only": [
+          "6YYO_Q1K",
+          "7BJJ_TVW",
+          "7FRX_O88",
+          "7FT9_4MB",
+          "7WL4_JFU"
+        ]
+      }
+    }
+  },
+  "historical_matched_vina_protocol": {
+    "strategy": "Single deposited receptor chain, independent ideal CCD input, deposited ligand centroid and symmetry-corrected heavy-atom RMSD. Vina preserves its archived receptor preparation.",
+    "settings": {
+      "seed": 1,
+      "threads": 4,
+      "out_modes": 9,
+      "vina_exhaustiveness": 8,
+      "cube_angstrom": 20.0,
+      "ligand_geometry": "CCD ideal",
+      "threshold_angstrom": 2.0
+    },
+    "vina": {
+      "version": "AutoDock Vina v1.2.7",
+      "sha256": "823c2bbacf26d72183861322345f0a89736aca66c8e81054c66f93af5ad623f1"
+    },
+    "pair_default_vs_vina": {
+      "pair_count": 15,
+      "paired_ids": [
+        "5SB2_1K2",
+        "6YT6_PKE",
+        "6Z2C_Q5E",
+        "6ZC3_JOR",
+        "6ZCY_QF8",
+        "7FHA_ADX",
+        "7OPG_06N",
+        "7P1M_4IU",
+        "7QFM_AY3",
+        "7SZA_DUI",
+        "7VBU_6I4",
+        "7ZHP_IQY",
+        "8AAU_LH0",
+        "8F8E_XJI",
+        "8FAV_4Y5"
+      ],
+      "first_rmsd_A": {
+        "default": 8,
+        "vina": 9,
+        "left_only": [
+          "7ZHP_IQY",
+          "8AAU_LH0",
+          "8F8E_XJI"
+        ],
+        "right_only": [
+          "6Z2C_Q5E",
+          "6ZC3_JOR",
+          "7OPG_06N",
+          "7QFM_AY3"
+        ]
+      },
+      "top9_best_rmsd_A": {
+        "default": 12,
+        "vina": 12,
+        "left_only": [
+          "7FHA_ADX",
+          "7ZHP_IQY",
+          "8F8E_XJI"
+        ],
+        "right_only": [
+          "6YT6_PKE",
+          "7P1M_4IU",
+          "7QFM_AY3"
+        ]
+      }
+    },
+    "pair_thorough_vs_vina": {
+      "pair_count": 15,
+      "paired_ids": [
+        "5SB2_1K2",
+        "6YT6_PKE",
+        "6Z2C_Q5E",
+        "6ZC3_JOR",
+        "6ZCY_QF8",
+        "7FHA_ADX",
+        "7OPG_06N",
+        "7P1M_4IU",
+        "7QFM_AY3",
+        "7SZA_DUI",
+        "7VBU_6I4",
+        "7ZHP_IQY",
+        "8AAU_LH0",
+        "8F8E_XJI",
+        "8FAV_4Y5"
+      ],
+      "first_rmsd_A": {
+        "thorough": 8,
+        "vina": 9,
+        "left_only": [
+          "7ZHP_IQY",
+          "8AAU_LH0",
+          "8F8E_XJI"
+        ],
+        "right_only": [
+          "6ZC3_JOR",
+          "6ZCY_QF8",
+          "7OPG_06N",
+          "7QFM_AY3"
+        ]
+      },
+      "top9_best_rmsd_A": {
+        "thorough": 15,
+        "vina": 12,
+        "left_only": [
+          "7FHA_ADX",
+          "7ZHP_IQY",
+          "8F8E_XJI"
+        ],
+        "right_only": []
+      }
+    },
+    "cases": [
+      {
+        "key": "7P1M_4IU",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 8.398969454939099,
+            "top9_best_rmsd_A": 8.254016600848542
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 8.719847204199356,
+            "top9_best_rmsd_A": 0.7985825416532306
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 2.881750039761718,
+            "top9_best_rmsd_A": 0.7895741468243076
+          }
+        }
+      },
+      {
+        "key": "7FHA_ADX",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 2.7289244693210657,
+            "top9_best_rmsd_A": 1.6678587893197405
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 7.566354433866345,
+            "top9_best_rmsd_A": 1.4958593135472087
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 6.886600817153178,
+            "top9_best_rmsd_A": 2.8525771908275557
+          }
+        }
+      },
+      {
+        "key": "8F8E_XJI",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 1.021589096997148,
+            "top9_best_rmsd_A": 1.021589096997148
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 1.6628192892255877,
+            "top9_best_rmsd_A": 1.219266090445537
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 6.043317069862921,
+            "top9_best_rmsd_A": 6.043317069862921
+          }
+        }
+      },
+      {
+        "key": "7SZA_DUI",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 1.8376720417419423,
+            "top9_best_rmsd_A": 0.5553889380425213
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 1.8525396419510165,
+            "top9_best_rmsd_A": 0.4585231962507457
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 0.32158925666135013,
+            "top9_best_rmsd_A": 0.32158925666135013
+          }
+        }
+      },
+      {
+        "key": "8FAV_4Y5",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 1.4798877339688696,
+            "top9_best_rmsd_A": 1.4798877339688696
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 1.429969413319845,
+            "top9_best_rmsd_A": 0.5336723594797909
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 0.479410559800767,
+            "top9_best_rmsd_A": 0.479410559800767
+          }
+        }
+      },
+      {
+        "key": "7QFM_AY3",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 4.183859603194755,
+            "top9_best_rmsd_A": 3.7040472184416044
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 5.548113691250838,
+            "top9_best_rmsd_A": 0.7745663723303488
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 0.4998805046658646,
+            "top9_best_rmsd_A": 0.4998805046658646
+          }
+        }
+      },
+      {
+        "key": "6Z2C_Q5E",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 5.522634079613431,
+            "top9_best_rmsd_A": 1.392455809269806
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 0.7550081275670535,
+            "top9_best_rmsd_A": 0.7550081275670535
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 1.5499638581394286,
+            "top9_best_rmsd_A": 0.7183780609550505
+          }
+        }
+      },
+      {
+        "key": "7ZHP_IQY",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 1.2337958749773452,
+            "top9_best_rmsd_A": 1.2337958749773452
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 1.1761437032696054,
+            "top9_best_rmsd_A": 1.1761437032696054
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 5.434046091626932,
+            "top9_best_rmsd_A": 4.78957946425826
+          }
+        }
+      },
+      {
+        "key": "6YT6_PKE",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 2.1423175705070494,
+            "top9_best_rmsd_A": 2.070747827359993
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 2.6537120437776065,
+            "top9_best_rmsd_A": 1.2735293413289726
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 2.5754420917081275,
+            "top9_best_rmsd_A": 1.3030994812617016
+          }
+        }
+      },
+      {
+        "key": "8AAU_LH0",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 1.3125195492963848,
+            "top9_best_rmsd_A": 1.3125195492963848
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 1.1814424222377338,
+            "top9_best_rmsd_A": 1.1544570025308842
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 2.640779590243788,
+            "top9_best_rmsd_A": 1.127161103124259
+          }
+        }
+      },
+      {
+        "key": "6ZCY_QF8",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 0.8495583565665875,
+            "top9_best_rmsd_A": 0.8495583565665875
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 3.17767515975266,
+            "top9_best_rmsd_A": 0.9659656379169829
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 0.7780868145066402,
+            "top9_best_rmsd_A": 0.7780868145066402
+          }
+        }
+      },
+      {
+        "key": "7VBU_6I4",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 1.4404501449199836,
+            "top9_best_rmsd_A": 1.4404501449199836
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 1.395434010916866,
+            "top9_best_rmsd_A": 0.8380372226044553
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 0.5064539349588401,
+            "top9_best_rmsd_A": 0.5064539349588401
+          }
+        }
+      },
+      {
+        "key": "5SB2_1K2",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 1.161210309117173,
+            "top9_best_rmsd_A": 1.161210309117173
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 0.58767031772358,
+            "top9_best_rmsd_A": 0.58767031772358
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 0.40478323417190415,
+            "top9_best_rmsd_A": 0.40478323417190415
+          }
+        }
+      },
+      {
+        "key": "7OPG_06N",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 5.117234287704947,
+            "top9_best_rmsd_A": 1.3539506585505519
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 5.621287404519585,
+            "top9_best_rmsd_A": 1.2574917134811203
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 1.1684999831092493,
+            "top9_best_rmsd_A": 0.7962029627517954
+          }
+        }
+      },
+      {
+        "key": "6ZC3_JOR",
+        "results": {
+          "default": {
+            "status": "ok",
+            "first_rmsd_A": 4.414532287419208,
+            "top9_best_rmsd_A": 1.1688309230451883
+          },
+          "thorough": {
+            "status": "ok",
+            "first_rmsd_A": 3.7459918063622797,
+            "top9_best_rmsd_A": 1.1721394993771006
+          },
+          "vina": {
+            "status": "ok",
+            "first_rmsd_A": 0.9789015612750173,
+            "top9_best_rmsd_A": 0.9789015612750173
+          }
+        }
+      }
+    ]
+  }
+}

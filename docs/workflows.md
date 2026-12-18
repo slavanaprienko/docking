@@ -34,6 +34,35 @@ python -m fixed_dock --receptor protein.pdb --chain A \
 
 Open the result's `scores.tsv` for original input IDs and the corresponding pose files. `--keep-prepared` also saves `prepared/receptor.cif` and `prepared/library.cif` for use by the native and campaign tools.
 
+### Spend more CPU time on pose accuracy
+
+For a known pocket or a shortlist, try the fitted thorough search. It samples more ligand shapes and refines up to 1,152 placements per ligand.
+
+```sh
+python -m fixed_dock --native build/fixed-dock \
+  --receptor benchmarks/structures/3PTB.cif --chain A --cocrystal-instance C \
+  --ligand examples/ligands.smi --thorough \
+  --score-weights benchmarks/weights/casf-two-range.fdweights \
+  --out-dir build/thorough-search
+```
+
+If the first pose matters most, try `--iterative` in place of `--thorough` and choose a new output directory. It explores up to 24 independent walks with up to 2,560 total refinements. Both presets run entirely in Fixed Dock. Omit `--score-weights` to retain the default scoring function. Use a single scoring function when comparing ligands.
+
+The [larger search comparison](../benchmarks/results/deep-search/README.md) reports gains on redocking and mixed results on protein-predicted sites. Neither preset changes the default. Avoid combining a preset with manual search budgets or `--staged`.
+
+### Test a less certain pocket center
+
+Try the following search when the reference ligand may occupy a different part of the pocket. It uses up to 24 of 96 refinements for rotations near the supplied center. Before selecting those rotations, `--relax-box` lets each move up to 3 Å along the grid energy gradient toward lower energy.
+
+```sh
+python -m fixed_dock --receptor benchmarks/structures/3PTB.cif --chain A \
+  --cocrystal-instance C --ligand examples/ligands.smi \
+  --starts 72 --box-restart 24 --diverse-conformers --relax-box \
+  --out-dir build/relaxed-search
+```
+
+For a precisely known center, also try the same command without `--relax-box` and with a fresh output directory. Compare both with the default on your own controls. The [search experiment](../benchmarks/results/search-profiles/README.md) measured geometric pose recovery. Use separate assay controls to evaluate screening enrichment.
+
 ## Rank with known binders
 
 When you have binder structures or SMILES and few reliable inactive labels, rank candidates by maximum Morgan Tanimoto similarity to the binders. This path can run without a receptor. The example uses the BEN CCD as a reference.

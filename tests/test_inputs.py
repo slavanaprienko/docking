@@ -95,6 +95,63 @@ class MixedInputTests(unittest.TestCase):
         self.assertEqual(report["docked"], 1)
         self.assertFalse((out / "poses").exists())
 
+    def test_search_controls_match_native(self):
+        weights = ROOT / "benchmarks/weights/casf-two-range.fdweights"
+        flags = ["--starts", "72", "--box-restart", "24", "--diverse-conformers",
+                 "--relax-box", "--staged", "--score-weights", str(weights)]
+        out = self.invoke(TRYPSIN, "--ligand", BEN, "--keep-prepared", *flags)
+        report = json.loads((out / "run.json").read_text())
+        self.assertEqual((report["starts"], report["box_restart"]), (72, 24))
+        self.assertTrue(report["relax_box"] and report["diverse_conformers"] and report["staged"])
+        self.assertEqual(report["score_weights"], str(weights))
+        direct = self.directory / "direct.cif"
+        subprocess.run([str(NATIVE.resolve()), "--receptor", str(TRYPSIN), "--chain", "A",
+                        "--ligand", str(out / "prepared/library.cif"), "--center", "-1.7591", "14.4610", "16.9158",
+                        "--size", "20", "20", "20", "--threads", "1", "--seed", "1",
+                        "--modes", "9", "--out", str(direct), *flags], check=True, capture_output=True)
+        self.assertEqual(direct.read_bytes(), (out / "poses/ligand-1-poses.cif").read_bytes())
+
+    def test_search_presets_and_thread_replay(self):
+        weights = ROOT / "benchmarks/weights/casf-two-range.fdweights"
+        for preset, restarts in (("thorough", 128), ("iterative", 1536)):
+            with self.subTest(preset=preset), TemporaryDirectory() as temp:
+                self.directory = Path(temp)
+                out = self.invoke(TRYPSIN, "--ligand", BEN, "--keep-prepared", "--" + preset,
+                                  "--score-weights", weights)
+                report = json.loads((out / "run.json").read_text())
+                self.assertEqual(report["search_preset"], preset)
+                self.assertEqual(report["basin_restart"], restarts)
+                self.assertEqual((report["starts"], report["box_restart"]), (768, 256))
+                direct = self.directory / "replay.cif"
+                flags = ["--iterative"] if preset == "iterative" else [
+                    "--starts", "768", "--conformers", "120", "--orientations", "128",
+                    "--steps", "64", "--box-restart", "256", "--basin-restart", "128",
+                    "--diverse-conformers", "--relax-box"]
+                subprocess.run([str(NATIVE.resolve()), "--receptor", str(TRYPSIN), "--chain", "A",
+                                "--ligand", str(out / "prepared/library.cif"), "--center",
+                                "-1.7591", "14.4610", "16.9158", "--size", "20", "20", "20",
+                                "--threads", "4", "--seed", "1", "--score-weights", str(weights),
+                                "--out", str(direct), *flags], check=True, capture_output=True)
+                self.assertEqual(direct.read_bytes(), (out / "poses/ligand-1-poses.cif").read_bytes())
+
+    def test_conflicting_search_budgets(self):
+        for flags in (("--thorough", "--iterative"), ("--iterative", "--starts", "96"),
+                      ("--thorough", "--box-restart", "0"), ("--staged", "--thorough")):
+            with self.subTest(flags=flags):
+                self.assertFalse(self.invoke(TRYPSIN, "--ligand", BEN, *flags, code=2).exists())
+                result = subprocess.run([str(NATIVE.resolve()), "--receptor", str(TRYPSIN),
+                                         "--ligand", str(BEN), "--center", "0", "0", "0",
+                                         "--size", "20", "20", "20", "--out", str(self.directory / "bad.cif"),
+                                         *flags], capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("preset", result.stderr)
+
+    def test_invalid_restart_budget_leaves_no_output(self):
+        self.assertFalse(self.invoke(TRYPSIN, "--ligand", BEN, "--relax-box", code=2).exists())
+        for count in (-1, 99905):
+            output = self.invoke(TRYPSIN, "--ligand", BEN, "--box-restart", count, code=2)
+            self.assertFalse(output.exists())
+
     def test_missing_chain_is_rejected_before_writing(self):
         output = self.invoke(TRYPSIN, "--chain", "nonexistent", "--ligand", BEN, code=2)
         self.assertFalse(output.exists())

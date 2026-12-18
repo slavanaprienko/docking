@@ -1,0 +1,494 @@
+{
+  "predictions_sha256": "03a53bd807c1f52ef0dedea23268cc31ac7304c68cddf081dd2d26d649817ea6",
+  "coreset_sha256": "16d21363f368b0d92fca3c70c35627d11efa2ed5169b7c97e21cdf9aca80d9da",
+  "summary": {
+    "accession_disjoint": {
+      "complexes": 5,
+      "native_scores": 5,
+      "complete_clusters": 1,
+      "cluster_ids": [
+        5
+      ],
+      "endpoints": {
+        "Kd": 5
+      },
+      "default": {
+        "pearson": 0.6322184238697088,
+        "spearman_by_cluster": {
+          "5": 0.39999999999999997
+        },
+        "mean_spearman": 0.39999999999999997
+      },
+      "fitted": {
+        "pearson": 0.6227022510024175,
+        "spearman_by_cluster": {
+          "5": 0.39999999999999997
+        },
+        "mean_spearman": 0.39999999999999997
+      },
+      "redock": {
+        "default": {
+          "complete": 5,
+          "first": 1,
+          "top9": 1
+        },
+        "thorough_fitted": {
+          "complete": 5,
+          "first": 4,
+          "top9": 4
+        },
+        "iterative_fitted": {
+          "complete": 5,
+          "first": 4,
+          "top9": 4
+        }
+      }
+    },
+    "complex_disjoint": {
+      "complexes": 7,
+      "native_scores": 7,
+      "complete_clusters": 1,
+      "cluster_ids": [
+        5
+      ],
+      "endpoints": {
+        "Kd": 7
+      },
+      "default": {
+        "pearson": 0.8076825441119653,
+        "spearman_by_cluster": {
+          "5": 0.39999999999999997
+        },
+        "mean_spearman": 0.39999999999999997
+      },
+      "fitted": {
+        "pearson": 0.8124917727890713,
+        "spearman_by_cluster": {
+          "5": 0.39999999999999997
+        },
+        "mean_spearman": 0.39999999999999997
+      },
+      "redock": {
+        "default": {
+          "complete": 7,
+          "first": 2,
+          "top9": 3
+        },
+        "thorough_fitted": {
+          "complete": 7,
+          "first": 6,
+          "top9": 6
+        },
+        "iterative_fitted": {
+          "complete": 7,
+          "first": 6,
+          "top9": 6
+        }
+      }
+    },
+    "development_overlap": {
+      "complexes": 47,
+      "native_scores": 47,
+      "complete_clusters": 7,
+      "cluster_ids": [
+        1,
+        3,
+        4,
+        19,
+        25,
+        30,
+        49
+      ],
+      "endpoints": {
+        "Ki": 33,
+        "Kd": 14
+      },
+      "default": {
+        "pearson": 0.48038891234980663,
+        "spearman_by_cluster": {
+          "1": 0.9999999999999999,
+          "3": -0.09999999999999999,
+          "4": 0.6,
+          "19": 0.8999999999999998,
+          "25": 0.3,
+          "30": 0.39999999999999997,
+          "49": 0.7
+        },
+        "mean_spearman": 0.5428571428571428
+      },
+      "fitted": {
+        "pearson": 0.4960526394695986,
+        "spearman_by_cluster": {
+          "1": 0.9999999999999999,
+          "3": -0.09999999999999999,
+          "4": 0.7,
+          "19": 0.8999999999999998,
+          "25": 0.39999999999999997,
+          "30": 0.39999999999999997,
+          "49": 0.7
+        },
+        "mean_spearman": 0.5714285714285713
+      },
+      "redock": {
+        "default": {
+          "complete": 47,
+          "first": 16,
+          "top9": 27
+        },
+        "thorough_fitted": {
+          "complete": 47,
+          "first": 23,
+          "top9": 35
+        },
+        "iterative_fitted": {
+          "complete": 47,
+          "first": 23,
+          "top9": 35
+        }
+      }
+    },
+    "all_human_mixed_overlap": {
+      "complexes": 54,
+      "native_scores": 54,
+      "complete_clusters": 10,
+      "cluster_ids": [
+        1,
+        3,
+        4,
+        5,
+        19,
+        22,
+        25,
+        30,
+        49,
+        56
+      ],
+      "endpoints": {
+        "Ki": 33,
+        "Kd": 21
+      },
+      "default": {
+        "pearson": 0.540841519288676,
+        "spearman_by_cluster": {
+          "1": 0.9999999999999999,
+          "3": -0.09999999999999999,
+          "4": 0.6,
+          "5": 0.39999999999999997,
+          "19": 0.8999999999999998,
+          "22": 0.8999999999999998,
+          "25": 0.3,
+          "30": 0.39999999999999997,
+          "49": 0.7,
+          "56": 0.8999999999999998
+        },
+        "mean_spearman": 0.5999999999999999
+      },
+      "fitted": {
+        "pearson": 0.5614025769517905,
+        "spearman_by_cluster": {
+          "1": 0.9999999999999999,
+          "3": -0.09999999999999999,
+          "4": 0.7,
+          "5": 0.39999999999999997,
+          "19": 0.8999999999999998,
+          "22": 0.8999999999999998,
+          "25": 0.39999999999999997,
+          "30": 0.39999999999999997,
+          "49": 0.7,
+          "56": 0.8999999999999998
+        },
+        "mean_spearman": 0.6199999999999999
+      },
+      "redock": {
+        "default": {
+          "complete": 54,
+          "first": 18,
+          "top9": 30
+        },
+        "thorough_fitted": {
+          "complete": 54,
+          "first": 29,
+          "top9": 41
+        },
+        "iterative_fitted": {
+          "complete": 54,
+          "first": 29,
+          "top9": 41
+        }
+      }
+    }
+  },
+  "excluded_native_scores": {},
+  "case_affinities": {
+    "1BZC": {
+      "p_affinity": 4.92,
+      "endpoint": "Ki",
+      "group": 25
+    },
+    "2HB1": {
+      "p_affinity": 3.8,
+      "endpoint": "Ki",
+      "group": 25
+    },
+    "2QBP": {
+      "p_affinity": 8.4,
+      "endpoint": "Ki",
+      "group": 25
+    },
+    "2QBQ": {
+      "p_affinity": 7.44,
+      "endpoint": "Ki",
+      "group": 25
+    },
+    "2QBR": {
+      "p_affinity": 6.33,
+      "endpoint": "Ki",
+      "group": 25
+    },
+    "2VKM": {
+      "p_affinity": 8.74,
+      "endpoint": "Ki",
+      "group": 19
+    },
+    "2WTV": {
+      "p_affinity": 8.74,
+      "endpoint": "Ki",
+      "group": 36
+    },
+    "2ZB1": {
+      "p_affinity": 6.32,
+      "endpoint": "Kd",
+      "group": 22
+    },
+    "3E92": {
+      "p_affinity": 8.0,
+      "endpoint": "Ki",
+      "group": 22
+    },
+    "3E93": {
+      "p_affinity": 8.85,
+      "endpoint": "Ki",
+      "group": 22
+    },
+    "3EHY": {
+      "p_affinity": 5.85,
+      "endpoint": "Ki",
+      "group": 56
+    },
+    "3KR8": {
+      "p_affinity": 8.1,
+      "endpoint": "Kd",
+      "group": 49
+    },
+    "3LKA": {
+      "p_affinity": 2.82,
+      "endpoint": "Kd",
+      "group": 56
+    },
+    "3MYG": {
+      "p_affinity": 10.7,
+      "endpoint": "Kd",
+      "group": 36
+    },
+    "3NX7": {
+      "p_affinity": 8.1,
+      "endpoint": "Kd",
+      "group": 56
+    },
+    "3QGY": {
+      "p_affinity": 7.8,
+      "endpoint": "Ki",
+      "group": 3
+    },
+    "3RSX": {
+      "p_affinity": 4.41,
+      "endpoint": "Kd",
+      "group": 19
+    },
+    "3TSK": {
+      "p_affinity": 7.17,
+      "endpoint": "Kd",
+      "group": 56
+    },
+    "3UDH": {
+      "p_affinity": 2.85,
+      "endpoint": "Kd",
+      "group": 19
+    },
+    "3UI7": {
+      "p_affinity": 9.0,
+      "endpoint": "Ki",
+      "group": 1
+    },
+    "3UO4": {
+      "p_affinity": 6.52,
+      "endpoint": "Kd",
+      "group": 36
+    },
+    "3UP2": {
+      "p_affinity": 7.4,
+      "endpoint": "Kd",
+      "group": 36
+    },
+    "3UUO": {
+      "p_affinity": 7.96,
+      "endpoint": "Ki",
+      "group": 1
+    },
+    "4AGN": {
+      "p_affinity": 3.97,
+      "endpoint": "Kd",
+      "group": 5
+    },
+    "4AGP": {
+      "p_affinity": 4.69,
+      "endpoint": "Kd",
+      "group": 5
+    },
+    "4AGQ": {
+      "p_affinity": 5.01,
+      "endpoint": "Kd",
+      "group": 5
+    },
+    "4CR9": {
+      "p_affinity": 4.1,
+      "endpoint": "Ki",
+      "group": 4
+    },
+    "4CRA": {
+      "p_affinity": 7.22,
+      "endpoint": "Ki",
+      "group": 4
+    },
+    "4CRC": {
+      "p_affinity": 8.72,
+      "endpoint": "Ki",
+      "group": 4
+    },
+    "4DJV": {
+      "p_affinity": 6.72,
+      "endpoint": "Ki",
+      "group": 19
+    },
+    "4DLI": {
+      "p_affinity": 5.62,
+      "endpoint": "Kd",
+      "group": 22
+    },
+    "4E5W": {
+      "p_affinity": 7.66,
+      "endpoint": "Ki",
+      "group": 30
+    },
+    "4F9W": {
+      "p_affinity": 6.94,
+      "endpoint": "Ki",
+      "group": 22
+    },
+    "4GID": {
+      "p_affinity": 10.77,
+      "endpoint": "Ki",
+      "group": 19
+    },
+    "4GR0": {
+      "p_affinity": 9.55,
+      "endpoint": "Ki",
+      "group": 56
+    },
+    "4IVB": {
+      "p_affinity": 8.72,
+      "endpoint": "Ki",
+      "group": 30
+    },
+    "4IVC": {
+      "p_affinity": 10.0,
+      "endpoint": "Ki",
+      "group": 30
+    },
+    "4IVD": {
+      "p_affinity": 9.52,
+      "endpoint": "Ki",
+      "group": 30
+    },
+    "4J21": {
+      "p_affinity": 7.41,
+      "endpoint": "Kd",
+      "group": 49
+    },
+    "4J3L": {
+      "p_affinity": 7.8,
+      "endpoint": "Kd",
+      "group": 49
+    },
+    "4K77": {
+      "p_affinity": 6.63,
+      "endpoint": "Ki",
+      "group": 30
+    },
+    "4KZQ": {
+      "p_affinity": 6.1,
+      "endpoint": "Kd",
+      "group": 49
+    },
+    "4KZU": {
+      "p_affinity": 6.5,
+      "endpoint": "Ki",
+      "group": 49
+    },
+    "4LLX": {
+      "p_affinity": 2.89,
+      "endpoint": "Ki",
+      "group": 1
+    },
+    "4M0Y": {
+      "p_affinity": 6.46,
+      "endpoint": "Kd",
+      "group": 3
+    },
+    "4M0Z": {
+      "p_affinity": 5.19,
+      "endpoint": "Kd",
+      "group": 3
+    },
+    "4QD6": {
+      "p_affinity": 8.64,
+      "endpoint": "Ki",
+      "group": 3
+    },
+    "4RFM": {
+      "p_affinity": 10.05,
+      "endpoint": "Ki",
+      "group": 3
+    },
+    "4TY7": {
+      "p_affinity": 9.52,
+      "endpoint": "Ki",
+      "group": 4
+    },
+    "4X6P": {
+      "p_affinity": 8.3,
+      "endpoint": "Ki",
+      "group": 4
+    },
+    "5A7B": {
+      "p_affinity": 3.57,
+      "endpoint": "Kd",
+      "group": 5
+    },
+    "5ABA": {
+      "p_affinity": 2.98,
+      "endpoint": "Kd",
+      "group": 5
+    },
+    "5C28": {
+      "p_affinity": 5.66,
+      "endpoint": "Ki",
+      "group": 1
+    },
+    "5C2H": {
+      "p_affinity": 11.09,
+      "endpoint": "Ki",
+      "group": 1
+    }
+  }
+}

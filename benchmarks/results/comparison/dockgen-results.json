@@ -1,0 +1,674 @@
+{
+  "dataset": "DockGen test split from Zenodo record 10656052",
+  "roster_count": 189,
+  "human_receptor_count": 15,
+  "strategy": "Processed PDB receptor, exact test ligand heavy-atom CCD canonical or alternate name and element matching, RCSB ideal CCD input, deposited test centroid, symmetry-aware heavy-atom RMSD without alignment",
+  "seed": 1,
+  "threads": 4,
+  "modes": 9,
+  "box_A": 20,
+  "success_threshold_A": 2,
+  "fixed_dock": {
+    "version": "fixed-dock 0.4.0",
+    "sha256": "58e15ef0c0af559ea85bbd8d94df7bd6f49f03aaeffed60f4703970e491a1bcb"
+  },
+  "vina": {
+    "version": "AutoDock Vina v1.2.7",
+    "sha256": "823c2bbacf26d72183861322345f0a89736aca66c8e81054c66f93af5ad623f1"
+  },
+  "weights": {
+    "sha256": "7e92920c03e6b51d44064bf89316ce019f70b711dcc36f7518706ee1398eda2a",
+    "file": "benchmarks/weights/casf-two-range.fdweights"
+  },
+  "totals": {
+    "default": {
+      "attempted": 15,
+      "completed": 11,
+      "first": 1,
+      "top9": 7
+    },
+    "thorough": {
+      "attempted": 15,
+      "completed": 11,
+      "first": 4,
+      "top9": 7
+    },
+    "vina": {
+      "attempted": 15,
+      "completed": 9,
+      "first": 4,
+      "top9": 6
+    }
+  },
+  "paired": {
+    "pairs": 9,
+    "ids": [
+      "4o0d_1_GLY_3",
+      "6tvg_1_AP2_1",
+      "4o0f_1_GLY_3",
+      "4osy_1_GLY_3",
+      "4osx_1_GLY_2",
+      "4h2f_1_ADN_0",
+      "6xug_1_O1Q_0",
+      "4ydx_1_TCE_0",
+      "6nco_1_KQP_0"
+    ],
+    "totals": {
+      "default": {
+        "attempted": 9,
+        "completed": 9,
+        "first": 1,
+        "top9": 7
+      },
+      "thorough": {
+        "attempted": 9,
+        "completed": 9,
+        "first": 4,
+        "top9": 7
+      },
+      "vina": {
+        "attempted": 9,
+        "completed": 9,
+        "first": 4,
+        "top9": 6
+      }
+    }
+  },
+  "cases": [
+    {
+      "key": "6a71_1_9UX_0",
+      "pdb": "6a71",
+      "component": "9UX",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "results": {
+        "default": {
+          "status": "preparation_failed",
+          "reason": "Explicit valence for atom # 2 O, 4, is greater than permitted"
+        },
+        "thorough": {
+          "status": "preparation_failed",
+          "reason": "Explicit valence for atom # 2 O, 4, is greater than permitted"
+        },
+        "vina": {
+          "status": "preparation_failed",
+          "reason": "Explicit valence for atom # 2 O, 4, is greater than permitted"
+        }
+      }
+    },
+    {
+      "key": "4o0d_1_GLY_3",
+      "pdb": "4o0d",
+      "component": "GLY",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-3.023400",
+        "-3.979200",
+        "3.810000"
+      ],
+      "heavy_atoms": 5,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 3.337237090468701,
+          "top9_best_rmsd_A": 1.3565679142601006,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.184488651697432,
+          "top9_best_rmsd_A": 1.1785846969989047,
+          "modes": 9
+        },
+        "vina": {
+          "status": "ok",
+          "first_rmsd_A": 0.9295262234063115,
+          "top9_best_rmsd_A": 0.9295262234063115,
+          "modes": 9,
+          "omitted_residue_count": 5,
+          "receptor_coverage": {
+            "input_heavy_sites": 4330,
+            "matching_heavy_sites": 4293,
+            "closest_omitted_site_to_crystal_angstrom": 7.905455205109949
+          }
+        }
+      }
+    },
+    {
+      "key": "6tvg_1_AP2_1",
+      "pdb": "6tvg",
+      "component": "AP2",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "56.802519",
+        "-15.062778",
+        "35.786593"
+      ],
+      "heavy_atoms": 27,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 9.215581084912257,
+          "top9_best_rmsd_A": 1.7768351441902623,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 9.407889109993055,
+          "top9_best_rmsd_A": 2.2363496767425857,
+          "modes": 9
+        },
+        "vina": {
+          "status": "ok",
+          "first_rmsd_A": 9.654444276927405,
+          "top9_best_rmsd_A": 2.1179002879336952,
+          "modes": 9,
+          "omitted_residue_count": 5,
+          "receptor_coverage": {
+            "input_heavy_sites": 4059,
+            "matching_heavy_sites": 4029,
+            "closest_omitted_site_to_crystal_angstrom": 16.20301274454846
+          }
+        }
+      }
+    },
+    {
+      "key": "1pj4_1_FUM_1",
+      "pdb": "1pj4",
+      "component": "FUM",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "44.255750",
+        "20.973250",
+        "40.399625"
+      ],
+      "heavy_atoms": 8,
+      "reference_mapping": "ccd_alt_atom_id",
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 9.738776928213317,
+          "top9_best_rmsd_A": 3.689846076396684,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 9.719402534235321,
+          "top9_best_rmsd_A": 3.4417949468627542,
+          "modes": 9
+        },
+        "vina": {
+          "status": "preparation_failed",
+          "reason": "Meeko could not build a linked selenomethionine receptor template from the MSE CCD"
+        }
+      }
+    },
+    {
+      "key": "4o0f_1_GLY_3",
+      "pdb": "4o0f",
+      "component": "GLY",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-1.263600",
+        "-9.825400",
+        "-18.830400"
+      ],
+      "heavy_atoms": 5,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 12.881031477020775,
+          "top9_best_rmsd_A": 1.1668895371885033,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 13.004004724237838,
+          "top9_best_rmsd_A": 1.0466428196858761,
+          "modes": 9
+        },
+        "vina": {
+          "status": "ok",
+          "first_rmsd_A": 1.1883196539652112,
+          "top9_best_rmsd_A": 1.1883196539652112,
+          "modes": 9,
+          "omitted_residue_count": 2,
+          "receptor_coverage": {
+            "input_heavy_sites": 4270,
+            "matching_heavy_sites": 4248,
+            "closest_omitted_site_to_crystal_angstrom": 18.822035623173175
+          }
+        }
+      }
+    },
+    {
+      "key": "4osy_1_GLY_3",
+      "pdb": "4osy",
+      "component": "GLY",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-2.704800",
+        "-4.180000",
+        "3.316200"
+      ],
+      "heavy_atoms": 5,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.116800464852557,
+          "top9_best_rmsd_A": 1.3742999803536344,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.382441976359225,
+          "top9_best_rmsd_A": 1.0060039005888595,
+          "modes": 9
+        },
+        "vina": {
+          "status": "ok",
+          "first_rmsd_A": 2.180873265460421,
+          "top9_best_rmsd_A": 2.025079257708201,
+          "modes": 9,
+          "omitted_residue_count": 2,
+          "receptor_coverage": {
+            "input_heavy_sites": 4294,
+            "matching_heavy_sites": 4272,
+            "closest_omitted_site_to_crystal_angstrom": 18.75363178160433
+          }
+        }
+      }
+    },
+    {
+      "key": "6n19_2_K8V_0",
+      "pdb": "6n19",
+      "component": "K8V",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "results": {
+        "default": {
+          "status": "preparation_failed",
+          "reason": "test ligand and independent CCD heavy-atom names or elements differ (17 test atoms, 21 CCD atoms)"
+        },
+        "thorough": {
+          "status": "preparation_failed",
+          "reason": "test ligand and independent CCD heavy-atom names or elements differ (17 test atoms, 21 CCD atoms)"
+        },
+        "vina": {
+          "status": "preparation_failed",
+          "reason": "test ligand and independent CCD heavy-atom names or elements differ (17 test atoms, 21 CCD atoms)"
+        }
+      }
+    },
+    {
+      "key": "4osx_1_GLY_2",
+      "pdb": "4osx",
+      "component": "GLY",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-2.289000",
+        "10.303000",
+        "2.828800"
+      ],
+      "heavy_atoms": 5,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 12.762163418480426,
+          "top9_best_rmsd_A": 0.912924813990725,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 12.764554197072455,
+          "top9_best_rmsd_A": 0.9727923653072118,
+          "modes": 9
+        },
+        "vina": {
+          "status": "ok",
+          "first_rmsd_A": 2.500569175207916,
+          "top9_best_rmsd_A": 1.0505729865173574,
+          "modes": 9,
+          "omitted_residue_count": 4,
+          "receptor_coverage": {
+            "input_heavy_sites": 4362,
+            "matching_heavy_sites": 4330,
+            "closest_omitted_site_to_crystal_angstrom": 18.802902408936767
+          }
+        }
+      }
+    },
+    {
+      "key": "5d9g_1_GLU-ASN-LEU-TYR-PHE-GLN_0",
+      "pdb": "5d9g",
+      "component": "GLU-ASN-LEU-TYR-PHE-GLN",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "results": {
+        "default": {
+          "status": "preparation_failed",
+          "reason": "multi-residue test ligand has no single CCD component"
+        },
+        "thorough": {
+          "status": "preparation_failed",
+          "reason": "multi-residue test ligand has no single CCD component"
+        },
+        "vina": {
+          "status": "preparation_failed",
+          "reason": "multi-residue test ligand has no single CCD component"
+        }
+      }
+    },
+    {
+      "key": "4h2f_1_ADN_0",
+      "pdb": "4h2f",
+      "component": "ADN",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "-3.803684",
+        "49.430737",
+        "-19.381947"
+      ],
+      "heavy_atoms": 19,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 0.817965486660911,
+          "top9_best_rmsd_A": 0.817965486660911,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 7.39569091438066,
+          "top9_best_rmsd_A": 0.7800841236687229,
+          "modes": 9
+        },
+        "vina": {
+          "status": "ok",
+          "first_rmsd_A": 6.578808862752555,
+          "top9_best_rmsd_A": 1.1864378352202463,
+          "modes": 9,
+          "omitted_residue_count": 0,
+          "receptor_coverage": {
+            "input_heavy_sites": 4078,
+            "matching_heavy_sites": 4078,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "key": "6xug_1_O1Q_0",
+      "pdb": "6xug",
+      "component": "O1Q",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "26.267613",
+        "76.320161",
+        "28.787484"
+      ],
+      "heavy_atoms": 31,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 2.127700376826678,
+          "top9_best_rmsd_A": 2.015713013847345,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.8297995225107697,
+          "top9_best_rmsd_A": 0.8221930185044257,
+          "modes": 9
+        },
+        "vina": {
+          "status": "ok",
+          "first_rmsd_A": 0.25224239494274425,
+          "top9_best_rmsd_A": 0.25224239494274425,
+          "modes": 2,
+          "omitted_residue_count": 0,
+          "receptor_coverage": {
+            "input_heavy_sites": 3998,
+            "matching_heavy_sites": 3998,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    },
+    {
+      "key": "4ydx_1_TCE_0",
+      "pdb": "4ydx",
+      "component": "TCE",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "42.250375",
+        "25.872500",
+        "10.321312"
+      ],
+      "heavy_atoms": 16,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 8.205580018766192,
+          "top9_best_rmsd_A": 6.4188372856772125,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 8.564508768677278,
+          "top9_best_rmsd_A": 6.268202626750351,
+          "modes": 9
+        },
+        "vina": {
+          "status": "ok",
+          "first_rmsd_A": 6.744805288145834,
+          "top9_best_rmsd_A": 6.463737531413231,
+          "modes": 9,
+          "omitted_residue_count": 1,
+          "receptor_coverage": {
+            "input_heavy_sites": 503,
+            "matching_heavy_sites": 497,
+            "closest_omitted_site_to_crystal_angstrom": 14.243850357259445
+          }
+        }
+      }
+    },
+    {
+      "key": "1pj2_1_FUM_0",
+      "pdb": "1pj2",
+      "component": "FUM",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "37.077000",
+        "5.519500",
+        "49.294125"
+      ],
+      "heavy_atoms": 8,
+      "reference_mapping": "ccd_alt_atom_id",
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 4.772848124416908,
+          "top9_best_rmsd_A": 4.025953952791809,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 12.168327436268717,
+          "top9_best_rmsd_A": 3.2865583613409335,
+          "modes": 9
+        },
+        "vina": {
+          "status": "preparation_failed",
+          "reason": "Meeko could not build a linked selenomethionine receptor template from the MSE CCD"
+        }
+      }
+    },
+    {
+      "key": "6a72_1_9UX_0",
+      "pdb": "6a72",
+      "component": "9UX",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ],
+        "B": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "results": {
+        "default": {
+          "status": "preparation_failed",
+          "reason": "Explicit valence for atom # 2 O, 4, is greater than permitted"
+        },
+        "thorough": {
+          "status": "preparation_failed",
+          "reason": "Explicit valence for atom # 2 O, 4, is greater than permitted"
+        },
+        "vina": {
+          "status": "preparation_failed",
+          "reason": "Explicit valence for atom # 2 O, 4, is greater than permitted"
+        }
+      }
+    },
+    {
+      "key": "6nco_1_KQP_0",
+      "pdb": "6nco",
+      "component": "KQP",
+      "status": "human",
+      "receptor_chain_taxids": {
+        "A": [
+          9606
+        ]
+      },
+      "metadata": "RCSB GraphQL",
+      "center_A": [
+        "5.409167",
+        "-15.766500",
+        "13.083083"
+      ],
+      "heavy_atoms": 24,
+      "results": {
+        "default": {
+          "status": "ok",
+          "first_rmsd_A": 5.30150065087707,
+          "top9_best_rmsd_A": 1.1998590500554638,
+          "modes": 9
+        },
+        "thorough": {
+          "status": "ok",
+          "first_rmsd_A": 1.3806771389732404,
+          "top9_best_rmsd_A": 1.3806771389732404,
+          "modes": 9
+        },
+        "vina": {
+          "status": "ok",
+          "first_rmsd_A": 0.7596643721626897,
+          "top9_best_rmsd_A": 0.7596643721626897,
+          "modes": 9,
+          "omitted_residue_count": 0,
+          "receptor_coverage": {
+            "input_heavy_sites": 1164,
+            "matching_heavy_sites": 1164,
+            "closest_omitted_site_to_crystal_angstrom": null
+          }
+        }
+      }
+    }
+  ]
+}

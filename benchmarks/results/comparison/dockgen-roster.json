@@ -1,0 +1,2453 @@
+[
+  {
+    "key": "1qaw_1_TRP_7",
+    "pdb": "1qaw",
+    "component": "TRP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "H": [
+        1422
+      ],
+      "I": [
+        1422
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6paa_1_ASP_2",
+    "pdb": "6paa",
+    "component": "ASP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        83333
+      ],
+      "B": [
+        83333
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5k45_2_GLU_1",
+    "pdb": "5k45",
+    "component": "GLU",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "C": [
+        273121
+      ],
+      "D": [
+        273121
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1i8t_1_FAD_1",
+    "pdb": "1i8t",
+    "component": "FAD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        562
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2zd0_1_TRP_9",
+    "pdb": "2zd0",
+    "component": "TRP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        1422
+      ],
+      "B": [
+        1422
+      ],
+      "C": [
+        1422
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3zzs_1_TRP_3",
+    "pdb": "3zzs",
+    "component": "TRP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        1422
+      ],
+      "C": [
+        1422
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4cdn_2_FAD_0",
+    "pdb": "4cdn",
+    "component": "FAD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        192952
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2him_1_ASN_3",
+    "pdb": "2him",
+    "component": "ASN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        562
+      ],
+      "D": [
+        562
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2zcz_2_TRP_3",
+    "pdb": "2zcz",
+    "component": "TRP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "D": [
+        1422
+      ],
+      "F": [
+        1422
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2ext_1_TRP_0",
+    "pdb": "2ext",
+    "component": "TRP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        1422
+      ],
+      "C": [
+        1422
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2wab_1_BGC-BGC-BGC-BGC-BGC_0",
+    "pdb": "2wab",
+    "component": "BGC-BGC-BGC-BGC-BGC",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        1515
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1v97_1_MTE_1",
+    "pdb": "1v97",
+    "component": "MTE",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        9913
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6jls_1_FMN_6",
+    "pdb": "6jls",
+    "component": "FMN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        67338
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6xb3_3_9BG_1",
+    "pdb": "6xb3",
+    "component": "9BG",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "E": [
+        46015
+      ],
+      "F": [
+        46015
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6pa2_1_ASP_2",
+    "pdb": "6pa2",
+    "component": "ASP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        83333
+      ],
+      "D": [
+        83333
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3eca_1_ASP_3",
+    "pdb": "3eca",
+    "component": "ASP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        562
+      ],
+      "D": [
+        562
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5k3o_2_ASP_0",
+    "pdb": "5k3o",
+    "component": "ASP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "C": [
+        273121
+      ],
+      "D": [
+        273121
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5a98_1_ATP_0",
+    "pdb": "5a98",
+    "component": "ATP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        134606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4oal_2_245_0",
+    "pdb": "4oal",
+    "component": "245",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        4577
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4u63_1_FAD_0",
+    "pdb": "4u63",
+    "component": "FAD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        176299
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3gf4_1_FAD_1",
+    "pdb": "3gf4",
+    "component": "FAD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        573
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3uni_1_SAL_0",
+    "pdb": "3uni",
+    "component": "SAL",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        9913
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4cnl_1_CHT_1",
+    "pdb": "4cnl",
+    "component": "CHT",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        1313
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6ep5_1_ADP_1",
+    "pdb": "6ep5",
+    "component": "ADP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        1351
+      ],
+      "D": [
+        1351
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2v7v_1_5FD_0",
+    "pdb": "2v7v",
+    "component": "5FD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        29303
+      ],
+      "B": [
+        29303
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1rqp_1_SAM_0",
+    "pdb": "1rqp",
+    "component": "SAM",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        29303
+      ],
+      "B": [
+        29303
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3o01_2_DXC_0",
+    "pdb": "3o01",
+    "component": "DXC",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        90371
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5gql_1_ATP_4",
+    "pdb": "5gql",
+    "component": "ATP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        110829
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6qkr_1_FAD_0",
+    "pdb": "6qkr",
+    "component": "FAD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        700510
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4zaw_1_4LU_1",
+    "pdb": "4zaw",
+    "component": "4LU",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        287
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5fxd_1_H7Y_1",
+    "pdb": "5fxd",
+    "component": "H7Y",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        101510
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2wwc_1_CHT_2",
+    "pdb": "2wwc",
+    "component": "CHT",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        171101
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3zqu_1_FNR_5",
+    "pdb": "3zqu",
+    "component": "FNR",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        208964
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5gqi_1_ATP_7",
+    "pdb": "5gqi",
+    "component": "ATP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        110829
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4zay_1_4LS_6",
+    "pdb": "4zay",
+    "component": "4LS",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        287
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4zqx_1_ATP_2",
+    "pdb": "4zqx",
+    "component": "ATP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        311554
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5f52_1_ASP_2",
+    "pdb": "5f52",
+    "component": "ASP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        556
+      ],
+      "D": [
+        556
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6a71_1_9UX_0",
+    "pdb": "6a71",
+    "component": "9UX",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "B": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6rz2_1_5CD_2",
+    "pdb": "6rz2",
+    "component": "5CD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        369723
+      ],
+      "C": [
+        369723
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1uf7_1_CDV_0",
+    "pdb": "1uf7",
+    "component": "CDV",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        361
+      ],
+      "B": [
+        361
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5ers_1_AMP_1",
+    "pdb": "5ers",
+    "component": "AMP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        10116
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4o0d_1_GLY_3",
+    "pdb": "4o0d",
+    "component": "GLY",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "A": [
+        9606
+      ],
+      "B": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4bc9_1_CNV-FAD_0",
+    "pdb": "4bc9",
+    "component": "CNV-FAD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "C": [
+        10141
+      ],
+      "D": [
+        10141
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2x34_2_UQ8_0",
+    "pdb": "2x34",
+    "component": "UQ8",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        203122
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4b4v_1_L34_0",
+    "pdb": "4b4v",
+    "component": "L34",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        575584
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4uuw_1_AMP_0",
+    "pdb": "4uuw",
+    "component": "AMP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        300852
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4zaz_1_4LS_6",
+    "pdb": "4zaz",
+    "component": "4LS",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        287
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4qa8_1_PJZ_0",
+    "pdb": "4qa8",
+    "component": "PJZ",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        233413
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3wrb_1_GDE_0",
+    "pdb": "3wrb",
+    "component": "GDE",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        13689
+      ],
+      "B": [
+        13689
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2cdc_1_XYS_5",
+    "pdb": "2cdc",
+    "component": "XYS",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "C": [
+        2287
+      ],
+      "D": [
+        2287
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4zav_1_4LS_8",
+    "pdb": "4zav",
+    "component": "4LS",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        287
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6tvg_1_AP2_1",
+    "pdb": "6tvg",
+    "component": "AP2",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "A": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3zjx_1_BOG_0",
+    "pdb": "3zjx",
+    "component": "BOG",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        107819
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5dnc_1_ASN_2",
+    "pdb": "5dnc",
+    "component": "ASN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        10141
+      ],
+      "C": [
+        10141
+      ],
+      "D": [
+        10141
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1sbz_1_FMN_3",
+    "pdb": "1sbz",
+    "component": "FMN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        83334
+      ],
+      "D": [
+        83334
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6pa6_2_ASN_0",
+    "pdb": "6pa6",
+    "component": "ASN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "C": [
+        83333
+      ],
+      "D": [
+        83333
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6etf_1_AMP_0",
+    "pdb": "6etf",
+    "component": "AMP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        3702
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3q14_1_PCR_3",
+    "pdb": "3q14",
+    "component": "PCR",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        300
+      ],
+      "E": [
+        300
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6v2a_1_ASN_3",
+    "pdb": "6v2a",
+    "component": "ASN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        83333
+      ],
+      "B": [
+        83333
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2v7w_1_5FD_0",
+    "pdb": "2v7w",
+    "component": "5FD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        29303
+      ],
+      "C": [
+        29303
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1pj4_1_FUM_1",
+    "pdb": "1pj4",
+    "component": "FUM",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "A": [
+        9606
+      ],
+      "B": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6rms_1_AMP_1",
+    "pdb": "6rms",
+    "component": "AMP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        3702
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4o0f_1_GLY_3",
+    "pdb": "4o0f",
+    "component": "GLY",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "A": [
+        9606
+      ],
+      "B": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3sr6_1_MTE_1",
+    "pdb": "3sr6",
+    "component": "MTE",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "J": [
+        9913
+      ],
+      "L": [
+        9913
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6fgc_1_D95_1",
+    "pdb": "6fgc",
+    "component": "D95",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        10116
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5enp_1_5QF_0",
+    "pdb": "5enp",
+    "component": "5QF",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "C": [
+        83333
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4fyv_1_DCP_2",
+    "pdb": "4fyv",
+    "component": "DCP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        83333
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2gag_1_NAD_0",
+    "pdb": "2gag",
+    "component": "NAD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        40324
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4gk9_1_BMA-MAN-MAN-MAN-MAN_3",
+    "pdb": "4gk9",
+    "component": "BMA-MAN-MAN-MAN-MAN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        342113
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1sij_1_PCD_0",
+    "pdb": "1sij",
+    "component": "PCD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        879
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4rhe_1_FMN_6",
+    "pdb": "4rhe",
+    "component": "FMN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        167879
+      ],
+      "D": [
+        167879
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6b1b_1_TMO_15",
+    "pdb": "6b1b",
+    "component": "TMO",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        469008
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1o28_1_UFP_2",
+    "pdb": "1o28",
+    "component": "UFP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        2336
+      ],
+      "C": [
+        2336
+      ],
+      "D": [
+        2336
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6ea9_1_9BG_0",
+    "pdb": "6ea9",
+    "component": "9BG",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        10254
+      ],
+      "B": [
+        10254
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3wvc_1_FEG_0",
+    "pdb": "3wvc",
+    "component": "FEG",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        243232
+      ],
+      "B": [
+        243232
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4n4l_1_HG1_0",
+    "pdb": "4n4l",
+    "component": "HG1",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        174633
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4rpm_1_HXC_0",
+    "pdb": "4rpm",
+    "component": "HXC",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        306901
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3it6_1_ORN_1",
+    "pdb": "3it6",
+    "component": "ORN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        1773
+      ],
+      "C": [
+        1773
+      ],
+      "D": [
+        1773
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1hg0_1_SIN_1",
+    "pdb": "1hg0",
+    "component": "SIN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        556
+      ],
+      "D": [
+        556
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4kgx_1_CTP_5",
+    "pdb": "4kgx",
+    "component": "CTP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        595495
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4fyw_1_CTP_4",
+    "pdb": "4fyw",
+    "component": "CTP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "D": [
+        83333
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5k4h_2_GLU_3",
+    "pdb": "5k4h",
+    "component": "GLU",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "G": [
+        273121
+      ],
+      "H": [
+        273121
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3ub7_1_ACM_1",
+    "pdb": "3ub7",
+    "component": "ACM",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        102617
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6yao_1_OJ2_0",
+    "pdb": "6yao",
+    "component": "OJ2",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        4577
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2vdf_1_OCT_0",
+    "pdb": "2vdf",
+    "component": "OCT",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        487
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2ze9_1_PD7_0",
+    "pdb": "2ze9",
+    "component": "PD7",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        1890
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4osy_1_GLY_3",
+    "pdb": "4osy",
+    "component": "GLY",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "A": [
+        9606
+      ],
+      "B": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3nvv_1_MTE_1",
+    "pdb": "3nvv",
+    "component": "MTE",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "J": [
+        9913
+      ],
+      "L": [
+        9913
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6gbf_1_AMP_0",
+    "pdb": "6gbf",
+    "component": "AMP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        3702
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6yap_1_OHZ_0",
+    "pdb": "6yap",
+    "component": "OHZ",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        4577
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1za2_1_CTP_4",
+    "pdb": "1za2",
+    "component": "CTP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "D": [
+        562
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5u82_2_ZN0_0",
+    "pdb": "5u82",
+    "component": "ZN0",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        562
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4phr_1_UDP_0",
+    "pdb": "4phr",
+    "component": "UDP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        1114965
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4mos_1_GAF_1",
+    "pdb": "4mos",
+    "component": "GAF",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        230624
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5k66_1_ASN-GLU_0",
+    "pdb": "5k66",
+    "component": "ASN-GLU",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        889517
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3zec_1_ANP_0",
+    "pdb": "3zec",
+    "component": "ANP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        70863
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2xta_1_ACO_0",
+    "pdb": "2xta",
+    "component": "ACO",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        246196
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3ada_1_NAD_0",
+    "pdb": "3ada",
+    "component": "NAD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        31944
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3jqm_1_GTP_5",
+    "pdb": "3jqm",
+    "component": "GTP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        300852
+      ],
+      "E": [
+        300852
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5hw0_1_GLU_2",
+    "pdb": "5hw0",
+    "component": "GLU",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        556
+      ],
+      "B": [
+        556
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6n19_2_K8V_0",
+    "pdb": "6n19",
+    "component": "K8V",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "B": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2v7u_1_SAM_2",
+    "pdb": "2v7u",
+    "component": "SAM",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        29303
+      ],
+      "B": [
+        29303
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6ur1_2_AT3_0",
+    "pdb": "6ur1",
+    "component": "AT3",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        208964
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1uf5_1_CDT_0",
+    "pdb": "1uf5",
+    "component": "CDT",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        361
+      ],
+      "B": [
+        361
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3ad9_1_NAD_0",
+    "pdb": "3ad9",
+    "component": "NAD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        31944
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4uoc_1_NCN_1",
+    "pdb": "4uoc",
+    "component": "NCN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        300852
+      ],
+      "B": [
+        300852
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2xrh_1_NIO_1",
+    "pdb": "2xrh",
+    "component": "NIO",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        85962
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4osx_1_GLY_2",
+    "pdb": "4osx",
+    "component": "GLY",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "A": [
+        9606
+      ],
+      "B": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3o7j_1_2AL_0",
+    "pdb": "3o7j",
+    "component": "2AL",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        272620
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6o6y_1_ACK_0",
+    "pdb": "6o6y",
+    "component": "ACK",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        342948
+      ],
+      "B": [
+        342948
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1uf8_1_ING_2",
+    "pdb": "1uf8",
+    "component": "ING",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        361
+      ],
+      "B": [
+        361
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3gf4_1_U5P_0",
+    "pdb": "3gf4",
+    "component": "U5P",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        573
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5d9g_1_GLU-ASN-LEU-TYR-PHE-GLN_0",
+    "pdb": "5d9g",
+    "component": "GLU-ASN-LEU-TYR-PHE-GLN",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "A": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2q37_1_3AL_0",
+    "pdb": "2q37",
+    "component": "3AL",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        3702
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3se5_1_ANP_2",
+    "pdb": "3se5",
+    "component": "ANP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        491
+      ],
+      "B": [
+        491
+      ],
+      "C": [
+        491
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6ryz_1_SAM_2",
+    "pdb": "6ryz",
+    "component": "SAM",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        369723
+      ],
+      "C": [
+        369723
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5mh1_1_BMA_0",
+    "pdb": "5mh1",
+    "component": "BMA",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        29159
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3ub9_1_NHY_1",
+    "pdb": "3ub9",
+    "component": "NHY",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        102617
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4xfm_1_THE_0",
+    "pdb": "4xfm",
+    "component": "THE",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        218491
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4xdr_1_ADN_0",
+    "pdb": "4xdr",
+    "component": "ADN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        243276
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2g7c_1_NAG-GAL-GLA_1",
+    "pdb": "2g7c",
+    "component": "NAG-GAL-GLA",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        1496
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4h2f_1_ADN_0",
+    "pdb": "4h2f",
+    "component": "ADN",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "A": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2q6k_1_ADN_1",
+    "pdb": "2q6k",
+    "component": "ADN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        369723
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5fiu_1_Y3J_3",
+    "pdb": "5fiu",
+    "component": "Y3J",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        29303
+      ],
+      "C": [
+        29303
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6fgc_1_ADP_1",
+    "pdb": "6fgc",
+    "component": "ADP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        10116
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4pya_1_2X3_0",
+    "pdb": "4pya",
+    "component": "2X3",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        83333
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2v7t_1_SAH_4",
+    "pdb": "2v7t",
+    "component": "SAH",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        29303
+      ],
+      "C": [
+        29303
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4tvd_1_GLC_0",
+    "pdb": "4tvd",
+    "component": "GLC",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        33967
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3s6a_1_ANP_0",
+    "pdb": "3s6a",
+    "component": "ANP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        491
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4pfx_1_UDP_0",
+    "pdb": "4pfx",
+    "component": "UDP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        1114965
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4mo2_2_FDA_0",
+    "pdb": "4mo2",
+    "component": "FDA",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        192222
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3ju4_1_SLB_2",
+    "pdb": "3ju4",
+    "component": "SLB",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        344021
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6xug_1_O1Q_0",
+    "pdb": "6xug",
+    "component": "O1Q",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "B": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3he3_5_UDP_0",
+    "pdb": "3he3",
+    "component": "UDP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "D": [
+        1299
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1tkg_1_SSA_0",
+    "pdb": "1tkg",
+    "component": "SSA",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        562
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3gvl_1_SLB_2",
+    "pdb": "3gvl",
+    "component": "SLB",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        344021
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5ida_1_BMA_0",
+    "pdb": "5ida",
+    "component": "BMA",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        29159
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4rpj_1_UDP_0",
+    "pdb": "4rpj",
+    "component": "UDP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        83332
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4phs_1_UDP_0",
+    "pdb": "4phs",
+    "component": "UDP",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        1114965
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5ent_1_MIY_0",
+    "pdb": "5ent",
+    "component": "MIY",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "C": [
+        83333
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3k8l_1_GLC-GLC-GLC-GLC-GLC_0",
+    "pdb": "3k8l",
+    "component": "GLC-GLC-GLC-GLC-GLC",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        818
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3k8m_1_GLC-GLC-AC1_0",
+    "pdb": "3k8m",
+    "component": "GLC-GLC-AC1",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        818
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5fxf_1_BEZ_0",
+    "pdb": "5fxf",
+    "component": "BEZ",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        101510
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4mig_1_G3F_2",
+    "pdb": "4mig",
+    "component": "G3F",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "D": [
+        2822231
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5fxe_1_CIY_1",
+    "pdb": "5fxe",
+    "component": "CIY",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        101510
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5k63_1_ASN-GLY_0",
+    "pdb": "5k63",
+    "component": "ASN-GLY",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        889517
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5enr_1_MBX_0",
+    "pdb": "5enr",
+    "component": "MBX",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "C": [
+        83333
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5f2t_1_PLM_0",
+    "pdb": "5f2t",
+    "component": "PLM",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        246196
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6wyz_1_DGL_1",
+    "pdb": "6wyz",
+    "component": "DGL",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "C": [
+        160488
+      ],
+      "D": [
+        160488
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4ydx_1_TCE_0",
+    "pdb": "4ydx",
+    "component": "TCE",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "A": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2hs3_1_FGR_0",
+    "pdb": "2hs3",
+    "component": "FGR",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        2336
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2gag_1_FOA_0",
+    "pdb": "2gag",
+    "component": "FOA",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        40324
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1pj2_1_FUM_0",
+    "pdb": "1pj2",
+    "component": "FUM",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "A": [
+        9606
+      ],
+      "B": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6o70_1_ACK_1",
+    "pdb": "6o70",
+    "component": "ACK",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        523850
+      ],
+      "B": [
+        523850
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3o02_2_JN3_0",
+    "pdb": "3o02",
+    "component": "JN3",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        90371
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4qo5_1_NAG_2",
+    "pdb": "4qo5",
+    "component": "NAG",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        453591
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1o72_2_PC_0",
+    "pdb": "1o72",
+    "component": "PC",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        6123
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3qrc_2_GU4-YYJ_0",
+    "pdb": "3qrc",
+    "component": "GU4-YYJ",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        632
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6yaq_1_OHZ_0",
+    "pdb": "6yaq",
+    "component": "OHZ",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        4577
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6a72_1_9UX_0",
+    "pdb": "6a72",
+    "component": "9UX",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "A": [
+        9606
+      ],
+      "B": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6nco_1_KQP_0",
+    "pdb": "6nco",
+    "component": "KQP",
+    "status": "human",
+    "receptor_chain_taxids": {
+      "A": [
+        9606
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2vfu_1_MTL_0",
+    "pdb": "2vfu",
+    "component": "MTL",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        100226
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4tvd_1_BGC_4",
+    "pdb": "4tvd",
+    "component": "BGC",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        33967
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2r4e_1_13P_0",
+    "pdb": "2r4e",
+    "component": "13P",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        562
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2gah_1_NAD_0",
+    "pdb": "2gah",
+    "component": "NAD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        40324
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2hk9_1_SKM_0",
+    "pdb": "2hk9",
+    "component": "SKM",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        63363
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2gf3_2_FOA_1",
+    "pdb": "2gf3",
+    "component": "FOA",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        1409
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3s5x_1_BMA-MAN-MAN-MAN-MAN_0",
+    "pdb": "3s5x",
+    "component": "BMA-MAN-MAN-MAN-MAN",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        1160
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5hhz_1_ZME_0",
+    "pdb": "5hhz",
+    "component": "ZME",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        4577
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5enq_1_5QE_0",
+    "pdb": "5enq",
+    "component": "5QE",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "C": [
+        83333
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3inr_1_GDU_0",
+    "pdb": "3inr",
+    "component": "GDU",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        573
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5ae3_2_AWB_1",
+    "pdb": "5ae3",
+    "component": "AWB",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        10141
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5k62_1_ASN-VAL_0",
+    "pdb": "5k62",
+    "component": "ASN-VAL",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        889517
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5eno_1_5QG_0",
+    "pdb": "5eno",
+    "component": "5QG",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "C": [
+        83333
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4idk_1_1FE_0",
+    "pdb": "4idk",
+    "component": "1FE",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        11678
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6uqy_2_AT3_0",
+    "pdb": "6uqy",
+    "component": "AT3",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        208964
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "6npp_1_KWG_0",
+    "pdb": "6npp",
+    "component": "KWG",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "B": [
+        10377
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2o5m_1_MNR_0",
+    "pdb": "2o5m",
+    "component": "MNR",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "X": [
+        9796
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2wr8_1_SAH_1",
+    "pdb": "2wr8",
+    "component": "SAH",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        70601
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5b5s_1_BOG_0",
+    "pdb": "5b5s",
+    "component": "BOG",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        128442
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5hqx_1_EDZ_0",
+    "pdb": "5hqx",
+    "component": "EDZ",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        4577
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "3ad7_1_NAD_0",
+    "pdb": "3ad7",
+    "component": "NAD",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        31944
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2wao_1_BGC-BGC-BGC-BGC-BGC_0",
+    "pdb": "2wao",
+    "component": "BGC-BGC-BGC-BGC-BGC",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        1515
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "5hmr_1_FDZ_0",
+    "pdb": "5hmr",
+    "component": "FDZ",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        4577
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1tke_1_SER_0",
+    "pdb": "1tke",
+    "component": "SER",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        562
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "2v5e_1_GU4-YYJ_0",
+    "pdb": "2v5e",
+    "component": "GU4-YYJ",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        10116
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1v2g_1_OCA_0",
+    "pdb": "1v2g",
+    "component": "OCA",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        562
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "4o95_1_245_0",
+    "pdb": "4o95",
+    "component": "245",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        4577
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  },
+  {
+    "key": "1u8u_1_OCA_0",
+    "pdb": "1u8u",
+    "component": "OCA",
+    "status": "nonhuman",
+    "receptor_chain_taxids": {
+      "A": [
+        562
+      ]
+    },
+    "metadata": "RCSB GraphQL"
+  }
+]

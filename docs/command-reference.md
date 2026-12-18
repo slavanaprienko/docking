@@ -5,6 +5,7 @@
 | Interface | Inputs and output |
 | --- | --- |
 | `python -m fixed_dock` | Accepts protein PDB, ENT, or mmCIF and ligands from SMILES, SMILES files, SDF, MOL, single-molecule MOL2, or CCD CIF. Supports gzip inputs and one or more ligand files. Writes indexed pose mmCIFs, `scores.tsv`, `run.json`, and native diagnostics. |
+| `python -m fixed_dock.refine` | Uses the same molecule formats for the optional [pose refiner](#refine-a-shortlist). Exports the original and adjusted selections as both SDF and mmCIF. |
 | `fixed-dock --ligand query.cif --out poses.cif` | Runs a single CCD ligand against a receptor mmCIF. For this native command, include `--receptor`, `--center`, and `--size`. |
 | `fixed-dock --ligand-batch library.cif --scores-out scores.tsv` | Streams a multi-block CCD library through shared maps. A dash reads stdin or writes stdout. |
 | `fixed-dock --ligand-list paths.txt --scores-out -` | Reads a prepared CCD path per line. Use input `-` for a persistent process and a blank line to flush a request. Add `--out-dir` to save poses with the score stream. |
@@ -15,6 +16,22 @@ The Python frontend generates conformers from SMILES and 2D MOL/SDF. For usable 
 Use `--center X Y Z`, `--site-residues`, `--cocrystal-instance`, `--predicted-pockets`, or `--site-manifest` to specify the box in the frontend. Native `--chain` takes an mmCIF label ID. The frontend maps a PDB author chain to its converted label chain. Coordinates and widths use Å. `--keep-prepared` exports the converted receptor and ligand batch for reuse.
 
 The frontend reserves a new output directory. `scores.tsv` preserves original ligand IDs and identifies rejected preparations and missing poses. A partial run returns status 1 and retains successful results. Invocation or input setup errors return status 2. The native TSV and log retain the engine's original output. Use `--scores-only` for libraries where pose files would be large.
+
+### Refine a shortlist
+
+Run [the worked example](workflows.md#spend-more-cpu-time-on-pose-accuracy) after enabling the refiner in CMake. Use the same receptor, pocket and molecule options as in the example. Run `python -m fixed_dock.refine --help` for the complete list. The refiner always retains its prepared inputs and pose files.
+
+| Option | Meaning |
+| --- | --- |
+| `--method both` | Re-rank poses, then adjust the selected molecules. This is the default. |
+| `--method choice` | Change the selection while keeping all coordinates fixed. |
+| `--method rigid` | Adjust the original learned selections without changing their order. |
+| `--threads 4` | Use four native search workers for one ligand. The default is one. |
+| `--modes 1` | Write only the first pose from each stage. The default and maximum are nine. |
+| `--timeout 180` | Limit each native search to 180 seconds. |
+| `--archive-binary`, `--refinement-library`, `--model-dir` | Override the archive exporter, compiled library or refinement weight directory. |
+
+For successful rows in `scores.tsv`, open `baseline_pose_file` for the original order, `input_pose_file` for the selected poses before adjustment and `pose_file` for the final poses. Each mmCIF has a companion SDF with candidate IDs, original energies and displacement in Å. The first selected pose's original energy is in `input_native_score`. The `score` column stays empty because the refiner does not recompute energy at the final coordinates. Check `fallback` for small pools that retained the original predictions. Inspect `run.json` for parameters and diagnostics. See [model fitting](../benchmarks/pose_refinement/README.md) for the optional training recipe.
 
 ### Select poses and control protonation
 

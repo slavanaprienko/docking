@@ -1,5 +1,6 @@
 #include "pose_ranker.hpp"
 #include "pose_contacts.hpp"
+#include "pose_coverage.hpp"
 
 #include <fstream>
 #include <iomanip>
@@ -236,58 +237,9 @@ Order representatives(const Pool& pool, std::span<const float> evidence,
     best.insert(best.end(), mass.begin(), mass.end());
     std::sort(best.begin(), best.end());
     best.erase(std::unique(best.begin(), best.end()), best.end());
-    const auto k = static_cast<unsigned>(best.size());
-    const auto count = std::min(n, modes);
-    const double peak = evidence[mass.front()];
-    const double top = *std::max_element(preference.begin(), preference.end());
-    std::vector<double> residual(k), favor(k), kernel(k * k);
-    std::vector<bool> available(k, true);
-    constexpr double width = 1.32, radius = 1.45;
-    const double threshold = std::exp(-.5 * radius * radius / (width * width));
-    for (unsigned i = 0; i < k; ++i) {
-        const auto a = best[i];
-        double density = 0;
-        for (unsigned j = 0; j < k; ++j) {
-            const double d2 = pool.squared_distance(a, best[j]);
-            kernel[i * k + j] = std::exp(-.5 * d2 / (width * width));
-            density += std::exp(-.5 * d2 / (.75 * .75));
-        }
-        const double relative = evidence[a] - peak;
-        residual[i] = std::exp(std::max(-40., 1.25 * relative)) / std::pow(density, .55);
-        favor[i] = std::exp(.28 * relative + .3 * (preference[a] - top));
-    }
-    Order result;
-    while (result.size() < count) {
-        double maximum = -1;
-        unsigned pick = k;
-        for (unsigned i = 0; i < k; ++i) {
-            if (!available[i]) continue;
-            const auto row = kernel.data() + i * k;
-            const auto gain = favor[i] * std::inner_product(row, row + k, residual.begin(), 0.);
-            if (gain > maximum) {
-                maximum = gain;
-                pick = i;
-            }
-        }
-        if (pick == k) break;
-        result.push_back(best[pick]);
-        for (unsigned j = 0; j < k; ++j) {
-            const auto overlap = kernel[pick * k + j];
-            residual[j] *= 1 - overlap;
-            if (overlap > threshold) available[j] = false;
-        }
-    }
-    // A narrow pocket may contain fewer distinct minima than requested.
-    if (result.size() < count) {
-        const auto order = sorted(n, [&](auto a, auto b) { return evidence[a] > evidence[b]; });
-        std::vector<bool> retained(n);
-        for (auto i : result) retained[i] = true;
-        for (auto i : order) {
-            if (result.size() == count) break;
-            if (!retained[i]) result.push_back(i);
-        }
-    }
-    return result;
+    return coverage::select(best, evidence, preference, modes, [&](unsigned a, unsigned b) {
+        return pool.squared_distance(a, b);
+    });
 }
 
 } // namespace

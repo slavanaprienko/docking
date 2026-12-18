@@ -1,0 +1,936 @@
+{
+  "comparisons": [
+    {
+      "name": "choice_shift vs pool_ranker",
+      "panel": "cross",
+      "result": {
+        "candidate": "choice_shift",
+        "candidate_rates": {
+          "geometry": {
+            "case_weighted_pct": 40.75235109717868,
+            "reference_group_weighted_pct": 42.39325704441984,
+            "successes": 260
+          },
+          "joint": {
+            "case_weighted_pct": 39.81191222570533,
+            "reference_group_weighted_pct": 41.4519502891596,
+            "successes": 254
+          }
+        },
+        "cases": 638,
+        "dependency_clusters": 42,
+        "draws": 10000,
+        "paired": {
+          "geometry": {
+            "case_weighted": {
+              "ci95_pp": [
+                4.89097295864263,
+                12.310767738359202
+              ],
+              "delta_pp": 8.620689655172413
+            },
+            "gains": 64,
+            "losses": 9,
+            "reference_group_gains": 18,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                4.00553325335302,
+                12.397959183673464
+              ],
+              "delta_pp": 7.932508920881013
+            }
+          },
+          "joint": {
+            "case_weighted": {
+              "ci95_pp": [
+                4.854368932038838,
+                12.16935568086884
+              ],
+              "delta_pp": 8.463949843260188
+            },
+            "gains": 66,
+            "losses": 12,
+            "reference_group_gains": 18,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                4.024589002267582,
+                12.60564688838498
+              ],
+              "delta_pp": 8.043250892088103
+            }
+          }
+        },
+        "reference": "pool_ranker",
+        "reference_rates": {
+          "geometry": {
+            "case_weighted_pct": 32.13166144200627,
+            "reference_group_weighted_pct": 34.46074812353883,
+            "successes": 205
+          },
+          "joint": {
+            "case_weighted_pct": 31.34796238244514,
+            "reference_group_weighted_pct": 33.408699397071494,
+            "successes": 200
+          }
+        },
+        "reference_receptor_groups": 43,
+        "seed": 6206,
+        "subset": "matched"
+      }
+    },
+    {
+      "name": "history_shift vs with_history",
+      "panel": "cross",
+      "result": {
+        "candidate": "history_shift",
+        "candidate_rates": {
+          "geometry": {
+            "case_weighted_pct": 42.94670846394985,
+            "reference_group_weighted_pct": 46.25199950781345,
+            "successes": 274
+          },
+          "joint": {
+            "case_weighted_pct": 41.06583072100314,
+            "reference_group_weighted_pct": 43.82951888765842,
+            "successes": 262
+          }
+        },
+        "cases": 638,
+        "dependency_clusters": 42,
+        "draws": 10000,
+        "paired": {
+          "geometry": {
+            "case_weighted": {
+              "ci95_pp": [
+                0.5376344086021518,
+                5.178658963585435
+              ],
+              "delta_pp": 2.8213166144200628
+            },
+            "gains": 20,
+            "losses": 2,
+            "reference_group_gains": 7,
+            "reference_group_losses": 2,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -2.552940115440106,
+                3.1838316722037594
+              ],
+              "delta_pp": 0.6533776301218168
+            }
+          },
+          "joint": {
+            "case_weighted": {
+              "ci95_pp": [
+                0.0,
+                4.545454545454547
+              ],
+              "delta_pp": 2.1943573667711647
+            },
+            "gains": 20,
+            "losses": 6,
+            "reference_group_gains": 6,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -2.732561285613622,
+                2.9656385281385123
+              ],
+              "delta_pp": 0.4512735326688855
+            }
+          }
+        },
+        "reference": "with_history",
+        "reference_rates": {
+          "geometry": {
+            "case_weighted_pct": 40.125391849529784,
+            "reference_group_weighted_pct": 45.598621877691635,
+            "successes": 256
+          },
+          "joint": {
+            "case_weighted_pct": 38.87147335423197,
+            "reference_group_weighted_pct": 43.37824535498954,
+            "successes": 248
+          }
+        },
+        "reference_receptor_groups": 43,
+        "seed": 6206,
+        "subset": "matched"
+      }
+    },
+    {
+      "name": "history_shift vs guided_contacts",
+      "panel": "cross",
+      "result": {
+        "candidate": "history_shift",
+        "candidate_rates": {
+          "geometry": {
+            "case_weighted_pct": 42.94670846394985,
+            "reference_group_weighted_pct": 46.25199950781345,
+            "successes": 274
+          },
+          "joint": {
+            "case_weighted_pct": 41.06583072100314,
+            "reference_group_weighted_pct": 43.82951888765842,
+            "successes": 262
+          }
+        },
+        "cases": 638,
+        "dependency_clusters": 42,
+        "draws": 10000,
+        "paired": {
+          "geometry": {
+            "case_weighted": {
+              "ci95_pp": [
+                -4.674360512985112,
+                3.135954492661807
+              ],
+              "delta_pp": -0.7836990595611226
+            },
+            "gains": 39,
+            "losses": 44,
+            "reference_group_gains": 8,
+            "reference_group_losses": 15,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -11.77449836523757,
+                -0.9052747155944838
+              ],
+              "delta_pp": -6.001291989664097
+            }
+          },
+          "joint": {
+            "case_weighted": {
+              "ci95_pp": [
+                -3.581325980876088,
+                3.1328588565430664
+              ],
+              "delta_pp": -0.15673981191222452
+            },
+            "gains": 38,
+            "losses": 39,
+            "reference_group_gains": 9,
+            "reference_group_losses": 13,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -10.10109189905701,
+                -0.24158893355322497
+              ],
+              "delta_pp": -4.824658545588775
+            }
+          }
+        },
+        "reference": "guided_contacts",
+        "reference_rates": {
+          "geometry": {
+            "case_weighted_pct": 43.73040752351097,
+            "reference_group_weighted_pct": 52.25329149747755,
+            "successes": 279
+          },
+          "joint": {
+            "case_weighted_pct": 41.22257053291536,
+            "reference_group_weighted_pct": 48.6541774332472,
+            "successes": 263
+          }
+        },
+        "reference_receptor_groups": 43,
+        "seed": 6206,
+        "subset": "matched"
+      }
+    },
+    {
+      "name": "choice_shift vs published_gnina",
+      "panel": "cross",
+      "result": {
+        "candidate": "choice_shift",
+        "candidate_rates": {
+          "geometry": {
+            "case_weighted_pct": 40.75235109717868,
+            "reference_group_weighted_pct": 42.39325704441984,
+            "successes": 260
+          },
+          "joint": {
+            "case_weighted_pct": 39.81191222570533,
+            "reference_group_weighted_pct": 41.4519502891596,
+            "successes": 254
+          }
+        },
+        "cases": 638,
+        "dependency_clusters": 42,
+        "draws": 10000,
+        "paired": {
+          "geometry": {
+            "case_weighted": {
+              "ci95_pp": [
+                -12.64862765238194,
+                0.3323948420519173
+              ],
+              "delta_pp": -5.956112852664582
+            },
+            "gains": 72,
+            "losses": 110,
+            "reference_group_gains": 8,
+            "reference_group_losses": 20,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -20.45054821170891,
+                4.614248800227117e-05
+              ],
+              "delta_pp": -10.200258397932807
+            }
+          },
+          "joint": {
+            "case_weighted": {
+              "ci95_pp": [
+                -11.271747138161624,
+                2.6068538096974074
+              ],
+              "delta_pp": -4.231974921630098
+            },
+            "gains": 79,
+            "losses": 106,
+            "reference_group_gains": 10,
+            "reference_group_losses": 17,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -17.04136674049466,
+                2.787067099567103
+              ],
+              "delta_pp": -6.897379106681427
+            }
+          }
+        },
+        "reference": "published_gnina",
+        "reference_rates": {
+          "geometry": {
+            "case_weighted_pct": 46.708463949843264,
+            "reference_group_weighted_pct": 52.59351544235265,
+            "successes": 298
+          },
+          "joint": {
+            "case_weighted_pct": 44.043887147335425,
+            "reference_group_weighted_pct": 48.349329395841025,
+            "successes": 281
+          }
+        },
+        "reference_receptor_groups": 43,
+        "seed": 6206,
+        "subset": "matched"
+      }
+    },
+    {
+      "name": "choice_shift vs published_surfdock",
+      "panel": "cross",
+      "result": {
+        "candidate": "choice_shift",
+        "candidate_rates": {
+          "geometry": {
+            "case_weighted_pct": 40.75235109717868,
+            "reference_group_weighted_pct": 42.39325704441984,
+            "successes": 260
+          },
+          "joint": {
+            "case_weighted_pct": 39.81191222570533,
+            "reference_group_weighted_pct": 41.4519502891596,
+            "successes": 254
+          }
+        },
+        "cases": 638,
+        "dependency_clusters": 42,
+        "draws": 10000,
+        "paired": {
+          "geometry": {
+            "case_weighted": {
+              "ci95_pp": [
+                -42.686579855822934,
+                -27.40580745091729
+              ],
+              "delta_pp": -35.57993730407524
+            },
+            "gains": 27,
+            "losses": 254,
+            "reference_group_gains": 3,
+            "reference_group_losses": 32,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -43.673563869992435,
+                -24.41211394118373
+              ],
+              "delta_pp": -33.98178909806815
+            }
+          },
+          "joint": {
+            "case_weighted": {
+              "ci95_pp": [
+                -5.3746366151798535,
+                7.189569807856248
+              ],
+              "delta_pp": 0.4702194357366736
+            },
+            "gains": 104,
+            "losses": 101,
+            "reference_group_gains": 13,
+            "reference_group_losses": 17,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -11.672795128152266,
+                11.082679473304472
+              ],
+              "delta_pp": -0.016303679094370693
+            }
+          }
+        },
+        "reference": "published_surfdock",
+        "reference_rates": {
+          "geometry": {
+            "case_weighted_pct": 76.33228840125392,
+            "reference_group_weighted_pct": 76.37504614248799,
+            "successes": 487
+          },
+          "joint": {
+            "case_weighted_pct": 39.341692789968654,
+            "reference_group_weighted_pct": 41.46825396825397,
+            "successes": 251
+          }
+        },
+        "reference_receptor_groups": 43,
+        "seed": 6206,
+        "subset": "matched"
+      }
+    },
+    {
+      "name": "choice_shift vs published_gnina_relaxation",
+      "panel": "cross",
+      "result": {
+        "candidate": "choice_shift",
+        "candidate_rates": {
+          "geometry": {
+            "case_weighted_pct": 40.75235109717868,
+            "reference_group_weighted_pct": 42.39325704441984,
+            "successes": 260
+          },
+          "joint": {
+            "case_weighted_pct": 39.81191222570533,
+            "reference_group_weighted_pct": 41.4519502891596,
+            "successes": 254
+          }
+        },
+        "cases": 638,
+        "dependency_clusters": 42,
+        "draws": 10000,
+        "paired": {
+          "geometry": {
+            "case_weighted": {
+              "ci95_pp": [
+                -13.690623526638378,
+                -0.20491803278688536
+              ],
+              "delta_pp": -6.739811912225704
+            },
+            "gains": 69,
+            "losses": 112,
+            "reference_group_gains": 8,
+            "reference_group_losses": 21,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -21.580875721500725,
+                -0.8387400444086428
+              ],
+              "delta_pp": -11.115417743324706
+            }
+          },
+          "joint": {
+            "case_weighted": {
+              "ci95_pp": [
+                -14.480921424533634,
+                -0.8954557569296401
+              ],
+              "delta_pp": -7.523510971786834
+            },
+            "gains": 67,
+            "losses": 115,
+            "reference_group_gains": 6,
+            "reference_group_losses": 20,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -21.003990800865804,
+                -0.8733089826839758
+              ],
+              "delta_pp": -10.893933800910531
+            }
+          }
+        },
+        "reference": "published_gnina_relaxation",
+        "reference_rates": {
+          "geometry": {
+            "case_weighted_pct": 47.492163009404386,
+            "reference_group_weighted_pct": 53.508674787744546,
+            "successes": 303
+          },
+          "joint": {
+            "case_weighted_pct": 47.33542319749216,
+            "reference_group_weighted_pct": 52.34588409007013,
+            "successes": 302
+          }
+        },
+        "reference_receptor_groups": 43,
+        "seed": 6206,
+        "subset": "matched"
+      }
+    },
+    {
+      "name": "choice_shift vs published_surfdock_relaxation",
+      "panel": "cross",
+      "result": {
+        "candidate": "choice_shift",
+        "candidate_rates": {
+          "geometry": {
+            "case_weighted_pct": 40.75235109717868,
+            "reference_group_weighted_pct": 42.39325704441984,
+            "successes": 260
+          },
+          "joint": {
+            "case_weighted_pct": 39.81191222570533,
+            "reference_group_weighted_pct": 41.4519502891596,
+            "successes": 254
+          }
+        },
+        "cases": 638,
+        "dependency_clusters": 42,
+        "draws": 10000,
+        "paired": {
+          "geometry": {
+            "case_weighted": {
+              "ci95_pp": [
+                -42.02712255957757,
+                -26.968375108216186
+              ],
+              "delta_pp": -35.10971786833856
+            },
+            "gains": 28,
+            "losses": 252,
+            "reference_group_gains": 3,
+            "reference_group_losses": 31,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -44.763345616024175,
+                -24.204034391534403
+              ],
+              "delta_pp": -34.35554325089208
+            }
+          },
+          "joint": {
+            "case_weighted": {
+              "ci95_pp": [
+                -39.457289389608206,
+                -24.327764106812204
+              ],
+              "delta_pp": -32.288401253918494
+            },
+            "gains": 33,
+            "losses": 239,
+            "reference_group_gains": 3,
+            "reference_group_losses": 32,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -42.77347883597886,
+                -21.597990123805314
+              ],
+              "delta_pp": -32.10748123538821
+            }
+          }
+        },
+        "reference": "published_surfdock_relaxation",
+        "reference_rates": {
+          "geometry": {
+            "case_weighted_pct": 75.86206896551724,
+            "reference_group_weighted_pct": 76.74880029531192,
+            "successes": 484
+          },
+          "joint": {
+            "case_weighted_pct": 72.10031347962382,
+            "reference_group_weighted_pct": 73.5594315245478,
+            "successes": 460
+          }
+        },
+        "reference_receptor_groups": 43,
+        "seed": 6206,
+        "subset": "matched"
+      }
+    },
+    {
+      "name": "choice_shift vs pool_ranker",
+      "panel": "self",
+      "result": {
+        "candidate": "choice_shift",
+        "candidate_rates": {
+          "geometry": {
+            "case_weighted_pct": 57.01357466063349,
+            "reference_group_weighted_pct": 55.86580086580087,
+            "successes": 126
+          },
+          "joint": {
+            "case_weighted_pct": 53.84615384615385,
+            "reference_group_weighted_pct": 53.00865800865801,
+            "successes": 119
+          }
+        },
+        "cases": 221,
+        "dependency_clusters": 150,
+        "draws": 10000,
+        "paired": {
+          "geometry": {
+            "case_weighted": {
+              "ci95_pp": [
+                0.47619047619048144,
+                9.589041095890416
+              ],
+              "delta_pp": 4.977375565610863
+            },
+            "gains": 18,
+            "losses": 7,
+            "reference_group_gains": 17,
+            "reference_group_losses": 7,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -1.8988085578275449,
+                8.614811175666434
+              ],
+              "delta_pp": 3.268398268398272
+            }
+          },
+          "joint": {
+            "case_weighted": {
+              "ci95_pp": [
+                1.3636363636363598,
+                10.504754533392294
+              ],
+              "delta_pp": 5.882352941176471
+            },
+            "gains": 20,
+            "losses": 7,
+            "reference_group_gains": 19,
+            "reference_group_losses": 7,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -1.3980763859796188,
+                9.307679710640244
+              ],
+              "delta_pp": 3.896103896103895
+            }
+          }
+        },
+        "reference": "pool_ranker",
+        "reference_rates": {
+          "geometry": {
+            "case_weighted_pct": 52.036199095022624,
+            "reference_group_weighted_pct": 52.5974025974026,
+            "successes": 115
+          },
+          "joint": {
+            "case_weighted_pct": 47.963800904977376,
+            "reference_group_weighted_pct": 49.112554112554115,
+            "successes": 106
+          }
+        },
+        "reference_receptor_groups": 154,
+        "seed": 6206,
+        "subset": "matched"
+      }
+    },
+    {
+      "name": "history_shift vs with_history",
+      "panel": "self",
+      "result": {
+        "candidate": "history_shift",
+        "candidate_rates": {
+          "geometry": {
+            "case_weighted_pct": 61.990950226244344,
+            "reference_group_weighted_pct": 59.35064935064935,
+            "successes": 137
+          },
+          "joint": {
+            "case_weighted_pct": 58.8235294117647,
+            "reference_group_weighted_pct": 56.73160173160174,
+            "successes": 130
+          }
+        },
+        "cases": 221,
+        "dependency_clusters": 150,
+        "draws": 10000,
+        "paired": {
+          "geometry": {
+            "case_weighted": {
+              "ci95_pp": [
+                -0.865800865800864,
+                2.7777777777777715
+              ],
+              "delta_pp": 0.9049773755656076
+            },
+            "gains": 3,
+            "losses": 1,
+            "reference_group_gains": 3,
+            "reference_group_losses": 1,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -1.3247240618101588,
+                2.555769230769222
+              ],
+              "delta_pp": 0.5411255411255453
+            }
+          },
+          "joint": {
+            "case_weighted": {
+              "ci95_pp": [
+                0.0,
+                4.054054054054056
+              ],
+              "delta_pp": 1.8099547511312153
+            },
+            "gains": 5,
+            "losses": 1,
+            "reference_group_gains": 5,
+            "reference_group_losses": 1,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                -0.9677419354838719,
+                3.397027600849256
+              ],
+              "delta_pp": 1.190476190476197
+            }
+          }
+        },
+        "reference": "with_history",
+        "reference_rates": {
+          "geometry": {
+            "case_weighted_pct": 61.085972850678736,
+            "reference_group_weighted_pct": 58.8095238095238,
+            "successes": 135
+          },
+          "joint": {
+            "case_weighted_pct": 57.01357466063349,
+            "reference_group_weighted_pct": 55.541125541125545,
+            "successes": 126
+          }
+        },
+        "reference_receptor_groups": 154,
+        "seed": 6206,
+        "subset": "matched"
+      }
+    },
+    {
+      "name": "choice_shift vs pool_ranker",
+      "panel": "cross",
+      "result": {
+        "candidate": "choice_shift",
+        "candidate_rates": {
+          "geometry": {
+            "case_weighted_pct": 40.56603773584906,
+            "reference_group_weighted_pct": 42.361785501320384,
+            "successes": 258
+          },
+          "joint": {
+            "case_weighted_pct": 39.62264150943396,
+            "reference_group_weighted_pct": 41.42047874606014,
+            "successes": 252
+          }
+        },
+        "cases": 636,
+        "dependency_clusters": 42,
+        "draws": 10000,
+        "paired": {
+          "geometry": {
+            "case_weighted": {
+              "ci95_pp": [
+                4.8985600548100585,
+                12.326388888888886
+              ],
+              "delta_pp": 8.647798742138367
+            },
+            "gains": 64,
+            "losses": 9,
+            "reference_group_gains": 18,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                4.012389891854173,
+                12.398302590266876
+              ],
+              "delta_pp": 7.939134508901951
+            }
+          },
+          "joint": {
+            "case_weighted": {
+              "ci95_pp": [
+                4.86721951654095,
+                12.18920640698944
+              ],
+              "delta_pp": 8.49056603773585
+            },
+            "gains": 66,
+            "losses": 12,
+            "reference_group_gains": 18,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                4.024903252893294,
+                12.617984693877558
+              ],
+              "delta_pp": 8.049876480109035
+            }
+          }
+        },
+        "reference": "pool_ranker",
+        "reference_rates": {
+          "geometry": {
+            "case_weighted_pct": 31.91823899371069,
+            "reference_group_weighted_pct": 34.42265099241843,
+            "successes": 203
+          },
+          "joint": {
+            "case_weighted_pct": 31.132075471698112,
+            "reference_group_weighted_pct": 33.370602265951106,
+            "successes": 198
+          }
+        },
+        "reference_receptor_groups": 43,
+        "seed": 6206,
+        "subset": "without_fixtures"
+      }
+    },
+    {
+      "name": "choice_shift vs pool_ranker",
+      "panel": "cross",
+      "result": {
+        "candidate": "choice_shift",
+        "candidate_rates": {
+          "geometry": {
+            "case_weighted_pct": 42.622950819672134,
+            "reference_group_weighted_pct": 47.28260869565217,
+            "successes": 104
+          },
+          "joint": {
+            "case_weighted_pct": 41.39344262295082,
+            "reference_group_weighted_pct": 45.755693581780534,
+            "successes": 101
+          }
+        },
+        "cases": 244,
+        "dependency_clusters": 23,
+        "draws": 10000,
+        "paired": {
+          "geometry": {
+            "case_weighted": {
+              "ci95_pp": [
+                1.9607843137254903,
+                15.306122448979593
+              ],
+              "delta_pp": 8.606557377049185
+            },
+            "gains": 25,
+            "losses": 4,
+            "reference_group_gains": 7,
+            "reference_group_losses": 1,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                1.70807453416149,
+                11.80124223602484
+              ],
+              "delta_pp": 6.237060041407865
+            }
+          },
+          "joint": {
+            "case_weighted": {
+              "ci95_pp": [
+                2.083333333333332,
+                15.244160810252172
+              ],
+              "delta_pp": 8.606557377049185
+            },
+            "gains": 26,
+            "losses": 5,
+            "reference_group_gains": 7,
+            "reference_group_losses": 1,
+            "reference_group_weighted": {
+              "ci95_pp": [
+                1.7598343685300222,
+                12.32013457556935
+              ],
+              "delta_pp": 6.521739130434774
+            }
+          }
+        },
+        "reference": "pool_ranker",
+        "reference_rates": {
+          "geometry": {
+            "case_weighted_pct": 34.01639344262295,
+            "reference_group_weighted_pct": 41.04554865424431,
+            "successes": 83
+          },
+          "joint": {
+            "case_weighted_pct": 32.78688524590164,
+            "reference_group_weighted_pct": 39.23395445134576,
+            "successes": 80
+          }
+        },
+        "reference_receptor_groups": 23,
+        "seed": 6206,
+        "subset": "novel_receptors"
+      }
+    }
+  ],
+  "delta_sha256": "204ececd978c3b0e40ee71c6142613ec776ddf96850ac06f5dd305df883a7271",
+  "environment": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "posebusters": "0.4.4",
+    "pymol": "3.0.0",
+    "rdkit": "2024.09.1"
+  },
+  "matched": {
+    "cross": 638,
+    "self": 221
+  },
+  "measured": {
+    "cross": 638,
+    "self": 222
+  },
+  "public_table_sha256": "b64572d9963a9e9ebded91820430246a817ba883f8860ea5f513aa8f82c3c257",
+  "published_and_local_base_arms": 55,
+  "schema": 1,
+  "source_digests": {
+    "aligned_evaluation_plan": "0511758cda99410fe55df72f999e5ad606e99d3648cc906c7ac5584a6e9e6897",
+    "frozen_summary": "7163b032d6032e6350f0de119bdc5f1797ef68784bbeed74d97047ad92162a51",
+    "measurement": "2db8bbab7bfb9b204672b7f161ce2be88c4d9b0cbfcf00ab1f2c7c2062572a8c",
+    "measurement_plan": "e2aa496339142c9f268b9747cc56fe00d6b88afaddc3d7752d41eec41320a039",
+    "merged_table": "e6d2c9c69ec7774ced148ff9a5e5af94e06abf7722428056d81afbbdf3691c65",
+    "public_table_receipt": "f192b5ba2ef46be97a9e0d3c39607a2223a8e389bebcbe150d291d13dd47e14c",
+    "refinement_prediction_seal": "7b05c2fabf45e07fe3bc468e67b695fe0f02798bda63ec562b99d29b4a10e630"
+  },
+  "unmatched_local": {
+    "self-8UCC_WFQ": {
+      "choice_shift": {
+        "geometry": 1,
+        "joint": 1,
+        "status": "ok"
+      },
+      "history_shift": {
+        "geometry": 1,
+        "joint": 1,
+        "status": "ok"
+      }
+    }
+  },
+  "verification": {
+    "matched_delta_rows": 1718,
+    "measured_status_counts": {
+      "geometry_replays": 17,
+      "ok": 1684,
+      "shared_preparation_failed": 36
+    },
+    "paired_endpoint_results": 1320,
+    "sealed_measurement_packets": 860
+  }
+}

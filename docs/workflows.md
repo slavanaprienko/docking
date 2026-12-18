@@ -40,7 +40,17 @@ Open the result's `scores.tsv` for original input IDs and the corresponding pose
 
 ### Spend more CPU time on pose accuracy
 
-If the first pose matters most, [rank the whole pool](preparation.md#rank-a-pose-pool) with `--pose-ranker benchmarks/weights/pose-pool.fdpose`. It uses the thorough search and may keep a placement that would otherwise be discarded. Check alternatives in the pose file. This model ranks poses of the same ligand. It has no cross-molecule activity scale.
+For a known pocket, run the optional [pose refiner](command-reference.md#refine-a-shortlist). It searches with Fixed Dock, uses local chemistry to re-rank poses, then adjusts the position and orientation of the selected molecules. Build with `-DFIXED_DOCK_BUILD_POSE_REFINER=ON`. You need the source tree and Python dependencies for this workflow.
+
+```sh
+build/.venv/bin/python -m fixed_dock.refine \
+  --receptor benchmarks/structures/3PTB.cif --chain A --cocrystal-instance C \
+  --smiles 'NC(=N)c1ccccc1' --threads 4 --out-dir build/refined
+```
+
+Inspect `build/refined/poses/ligand-1-poses.sdf` in the receptor frame. The files in `baseline/` show the original ranked poses, and those in `before/` show the new selections before adjustment. Compare candidate IDs across the files. To check a different question, such as whether a compound will bind, use [held-out assay controls](#rank-an-unlabeled-library-with-measured-controls).
+
+For the original [full-pool ranker](preparation.md#rank-a-pose-pool), pass `--pose-ranker benchmarks/weights/pose-pool.fdpose` to `python -m fixed_dock` or the native binary. It runs the thorough search and may keep a placement that would otherwise be discarded. Neither method estimates activity across different molecules.
 
 For a separate energy-based comparison, try the fitted thorough search. It samples more ligand shapes and refines up to 1,152 placements per ligand.
 

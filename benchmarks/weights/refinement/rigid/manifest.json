@@ -1,0 +1,31 @@
+{
+  "feature_sha256": "d9e727c7a4df1f9bc0a24bf0ded6f4a1ae35747e80a702a9f32c07dc2c1eb5d8",
+  "folds": [
+    {
+      "file": "fold-0.bin",
+      "sha256": "3deb4976e086bd1fd61660af275842bb30e194695a316c09e9b8787b2639aa8f",
+      "source_sha256": "94fd3220b320a82b2e1ff898474d884f08a8b7e4a0aa75f1fcb3ddeffc2fb3be"
+    },
+    {
+      "file": "fold-1.bin",
+      "sha256": "5b087b43fb4debb3c5a5cbd926b195f1f79f0c38550661c6c6ca98f5de8ffecd",
+      "source_sha256": "e99344133ac32566d477241be8b8d8ea7c62e1a39bfb2423d0383ab3b21a254e"
+    },
+    {
+      "file": "fold-2.bin",
+      "sha256": "8d9fc32edaac1615d01587da5d749b5fba76cee5abf243dec0f9ebdea246eedc",
+      "source_sha256": "b4573e5931e30a9db8900026c21236eafab0c6e570c67b642fc4628ba48da12c"
+    },
+    {
+      "file": "fold-3.bin",
+      "sha256": "234ae5fb16c93fedd4626b075955d6a86cc37c7367774c2f693e334c8bb1377f",
+      "source_sha256": "9b73576bac58fc6010f832f3818e260ab6712a2ae1a34469dc13cfb026773b76"
+    },
+    {
+      "file": "fold-4.bin",
+      "sha256": "7d256812690df596a9d3fde242b29f95b3c0c9f9b6033290ba7535a03b224c03",
+      "source_sha256": "164bee89d823a38a474ca1bb729feec1000c87b7e287a532ad4a13dc8a96b89c"
+    }
+  ],
+  "format": "fixed-dock-rigid-full-v1"
+}

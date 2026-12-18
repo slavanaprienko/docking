@@ -1,0 +1,537 @@
+{
+  "schema": 1,
+  "geometry_cutoff_A_exclusive": 2.0,
+  "subsets": {
+    "all": {
+      "cases": 638,
+      "available_pools": 624,
+      "geometry_hits": 526,
+      "geometry_rescans": 171,
+      "pool_candidates": 702576,
+      "near_native_candidates": 18674,
+      "checked_near_native": 2523,
+      "fresh_physical_checks": 123,
+      "audit_failures": 0,
+      "unavailable_checks": 0,
+      "uff120_unavailable": 4,
+      "controls": {
+        "default": {
+          "statuses": {
+            "ok": 624,
+            "preparation_failed": 14
+          },
+          "hits": {
+            "geom_first": 118,
+            "geom_top9": 284,
+            "joint26_first": 116,
+            "joint26_top9": 282,
+            "joint120_first": 116,
+            "joint120_top9": 282
+          }
+        },
+        "thorough_fitted": {
+          "statuses": {
+            "ok": 624,
+            "preparation_failed": 14
+          },
+          "hits": {
+            "geom_first": 149,
+            "geom_top9": 303,
+            "joint26_first": 149,
+            "joint26_top9": 303,
+            "joint120_first": 149,
+            "joint120_top9": 303
+          }
+        },
+        "vina": {
+          "statuses": {
+            "ok": 612,
+            "preparation_failed": 26
+          },
+          "hits": {
+            "geom_first": 162,
+            "geom_top9": 268,
+            "joint26_first": 159,
+            "joint26_top9": 263,
+            "joint120_first": 159,
+            "joint120_top9": 263
+          }
+        },
+        "raw_native": {
+          "statuses": {
+            "ok": 624,
+            "shared_preparation_failed": 14
+          },
+          "hits": {
+            "geom_first": 103,
+            "geom_top9": 260,
+            "joint26_first": 102,
+            "joint26_top9": 258,
+            "joint120_first": 102,
+            "joint120_top9": 258
+          }
+        },
+        "pool_ranker": {
+          "statuses": {
+            "ok": 624,
+            "shared_preparation_failed": 14
+          },
+          "hits": {
+            "geom_first": 227,
+            "geom_top9": 406,
+            "joint26_first": 227,
+            "joint26_top9": 405,
+            "joint120_first": 227,
+            "joint120_top9": 405
+          }
+        },
+        "with_history": {
+          "statuses": {
+            "ok": 624,
+            "shared_preparation_failed": 14
+          },
+          "hits": {
+            "geom_first": 272,
+            "geom_top9": 435,
+            "joint26_first": 270,
+            "joint26_top9": 431,
+            "joint120_first": 270,
+            "joint120_top9": 431
+          }
+        }
+      },
+      "endpoints": {
+        "joint26": {
+          "statuses": {
+            "hit": 514,
+            "miss": 110,
+            "unavailable_pool": 14,
+            "indeterminate_audit_failure": 0
+          },
+          "fraction_of_intended": 0.8056426332288401,
+          "fraction_of_available_pools": 0.8237179487179487,
+          "witness_sources": {
+            "choice": 8,
+            "fresh": 61,
+            "pool_ranker": 405,
+            "raw_native": 15,
+            "with_history": 25
+          },
+          "additional_vs_ranker_top9": 109
+        },
+        "joint120": {
+          "statuses": {
+            "hit": 514,
+            "miss": 110,
+            "unavailable_pool": 14,
+            "indeterminate_audit_failure": 0
+          },
+          "fraction_of_intended": 0.8056426332288401,
+          "fraction_of_available_pools": 0.8237179487179487,
+          "witness_sources": {
+            "choice": 8,
+            "fresh": 61,
+            "pool_ranker": 405,
+            "raw_native": 15,
+            "with_history": 25
+          },
+          "additional_vs_ranker_top9": 109
+        }
+      }
+    },
+    "matched": {
+      "cases": 612,
+      "available_pools": 612,
+      "geometry_hits": 514,
+      "geometry_rescans": 170,
+      "pool_candidates": 689484,
+      "near_native_candidates": 18192,
+      "checked_near_native": 2442,
+      "fresh_physical_checks": 111,
+      "audit_failures": 0,
+      "unavailable_checks": 0,
+      "uff120_unavailable": 4,
+      "controls": {
+        "default": {
+          "statuses": {
+            "ok": 612
+          },
+          "hits": {
+            "geom_first": 116,
+            "geom_top9": 276,
+            "joint26_first": 114,
+            "joint26_top9": 274,
+            "joint120_first": 114,
+            "joint120_top9": 274
+          }
+        },
+        "thorough_fitted": {
+          "statuses": {
+            "ok": 612
+          },
+          "hits": {
+            "geom_first": 145,
+            "geom_top9": 295,
+            "joint26_first": 145,
+            "joint26_top9": 295,
+            "joint120_first": 145,
+            "joint120_top9": 295
+          }
+        },
+        "vina": {
+          "statuses": {
+            "ok": 612
+          },
+          "hits": {
+            "geom_first": 162,
+            "geom_top9": 268,
+            "joint26_first": 159,
+            "joint26_top9": 263,
+            "joint120_first": 159,
+            "joint120_top9": 263
+          }
+        },
+        "raw_native": {
+          "statuses": {
+            "ok": 612
+          },
+          "hits": {
+            "geom_first": 98,
+            "geom_top9": 249,
+            "joint26_first": 98,
+            "joint26_top9": 248,
+            "joint120_first": 98,
+            "joint120_top9": 248
+          }
+        },
+        "pool_ranker": {
+          "statuses": {
+            "ok": 612
+          },
+          "hits": {
+            "geom_first": 222,
+            "geom_top9": 394,
+            "joint26_first": 222,
+            "joint26_top9": 394,
+            "joint120_first": 222,
+            "joint120_top9": 394
+          }
+        },
+        "with_history": {
+          "statuses": {
+            "ok": 612
+          },
+          "hits": {
+            "geom_first": 264,
+            "geom_top9": 423,
+            "joint26_first": 262,
+            "joint26_top9": 421,
+            "joint120_first": 262,
+            "joint120_top9": 421
+          }
+        }
+      },
+      "endpoints": {
+        "joint26": {
+          "statuses": {
+            "hit": 503,
+            "miss": 109,
+            "unavailable_pool": 0,
+            "indeterminate_audit_failure": 0
+          },
+          "fraction_of_intended": 0.8218954248366013,
+          "fraction_of_available_pools": 0.8218954248366013,
+          "witness_sources": {
+            "choice": 8,
+            "fresh": 61,
+            "pool_ranker": 394,
+            "raw_native": 15,
+            "with_history": 25
+          },
+          "additional_vs_ranker_top9": 109
+        },
+        "joint120": {
+          "statuses": {
+            "hit": 503,
+            "miss": 109,
+            "unavailable_pool": 0,
+            "indeterminate_audit_failure": 0
+          },
+          "fraction_of_intended": 0.8218954248366013,
+          "fraction_of_available_pools": 0.8218954248366013,
+          "witness_sources": {
+            "choice": 8,
+            "fresh": 61,
+            "pool_ranker": 394,
+            "raw_native": 15,
+            "with_history": 25
+          },
+          "additional_vs_ranker_top9": 109
+        }
+      }
+    },
+    "no_pb115": {
+      "cases": 244,
+      "available_pools": 244,
+      "geometry_hits": 209,
+      "geometry_rescans": 64,
+      "pool_candidates": 277033,
+      "near_native_candidates": 8288,
+      "checked_near_native": 1103,
+      "fresh_physical_checks": 72,
+      "audit_failures": 0,
+      "unavailable_checks": 0,
+      "uff120_unavailable": 4,
+      "controls": {
+        "default": {
+          "statuses": {
+            "ok": 244
+          },
+          "hits": {
+            "geom_first": 54,
+            "geom_top9": 128,
+            "joint26_first": 53,
+            "joint26_top9": 127,
+            "joint120_first": 53,
+            "joint120_top9": 127
+          }
+        },
+        "thorough_fitted": {
+          "statuses": {
+            "ok": 244
+          },
+          "hits": {
+            "geom_first": 73,
+            "geom_top9": 133,
+            "joint26_first": 73,
+            "joint26_top9": 133,
+            "joint120_first": 73,
+            "joint120_top9": 133
+          }
+        },
+        "vina": {
+          "statuses": {
+            "ok": 236,
+            "preparation_failed": 8
+          },
+          "hits": {
+            "geom_first": 88,
+            "geom_top9": 120,
+            "joint26_first": 88,
+            "joint26_top9": 119,
+            "joint120_first": 88,
+            "joint120_top9": 119
+          }
+        },
+        "raw_native": {
+          "statuses": {
+            "ok": 244
+          },
+          "hits": {
+            "geom_first": 48,
+            "geom_top9": 120,
+            "joint26_first": 48,
+            "joint26_top9": 120,
+            "joint120_first": 48,
+            "joint120_top9": 120
+          }
+        },
+        "pool_ranker": {
+          "statuses": {
+            "ok": 244
+          },
+          "hits": {
+            "geom_first": 92,
+            "geom_top9": 171,
+            "joint26_first": 92,
+            "joint26_top9": 170,
+            "joint120_first": 92,
+            "joint120_top9": 170
+          }
+        },
+        "with_history": {
+          "statuses": {
+            "ok": 244
+          },
+          "hits": {
+            "geom_first": 106,
+            "geom_top9": 176,
+            "joint26_first": 106,
+            "joint26_top9": 175,
+            "joint120_first": 106,
+            "joint120_top9": 175
+          }
+        }
+      },
+      "endpoints": {
+        "joint26": {
+          "statuses": {
+            "hit": 200,
+            "miss": 44,
+            "unavailable_pool": 0,
+            "indeterminate_audit_failure": 0
+          },
+          "fraction_of_intended": 0.819672131147541,
+          "fraction_of_available_pools": 0.819672131147541,
+          "witness_sources": {
+            "choice": 1,
+            "fresh": 20,
+            "pool_ranker": 170,
+            "raw_native": 4,
+            "with_history": 5
+          },
+          "additional_vs_ranker_top9": 30
+        },
+        "joint120": {
+          "statuses": {
+            "hit": 200,
+            "miss": 44,
+            "unavailable_pool": 0,
+            "indeterminate_audit_failure": 0
+          },
+          "fraction_of_intended": 0.819672131147541,
+          "fraction_of_available_pools": 0.819672131147541,
+          "witness_sources": {
+            "choice": 1,
+            "fresh": 20,
+            "pool_ranker": 170,
+            "raw_native": 4,
+            "with_history": 5
+          },
+          "additional_vs_ranker_top9": 30
+        }
+      }
+    },
+    "matched_no_pb115": {
+      "cases": 236,
+      "available_pools": 236,
+      "geometry_hits": 201,
+      "geometry_rescans": 63,
+      "pool_candidates": 268046,
+      "near_native_candidates": 7880,
+      "checked_near_native": 1038,
+      "fresh_physical_checks": 60,
+      "audit_failures": 0,
+      "unavailable_checks": 0,
+      "uff120_unavailable": 4,
+      "controls": {
+        "default": {
+          "statuses": {
+            "ok": 236
+          },
+          "hits": {
+            "geom_first": 53,
+            "geom_top9": 122,
+            "joint26_first": 52,
+            "joint26_top9": 121,
+            "joint120_first": 52,
+            "joint120_top9": 121
+          }
+        },
+        "thorough_fitted": {
+          "statuses": {
+            "ok": 236
+          },
+          "hits": {
+            "geom_first": 69,
+            "geom_top9": 127,
+            "joint26_first": 69,
+            "joint26_top9": 127,
+            "joint120_first": 69,
+            "joint120_top9": 127
+          }
+        },
+        "vina": {
+          "statuses": {
+            "ok": 236
+          },
+          "hits": {
+            "geom_first": 88,
+            "geom_top9": 120,
+            "joint26_first": 88,
+            "joint26_top9": 119,
+            "joint120_first": 88,
+            "joint120_top9": 119
+          }
+        },
+        "raw_native": {
+          "statuses": {
+            "ok": 236
+          },
+          "hits": {
+            "geom_first": 44,
+            "geom_top9": 113,
+            "joint26_first": 44,
+            "joint26_top9": 113,
+            "joint120_first": 44,
+            "joint120_top9": 113
+          }
+        },
+        "pool_ranker": {
+          "statuses": {
+            "ok": 236
+          },
+          "hits": {
+            "geom_first": 87,
+            "geom_top9": 163,
+            "joint26_first": 87,
+            "joint26_top9": 163,
+            "joint120_first": 87,
+            "joint120_top9": 163
+          }
+        },
+        "with_history": {
+          "statuses": {
+            "ok": 236
+          },
+          "hits": {
+            "geom_first": 101,
+            "geom_top9": 168,
+            "joint26_first": 101,
+            "joint26_top9": 168,
+            "joint120_first": 101,
+            "joint120_top9": 168
+          }
+        }
+      },
+      "endpoints": {
+        "joint26": {
+          "statuses": {
+            "hit": 193,
+            "miss": 43,
+            "unavailable_pool": 0,
+            "indeterminate_audit_failure": 0
+          },
+          "fraction_of_intended": 0.8177966101694916,
+          "fraction_of_available_pools": 0.8177966101694916,
+          "witness_sources": {
+            "choice": 1,
+            "fresh": 20,
+            "pool_ranker": 163,
+            "raw_native": 4,
+            "with_history": 5
+          },
+          "additional_vs_ranker_top9": 30
+        },
+        "joint120": {
+          "statuses": {
+            "hit": 193,
+            "miss": 43,
+            "unavailable_pool": 0,
+            "indeterminate_audit_failure": 0
+          },
+          "fraction_of_intended": 0.8177966101694916,
+          "fraction_of_available_pools": 0.8177966101694916,
+          "witness_sources": {
+            "choice": 1,
+            "fresh": 20,
+            "pool_ranker": 163,
+            "raw_native": 4,
+            "with_history": 5
+          },
+          "additional_vs_ranker_top9": 30
+        }
+      }
+    }
+  }
+}

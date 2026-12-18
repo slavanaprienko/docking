@@ -193,16 +193,24 @@ def _run(command, timeout):
     return result.stdout
 
 
-def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=None, training=False, timeout=120):
-    """Run the single-thread native thorough exporter on prepared mmCIF and CCD inputs.
+def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=None, training=False, timeout=120, threads=1):
+    """Run the native thorough exporter on prepared mmCIF and CCD inputs.
 
     Center and independent box widths are in angstroms. Ranker is an FDPOSE1
     file. Training requests the inference-compatible feature matrix without
-    applying a learned ranker.
+    applying a learned ranker. One worker by default.
     """
     if ranker is not None and training:
         raise ValueError("ranker and training are mutually exclusive")
     command, box, seed = _request(binary, receptor, ligand, center, size, chain, seed, timeout)
+    try:
+        workers = operator.index(threads)
+    except TypeError as error:
+        raise ValueError("threads must be an integer from 1 to 256") from error
+    if isinstance(threads, bool) or not 1 <= workers <= 256:
+        raise ValueError("threads must be an integer from 1 to 256")
+    if workers != 1:
+        command.extend(("--threads", str(workers)))
     mode = 0
     if ranker is not None:
         command.extend(("--pose-ranker", os.fspath(ranker)))

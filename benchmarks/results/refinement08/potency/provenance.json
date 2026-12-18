@@ -1,0 +1,31 @@
+{
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 7120,
+    "unit": "whole_target",
+    "weights": "counts of ordered draws by target multiplicity"
+  },
+  "files": {
+    "paired-complete.csv": "b98e79ff6261a40f7a964a63c568ad9cd17b28f1afabac7796b0a0712070ade2",
+    "pocket-metrics.csv": "7d877d332a615f5ac2fc1ebebef4c30e2708c43bb8b45be26e7aa2d82d27ca2e",
+    "summary.json": "566575ff80265ce3e662ac4ded3398b10609d7dde140620b2ec5a0e002de8eaa",
+    "target-bootstrap.csv": "005b959071ef754f5911507aaf9a0e9539d4e1147f1655958277ac9503052261"
+  },
+  "pockets": {
+    "CBP_HUMAN_1079_1197_0": "CBP",
+    "CTDS1_HUMAN_76_258_0": "CTDS1",
+    "MCL1_HUMAN_171_326_0": "MCL1",
+    "T23O_HUMAN_18_388_0": "T23O",
+    "TYDP1_HUMAN_145_608_0": "TYDP1"
+  },
+  "schema": 1,
+  "scope": "five_human_pockets_retrospective_potency",
+  "sources": {
+    "aggregate_result_sha256": "c40e9e5fb7f000e19543d89bdc4914a07fdc0f39d89f6f2954fe5139cc8dfce8",
+    "endpoint_implementation_sha256": "9f6c4c98f61ad69098436e841530c450ff7000ba1334a67a535d9c58339649ae",
+    "post_prediction_seal_sha256": "eb4d1318a919d291569a839a471b8499d8732a2dbeebdd5a88161b678babf45e",
+    "registration_sha256": "4fc1705097a4d2ce28f57400c947ca69c37445af3612597013085ad0fcc921af",
+    "sealed_predictions_sha256": "348551710e261d47c2eb1a8b75dfd9b907b3dac69de0c6d383989f3fe3e797fe",
+    "sealed_scoring_protocol_sha256": "9fdda14eaca4ede9ca53e7e990676a7d959561ec7400cbcfc076549ea470fdda"
+  }
+}

@@ -1,9 +1,12 @@
 """Small structure, topology, and output-contract tests for the optional CLI."""
 
 from io import StringIO
+from contextlib import redirect_stderr
 import json
 from pathlib import Path
+import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -117,6 +120,61 @@ class SelectionTest(unittest.TestCase):
 
 
 class HydrogenAndCliTest(unittest.TestCase):
+    def test_frame_options_before_output_creation(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "fixture.pdb"
+            _pdb(path)
+            out = Path(temp) / "out"
+            base = ["--receptor", str(path), "--chain", "A", "--center", "0", "0", "0", "--out-dir", str(out)]
+            for extra in (["--frames-ps", "0", "0"], ["--frames-ps", "-4"], ["--frames-ps", "2", "1"],
+                          ["--frames-ps", "1", "1"], ["--frames-ps", "1", "--no-minimization"],
+                          ["--md-platform", "CPU"], ["--frames-ps", "1", "--md-platform", "unknown"]):
+                with self.subTest(extra=extra), redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+                    prepare.main([*base, *extra])
+                self.assertFalse(out.exists())
+
+    def test_frame_request_and_failure_preserve_accepted_minimum(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / "fixture.pdb"
+            _pdb(path)
+            seen = []
+
+            def accepted(selection, output, report, repair_only):
+                self.assertFalse(repair_only)
+                (output / "minimized.cif").write_text("minimum")
+                report["outputs"]["minimized"] = "minimized.cif"
+                report["minimization_status"] = "accepted"
+                return "topology", "minimum", "environment", "histidines"
+
+            def sample(selection, topology, minimum, environment, histidines, output, report, times, platform):
+                self.assertEqual((topology, minimum, environment, histidines),
+                                 ("topology", "minimum", "environment", "histidines"))
+                seen.append((times, platform))
+                report["sampling"] = {"status": "running"}
+                if platform == "OpenCL":
+                    raise relax.PreparationError("test rejected snapshot")
+                report["sampling"]["status"] = "accepted"
+
+            with patch.dict(sys.modules, {"snapshots": SimpleNamespace(sample_frames=sample)}), patch.object(
+                relax, "prepare", accepted
+            ):
+                for name, extra, code in (("default", [], 0), ("cpu", ["--frames-ps", "0", "2", "6"], 0),
+                                          ("gpu", ["--frames-ps", "5", "--md-platform", "OpenCL"], 1)):
+                    out = root / name
+                    args = ["--receptor", str(path), "--chain", "A", "--center", "0", "0", "0",
+                            "--out-dir", str(out), *extra]
+                    with redirect_stderr(StringIO()):
+                        self.assertEqual(prepare.main(args), code)
+                    report = json.loads((out / "quality.json").read_text())
+                    self.assertEqual(report["output_sha256"]["minimized"], prepare._digest(out / "minimized.cif"))
+                    self.assertEqual(report["minimization_status"], "accepted")
+                    if extra:
+                        self.assertEqual(report["sampling"]["status"], "failed" if code else "accepted")
+                    else:
+                        self.assertNotIn("sampling", report)
+            self.assertEqual(seen, [([0, 2, 6], "CPU"), ([5], "OpenCL")])
+
     def test_reseed_preserves_heavy_atoms(self):
         original = np.array([[0., 0., 0.], [.96, 0., 0.], [1.0, 0., 0.]])
         environment = {1: (0, "O", np.array([2]))}

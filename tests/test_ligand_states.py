@@ -54,6 +54,67 @@ class StateTests(TestCase):
             self.assertEqual(Chem.MolToSmiles(state), "CC[NH3+]")
             np.testing.assert_equal(parent.GetConformer().GetPositions(), state.GetConformer().GetPositions())
 
+    def test_partial_map_propagates_along_chain(self):
+        parent = embedded("CCCCN")
+        proposal = Chem.MolFromSmiles("[NH3+]CCC[CH3:1]")
+        labels, recovered = states.complete_labels(parent, proposal)
+        self.assertEqual(labels, [5, 4, 3, 2, 1])
+        self.assertEqual(recovered, (2, 3, 4, 5))
+        state = states.matched(parent, proposal, "dimorphite")
+        self.assertEqual(Chem.MolToSmiles(state), "CCCC[NH3+]")
+        np.testing.assert_equal(parent.GetConformer().GetPositions(), state.GetConformer().GetPositions())
+
+    def test_residual_symmetry_and_invalid_anchors_are_rejected(self):
+        parent = embedded("CC(C)N")
+        for smiles in ("C[CH:2](C)[NH3+:4]", "C[CH:2]([CH3:6])[NH3+:4]",
+                       "C[CH:2]([CH3:2])[NH3+:4]", "C[CH:2]([CH3:4])[NH3+:1]"):
+            with self.subTest(smiles=smiles), self.assertRaises(ValueError):
+                states.matched(parent, Chem.MolFromSmiles(smiles), "dimorphite")
+
+    def test_neutral_ring_proposal_keeps_the_bundled_ligand_geometry(self):
+        # A real Dimorphite-DL 2.1.0 proposal lost the labels on three ring atoms.
+        parent = states.heavy(states.read_ccd(ROOT / "benchmarks/components/JQ1.cif")[0])
+        proposal = Chem.MolFromSmiles(
+            "n1c2n([c:22]([CH3:1])[n:15]1)-[c:28]1[s:18][c:24]([CH3:2])[c:25]([CH3:3])[c:27]1"
+            "[C:20]([c:23]1[cH:11][cH:9][c:21]([Cl:8])[cH:10][cH:12]1)=[N:14][C@H:29]2"
+            "[CH2:13][C:19](=[O:7])[O:17][C:31]([CH3:4])([CH3:5])[CH3:6]"
+        )
+        state = states.matched(parent, proposal, "dimorphite")
+        self.assertEqual(json.loads(state.GetProp("_fixed_dock_recovered")), [16, 26, 30])
+        self.assertEqual(Chem.GetFormalCharge(state), 0)
+        self.assertEqual(Chem.GetFormalCharge(parent), 1)
+        self.assertEqual(states.skeleton(state), states.skeleton(parent))
+        np.testing.assert_equal(parent.GetConformer().GetPositions(), state.GetConformer().GetPositions())
+        self.assertEqual(Chem.MolToSmiles(state), "Cc1sc2c(c1C)C(c1ccc(Cl)cc1)=N[C@@H](CC(=O)OC(C)(C)C)c1nnc(C)n1-2")
+
+    def test_representation_check_reports_charge_and_hydrogen_changes(self):
+        parent = embedded("CCN")
+        raw = []
+        result, _, _ = states.enumerate_parent(parent, 1, self.work, 7., 8, {"dimorphite": proposals},
+                                                raw_dimorphite=raw)
+        self.assertIsNone(states.representation_check(parent, result, raw, proposals, 7., 8))
+        difference = states.representation_check(parent, result, raw, lambda *a, **kw: ["CCN"], 7., 8)
+        self.assertEqual(difference["provider"], "charge_or_hydrogen_set")
+        self.assertEqual(difference["conversion"], "equal")
+        self.assertEqual(difference["labelled_only_smiles"], ["CC[NH3+]"])
+        difference = states.representation_check(parent, result[:1], raw, proposals, 7., 8)
+        self.assertEqual(difference["provider"], "equal")
+        self.assertEqual(difference["conversion"], "charge_or_hydrogen_set")
+        self.assertEqual(difference["unsaved_smiles"], ["CC[NH3+]"])
+        for broken in ([], ["bad!"]):
+            with self.subTest(broken=broken), self.assertRaises(ValueError):
+                states.representation_check(parent, result, raw, lambda *a, **kw: broken, 7., 8)
+        with self.assertRaises(ValueError):
+            states.representation_check(parent, result, [], proposals, 7., 8)
+
+    def test_difference_type_separates_stereo_and_graph_changes(self):
+        self.assertEqual(states.difference_type({"CCO"}, {"CCO"}), "equal")
+        self.assertEqual(states.difference_type({"C[C@H](N)O"}, {"C[C@@H](N)O"}), "stereo_only")
+        self.assertEqual(states.difference_type({"CCO"}, {"COC"}), "other_graph_difference")
+        self.assertEqual(states.difference_type({"CCO"}, {"CC=O"}), "charge_or_hydrogen_set")
+        with self.assertRaises(ValueError):
+            states.difference_type({"CCO"}, {"invalid!"})
+
     def test_reject_ambiguity_or_changed_skeleton(self):
         parent = embedded("CCN")
         for text in ("CC[NH3+]", "[CH3:1][CH2:1][NH3+:3]", "[CH3:1][NH2+:3][CH3:2]",

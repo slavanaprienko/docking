@@ -409,3 +409,4 @@ def prepare(selection, output, report, no_minimization):
         write_cif(stream, selection, minimized, histidines)
     report["outputs"]["minimized"] = "minimized.cif"
     report["minimization_status"] = "accepted"
+    return topology, minimized, environment, histidines

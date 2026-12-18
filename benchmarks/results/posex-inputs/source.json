@@ -1,0 +1,79 @@
+{
+  "inputs_sha256": {
+    "base": "b64572d9963a9e9ebded91820430246a817ba883f8860ea5f513aa8f82c3c257",
+    "benchmark": "22d425fc8cb321fd522222eb01e64412a7e43fbf972a47b6e99363a680dc2a3e",
+    "groups": "03d6fe501aa41e5dacafd269a7c520191787ea704c86855cf26877494efd8eae",
+    "sifts": "b1516c882daf7e2e1e36531e69855af3c8df7f43c62636993251c58f7690f464",
+    "train": "b943f37a45c68dabdc31a5beba86997b1820446346a618a7ab1132662423562a",
+    "val": "fd91886b9c0e41410155e9a6424e744b177d173f4250eeb028cf4930f28fc634"
+  },
+  "inventory": {
+    "all": {
+      "entries": 972,
+      "first": "2022-01-05",
+      "last": "2025-01-01",
+      "overlap": {
+        "train": 0,
+        "val": 0
+      },
+      "rows": 2030
+    },
+    "all_eligible": {
+      "entries": 332,
+      "first": "2022-01-05",
+      "last": "2024-12-25",
+      "overlap": {
+        "train": 0,
+        "val": 0
+      },
+      "rows": 860
+    },
+    "cross": {
+      "entries": 371,
+      "first": "2022-01-12",
+      "last": "2024-12-25",
+      "overlap": {
+        "train": 0,
+        "val": 0
+      },
+      "rows": 1312
+    },
+    "cross_eligible": {
+      "entries": 167,
+      "first": "2022-01-12",
+      "last": "2024-12-25",
+      "overlap": {
+        "train": 0,
+        "val": 0
+      },
+      "rows": 638
+    },
+    "self": {
+      "entries": 718,
+      "first": "2022-01-05",
+      "last": "2025-01-01",
+      "overlap": {
+        "train": 0,
+        "val": 0
+      },
+      "rows": 718
+    },
+    "self_eligible": {
+      "entries": 222,
+      "first": "2022-01-05",
+      "last": "2024-12-25",
+      "overlap": {
+        "train": 0,
+        "val": 0
+      },
+      "rows": 222
+    }
+  },
+  "revision": "2f0422f6ddcfdfefc3fa61ef12a1d6406a589bce",
+  "sifts": "# 2026/12/13 - 17:01 | PDB: 50.26 | UniProt: 2026.04",
+  "split_sizes": {
+    "train": 16379,
+    "val": 968
+  },
+  "training_ids_with_any_mapping": 16107
+}

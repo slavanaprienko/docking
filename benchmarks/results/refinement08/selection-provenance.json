@@ -1,0 +1,12 @@
+{
+  "archive": "684210d37521a813ccc32dc6e4684b308bc845b37b2954df1933ec9daabb22a9",
+  "audit": "2d752efbb4111d1c1b0cd34b0a3258c69ecf5c438bf4aa739931a00ddc7ac0ec",
+  "files": {
+    "ceiling-cases.csv": "174e80989a2894eef94f13d0ccbf85eb135fb19f04def0c9597d0d2d201673e1",
+    "refinement.csv.gz": "4b0db8647dd44ccc19b420119c2942836c17117e25aec703fd47d7b5ded145ba",
+    "selection.csv": "f64fece9525a30057e88b2dad7b45e5ad7f26a8259da44bc8a24a87f8e64f801"
+  },
+  "protocol": "b0c824e9c243c064366c6aaca0d909dfc7f4708dd2aa3711cdda1a7acc25f144",
+  "report": "82a2e1ac87120921aeb10d44c061b5f6854ca0cde6c3498dc34d3341e357f3d6",
+  "seal": "b5db9aca653d28a479dc81769a36d0f65a7929c911b390e92326a678c7490e09"
+}

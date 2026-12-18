@@ -1,0 +1,1708 @@
+{
+  "comparisons": [
+    {
+      "name": "cross/all/all_intended/choice_shift/pool_ranker",
+      "panel": "cross",
+      "result": {
+        "candidate": "choice_shift",
+        "cases": 638,
+        "dependency_clusters": 42,
+        "draws": 10000,
+        "endpoints": {
+          "geom_first": {
+            "candidate_successes": 280,
+            "case_weighted": {
+              "candidate_pct": 43.8871473354232,
+              "ci95_pp": [
+                5.152610326638928,
+                11.211340206185566
+              ],
+              "delta_pp": 8.307210031347962,
+              "reference_pct": 35.57993730407524
+            },
+            "gains": 63,
+            "losses": 10,
+            "reference_group_gains": 18,
+            "reference_group_losses": 4,
+            "reference_group_weighted": {
+              "candidate_pct": 44.25649070997909,
+              "ci95_pp": [
+                2.915882244370616,
+                10.888112273528938
+              ],
+              "delta_pp": 6.692198843361633,
+              "reference_pct": 37.564291866617445
+            },
+            "reference_successes": 227
+          },
+          "geom_top9": {
+            "candidate_successes": 426,
+            "case_weighted": {
+              "candidate_pct": 66.77115987460814,
+              "ci95_pp": [
+                1.1362831573525627,
+                5.06333223738287
+              ],
+              "delta_pp": 3.134796238244514,
+              "reference_pct": 63.63636363636363
+            },
+            "gains": 28,
+            "losses": 8,
+            "reference_group_gains": 12,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "candidate_pct": 69.51365817644887,
+              "ci95_pp": [
+                0.8567391603105889,
+                3.962737194360949
+              ],
+              "delta_pp": 2.3440383905500184,
+              "reference_pct": 67.16961978589885
+            },
+            "reference_successes": 406
+          },
+          "joint120_first": {
+            "candidate_successes": 278,
+            "case_weighted": {
+              "candidate_pct": 43.573667711598745,
+              "ci95_pp": [
+                4.9079754601226995,
+                10.862122179650916
+              ],
+              "delta_pp": 7.993730407523511,
+              "reference_pct": 35.57993730407524
+            },
+            "gains": 63,
+            "losses": 12,
+            "reference_group_gains": 18,
+            "reference_group_losses": 4,
+            "reference_group_weighted": {
+              "candidate_pct": 44.17343423157378,
+              "ci95_pp": [
+                2.8378606072058457,
+                10.798363095238097
+              ],
+              "delta_pp": 6.609142364956318,
+              "reference_pct": 37.564291866617445
+            },
+            "reference_successes": 227
+          },
+          "joint120_top9": {
+            "candidate_successes": 425,
+            "case_weighted": {
+              "candidate_pct": 66.61442006269593,
+              "ci95_pp": [
+                1.1362831573525627,
+                5.06333223738287
+              ],
+              "delta_pp": 3.134796238244514,
+              "reference_pct": 63.47962382445141
+            },
+            "gains": 28,
+            "losses": 8,
+            "reference_group_gains": 12,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "candidate_pct": 68.35086747877445,
+              "ci95_pp": [
+                0.8567391603105889,
+                3.962737194360949
+              ],
+              "delta_pp": 2.3440383905500184,
+              "reference_pct": 66.00682908822442
+            },
+            "reference_successes": 405
+          },
+          "joint26_first": {
+            "candidate_successes": 278,
+            "case_weighted": {
+              "candidate_pct": 43.573667711598745,
+              "ci95_pp": [
+                4.9079754601226995,
+                10.862122179650916
+              ],
+              "delta_pp": 7.993730407523511,
+              "reference_pct": 35.57993730407524
+            },
+            "gains": 63,
+            "losses": 12,
+            "reference_group_gains": 18,
+            "reference_group_losses": 4,
+            "reference_group_weighted": {
+              "candidate_pct": 44.17343423157378,
+              "ci95_pp": [
+                2.8378606072058457,
+                10.798363095238097
+              ],
+              "delta_pp": 6.609142364956318,
+              "reference_pct": 37.564291866617445
+            },
+            "reference_successes": 227
+          },
+          "joint26_top9": {
+            "candidate_successes": 425,
+            "case_weighted": {
+              "candidate_pct": 66.61442006269593,
+              "ci95_pp": [
+                1.1362831573525627,
+                5.06333223738287
+              ],
+              "delta_pp": 3.134796238244514,
+              "reference_pct": 63.47962382445141
+            },
+            "gains": 28,
+            "losses": 8,
+            "reference_group_gains": 12,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "candidate_pct": 68.35086747877445,
+              "ci95_pp": [
+                0.8567391603105889,
+                3.962737194360949
+              ],
+              "delta_pp": 2.3440383905500184,
+              "reference_pct": 66.00682908822442
+            },
+            "reference_successes": 405
+          },
+          "joint8_first": {
+            "candidate_successes": 276,
+            "case_weighted": {
+              "candidate_pct": 43.260188087774296,
+              "ci95_pp": [
+                4.529583853790021,
+                10.551588879650048
+              ],
+              "delta_pp": 7.6802507836990594,
+              "reference_pct": 35.57993730407524
+            },
+            "gains": 62,
+            "losses": 13,
+            "reference_group_gains": 17,
+            "reference_group_losses": 4,
+            "reference_group_weighted": {
+              "candidate_pct": 43.78583733234897,
+              "ci95_pp": [
+                2.4495937263794407,
+                10.405588624338622
+              ],
+              "delta_pp": 6.221545465731513,
+              "reference_pct": 37.564291866617445
+            },
+            "reference_successes": 227
+          },
+          "joint8_top9": {
+            "candidate_successes": 422,
+            "case_weighted": {
+              "candidate_pct": 66.14420062695925,
+              "ci95_pp": [
+                0.7692307692307693,
+                4.761904761904762
+              ],
+              "delta_pp": 2.8213166144200628,
+              "reference_pct": 63.322884012539184
+            },
+            "gains": 28,
+            "losses": 10,
+            "reference_group_gains": 11,
+            "reference_group_losses": 4,
+            "reference_group_weighted": {
+              "candidate_pct": 66.80047988187522,
+              "ci95_pp": [
+                0.4374302619215412,
+                3.593285279227968
+              ],
+              "delta_pp": 1.9564414913252126,
+              "reference_pct": 64.84403839055001
+            },
+            "reference_successes": 404
+          },
+          "valid_first": {
+            "candidate_successes": 620,
+            "case_weighted": {
+              "candidate_pct": 97.17868338557994,
+              "ci95_pp": [
+                -0.7331531996778498,
+                0.6607929515418502
+              ],
+              "delta_pp": -0.15673981191222572,
+              "reference_pct": 97.33542319749216
+            },
+            "gains": 3,
+            "losses": 4,
+            "reference_group_gains": 2,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "candidate_pct": 97.89590254706532,
+              "ci95_pp": [
+                -0.19852543290043276,
+                4.2220376522702106
+              ],
+              "delta_pp": 1.4258028792912514,
+              "reference_pct": 96.47009966777408
+            },
+            "reference_successes": 621
+          },
+          "valid_top9": {
+            "candidate_successes": 624,
+            "case_weighted": {
+              "candidate_pct": 97.80564263322884,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "reference_pct": 97.80564263322884
+            },
+            "gains": 0,
+            "losses": 0,
+            "reference_group_gains": 0,
+            "reference_group_losses": 0,
+            "reference_group_weighted": {
+              "candidate_pct": 98.06201550387597,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "reference_pct": 98.06201550387597
+            },
+            "reference_successes": 624
+          }
+        },
+        "population": "all_intended",
+        "reference": "pool_ranker",
+        "reference_receptor_groups": 43,
+        "seed": 6206,
+        "subset": "all"
+      }
+    },
+    {
+      "name": "cross/all/all_intended/history_shift/with_history",
+      "panel": "cross",
+      "result": {
+        "candidate": "history_shift",
+        "cases": 638,
+        "dependency_clusters": 42,
+        "draws": 10000,
+        "endpoints": {
+          "geom_first": {
+            "candidate_successes": 288,
+            "case_weighted": {
+              "candidate_pct": 45.141065830721004,
+              "ci95_pp": [
+                0.1976284584980237,
+                4.5000304136253035
+              ],
+              "delta_pp": 2.5078369905956115,
+              "reference_pct": 42.63322884012539
+            },
+            "gains": 20,
+            "losses": 4,
+            "reference_group_gains": 7,
+            "reference_group_losses": 4,
+            "reference_group_weighted": {
+              "candidate_pct": 46.20493417005044,
+              "ci95_pp": [
+                -3.225099822537711,
+                1.9104963323713315
+              ],
+              "delta_pp": -0.22948197366802026,
+              "reference_pct": 46.43441614371846
+            },
+            "reference_successes": 272
+          },
+          "geom_top9": {
+            "candidate_successes": 439,
+            "case_weighted": {
+              "candidate_pct": 68.80877742946709,
+              "ci95_pp": [
+                -0.30583384927112056,
+                1.5345595873013098
+              ],
+              "delta_pp": 0.6269592476489029,
+              "reference_pct": 68.18181818181819
+            },
+            "gains": 6,
+            "losses": 2,
+            "reference_group_gains": 5,
+            "reference_group_losses": 2,
+            "reference_group_weighted": {
+              "candidate_pct": 73.50344530577088,
+              "ci95_pp": [
+                -0.06764069264069263,
+                0.8468693370582904
+              ],
+              "delta_pp": 0.340531561461794,
+              "reference_pct": 73.1629137443091
+            },
+            "reference_successes": 435
+          },
+          "joint120_first": {
+            "candidate_successes": 282,
+            "case_weighted": {
+              "candidate_pct": 44.20062695924765,
+              "ci95_pp": [
+                -0.49677152317880785,
+                3.9261588584625526
+              ],
+              "delta_pp": 1.8808777429467085,
+              "reference_pct": 42.31974921630094
+            },
+            "gains": 20,
+            "losses": 8,
+            "reference_group_gains": 7,
+            "reference_group_losses": 5,
+            "reference_group_weighted": {
+              "candidate_pct": 45.91977359419219,
+              "ci95_pp": [
+                -3.4016395964070387,
+                1.6913322734543659
+              ],
+              "delta_pp": -0.431586071120955,
+              "reference_pct": 46.35135966531315
+            },
+            "reference_successes": 270
+          },
+          "joint120_top9": {
+            "candidate_successes": 436,
+            "case_weighted": {
+              "candidate_pct": 68.3385579937304,
+              "ci95_pp": [
+                -0.1724137931034483,
+                1.7509882524969638
+              ],
+              "delta_pp": 0.7836990595611285,
+              "reference_pct": 67.55485893416927
+            },
+            "gains": 7,
+            "losses": 2,
+            "reference_group_gains": 6,
+            "reference_group_losses": 2,
+            "reference_group_weighted": {
+              "candidate_pct": 72.25759812969116,
+              "ci95_pp": [
+                0.022675736961451247,
+                4.110048185941041
+              ],
+              "delta_pp": 1.5033222591362128,
+              "reference_pct": 70.75427587055493
+            },
+            "reference_successes": 431
+          },
+          "joint26_first": {
+            "candidate_successes": 282,
+            "case_weighted": {
+              "candidate_pct": 44.20062695924765,
+              "ci95_pp": [
+                -0.49677152317880785,
+                3.9261588584625526
+              ],
+              "delta_pp": 1.8808777429467085,
+              "reference_pct": 42.31974921630094
+            },
+            "gains": 20,
+            "losses": 8,
+            "reference_group_gains": 7,
+            "reference_group_losses": 5,
+            "reference_group_weighted": {
+              "candidate_pct": 45.91977359419219,
+              "ci95_pp": [
+                -3.4016395964070387,
+                1.6913322734543659
+              ],
+              "delta_pp": -0.431586071120955,
+              "reference_pct": 46.35135966531315
+            },
+            "reference_successes": 270
+          },
+          "joint26_top9": {
+            "candidate_successes": 436,
+            "case_weighted": {
+              "candidate_pct": 68.3385579937304,
+              "ci95_pp": [
+                -0.1724137931034483,
+                1.7509882524969638
+              ],
+              "delta_pp": 0.7836990595611285,
+              "reference_pct": 67.55485893416927
+            },
+            "gains": 7,
+            "losses": 2,
+            "reference_group_gains": 6,
+            "reference_group_losses": 2,
+            "reference_group_weighted": {
+              "candidate_pct": 72.25759812969116,
+              "ci95_pp": [
+                0.022675736961451247,
+                4.110048185941041
+              ],
+              "delta_pp": 1.5033222591362128,
+              "reference_pct": 70.75427587055493
+            },
+            "reference_successes": 431
+          },
+          "joint8_first": {
+            "candidate_successes": 281,
+            "case_weighted": {
+              "candidate_pct": 44.043887147335425,
+              "ci95_pp": [
+                -0.7299715150436176,
+                3.832132683944149
+              ],
+              "delta_pp": 1.7241379310344827,
+              "reference_pct": 42.31974921630094
+            },
+            "gains": 20,
+            "losses": 9,
+            "reference_group_gains": 7,
+            "reference_group_losses": 6,
+            "reference_group_weighted": {
+              "candidate_pct": 45.72597514457979,
+              "ci95_pp": [
+                -3.6228576951687415,
+                1.5366071428571428
+              ],
+              "delta_pp": -0.6253845207333582,
+              "reference_pct": 46.35135966531315
+            },
+            "reference_successes": 270
+          },
+          "joint8_top9": {
+            "candidate_successes": 433,
+            "case_weighted": {
+              "candidate_pct": 67.86833855799372,
+              "ci95_pp": [
+                -0.6493506493506493,
+                1.823735939475961
+              ],
+              "delta_pp": 0.6269592476489029,
+              "reference_pct": 67.24137931034483
+            },
+            "gains": 8,
+            "losses": 4,
+            "reference_group_gains": 7,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "candidate_pct": 70.70721053279193,
+              "ci95_pp": [
+                -0.4649234693877551,
+                5.935779094936071
+              ],
+              "delta_pp": 2.278516057585825,
+              "reference_pct": 68.4286944752061
+            },
+            "reference_successes": 429
+          },
+          "valid_first": {
+            "candidate_successes": 610,
+            "case_weighted": {
+              "candidate_pct": 95.61128526645768,
+              "ci95_pp": [
+                -0.8278374373422122,
+                0.5514959782255441
+              ],
+              "delta_pp": -0.15673981191222572,
+              "reference_pct": 95.7680250783699
+            },
+            "gains": 3,
+            "losses": 4,
+            "reference_group_gains": 2,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "candidate_pct": 94.47397563676633,
+              "ci95_pp": [
+                -0.3073822121441169,
+                0.167651039744063
+              ],
+              "delta_pp": -0.062138550510643535,
+              "reference_pct": 94.53611418727695
+            },
+            "reference_successes": 611
+          },
+          "valid_top9": {
+            "candidate_successes": 624,
+            "case_weighted": {
+              "candidate_pct": 97.80564263322884,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "reference_pct": 97.80564263322884
+            },
+            "gains": 0,
+            "losses": 0,
+            "reference_group_gains": 0,
+            "reference_group_losses": 0,
+            "reference_group_weighted": {
+              "candidate_pct": 98.06201550387597,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "reference_pct": 98.06201550387597
+            },
+            "reference_successes": 624
+          }
+        },
+        "population": "all_intended",
+        "reference": "with_history",
+        "reference_receptor_groups": 43,
+        "seed": 6206,
+        "subset": "all"
+      }
+    },
+    {
+      "name": "cross/frozen_primary_common_vina/all_intended/choice_shift/vina",
+      "panel": "cross",
+      "result": {
+        "candidate": "choice_shift",
+        "cases": 612,
+        "dependency_clusters": 40,
+        "draws": 10000,
+        "endpoints": {
+          "geom_first": {
+            "candidate_successes": 275,
+            "case_weighted": {
+              "candidate_pct": 44.93464052287582,
+              "ci95_pp": [
+                8.38706296070873,
+                29.03363792469028
+              ],
+              "delta_pp": 18.464052287581698,
+              "reference_pct": 26.470588235294116
+            },
+            "gains": 140,
+            "losses": 27,
+            "reference_group_gains": 23,
+            "reference_group_losses": 7,
+            "reference_group_weighted": {
+              "candidate_pct": 47.54000516195639,
+              "ci95_pp": [
+                0.8388298649563191,
+                25.14027152697122
+              ],
+              "delta_pp": 12.979739321202734,
+              "reference_pct": 34.56026584075365
+            },
+            "reference_successes": 162
+          },
+          "geom_top9": {
+            "candidate_successes": 414,
+            "case_weighted": {
+              "candidate_pct": 67.6470588235294,
+              "ci95_pp": [
+                13.753443602674903,
+                35.475234270414994
+              ],
+              "delta_pp": 23.856209150326798,
+              "reference_pct": 43.790849673202615
+            },
+            "gains": 168,
+            "losses": 22,
+            "reference_group_gains": 24,
+            "reference_group_losses": 7,
+            "reference_group_weighted": {
+              "candidate_pct": 69.40185830429732,
+              "ci95_pp": [
+                6.082994378306879,
+                27.671989166036784
+              ],
+              "delta_pp": 16.787004774809652,
+              "reference_pct": 52.61485352948768
+            },
+            "reference_successes": 268
+          },
+          "joint120_first": {
+            "candidate_successes": 273,
+            "case_weighted": {
+              "candidate_pct": 44.6078431372549,
+              "ci95_pp": [
+                8.604155101872983,
+                29.166886892177587
+              ],
+              "delta_pp": 18.627450980392158,
+              "reference_pct": 25.980392156862745
+            },
+            "gains": 140,
+            "losses": 26,
+            "reference_group_gains": 23,
+            "reference_group_losses": 6,
+            "reference_group_weighted": {
+              "candidate_pct": 47.452897148019105,
+              "ci95_pp": [
+                1.3879210220673641,
+                25.362830687830673
+              ],
+              "delta_pp": 13.342689379274743,
+              "reference_pct": 34.11020776874436
+            },
+            "reference_successes": 159
+          },
+          "joint120_top9": {
+            "candidate_successes": 414,
+            "case_weighted": {
+              "candidate_pct": 67.6470588235294,
+              "ci95_pp": [
+                14.792881324054918,
+                36.102576592953824
+              ],
+              "delta_pp": 24.673202614379086,
+              "reference_pct": 42.97385620915033
+            },
+            "gains": 170,
+            "losses": 19,
+            "reference_group_gains": 24,
+            "reference_group_losses": 6,
+            "reference_group_weighted": {
+              "candidate_pct": 69.40185830429732,
+              "ci95_pp": [
+                7.1136211124016,
+                28.55702348690153
+              ],
+              "delta_pp": 17.725835591689247,
+              "reference_pct": 51.67602271260808
+            },
+            "reference_successes": 263
+          },
+          "joint26_first": {
+            "candidate_successes": 273,
+            "case_weighted": {
+              "candidate_pct": 44.6078431372549,
+              "ci95_pp": [
+                8.604155101872983,
+                29.166886892177587
+              ],
+              "delta_pp": 18.627450980392158,
+              "reference_pct": 25.980392156862745
+            },
+            "gains": 140,
+            "losses": 26,
+            "reference_group_gains": 23,
+            "reference_group_losses": 6,
+            "reference_group_weighted": {
+              "candidate_pct": 47.452897148019105,
+              "ci95_pp": [
+                1.3879210220673641,
+                25.362830687830673
+              ],
+              "delta_pp": 13.342689379274743,
+              "reference_pct": 34.11020776874436
+            },
+            "reference_successes": 159
+          },
+          "joint26_top9": {
+            "candidate_successes": 414,
+            "case_weighted": {
+              "candidate_pct": 67.6470588235294,
+              "ci95_pp": [
+                14.792881324054918,
+                36.102576592953824
+              ],
+              "delta_pp": 24.673202614379086,
+              "reference_pct": 42.97385620915033
+            },
+            "gains": 170,
+            "losses": 19,
+            "reference_group_gains": 24,
+            "reference_group_losses": 6,
+            "reference_group_weighted": {
+              "candidate_pct": 69.40185830429732,
+              "ci95_pp": [
+                7.1136211124016,
+                28.55702348690153
+              ],
+              "delta_pp": 17.725835591689247,
+              "reference_pct": 51.67602271260808
+            },
+            "reference_successes": 263
+          },
+          "joint8_first": {
+            "candidate_successes": 271,
+            "case_weighted": {
+              "candidate_pct": 44.28104575163399,
+              "ci95_pp": [
+                8.438753451060062,
+                29.082294259002875
+              ],
+              "delta_pp": 18.464052287581698,
+              "reference_pct": 25.81699346405229
+            },
+            "gains": 139,
+            "losses": 26,
+            "reference_group_gains": 22,
+            "reference_group_losses": 5,
+            "reference_group_weighted": {
+              "candidate_pct": 47.04639308297845,
+              "ci95_pp": [
+                2.6549294057447757,
+                25.83590483449478
+              ],
+              "delta_pp": 14.155697509356045,
+              "reference_pct": 32.89069557362241
+            },
+            "reference_successes": 158
+          },
+          "joint8_top9": {
+            "candidate_successes": 411,
+            "case_weighted": {
+              "candidate_pct": 67.15686274509804,
+              "ci95_pp": [
+                14.516037597834833,
+                35.950202969471164
+              ],
+              "delta_pp": 24.50980392156863,
+              "reference_pct": 42.64705882352941
+            },
+            "gains": 168,
+            "losses": 18,
+            "reference_group_gains": 24,
+            "reference_group_losses": 5,
+            "reference_group_weighted": {
+              "candidate_pct": 67.7758420441347,
+              "ci95_pp": [
+                8.374608750153808,
+                29.250405528695374
+              ],
+              "delta_pp": 18.538843721770547,
+              "reference_pct": 49.23699832236418
+            },
+            "reference_successes": 261
+          },
+          "valid_first": {
+            "candidate_successes": 608,
+            "case_weighted": {
+              "candidate_pct": 99.34640522875817,
+              "ci95_pp": [
+                0.2503050688360451,
+                5.117309768732727
+              ],
+              "delta_pp": 2.1241830065359477,
+              "reference_pct": 97.22222222222223
+            },
+            "gains": 17,
+            "losses": 4,
+            "reference_group_gains": 6,
+            "reference_group_losses": 2,
+            "reference_group_weighted": {
+              "candidate_pct": 99.82578397212544,
+              "ci95_pp": [
+                0.81672203765227,
+                6.939613359201774
+              ],
+              "delta_pp": 3.658536585365854,
+              "reference_pct": 96.16724738675957
+            },
+            "reference_successes": 595
+          },
+          "valid_top9": {
+            "candidate_successes": 612,
+            "case_weighted": {
+              "candidate_pct": 100.0,
+              "ci95_pp": [
+                0.0,
+                1.2903225806451613
+              ],
+              "delta_pp": 0.49019607843137253,
+              "reference_pct": 99.50980392156863
+            },
+            "gains": 3,
+            "losses": 0,
+            "reference_group_gains": 3,
+            "reference_group_losses": 0,
+            "reference_group_weighted": {
+              "candidate_pct": 100.0,
+              "ci95_pp": [
+                0.0,
+                2.981029810298103
+              ],
+              "delta_pp": 1.287262872628726,
+              "reference_pct": 98.71273712737126
+            },
+            "reference_successes": 609
+          }
+        },
+        "population": "all_intended",
+        "reference": "vina",
+        "reference_receptor_groups": 41,
+        "seed": 6206,
+        "subset": "frozen_primary_common_vina"
+      }
+    },
+    {
+      "name": "cross/no_pb115_receptor_overlap/all_intended/choice_shift/pool_ranker",
+      "panel": "cross",
+      "result": {
+        "candidate": "choice_shift",
+        "cases": 244,
+        "dependency_clusters": 23,
+        "draws": 10000,
+        "endpoints": {
+          "geom_first": {
+            "candidate_successes": 114,
+            "case_weighted": {
+              "candidate_pct": 46.721311475409834,
+              "ci95_pp": [
+                3.1746031746031744,
+                15.21775122372588
+              ],
+              "delta_pp": 9.01639344262295,
+              "reference_pct": 37.704918032786885
+            },
+            "gains": 26,
+            "losses": 4,
+            "reference_group_gains": 8,
+            "reference_group_losses": 1,
+            "reference_group_weighted": {
+              "candidate_pct": 50.56935817805383,
+              "ci95_pp": [
+                2.0962732919254656,
+                13.354684265010345
+              ],
+              "delta_pp": 7.246376811594204,
+              "reference_pct": 43.322981366459636
+            },
+            "reference_successes": 92
+          },
+          "geom_top9": {
+            "candidate_successes": 172,
+            "case_weighted": {
+              "candidate_pct": 70.49180327868852,
+              "ci95_pp": [
+                -1.6234426142962728,
+                3.409090909090909
+              ],
+              "delta_pp": 0.4098360655737705,
+              "reference_pct": 70.08196721311475
+            },
+            "gains": 4,
+            "losses": 3,
+            "reference_group_gains": 4,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "candidate_pct": 77.4327122153209,
+              "ci95_pp": [
+                -0.6469979296066252,
+                3.7008281573498967
+              ],
+              "delta_pp": 1.3457556935817805,
+              "reference_pct": 76.08695652173914
+            },
+            "reference_successes": 171
+          },
+          "joint120_first": {
+            "candidate_successes": 113,
+            "case_weighted": {
+              "candidate_pct": 46.31147540983606,
+              "ci95_pp": [
+                3.1743520192887282,
+                14.563202354560048
+              ],
+              "delta_pp": 8.60655737704918,
+              "reference_pct": 37.704918032786885
+            },
+            "gains": 26,
+            "losses": 5,
+            "reference_group_gains": 8,
+            "reference_group_losses": 1,
+            "reference_group_weighted": {
+              "candidate_pct": 50.491718426501045,
+              "ci95_pp": [
+                2.018633540372671,
+                13.276397515527949
+              ],
+              "delta_pp": 7.1687370600414075,
+              "reference_pct": 43.322981366459636
+            },
+            "reference_successes": 92
+          },
+          "joint120_top9": {
+            "candidate_successes": 171,
+            "case_weighted": {
+              "candidate_pct": 70.08196721311475,
+              "ci95_pp": [
+                -1.6234426142962728,
+                3.409090909090909
+              ],
+              "delta_pp": 0.4098360655737705,
+              "reference_pct": 69.67213114754098
+            },
+            "gains": 4,
+            "losses": 3,
+            "reference_group_gains": 4,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "candidate_pct": 75.25879917184265,
+              "ci95_pp": [
+                -0.6469979296066252,
+                3.7008281573498967
+              ],
+              "delta_pp": 1.3457556935817805,
+              "reference_pct": 73.91304347826086
+            },
+            "reference_successes": 170
+          },
+          "joint26_first": {
+            "candidate_successes": 113,
+            "case_weighted": {
+              "candidate_pct": 46.31147540983606,
+              "ci95_pp": [
+                3.1743520192887282,
+                14.563202354560048
+              ],
+              "delta_pp": 8.60655737704918,
+              "reference_pct": 37.704918032786885
+            },
+            "gains": 26,
+            "losses": 5,
+            "reference_group_gains": 8,
+            "reference_group_losses": 1,
+            "reference_group_weighted": {
+              "candidate_pct": 50.491718426501045,
+              "ci95_pp": [
+                2.018633540372671,
+                13.276397515527949
+              ],
+              "delta_pp": 7.1687370600414075,
+              "reference_pct": 43.322981366459636
+            },
+            "reference_successes": 92
+          },
+          "joint26_top9": {
+            "candidate_successes": 171,
+            "case_weighted": {
+              "candidate_pct": 70.08196721311475,
+              "ci95_pp": [
+                -1.6234426142962728,
+                3.409090909090909
+              ],
+              "delta_pp": 0.4098360655737705,
+              "reference_pct": 69.67213114754098
+            },
+            "gains": 4,
+            "losses": 3,
+            "reference_group_gains": 4,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "candidate_pct": 75.25879917184265,
+              "ci95_pp": [
+                -0.6469979296066252,
+                3.7008281573498967
+              ],
+              "delta_pp": 1.3457556935817805,
+              "reference_pct": 73.91304347826086
+            },
+            "reference_successes": 170
+          },
+          "joint8_first": {
+            "candidate_successes": 111,
+            "case_weighted": {
+              "candidate_pct": 45.49180327868852,
+              "ci95_pp": [
+                2.272727272727273,
+                13.492599742599735
+              ],
+              "delta_pp": 7.786885245901639,
+              "reference_pct": 37.704918032786885
+            },
+            "gains": 25,
+            "losses": 6,
+            "reference_group_gains": 7,
+            "reference_group_losses": 1,
+            "reference_group_weighted": {
+              "candidate_pct": 49.767080745341616,
+              "ci95_pp": [
+                1.3198757763975157,
+                12.604166666666655
+              ],
+              "delta_pp": 6.444099378881987,
+              "reference_pct": 43.322981366459636
+            },
+            "reference_successes": 92
+          },
+          "joint8_top9": {
+            "candidate_successes": 169,
+            "case_weighted": {
+              "candidate_pct": 69.26229508196721,
+              "ci95_pp": [
+                -2.542372881355932,
+                2.142857142857143
+              ],
+              "delta_pp": -0.4098360655737705,
+              "reference_pct": 69.67213114754098
+            },
+            "gains": 4,
+            "losses": 5,
+            "reference_group_gains": 3,
+            "reference_group_losses": 4,
+            "reference_group_weighted": {
+              "candidate_pct": 74.53416149068323,
+              "ci95_pp": [
+                -1.4492753623188404,
+                3.0538302277432705
+              ],
+              "delta_pp": 0.6211180124223602,
+              "reference_pct": 73.91304347826086
+            },
+            "reference_successes": 170
+          },
+          "valid_first": {
+            "candidate_successes": 242,
+            "case_weighted": {
+              "candidate_pct": 99.18032786885246,
+              "ci95_pp": [
+                -1.2605042016806722,
+                1.5629111842105203
+              ],
+              "delta_pp": -0.4098360655737705,
+              "reference_pct": 99.59016393442623
+            },
+            "gains": 1,
+            "losses": 2,
+            "reference_group_gains": 1,
+            "reference_group_losses": 2,
+            "reference_group_weighted": {
+              "candidate_pct": 99.84472049689441,
+              "ci95_pp": [
+                -0.3105590062111801,
+                6.521739130434782
+              ],
+              "delta_pp": 2.018633540372671,
+              "reference_pct": 97.82608695652173
+            },
+            "reference_successes": 243
+          },
+          "valid_top9": {
+            "candidate_successes": 244,
+            "case_weighted": {
+              "candidate_pct": 100.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "reference_pct": 100.0
+            },
+            "gains": 0,
+            "losses": 0,
+            "reference_group_gains": 0,
+            "reference_group_losses": 0,
+            "reference_group_weighted": {
+              "candidate_pct": 100.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "reference_pct": 100.0
+            },
+            "reference_successes": 244
+          }
+        },
+        "population": "all_intended",
+        "reference": "pool_ranker",
+        "reference_receptor_groups": 23,
+        "seed": 6206,
+        "subset": "no_pb115_receptor_overlap"
+      }
+    },
+    {
+      "name": "cross/without_disclosed_fixtures/all_intended/choice_shift/pool_ranker",
+      "panel": "cross",
+      "result": {
+        "candidate": "choice_shift",
+        "cases": 636,
+        "dependency_clusters": 42,
+        "draws": 10000,
+        "endpoints": {
+          "geom_first": {
+            "candidate_successes": 278,
+            "case_weighted": {
+              "candidate_pct": 43.710691823899374,
+              "ci95_pp": [
+                5.1721795352323845,
+                11.240402804050294
+              ],
+              "delta_pp": 8.333333333333334,
+              "reference_pct": 35.37735849056604
+            },
+            "gains": 63,
+            "losses": 10,
+            "reference_group_gains": 18,
+            "reference_group_losses": 4,
+            "reference_group_weighted": {
+              "candidate_pct": 44.22501916687963,
+              "ci95_pp": [
+                2.9247575341325343,
+                10.891609085359084
+              ],
+              "delta_pp": 6.6988244313825716,
+              "reference_pct": 37.52619473549706
+            },
+            "reference_successes": 225
+          },
+          "geom_top9": {
+            "candidate_successes": 424,
+            "case_weighted": {
+              "candidate_pct": 66.66666666666667,
+              "ci95_pp": [
+                1.1362831573525627,
+                5.08203667685468
+              ],
+              "delta_pp": 3.1446540880503147,
+              "reference_pct": 63.522012578616355
+            },
+            "gains": 28,
+            "losses": 8,
+            "reference_group_gains": 12,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "candidate_pct": 69.50868898543317,
+              "ci95_pp": [
+                0.8616175491175491,
+                3.971127605782921
+              ],
+              "delta_pp": 2.3490075815657208,
+              "reference_pct": 67.15968140386744
+            },
+            "reference_successes": 404
+          },
+          "joint120_first": {
+            "candidate_successes": 276,
+            "case_weighted": {
+              "candidate_pct": 43.39622641509434,
+              "ci95_pp": [
+                4.935622317596566,
+                10.874740202695465
+              ],
+              "delta_pp": 8.018867924528301,
+              "reference_pct": 35.37735849056604
+            },
+            "gains": 63,
+            "losses": 12,
+            "reference_group_gains": 18,
+            "reference_group_losses": 4,
+            "reference_group_weighted": {
+              "candidate_pct": 44.14196268847432,
+              "ci95_pp": [
+                2.8446439473225187,
+                10.806373487623487
+              ],
+              "delta_pp": 6.615767952977256,
+              "reference_pct": 37.52619473549706
+            },
+            "reference_successes": 225
+          },
+          "joint120_top9": {
+            "candidate_successes": 423,
+            "case_weighted": {
+              "candidate_pct": 66.50943396226415,
+              "ci95_pp": [
+                1.1362831573525627,
+                5.08203667685468
+              ],
+              "delta_pp": 3.1446540880503147,
+              "reference_pct": 63.36477987421384
+            },
+            "gains": 28,
+            "losses": 8,
+            "reference_group_gains": 12,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "candidate_pct": 68.34589828775876,
+              "ci95_pp": [
+                0.8616175491175491,
+                3.971127605782921
+              ],
+              "delta_pp": 2.3490075815657208,
+              "reference_pct": 65.99689070619303
+            },
+            "reference_successes": 403
+          },
+          "joint26_first": {
+            "candidate_successes": 276,
+            "case_weighted": {
+              "candidate_pct": 43.39622641509434,
+              "ci95_pp": [
+                4.935622317596566,
+                10.874740202695465
+              ],
+              "delta_pp": 8.018867924528301,
+              "reference_pct": 35.37735849056604
+            },
+            "gains": 63,
+            "losses": 12,
+            "reference_group_gains": 18,
+            "reference_group_losses": 4,
+            "reference_group_weighted": {
+              "candidate_pct": 44.14196268847432,
+              "ci95_pp": [
+                2.8446439473225187,
+                10.806373487623487
+              ],
+              "delta_pp": 6.615767952977256,
+              "reference_pct": 37.52619473549706
+            },
+            "reference_successes": 225
+          },
+          "joint26_top9": {
+            "candidate_successes": 423,
+            "case_weighted": {
+              "candidate_pct": 66.50943396226415,
+              "ci95_pp": [
+                1.1362831573525627,
+                5.08203667685468
+              ],
+              "delta_pp": 3.1446540880503147,
+              "reference_pct": 63.36477987421384
+            },
+            "gains": 28,
+            "losses": 8,
+            "reference_group_gains": 12,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "candidate_pct": 68.34589828775876,
+              "ci95_pp": [
+                0.8616175491175491,
+                3.971127605782921
+              ],
+              "delta_pp": 2.3490075815657208,
+              "reference_pct": 65.99689070619303
+            },
+            "reference_successes": 403
+          },
+          "joint8_first": {
+            "candidate_successes": 274,
+            "case_weighted": {
+              "candidate_pct": 43.081761006289305,
+              "ci95_pp": [
+                4.545454545454546,
+                10.570544971253998
+              ],
+              "delta_pp": 7.70440251572327,
+              "reference_pct": 35.37735849056604
+            },
+            "gains": 62,
+            "losses": 13,
+            "reference_group_gains": 17,
+            "reference_group_losses": 4,
+            "reference_group_weighted": {
+              "candidate_pct": 43.75436578924951,
+              "ci95_pp": [
+                2.4585625025463242,
+                10.405679885590596
+              ],
+              "delta_pp": 6.228171053752448,
+              "reference_pct": 37.52619473549706
+            },
+            "reference_successes": 225
+          },
+          "joint8_top9": {
+            "candidate_successes": 420,
+            "case_weighted": {
+              "candidate_pct": 66.0377358490566,
+              "ci95_pp": [
+                0.7721265221265222,
+                4.780991545369675
+              ],
+              "delta_pp": 2.830188679245283,
+              "reference_pct": 63.20754716981132
+            },
+            "gains": 28,
+            "losses": 10,
+            "reference_group_gains": 11,
+            "reference_group_losses": 4,
+            "reference_group_weighted": {
+              "candidate_pct": 66.79551069085953,
+              "ci95_pp": [
+                0.4422463437725067,
+                3.59828514739229
+              ],
+              "delta_pp": 1.9614106823409152,
+              "reference_pct": 64.83410000851859
+            },
+            "reference_successes": 402
+          },
+          "valid_first": {
+            "candidate_successes": 618,
+            "case_weighted": {
+              "candidate_pct": 97.16981132075472,
+              "ci95_pp": [
+                -0.7352941176470589,
+                0.6608294191440319
+              ],
+              "delta_pp": -0.15723270440251572,
+              "reference_pct": 97.32704402515724
+            },
+            "gains": 3,
+            "losses": 4,
+            "reference_group_gains": 2,
+            "reference_group_losses": 3,
+            "reference_group_weighted": {
+              "candidate_pct": 97.89590254706532,
+              "ci95_pp": [
+                -0.19852543290043276,
+                4.2220376522702106
+              ],
+              "delta_pp": 1.4258028792912514,
+              "reference_pct": 96.47009966777408
+            },
+            "reference_successes": 619
+          },
+          "valid_top9": {
+            "candidate_successes": 622,
+            "case_weighted": {
+              "candidate_pct": 97.79874213836477,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "reference_pct": 97.79874213836477
+            },
+            "gains": 0,
+            "losses": 0,
+            "reference_group_gains": 0,
+            "reference_group_losses": 0,
+            "reference_group_weighted": {
+              "candidate_pct": 98.06201550387597,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "reference_pct": 98.06201550387597
+            },
+            "reference_successes": 622
+          }
+        },
+        "population": "all_intended",
+        "reference": "pool_ranker",
+        "reference_receptor_groups": 43,
+        "seed": 6206,
+        "subset": "without_disclosed_fixtures"
+      }
+    },
+    {
+      "name": "self/frozen_primary_common_vina/all_intended/choice_shift/vina",
+      "panel": "self",
+      "result": {
+        "candidate": "choice_shift",
+        "cases": 204,
+        "dependency_clusters": 140,
+        "draws": 10000,
+        "endpoints": {
+          "geom_first": {
+            "candidate_successes": 120,
+            "case_weighted": {
+              "candidate_pct": 58.8235294117647,
+              "ci95_pp": [
+                0.0,
+                16.0
+              ],
+              "delta_pp": 7.8431372549019605,
+              "reference_pct": 50.98039215686274
+            },
+            "gains": 42,
+            "losses": 26,
+            "reference_group_gains": 33,
+            "reference_group_losses": 23,
+            "reference_group_weighted": {
+              "candidate_pct": 58.73842592592593,
+              "ci95_pp": [
+                -3.1083163643095144,
+                14.2080378250591
+              ],
+              "delta_pp": 5.393518518518517,
+              "reference_pct": 53.344907407407405
+            },
+            "reference_successes": 104
+          },
+          "geom_top9": {
+            "candidate_successes": 181,
+            "case_weighted": {
+              "candidate_pct": 88.72549019607843,
+              "ci95_pp": [
+                7.352603885590933,
+                19.71170774647887
+              ],
+              "delta_pp": 13.72549019607843,
+              "reference_pct": 75.0
+            },
+            "gains": 37,
+            "losses": 9,
+            "reference_group_gains": 34,
+            "reference_group_losses": 9,
+            "reference_group_weighted": {
+              "candidate_pct": 87.74305555555554,
+              "ci95_pp": [
+                4.379202586206897,
+                18.2043137822368
+              ],
+              "delta_pp": 11.388888888888888,
+              "reference_pct": 76.35416666666667
+            },
+            "reference_successes": 153
+          },
+          "joint120_first": {
+            "candidate_successes": 120,
+            "case_weighted": {
+              "candidate_pct": 58.8235294117647,
+              "ci95_pp": [
+                1.0,
+                16.915422885572138
+              ],
+              "delta_pp": 8.823529411764707,
+              "reference_pct": 50.0
+            },
+            "gains": 44,
+            "losses": 26,
+            "reference_group_gains": 34,
+            "reference_group_losses": 22,
+            "reference_group_weighted": {
+              "candidate_pct": 58.73842592592593,
+              "ci95_pp": [
+                -2.4049575424575425,
+                14.803405807233405
+              ],
+              "delta_pp": 6.087962962962962,
+              "reference_pct": 52.65046296296296
+            },
+            "reference_successes": 102
+          },
+          "joint120_top9": {
+            "candidate_successes": 181,
+            "case_weighted": {
+              "candidate_pct": 88.72549019607843,
+              "ci95_pp": [
+                8.25242718446602,
+                20.98258928571428
+              ],
+              "delta_pp": 14.705882352941176,
+              "reference_pct": 74.01960784313725
+            },
+            "gains": 39,
+            "losses": 9,
+            "reference_group_gains": 35,
+            "reference_group_losses": 9,
+            "reference_group_weighted": {
+              "candidate_pct": 87.74305555555554,
+              "ci95_pp": [
+                5.034958964646464,
+                18.965557714100694
+              ],
+              "delta_pp": 12.083333333333332,
+              "reference_pct": 75.65972222222223
+            },
+            "reference_successes": 151
+          },
+          "joint26_first": {
+            "candidate_successes": 120,
+            "case_weighted": {
+              "candidate_pct": 58.8235294117647,
+              "ci95_pp": [
+                1.0,
+                16.915422885572138
+              ],
+              "delta_pp": 8.823529411764707,
+              "reference_pct": 50.0
+            },
+            "gains": 44,
+            "losses": 26,
+            "reference_group_gains": 34,
+            "reference_group_losses": 22,
+            "reference_group_weighted": {
+              "candidate_pct": 58.73842592592593,
+              "ci95_pp": [
+                -2.4049575424575425,
+                14.803405807233405
+              ],
+              "delta_pp": 6.087962962962962,
+              "reference_pct": 52.65046296296296
+            },
+            "reference_successes": 102
+          },
+          "joint26_top9": {
+            "candidate_successes": 181,
+            "case_weighted": {
+              "candidate_pct": 88.72549019607843,
+              "ci95_pp": [
+                8.25242718446602,
+                20.98258928571428
+              ],
+              "delta_pp": 14.705882352941176,
+              "reference_pct": 74.01960784313725
+            },
+            "gains": 39,
+            "losses": 9,
+            "reference_group_gains": 35,
+            "reference_group_losses": 9,
+            "reference_group_weighted": {
+              "candidate_pct": 87.74305555555554,
+              "ci95_pp": [
+                5.034958964646464,
+                18.965557714100694
+              ],
+              "delta_pp": 12.083333333333332,
+              "reference_pct": 75.65972222222223
+            },
+            "reference_successes": 151
+          },
+          "joint8_first": {
+            "candidate_successes": 117,
+            "case_weighted": {
+              "candidate_pct": 57.35294117647059,
+              "ci95_pp": [
+                0.0,
+                15.97938144329897
+              ],
+              "delta_pp": 7.8431372549019605,
+              "reference_pct": 49.509803921568626
+            },
+            "gains": 43,
+            "losses": 27,
+            "reference_group_gains": 33,
+            "reference_group_losses": 22,
+            "reference_group_weighted": {
+              "candidate_pct": 57.349537037037045,
+              "ci95_pp": [
+                -2.8874019173314944,
+                14.01259093915343
+              ],
+              "delta_pp": 5.393518518518517,
+              "reference_pct": 51.95601851851852
+            },
+            "reference_successes": 101
+          },
+          "joint8_top9": {
+            "candidate_successes": 175,
+            "case_weighted": {
+              "candidate_pct": 85.7843137254902,
+              "ci95_pp": [
+                5.376344086021505,
+                18.807339449541285
+              ],
+              "delta_pp": 12.254901960784315,
+              "reference_pct": 73.52941176470588
+            },
+            "gains": 36,
+            "losses": 11,
+            "reference_group_gains": 32,
+            "reference_group_losses": 10,
+            "reference_group_weighted": {
+              "candidate_pct": 84.82638888888889,
+              "ci95_pp": [
+                2.819566370827706,
+                16.700747408367263
+              ],
+              "delta_pp": 9.86111111111111,
+              "reference_pct": 74.96527777777779
+            },
+            "reference_successes": 150
+          },
+          "valid_first": {
+            "candidate_successes": 204,
+            "case_weighted": {
+              "candidate_pct": 100.0,
+              "ci95_pp": [
+                0.47619047619047616,
+                3.9408866995073892
+              ],
+              "delta_pp": 1.9607843137254901,
+              "reference_pct": 98.03921568627452
+            },
+            "gains": 4,
+            "losses": 0,
+            "reference_group_gains": 4,
+            "reference_group_losses": 0,
+            "reference_group_weighted": {
+              "candidate_pct": 100.0,
+              "ci95_pp": [
+                0.1388888888888889,
+                3.446004193849021
+              ],
+              "delta_pp": 1.527777777777778,
+              "reference_pct": 98.47222222222223
+            },
+            "reference_successes": 200
+          },
+          "valid_top9": {
+            "candidate_successes": 204,
+            "case_weighted": {
+              "candidate_pct": 100.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "reference_pct": 100.0
+            },
+            "gains": 0,
+            "losses": 0,
+            "reference_group_gains": 0,
+            "reference_group_losses": 0,
+            "reference_group_weighted": {
+              "candidate_pct": 100.0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "delta_pp": 0.0,
+              "reference_pct": 100.0
+            },
+            "reference_successes": 204
+          }
+        },
+        "population": "all_intended",
+        "reference": "vina",
+        "reference_receptor_groups": 144,
+        "seed": 6206,
+        "subset": "frozen_primary_common_vina"
+      }
+    }
+  ],
+  "environment": {
+    "gemmi": "0.7.5",
+    "numpy": "2.5.5",
+    "posebusters": "0.6.5",
+    "rdkit": "2026.9.3"
+  },
+  "frozen_common_vina_sizes": {
+    "cross": 612,
+    "self": 204
+  },
+  "panel_sizes": {
+    "cross": 638,
+    "self": 222
+  },
+  "primary": {
+    "candidate": "choice_shift",
+    "metric": "joint26_first",
+    "panel": "cross",
+    "population": "all_intended",
+    "reference": "pool_ranker"
+  },
+  "schema": 1,
+  "source_digests": {
+    "frozen_report": "e71f13384353275f509b2f19b1b980af732773ec9c3902ae8fbd2a8dc1d62905",
+    "primary_seal": "684210d37521a813ccc32dc6e4684b308bc845b37b2954df1933ec9daabb22a9",
+    "protocol": "2a45dd38c9b1d86b8cfe50f6733f03d31ef55164a71c2194b38bf1f40fc676dc",
+    "published_cases": "95e900aa0d4f543819f01ab64a0cce0d9b775c7fde92f9b646cf88fbec948ff5",
+    "published_metrics": "9a81a123c633ac82a4fb98a20bb37c0a6db1c188439d755ec12cf6f97ae42ce2",
+    "published_receipt": "bd7cc831b28b1ea5106dd9f5140834efe87ceb7f3387d1064b4d15184d6c5b62",
+    "refinement_seal": "03fd0f4df620078806ca8d4deecd3ef260021df783a8c752f77a4ec1325f2151"
+  },
+  "table_sha256": "4b0db8647dd44ccc19b420119c2942836c17117e25aec703fd47d7b5ded145ba",
+  "verification": {
+    "case_checkpoints": 860,
+    "checked_report_pair_endpoints": 3060,
+    "control_archive_checks": 5026,
+    "exact_primary_pose_audits_reused": 17376,
+    "prediction_archives": 842,
+    "public_control_endpoint_rows": 2580,
+    "source_files_bound_by_refinement_seal": 33,
+    "unique_pose_audits": 32431
+  }
+}

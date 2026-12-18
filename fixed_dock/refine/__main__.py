@@ -1,0 +1,178 @@
+"""Experiment with atom-specific ranking and rigid adjustment of native poses."""
+
+import argparse
+import csv
+import json
+import math
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+import gemmi
+import numpy as np
+from rdkit import rdBase
+
+from benchmarks.dock_shortlist import apply_site_manifest, pocket_center as predicted_center
+from benchmarks.pose_ranking.archive import predict
+from benchmarks.run import read_ccd_block
+from fixed_dock.history import exporter
+from fixed_dock.inputs import Record, heavy_graph, prepare_library, receptor_input, save_inputs, supplied_protonation
+from fixed_dock.receptor import pocket_center
+from fixed_dock.templates import digest
+
+from .choice._trees import load_forests
+from .output import save
+from .prediction import refine
+from .rigid._models import load
+from .rigid._native import library, native_path
+
+ROOT = Path(__file__).resolve().parents[2]
+WEIGHTS = ROOT / "benchmarks" / "weights"
+
+
+def check_models(args):
+    models = args.model_dir.resolve(strict=True)
+    hashes = {"pose_ranker": digest(args.pose_ranker)}
+    if args.method != "rigid":
+        load_forests(models / "choice")
+        hashes["choice_manifest"] = digest(models / "choice" / "manifest.json")
+    if args.method != "choice":
+        load(models / "rigid")
+        hashes["rigid_manifest"] = digest(models / "rigid" / "manifest.json")
+    return hashes
+
+
+def predict_one(args, binary, native, receptor, chain, center, path, row, out):
+    block = gemmi.cif.read_file(str(path)).sole_block()
+    graph = heavy_graph(read_ccd_block(block, path.name)[0])
+    row["heavy_atoms"] = graph.GetNumAtoms()
+    pool = predict(binary, receptor, path, center, args.size, chain=chain or "", seed=args.seed,
+                   ranker=args.pose_ranker, timeout=args.timeout, threads=args.threads)
+    if tuple(pool["ccd_names"]) != tuple(a.GetProp("ccd_name") for a in graph.GetAtoms()):
+        raise ValueError("Archive heavy-atom order does not match prepared CCD")
+    result = refine(receptor, path, pool, args.model_dir, native, chain=chain, modes=args.modes,
+                    rerank=args.method != "rigid", move=args.method != "choice")
+    save(out, row, graph, pool, result)
+    tagged = supplied_protonation(Record(block.name, block))
+    return dict(**result.diagnostics, ligand_protonation="supplied" if tagged else "infer",
+                original_energy=result.input_energy.tolist(), ligand_sha256=digest(path),
+                baseline_pose_sha256=digest(out / row["baseline_pose_file"]),
+                pose_sha256=digest(out / row["pose_file"]), input_pose_sha256=digest(out / row["input_pose_file"]))
+
+
+def run(args):
+    target = args.out_dir.absolute()
+    if target.exists() or target.is_symlink():
+        raise ValueError("Choose a new output directory")
+    if args.site_manifest:
+        apply_site_manifest(args)
+    binary = exporter(args.archive_binary)
+    native = native_path(args.refinement_library, binary)
+    library(native)
+    checks = check_models(args)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".refine-", dir=target.parent) as tmp:
+        work = Path(tmp)
+        receptor, chain = receptor_input(args.receptor, work, args.chain)
+        center = (predicted_center(args) if args.predicted_pockets is not None else
+                  pocket_center(receptor, chain, args.center, args.cocrystal_instance, args.site_residues))
+        if not all(math.isfinite(x) for x in (*center, *args.size)) or min(args.size) <= 0:
+            raise ValueError("Use a finite center and positive box widths")
+        rows, prepared, _ = prepare_library(args, work)
+        if not rows:
+            raise ValueError("No ligand records")
+        out = work / "run"
+        for part in ("poses", "before", "baseline"):
+            (out / part).mkdir(parents=True)
+        save_inputs(out, receptor, prepared)
+        for row in rows:
+            row.update(input_native_score="", input_pose_file="", baseline_pose_file="", fallback="")
+        notes = {}
+        for path, row in prepared:
+            try:
+                diagnostic = predict_one(args, binary, native, receptor, chain, center, path, row, out)
+            except (ValueError, RuntimeError, KeyError, IndexError, FloatingPointError,
+                    np.linalg.LinAlgError, subprocess.TimeoutExpired) as exc:
+                for directory in ("before", "poses", "baseline"):
+                    for suffix in ("sdf", "cif"):
+                        (out / directory / f"ligand-{row['index']}-poses.{suffix}").unlink(missing_ok=True)
+                row.update(status="docking_failed", error=str(exc), poses="", pose_file="",
+                           input_native_score="", input_pose_file="", baseline_pose_file="", fallback="")
+                diagnostic = dict(error=str(exc))
+            notes[row["index"]] = diagnostic
+        with (out / "ranking.jsonl").open("w", encoding="utf-8") as f:
+            for row in rows:
+                note = dict(index=row["index"], id=row["id"], status=row["status"],
+                            **notes.get(row["index"], {"error": row["error"]}))
+                f.write(json.dumps(note, allow_nan=False) + "\n")
+        with (out / "scores.tsv").open("w", encoding="utf-8", newline="") as f:
+            table = csv.DictWriter(f, fieldnames=rows[0], delimiter="\t")
+            table.writeheader()
+            table.writerows(rows)
+        report = dict(method=args.method, center=list(center), label_chain=chain, size=args.size, seed=args.seed, threads=args.threads,
+                      requested=len(rows), modes=args.modes, docked=sum(r["status"] == "docked" for r in rows),
+                      fallbacks=sum(bool(r["fallback"]) for r in rows), models=checks,
+                      receptor_sha256=digest(receptor), library_sha256=digest(out / "prepared/library.cif"),
+                      archive_binary_sha256=digest(binary), refinement_library_sha256=digest(native),
+                      versions=dict(rdkit=rdBase.rdkitVersion, gemmi=gemmi.__version__, numpy=np.__version__),
+                      notes=["baseline/ stores the initial pose ranking from the archive model.",
+                             "before/ and poses/ contain the same selected candidates in the same order.",
+                             "Input energies belong to the unadjusted coordinates in before/.",
+                             "Archive indices are zero-based. Ligand indices and ranks are one-based.",
+                             "The adjusted poses have no recomputed energy or activity prediction."])
+        (out / "run.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        if target.exists() or target.is_symlink():
+            raise ValueError("Output directory appeared during the run")
+        out.rename(target)
+    print(f"Docked {report['docked']}/{report['requested']} ligands. "
+          f"Retained the original ranking for {report['fallbacks']} undersized pools.")
+    return int(report["docked"] != report["requested"])
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--receptor", type=Path, help="Protein PDB or mmCIF")
+    p.add_argument("--chain", help="PDB author chain or mmCIF label chain")
+    p.add_argument("--ligand", type=Path, action="append", default=[], help="Ligand file, repeatable")
+    p.add_argument("--smiles", action="append", default=[])
+    p.add_argument("--regenerate-3d", action="store_true")
+    location = p.add_mutually_exclusive_group(required=True)
+    location.add_argument("--center", type=float, nargs=3, metavar=("X", "Y", "Z"))
+    location.add_argument("--site-residues", nargs="+", metavar="LABEL_SEQ_ID")
+    location.add_argument("--cocrystal-instance", metavar="LIGAND")
+    location.add_argument("--predicted-pockets", type=Path)
+    location.add_argument("--site-manifest", type=Path)
+    p.add_argument("--pocket-rank", type=int, default=1)
+    p.add_argument("--size", type=float, nargs=3, default=[20.] * 3)
+    p.add_argument("--method", choices=("both", "choice", "rigid"), default="both")
+    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--threads", type=int, default=1, help="Native search workers per ligand (1 to 256)")
+    p.add_argument("--modes", type=int, default=9)
+    p.add_argument("--timeout", type=float, default=180., help="Seconds per native search")
+    p.add_argument("--archive-binary", type=Path)
+    p.add_argument("--refinement-library", type=Path)
+    p.add_argument("--pose-ranker", type=Path, default=WEIGHTS / "pose-pool.fdpose")
+    p.add_argument("--model-dir", type=Path, default=WEIGHTS / "refinement")
+    p.add_argument("--out-dir", type=Path, required=True)
+    p.set_defaults(ligand_protonation="auto")
+    args = p.parse_args()
+    if not 1 <= args.threads <= 256:
+        p.error("Use 1 to 256 threads")
+    if not (args.receptor or args.site_manifest) or not (args.ligand or args.smiles):
+        p.error("Supply a receptor or site manifest and at least one ligand file or SMILES")
+    if args.site_manifest and (args.chain or args.receptor):
+        p.error("--site-manifest already supplies the receptor and chain")
+    if args.pocket_rank != 1 and args.predicted_pockets is None:
+        p.error("--pocket-rank requires --predicted-pockets")
+    if args.pocket_rank < 1 or not 1 <= args.modes <= 9 or not 0 <= args.seed < 2**64:
+        p.error("Use a positive pocket rank, 1 to 9 modes and an unsigned 64-bit seed")
+    if not math.isfinite(args.timeout) or args.timeout <= 0:
+        p.error("Use a finite positive timeout")
+    try:
+        return run(args)
+    except (ValueError, TypeError, KeyError, OSError, RuntimeError, AttributeError) as error:
+        p.error(str(error))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

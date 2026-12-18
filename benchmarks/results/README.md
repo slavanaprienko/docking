@@ -1,6 +1,10 @@
 # Fixed Dock research snapshot
 
-The [human PoseX comparison](external07/README.md) covers 222 redocking and 638 cross-docking cases. On the 612 cross cases that all five methods finished, Fixed Dock recovered a physically valid first pose for 222, versus 159 for Vina. The counts within nine were 394 and 263. The advantage at rank one disappeared after excluding receptors shared with an earlier PoseBusters panel. The [comparison script](../pose_ranking/external.py) reproduces the matched and all-case statistics.
+The [refinement study](refinement08/README.md) reuses the original candidate sets. It raised the number of physically valid first poses from 222 to **273 of 612** matched human cross-docks. The [full search audit](refinement08/CEILING.md) found a correct candidate in 503 of them. The [aligned comparison](refinement08/aligned/README.md) reports first-pose accuracy alongside published neural methods under a separate scoring protocol.
+
+The [input audit](posex-inputs/README.md) compares what each method sees, counts repeated sequence and ligand inputs, and measures how much orientation information a reference-shaped pocket can contain. The [five-pocket potency study](refinement08/potency/README.md) tests a different question about ranking compounds by binding strength.
+
+The [original human PoseX comparison](external07/README.md) covers 222 redocking and 638 cross-docking cases. On the 612 cross cases that all five methods finished, Fixed Dock recovered a physically valid first pose for 222, versus 159 for Vina. The counts within nine were 394 and 263. The advantage at rank one disappeared after excluding receptors shared with an earlier PoseBusters panel. The [comparison script](../pose_ranking/external.py) reproduces the matched and all-case statistics.
 
 The [0.7 development report](preparation/README.md) compares full-pool pose ranking, earlier co-crystals, residue contacts, conserved waters, protonation and OpenMM. It includes binary outcomes and paired uncertainty for 905 redocks, the overlapping 455 earlier-receptor requests and two preparation studies.
 

@@ -1,3 +1,25 @@
+# Fixed Dock 0.8.0
+
+**Better first poses from the same search.** On 638 retrospective human PoseX cross-docks, Fixed Dock 0.8 recovered 278 correct first poses, compared with 227 in 0.7. The new models gained 63 cases and lost 12. The paired gain was 8.0 percentage points (95% interval 4.9 to 10.9), or 6.6 points with equal weight per receptor group. Within nine poses, recovery rose from 405 to 425.
+
+On the 612 cases all original methods completed, the new refiner recovered 273 correct first poses and 414 shortlists. AutoDock Vina 1.2.7 at exhaustiveness 8 recovered 159 and 263. A hit required symmetry-aware heavy-atom RMSD below 2 Å in the supplied frame and all 26 physical checks on the same pose. Both programs had the pocket and the same ligand starting geometry. The comparison measures pose recovery. For activity ranking, see the [screening evidence](../benchmarks/results/transfer/README.md#screening-with-known-assay-labels).
+
+## How to read the external comparisons
+
+In the [aligned comparison](../benchmarks/results/refinement08/aligned/README.md), several models recovered more first poses. Their inputs differ. Our local Fixed Dock and Vina runs shared a reference-derived box. The public PoseX path for SurfDock uses the experimental query ligand to crop the receptor surface, which can reveal orientation. AlphaFold 3 predicts a new complex using sequences and SMILES. The [input audit](../benchmarks/results/posex-inputs/README.md) quantifies the information in that crop and checks repeated inputs. It found no exact PDB entry overlap with SurfDock’s published training and validation lists. We did not rerun the external neural models or estimate a corrected SurfDock score.
+
+## Run 0.8
+
+Use the [source example](../README.md#install-and-run) to run `python -m fixed_dock.refine`. The refiner uses a CPU, the supplied weights and a C++ library built with `-DFIXED_DOCK_BUILD_POSE_REFINER=ON`. Apple Silicon users can [use the prebuilt binaries](installation.md#use-the-prebuilt-apple-silicon-binaries). The native CLI retains its original default energy ordering. This release adds the refinement workflow as an explicit option.
+
+- `--method both` selects poses using the chemistry around each ligand atom and then adjusts their position and orientation. This is the refiner default.
+- `--method choice` changes only the selection. `--method rigid` moves the original ranked poses without changing their order.
+- Inspect `baseline/`, `before/` and `poses/` in SDF or mmCIF. Each run records preparation failures and fallbacks. The energy in `input_native_score` belongs to the unadjusted pose.
+
+[Paired results](../benchmarks/results/refinement08/README.md) · [Where the errors occur](../benchmarks/results/refinement08/CEILING.md) · [Model inputs and limitations](../benchmarks/results/posex-inputs/README.md) · [Refit the models](../benchmarks/pose_refinement/README.md)
+
+AI coding agents created this research artifact autonomously. The author provides no maintenance or support.
+
 # Fixed Dock 0.7.0
 
 **The new pose ranker selects nine poses from the full search pool.** On 612 matched human PoseX cross-docking cases, it returned a pose within 2 Å of the experimental structure that passed all physical checks in 394 cases. Vina 1.2.7 did so in 263. Both engines received the pocket and starting ligand geometry. The first-pose counts were 222 and 159. On the 236 cases with no receptor overlap with an earlier PoseBusters study, those counts were 87 and 88.

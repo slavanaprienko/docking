@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(fixed_dock VERSION 0.7.0 LANGUAGES CXX)
+project(fixed_dock VERSION 0.8.0 LANGUAGES CXX)
 
 find_package(Threads REQUIRED)
 find_path(GEMMI_INCLUDE_DIR gemmi/cif.hpp REQUIRED)
@@ -10,6 +10,7 @@ include(CheckIPOSupported)
 option(FIXED_DOCK_NATIVE "Tune release builds for this CPU" ON)
 option(FIXED_DOCK_BUILD_PARALLEL_REFINE "Also build fixed-dock-parallel-refine" OFF)
 option(FIXED_DOCK_BUILD_POSE_ARCHIVE "Build and install the archive exporter for history workflows" OFF)
+option(FIXED_DOCK_BUILD_POSE_REFINER "Build optional atom-specific ranking and rigid adjustment" OFF)
 option(FIXED_DOCK_BUILD_TESTS "Build native regression tests for CTest" OFF)
 
 set(dock_interaction_sources
@@ -88,7 +89,7 @@ install(TARGETS fixed-dock RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 add_dock_command(fixed-dock-pose-archive "${grid_cache_abi}" EXCLUDE_FROM_ALL
                  benchmarks/pose_ranking/archive.cpp)
 target_include_directories(fixed-dock-pose-archive PRIVATE src)
-if(FIXED_DOCK_BUILD_POSE_ARCHIVE)
+if(FIXED_DOCK_BUILD_POSE_ARCHIVE OR FIXED_DOCK_BUILD_POSE_REFINER)
     set_target_properties(fixed-dock-pose-archive PROPERTIES EXCLUDE_FROM_ALL FALSE)
     install(TARGETS fixed-dock-pose-archive RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 endif()
@@ -143,6 +144,25 @@ if(tune_for_host AND FIXED_DOCK_HAS_NATIVE_FLAG)
     target_compile_options(fixed-dock-template-matcher PRIVATE $<$<CONFIG:Release>:${native_flag}>)
 endif()
 install(TARGETS fixed-dock-template-matcher LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+
+if(FIXED_DOCK_BUILD_POSE_REFINER)
+    add_library(fixed-dock-rigid SHARED
+                src/refinement/coverage.cpp src/refinement/directions.cpp src/refinement/typing.cpp
+                src/structure.cpp src/chemistry.cpp src/ring.cpp src/hydrogen.cpp)
+    target_include_directories(fixed-dock-rigid PRIVATE src)
+    target_include_directories(fixed-dock-rigid SYSTEM PRIVATE ${GEMMI_INCLUDE_DIR})
+    target_compile_features(fixed-dock-rigid PRIVATE cxx_std_20)
+    set_target_properties(fixed-dock-rigid PROPERTIES CXX_EXTENSIONS OFF
+                          CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN TRUE)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+        target_compile_options(fixed-dock-rigid PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+    if(tune_for_host AND FIXED_DOCK_HAS_NATIVE_FLAG)
+        target_compile_options(fixed-dock-rigid PRIVATE $<$<CONFIG:Release>:${native_flag}>)
+    endif()
+    install(TARGETS fixed-dock-rigid LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+                                    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+endif()
 
 if(FIXED_DOCK_BUILD_TESTS)
     enable_testing()

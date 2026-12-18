@@ -2,18 +2,37 @@
 
 Start with the source archive or Git checkout for the full project. It includes native code, Python tools, working examples, project skills, and benchmark evidence. The smaller native archive adds a ready-to-run executable for its labeled operating system and architecture. Its quick start is under `share/doc/fixed-dock/README.md`.
 
+## Use the prebuilt Apple Silicon binaries
+
+The [macOS arm64 download](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.8.0/fixed-dock-0.8.0-macos-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
+
+For the new refiner, download both archives and `SHA256SUMS` from the [0.8.0 release](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.8.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
+
+```sh
+shasum -a 256 -c SHA256SUMS
+tar -xzf fixed-dock-0.8.0-source.tar.gz
+tar -xzf fixed-dock-0.8.0-macos-arm64.tar.gz
+cd fixed-dock-0.8.0-source
+mkdir -p build
+cp ../fixed-dock-0.8.0-macos-arm64/bin/fixed-dock* build/
+cp ../fixed-dock-0.8.0-macos-arm64/lib/libfixed-dock-*.dylib build/
+build/fixed-dock --version
+```
+
+Continue with [the Python installation](#install-the-python-tools) and run [the six-ligand example](../README.md#install-and-run). The source archive supplies the Python commands and trained models. The macOS package is a local build without Apple notarization. If system policy blocks it, [compile from source](#build-the-native-engine).
+
 ## Build the native engine
 
 Install a C++20 compiler, CMake 3.20 or newer, and the Gemmi C++ headers. On macOS with Homebrew, run `brew install cmake gemmi`. If CMake needs help finding the headers, pass `-DGEMMI_INCLUDE_DIR=/path/to/include`, where the directory contains `gemmi/cif.hpp`.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DFIXED_DOCK_BUILD_POSE_ARCHIVE=ON -DFIXED_DOCK_BUILD_TESTS=ON
+  -DFIXED_DOCK_BUILD_POSE_REFINER=ON -DFIXED_DOCK_BUILD_TESTS=ON
 cmake --build build --parallel
 build/fixed-dock --version
 ```
 
-The first switch builds `fixed-dock-pose-archive` for [co-crystal and ensemble workflows](preparation.md). The second enables native regression tests. Both switches are optional for ordinary docking and the built-in pose ranking interface.
+The first switch builds the `fixed-dock-rigid` library and `fixed-dock-pose-archive` for [pose refinement](workflows.md#spend-more-cpu-time-on-pose-accuracy) and [co-crystal workflows](preparation.md). To build just the archive exporter, use `-DFIXED_DOCK_BUILD_POSE_ARCHIVE=ON` instead. The second switch enables native regression tests. Ordinary docking and the built-in ranker need neither switch.
 
 - `cmake --build build --target fixed-dock-pose-terms` builds the feature exporter for [coefficient fitting](../benchmarks/results/transfer/README.md#reproduce-the-coefficient-fit).
 - Configure with `-DFIXED_DOCK_BUILD_PARALLEL_REFINE=ON` for the additional Apple Clang ARM64 refinement executable.
@@ -36,11 +55,14 @@ The frontend looks for `build/fixed-dock` and then for `fixed-dock` on `PATH`. U
 
 ## Verify
 
+The commands below assume a source build with the two switches above. For prebuilt binaries, skip CTest. The remaining checks use the Python environment you activated.
+
 ```sh
 ctest --test-dir build --output-on-failure
 python -m unittest discover -s benchmarks -p 'test_*.py'
 python -m unittest discover -s benchmarks/pose_ranking -p 'test_*.py'
 python -m unittest discover -s tests -p 'test_*.py'
+python -m unittest discover -s fixed_dock/refine -t . -p 'test_*.py'
 python benchmarks/run.py --engine fixed --case 3PTB --seeds 1 \
   --fixed build/fixed-dock --output build/benchmark-smoke
 shasum -a 256 -c benchmarks/results/SHA256SUMS
@@ -54,7 +76,7 @@ Build in a separate directory with host-specific CPU tuning disabled for distrib
 
 ```sh
 cmake -S . -B build-distribution -DCMAKE_BUILD_TYPE=Release -DFIXED_DOCK_NATIVE=OFF \
-  -DFIXED_DOCK_BUILD_POSE_ARCHIVE=ON
+  -DFIXED_DOCK_BUILD_POSE_REFINER=ON
 cmake --build build-distribution --parallel
 cpack --config build-distribution/CPackConfig.cmake -B build-distribution/dist
 ```

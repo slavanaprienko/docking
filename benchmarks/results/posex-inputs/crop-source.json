@@ -1,0 +1,27 @@
+{
+  "audit_id": "5c7c6bd92994cdc62763f77c5b77e4b8732e4942c5568f252fe98b5e3f9393e3",
+  "biopython": "1.88",
+  "coverage": {
+    "ok": 624,
+    "shared_preparation_failed": 14
+  },
+  "diagnostic": "Answer-informed audit on previously assessed cases only",
+  "diagnostic_summary_sha256": "4c941ae6ab86906bc7406823a6a8395d4d4c39e8c90d85df2637160266c5be2b",
+  "outcomes_sha256": "9b4522552bd96b29f29d86522aa3d844007378b4868f0a353a7e542c072a8b3c",
+  "prior_seal_sha256": "b5db9aca653d28a479dc81769a36d0f65a7929c911b390e92326a678c7490e09",
+  "protocol_sha256": "b9cb933c4041fab09bbb4baadd8c204e47710f706d5bdbd25734a29cd1c845a3",
+  "repeats": 12,
+  "scipy": "1.18.1",
+  "totals": {
+    "box_extended": 151,
+    "choices": 14976,
+    "ligand": 16169,
+    "points": 266961,
+    "protein": 1818544,
+    "raw": 702576,
+    "residues": 29790,
+    "retained": 57867,
+    "surface_match": 624,
+    "total_residues": 207260
+  }
+}

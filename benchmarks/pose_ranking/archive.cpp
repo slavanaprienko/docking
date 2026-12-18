@@ -18,7 +18,7 @@ namespace {
 
 constexpr std::string_view usage =
     "usage: fixed-dock-pose-archive --receptor FILE --ligand FILE --center X Y Z --size X Y Z "
-    "[--chain ID] [--seed N] [--pose-ranker FDPOSE1 | --training] "
+    "[--chain ID] [--seed N] [--threads N] [--pose-ranker FDPOSE1 | --training] "
     "[--historical-guide FDHMAP1 --historical-output FDHIST1 [--historical-arms both|free|release]]";
 constexpr unsigned mode_limit = 24;
 constexpr std::uint32_t ranked_flag = 1, training_flag = 2;
@@ -30,6 +30,7 @@ struct Options {
     std::string chain;
     std::optional<dock::Vec> center, size;
     std::uint64_t seed = 1;
+    unsigned threads = 1;
     bool training = false;
     dock::HistoricalArms historical_arms = dock::HistoricalArms::both;
 };
@@ -70,7 +71,13 @@ Options parse(int argc, char** argv) {
             options.ranker = value();
             if (options.ranker.empty()) throw std::runtime_error("--pose-ranker requires a file");
         } else if (name == "--training") options.training = true;
-        else if (name == "--seed") {
+        else if (name == "--threads") {
+            const std::string_view token(value());
+            const auto [end, error] = std::from_chars(token.data(), token.data() + token.size(), options.threads);
+            if (error != std::errc{} || end != token.data() + token.size()
+                || options.threads == 0 || options.threads > 256)
+                throw std::runtime_error("--threads requires an integer from 1 to 256");
+        } else if (name == "--seed") {
             const std::string_view token(value());
             const auto [end, error] = std::from_chars(token.data(), token.data() + token.size(), options.seed);
             if (error != std::errc{} || end != token.data() + token.size())
@@ -278,12 +285,12 @@ std::string build_archive(const Options& options) {
     std::vector<dock::HistoricalMapping> mappings;
     if (!options.historical_guide.empty()) mappings = read_historical_guide(options.historical_guide, ligand);
     const dock::Box box{*options.center, *options.size};
-    const dock::Grid grid(receptor, std::span(&ligand, 1), box, 0.375f, 1);
+    const dock::Grid grid(receptor, std::span(&ligand, 1), box, 0.375f, options.threads);
     dock::SearchOptions search;
     search.thorough();
     search.modes = mode_limit;
     search.seed = options.seed;
-    search.threads = 1;
+    search.threads = options.threads;
     std::vector<dock::Result> pool;
     const auto baseline = dock::search(grid, box, ligand, search, &pool);
     if (pool.size() > search.starts + search.box_restart + search.basin_restart || baseline.size() > mode_limit)

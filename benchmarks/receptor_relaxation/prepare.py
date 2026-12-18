@@ -35,8 +35,17 @@ def _arguments(argv):
     parser.add_argument("--out-dir", type=Path, required=True, help="new output directory")
     parser.add_argument("--omit-heterogen", action="append", default=[], metavar="CHAIN:SEQ:COMP",
                         help="explicit nonmetal, noncovalent residue omission; repeat as needed")
-    parser.add_argument("--no-minimization", action="store_true", help="repair only, without OBC2 minimization")
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--no-minimization", action="store_true", help="repair only, without OBC2 minimization")
+    options.add_argument("--frames-ps", type=int, nargs="+", metavar="PS",
+                         help="sample restrained protein snapshots at increasing nonnegative integer times in ps")
+    parser.add_argument("--md-platform", choices=("CPU", "OpenCL"),
+                        help="OpenMM platform for the optional trajectory (default CPU)")
     args = parser.parse_args(argv)
+    if args.md_platform and not args.frames_ps:
+        parser.error("--md-platform requires --frames-ps")
+    if args.frames_ps and (args.frames_ps[0] < 0 or args.frames_ps != sorted(set(args.frames_ps))):
+        parser.error("--frames-ps requires strictly increasing nonnegative integers")
     if not args.receptor.is_file() or args.receptor.suffix.lower() not in {".pdb", ".ent", ".cif", ".mmcif"}:
         parser.error("--receptor must be an existing PDB or mmCIF file")
     if not all(math.isfinite(coordinate) for coordinate in args.center):
@@ -74,13 +83,18 @@ def main(argv=None):
             write_cif(stream, selection, selection.all_atoms)
         report["outputs"]["original"] = "original.cif"
         from relax import prepare
-        prepare(selection, args.out_dir, report, args.no_minimization)
+        prepared = prepare(selection, args.out_dir, report, args.no_minimization)
+        if args.frames_ps:
+            from snapshots import sample_frames
+            sample_frames(selection, *prepared, args.out_dir, report, args.frames_ps, args.md_platform or "CPU")
         report["status"] = "repair_only" if args.no_minimization else "accepted"
     except (ImportError, OSError, ValueError, RuntimeError) as error:
         report["status"] = "failed"
         report["error"] = {"type": type(error).__name__, "message": str(error), **getattr(error, "details", {})}
         if report["minimization_status"] == "running":
             report["minimization_status"] = "failed"
+        if report.get("sampling", {}).get("status") == "running":
+            report["sampling"]["status"] = "failed"
         print(f"receptor preparation failed: {error}", file=sys.stderr)
         status = 1
     report["seconds"]["wall"] = time.perf_counter() - started

@@ -1,0 +1,9 @@
+{
+  "population": "Original PoseBusters v2 PB115 archive-protocol cohort with verified human receptors",
+  "outer_folds": "Fixed five held-out groups from build/sol_poselearn/results.json. Check case disjointness, connected receptor-group disjointness and human UniProt and exact-sequence token disjointness.",
+  "training": "For each fold, call the prior-centered FDWEIGHTS4 refit on cases in the other four folds, preserving original training order and using the CASF two-range prior. No test-guided fitting or changes.",
+  "redocking": "Build/sol_posebusters archived native binary, processed receptor mmCIF and independent start CCD, same stored center, 20 A cube, seed 1, four threads, up to nine modes, thorough preset. Run one native process at a time.",
+  "baseline": "Saved thorough CASF two-range outputs from the original benchmark, independently reproduce archived first and best RMSDs.",
+  "endpoints": "Paired first and top-nine success at symmetry-aware heavy-atom RMSD strictly below 2 A. Record all missing cases. For both rank-one poses, audit the same 26 non-RMSD PoseBusters 0.6.5 redock checks, with the historical bounded UFF energy ratio assessed separately if the 26 checks have no failure.",
+  "uncertainty": "Paired change with 95% interval from 10000 bootstrap replicates over all fixed receptor components, seed 6206. Descriptive external-fold estimates conditional on the archived prior, decoy-training protocol and cohort."
+}

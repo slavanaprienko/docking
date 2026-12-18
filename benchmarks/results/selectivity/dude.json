@@ -1,0 +1,94 @@
+{
+  "provenance": {
+    "local_engine": "Current default, with anonymous ETKDGv3 embeddings and the benchmark crystal pocket.",
+    "enrollment": "All released IDs, with each ID ranked by the best valid state; failures retained at bottom.",
+    "tie_break": "Label-independent SHA256 order by dataset, target and identifier.",
+    "negatives": "Presumed-inactive benchmark decoys."
+  },
+  "panels": {
+    "fabp4": {
+      "pdb": "2NNQ",
+      "eligible_records": 2797,
+      "prepared_records": 2796,
+      "preparation_failure_records": 1,
+      "preparation_failure_reasons": {
+        "ETKDG failed to generate a conformer": 1
+      },
+      "docked_records": 2796,
+      "docking_failure_records": 0,
+      "docking_failure_record_indices": [],
+      "docking_failure_reasons": {},
+      "eligible_ids": 2796,
+      "active_ids": 47,
+      "scored_ids": 2795,
+      "unscored_ids": 1,
+      "unscored_active_ids": 0,
+      "metrics": {
+        "top1_cutoff": 28,
+        "top1_hits": 3,
+        "ef1": 6.37386018237082,
+        "ap": 0.06262325825902079,
+        "auroc": 0.6615171474346571
+      },
+      "score_sha256": "af9e0b2baeaaf05cd15440ad5e8b08ffa2d91598e91634766923e028366f4b83"
+    },
+    "esr1": {
+      "pdb": "1SJ0",
+      "eligible_records": 21068,
+      "prepared_records": 21047,
+      "preparation_failure_records": 21,
+      "preparation_failure_reasons": {
+        "ETKDG failed to generate a conformer": 19,
+        "Generated coordinates disagree with specified stereochemistry": 2
+      },
+      "docked_records": 21047,
+      "docking_failure_records": 0,
+      "docking_failure_record_indices": [],
+      "docking_failure_reasons": {},
+      "eligible_ids": 21046,
+      "active_ids": 383,
+      "scored_ids": 21025,
+      "unscored_ids": 21,
+      "unscored_active_ids": 1,
+      "metrics": {
+        "top1_cutoff": 211,
+        "top1_hits": 69,
+        "ef1": 17.96955935307438,
+        "ap": 0.1726008007391351,
+        "auroc": 0.7503058847255263
+      },
+      "score_sha256": "6f62bc008523ec22c520d6d8598aca79cf7a4d18d3d8f92d50fd209cf4774a15"
+    },
+    "pparg": {
+      "pdb": "2GTK",
+      "eligible_records": 25784,
+      "prepared_records": 25778,
+      "preparation_failure_records": 6,
+      "preparation_failure_reasons": {
+        "ETKDG failed to generate a conformer": 4,
+        "Generated coordinates disagree with specified stereochemistry": 2
+      },
+      "docked_records": 25777,
+      "docking_failure_records": 1,
+      "docking_failure_record_indices": [
+        9920
+      ],
+      "docking_failure_reasons": {
+        "has an invalid rotatable bond length": 1
+      },
+      "eligible_ids": 25740,
+      "active_ids": 484,
+      "scored_ids": 25733,
+      "unscored_ids": 7,
+      "unscored_active_ids": 0,
+      "metrics": {
+        "top1_cutoff": 258,
+        "top1_hits": 59,
+        "ef1": 12.161733615221987,
+        "ap": 0.10812187182041902,
+        "auroc": 0.7760635227501785
+      },
+      "score_sha256": "3a6c97d13173ed2ad292bfea33bc24ad23f7b2116efdc92e3b0aab030f5d7914"
+    }
+  }
+}

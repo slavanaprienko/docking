@@ -1,0 +1,459 @@
+{
+  "prediction_receipt_sha256": "c8444807db87889c5b2415fae204a835411a31074e5431f69e6678912b8ac6c2",
+  "endpoints": {
+    "active": {
+      "methods": {
+        "frozen_ligand": {
+          "macro_average_precision": 0.2730535687257484,
+          "macro_auroc": 0.6796233144344843,
+          "hits": 55,
+          "nominations": 150,
+          "targets": {
+            "BRAF": {
+              "positives": 33,
+              "average_precision": 0.12339813893169861,
+              "auroc": 0.6780235750040368,
+              "hits": 5,
+              "nominations": 30
+            },
+            "EGFR": {
+              "positives": 54,
+              "average_precision": 0.3974771217319238,
+              "auroc": 0.714876315429821,
+              "hits": 13,
+              "nominations": 30
+            },
+            "KIT": {
+              "positives": 134,
+              "average_precision": 0.5794690771127219,
+              "auroc": 0.777233960069781,
+              "hits": 24,
+              "nominations": 30
+            },
+            "LCK": {
+              "positives": 69,
+              "average_precision": 0.2056258722320813,
+              "auroc": 0.6530264279624893,
+              "hits": 11,
+              "nominations": 30
+            },
+            "MET": {
+              "positives": 24,
+              "average_precision": 0.059297633620315975,
+              "auroc": 0.5749562937062938,
+              "hits": 2,
+              "nominations": 30
+            }
+          }
+        },
+        "calibrated_ligand": {
+          "macro_average_precision": 0.32733395684669325,
+          "macro_auroc": 0.7689119846177771,
+          "hits": 54,
+          "nominations": 150,
+          "targets": {
+            "BRAF": {
+              "positives": 33,
+              "average_precision": 0.24951826762370707,
+              "auroc": 0.8226492276225846,
+              "hits": 9,
+              "nominations": 30
+            },
+            "EGFR": {
+              "positives": 54,
+              "average_precision": 0.4436827571680705,
+              "auroc": 0.810817274839415,
+              "hits": 11,
+              "nominations": 30
+            },
+            "KIT": {
+              "positives": 134,
+              "average_precision": 0.5926293487845309,
+              "auroc": 0.8120275247140919,
+              "hits": 20,
+              "nominations": 30
+            },
+            "LCK": {
+              "positives": 69,
+              "average_precision": 0.2777956017381717,
+              "auroc": 0.7251876907845887,
+              "hits": 13,
+              "nominations": 30
+            },
+            "MET": {
+              "positives": 24,
+              "average_precision": 0.07304380891898622,
+              "auroc": 0.6738782051282051,
+              "hits": 1,
+              "nominations": 30
+            }
+          }
+        },
+        "hybrid": {
+          "macro_average_precision": 0.35559425717805737,
+          "macro_auroc": 0.7897229308143595,
+          "hits": 56,
+          "nominations": 150,
+          "targets": {
+            "BRAF": {
+              "positives": 33,
+              "average_precision": 0.2667850047186543,
+              "auroc": 0.820119489746488,
+              "hits": 10,
+              "nominations": 30
+            },
+            "EGFR": {
+              "positives": 54,
+              "average_precision": 0.5265602953920759,
+              "auroc": 0.8701312013120132,
+              "hits": 11,
+              "nominations": 30
+            },
+            "KIT": {
+              "positives": 134,
+              "average_precision": 0.6137953145825784,
+              "auroc": 0.8224785165083672,
+              "hits": 22,
+              "nominations": 30
+            },
+            "LCK": {
+              "positives": 69,
+              "average_precision": 0.2861891833542492,
+              "auroc": 0.7601133019827846,
+              "hits": 8,
+              "nominations": 30
+            },
+            "MET": {
+              "positives": 24,
+              "average_precision": 0.08464148784272907,
+              "auroc": 0.6757721445221445,
+              "hits": 5,
+              "nominations": 30
+            }
+          }
+        },
+        "native": {
+          "macro_average_precision": 0.30839195478092507,
+          "macro_auroc": 0.758406642186427,
+          "hits": 46,
+          "nominations": 150,
+          "targets": {
+            "BRAF": {
+              "positives": 33,
+              "average_precision": 0.19613897796775948,
+              "auroc": 0.76850207223209,
+              "hits": 5,
+              "nominations": 30
+            },
+            "EGFR": {
+              "positives": 54,
+              "average_precision": 0.4331305919737578,
+              "auroc": 0.8160789941232746,
+              "hits": 12,
+              "nominations": 30
+            },
+            "KIT": {
+              "positives": 134,
+              "average_precision": 0.49904321928857404,
+              "auroc": 0.7643115590876784,
+              "hits": 15,
+              "nominations": 30
+            },
+            "LCK": {
+              "positives": 69,
+              "average_precision": 0.33506068076962015,
+              "auroc": 0.7870362731347799,
+              "hits": 10,
+              "nominations": 30
+            },
+            "MET": {
+              "positives": 24,
+              "average_precision": 0.07858630390491389,
+              "auroc": 0.6561043123543124,
+              "hits": 4,
+              "nominations": 30
+            }
+          }
+        }
+      },
+      "hybrid_minus_calibrated_macro_AP": 0.02826030033136412,
+      "hybrid_minus_calibrated_macro_AP_bootstrap": {
+        "draws": 2000,
+        "interval95": [
+          -0.029635670163909167,
+          0.06938907034066523
+        ]
+      },
+      "target_shuffle": {
+        "n": 31,
+        "macro_AP_mean": 0.3182567090934515,
+        "macro_AP_range": [
+          0.30003586197852367,
+          0.3437670562263408
+        ],
+        "macro_AP_each": [
+          0.32733893178260304,
+          0.31383156267807827,
+          0.32093421240873604,
+          0.30984615611254124,
+          0.31500473206594665,
+          0.3217260140240123,
+          0.30645462554710334,
+          0.327551986301522,
+          0.32054111781115513,
+          0.3198009877908036,
+          0.3437670562263408,
+          0.31901720922620613,
+          0.31123674341364926,
+          0.3238620796772295,
+          0.31365438285237296,
+          0.3227938402698888,
+          0.3153148276876102,
+          0.32836570227904094,
+          0.3011596834601772,
+          0.32712575284861156,
+          0.31169454926976314,
+          0.3257506926283298,
+          0.30003586197852367,
+          0.3275162611890813,
+          0.32427251745666136,
+          0.333746280715555,
+          0.32203412252728225,
+          0.31327246343843873,
+          0.3097384644351693,
+          0.30534057772381445,
+          0.3032285860707468
+        ],
+        "empirical_upper_tail": 0.03125,
+        "hits_mean": 45.903225806451616
+      }
+    },
+    "strict_selective": {
+      "methods": {
+        "frozen_ligand": {
+          "macro_average_precision": 0.12009899671760853,
+          "macro_auroc": 0.7025801702876057,
+          "hits": 4,
+          "nominations": 150,
+          "targets": {
+            "BRAF": {
+              "positives": 0,
+              "average_precision": null,
+              "auroc": null,
+              "hits": 0,
+              "nominations": 30
+            },
+            "EGFR": {
+              "positives": 5,
+              "average_precision": 0.28267857142857145,
+              "auroc": 0.9813874788494078,
+              "hits": 2,
+              "nominations": 30
+            },
+            "KIT": {
+              "positives": 13,
+              "average_precision": 0.07352717615436986,
+              "auroc": 0.7391476448080222,
+              "hits": 2,
+              "nominations": 30
+            },
+            "LCK": {
+              "positives": 2,
+              "average_precision": 0.004091242569884262,
+              "auroc": 0.3872053872053872,
+              "hits": 0,
+              "nominations": 30
+            },
+            "MET": {
+              "positives": 0,
+              "average_precision": null,
+              "auroc": null,
+              "hits": 0,
+              "nominations": 30
+            }
+          }
+        },
+        "calibrated_ligand": {
+          "macro_average_precision": 0.010719389931828716,
+          "macro_auroc": 0.24468954172367005,
+          "hits": 1,
+          "nominations": 150,
+          "targets": {
+            "BRAF": {
+              "positives": 0,
+              "average_precision": null,
+              "auroc": null,
+              "hits": 0,
+              "nominations": 30
+            },
+            "EGFR": {
+              "positives": 5,
+              "average_precision": 0.008532423208191127,
+              "auroc": 0.11336717428087989,
+              "hits": 0,
+              "nominations": 30
+            },
+            "KIT": {
+              "positives": 13,
+              "average_precision": 0.020345438079220794,
+              "auroc": 0.3850112151998945,
+              "hits": 1,
+              "nominations": 30
+            },
+            "LCK": {
+              "positives": 2,
+              "average_precision": 0.0032803085080742346,
+              "auroc": 0.23569023569023573,
+              "hits": 0,
+              "nominations": 30
+            },
+            "MET": {
+              "positives": 0,
+              "average_precision": null,
+              "auroc": null,
+              "hits": 0,
+              "nominations": 30
+            }
+          }
+        },
+        "hybrid": {
+          "macro_average_precision": 0.014323602805307931,
+          "macro_auroc": 0.45897427173965183,
+          "hits": 1,
+          "nominations": 150,
+          "targets": {
+            "BRAF": {
+              "positives": 0,
+              "average_precision": null,
+              "auroc": null,
+              "hits": 0,
+              "nominations": 30
+            },
+            "EGFR": {
+              "positives": 5,
+              "average_precision": 0.009398496240601503,
+              "auroc": 0.20473773265651435,
+              "hits": 0,
+              "nominations": 30
+            },
+            "KIT": {
+              "positives": 13,
+              "average_precision": 0.024986175017756566,
+              "auroc": 0.46932312970048823,
+              "hits": 1,
+              "nominations": 30
+            },
+            "LCK": {
+              "positives": 2,
+              "average_precision": 0.008586137157565728,
+              "auroc": 0.7028619528619529,
+              "hits": 0,
+              "nominations": 30
+            },
+            "MET": {
+              "positives": 0,
+              "average_precision": null,
+              "auroc": null,
+              "hits": 0,
+              "nominations": 30
+            }
+          }
+        },
+        "native": {
+          "macro_average_precision": 0.020866404904071042,
+          "macro_auroc": 0.4878092618171794,
+          "hits": 0,
+          "nominations": 150,
+          "targets": {
+            "BRAF": {
+              "positives": 0,
+              "average_precision": null,
+              "auroc": null,
+              "hits": 0,
+              "nominations": 30
+            },
+            "EGFR": {
+              "positives": 5,
+              "average_precision": 0.038920905199974966,
+              "auroc": 0.8426395939086295,
+              "hits": 0,
+              "nominations": 30
+            },
+            "KIT": {
+              "positives": 13,
+              "average_precision": 0.020797947615482818,
+              "auroc": 0.47011479086950786,
+              "hits": 0,
+              "nominations": 30
+            },
+            "LCK": {
+              "positives": 2,
+              "average_precision": 0.0028803618967553394,
+              "auroc": 0.15067340067340068,
+              "hits": 0,
+              "nominations": 30
+            },
+            "MET": {
+              "positives": 0,
+              "average_precision": null,
+              "auroc": null,
+              "hits": 0,
+              "nominations": 30
+            }
+          }
+        }
+      },
+      "hybrid_minus_calibrated_macro_AP": 0.003604212873479215,
+      "hybrid_minus_calibrated_macro_AP_bootstrap": {
+        "draws": 2000,
+        "interval95": [
+          0.0010165875152113985,
+          0.012354717879347124
+        ]
+      },
+      "target_shuffle": {
+        "n": 31,
+        "macro_AP_mean": 0.012784832711617898,
+        "macro_AP_range": [
+          0.011238755271469733,
+          0.015871141807422003
+        ],
+        "macro_AP_each": [
+          0.011634979891500587,
+          0.013724620520346198,
+          0.012190445327552262,
+          0.011556380345555265,
+          0.01396443791969913,
+          0.012310913843372876,
+          0.012275901202219927,
+          0.012506521713682573,
+          0.012172098242704979,
+          0.012080511422376738,
+          0.011951934572640953,
+          0.0138608163369877,
+          0.013442177603420176,
+          0.014893758473114763,
+          0.013016289096574962,
+          0.015396079146071938,
+          0.011238755271469733,
+          0.012544729059448293,
+          0.012266609569523463,
+          0.01223007261237803,
+          0.013264174287441173,
+          0.012144605475016586,
+          0.012363944739964923,
+          0.012074186207707484,
+          0.013075552387175149,
+          0.015871141807422003,
+          0.01323914158098026,
+          0.012663666733794232,
+          0.012250731607630317,
+          0.011605497184991655,
+          0.012519139877390494
+        ],
+        "empirical_upper_tail": 0.125,
+        "hits_mean": 0.4838709677419355
+      }
+    }
+  }
+}

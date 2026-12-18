@@ -1,0 +1,86 @@
+{
+  "provenance": {
+    "local_engine": "Current default, with anonymous ETKDGv3 embeddings and the benchmark crystal pocket.",
+    "enrollment": "All released IDs, with each ID ranked by the best valid state; failures retained at bottom.",
+    "tie_break": "Label-independent SHA256 order by dataset, target and identifier.",
+    "negatives": "Presumed-inactive benchmark decoys."
+  },
+  "panels": {
+    "parp-1": {
+      "pdb": "3L3M",
+      "eligible_records": 1205,
+      "prepared_records": 1204,
+      "preparation_failure_records": 1,
+      "preparation_failure_reasons": {
+        "ETKDG failed to generate a conformer": 1
+      },
+      "docked_records": 1204,
+      "docking_failure_records": 0,
+      "docking_failure_record_indices": [],
+      "docking_failure_reasons": {},
+      "eligible_ids": 1205,
+      "active_ids": 40,
+      "scored_ids": 1204,
+      "unscored_ids": 1,
+      "unscored_active_ids": 0,
+      "metrics": {
+        "top1_cutoff": 13,
+        "top1_hits": 1,
+        "ef1": 2.3173076923076925,
+        "ap": 0.08734412484997894,
+        "auroc": 0.7392918454935623
+      },
+      "score_sha256": "a6ce516c55e09f186976954d7f14f1f3182f241e910c21a3de6919810a6a946d"
+    },
+    "hsp90": {
+      "pdb": "1UY6",
+      "eligible_records": 1214,
+      "prepared_records": 1214,
+      "preparation_failure_records": 0,
+      "preparation_failure_reasons": {},
+      "docked_records": 1214,
+      "docking_failure_records": 0,
+      "docking_failure_record_indices": [],
+      "docking_failure_reasons": {},
+      "eligible_ids": 1214,
+      "active_ids": 40,
+      "scored_ids": 1214,
+      "unscored_ids": 0,
+      "unscored_active_ids": 0,
+      "metrics": {
+        "top1_cutoff": 13,
+        "top1_hits": 0,
+        "ef1": 0.0,
+        "ap": 0.03022814081514112,
+        "auroc": 0.4544399488926747
+      },
+      "score_sha256": "fa5349a8da634d80a0294f1770c0759c14d39053a02d6de5d29bd8adde933cdc"
+    },
+    "ar": {
+      "pdb": "1E3G",
+      "eligible_records": 644,
+      "prepared_records": 643,
+      "preparation_failure_records": 1,
+      "preparation_failure_reasons": {
+        "ETKDG failed to generate a conformer": 1
+      },
+      "docked_records": 643,
+      "docking_failure_records": 0,
+      "docking_failure_record_indices": [],
+      "docking_failure_reasons": {},
+      "eligible_ids": 644,
+      "active_ids": 40,
+      "scored_ids": 643,
+      "unscored_ids": 1,
+      "unscored_active_ids": 0,
+      "metrics": {
+        "top1_cutoff": 7,
+        "top1_hits": 3,
+        "ef1": 6.9,
+        "ap": 0.20200979324042426,
+        "auroc": 0.7124586092715232
+      },
+      "score_sha256": "ad9373381853ee6d716036115ed07d7baeba0106371cc816330c9919615535fd"
+    }
+  }
+}

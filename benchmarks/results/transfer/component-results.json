@@ -1,0 +1,231 @@
+{
+  "registration_sha256": "2a762e822cb3a0f38735ad754b12432e2c39f3b802d7a36093b133f196225119",
+  "extraction_sha256": "742c47de47e3ddb4ab79845e09c8cf3e84eb9b08e4903fb487de6b4c1cb60445",
+  "modeling_sha256": "fb5261a34eeedd90551416a426ddaef365e62dee4b1211964db1ba2f3511d947",
+  "panels": {
+    "ESR1_ago": {
+      "fit_seconds": 1.8458665418438613,
+      "predictions_sha256": "3ffabb732f8f4bebb5c38499b560234a68765f83393d0138e8acde429f95f1b0",
+      "max_archived_margin_difference": 0.0,
+      "matched": {
+        "n": 4372,
+        "positives": 7,
+        "metrics": {
+          "energy_only": {
+            "ap": 0.005636633499694002,
+            "auroc": 0.2900670921289478,
+            "top1_cutoff": 44,
+            "top1_hits": 1,
+            "ef1": 14.194805194805195
+          },
+          "energy_plus_terms": {
+            "ap": 0.003969298410577941,
+            "auroc": 0.46041564392079853,
+            "top1_cutoff": 44,
+            "top1_hits": 0,
+            "ef1": 0.0
+          }
+        },
+        "terms_only_hits": [],
+        "energy_only_hits": [
+          "144207495"
+        ]
+      },
+      "full_eligible": {
+        "n": 4400,
+        "positives": 7,
+        "metrics": {
+          "energy_only": {
+            "ap": 0.005635014221927422,
+            "auroc": 0.2935189099541478,
+            "top1_cutoff": 44,
+            "top1_hits": 1,
+            "ef1": 14.285714285714286
+          },
+          "energy_plus_terms": {
+            "ap": 0.003959401347108592,
+            "auroc": 0.4604077916165328,
+            "top1_cutoff": 44,
+            "top1_hits": 0,
+            "ef1": 0.0
+          }
+        },
+        "terms_only_hits": [],
+        "energy_only_hits": [
+          "144207495"
+        ]
+      }
+    },
+    "ESR1_ant": {
+      "fit_seconds": 1.7427798749413341,
+      "predictions_sha256": "b87f98d76f6b57394f574b8691f00c0afb37f35244e669e89a92d088ceff020a",
+      "max_archived_margin_difference": 0.0,
+      "matched": {
+        "n": 3914,
+        "positives": 80,
+        "metrics": {
+          "energy_only": {
+            "ap": 0.11658436825592984,
+            "auroc": 0.7117566510172144,
+            "top1_cutoff": 40,
+            "top1_hits": 10,
+            "ef1": 12.23125
+          },
+          "energy_plus_terms": {
+            "ap": 0.12444095326252508,
+            "auroc": 0.7348167709963486,
+            "top1_cutoff": 40,
+            "top1_hits": 11,
+            "ef1": 13.454375
+          }
+        },
+        "terms_only_hits": [
+          "144204227",
+          "144208667",
+          "144210942"
+        ],
+        "energy_only_hits": [
+          "144205717",
+          "144211001"
+        ]
+      },
+      "full_eligible": {
+        "n": 3916,
+        "positives": 80,
+        "metrics": {
+          "energy_only": {
+            "ap": 0.11655833830344389,
+            "auroc": 0.7116560218978103,
+            "top1_cutoff": 40,
+            "top1_hits": 10,
+            "ef1": 12.2375
+          },
+          "energy_plus_terms": {
+            "ap": 0.12441018342515309,
+            "auroc": 0.7347138946819605,
+            "top1_cutoff": 40,
+            "top1_hits": 11,
+            "ef1": 13.46125
+          }
+        },
+        "terms_only_hits": [
+          "144204227",
+          "144208667",
+          "144210942"
+        ],
+        "energy_only_hits": [
+          "144205717",
+          "144211001"
+        ]
+      }
+    },
+    "PPARG": {
+      "fit_seconds": 1.8218258749693632,
+      "predictions_sha256": "06aa901efe0a492fc1b2e75ba01121019b0e9fc9c32f205a52f3543a9332be4d",
+      "max_archived_margin_difference": 0.0,
+      "matched": {
+        "n": 4102,
+        "positives": 22,
+        "metrics": {
+          "energy_only": {
+            "ap": 0.035024543164121444,
+            "auroc": 0.7465017825311944,
+            "top1_cutoff": 42,
+            "top1_hits": 3,
+            "ef1": 13.318181818181818
+          },
+          "energy_plus_terms": {
+            "ap": 0.04217624106518187,
+            "auroc": 0.7803698752228163,
+            "top1_cutoff": 42,
+            "top1_hits": 3,
+            "ef1": 13.318181818181818
+          }
+        },
+        "terms_only_hits": [],
+        "energy_only_hits": []
+      },
+      "full_eligible": {
+        "n": 4105,
+        "positives": 22,
+        "metrics": {
+          "energy_only": {
+            "ap": 0.03502403464364323,
+            "auroc": 0.7466101128849109,
+            "top1_cutoff": 42,
+            "top1_hits": 3,
+            "ef1": 13.327922077922079
+          },
+          "energy_plus_terms": {
+            "ap": 0.04217577835618637,
+            "auroc": 0.7804533208647829,
+            "top1_cutoff": 42,
+            "top1_hits": 3,
+            "ef1": 13.327922077922079
+          }
+        },
+        "terms_only_hits": [],
+        "energy_only_hits": []
+      }
+    },
+    "TP53": {
+      "fit_seconds": 1.4653755410108715,
+      "predictions_sha256": "86325114acd47c90d5893ad0b19bfaf56889519f656c7411857e3e43faaa38f4",
+      "max_archived_margin_difference": 0.0,
+      "matched": {
+        "n": 3418,
+        "positives": 64,
+        "metrics": {
+          "energy_only": {
+            "ap": 0.11271183620372087,
+            "auroc": 0.7275780784138342,
+            "top1_cutoff": 35,
+            "top1_hits": 10,
+            "ef1": 15.258928571428571
+          },
+          "energy_plus_terms": {
+            "ap": 0.11253407673858633,
+            "auroc": 0.7281091607036374,
+            "top1_cutoff": 35,
+            "top1_hits": 9,
+            "ef1": 13.733035714285714
+          }
+        },
+        "terms_only_hits": [
+          "144211487"
+        ],
+        "energy_only_hits": [
+          "144204443",
+          "144206197"
+        ]
+      },
+      "full_eligible": {
+        "n": 3420,
+        "positives": 64,
+        "metrics": {
+          "energy_only": {
+            "ap": 0.11268564215388563,
+            "auroc": 0.7274843563766389,
+            "top1_cutoff": 35,
+            "top1_hits": 10,
+            "ef1": 15.267857142857142
+          },
+          "energy_plus_terms": {
+            "ap": 0.11250414722512325,
+            "auroc": 0.7280337455303934,
+            "top1_cutoff": 35,
+            "top1_hits": 9,
+            "ef1": 13.741071428571429
+          }
+        },
+        "terms_only_hits": [
+          "144211487"
+        ],
+        "energy_only_hits": [
+          "144204443",
+          "144206197"
+        ]
+      }
+    }
+  }
+}

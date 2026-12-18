@@ -1,0 +1,169 @@
+{
+  "registered_pockets": 11,
+  "evaluable_pockets": 10,
+  "registered_ligands": 2977,
+  "scored_ligands": 2702,
+  "unavailable_pockets": {
+    "ESR1_HUMAN_300_553_0": "timeout"
+  },
+  "macro_mean": {
+    "auroc": 0.480448,
+    "recall5": 0.04338461538461539,
+    "raw_ef5": 0.839010989010989
+  },
+  "by_pocket": [
+    {
+      "pocket": "AL1A1_HUMAN_4_501_0",
+      "metrics": {
+        "strong_positives": 4,
+        "background": 250,
+        "top_n": 13,
+        "top_n_positives": 0,
+        "auroc": 0.338,
+        "recall5": 0.0,
+        "raw_ef5": 0.0
+      },
+      "status": {
+        "docked": 254
+      }
+    },
+    {
+      "pocket": "ESR1_HUMAN_300_553_0"
+    },
+    {
+      "pocket": "GLCM_HUMAN_40_536_0",
+      "metrics": {
+        "strong_positives": 10,
+        "background": 250,
+        "top_n": 13,
+        "top_n_positives": 0,
+        "auroc": 0.3764,
+        "recall5": 0.0,
+        "raw_ef5": 0.0
+      },
+      "status": {
+        "docked": 260
+      }
+    },
+    {
+      "pocket": "KPYM_HUMAN_2_531_0",
+      "metrics": {
+        "strong_positives": 25,
+        "background": 250,
+        "top_n": 14,
+        "top_n_positives": 0,
+        "auroc": 0.37616,
+        "recall5": 0.0,
+        "raw_ef5": 0.0
+      },
+      "status": {
+        "docked": 275
+      }
+    },
+    {
+      "pocket": "NR1H2_HUMAN_213_460_0",
+      "metrics": {
+        "strong_positives": 13,
+        "background": 250,
+        "top_n": 14,
+        "top_n_positives": 2,
+        "auroc": 0.368,
+        "recall5": 0.15384615384615385,
+        "raw_ef5": 2.8901098901098905
+      },
+      "status": {
+        "docked": 263
+      }
+    },
+    {
+      "pocket": "OPRK_HUMAN_55_347_TM_0",
+      "metrics": {
+        "strong_positives": 25,
+        "background": 250,
+        "top_n": 14,
+        "top_n_positives": 1,
+        "auroc": 0.48096,
+        "recall5": 0.04,
+        "raw_ef5": 0.7857142857142857
+      },
+      "status": {
+        "docked": 275
+      }
+    },
+    {
+      "pocket": "P53_HUMAN_94_306_0",
+      "metrics": {
+        "strong_positives": 25,
+        "background": 250,
+        "top_n": 14,
+        "top_n_positives": 1,
+        "auroc": 0.46912,
+        "recall5": 0.04,
+        "raw_ef5": 0.7857142857142857
+      },
+      "status": {
+        "docked": 275
+      }
+    },
+    {
+      "pocket": "PIM1_HUMAN_121_402_0",
+      "metrics": {
+        "strong_positives": 25,
+        "background": 250,
+        "top_n": 14,
+        "top_n_positives": 0,
+        "auroc": 0.43072,
+        "recall5": 0.0,
+        "raw_ef5": 0.0
+      },
+      "status": {
+        "docked": 275
+      }
+    },
+    {
+      "pocket": "PK3CG_HUMAN_143_1102_0",
+      "metrics": {
+        "strong_positives": 25,
+        "background": 250,
+        "top_n": 14,
+        "top_n_positives": 0,
+        "auroc": 0.6536,
+        "recall5": 0.0,
+        "raw_ef5": 0.0
+      },
+      "status": {
+        "docked": 275
+      }
+    },
+    {
+      "pocket": "PPARG_HUMAN_229_505_0",
+      "metrics": {
+        "strong_positives": 25,
+        "background": 250,
+        "top_n": 14,
+        "top_n_positives": 3,
+        "auroc": 0.76976,
+        "recall5": 0.12,
+        "raw_ef5": 2.3571428571428568
+      },
+      "status": {
+        "docked": 275
+      }
+    },
+    {
+      "pocket": "RORG_HUMAN_262_508_0",
+      "metrics": {
+        "strong_positives": 25,
+        "background": 250,
+        "top_n": 14,
+        "top_n_positives": 2,
+        "auroc": 0.54176,
+        "recall5": 0.08,
+        "raw_ef5": 1.5714285714285714
+      },
+      "status": {
+        "docked": 275
+      }
+    }
+  ]
+}

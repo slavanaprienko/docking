@@ -1,26 +1,28 @@
 # Fixed Dock
 
-Fixed Dock is an independent CPU docking engine for small molecules. Use it to generate binding poses, rank a library, or compare several structures of the same pocket. It runs locally and needs no external docking engine or neural checkpoint.
+Fixed Dock is an independent CPU docking engine for small molecules. Generate poses, compare receptor structures or rank a library from measured assay results. The engine runs locally without an external docking program or neural checkpoint.
 
-**A larger search helped most when the pocket center was slightly wrong.** With the center shifted by 3 Å, Fixed Dock recovered a near-native pose in the top nine in **85 of 90 runs**, up from **61** with the default search. Median time rose from **44 to 194 ms**. This comparison used 30 human complexes, three seeds each, and fitted weights for the thorough search. [Search settings and repeat runs](benchmarks/results/deep-search/README.md)
+**Fixed Dock 0.6 recovered a physically valid first pose on 20 of 32 human Astex complexes** with its new interaction weights. The previous fit and AutoDock Vina each recovered 15. The gain was smaller on a broader panel and disappeared on unbound receptors. The new weights are optional.
 
-> **Unmaintained research artifact.** AI coding agents created Fixed Dock autonomously. The author provides no maintenance or support.
+> **Unmaintained research artifact.** AI coding agents created this software autonomously. The author provides no maintenance or support.
+
+[Latest release](https://github.com/slavanaprienko/fixed-dock/releases/latest) · [Quick start](#install-and-run) · [Workflows](docs/workflows.md) · [Benchmark report](benchmarks/results/transfer/README.md)
 
 ## How does it compare?
 
-On 59 distinct human proteins with supplied pocket centers, thorough search found a near-native pose in the top nine more often than Vina. Vina put one first slightly more often. The sample is too small to establish a winner.
+Each cell counts correct first poses. A geometric hit requires symmetry-aware heavy-atom RMSD below 2 Å. The Astex and PoseBusters rows also require physical validity. Both Fixed Dock columns use the same thorough search.
 
-| Engine and search | First pose correct | At least one correct in the top nine |
-| --- | ---: | ---: |
-| Fixed Dock default | 17/59 | 36/59 |
-| Fixed Dock `--thorough` | 26/59 | 42/59 |
-| AutoDock Vina 1.2.7 | 27/59 | 38/59 |
+| Test | Earlier weights | Refitted weights | Vina 1.2.7 |
+| --- | ---: | ---: | ---: |
+| Human Astex, supplied pocket | 15/32 | **20/32** | 15/32 |
+| Human PoseBusters, held-out receptor groups | 55/115 | **57/115** | — |
+| Unbound receptors, supplied pocket, geometry only | 3/21 | 3/21 | 3/21 |
 
-Here, “correct” means symmetry-aware heavy-atom RMSD below 2 Å. The panel combines 38 ligand-bound structures with the ligand removed and 21 unbound structures. The top-nine difference was **+6.8 percentage points** for thorough search, with a paired 95% interval from **−5.1 to +18.6**. [All five search profiles, individual cases and uncertainty](benchmarks/results/comparison/README.md)
+Astex excluded receptors linked to PoseBusters training by accession or identical sequence. The refit gained nine first poses and lost four against Vina. Both found a correct pose in the first nine for 24 of 32 cases. The sample is too small to establish superiority. [Per-case results, training overlap and uncertainty](benchmarks/results/transfer/README.md#pose-recovery-with-refitted-weights)
 
-**Speed.** In an earlier four-thread Apple M2 test on 80 Astex complexes, Fixed Dock 0.2.1 and Vina 1.2.7 each recovered 61 top-nine hits. Median times were 37 ms and 4.41 s. The median paired speedup was **117.7×**. Each engine used its own preparation and search settings. This timing predates the new presets. [Timing records](benchmarks/results/runtime/astex-vina.json) · [Protocol](benchmarks/checkpoint.md)
+**Virtual screening.** A ligand-only ensemble recovered 48 actives in 492 shortlist slots across five assays with held-out scaffolds. Adding 20% native docking rank reduced the count to 40. On the separate six-assay official validation split, those methods found 10 and 7 actives in 274 slots. Both used known assay labels. [Screening results and matched comparisons](benchmarks/results/transfer/README.md#screening-with-known-assay-labels)
 
-**Virtual screening.** On four LIT-PCBA assays, the default ranking kept only 21 of 173 actives in the top 5%. Redocking that shortlist raised the number of actives in the top 1% from two to three. A published AutoDock-GPU plus GNINA ranking found eight on the same compound IDs. Check enrichment on known actives and inactives before relying on a shortlist. [Screening comparisons and caveats](benchmarks/results/comparison/README.md#virtual-screening)
+**Speed.** In an earlier four-thread Apple M2 test, Fixed Dock 0.2.1 and Vina 1.2.7 each recovered 61 top-nine hits on 80 Astex complexes. Median times were 37 ms and 4.41 s. The median paired speedup was **117.7×**. Each engine used its own preparation and search settings. This timing predates the thorough preset. [Timing records](benchmarks/results/runtime/astex-vina.json) · [Search budgets](benchmarks/results/deep-search/README.md)
 
 ## Install and run
 
@@ -45,14 +47,15 @@ build/.venv/bin/python -m fixed_dock \
 
 For a PDB receptor and SDF library, use `--receptor protein.pdb --ligand candidates.sdf` and supply the pocket with `--center X Y Z`. PDB or mmCIF receptors and ligand files may be gzip-compressed. Run `python -m fixed_dock --help` for conversion, box, and output options. For prepared CCD inputs, `build/fixed-dock --help` lists the native search and streaming options.
 
-For a larger search budget, try [the thorough and iterative presets](docs/workflows.md#spend-more-cpu-time-on-pose-accuracy). On 24 targets with protein-predicted sites, fitted thorough search recovered 8 physically valid top-nine hits versus 9 for Vina. [Results and limitations](benchmarks/results/deep-search/README.md)
+To try the refitted weights, add `--thorough --score-weights benchmarks/weights/pb-pairwise.fdweights` and use a new output directory. See [the thorough and iterative presets](docs/workflows.md#spend-more-cpu-time-on-pose-accuracy). On 24 targets with protein-predicted sites, both fitted profiles recovered 8 physically valid top-nine hits versus 9 for Vina. [Results and limitations](benchmarks/results/deep-search/README.md)
 
 ## Choose a workflow
 
 | Starting information | Example |
 | --- | --- |
 | A co-crystal with a known site | [Redock at the observed pocket](docs/workflows.md#redock-at-a-co-crystal-pocket) |
-| Known binders or measured actives and inactives | [Rank a library and dock the shortlist](docs/workflows.md#rank-with-known-binders) |
+| Measured actives and inactives | [Train a ligand ensemble and rank a library](docs/workflows.md#rank-an-unlabeled-library-with-measured-controls) |
+| Known binders only | [Rank a library and dock the shortlist](docs/workflows.md#rank-with-known-binders) |
 | A receptor with no known ligands | [Use a supplied or protein-predicted site](docs/workflows.md#dock-without-known-ligands) |
 | Several structures of the same pocket | [Compare states with a shared shortlist](docs/workflows.md#compare-receptor-states) |
 | Co-crystals and assay controls | [Fit and qualify a receptor ensemble](docs/workflows.md#fit-and-qualify-a-pocket-campaign) |

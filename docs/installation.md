@@ -12,7 +12,7 @@ cmake --build build --parallel
 build/fixed-dock --version
 ```
 
-Optional targets include `fixed-dock-pose-terms` for score fitting and `fixed-dock-parallel-refine` for the tested Apple Clang ARM64 refinement configuration. Enable the latter with `-DFIXED_DOCK_BUILD_PARALLEL_REFINE=ON` when configuring. `cmake --install build --prefix "$HOME/.local"` installs the default native executable, library, documentation, and example inputs.
+Optional targets include `fixed-dock-pose-terms` for the [pose selector](../benchmarks/results/transfer/README.md#reproduce-the-coefficient-fit) and score fitting, and `fixed-dock-parallel-refine` for the tested Apple Clang ARM64 refinement configuration. Enable the latter with `-DFIXED_DOCK_BUILD_PARALLEL_REFINE=ON` when configuring. `cmake --install build --prefix "$HOME/.local"` installs the native executable, library, documentation, two optional weight profiles and example inputs.
 
 ## Install the Python tools
 

@@ -1,0 +1,4045 @@
+{
+  "evidence": {
+    "rdkit": "2026.09.3",
+    "posebusters": "0.6.5",
+    "source_report_sha256": {
+      "refit": "945bf157e7ae94c1eaf5cb4b19a48e7b6081988056d7619d3d90e8b3709bfa07",
+      "original_fitted": "98f2aac1dee23f86a574cb0556bd3a88c36374127b46558b6d6e64003c26bc6e",
+      "vina": "2a92273a434a4a449921a78c73e158253085e39d8edcc03dfe087731f6966a58"
+    },
+    "repair_report_sha256": {
+      "astex-vina": "416795519489ec450b5f728c24e735eaed711a7f5a6536402d823dc0db86786c",
+      "astex-vina-ion-repairs": "2e423615a3d46498f188a877bf8b602e12e9de9c465038f88de037842be24451",
+      "astex-vina-iron-repairs": "3fc1b1efd6b8a85cb2c00f3979dbcbe061440ab2fc2a28e2179294359b96f7ff"
+    },
+    "cohort_sha256": "eed417208d5c72b3e6fe239de796e934eaa54cdab853a11f773199b99c9dc713",
+    "audit_sha256": "a780a3f7ab432dc3da9e9b4cbf644ab755e7ef94a272ea60c9499989136ae287"
+  },
+  "summary": {
+    "cases": 32,
+    "pose_rows_verified": 829,
+    "max_rmsd_replay_error_A": 1.7763568394002505e-15,
+    "distinct_checked_poses": 197,
+    "by_arm": {
+      "refit": {
+        "geo_first": 20,
+        "geo_nine": 24,
+        "physical_first": 20,
+        "physical_nine": 24
+      },
+      "original_fitted": {
+        "geo_first": 15,
+        "geo_nine": 23,
+        "physical_first": 15,
+        "physical_nine": 23
+      },
+      "vina": {
+        "geo_first": 15,
+        "geo_nine": 24,
+        "physical_first": 15,
+        "physical_nine": 24
+      }
+    },
+    "comparison": {
+      "refit_vs_original_fitted": {
+        "geo_first": {
+          "left_only": [
+            "1GKC",
+            "1OWE",
+            "1R55",
+            "1R58",
+            "1UNL",
+            "2BM2"
+          ],
+          "right_only": [
+            "1TZ8"
+          ]
+        },
+        "geo_nine": {
+          "left_only": [
+            "1OQ5",
+            "1TOW"
+          ],
+          "right_only": [
+            "1Y6B"
+          ]
+        },
+        "physical_first": {
+          "left_only": [
+            "1GKC",
+            "1OWE",
+            "1R55",
+            "1R58",
+            "1UNL",
+            "2BM2"
+          ],
+          "right_only": [
+            "1TZ8"
+          ]
+        },
+        "physical_nine": {
+          "left_only": [
+            "1OQ5",
+            "1TOW"
+          ],
+          "right_only": [
+            "1Y6B"
+          ]
+        }
+      },
+      "refit_vs_vina": {
+        "geo_first": {
+          "left_only": [
+            "1N1M",
+            "1PMN",
+            "1Q41",
+            "1R1H",
+            "1R55",
+            "1R58",
+            "1T46",
+            "1V4S",
+            "1XOZ"
+          ],
+          "right_only": [
+            "1TOW",
+            "1TZ8",
+            "1Y6B",
+            "1YGC"
+          ]
+        },
+        "geo_nine": {
+          "left_only": [
+            "1OQ5",
+            "1R58",
+            "1T46",
+            "1V4S"
+          ],
+          "right_only": [
+            "1R9O",
+            "1UOU",
+            "1Y6B",
+            "1YGC"
+          ]
+        },
+        "physical_first": {
+          "left_only": [
+            "1N1M",
+            "1PMN",
+            "1Q41",
+            "1R1H",
+            "1R55",
+            "1R58",
+            "1T46",
+            "1V4S",
+            "1XOZ"
+          ],
+          "right_only": [
+            "1TOW",
+            "1TZ8",
+            "1Y6B",
+            "1YGC"
+          ]
+        },
+        "physical_nine": {
+          "left_only": [
+            "1OQ5",
+            "1R58",
+            "1T46",
+            "1V4S"
+          ],
+          "right_only": [
+            "1R9O",
+            "1UOU",
+            "1Y6B",
+            "1YGC"
+          ]
+        }
+      },
+      "original_fitted_vs_vina": {
+        "geo_first": {
+          "left_only": [
+            "1N1M",
+            "1PMN",
+            "1Q41",
+            "1R1H",
+            "1T46",
+            "1V4S",
+            "1XOZ"
+          ],
+          "right_only": [
+            "1GKC",
+            "1OWE",
+            "1TOW",
+            "1UNL",
+            "1Y6B",
+            "1YGC",
+            "2BM2"
+          ]
+        },
+        "geo_nine": {
+          "left_only": [
+            "1R58",
+            "1T46",
+            "1V4S"
+          ],
+          "right_only": [
+            "1R9O",
+            "1TOW",
+            "1UOU",
+            "1YGC"
+          ]
+        },
+        "physical_first": {
+          "left_only": [
+            "1N1M",
+            "1PMN",
+            "1Q41",
+            "1R1H",
+            "1T46",
+            "1V4S",
+            "1XOZ"
+          ],
+          "right_only": [
+            "1GKC",
+            "1OWE",
+            "1TOW",
+            "1UNL",
+            "1Y6B",
+            "1YGC",
+            "2BM2"
+          ]
+        },
+        "physical_nine": {
+          "left_only": [
+            "1R58",
+            "1T46",
+            "1V4S"
+          ],
+          "right_only": [
+            "1R9O",
+            "1TOW",
+            "1UOU",
+            "1YGC"
+          ]
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "entry": "1GKC",
+      "component": "NFH",
+      "receptor_sha256": "09e9c2542e121198f5562e570317fbb1d8033bd852ebaf3c21db01c0b1110d8c",
+      "ccd_sha256": "19addb1197dd5c86212d5f3f2ae81946c2355ab941b52284115b5e730bceb3a1",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "eae8fc34ee8e39bca9c778a64975c9a89ff19f41c2a65ca783ad19eac79db027",
+          "modes": 9,
+          "rmsd_A": [
+            0.6138050371546037,
+            2.68157416040043,
+            1.419150598389433,
+            2.0206010069013907,
+            1.657102063708044,
+            4.677376512047596,
+            1.5754665640836218,
+            3.2633546184033606,
+            1.163081861615158
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.6138050371546037,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.419150598389433,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 5,
+              "slot": 4,
+              "rmsd_A": 1.657102063708044,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 7,
+              "slot": 6,
+              "rmsd_A": 1.5754665640836218,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.163081861615158,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "3f425d1f99dd274062261efd827f33dced5c7062a94ebcb05f86427e90403314",
+          "modes": 9,
+          "rmsd_A": [
+            2.6162496094774497,
+            5.99544987735017,
+            5.1069529405774565,
+            1.108241937607817,
+            1.096847099023545,
+            1.5197628786336126,
+            2.23111981076768,
+            1.3817845508616744,
+            1.690295309459806
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.108241937607817,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 5,
+              "slot": 4,
+              "rmsd_A": 1.096847099023545,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.5197628786336126,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 1.3817845508616744,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.690295309459806,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "f965a4ca3bb640f92de7d266d3a9ff06389a54f64603d09219d1f4c21f8d952f",
+          "modes": 9,
+          "rmsd_A": [
+            1.5320224304078354,
+            6.593756264969019,
+            6.373471067993129,
+            3.463655314312271,
+            3.468372201375268,
+            2.308023377067682,
+            5.394167477259794,
+            4.137261017542007,
+            5.2688621723204205
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.5320224304078354,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 11
+    },
+    {
+      "entry": "1HNN",
+      "component": "SKF",
+      "receptor_sha256": "8cc1198f8ac370af9c007f1b6cb3406eabd7de1ba983db087876c9550e743804",
+      "ccd_sha256": "2d077151d54aa926b90940b8afad4951a3293c4a96adb496855feee3b50b3f5a",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "019dd11f141d5d5b64ca1ff4c6057d5e049dcb14aa3a00faf3679ea50f78b50e",
+          "modes": 9,
+          "rmsd_A": [
+            0.8600707740811635,
+            1.2501060186468762,
+            9.524961341391366,
+            8.983886313601385,
+            2.1996379992755934,
+            1.2633438387865743,
+            2.8661276668803755,
+            5.489528432128105,
+            8.884961783903663
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.8600707740811635,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.2501060186468762,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.2633438387865743,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "b54b31a2df8dd516bc764e01b675e595ca0c0ca41a3c7d9ad83ff76214674ff7",
+          "modes": 9,
+          "rmsd_A": [
+            0.8735737878720631,
+            1.2020507824428346,
+            6.796104686299561,
+            3.0664581424317077,
+            9.535717796152378,
+            2.0459375594438,
+            9.502804713308894,
+            8.356830975657834,
+            1.5470710296280141
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.8735737878720631,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.2020507824428346,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.5470710296280141,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "f8ed549d99201db9026a36a7dcef4c52a49182b90665856e8572bdf89f90c886",
+          "modes": 4,
+          "rmsd_A": [
+            1.0196998157721304,
+            2.1728351952493505,
+            5.481939457371425,
+            5.2054483956715965
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.0196998157721304,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 7
+    },
+    {
+      "entry": "1HVY",
+      "component": "D16",
+      "receptor_sha256": "2ea0cd5a6f7404de857cf0079256701575e5d7535494b33ede5bb72371214f51",
+      "ccd_sha256": "1a244649acf9aca805aef64bab0c12c9649f0e39f86d88eedb3421b01239ee28",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "ca09fd80ec60785aeafd60c5a0c50f94c585cb758d529f38fa2e41ca6f1e1d1e",
+          "modes": 9,
+          "rmsd_A": [
+            5.53233619662616,
+            8.867987858725337,
+            2.4311241050309427,
+            8.713449430191236,
+            6.258426621289292,
+            5.484775361939402,
+            2.5368568577818893,
+            5.4079529646160935,
+            6.873912799490549
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "344f737bdc1b88c6da1e79b684cc51ccd4f4dd7bb7a5c9c265878bc5159d80ec",
+          "modes": 9,
+          "rmsd_A": [
+            5.723198370311613,
+            5.52535472020236,
+            5.8386392305377965,
+            6.373699315840839,
+            9.662049254379866,
+            10.18148021360352,
+            2.645377431305881,
+            2.773363040887814,
+            9.932214206859289
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "4fde1d49a78f358ea998684b209bd5b7c6e8b4b6c64bd219d8c78d2cb96761b2",
+          "modes": 9,
+          "rmsd_A": [
+            10.259358008667014,
+            10.182812421551327,
+            9.306150227806341,
+            9.98601329986096,
+            3.58236685900537,
+            3.7104330272894024,
+            9.623968399262335,
+            3.8333878211707204,
+            2.181068287560021
+          ],
+          "max_rmsd_replay_error_A": 4.440892098500626e-16,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        }
+      },
+      "distinct_checked_poses": 0
+    },
+    {
+      "entry": "1HWI",
+      "component": "115",
+      "receptor_sha256": "5256233b8f5598640a86710a08d45595dfa4859d4a049ed4f1d8cb621e4dbaae",
+      "ccd_sha256": "443f9c7a2348d8eaaf44c0531efa3a953bdaafef9e733ed30b2c9db8e654e3e4",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "57b9b35115588933469b01ab7e345f02e2a90b5e28a1f91234b313d390f8b253",
+          "modes": 9,
+          "rmsd_A": [
+            1.1368972750429125,
+            2.412245205474214,
+            1.5577188833889977,
+            1.517075352556139,
+            4.964039107017591,
+            2.0325553798113347,
+            5.168629291472417,
+            1.1285130700764319,
+            1.7049758052046762
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.1368972750429125,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.5577188833889977,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.517075352556139,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 1.1285130700764319,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.7049758052046762,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "5982e52865d2594a51da7c97a84db30480d5632146a0441dc4a75480d4670b27",
+          "modes": 9,
+          "rmsd_A": [
+            1.0101348660781224,
+            4.8727059705739135,
+            6.045597045426255,
+            0.992630881042898,
+            6.45100802464235,
+            5.589077392110436,
+            6.005040091317737,
+            1.4175107387012391,
+            6.322644299526374
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.0101348660781224,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 0.992630881042898,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 1.4175107387012391,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "144a6453bbfa5160a41e510013d33afd29fa9fcd50142065cff03635803f8d04",
+          "modes": 9,
+          "rmsd_A": [
+            0.9410411609842936,
+            5.166758713158569,
+            4.936255183166013,
+            5.827190881262314,
+            6.991228194435271,
+            2.736241674267827,
+            6.9357562385078095,
+            5.162798223831723,
+            3.1373455818573763
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.9410411609842936,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 9
+    },
+    {
+      "entry": "1MZC",
+      "component": "BNE",
+      "receptor_sha256": "bd1943dc9983a505afd79af28ef3513b0620ef6b4c6d9076a5f6d71993c3db40",
+      "ccd_sha256": "8d89b9746b475ac87c9a0b7c88f3700d1a668b44fb2600c7e4cbe0073d3e9607",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "73bba76585f86ec7ec9612b4e02bc4befcbc4c5734de34aaf86898e35a3cf2f3",
+          "modes": 9,
+          "rmsd_A": [
+            5.746857023004588,
+            6.754359214864765,
+            6.244161649344359,
+            5.225871670202836,
+            7.53519014889472,
+            6.5704048932423404,
+            5.303627772841639,
+            8.076076907862772,
+            4.273841358410156
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "359edd8cd6bb146f131172b4503d10bd25048f9645a912c8856590636d2c9ed1",
+          "modes": 9,
+          "rmsd_A": [
+            4.968611710240884,
+            9.30468854327906,
+            5.772927058483543,
+            5.104196062736729,
+            8.904923542095766,
+            4.835249813431121,
+            8.735039019162176,
+            5.5057430942607555,
+            4.918815710223635
+          ],
+          "max_rmsd_replay_error_A": 1.7763568394002505e-15,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "040e7f8d5946aa062a98bca2ad277b073408effbc5824f686b5432bef295081e",
+          "modes": 9,
+          "rmsd_A": [
+            4.737293886959999,
+            4.749083710118646,
+            4.784568537048485,
+            7.843348434000806,
+            4.8539038132797225,
+            4.656156072494624,
+            5.687898688067002,
+            4.756946142221918,
+            4.2941240284170386
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        }
+      },
+      "distinct_checked_poses": 0
+    },
+    {
+      "entry": "1N1M",
+      "component": "A3M",
+      "receptor_sha256": "0c947a20c5648437c7bc4fb200d6fd1368d2770a957d317e513b2b3c86491941",
+      "ccd_sha256": "d24c549ea86d71fe269554b4d6d2515279401c37a63c0f5fdab0cb4c037337f0",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "a4e4534203142f261970392669cea3234ac8235fc81c2aa5e8d56be91c19ee26",
+          "modes": 9,
+          "rmsd_A": [
+            0.6012054682053367,
+            9.837369499473253,
+            1.5146064026670458,
+            2.3907826432990498,
+            2.207912212173906,
+            5.044276134722733,
+            5.127255487587874,
+            10.167594810679988,
+            1.7143591370635634
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.6012054682053367,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.5146064026670458,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.7143591370635634,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "455268e0214b68235b72dcf88b8da82ab6ac31069a8eb4eec78a654173fa231c",
+          "modes": 9,
+          "rmsd_A": [
+            0.6924271303417643,
+            1.6513063250550066,
+            9.765660096950263,
+            2.373216228384316,
+            9.932983824947396,
+            9.984436958545368,
+            9.460746923252588,
+            1.8512064996014534,
+            1.353877754205797
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.6924271303417643,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.6513063250550066,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 1.8512064996014534,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.353877754205797,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "2933b4ee9168ff54cc3037defbe50b94092202aabca45a31e60060975c713b39",
+          "modes": 9,
+          "rmsd_A": [
+            4.673192823612852,
+            0.7210112689826735,
+            4.795062208494621,
+            2.4273833476949376,
+            5.445471826817824,
+            7.373445881449641,
+            8.010419917207837,
+            7.147800774830441,
+            8.46686609181146
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.7210112689826735,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 8
+    },
+    {
+      "entry": "1N46",
+      "component": "PFA",
+      "receptor_sha256": "3cc9c8f61ad5a92b28e33950c9cec073a9f2e79b026edf978fde0d4adf06fea9",
+      "ccd_sha256": "f0bc3d177d285f57b853a461143ff7fb4804d6a74ae3d4ad2d4fe1344cd81de0",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "63b3b0b6c80ed093c738b668435f75fc649b36b8d674aa41d0cf3f66d6ac529c",
+          "modes": 9,
+          "rmsd_A": [
+            0.5854736154981234,
+            0.7202114476035906,
+            1.771745473004266,
+            1.4440906185016382,
+            2.0460317893334317,
+            1.8873406574880454,
+            2.355076815370636,
+            2.1117113489967045,
+            1.9252123833777695
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.5854736154981234,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.7202114476035906,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.771745473004266,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.4440906185016382,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.8873406574880454,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.9252123833777695,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "b0e3d2873b01561246ca337ca3bc1af57185b8f9cade309832d96ddf0eb2b730",
+          "modes": 9,
+          "rmsd_A": [
+            0.7313778483363007,
+            0.7414439315981375,
+            1.8743237850251784,
+            1.4486853714853183,
+            1.9745044984614355,
+            1.499511224316728,
+            2.3924249128663795,
+            2.137154977569046,
+            2.0634724769992285
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.7313778483363007,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.7414439315981375,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.8743237850251784,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.4486853714853183,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 5,
+              "slot": 4,
+              "rmsd_A": 1.9745044984614355,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.499511224316728,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "3884a1eb6d88ad9aec6ca7daf176609f135bb899a32eaf88113ec54da86125fe",
+          "modes": 2,
+          "rmsd_A": [
+            0.6348128333086323,
+            0.6335444677310288
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.6348128333086323,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.6335444677310288,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 14
+    },
+    {
+      "entry": "1NAV",
+      "component": "IH5",
+      "receptor_sha256": "0b07a7fe02df40c1bc989d2fa68494282a0386a1f607ac726f4850505d759a13",
+      "ccd_sha256": "7d94c6cfb3ce0ea4c43cda4a1de7b1b1f210bed3215cda61ec89ececc3cf2752",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "53c5bc3c9490102f903954ebbd9f0f6b36ff801a27130553b4ca7c502029225b",
+          "modes": 9,
+          "rmsd_A": [
+            0.7498108054123007,
+            0.7543073387581141,
+            1.0021071313031833,
+            1.2999646082138907,
+            7.387767064752616,
+            1.258337312557295,
+            1.971653742420306,
+            7.381490922953991,
+            1.3697226520278691
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.7498108054123007,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.7543073387581141,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.0021071313031833,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.2999646082138907,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.258337312557295,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 7,
+              "slot": 6,
+              "rmsd_A": 1.971653742420306,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.3697226520278691,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "241c903508a4000b673d78cbcce8c24eb5de78b68e1e803ce0c657762bc484d0",
+          "modes": 9,
+          "rmsd_A": [
+            0.7859284860707046,
+            0.7393691417864874,
+            7.362020921063312,
+            7.388606116264715,
+            1.9560489278800945,
+            1.5302050162442697,
+            1.3718632849554275,
+            1.9304631586633605,
+            7.740385907495601
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.7859284860707046,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.7393691417864874,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 5,
+              "slot": 4,
+              "rmsd_A": 1.9560489278800945,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.5302050162442697,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 7,
+              "slot": 6,
+              "rmsd_A": 1.3718632849554275,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 1.9304631586633605,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "76f405eeb94047419eb1b7afa34b0f39cd26eb1f3e1564dbd156a77a0a913675",
+          "modes": 4,
+          "rmsd_A": [
+            0.7726608739200892,
+            8.351875556086059,
+            7.726920990925169,
+            2.1840526550429136
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.7726608739200892,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 14
+    },
+    {
+      "entry": "1OQ5",
+      "component": "CEL",
+      "receptor_sha256": "fee58c81830fbc1c8ce275ed90bec7af67b9c81b7fd1cafa72a4e29454585894",
+      "ccd_sha256": "b67374467472632f8e6e0e34381caf2ea82745f25c80388f8640e55a538423f8",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "3c31a08393be87a14eba73b78b0bf2c589ccbb9c2077d26781ba65ae97da0599",
+          "modes": 9,
+          "rmsd_A": [
+            4.235178400792399,
+            5.066541838678224,
+            4.322282180746647,
+            5.003069883120224,
+            2.405761638873836,
+            5.233032978515497,
+            5.061833816414758,
+            5.622702853371116,
+            0.8286320731737985
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 0.8286320731737985,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "0bcdd76821d00bc9d9e765be3a70221be3cbfe48f7c8f10fd8f690fffb1c7bd8",
+          "modes": 9,
+          "rmsd_A": [
+            5.052595307897182,
+            4.14603648143436,
+            5.182867019250135,
+            5.043932003674544,
+            3.9698199762031448,
+            5.042743921410553,
+            4.4017702610164955,
+            3.5470659996895813,
+            4.110619558627292
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "f3c2d8b0588b0f24952fafcc5260281912a34079f98c1d612db5face36eae71b",
+          "modes": 9,
+          "rmsd_A": [
+            3.5920050164861324,
+            2.7413279768978893,
+            4.424332461600194,
+            5.610642946154279,
+            7.366560991816591,
+            5.0641100402736114,
+            4.5807983012705416,
+            7.176881147127909,
+            7.989682649902551
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        }
+      },
+      "distinct_checked_poses": 1
+    },
+    {
+      "entry": "1OWE",
+      "component": "675",
+      "receptor_sha256": "d38c387b669770a4313a5d00079cb4f5a4299b81df90fe8ca2130072b25c4642",
+      "ccd_sha256": "95cbc8b48131de253356f7b1cc6d09dedb1fd36995489cb22ad30a4487fdab08",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "3c77b1f17ff8412700ff952e939883a13764dccfd68e4c66c3768885551b2e96",
+          "modes": 9,
+          "rmsd_A": [
+            1.8330767180047072,
+            1.2140548752012816,
+            0.7870870853977977,
+            1.8528307979707943,
+            1.454721488495619,
+            1.274632886363756,
+            2.625628752491313,
+            2.746315926671749,
+            9.521407583798638
+          ],
+          "max_rmsd_replay_error_A": 1.1102230246251565e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.8330767180047072,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.2140548752012816,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 0.7870870853977977,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.8528307979707943,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 5,
+              "slot": 4,
+              "rmsd_A": 1.454721488495619,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.274632886363756,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "e88245252e18d0802981a8a4aa4d6ead7e7a98468bd200cf4fd7b5e3df32e848",
+          "modes": 9,
+          "rmsd_A": [
+            2.6547978750316807,
+            1.6365448718954432,
+            2.885070184745787,
+            2.4485412179314214,
+            3.204197890693905,
+            1.5586382077721799,
+            1.2150176521351448,
+            2.806169800716725,
+            2.069450925201702
+          ],
+          "max_rmsd_replay_error_A": 4.440892098500626e-16,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.6365448718954432,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.5586382077721799,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 7,
+              "slot": 6,
+              "rmsd_A": 1.2150176521351448,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "27a23d923632d9c2d45bb8e2e9e1be65bfc331b7689f04ca53e4a467fa7e6305",
+          "modes": 9,
+          "rmsd_A": [
+            1.8050288212254517,
+            0.8328053084714224,
+            12.01059557602824,
+            2.1570044990891666,
+            2.46181301446349,
+            5.490692401278234,
+            9.42448613501505,
+            8.87436195913927,
+            4.141969502982412
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.8050288212254517,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.8328053084714224,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 11
+    },
+    {
+      "entry": "1PMN",
+      "component": "984",
+      "receptor_sha256": "12fa52500487ed55339657e534f5cac0342f658e73ef3d36fb749a059105a13f",
+      "ccd_sha256": "387b96a83c03171251eb5252c835a0d9c04a78143eaa351c1bce53bc23c11f77",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "d07f17ac3e59f83a6bc06099673c35fd51e4e8924eeedd0ba7bb7375bef11790",
+          "modes": 9,
+          "rmsd_A": [
+            1.7965950897082055,
+            1.49588695296824,
+            8.617186029444914,
+            1.2233103279564221,
+            2.135028886327898,
+            5.190633068559579,
+            7.1404772846162885,
+            1.9074499736877006,
+            6.180963733255372
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.7965950897082055,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.49588695296824,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.2233103279564221,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 1.9074499736877006,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "b64899905912d9987b754b438eb3f73b4cf88358af6319e8ebc8d8cacab87171",
+          "modes": 9,
+          "rmsd_A": [
+            0.9601365281704846,
+            1.8431241916261576,
+            1.9075040115927466,
+            7.184802741498365,
+            5.275981510725294,
+            6.636607811452348,
+            1.8923442521877145,
+            6.778669007037421,
+            2.109107434724964
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.9601365281704846,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.8431241916261576,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.9075040115927466,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 7,
+              "slot": 6,
+              "rmsd_A": 1.8923442521877145,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "31ef17b497bd7af0d8cf1e259c25db99fcbf8338a3916b72d0412cc617a8ef39",
+          "modes": 9,
+          "rmsd_A": [
+            6.586593879949935,
+            1.4032388833111642,
+            7.013445035981052,
+            6.9208601344052605,
+            6.499977971990646,
+            5.623960628553079,
+            7.032726412130559,
+            6.603129203092067,
+            6.542238950454842
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.4032388833111642,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 9
+    },
+    {
+      "entry": "1Q41",
+      "component": "IXM",
+      "receptor_sha256": "ee227c8bac6bf4b83671aebeaa56f7bb0bd2e27ad220f1b761728f6e7de93e3a",
+      "ccd_sha256": "dab9e00f93ebf82ee5762e48b231013980ee34d79b0677032456a2e598b24b50",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "5a293eac4ebc394663eb1ef2c14c407a99affc0ff8219749828fdabb481506fb",
+          "modes": 9,
+          "rmsd_A": [
+            0.9294923991082454,
+            6.136472601739924,
+            6.730896649354061,
+            1.472263313987783,
+            1.6475723484367337,
+            7.135419143526855,
+            3.3723721945496217,
+            4.444557543568902,
+            4.243461152172835
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.9294923991082454,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.472263313987783,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 5,
+              "slot": 4,
+              "rmsd_A": 1.6475723484367337,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "36f9ac42011d82de45be47061b979f2dba8651c581a3c5e98e58e57448c32bbe",
+          "modes": 9,
+          "rmsd_A": [
+            0.9690372394436516,
+            6.738267624686983,
+            6.131219101412362,
+            1.4249273174446482,
+            4.5348668443201605,
+            7.143805558730751,
+            3.4635554242233044,
+            1.7417295923469696,
+            3.8291179813683067
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.9690372394436516,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.4249273174446482,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 1.7417295923469696,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "5a78d507e5b9fd03fc161b17af2d347043ca8165684e70e6cbba0e445cb17008",
+          "modes": 9,
+          "rmsd_A": [
+            6.72383710249976,
+            6.111605330376439,
+            0.6126440355424316,
+            3.339767385683649,
+            3.6916512630012934,
+            6.061676657886157,
+            3.1312655968625913,
+            5.320482107586009,
+            4.240138946510396
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 0.6126440355424316,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 7
+    },
+    {
+      "entry": "1R1H",
+      "component": "BIR",
+      "receptor_sha256": "149e5a31bd095196854980ebdf4dc513b43576899a277996cb5e721710cb2cf3",
+      "ccd_sha256": "aaeb23422c7df9370b52d271a1b90f1b4be3b02c6ed69b2a41ce4798fbc47479",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "a29532e8794be710214bf24451b5ccf0084b08e56d9f60ed40a423b3e4ad932f",
+          "modes": 9,
+          "rmsd_A": [
+            0.9956851624678456,
+            2.1223968592786466,
+            1.4997205322417857,
+            1.542193421162165,
+            1.5428818884555418,
+            1.4269160939979426,
+            1.8807911112449278,
+            2.9110421720727793,
+            1.8316726320591463
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.9956851624678456,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.4997205322417857,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.542193421162165,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 5,
+              "slot": 4,
+              "rmsd_A": 1.5428818884555418,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.4269160939979426,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 7,
+              "slot": 6,
+              "rmsd_A": 1.8807911112449278,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.8316726320591463,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "4c41e30903a4bc826806cff5f25e44d285ca174b471b931f7aa1424fea59bff5",
+          "modes": 9,
+          "rmsd_A": [
+            0.9279043752753685,
+            2.2329234605533745,
+            1.2665162489938757,
+            1.6273256554745021,
+            3.922461637490698,
+            1.58724405441503,
+            3.998173789671202,
+            3.7312313600296845,
+            1.4670667102806854
+          ],
+          "max_rmsd_replay_error_A": 4.440892098500626e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.9279043752753685,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.2665162489938757,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.6273256554745021,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.58724405441503,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.4670667102806854,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "a1880691bca2c5671c2e7932eec993e59f5b322a52a8399fc1b689107a7bb551",
+          "modes": 8,
+          "rmsd_A": [
+            2.52404273421389,
+            1.0695430219781108,
+            2.101347999212198,
+            2.705735377126611,
+            7.891768544415167,
+            7.930512698128187,
+            10.89392868718073,
+            8.281092358811875
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.0695430219781108,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 13
+    },
+    {
+      "entry": "1R55",
+      "component": "097",
+      "receptor_sha256": "7f963c82d58241fa824c100b779696f8994679b3ed9ec65084e5c1b1d4b21a16",
+      "ccd_sha256": "d42d576f976687d7daff2a7e049dec950ce5450d01271a7c4ebfd259076d4ccb",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "56c7b4cf54eb1909c85396d0262c3892477ef996a9a15dc836ad393cb5ae0ecb",
+          "modes": 9,
+          "rmsd_A": [
+            0.8428033114191773,
+            3.361579319566791,
+            1.607616783911217,
+            3.246911003855283,
+            2.8925222498110834,
+            1.246452187122558,
+            2.5333974797561436,
+            2.599416209292085,
+            2.7542619877911583
+          ],
+          "max_rmsd_replay_error_A": 4.440892098500626e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.8428033114191773,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.607616783911217,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.246452187122558,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "0cf2b8b177ede105390ca95b5c081925e1d6498e9bc9ab6b043f99f74566c49b",
+          "modes": 9,
+          "rmsd_A": [
+            3.265158598052288,
+            0.8192888159330891,
+            2.528460438256072,
+            1.7874357556104727,
+            3.601795375799468,
+            2.8115967969635425,
+            4.290476824367518,
+            3.7753306798443385,
+            1.5882078287778663
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.8192888159330891,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.7874357556104727,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.5882078287778663,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "1b7ab7f89ddfa5047ce9fb264a18601cb31cc4746df8453717925f450c9a4c94",
+          "modes": 9,
+          "rmsd_A": [
+            2.952670500912101,
+            6.0198414214271825,
+            0.8304835940583053,
+            3.4793384616094456,
+            5.878498292413892,
+            1.67275183325327,
+            5.407839579078088,
+            2.9509076348752794,
+            5.256269097571676
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 0.8304835940583053,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.67275183325327,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 8
+    },
+    {
+      "entry": "1R58",
+      "component": "AO5",
+      "receptor_sha256": "582661d940818cc40c3cb9590708928498694bb5ef044a016fd5fdd554e373cf",
+      "ccd_sha256": "e2e2bcfec73933eb8decc96e572e0086dd9b536c2c100c8ea76950001c3cca4c",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "367e0ec11de4a1f3a9454c9fd997ca60630b6337c6f8d863384382ec34c9d160",
+          "modes": 9,
+          "rmsd_A": [
+            1.3011252143734138,
+            1.7996362632487708,
+            3.140945405378007,
+            3.39997522311944,
+            3.9264962908646583,
+            2.1172212071486527,
+            3.197181557858897,
+            4.03853730048285,
+            3.0545925958336473
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.3011252143734138,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.7996362632487708,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "103bd11c2a460b11da5c2195d59e0f404962cd364bcf54527690a7910978def2",
+          "modes": 9,
+          "rmsd_A": [
+            2.739603132239032,
+            1.320178735922758,
+            1.7320886741784876,
+            2.875871843383363,
+            3.5369802713614336,
+            4.166267764569022,
+            3.360422517042087,
+            1.9199010377575738,
+            3.5992046628085226
+          ],
+          "max_rmsd_replay_error_A": 4.440892098500626e-16,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.320178735922758,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.7320886741784876,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 1.9199010377575738,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "940b59b4e1574cc448942fa2cea7c2753536476609e4a089468402e08e51d0e3",
+          "modes": 9,
+          "rmsd_A": [
+            3.6117522484727305,
+            3.049188737438491,
+            3.154128646986221,
+            3.437519618916346,
+            7.432942585427448,
+            7.05914515085712,
+            6.718442780235935,
+            7.775054122557325,
+            4.169248456934676
+          ],
+          "max_rmsd_replay_error_A": 1.7763568394002505e-15,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        }
+      },
+      "distinct_checked_poses": 5
+    },
+    {
+      "entry": "1R9O",
+      "component": "FLP",
+      "receptor_sha256": "6cdc047fccf179f63375fa8f03fac24384001d9ed1f7bb6658ea1f45370aac80",
+      "ccd_sha256": "c17f14327d6865ee9db2ed713c8e06511902c5b72fed0aabbd307c4f7b6153a6",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "2da7f61e7fbf3add4e02ebf6cf5fed5bb69b2b56f58d279b48a2fc8b69bd899a",
+          "modes": 9,
+          "rmsd_A": [
+            7.461086029750182,
+            10.66508338783361,
+            7.608273436639004,
+            7.279281641641112,
+            7.697235823008153,
+            7.263665439210273,
+            9.771361777237942,
+            10.942688416624744,
+            7.960863910684848
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "4ad068bfe7e4a110b7ac6fe00a6b5e3437ca9c1215553c686d5004f638ddfc27",
+          "modes": 9,
+          "rmsd_A": [
+            9.75260528289179,
+            7.3152567680688945,
+            7.1048672003384015,
+            10.117004797863842,
+            9.721234200278618,
+            10.838926312934424,
+            9.917048449821705,
+            9.867574684766488,
+            7.046467308635346
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "vina": {
+          "source": "astex-vina-iron-repairs",
+          "pose_sha256": "e4313a6453f1312488e1982a03a74e3bede82252a415dccd97597f0c96755cdf",
+          "modes": 9,
+          "rmsd_A": [
+            7.400633996865103,
+            8.094187643680563,
+            8.021666441581823,
+            10.254370981304618,
+            7.514088042544558,
+            6.59093407644167,
+            8.030182722426405,
+            1.7124361464170155,
+            6.9144485238440305
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 1.7124361464170155,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 1
+    },
+    {
+      "entry": "1SG0",
+      "component": "STL",
+      "receptor_sha256": "baca575e2415363903051e14067c0970c53e4a5892f999e8a14a55738df16ad7",
+      "ccd_sha256": "447bd7965a526efa5d2367e5e6eb34c91e88ec9e25d26833cf0441a1ef62f033",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "39c39ced9d5ebef8be5f744b9a9fdd8d79af447c6959b98878fa9239da3262d6",
+          "modes": 9,
+          "rmsd_A": [
+            2.4711134100429546,
+            2.4529715762963185,
+            2.794033847746469,
+            7.636120278610845,
+            2.8979368729169663,
+            7.506777856593019,
+            3.019702614302198,
+            3.118581596797229,
+            3.6590337204851036
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "25a168a576518a9b39a649fbbcdd343534518bd6cea99268f244fbed128a1712",
+          "modes": 9,
+          "rmsd_A": [
+            2.5110056833397865,
+            2.4004503114305575,
+            3.688794566378179,
+            2.9390506158201735,
+            4.041870940615031,
+            2.935448093161768,
+            7.526760604239343,
+            7.77801188316821,
+            3.469449038222572
+          ],
+          "max_rmsd_replay_error_A": 4.440892098500626e-16,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "d41d9234ee203695ea78bfd16dd75a6ee09de5d709c9f1013ac63061c02dd760",
+          "modes": 9,
+          "rmsd_A": [
+            7.466900093077448,
+            7.461674287750075,
+            2.3110143176688864,
+            2.269831374923749,
+            2.8464346429297454,
+            2.6577413232247546,
+            7.487110885499473,
+            8.857682275523189,
+            8.357663746174385
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        }
+      },
+      "distinct_checked_poses": 0
+    },
+    {
+      "entry": "1SQN",
+      "component": "NDR",
+      "receptor_sha256": "cf30e2adcb71cecc9c52cd29c8ac305b16616b5c835e7aff70d01ce337915e52",
+      "ccd_sha256": "96d004824c91e5a1b33bb6b4fae11c221212cbe9b9f25c387151773ce61de920",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "35d4c80ea7dca83c6c4fa037b2da2951ffb6d51bee89299a1cc8ab248560b81d",
+          "modes": 9,
+          "rmsd_A": [
+            0.8707185300867115,
+            1.378030238650939,
+            2.970011305993173,
+            3.920963798318887,
+            6.613578552940086,
+            6.685912755936919,
+            6.544588327597641,
+            2.6628736684437193,
+            6.763141405878565
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.8707185300867115,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.378030238650939,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "1ca6bfc6283daa824eaefaa3abc6ed73f770559d258c059a77a63225d837afb6",
+          "modes": 9,
+          "rmsd_A": [
+            0.8414287051848723,
+            1.4380218711195536,
+            3.106471319241935,
+            3.9134817481019732,
+            6.679832890261417,
+            6.524409516437625,
+            1.9885668336312414,
+            2.7610569630454598,
+            2.725995410854538
+          ],
+          "max_rmsd_replay_error_A": 4.440892098500626e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.8414287051848723,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.4380218711195536,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 7,
+              "slot": 6,
+              "rmsd_A": 1.9885668336312414,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "4650d689bc41e441f6b07228fa84291dd70125e28203ab500072d262091e8b47",
+          "modes": 1,
+          "rmsd_A": [
+            0.4822542237903534
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.4822542237903534,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 6
+    },
+    {
+      "entry": "1T40",
+      "component": "ID5",
+      "receptor_sha256": "7fd76b1f14c54d0379bd6236bd166ea216e3568fc0f22e86d3bd6bd2c7898442",
+      "ccd_sha256": "21cd0df023ae10678c0c21bf3a2d7caee62badf81959a7d8ce040443616909c5",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "84afa2030bea21c8f4a18a23da61c96ff4653d04279fd8375fb13add17463b37",
+          "modes": 9,
+          "rmsd_A": [
+            1.0812597477677865,
+            3.5269623341380574,
+            4.113783102484343,
+            5.046237484254977,
+            1.3648860337039133,
+            2.463106300487252,
+            1.314820337265025,
+            2.7739202107692797,
+            3.3782568686697414
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.0812597477677865,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 5,
+              "slot": 4,
+              "rmsd_A": 1.3648860337039133,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 7,
+              "slot": 6,
+              "rmsd_A": 1.314820337265025,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "c52f354035722ac3f6c370299b166ad951044f36e606a5511a2d20f1e4fe98f2",
+          "modes": 9,
+          "rmsd_A": [
+            1.5421247204981277,
+            4.256150586210501,
+            3.5392164644875845,
+            4.852643104646315,
+            7.530321386330637,
+            7.86996686564998,
+            7.798157815357054,
+            1.0645273057291,
+            1.0010995374729583
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.5421247204981277,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 1.0645273057291,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.0010995374729583,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "181f73e6ab382e479fb613cb453f73a5e36efe2ec8be142963ed036b189c2e42",
+          "modes": 9,
+          "rmsd_A": [
+            1.0949416161865178,
+            3.2195073547272504,
+            3.139757184651614,
+            2.6489872795358718,
+            4.648100622066733,
+            9.865256862559928,
+            7.977509853600037,
+            9.431750653662188,
+            9.972585038852406
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.0949416161865178,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 7
+    },
+    {
+      "entry": "1T46",
+      "component": "STI",
+      "receptor_sha256": "ad9befb02ae76ca91a8b51a1e0469b9e0a09ad8ff969119922e2d566e083b031",
+      "ccd_sha256": "2829bd3174ecf9e9dff3e76c080017fe5436858aa3d65756e4078615020a728c",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "c2feb2183b679fc869a79b36d92f87241f705a391a21b83c653eee6e98d7bf60",
+          "modes": 9,
+          "rmsd_A": [
+            0.782167911916893,
+            0.8595691463153481,
+            1.6531367919724527,
+            1.4149198663203892,
+            2.9084081966099786,
+            12.629516728583386,
+            2.0055396124302876,
+            12.160101832477233,
+            1.5833695469353202
+          ],
+          "max_rmsd_replay_error_A": 1.7763568394002505e-15,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.782167911916893,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.8595691463153481,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.6531367919724527,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.4149198663203892,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.5833695469353202,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "4dadbd3022c7a96f1688affe01c13c2e474d4dfed9ac35ac013f456c80becc1c",
+          "modes": 9,
+          "rmsd_A": [
+            0.8452855532223926,
+            0.961632263112807,
+            1.7275924992640812,
+            11.7987111669602,
+            2.585476810435031,
+            1.7320396389259718,
+            12.10073425149918,
+            11.799217205677534,
+            2.9084311131140326
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.8452855532223926,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.961632263112807,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.7275924992640812,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.7320396389259718,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "7e37002ecc72e967f2ed75eb2f62a851fcb02b7e41ab70a3e39e11af36a6aaad",
+          "modes": 7,
+          "rmsd_A": [
+            12.113335780441725,
+            11.801926574287135,
+            11.905916423858008,
+            7.0458529589339935,
+            12.194515030858662,
+            10.234172321595338,
+            8.461321564721532
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        }
+      },
+      "distinct_checked_poses": 9
+    },
+    {
+      "entry": "1TOW",
+      "component": "CRZ",
+      "receptor_sha256": "e2853a55121e0ccacb73af379ca2cff61c14849bb8f5a2fbf1fe776491c2c992",
+      "ccd_sha256": "9cfd00cf20efe3fd02847af396acd8d84d2ebca605a46e2dbbeda39a085ce888",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "6292b3a7d7bc95d9fdff599d1e8426b49f38b6a5f9312377160d4a7bbfbdb652",
+          "modes": 9,
+          "rmsd_A": [
+            4.371861095087176,
+            4.5875247080361445,
+            3.491803476865878,
+            3.328540202630324,
+            1.1825318885207372,
+            1.2273018746742577,
+            3.3100236530399916,
+            3.2646761938247897,
+            4.412887918120597
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 5,
+              "slot": 4,
+              "rmsd_A": 1.1825318885207372,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.2273018746742577,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "b0e4d3b643b42232dfe0271d9ded3c8cf745d2e5ca3c08985cb6fc0423bf43ac",
+          "modes": 9,
+          "rmsd_A": [
+            4.621962000230957,
+            3.853103718193671,
+            3.3703052412129333,
+            3.3063671617684953,
+            4.7373901978110045,
+            4.376231828567634,
+            3.412985949436744,
+            3.492267497817971,
+            3.875667750343499
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "560172e3bbe2b360bb8e07dab844677921db9a1eb0999d03c89eac5b174587cd",
+          "modes": 9,
+          "rmsd_A": [
+            0.6629160858224104,
+            0.6668873494392478,
+            3.326768473110837,
+            3.413950551548902,
+            1.4771892406295069,
+            4.718002197630063,
+            3.2105765919273095,
+            5.735273879570548,
+            5.0828505885244315
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.6629160858224104,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.6668873494392478,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 5,
+              "slot": 4,
+              "rmsd_A": 1.4771892406295069,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 5
+    },
+    {
+      "entry": "1TZ8",
+      "component": "DES",
+      "receptor_sha256": "48ab12d7bc07c2e0c11a4917d3b12c74c0e9033bffbe7838deb6cd2c4d3d5ec0",
+      "ccd_sha256": "7fac3d0111309b537bd388a98225bfae4455db7f88a34b616257c676e3c07654",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "a047a36cafd36737dcfb532e8ac536420562e49d3a8e64e9e09fbca7d550e749",
+          "modes": 9,
+          "rmsd_A": [
+            2.3980893278816784,
+            0.5461323781831661,
+            2.715995100418998,
+            1.3761576650224345,
+            0.9015051161807133,
+            2.2182811796523905,
+            1.3220358268594687,
+            0.8029818067677513,
+            2.5772272400779874
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.5461323781831661,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.3761576650224345,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 5,
+              "slot": 4,
+              "rmsd_A": 0.9015051161807133,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 7,
+              "slot": 6,
+              "rmsd_A": 1.3220358268594687,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 0.8029818067677513,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "ecc2ed5560e442052be5836039609ff3d268d1890ac176ba9326d271b25b1520",
+          "modes": 9,
+          "rmsd_A": [
+            0.6422702235040958,
+            2.9922471234007406,
+            0.6523904839128187,
+            2.8803754536518333,
+            2.3249779096800043,
+            2.922169485159956,
+            2.30524977822361,
+            2.3925541784879196,
+            2.5352541993851427
+          ],
+          "max_rmsd_replay_error_A": 4.440892098500626e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.6422702235040958,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 0.6523904839128187,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "68971e308e5199fa762aeb3142809d952ed2d6d82db0528728fadaf1d3dd8f78",
+          "modes": 6,
+          "rmsd_A": [
+            0.42785254469267875,
+            0.42141256507133446,
+            2.3107639862175455,
+            2.3100741871204056,
+            5.347402794815443,
+            4.811420190546654
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.42785254469267875,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.42141256507133446,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 9
+    },
+    {
+      "entry": "1U4D",
+      "component": "DBQ",
+      "receptor_sha256": "def4ab3fe68eae4b5122b5728105ef7d4e45fe516c699a1c00a795064ffbbb51",
+      "ccd_sha256": "98be9295c1fba8c979d820e66e5256cc4f8e17c1416ee415f7db00211f4e3d59",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "3eda93dd6c60c569714176083fb65402aeaa4432aab360662e7ba3a5720956d7",
+          "modes": 9,
+          "rmsd_A": [
+            6.590426600591025,
+            9.370884477791364,
+            4.857319263635949,
+            4.920863236318964,
+            8.308954928235226,
+            11.746133470943631,
+            3.665530269733607,
+            4.6083032522827745,
+            3.3794192979958355
+          ],
+          "max_rmsd_replay_error_A": 4.440892098500626e-16,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "204dffee5c6fb166d0b2680a18360e01c09928f4f5109021a80b1a3d120dde1e",
+          "modes": 9,
+          "rmsd_A": [
+            6.517526288060184,
+            7.8174632058971385,
+            4.865540740132476,
+            4.9209702651566145,
+            3.3129473873140687,
+            3.2445261832644983,
+            4.58094057633243,
+            3.6636653153335086,
+            3.393302755838002
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "ce0065f6cbf180b5a8b637d077a61215b4d09e3822ad46ec99028a771e137b34",
+          "modes": 9,
+          "rmsd_A": [
+            4.888092027229711,
+            4.670682771882025,
+            5.542403675301898,
+            2.1325083040088417,
+            4.939760368681866,
+            4.421586310364189,
+            8.284711887299132,
+            4.9561697912803595,
+            7.262059162371083
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        }
+      },
+      "distinct_checked_poses": 0
+    },
+    {
+      "entry": "1UNL",
+      "component": "RRC",
+      "receptor_sha256": "7babf377cd08e9973f8ddab3849ef4420ee9d33b8f1f5072e83264ee4ba8bb1c",
+      "ccd_sha256": "4b86d5409ddbb8245a05b6f33c257d40094b4365ee0c0a0b7f4a056693e4ce83",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "f2d6ba6b1680680d872f1025140838c102770e51207a5d10e761b5471dbce4f3",
+          "modes": 9,
+          "rmsd_A": [
+            0.8716493130841093,
+            1.522294049983571,
+            6.284208355503867,
+            6.378724951593141,
+            1.9890501958317846,
+            7.479917050676432,
+            1.6956762221558142,
+            6.354505379559149,
+            7.419318600814001
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.8716493130841093,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.522294049983571,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 5,
+              "slot": 4,
+              "rmsd_A": 1.9890501958317846,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 7,
+              "slot": 6,
+              "rmsd_A": 1.6956762221558142,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "cb9a076d549d0d2c0809d8e9575037e70d82fdcb4db0e059c79a7eec2959065f",
+          "modes": 9,
+          "rmsd_A": [
+            6.317957212519786,
+            6.363537944474697,
+            6.461990321041248,
+            0.7885232685216076,
+            1.522326701517728,
+            7.021697063470756,
+            1.2729031533044095,
+            1.511193984009893,
+            1.593900826468004
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 0.7885232685216076,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 5,
+              "slot": 4,
+              "rmsd_A": 1.522326701517728,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 7,
+              "slot": 6,
+              "rmsd_A": 1.2729031533044095,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 1.511193984009893,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.593900826468004,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "5e199fe069d4f693018ae1cde43df544cdadb2ef8e2f1a30f5c51c79fce54ca3",
+          "modes": 9,
+          "rmsd_A": [
+            0.4981437466311224,
+            5.111992092506223,
+            1.9619570488515956,
+            6.848563465316032,
+            7.091141591938711,
+            6.385860010752121,
+            7.265777458532781,
+            6.607938745292549,
+            6.567643246073305
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.4981437466311224,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.9619570488515956,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 11
+    },
+    {
+      "entry": "1UOU",
+      "component": "CMU",
+      "receptor_sha256": "3c9e9a597e799b68d71afce0695246e20ae119f106f5803851ae7624b16212a5",
+      "ccd_sha256": "881d3298b57bdfda3d70ded5688886cdedbaac32dc3c06d02129b10179645b2c",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "f2f684fdc16cf722a961b8e1dc98a47a3120536fe5a3805fb8731b9a19d4e4da",
+          "modes": 9,
+          "rmsd_A": [
+            4.733140277936521,
+            5.1173846873305315,
+            7.2355665467536125,
+            4.122222483154566,
+            4.937461989030903,
+            6.76050502015197,
+            5.382861641415744,
+            6.854020646352402,
+            5.244910237673282
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "b71b38b9965041b27664d5e5bb62e9c4ae93a4358e831b276225df7fe6e35c71",
+          "modes": 9,
+          "rmsd_A": [
+            4.7785430646406235,
+            5.495050721501577,
+            5.819408425368509,
+            5.322801141316479,
+            4.133732180185359,
+            5.58074969106974,
+            4.763055412364001,
+            7.244942775308857,
+            3.4209852520874744
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "3806b09fa3de4cc86bff95a3e282cc44ef2ab1d1b32e77bdbae6cfce10b7c0f5",
+          "modes": 9,
+          "rmsd_A": [
+            6.655271388155407,
+            4.827693231503012,
+            0.5016229286027507,
+            7.050051422684802,
+            6.076451066412039,
+            6.017572750910452,
+            6.432989900699363,
+            5.1709664111266465,
+            5.594925278768251
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 0.5016229286027507,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 1
+    },
+    {
+      "entry": "1V4S",
+      "component": "MRK",
+      "receptor_sha256": "b1a3d6cc61b4e28226ba2402c1210697c4417ccdf8ee420a36a7ff7948173418",
+      "ccd_sha256": "336f29a7e9405aaf78c274309788cd6817280333d4b93b034aaf11cc679f8a8e",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "722b5a26a5e1e83e8ce4487fd5f4751b658066c9d6adb8522be6d4e471d92a55",
+          "modes": 9,
+          "rmsd_A": [
+            1.5007817756958775,
+            0.8792089136906218,
+            1.9804477588798386,
+            5.322588151372454,
+            8.563575304412744,
+            7.886643704252531,
+            9.231608902404636,
+            8.320136004061888,
+            1.4803090724575054
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.5007817756958775,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.8792089136906218,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.9804477588798386,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.4803090724575054,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "aae7d8c649c7e6d892d99a76823807ef43bd4ede5b6c2519514140c8c813af46",
+          "modes": 9,
+          "rmsd_A": [
+            1.9610082485470501,
+            1.541704567368041,
+            0.8443733974657337,
+            5.33558410131205,
+            7.483559571603552,
+            4.799393693501023,
+            8.429045352851935,
+            3.397522444242339,
+            1.4742559532361312
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.9610082485470501,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.541704567368041,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 0.8443733974657337,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.4742559532361312,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina-ion-repairs",
+          "pose_sha256": "6b71544fb96a1bcccc75ac1f0cdfa32ef470da18646bd0d1e5518c8ab01246f2",
+          "modes": 9,
+          "rmsd_A": [
+            5.912394946212576,
+            8.506677052660509,
+            8.458455512218169,
+            6.459334822396659,
+            9.296036074351916,
+            7.504799374545194,
+            12.269013214634239,
+            10.946984291893203,
+            11.460481153113491
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        }
+      },
+      "distinct_checked_poses": 8
+    },
+    {
+      "entry": "1XM6",
+      "component": "5RM",
+      "receptor_sha256": "51db42d860eb46c998ca8b37a0e92f7bb8a11a3ac51058dd9bc19371379f1fe7",
+      "ccd_sha256": "27e2ce0edc480928f655ab64c8160f6b8e39d42f9a7775e39498f10a6e41a9b4",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "3c7c2197c5b907da98cb159c8cbb9e25dee924b71ec1499fd9f184dfd0e83d8b",
+          "modes": 9,
+          "rmsd_A": [
+            4.313305923717786,
+            7.5487510337803565,
+            7.562806480436103,
+            2.623306983159755,
+            2.6014893878820944,
+            1.2024094516734656,
+            8.227637857502632,
+            3.971956352055191,
+            7.919959703678719
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.2024094516734656,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "2bbea35fddbff9756cc9892839da01c8c1fc0d53a4be23356c59f411c7d63f9f",
+          "modes": 9,
+          "rmsd_A": [
+            2.7927371211581535,
+            4.787947675207647,
+            5.67424561821124,
+            3.518908548190236,
+            3.9832361595355574,
+            4.287437815783516,
+            1.431421967467094,
+            4.026411784442164,
+            3.921531342607455
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 7,
+              "slot": 6,
+              "rmsd_A": 1.431421967467094,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "cc938ec732705c56a3a35f54917a886792406b80e814c77178b213d44e50c10e",
+          "modes": 9,
+          "rmsd_A": [
+            2.3144755800237586,
+            0.7510164690884648,
+            3.856587249178516,
+            3.856213352636578,
+            3.309830119666662,
+            8.013115594219004,
+            6.0547546736341635,
+            5.5269785740397745,
+            7.430899552402436
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.7510164690884648,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 3
+    },
+    {
+      "entry": "1XOQ",
+      "component": "ROF",
+      "receptor_sha256": "605542690543e82e3ce6bd98c095e7ab0d7fc86b6e93d0c707b260bf4b0d20cf",
+      "ccd_sha256": "30cdc2d2ed94bd5184e91b2181d318ddef033466d34ede1d6fffa5260083958a",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "efc8c9d86b88960c0105d62a5af98ebd99ade571016ae3f7b85f7cdcb782677b",
+          "modes": 9,
+          "rmsd_A": [
+            1.537409354301029,
+            3.9202613033984193,
+            1.116002472943221,
+            3.9309933373718065,
+            3.7193314618976276,
+            7.015178150898675,
+            4.19578679675769,
+            4.15470350168614,
+            1.4998567895738477
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.537409354301029,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 3,
+              "slot": 2,
+              "rmsd_A": 1.116002472943221,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.4998567895738477,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "b0ecc13a64bbde405a9855ba212600ec1208ddd8134a40d5c72de77a61f01ad3",
+          "modes": 9,
+          "rmsd_A": [
+            1.5013352915629168,
+            2.1966895110772766,
+            7.021017393429968,
+            1.801766789741499,
+            3.80516709397589,
+            1.2318007045659747,
+            4.026544076595863,
+            3.847049250999444,
+            1.4809577823411857
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.5013352915629168,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.801766789741499,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 6,
+              "slot": 5,
+              "rmsd_A": 1.2318007045659747,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 9,
+              "slot": 8,
+              "rmsd_A": 1.4809577823411857,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "74691aa67e58519be4c23f96e2516919007463d81079d46e324e46a39bd26129",
+          "modes": 9,
+          "rmsd_A": [
+            0.6051097484690757,
+            0.6216951083065617,
+            3.8417541866664555,
+            2.2654168235923784,
+            3.6892336446226053,
+            4.162287153255268,
+            6.080798176353042,
+            3.593754807354645,
+            4.000085229861215
+          ],
+          "max_rmsd_replay_error_A": 4.440892098500626e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.6051097484690757,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 0.6216951083065617,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 9
+    },
+    {
+      "entry": "1XOZ",
+      "component": "CIA",
+      "receptor_sha256": "fe211fdf50de8d34633b2cb8d861d9aa87e3750dc6858d3e031e28ff9dd4d97f",
+      "ccd_sha256": "98230ec580f8c17d5a97b774dfa6fe7f6b84ae0e98e544bc3e67ab9d83b541f3",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "87d7717f601f2b9847a82a484c79701242f57377fbc3de7bc4c6d9a534d42dd5",
+          "modes": 9,
+          "rmsd_A": [
+            1.1267480618255286,
+            7.053721629847559,
+            6.220834473433775,
+            7.4638388036978816,
+            6.384776633092404,
+            6.128703735645113,
+            5.68048659113539,
+            5.476467071306414,
+            6.54168802023896
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.1267480618255286,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "91f0fbcdc07c11ea4edaa719ff2dd05b893e2bc3ae3161d853bf02227b33b58e",
+          "modes": 9,
+          "rmsd_A": [
+            1.1100449034098605,
+            6.362605506529864,
+            7.558425757505603,
+            6.295822274525688,
+            7.0086816026932635,
+            5.5257087774111495,
+            5.354927082925431,
+            6.5281110001285985,
+            5.370517281513438
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.1100449034098605,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "acd378493067bbfc687fefeeb7473be8340f7a25e87b6fb577e48c6fd82fa72b",
+          "modes": 5,
+          "rmsd_A": [
+            6.922235247922899,
+            1.020262001509483,
+            6.239562946122162,
+            8.269316454259666,
+            7.024267567659205
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 2,
+              "slot": 1,
+              "rmsd_A": 1.020262001509483,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 3
+    },
+    {
+      "entry": "1Y6B",
+      "component": "AAX",
+      "receptor_sha256": "fb441ae1a7586aa70e98e1511db8de83fe6536d3864df7c13a3bff75fbf501dd",
+      "ccd_sha256": "e0ee1afb73aacb535191001dafea5d6a3438daf42725ce141dd49ec8143ed0d1",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "2e3b1d321825168bc9baaacacd0c354dcb9d73d3da4ea0932fc78240db167d85",
+          "modes": 9,
+          "rmsd_A": [
+            4.4091415054407115,
+            5.293268437364573,
+            5.4733734819794,
+            4.553946708011828,
+            2.89613616159023,
+            4.161863931369608,
+            4.108198702773588,
+            4.585925159787987,
+            4.626803860753378
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "9034628b7b151fec7a43fa8d90e99e94d1d3ea7713ce8183863aea87a5c2090d",
+          "modes": 9,
+          "rmsd_A": [
+            4.426727131168525,
+            4.269089048614471,
+            4.870215410141165,
+            4.364734099744289,
+            4.441964380369409,
+            4.59769904955665,
+            7.0859212253013695,
+            1.3515007451413583,
+            2.7887088171346797
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 1.3515007451413583,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "69c4072ed9a15df2743018e1585008a9c58d60644138d6ff3c1abad3e947b5e5",
+          "modes": 9,
+          "rmsd_A": [
+            1.7032581062395056,
+            3.071461584442476,
+            3.5602292267575724,
+            7.563321212582861,
+            5.433863821390058,
+            4.499100243382003,
+            7.166150504896163,
+            6.017501130281669,
+            8.039377053712851
+          ],
+          "max_rmsd_replay_error_A": 2.220446049250313e-16,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.7032581062395056,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 2
+    },
+    {
+      "entry": "1YGC",
+      "component": "905",
+      "receptor_sha256": "6312f6ff04106573e2309a12ce7180dab138ffc576a6715b2a250e06146b77a8",
+      "ccd_sha256": "c213b3e7c6ab8d67ac78108cf401959c7fc5cb315f07d56b92a562b995a36af4",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "de878e1ee02cedb07b0b7cf100e508006b15313ac9fc4580f836d094e6e90b66",
+          "modes": 9,
+          "rmsd_A": [
+            2.386970609481046,
+            3.231958411869284,
+            2.262678267940567,
+            3.1776730615424604,
+            2.7429331296893413,
+            2.3847085903291143,
+            3.4006757515389876,
+            3.237331801889685,
+            2.841407893707105
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "46df9e35b18d93a6e8936137fb4ba1871c14ec5216940afcc8089167c184a1de",
+          "modes": 9,
+          "rmsd_A": [
+            3.4766387305693316,
+            2.1588894337988735,
+            3.7571075374058145,
+            3.5169848902373593,
+            4.461831212600589,
+            2.7997825245900794,
+            3.342274790586417,
+            7.750645764725877,
+            2.698470902976448
+          ],
+          "max_rmsd_replay_error_A": 8.881784197001252e-16,
+          "geo_first": false,
+          "geo_nine": false,
+          "physical_first": false,
+          "physical_nine": false,
+          "checks": []
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "56922547031233f345696f7edc292fde305f3cfb4bae0366a90c2c1f5837f16b",
+          "modes": 9,
+          "rmsd_A": [
+            1.7423237810162429,
+            3.8797068256031393,
+            2.4883309984595567,
+            1.3566958992927989,
+            3.0506275066304847,
+            4.429745908716376,
+            5.794810725304604,
+            2.8896733971342266,
+            5.95898959335257
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.7423237810162429,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.3566958992927989,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 2
+    },
+    {
+      "entry": "2BM2",
+      "component": "PM2",
+      "receptor_sha256": "f8917bb85e72ea7fe262df8c9becc8827adb35f365ba9fe4cc8838b654bdfd48",
+      "ccd_sha256": "52b1de41a97e48ccbb06cc0f1856f4711deb67d29a0ad7a49174d023ec4ef01d",
+      "arms": {
+        "refit": {
+          "source": "refit",
+          "pose_sha256": "87bec1008c39d742e37fa39c25be586fa0f0fd33bb5b333f561f9d1c81ff6a37",
+          "modes": 9,
+          "rmsd_A": [
+            1.7577717726333724,
+            8.26540254430075,
+            2.3992383150352827,
+            4.832602550972578,
+            2.037457638169032,
+            4.672139161668883,
+            2.746210785670564,
+            1.2097519377955128,
+            2.513959313911028
+          ],
+          "max_rmsd_replay_error_A": 0.0,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 1.7577717726333724,
+              "failed": [],
+              "inconclusive": []
+            },
+            {
+              "rank": 8,
+              "slot": 7,
+              "rmsd_A": 1.2097519377955128,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "original_fitted": {
+          "source": "original_fitted",
+          "pose_sha256": "b2c8cf00cd71c7ca2d426e29595d5509d732f888632bda10fcc5b035b194c25e",
+          "modes": 9,
+          "rmsd_A": [
+            2.255946228821365,
+            3.0289753707593396,
+            9.169642430414976,
+            1.1914533984452207,
+            2.565695317647831,
+            2.4472858367996175,
+            9.499678316343138,
+            9.475771464793777,
+            9.335925021335592
+          ],
+          "max_rmsd_replay_error_A": 4.440892098500626e-16,
+          "geo_first": false,
+          "geo_nine": true,
+          "physical_first": false,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 4,
+              "slot": 3,
+              "rmsd_A": 1.1914533984452207,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        },
+        "vina": {
+          "source": "astex-vina",
+          "pose_sha256": "9ce1f459816036103ebcbf97025bf90c277e25f729a7a2f346a7f64c0cac8bb2",
+          "modes": 9,
+          "rmsd_A": [
+            0.5646092749267728,
+            5.080878585441696,
+            2.8511895236900684,
+            4.6401997478556885,
+            8.119009748731676,
+            10.455422071824744,
+            9.104139137410705,
+            6.3398670937699215,
+            9.665972775670332
+          ],
+          "max_rmsd_replay_error_A": 1.7763568394002505e-15,
+          "geo_first": true,
+          "geo_nine": true,
+          "physical_first": true,
+          "physical_nine": true,
+          "checks": [
+            {
+              "rank": 1,
+              "slot": 0,
+              "rmsd_A": 0.5646092749267728,
+              "failed": [],
+              "inconclusive": []
+            }
+          ]
+        }
+      },
+      "distinct_checked_poses": 4
+    }
+  ]
+}

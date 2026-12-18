@@ -1,0 +1,13 @@
+{
+  "cohort": "115 human receptor cases from the PoseBusters v2 archive protocol",
+  "candidates": "Up to nine retained thorough fitted Fixed Dock modes per case in native rank order",
+  "native_baseline": "First returned mode",
+  "success": "Symmetry-corrected heavy-atom RMSD strictly below 2 A",
+  "grouping": "Connected components of cases linked through shared human UniProt accession or identical canonical human polymer entity sequence from RCSB PDB, pooling all human entities of each entry",
+  "split": "Five GroupKFold folds, shuffled with seed 6206. Every result is a prediction from a model fit outside that receptor group. Both features and groups computed before reference labels are opened.",
+  "geometry_features": ["fraction of ligand heavy atoms with receptor heavy atom within 2.2 A", "fraction within 4.0 A", "fraction within 5.5 A", "mean nearest receptor heavy-atom distance clipped at 7 A", "fraction of ligand N/O/S within 3.5 A of receptor N/O/S", "mean same-atom pose RMSD to peers capped at 5 A"],
+  "native_features": "Original native score gap from rank one per ligand heavy atom and all native component terms per ligand heavy atom. Terms evaluated by fixed-dock-pose-terms at a box built exclusively from the retained candidate atom extrema, expanded by 2 A per side.",
+  "fitting": "L2 logistic regression C=1, no intercept, standardized by training pair-difference SD. Symmetric within-case differences between successful and failed poses, weighted to one total sample weight per informative case. Choose the highest scorer in each held-out pose set and preserve native order on ties. No tuning or alternate model selection.",
+  "primary_comparison": "Paired first-pose successes over all held-out cases, case gains and losses, and a cluster bootstrap 95% interval for the mean paired change across cases, resampling whole receptor components 10000 times with seed 6206",
+  "geometry_scope": "Crystal coordinates used exclusively for the archived starting-pocket definition inherited by both methods and for labels. No deposited coordinates, box centers, ligand reference descriptions, raw accession IDs, or receptor group labels are model features."
+}

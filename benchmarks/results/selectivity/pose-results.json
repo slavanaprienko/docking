@@ -1,0 +1,1761 @@
+{
+  "protocol_sha256": "e789786fce0b36b26eb171787010eb77f0986274f8e2848d09340900772aac22",
+  "features": [
+    "native_gap_AU_per_atom",
+    "clash_fraction",
+    "contact_4A_fraction",
+    "contact_5p5A_fraction",
+    "mean_nearest_clipped_A",
+    "polar_contact_fraction",
+    "mean_pose_peer_rmsd_clipped_A",
+    "steric",
+    "dispersion",
+    "hydrophobic",
+    "metal_coordination",
+    "salt_attraction",
+    "charge_repulsion",
+    "hydrogen_bond",
+    "backbone_hydrogen_bond",
+    "aromatic_packing",
+    "polar_burial",
+    "charged_burial",
+    "short_range_contact",
+    "long_range_contact",
+    "hydrophobic_plateau",
+    "dispersion_saturation",
+    "hydrophobic_saturation",
+    "ligand_nonbonded",
+    "ligand_torsion",
+    "ligand_one_four"
+  ],
+  "receptor_group_count": 102,
+  "largest_group": 6,
+  "native_first": 55,
+  "selector_first": 61,
+  "oracle_top9": 93,
+  "changed_rank": 74,
+  "gains": 16,
+  "losses": 10,
+  "paired_delta_fraction_95_cluster_bootstrap": [
+    -0.02702702702702703,
+    0.13593336275375092
+  ],
+  "folds": [
+    {
+      "fold": 1,
+      "train_cases": 93,
+      "test_cases": 22,
+      "train_components": 81,
+      "test_components": 21,
+      "scaled_coefficients": [
+        -0.7551430191393679,
+        -0.03229442680811124,
+        0.16294277230024373,
+        0.21415849995614752,
+        0.7010062083887802,
+        -0.07595754462017833,
+        -0.758923010574782,
+        -0.6441302465157169,
+        -0.1595878822609528,
+        -0.16349671320393244,
+        -0.13875450949979223,
+        0.26193653708221215,
+        0.11883321540325145,
+        -0.35731490328732163,
+        0.0007683302187852309,
+        0.42441397678675175,
+        -0.10760541522360592,
+        -0.3095033422815817,
+        0.1417115274152419,
+        0.13243738855878623,
+        0.1829088536914601,
+        -0.05227013339908743,
+        0.27912537007670896,
+        -0.7967708063267135,
+        -0.09898027237552737,
+        -0.0855857665284462
+      ],
+      "test_ids": [
+        "5SIS_JSM",
+        "6YYO_Q1K",
+        "7BJJ_TVW",
+        "7FT9_4MB",
+        "7JY3_VUD",
+        "7N03_ZRP",
+        "7NUT_GLP",
+        "7NXO_UU8",
+        "7Q25_8J9",
+        "7Q27_8KC",
+        "7TUO_KL9",
+        "7TYP_KUR",
+        "7V14_ORU",
+        "7WPW_F15",
+        "7WQQ_5Z6",
+        "7XI7_4RI",
+        "8BOM_QU6",
+        "8DSC_NCA",
+        "8EAB_VN2",
+        "8EXL_799",
+        "8F8E_XJI",
+        "8FLV_ZB9"
+      ],
+      "native": 8,
+      "selected": 9
+    },
+    {
+      "fold": 2,
+      "train_cases": 92,
+      "test_cases": 23,
+      "train_components": 81,
+      "test_components": 21,
+      "scaled_coefficients": [
+        -0.7962007557543321,
+        -0.024857367186288695,
+        0.2455039710244135,
+        0.09167311910494776,
+        0.7192385697123548,
+        -0.21511478410823753,
+        -0.6357346529455236,
+        -0.6940656359380691,
+        -0.15831089453194255,
+        -0.06833642693341538,
+        -0.15910586328269247,
+        0.5800497723518148,
+        0.10215704784203603,
+        -0.48977672269422523,
+        0.21490680852273858,
+        0.0018944420229195175,
+        -0.041287188159086184,
+        -0.3521820802228575,
+        0.2507251531384079,
+        0.2654983869293318,
+        -0.014888515984944405,
+        -0.027433333437117836,
+        -0.07734767740206162,
+        -0.5160281385032975,
+        -0.08282451147071122,
+        -0.15030620584489238
+      ],
+      "test_ids": [
+        "7DUA_HJ0",
+        "7EBG_J0L",
+        "7JXX_VP7",
+        "7K0V_VQP",
+        "7LMO_NYO",
+        "7LT0_ONJ",
+        "7MSR_DCA",
+        "7MYU_ZR7",
+        "7N4N_0BK",
+        "7NR8_UOE",
+        "7OPG_06N",
+        "7PJQ_OWH",
+        "7QFM_AY3",
+        "7QGP_DJ8",
+        "7QHL_D5P",
+        "7RH3_59O",
+        "7ROU_66I",
+        "7THI_PGA",
+        "7U3J_L6U",
+        "7XFA_D9J",
+        "7ZHP_IQY",
+        "8BTI_RFO",
+        "8D19_GSH"
+      ],
+      "native": 10,
+      "selected": 11
+    },
+    {
+      "fold": 3,
+      "train_cases": 94,
+      "test_cases": 21,
+      "train_components": 82,
+      "test_components": 20,
+      "scaled_coefficients": [
+        -0.7563428194163353,
+        -0.03441453932982051,
+        0.26075284777900476,
+        0.09674620749518968,
+        0.6826417110093845,
+        -0.11693160068230825,
+        -0.714999091521863,
+        -0.48684918565601304,
+        -0.07902924468075977,
+        -0.18060132530597683,
+        -0.16693427051946633,
+        0.25649982094130014,
+        0.1828411445172794,
+        -0.6333537586382605,
+        0.3163434250912897,
+        0.0626579301579433,
+        0.15985477946127588,
+        -0.29483414649440254,
+        0.16049352949675447,
+        0.03998692779125283,
+        0.2948210563283739,
+        -0.19917031706987748,
+        0.2088628513069436,
+        -0.72073114500498,
+        -0.03185531452619918,
+        -0.15406588328914528
+      ],
+      "test_ids": [
+        "5SB2_1K2",
+        "6WTN_RXT",
+        "6YQV_8K2",
+        "6YQW_82I",
+        "7A1P_QW2",
+        "7AKL_RK5",
+        "7BMI_U4B",
+        "7CD9_FVR",
+        "7KC5_BJZ",
+        "7NPL_UKZ",
+        "7PL1_SFG",
+        "7RSV_7IQ",
+        "7UAS_MBU",
+        "7UJ4_OQ4",
+        "7USH_82V",
+        "7Z2O_IAJ",
+        "7Z7F_IF3",
+        "7ZL5_IWE",
+        "7ZZW_KKW",
+        "8AAU_LH0",
+        "8EX2_Q2Q"
+      ],
+      "native": 11,
+      "selected": 12
+    },
+    {
+      "fold": 4,
+      "train_cases": 87,
+      "test_cases": 28,
+      "train_components": 82,
+      "test_components": 20,
+      "scaled_coefficients": [
+        -0.9646274143766078,
+        -0.0015678166650832334,
+        0.29846125516251687,
+        0.42997573753544643,
+        0.5847707174652798,
+        -0.051753723019236614,
+        -0.8112425906554542,
+        -0.7506202923925748,
+        -0.057932527333932594,
+        -0.16112335396186966,
+        -0.24792007307806596,
+        0.15489481792039692,
+        0.291464180545617,
+        -0.14921285998549014,
+        0.05638366582797389,
+        0.1491942392027804,
+        -0.14942227305074324,
+        -0.21889855508573375,
+        0.07985725862066301,
+        -0.007399672956051989,
+        0.12549979475095532,
+        -0.11675704165750705,
+        -0.11873526359834917,
+        -0.675533664117798,
+        -0.34876653929840223,
+        -0.3637323163651522
+      ],
+      "test_ids": [
+        "6M2B_EZO",
+        "6YT6_PKE",
+        "6Z2C_Q5E",
+        "7BTT_F8R",
+        "7FRX_O88",
+        "7NFB_GEN",
+        "7NP6_UK8",
+        "7OEO_V9Z",
+        "7OFK_VCH",
+        "7P1M_4IU",
+        "7POM_7VZ",
+        "7PUV_84Z",
+        "7R59_I5F",
+        "7R7R_AWJ",
+        "7SFO_98L",
+        "7T1D_E7K",
+        "7TS6_KMI",
+        "7UJF_R3V",
+        "7UQ3_O2U",
+        "7VBU_6I4",
+        "7WL4_JFU",
+        "7ZTL_BCN",
+        "7ZU2_DHT",
+        "8A2D_KXY",
+        "8AEM_LVF",
+        "8AQL_PLG",
+        "8DHG_T78",
+        "8FAV_4Y5"
+      ],
+      "native": 13,
+      "selected": 15
+    },
+    {
+      "fold": 5,
+      "train_cases": 94,
+      "test_cases": 21,
+      "train_components": 82,
+      "test_components": 20,
+      "scaled_coefficients": [
+        -0.7258904866962647,
+        -0.12532485626993364,
+        0.16519478229142803,
+        0.2266034402627719,
+        0.6039230432718361,
+        -0.12171466327201157,
+        -0.6245305221807129,
+        -0.647358437584547,
+        -0.1571872168417542,
+        -0.10477538753876484,
+        -0.1389834668530803,
+        0.33108534520644095,
+        0.24544220020344082,
+        -0.5504806943607602,
+        0.24079726917463315,
+        0.04136830288566503,
+        -0.06234225063676483,
+        -0.5338325636378675,
+        0.21062761482516218,
+        0.08832898759420157,
+        0.1032717071475294,
+        -0.06783176481726205,
+        0.038410258952249525,
+        -0.5787972782584918,
+        -0.2186160464166239,
+        -0.1389861220988639
+      ],
+      "test_ids": [
+        "6ZC3_JOR",
+        "6ZCY_QF8",
+        "7B94_ANP",
+        "7F5D_EUO",
+        "7FB7_8NF",
+        "7FHA_ADX",
+        "7JG0_GAR",
+        "7LCU_XTA",
+        "7LZD_YHY",
+        "7N6F_0I1",
+        "7PRM_81I",
+        "7QHG_T3B",
+        "7QPP_VDX",
+        "7R9N_F97",
+        "7SCW_GSP",
+        "7SIU_9ID",
+        "7SZA_DUI",
+        "7V3S_5I9",
+        "7VWF_K55",
+        "8CNH_V6U",
+        "8FO5_Y4U"
+      ],
+      "native": 13,
+      "selected": 14
+    }
+  ],
+  "cases": [
+    {
+      "key": "5SB2_1K2",
+      "group": "5SB2_1K2",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.4919012112880659,
+      "selected_rmsd_A": 0.4919012112880659,
+      "oracle_rmsd_A": 0.4919012112880659
+    },
+    {
+      "key": "5SIS_JSM",
+      "group": "5SIS_JSM",
+      "selected_rank": 8,
+      "native_rmsd_A": 10.670415008579212,
+      "selected_rmsd_A": 1.5598962346298868,
+      "oracle_rmsd_A": 1.3387553893448945
+    },
+    {
+      "key": "6M2B_EZO",
+      "group": "6M2B_EZO",
+      "selected_rank": 1,
+      "native_rmsd_A": 9.239228678910377,
+      "selected_rmsd_A": 9.239228678910377,
+      "oracle_rmsd_A": 6.25395210621252
+    },
+    {
+      "key": "6WTN_RXT",
+      "group": "6WTN_RXT",
+      "selected_rank": 5,
+      "native_rmsd_A": 2.7016798996984788,
+      "selected_rmsd_A": 1.9354916012981438,
+      "oracle_rmsd_A": 1.0699377328489321
+    },
+    {
+      "key": "6YQV_8K2",
+      "group": "6YQV_8K2",
+      "selected_rank": 1,
+      "native_rmsd_A": 1.3011103008584637,
+      "selected_rmsd_A": 1.3011103008584637,
+      "oracle_rmsd_A": 1.3011103008584637
+    },
+    {
+      "key": "6YQW_82I",
+      "group": "6YQW_82I",
+      "selected_rank": 2,
+      "native_rmsd_A": 7.209449018538733,
+      "selected_rmsd_A": 0.6416243335897925,
+      "oracle_rmsd_A": 0.6416243335897925
+    },
+    {
+      "key": "6YT6_PKE",
+      "group": "6YT6_PKE",
+      "selected_rank": 2,
+      "native_rmsd_A": 1.5018924790775394,
+      "selected_rmsd_A": 1.5588166705094173,
+      "oracle_rmsd_A": 1.5018924790775394
+    },
+    {
+      "key": "6YYO_Q1K",
+      "group": "6YYO_Q1K",
+      "selected_rank": 4,
+      "native_rmsd_A": 7.538565085541634,
+      "selected_rmsd_A": 6.036164438745763,
+      "oracle_rmsd_A": 4.628273799217838
+    },
+    {
+      "key": "6Z2C_Q5E",
+      "group": "6Z2C_Q5E",
+      "selected_rank": 1,
+      "native_rmsd_A": 2.8949634490186305,
+      "selected_rmsd_A": 2.8949634490186305,
+      "oracle_rmsd_A": 1.3529784835403247
+    },
+    {
+      "key": "6ZC3_JOR",
+      "group": "6ZC3_JOR",
+      "selected_rank": 4,
+      "native_rmsd_A": 5.2455327853962235,
+      "selected_rmsd_A": 4.59563196278089,
+      "oracle_rmsd_A": 0.919608435875472
+    },
+    {
+      "key": "6ZCY_QF8",
+      "group": "6ZCY_QF8",
+      "selected_rank": 1,
+      "native_rmsd_A": 3.1914085440207254,
+      "selected_rmsd_A": 3.1914085440207254,
+      "oracle_rmsd_A": 2.6824909859488755
+    },
+    {
+      "key": "7A1P_QW2",
+      "group": "7A1P_QW2",
+      "selected_rank": 1,
+      "native_rmsd_A": 3.4251570250360555,
+      "selected_rmsd_A": 3.4251570250360555,
+      "oracle_rmsd_A": 0.7501038717814608
+    },
+    {
+      "key": "7AKL_RK5",
+      "group": "7AKL_RK5",
+      "selected_rank": 2,
+      "native_rmsd_A": 1.0248259010038832,
+      "selected_rmsd_A": 1.023277127149517,
+      "oracle_rmsd_A": 1.023277127149517
+    },
+    {
+      "key": "7B94_ANP",
+      "group": "7B94_ANP",
+      "selected_rank": 2,
+      "native_rmsd_A": 2.8983311184085716,
+      "selected_rmsd_A": 1.9082578717671494,
+      "oracle_rmsd_A": 1.5507588462926272
+    },
+    {
+      "key": "7BJJ_TVW",
+      "group": "7BJJ_TVW",
+      "selected_rank": 1,
+      "native_rmsd_A": 6.706854669589911,
+      "selected_rmsd_A": 6.706854669589911,
+      "oracle_rmsd_A": 6.532268676424753
+    },
+    {
+      "key": "7BMI_U4B",
+      "group": "7BMI_U4B",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.47632713629314916,
+      "selected_rmsd_A": 0.47632713629314916,
+      "oracle_rmsd_A": 0.47632713629314916
+    },
+    {
+      "key": "7BTT_F8R",
+      "group": "7BTT_F8R",
+      "selected_rank": 1,
+      "native_rmsd_A": 7.122523709928947,
+      "selected_rmsd_A": 7.122523709928947,
+      "oracle_rmsd_A": 4.409588403212934
+    },
+    {
+      "key": "7CD9_FVR",
+      "group": "7CD9_FVR",
+      "selected_rank": 2,
+      "native_rmsd_A": 6.7692604665457665,
+      "selected_rmsd_A": 11.568592702645251,
+      "oracle_rmsd_A": 3.8055976510685126
+    },
+    {
+      "key": "7DUA_HJ0",
+      "group": "7DUA_HJ0",
+      "selected_rank": 2,
+      "native_rmsd_A": 1.8039863524982664,
+      "selected_rmsd_A": 0.5187546915450499,
+      "oracle_rmsd_A": 0.5187546915450499
+    },
+    {
+      "key": "7EBG_J0L",
+      "group": "7EBG_J0L",
+      "selected_rank": 1,
+      "native_rmsd_A": 1.0076120341820916,
+      "selected_rmsd_A": 1.0076120341820916,
+      "oracle_rmsd_A": 1.0076120341820916
+    },
+    {
+      "key": "7F5D_EUO",
+      "group": "7F5D_EUO",
+      "selected_rank": 6,
+      "native_rmsd_A": 6.121268513960158,
+      "selected_rmsd_A": 1.231343207542846,
+      "oracle_rmsd_A": 0.9924277553171363
+    },
+    {
+      "key": "7FB7_8NF",
+      "group": "7FB7_8NF",
+      "selected_rank": 2,
+      "native_rmsd_A": 0.5417336091967473,
+      "selected_rmsd_A": 8.574328752930654,
+      "oracle_rmsd_A": 0.5417336091967473
+    },
+    {
+      "key": "7FHA_ADX",
+      "group": "7FHA_ADX",
+      "selected_rank": 2,
+      "native_rmsd_A": 7.388017682707588,
+      "selected_rmsd_A": 1.6625960298636944,
+      "oracle_rmsd_A": 0.754052637665548
+    },
+    {
+      "key": "7FRX_O88",
+      "group": "7FRX_O88",
+      "selected_rank": 9,
+      "native_rmsd_A": 4.0694470830404805,
+      "selected_rmsd_A": 2.138992737403911,
+      "oracle_rmsd_A": 2.138992737403911
+    },
+    {
+      "key": "7FT9_4MB",
+      "group": "7FT9_4MB",
+      "selected_rank": 9,
+      "native_rmsd_A": 5.807346489515302,
+      "selected_rmsd_A": 4.244238291495895,
+      "oracle_rmsd_A": 2.0170723460713336
+    },
+    {
+      "key": "7JG0_GAR",
+      "group": "7JG0_GAR",
+      "selected_rank": 9,
+      "native_rmsd_A": 1.7538224794557864,
+      "selected_rmsd_A": 4.83840906221594,
+      "oracle_rmsd_A": 1.7538224794557864
+    },
+    {
+      "key": "7JXX_VP7",
+      "group": "7JXX_VP7",
+      "selected_rank": 2,
+      "native_rmsd_A": 1.5914697696154945,
+      "selected_rmsd_A": 0.5823158184353225,
+      "oracle_rmsd_A": 0.5823158184353225
+    },
+    {
+      "key": "7JY3_VUD",
+      "group": "7JY3_VUD",
+      "selected_rank": 1,
+      "native_rmsd_A": 5.024513864268088,
+      "selected_rmsd_A": 5.024513864268088,
+      "oracle_rmsd_A": 4.9444483697113
+    },
+    {
+      "key": "7K0V_VQP",
+      "group": "7K0V_VQP",
+      "selected_rank": 1,
+      "native_rmsd_A": 1.2034494074326514,
+      "selected_rmsd_A": 1.2034494074326514,
+      "oracle_rmsd_A": 0.4977279038289897
+    },
+    {
+      "key": "7KC5_BJZ",
+      "group": "7KC5_BJZ",
+      "selected_rank": 1,
+      "native_rmsd_A": 1.6361548715765823,
+      "selected_rmsd_A": 1.6361548715765823,
+      "oracle_rmsd_A": 0.9407113001714553
+    },
+    {
+      "key": "7LCU_XTA",
+      "group": "7LCU_XTA",
+      "selected_rank": 4,
+      "native_rmsd_A": 1.050105206573034,
+      "selected_rmsd_A": 1.4650431420093804,
+      "oracle_rmsd_A": 1.001627736774956
+    },
+    {
+      "key": "7LMO_NYO",
+      "group": "7LMO_NYO",
+      "selected_rank": 5,
+      "native_rmsd_A": 2.568720273715025,
+      "selected_rmsd_A": 2.108039514732984,
+      "oracle_rmsd_A": 1.8660136184723641
+    },
+    {
+      "key": "7LT0_ONJ",
+      "group": "7LT0_ONJ",
+      "selected_rank": 4,
+      "native_rmsd_A": 1.6041699966487801,
+      "selected_rmsd_A": 1.5834825606870446,
+      "oracle_rmsd_A": 0.8273250706902291
+    },
+    {
+      "key": "7LZD_YHY",
+      "group": "7LZD_YHY",
+      "selected_rank": 2,
+      "native_rmsd_A": 1.7246512330083554,
+      "selected_rmsd_A": 0.9632031230259258,
+      "oracle_rmsd_A": 0.9632031230259258
+    },
+    {
+      "key": "7MSR_DCA",
+      "group": "7MSR_DCA",
+      "selected_rank": 2,
+      "native_rmsd_A": 11.210224467612383,
+      "selected_rmsd_A": 3.1431065924140396,
+      "oracle_rmsd_A": 3.1431065924140396
+    },
+    {
+      "key": "7MYU_ZR7",
+      "group": "7MYU_ZR7",
+      "selected_rank": 2,
+      "native_rmsd_A": 1.5210352668025613,
+      "selected_rmsd_A": 2.0478386158512154,
+      "oracle_rmsd_A": 1.5210352668025613
+    },
+    {
+      "key": "7N03_ZRP",
+      "group": "7N03_ZRP",
+      "selected_rank": 3,
+      "native_rmsd_A": 2.785377302090329,
+      "selected_rmsd_A": 1.6324774337753385,
+      "oracle_rmsd_A": 1.0811760100200414
+    },
+    {
+      "key": "7N4N_0BK",
+      "group": "7N4N_0BK",
+      "selected_rank": 6,
+      "native_rmsd_A": 1.603585008660283,
+      "selected_rmsd_A": 1.792224590592652,
+      "oracle_rmsd_A": 1.3043570142506995
+    },
+    {
+      "key": "7N6F_0I1",
+      "group": "7N6F_0I1",
+      "selected_rank": 2,
+      "native_rmsd_A": 8.093174463849627,
+      "selected_rmsd_A": 7.69997296736014,
+      "oracle_rmsd_A": 1.6104325711292131
+    },
+    {
+      "key": "7NFB_GEN",
+      "group": "7NFB_GEN",
+      "selected_rank": 6,
+      "native_rmsd_A": 7.054005608092469,
+      "selected_rmsd_A": 2.4332904355008678,
+      "oracle_rmsd_A": 0.9747674527804054
+    },
+    {
+      "key": "7NP6_UK8",
+      "group": "7NFB_GEN",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.6076519205618458,
+      "selected_rmsd_A": 0.6076519205618458,
+      "oracle_rmsd_A": 0.6076519205618458
+    },
+    {
+      "key": "7NPL_UKZ",
+      "group": "7NPL_UKZ",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.7054578437151715,
+      "selected_rmsd_A": 0.7054578437151715,
+      "oracle_rmsd_A": 0.7054578437151715
+    },
+    {
+      "key": "7NR8_UOE",
+      "group": "7NR8_UOE",
+      "selected_rank": 1,
+      "native_rmsd_A": 1.1139780773825347,
+      "selected_rmsd_A": 1.1139780773825347,
+      "oracle_rmsd_A": 1.1139780773825347
+    },
+    {
+      "key": "7NUT_GLP",
+      "group": "7NUT_GLP",
+      "selected_rank": 1,
+      "native_rmsd_A": 1.482930372396155,
+      "selected_rmsd_A": 1.482930372396155,
+      "oracle_rmsd_A": 1.482930372396155
+    },
+    {
+      "key": "7NXO_UU8",
+      "group": "7NXO_UU8",
+      "selected_rank": 4,
+      "native_rmsd_A": 1.9717005053118637,
+      "selected_rmsd_A": 0.5865704217789053,
+      "oracle_rmsd_A": 0.5865704217789053
+    },
+    {
+      "key": "7OEO_V9Z",
+      "group": "7OEO_V9Z",
+      "selected_rank": 3,
+      "native_rmsd_A": 6.465837627339941,
+      "selected_rmsd_A": 1.335666776721462,
+      "oracle_rmsd_A": 1.3223265947280194
+    },
+    {
+      "key": "7OFK_VCH",
+      "group": "7NFB_GEN",
+      "selected_rank": 2,
+      "native_rmsd_A": 1.6154975072713669,
+      "selected_rmsd_A": 1.0709368071259584,
+      "oracle_rmsd_A": 0.5551792686022368
+    },
+    {
+      "key": "7OPG_06N",
+      "group": "7OPG_06N",
+      "selected_rank": 1,
+      "native_rmsd_A": 5.6010404687550315,
+      "selected_rmsd_A": 5.6010404687550315,
+      "oracle_rmsd_A": 1.143962167436632
+    },
+    {
+      "key": "7P1M_4IU",
+      "group": "7P1M_4IU",
+      "selected_rank": 6,
+      "native_rmsd_A": 0.49632562941748914,
+      "selected_rmsd_A": 8.823303309772932,
+      "oracle_rmsd_A": 0.49632562941748914
+    },
+    {
+      "key": "7PJQ_OWH",
+      "group": "7PJQ_OWH",
+      "selected_rank": 1,
+      "native_rmsd_A": 4.272694654313599,
+      "selected_rmsd_A": 4.272694654313599,
+      "oracle_rmsd_A": 3.2578150991116734
+    },
+    {
+      "key": "7PL1_SFG",
+      "group": "7PL1_SFG",
+      "selected_rank": 6,
+      "native_rmsd_A": 7.696673821540392,
+      "selected_rmsd_A": 2.9755423228690905,
+      "oracle_rmsd_A": 1.6748072318042169
+    },
+    {
+      "key": "7POM_7VZ",
+      "group": "7POM_7VZ",
+      "selected_rank": 6,
+      "native_rmsd_A": 1.5489234438796509,
+      "selected_rmsd_A": 1.1675878649047053,
+      "oracle_rmsd_A": 1.0788453187636229
+    },
+    {
+      "key": "7PRM_81I",
+      "group": "7PRM_81I",
+      "selected_rank": 5,
+      "native_rmsd_A": 10.179857976170398,
+      "selected_rmsd_A": 9.859589068151498,
+      "oracle_rmsd_A": 2.586405274398717
+    },
+    {
+      "key": "7PUV_84Z",
+      "group": "7PUV_84Z",
+      "selected_rank": 4,
+      "native_rmsd_A": 2.706693359140756,
+      "selected_rmsd_A": 1.7053556512010428,
+      "oracle_rmsd_A": 1.7053556512010428
+    },
+    {
+      "key": "7Q25_8J9",
+      "group": "7Q25_8J9",
+      "selected_rank": 4,
+      "native_rmsd_A": 9.485587262118923,
+      "selected_rmsd_A": 2.0347354923027132,
+      "oracle_rmsd_A": 1.6659879184872433
+    },
+    {
+      "key": "7Q27_8KC",
+      "group": "7Q25_8J9",
+      "selected_rank": 2,
+      "native_rmsd_A": 2.4932342626166744,
+      "selected_rmsd_A": 5.126232575460685,
+      "oracle_rmsd_A": 1.9859237364870928
+    },
+    {
+      "key": "7QFM_AY3",
+      "group": "7QFM_AY3",
+      "selected_rank": 3,
+      "native_rmsd_A": 3.5947487756448306,
+      "selected_rmsd_A": 5.0386961818014,
+      "oracle_rmsd_A": 0.5608816804817224
+    },
+    {
+      "key": "7QGP_DJ8",
+      "group": "7QGP_DJ8",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.6151307670499243,
+      "selected_rmsd_A": 0.6151307670499243,
+      "oracle_rmsd_A": 0.6151307670499243
+    },
+    {
+      "key": "7QHG_T3B",
+      "group": "7QHG_T3B",
+      "selected_rank": 2,
+      "native_rmsd_A": 1.6682657212406742,
+      "selected_rmsd_A": 1.442285433410658,
+      "oracle_rmsd_A": 1.442285433410658
+    },
+    {
+      "key": "7QHL_D5P",
+      "group": "7QHL_D5P",
+      "selected_rank": 4,
+      "native_rmsd_A": 8.569856592110122,
+      "selected_rmsd_A": 1.098933486006621,
+      "oracle_rmsd_A": 1.098933486006621
+    },
+    {
+      "key": "7QPP_VDX",
+      "group": "7QPP_VDX",
+      "selected_rank": 1,
+      "native_rmsd_A": 1.8233129570464124,
+      "selected_rmsd_A": 1.8233129570464124,
+      "oracle_rmsd_A": 1.3524983307445027
+    },
+    {
+      "key": "7R59_I5F",
+      "group": "7R59_I5F",
+      "selected_rank": 1,
+      "native_rmsd_A": 2.0986806164826506,
+      "selected_rmsd_A": 2.0986806164826506,
+      "oracle_rmsd_A": 0.45770720318360036
+    },
+    {
+      "key": "7R7R_AWJ",
+      "group": "7BTT_F8R",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.9858100991139981,
+      "selected_rmsd_A": 0.9858100991139981,
+      "oracle_rmsd_A": 0.9858100991139981
+    },
+    {
+      "key": "7R9N_F97",
+      "group": "7R9N_F97",
+      "selected_rank": 2,
+      "native_rmsd_A": 1.5356489628482077,
+      "selected_rmsd_A": 1.1802386280037855,
+      "oracle_rmsd_A": 1.1802386280037855
+    },
+    {
+      "key": "7RH3_59O",
+      "group": "7RH3_59O",
+      "selected_rank": 9,
+      "native_rmsd_A": 5.494398578927237,
+      "selected_rmsd_A": 5.722776910294512,
+      "oracle_rmsd_A": 5.308042773692855
+    },
+    {
+      "key": "7ROU_66I",
+      "group": "7ROU_66I",
+      "selected_rank": 3,
+      "native_rmsd_A": 9.094290859894407,
+      "selected_rmsd_A": 6.0114073393200345,
+      "oracle_rmsd_A": 5.708914593030168
+    },
+    {
+      "key": "7RSV_7IQ",
+      "group": "7RSV_7IQ",
+      "selected_rank": 3,
+      "native_rmsd_A": 0.6396029858435622,
+      "selected_rmsd_A": 6.622900804292633,
+      "oracle_rmsd_A": 0.6396029858435622
+    },
+    {
+      "key": "7SCW_GSP",
+      "group": "7SCW_GSP",
+      "selected_rank": 2,
+      "native_rmsd_A": 0.9072935267872244,
+      "selected_rmsd_A": 1.6511960320476795,
+      "oracle_rmsd_A": 0.9072935267872244
+    },
+    {
+      "key": "7SFO_98L",
+      "group": "7NFB_GEN",
+      "selected_rank": 3,
+      "native_rmsd_A": 0.9912459720977432,
+      "selected_rmsd_A": 0.9194316531423096,
+      "oracle_rmsd_A": 0.9194316531423096
+    },
+    {
+      "key": "7SIU_9ID",
+      "group": "7R9N_F97",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.7121668167211312,
+      "selected_rmsd_A": 0.7121668167211312,
+      "oracle_rmsd_A": 0.6986812471802073
+    },
+    {
+      "key": "7SZA_DUI",
+      "group": "7SZA_DUI",
+      "selected_rank": 6,
+      "native_rmsd_A": 1.7886198964564832,
+      "selected_rmsd_A": 2.3488060968287705,
+      "oracle_rmsd_A": 0.7718369235142871
+    },
+    {
+      "key": "7T1D_E7K",
+      "group": "7T1D_E7K",
+      "selected_rank": 3,
+      "native_rmsd_A": 1.1773098633799703,
+      "selected_rmsd_A": 1.664952503208778,
+      "oracle_rmsd_A": 1.1773098633799703
+    },
+    {
+      "key": "7THI_PGA",
+      "group": "7THI_PGA",
+      "selected_rank": 4,
+      "native_rmsd_A": 6.164325475670473,
+      "selected_rmsd_A": 0.9021022613872548,
+      "oracle_rmsd_A": 0.8828426234486986
+    },
+    {
+      "key": "7TS6_KMI",
+      "group": "7TS6_KMI",
+      "selected_rank": 8,
+      "native_rmsd_A": 9.525889231426731,
+      "selected_rmsd_A": 7.439428569888321,
+      "oracle_rmsd_A": 6.855834430829057
+    },
+    {
+      "key": "7TUO_KL9",
+      "group": "7TUO_KL9",
+      "selected_rank": 6,
+      "native_rmsd_A": 1.21939786356491,
+      "selected_rmsd_A": 12.242700388530846,
+      "oracle_rmsd_A": 1.21939786356491
+    },
+    {
+      "key": "7TYP_KUR",
+      "group": "7TYP_KUR",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.729695395538625,
+      "selected_rmsd_A": 0.729695395538625,
+      "oracle_rmsd_A": 0.729695395538625
+    },
+    {
+      "key": "7U3J_L6U",
+      "group": "7U3J_L6U",
+      "selected_rank": 1,
+      "native_rmsd_A": 2.16050968377469,
+      "selected_rmsd_A": 2.16050968377469,
+      "oracle_rmsd_A": 1.859546379319996
+    },
+    {
+      "key": "7UAS_MBU",
+      "group": "7UAS_MBU",
+      "selected_rank": 1,
+      "native_rmsd_A": 1.2837959480579455,
+      "selected_rmsd_A": 1.2837959480579455,
+      "oracle_rmsd_A": 1.2837959480579455
+    },
+    {
+      "key": "7UJ4_OQ4",
+      "group": "7UJ4_OQ4",
+      "selected_rank": 1,
+      "native_rmsd_A": 4.206524190874112,
+      "selected_rmsd_A": 4.206524190874112,
+      "oracle_rmsd_A": 2.731749050392108
+    },
+    {
+      "key": "7UJF_R3V",
+      "group": "7NFB_GEN",
+      "selected_rank": 1,
+      "native_rmsd_A": 4.131851944043978,
+      "selected_rmsd_A": 4.131851944043978,
+      "oracle_rmsd_A": 2.3729236820060184
+    },
+    {
+      "key": "7UQ3_O2U",
+      "group": "7UQ3_O2U",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.5464741042965043,
+      "selected_rmsd_A": 0.5464741042965043,
+      "oracle_rmsd_A": 0.5464741042965043
+    },
+    {
+      "key": "7USH_82V",
+      "group": "7USH_82V",
+      "selected_rank": 6,
+      "native_rmsd_A": 7.437267895822415,
+      "selected_rmsd_A": 7.64313540188439,
+      "oracle_rmsd_A": 4.859503881214466
+    },
+    {
+      "key": "7V14_ORU",
+      "group": "7V14_ORU",
+      "selected_rank": 9,
+      "native_rmsd_A": 8.701974480459675,
+      "selected_rmsd_A": 2.2563677462429994,
+      "oracle_rmsd_A": 1.245261249009907
+    },
+    {
+      "key": "7V3S_5I9",
+      "group": "7V3S_5I9",
+      "selected_rank": 1,
+      "native_rmsd_A": 1.0235550409441132,
+      "selected_rmsd_A": 1.0235550409441132,
+      "oracle_rmsd_A": 1.0229840192711765
+    },
+    {
+      "key": "7VBU_6I4",
+      "group": "7VBU_6I4",
+      "selected_rank": 1,
+      "native_rmsd_A": 1.3187738668038225,
+      "selected_rmsd_A": 1.3187738668038225,
+      "oracle_rmsd_A": 1.3187738668038225
+    },
+    {
+      "key": "7VWF_K55",
+      "group": "7VWF_K55",
+      "selected_rank": 1,
+      "native_rmsd_A": 1.336804899524961,
+      "selected_rmsd_A": 1.336804899524961,
+      "oracle_rmsd_A": 0.9401185192852177
+    },
+    {
+      "key": "7WL4_JFU",
+      "group": "7OEO_V9Z",
+      "selected_rank": 2,
+      "native_rmsd_A": 6.607694301743545,
+      "selected_rmsd_A": 6.208838431931009,
+      "oracle_rmsd_A": 4.51199801072912
+    },
+    {
+      "key": "7WPW_F15",
+      "group": "7WPW_F15",
+      "selected_rank": 4,
+      "native_rmsd_A": 3.9943319420811045,
+      "selected_rmsd_A": 4.089707210431918,
+      "oracle_rmsd_A": 1.9303512432593564
+    },
+    {
+      "key": "7WQQ_5Z6",
+      "group": "7WQQ_5Z6",
+      "selected_rank": 2,
+      "native_rmsd_A": 0.9670696977831383,
+      "selected_rmsd_A": 0.6050216577084632,
+      "oracle_rmsd_A": 0.6050216577084632
+    },
+    {
+      "key": "7XFA_D9J",
+      "group": "7RH3_59O",
+      "selected_rank": 1,
+      "native_rmsd_A": 5.697343994353861,
+      "selected_rmsd_A": 5.697343994353861,
+      "oracle_rmsd_A": 2.2274832101965027
+    },
+    {
+      "key": "7XI7_4RI",
+      "group": "7XI7_4RI",
+      "selected_rank": 9,
+      "native_rmsd_A": 4.11205691351664,
+      "selected_rmsd_A": 4.095899573231746,
+      "oracle_rmsd_A": 1.0281130010849975
+    },
+    {
+      "key": "7Z2O_IAJ",
+      "group": "7Z2O_IAJ",
+      "selected_rank": 2,
+      "native_rmsd_A": 3.156013315538631,
+      "selected_rmsd_A": 1.3601462337347616,
+      "oracle_rmsd_A": 1.0839276409033425
+    },
+    {
+      "key": "7Z7F_IF3",
+      "group": "7Z7F_IF3",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.6699270450685549,
+      "selected_rmsd_A": 0.6699270450685549,
+      "oracle_rmsd_A": 0.6699270450685549
+    },
+    {
+      "key": "7ZHP_IQY",
+      "group": "7JXX_VP7",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.8164503917705118,
+      "selected_rmsd_A": 0.8164503917705118,
+      "oracle_rmsd_A": 0.8164503917705118
+    },
+    {
+      "key": "7ZL5_IWE",
+      "group": "7ZL5_IWE",
+      "selected_rank": 6,
+      "native_rmsd_A": 6.1495219890230715,
+      "selected_rmsd_A": 1.9502751307577542,
+      "oracle_rmsd_A": 1.9502751307577542
+    },
+    {
+      "key": "7ZTL_BCN",
+      "group": "7ZTL_BCN",
+      "selected_rank": 7,
+      "native_rmsd_A": 3.8152371403718446,
+      "selected_rmsd_A": 5.978219018996453,
+      "oracle_rmsd_A": 1.237517351944463
+    },
+    {
+      "key": "7ZU2_DHT",
+      "group": "7ZU2_DHT",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.8596987955369126,
+      "selected_rmsd_A": 0.8596987955369126,
+      "oracle_rmsd_A": 0.8596987955369126
+    },
+    {
+      "key": "7ZZW_KKW",
+      "group": "7ZZW_KKW",
+      "selected_rank": 2,
+      "native_rmsd_A": 9.690069784311545,
+      "selected_rmsd_A": 10.072319206566357,
+      "oracle_rmsd_A": 2.2816406301546297
+    },
+    {
+      "key": "8A2D_KXY",
+      "group": "8A2D_KXY",
+      "selected_rank": 1,
+      "native_rmsd_A": 2.4650336045231858,
+      "selected_rmsd_A": 2.4650336045231858,
+      "oracle_rmsd_A": 1.5849939350299207
+    },
+    {
+      "key": "8AAU_LH0",
+      "group": "8AAU_LH0",
+      "selected_rank": 3,
+      "native_rmsd_A": 1.0835584702813772,
+      "selected_rmsd_A": 6.786903702420268,
+      "oracle_rmsd_A": 1.0835584702813772
+    },
+    {
+      "key": "8AEM_LVF",
+      "group": "8AEM_LVF",
+      "selected_rank": 2,
+      "native_rmsd_A": 3.331047382754237,
+      "selected_rmsd_A": 1.1203837443552007,
+      "oracle_rmsd_A": 1.1203837443552007
+    },
+    {
+      "key": "8AQL_PLG",
+      "group": "8AQL_PLG",
+      "selected_rank": 4,
+      "native_rmsd_A": 4.282687528643667,
+      "selected_rmsd_A": 4.8493849366698045,
+      "oracle_rmsd_A": 0.8016265296258605
+    },
+    {
+      "key": "8BOM_QU6",
+      "group": "8BOM_QU6",
+      "selected_rank": 3,
+      "native_rmsd_A": 1.8437921147151355,
+      "selected_rmsd_A": 3.63987625912122,
+      "oracle_rmsd_A": 0.9286237803484095
+    },
+    {
+      "key": "8BTI_RFO",
+      "group": "8BTI_RFO",
+      "selected_rank": 2,
+      "native_rmsd_A": 3.184827658445587,
+      "selected_rmsd_A": 2.0977146599732444,
+      "oracle_rmsd_A": 1.2966412808997438
+    },
+    {
+      "key": "8CNH_V6U",
+      "group": "8CNH_V6U",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.5071973048035646,
+      "selected_rmsd_A": 0.5071973048035646,
+      "oracle_rmsd_A": 0.5071973048035646
+    },
+    {
+      "key": "8D19_GSH",
+      "group": "8D19_GSH",
+      "selected_rank": 9,
+      "native_rmsd_A": 4.455341785261822,
+      "selected_rmsd_A": 8.28821186879293,
+      "oracle_rmsd_A": 1.4898686413573512
+    },
+    {
+      "key": "8DHG_T78",
+      "group": "6M2B_EZO",
+      "selected_rank": 2,
+      "native_rmsd_A": 0.846973002436998,
+      "selected_rmsd_A": 1.6260537888660738,
+      "oracle_rmsd_A": 0.846973002436998
+    },
+    {
+      "key": "8DSC_NCA",
+      "group": "8DSC_NCA",
+      "selected_rank": 4,
+      "native_rmsd_A": 3.722376342398018,
+      "selected_rmsd_A": 0.3967318433848681,
+      "oracle_rmsd_A": 0.3967318433848681
+    },
+    {
+      "key": "8EAB_VN2",
+      "group": "8EAB_VN2",
+      "selected_rank": 3,
+      "native_rmsd_A": 2.0123409421236103,
+      "selected_rmsd_A": 8.415907454363323,
+      "oracle_rmsd_A": 0.6297710311157965
+    },
+    {
+      "key": "8EX2_Q2Q",
+      "group": "6WTN_RXT",
+      "selected_rank": 6,
+      "native_rmsd_A": 0.8123688322525577,
+      "selected_rmsd_A": 6.093610566594133,
+      "oracle_rmsd_A": 0.7921937649046764
+    },
+    {
+      "key": "8EXL_799",
+      "group": "8EXL_799",
+      "selected_rank": 1,
+      "native_rmsd_A": 1.9950574715295508,
+      "selected_rmsd_A": 1.9950574715295508,
+      "oracle_rmsd_A": 1.0597144218525825
+    },
+    {
+      "key": "8F8E_XJI",
+      "group": "8F8E_XJI",
+      "selected_rank": 4,
+      "native_rmsd_A": 1.2121559827644812,
+      "selected_rmsd_A": 1.6709304112710215,
+      "oracle_rmsd_A": 1.2121559827644812
+    },
+    {
+      "key": "8FAV_4Y5",
+      "group": "7NFB_GEN",
+      "selected_rank": 1,
+      "native_rmsd_A": 0.5184458336453699,
+      "selected_rmsd_A": 0.5184458336453699,
+      "oracle_rmsd_A": 0.5184458336453699
+    },
+    {
+      "key": "8FLV_ZB9",
+      "group": "8FLV_ZB9",
+      "selected_rank": 2,
+      "native_rmsd_A": 2.2358972796558465,
+      "selected_rmsd_A": 2.3142025457506135,
+      "oracle_rmsd_A": 2.082554447191535
+    },
+    {
+      "key": "8FO5_Y4U",
+      "group": "8FO5_Y4U",
+      "selected_rank": 3,
+      "native_rmsd_A": 5.394570133667633,
+      "selected_rmsd_A": 1.6857770526307656,
+      "oracle_rmsd_A": 1.4062863330731172
+    }
+  ],
+  "metadata_tokens_by_pdb": {
+    "5SB2": [
+      "UniProt:Q08345",
+      "sequence:9dea4e66c5780797cf83c84154c2a2fe4df9dc6cd259418585c5bf6a34e2588c"
+    ],
+    "5SIS": [
+      "UniProt:Q9Y233",
+      "sequence:0363e5757be50f31c9cb5e963f0ed029fbcd259cce34ec93b5501d5c69e50ea4"
+    ],
+    "6M2B": [
+      "UniProt:Q02127",
+      "sequence:02f8545ae85bc34531407a8bb2564d71451ee8188a17f43fbe170e6b417632c8"
+    ],
+    "6WTN": [
+      "UniProt:O60674",
+      "sequence:3a978591f03fe4e5d136b77486befe1c7bb4f315b01ffce374fee1d53c5e827d"
+    ],
+    "6YQV": [
+      "UniProt:P00734",
+      "sequence:37317b05f433b689c4cda39ab5b708beb723786f8a2458d677870fb3b1e8b996",
+      "sequence:d808722bcf1da903f1be052a225d4eb56836baee46ec916eeee3b3c38b4e82d3"
+    ],
+    "6YQW": [
+      "UniProt:Q9H8M2",
+      "sequence:581bd28cf2bc09049a2e9c2907c82bc8d837ee39146addfe8b23f7bc2f459a4f"
+    ],
+    "6YT6": [
+      "UniProt:Q05397",
+      "sequence:4067aecd6eab40a7d2be86ff19310ce7a9e41b8b3baabc0faa22cf52312ccb57"
+    ],
+    "6YYO": [
+      "UniProt:P25774",
+      "sequence:9882882f83dba0a710655dc31e71ea7d95b59111f9e4d20f7a9821d27c823371"
+    ],
+    "6Z2C": [
+      "UniProt:P80188",
+      "sequence:061286dd65b0f1afd917b292c8804a2818d14ee772a5d155772c5e9164ebf3eb"
+    ],
+    "6ZC3": [
+      "UniProt:Q92997",
+      "sequence:b243b1bb3bcd8440a6fe5906740cb89d7ddd0faed63686b1b1551423a3ebe52c"
+    ],
+    "6ZCY": [
+      "UniProt:P43405",
+      "sequence:78af61e28f16d2450df18f426298b073f8f2bc6fcbc369944141ea46657fae07"
+    ],
+    "7A1P": [
+      "UniProt:Q9NWT6",
+      "sequence:56ed235359f56ad504dd6b9fdebfc8082e21e8aeac983918989d762a849db680"
+    ],
+    "7AKL": [
+      "UniProt:Q13627",
+      "sequence:439d9f0a359a1a5c3b023cb9da88732bf1e19c15f039fea1eef2d6bc02065c2b"
+    ],
+    "7B94": [
+      "UniProt:Q02750",
+      "sequence:233ca0718f6fb95c198f53343c33359c2b961197d50e2160ae92277b633757c2"
+    ],
+    "7BJJ": [
+      "UniProt:O14757",
+      "sequence:253f7c255814a414a465b06156ce4052666998fd500e85b4fd74663ca8a292d5"
+    ],
+    "7BMI": [
+      "UniProt:P00742",
+      "UniProt:Q12797",
+      "sequence:9e96e70b6d016f56bd620c7856abab042c17b3d5ab090e0fb62073adee4f6718",
+      "sequence:fa177275beb67c6f362790b55948e6527f40295a6bedb20ddb8b9b7f0366b7b3"
+    ],
+    "7BTT": [
+      "UniProt:Q9UM73",
+      "sequence:0b1ca5ee8cb06825d582fa3bbc2977129f2f4a51db1d331f3a7c933935090f44"
+    ],
+    "7CD9": [
+      "UniProt:Q15047",
+      "sequence:4f0c729feeb48359181ab8aff14e4aae346f23597e7567e08cbeef9103768c7b"
+    ],
+    "7DUA": [
+      "UniProt:P07949",
+      "sequence:680fd7be12663af015ac47ad4dd1b84c51da6d66f863a7c789ce23a9b4edfc6e"
+    ],
+    "7EBG": [
+      "UniProt:Q16654",
+      "sequence:18fa99c9ab61331ac01552013f2d5a4dfb16cc4bc62610b7fb0c7a512862c841"
+    ],
+    "7FB7": [
+      "UniProt:Q96T88",
+      "sequence:5ec24c3109919672fc0b256f332240448cfe4b5866d5e6cfafc476d2e1c3939c"
+    ],
+    "7FHA": [
+      "UniProt:O95340",
+      "sequence:b4d38c2d6bd5c97d0c484cbb09beba0b7598256958ecd90d7469d2d00d3a3d84"
+    ],
+    "7FRX": [
+      "UniProt:P30613",
+      "sequence:51226fdb5d248a6296fdd7d91cccaad81671eac9032ac9e7bfdbec8ddd8b0e4e"
+    ],
+    "7FT9": [
+      "UniProt:O00560",
+      "sequence:0fab3c1393eb9e80173733a4ea3db070748627fd943ba41f42e001a51adf3d12"
+    ],
+    "7JG0": [
+      "UniProt:P22102",
+      "sequence:b63563340a7e80d91bc07daa056efa3e3259969a169a23e8fb2793dad35c3699"
+    ],
+    "7JXX": [
+      "UniProt:Q5TCY1",
+      "sequence:5dc3a538e44c3901e0e17273b3c6827f13bee51063e5056450d8cf29411820b2"
+    ],
+    "7K0V": [
+      "UniProt:P15056",
+      "sequence:1ff5bd2215f5b6c8c1ce33ed638169fa5e73989c744beda4a7b871da3f5d3208"
+    ],
+    "7KC5": [
+      "UniProt:P20701",
+      "sequence:18e34d4612edb6e6f45eb13eb89b4c18e8d9e085c2c5422e90205eed564ce925"
+    ],
+    "7JY3": [
+      "UniProt:P68871",
+      "UniProt:P69905",
+      "sequence:625c708d1e51d4df14c88a2fc08ec59355f96b51c0ea7a0a5eb5a910b92a0675",
+      "sequence:f01c9c95659c68488313db7ec922b165fcced63b80efd673e5410e311d20f60e"
+    ],
+    "7F5D": [
+      "UniProt:Q12830",
+      "sequence:3bea4d50b5a9c328a29b0a6df4dbf96052f40f4af5a8715d84b7dfc615bd87ee"
+    ],
+    "7LCU": [
+      "UniProt:P09958",
+      "sequence:cefb69765fc74d77f6c834869031bf27a77ba9ff148a184ed0acbf77bc947256"
+    ],
+    "7LMO": [
+      "sequence:c8cc5ac6877020e88cd14b82e0ad17bca93ccfe430e60efa91eb7a0d6cb51557"
+    ],
+    "7LT0": [
+      "UniProt:P07900",
+      "sequence:39cb34fa9e34e0acad6e105ed26b1edb77b81150142eaba729ae2748802ad1e9"
+    ],
+    "7MYU": [
+      "UniProt:P56817",
+      "sequence:54c17206e85bc8bb39a7bc11f9fa599d67226490c13d744433f9465bb8fa930c"
+    ],
+    "7N03": [
+      "UniProt:P36639",
+      "sequence:ebcdf8c770d0fd47b7a236cbd2e0869f309e17dfdb6bac5deedaf84d355db2f7"
+    ],
+    "7N4N": [
+      "UniProt:Q9Y5Z0",
+      "sequence:125e0cea49ac3cf17a4a88b37b4dc603b488911013716f97051694bc8754f03b",
+      "sequence:2a01be4427f54320a69b172ef64d60ad1e5c2e107d68dadd8308bccb9d272138"
+    ],
+    "7N6F": [
+      "UniProt:Q9Y6A2",
+      "sequence:4d306add2b28aaad813804a707a10a26d98995ce7d590be5313f124f01c4fd5d"
+    ],
+    "7NFB": [
+      "UniProt:P03372",
+      "UniProt:Q15596",
+      "sequence:559d217a2416d087289008a457020d60b3f12873c63db208b0febe3270ff70bd",
+      "sequence:64031bfcca91c440d85e6c89841afbc8f3d37a12e80b1f91c7d89b73ebd9f0ab"
+    ],
+    "7NP6": [
+      "UniProt:P51449",
+      "sequence:32b002b262c1a496798a5c23fc3685393ae509f17b442845315bf867e5f76201"
+    ],
+    "7NPL": [
+      "UniProt:P01009",
+      "sequence:300eb85d5c8e0d1c0b846b400ca67c9f32728a65e81dc5578750912989ea3326"
+    ],
+    "7NR8": [
+      "UniProt:P28482",
+      "sequence:6258acd3ad7c921ece35721de0504780eec52ea7e9e8a5a0f0b5d58b549f2eab"
+    ],
+    "7NUT": [
+      "UniProt:Q9Y303",
+      "sequence:16a1460bc6e9c6c1d1353cb6b69dd282b5a1caf0ccad26ab0fd296a7b1f7335d"
+    ],
+    "7NXO": [
+      "UniProt:P54687",
+      "sequence:b18cee6826687efcc385c27d5bac0aebe381641b5d8176509a0d22a340d17ea1"
+    ],
+    "7MSR": [
+      "UniProt:P53597",
+      "UniProt:Q96I99",
+      "sequence:9251b304e528fded383c7946dda50c617a3d19fba4e296fc5a0f7b08c5675c6f",
+      "sequence:b9bb1410108ddf3644cde89560407baf9411f04cd7e9e84eaa13be79494c290a"
+    ],
+    "7LZD": [
+      "UniProt:Q9BYW2",
+      "sequence:77d00fd81ecdb54d01d957bed3b7ef840a44f840ad366900240f7076c2f17d6e"
+    ],
+    "7OEO": [
+      "UniProt:O60885",
+      "sequence:84b955a6df00b9edbfe7c2c03d12b55dd68951d6164f0958d88700565fb1c54a"
+    ],
+    "7OFK": [
+      "UniProt:P51449",
+      "UniProt:Q15596",
+      "sequence:9732b76b9be9570b908e6c08d87c867c0447dc2e17675c8234bb7492ba52be7d",
+      "sequence:f1f76bedc403f29c4d8425d83abcfe329b1bbd7bedb7deffc1b857412fd8cdf9"
+    ],
+    "7OPG": [
+      "UniProt:P49759",
+      "sequence:75df957ad817872c287f2e1a25fc67cfcc1f9c28f860b15889c867a404e2a40f"
+    ],
+    "7P1M": [
+      "UniProt:O00214",
+      "sequence:904120e5355bbac36cc9d75b0095fa42219e981e1247aaf980292b82f6c45f95"
+    ],
+    "7PJQ": [
+      "UniProt:Q96MU7",
+      "sequence:a8b28731db28c57ab800d5a996972ff84e521c2b994163e08679a844cdae7658"
+    ],
+    "7PL1": [
+      "UniProt:Q9UBP6",
+      "sequence:ba2f41f7a390f2c2a744132d46373c6acf1256fc7c68120ad9664c86939f0e8e"
+    ],
+    "7POM": [
+      "UniProt:Q16790",
+      "sequence:f181f6c26d545192b26098f7994f6d53cb0be85afe6ccd6627f2852b5c6358b8"
+    ],
+    "7PRM": [
+      "UniProt:Q99685",
+      "sequence:d876c3e71dd7e2321d63c691796858d92cea3926736ad24dd2e662ac22dbba7c"
+    ],
+    "7PUV": [
+      "UniProt:O43570",
+      "sequence:3e41ff94b5c29111b7a16da583e1a945b5502c4681c475ea01afb2cb0e293f4b"
+    ],
+    "7Q25": [
+      "UniProt:P12821",
+      "sequence:ac7d112082cb0c71444de884b647688213a8df86088fe5ff821c89a9c2df50db"
+    ],
+    "7Q27": [
+      "UniProt:P12821",
+      "sequence:1a4673966eab6437757c40aa9a0e6ce45700a234e52ddc74717b7ec64109f6e7"
+    ],
+    "7QFM": [
+      "UniProt:P11309",
+      "sequence:bfc6912b3ff6a0d92d1fdaa32bc06607df116e6e884ef7d005cd8f9f75076332"
+    ],
+    "7QGP": [
+      "UniProt:O94804",
+      "sequence:f5862e0ff50bb7510540a028998573c5ede7c4a44311bfc738751f7e8745d104"
+    ],
+    "7QHG": [
+      "UniProt:P53671",
+      "sequence:317674701e84a98e904dd12af78f68335a4ea1659772ceeada68b537dacd0713"
+    ],
+    "7QHL": [
+      "UniProt:P20248",
+      "UniProt:P24941",
+      "sequence:21f0deb44504b06d40a46d503ca85fc63b17ab34aa18812f7379c7055d5df32e",
+      "sequence:995160b4e9e944a1635ad8d63be1890bfe2ead6e0fca6cf33a92792687019300"
+    ],
+    "7QPP": [
+      "UniProt:P11473",
+      "sequence:df35a662f6433a1ad614d2711dbef407e07ae9d8036d79b70e211a93e1ac0fd7"
+    ],
+    "7R59": [
+      "UniProt:Q9UGN5",
+      "sequence:30fbe83e40d95b0c092b22a950e2645a0e449c2acd589b4eee6ec3c7678eb1a9"
+    ],
+    "7R7R": [
+      "UniProt:Q9UM73",
+      "sequence:e6fb76160b7364877e016df2d5cf7175fcac4b05ca61e58a00bfb36da0dcb4eb"
+    ],
+    "7R9N": [
+      "UniProt:Q92918",
+      "sequence:1a817d8350b63a9c96b135a9405770e9656c33417035f1c2e5b540ae5e2ad4fa"
+    ],
+    "7RH3": [
+      "UniProt:P17931",
+      "sequence:3c8b9430fb1c11122bb966c192a70628917f61c8acf4949811db819eb4e7c07a"
+    ],
+    "7ROU": [
+      "UniProt:P54577",
+      "sequence:dce7a4df16659f401586a8e456b1b50b85705194a71401a45c7d28de7adee7ae"
+    ],
+    "7RSV": [
+      "UniProt:Q8NEB9",
+      "sequence:524331bcc0c4d937b16a2b12980d9b7be31cc0c6ab36262a4606bce56f506e81"
+    ],
+    "7SCW": [
+      "UniProt:P01116",
+      "UniProt:Q9NZL6",
+      "sequence:52204d25ad47c87ed7ff427ec3df7fbe48eed80f109bcf6bf9a97d60509a0f7b",
+      "sequence:e0990573c5faf437b0abff13fc38d602b1c1b2ce904359ed434b5b87b39d51ea"
+    ],
+    "7SFO": [
+      "UniProt:P03372",
+      "UniProt:Q15596",
+      "sequence:0ca3280f7406dfd7b04b8bdf83c4cf5ce2b35ba15166075654c9e624774c3913",
+      "sequence:cc320478e5e1d18f3415f3e7610e3185520bcde8eca3bc262f68894931c451a3"
+    ],
+    "7SIU": [
+      "UniProt:Q92918",
+      "sequence:2c47ca80ff3a0fb790534e6829c280cb194c9f225b882093f1d75959c92f8a6c"
+    ],
+    "7SZA": [
+      "UniProt:Q96S44",
+      "UniProt:Q9Y3C4",
+      "sequence:0a6adf38018bb3ee2de5d018c07ecc6c1c27560f37dff0c3d19967c2d8c39a5e",
+      "sequence:ecacb0248de3db3299b0ec83ca173414bae4e7f37bb57ccc411f5762d9cf09d8"
+    ],
+    "7T1D": [
+      "UniProt:Q8IXJ6",
+      "sequence:55b262250bf0fce7fc3884d44045f16f99c03863d63025cdcf9510cd9aedfa79"
+    ],
+    "7THI": [
+      "UniProt:P07738",
+      "sequence:7d2c115f65516f7db810d79541e96ef7df2fbe6b5216a3bf5fb380dba41df99e"
+    ],
+    "7TS6": [
+      "UniProt:P29475",
+      "sequence:8c79acb4bb8682ce8c7adf71c7e9779ef44ab905364949b2b957e87103ef6da6"
+    ],
+    "7TUO": [
+      "UniProt:Q96RU2",
+      "sequence:d1b72cac8d297467f7b112abbf45bce3f572165522c2bec87121f5a2d34ed1a5"
+    ],
+    "7TYP": [
+      "UniProt:Q15562",
+      "sequence:4412a2ee323a7330ba89bb6f6df3d352e3c5e0504bd271c43ca6d15075a45ac9"
+    ],
+    "7U3J": [
+      "UniProt:Q8IVV7",
+      "sequence:2c0e2584aae9ff60e48a48ff9b21f3f513b93e4a792718e9fd61f779b7a3cf60"
+    ],
+    "7UAS": [
+      "UniProt:P61964",
+      "sequence:b3120d78a2f87c042cffea854e9dbfc30890837d8b9dab8e2c20efb0c5665831"
+    ],
+    "7UJ4": [
+      "UniProt:O00255",
+      "sequence:dc35e24ea73c3b9c681df9eb3af8036b8e0c7c3d84908172e30aeb5b1db1fe19"
+    ],
+    "7UJF": [
+      "UniProt:P03372",
+      "sequence:8388c98f95611a7265bb5f637e021bf05c86ed5bd2f559841ac1caaa65dcf284"
+    ],
+    "7UQ3": [
+      "UniProt:Q8N371",
+      "sequence:6710875b4650f283eb1f9f8174918ce0c125f95eec8f1808590f7012d65816ef"
+    ],
+    "7USH": [
+      "UniProt:P25440",
+      "sequence:ed8e148f853631a2b7609e3e38a9d4b8833c07f1fbddb8b3d7b309b7263f34d9"
+    ],
+    "7V14": [
+      "UniProt:P03951",
+      "sequence:3cca457501f4cc363b8b7a9be72f7c1148f5f9c8ab2e302a80085b134a8dfedb"
+    ],
+    "7V3S": [
+      "UniProt:P08581",
+      "sequence:428448dff1684ceea069d13e2b0797c7a55199c24b1bdebb345fbb4281a92148"
+    ],
+    "7VBU": [
+      "UniProt:Q15119",
+      "sequence:1dd03633aadf3baa9742170db336897c409f18554a7059602781ab863089675b"
+    ],
+    "7VWF": [
+      "UniProt:Q03181",
+      "sequence:2feef66e26890c44f9abe7f7a3d1ccf22b3a5275230d51f63647fa6ff4caad54"
+    ],
+    "7WL4": [
+      "UniProt:O60885",
+      "sequence:fbfced6268a4b9490b032462a75beab4848ebb0e289d29883063cf831d6f601c"
+    ],
+    "7WPW": [
+      "UniProt:P05413",
+      "sequence:15321c6a24653503fc98383e4edc446dc4783b8f9772c7b92a89416d3359f581"
+    ],
+    "7WQQ": [
+      "UniProt:P10276",
+      "UniProt:Q15788",
+      "sequence:e812a9b333e88e347fd05b101f215485a61ccd11230cf7d8fd99a5fafe7a3c47",
+      "sequence:f226f3d539456b51a351e14fa86800eaa15453a0170ba87109c03d11cba52172"
+    ],
+    "7XFA": [
+      "UniProt:P17931",
+      "sequence:6f3f15c9a4a14d822f630ce2e0fdcd9246f16182c396b8cb9fff02cde1e2887c"
+    ],
+    "7XI7": [
+      "UniProt:P00374",
+      "sequence:f01679b357e85183133b6e765b5bbb10fb34aac343f1185d3cae27b684632907"
+    ],
+    "7Z2O": [
+      "UniProt:Q460N3",
+      "sequence:cdc1728fbb9848ad472222d4908339ed85fb4d69e82129fddfbc93ecbbe776ee"
+    ],
+    "7Z7F": [
+      "UniProt:Q9Y5A9",
+      "sequence:0fe4129888da11743e866b8861af5a49b3e3a529a437d7e54abcac235c545d72"
+    ],
+    "7ZHP": [
+      "UniProt:Q5TCY1",
+      "sequence:5e79fcc4d449e19bb6ca2b6f871514f4a1a47ef55ff6a8d657518dc1dcb46276"
+    ],
+    "7ZL5": [
+      "UniProt:P00915",
+      "sequence:5862305c8302b2d7dd9de31f34102a1220d9099d9f6f7b961610ed4337934880"
+    ],
+    "7ZTL": [
+      "UniProt:O14965",
+      "UniProt:P04198",
+      "sequence:5ce3c39fc708f0dbb3a58825cc44042710d93e01479af2ab221c22b4e8af9e02",
+      "sequence:9f5d28830474713adf31a5a1d52a2a916b04b8b937f9dd792fb840d1194e8a55"
+    ],
+    "7ZU2": [
+      "UniProt:P10275",
+      "sequence:479ea5776bdb6833ba3acce4a5c56cb708423883c8e1f65a0919fcb0e7938902"
+    ],
+    "7ZZW": [
+      "UniProt:Q92769",
+      "sequence:0ce1c8676718fb9a0c3a5062b2c10225a4ea5939e9100569dc126a77c1a44cf9"
+    ],
+    "8A2D": [
+      "UniProt:P00533",
+      "sequence:e433285a9f7ad6efe5fb2b7fb105e54d989716f10032a0d65b1a8243bb344647"
+    ],
+    "8AAU": [
+      "UniProt:P53667",
+      "sequence:2e72402242c58de8dd06119f861c7a5cb5514a96b25862feebe96764379c9808"
+    ],
+    "8AEM": [
+      "UniProt:P68400",
+      "sequence:e314686107a8aa87dc3412bd7107896368ad14fabb05afc4787c83cc0b4c5efe"
+    ],
+    "8AQL": [
+      "UniProt:P34897",
+      "sequence:42db60028a12d0aba75f34916808c2a10a6e685dc68e521db93d2a0fc61db9a0"
+    ],
+    "8BOM": [
+      "UniProt:P29317",
+      "sequence:5e2cf644e7545b7dba71e2b656457a43d79ef2598dd7c40b2ca07fe245cb39a8"
+    ],
+    "8BTI": [
+      "UniProt:Q6P988",
+      "sequence:8f1254392af94dbbbb6fdf9d9f15e51d5277c04d7ff6839c187f2892a3031eca"
+    ],
+    "8CNH": [
+      "UniProt:Q96PN6",
+      "sequence:ac51d972bc52b9fd1f693f3e3ae6eb56ea6dbc0efdb651d96abc88988452ad2c"
+    ],
+    "8D19": [
+      "UniProt:O43813",
+      "sequence:99f8b67bb168a50463765ad7e72585301952b7bc79a1aadd9e84959257f39b13"
+    ],
+    "8DHG": [
+      "UniProt:Q02127",
+      "sequence:3931eaefd0a118ae162768a7e3561db6d07e881e6dab7bc59958d8c8a2339b14"
+    ],
+    "8DSC": [
+      "UniProt:P43490",
+      "sequence:194459d9fb524409bfcb2b7f50e4009034a820094eee63e3e96bb2a4f233f31d"
+    ],
+    "8EAB": [
+      "UniProt:P26718",
+      "sequence:d6c997e86772322c603ff33bcfe12289331ecc7a57355fdb6afe5820fa488be6"
+    ],
+    "8EX2": [
+      "UniProt:O60674",
+      "sequence:0b1577eea85328defbe4718ca57dff03657bc75bd17c09e446b2e6bd64cb7523"
+    ],
+    "8EXL": [
+      "UniProt:P42336",
+      "sequence:7fd5c4141c0fe2ae662da4e5d2a2eaf1a5782855c6f0061a0e75459cf7c0e220"
+    ],
+    "8F8E": [
+      "UniProt:Q9Y4B6",
+      "sequence:fa1d3661af7a82fe97a1c04173149a001713e4bd3854fdac975bdb2614384de1"
+    ],
+    "8FAV": [
+      "UniProt:P51449",
+      "sequence:9339afa83bc00a4c497b15a70cdcce6b5fa25020d66e04db29b3977a6cc0f90c"
+    ],
+    "8FLV": [
+      "UniProt:Q06187",
+      "sequence:3d247a728f291cb0db706bfbdaa00c2b5e4a790d2d5c3053433f1383f7cd0f08"
+    ],
+    "8FO5": [
+      "sequence:456b283fc9a9fe10afe9ef824ef6434e82a46b04d0ecbb7009773cbbad921053"
+    ]
+  }
+}

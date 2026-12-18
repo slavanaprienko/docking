@@ -5,6 +5,7 @@ The examples run from the source directory after the [installation steps](instal
 | What you have | Where to start |
 | --- | --- |
 | One receptor and a co-crystal | [Redock at the observed pocket](#redock-at-a-co-crystal-pocket) |
+| Measured assay labels and a candidate library | [Fit the TSV ensemble](#rank-an-unlabeled-library-with-measured-controls) |
 | One receptor and a known binder or measured labels | [Rank by ligand evidence](#rank-with-known-binders) |
 | One receptor and no known ligands | [Dock at a supplied or predicted pocket](#dock-without-known-ligands) |
 | Several structures of the same pocket | [Compare receptor states](#compare-receptor-states) |
@@ -50,6 +51,8 @@ If the first pose matters most, try `--iterative` in place of `--thorough` and c
 
 The [larger search comparison](../benchmarks/results/deep-search/README.md) reports gains on redocking and mixed results on protein-predicted sites. Neither preset changes the default. Avoid combining a preset with manual search budgets or `--staged`.
 
+To test the 0.6 profile, replace `casf-two-range.fdweights` with `pb-pairwise.fdweights` and write to a new directory. The profile changes the search itself. A separate [pose selector](../benchmarks/results/transfer/README.md#reproduce-the-coefficient-fit) reranks the original CASF poses. It was trained on that specific profile.
+
 ### Test a less certain pocket center
 
 Try the following search when the reference ligand may occupy a different part of the pocket. It uses up to 24 of 96 refinements for rotations near the supplied center. Before selecting those rotations, `--relax-box` lets each move up to 3 Å along the grid energy gradient toward lower energy.
@@ -62,6 +65,40 @@ python -m fixed_dock --receptor benchmarks/structures/3PTB.cif --chain A \
 ```
 
 For a precisely known center, also try the same command without `--relax-box` and with a fresh output directory. Compare both with the default on your own controls. The [search experiment](../benchmarks/results/search-profiles/README.md) measured geometric pose recovery. Use separate assay controls to evaluate screening enrichment.
+
+## Rank an unlabeled library with measured controls
+
+Use one assay with both measured actives and measured inactives. A training TSV needs `id`, `smiles` and `active` (1 or 0). A candidate TSV needs `id` and `smiles`. Use unique IDs and one connected chemical structure per row. Keep candidates separate from the training compounds.
+
+The two example files below contain **invented labels and energies** for testing the commands. They have no experimental meaning.
+
+```sh
+python benchmarks/ligand_ensemble.py \
+  --train examples/toy-assay.tsv --library examples/toy-library.tsv \
+  --out build/ligand-ranking.tsv
+```
+
+Read the first rows of `build/ligand-ranking.tsv` for the highest ranked candidates. The ensemble combines a fingerprint classifier, similarity to measured actives and a gradient-boosted model of molecular descriptors and fingerprint bits. Its scores are relative to the entire candidate pool. Rank the whole library together. Running batches separately changes the percentiles.
+
+To include docking, supply a `native_energy` column in the library. Use one receptor, preparation and score profile throughout. Join scores by the original ligand ID from `scores.tsv`. A blank or `NA` falls back to the ligand ensemble. The optional blend gives the native rank 20% of the weight.
+
+```sh
+python benchmarks/ligand_ensemble.py \
+  --train examples/toy-assay.tsv --library examples/toy-library.tsv \
+  --rank-by ligand_native --out build/blended-ranking.tsv
+```
+
+Choose the ranking rule on held-out controls. In the [five-assay study](../benchmarks/results/transfer/README.md), the fixed blend lost early hits overall. If you have only positive examples, use [similarity to known binders](#rank-with-known-binders). If you have no measured compounds, use [direct docking](#dock-without-known-ligands).
+
+### Check whether the native score adds information
+
+The following diagnostic fits a separate pair of logistic classifiers, one with fingerprints and one with fingerprints plus a native score. It holds out groups of related molecules in five folds. Each training record needs `native_energy`, with missing values recorded as `NA`.
+
+```sh
+python benchmarks/pocket_screen.py examples/toy-assay.tsv build/held-out.tsv
+```
+
+Join the two higher-is-better margins back to the measured labels by ID. Compare how many actives each method recovers in your intended shortlist. Use a separate test panel for the final estimate if you used this comparison to pick a method.
 
 ## Rank with known binders
 

@@ -1,0 +1,7 @@
+id	smiles	native_energy
+candidate01	COc1ccccc1	-8.2
+candidate02	c1ccc2ccccc2c1	-7.4
+candidate03	C1CCOCC1	NA
+candidate04	CCOc1ccncc1	-6.9
+candidate05	COc1ccc(F)cc1	-8.1
+candidate06	CC1CCOC1	-5.7

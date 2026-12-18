@@ -1,0 +1,25 @@
+{
+  "model_sha256": "73c391073de5bec58b6a7223f83222ba898cabba77f308ff6beb7cf3521769df",
+  "panels": {
+    "ESR1_ant": {
+      "predictions_sha256": "69d6d73f6f18c0722d20310fd63740305d4e1e1d71b971321a28c8934a087718",
+      "byte_exact_replay": true
+    },
+    "ESR1_ago": {
+      "predictions_sha256": "381215a9a25c207ab95b48789cef288594e7254f9e7c217b6cbf47958c12eb2f",
+      "byte_exact_replay": true
+    },
+    "PPARG": {
+      "predictions_sha256": "1b6895c1af1ceb9de90ff26eb7cfb98a9358b1fed65e332889802ee6e6709fe9",
+      "byte_exact_replay": true
+    },
+    "TP53": {
+      "predictions_sha256": "22d71ad3dab233e0937a60bed815d0929c0e3e27de558276f8272a779153e541",
+      "byte_exact_replay": true
+    },
+    "MTORC1": {
+      "predictions_sha256": "72cf31dd2e16e70657bc52e096c99406a25b64b3dd06bea0bf73c981dd41871b",
+      "byte_exact_replay": true
+    }
+  }
+}

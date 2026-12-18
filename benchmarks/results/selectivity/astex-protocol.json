@@ -1,0 +1,7 @@
+{
+  "training": "All 115 PoseBusters v2 human complex cases from the original selector protocol. Same features, pair weights, scaling, logistic regression, and rank tie break. Freeze all fitted parameters before evaluating Astex.",
+  "test": "Human-receptor rows from the archived primary Astex replay using the current binary, thorough fitted CASF two-range weights, one seed and up to nine returned modes. Keep primary preparation failures separate. The separate fallback-conformer experiment is outside the primary cohort.",
+  "grouping": "Joint train-and-Astex connected components from exact canonical human entity sequences and human UniProt accessions. Exclude a test case whenever its component has any training case, including indirect connections through other Astex cases.",
+  "metrics": "Native versus frozen first-pose success strictly below 2 A symmetry-aware heavy-atom RMSD, best of the archived modes, paired gains/losses, and 95% paired receptor-component bootstrap interval with fixed seed 6206 and 10000 resamples.",
+  "warning_scope": "Astex uses independent CCD ideal starts whereas PoseBusters uses independently generated archive RDKit starts. The test distinguishes receptor groups, without excluding more distant homology, ligand analogs or possible earlier use of Astex to assess native scoring weights."
+}

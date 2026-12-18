@@ -1,0 +1,123 @@
+{
+  "protocol_sha256": "8cfffcd35ef3bfb1a2ddefafd44b1cbf70331f0b5e227153d142642a719a9159",
+  "confirmatory_protocol_sha256": "e25e49eb1ef6fc8947ddfcef52e496b22c9b770f7fd53fd928c1d4a0fc26f358",
+  "model_sha256": "af12c42354a3baef216e0f77640f1adb6333fe5025f235825cff18d568be486b",
+  "assay_sha256": "77568c21565c00daef28ab34f2e2d1ccd9a4a29907ce95d2fb55a09bd5d3d5a4",
+  "predictions_sha256": "72cf31dd2e16e70657bc52e096c99406a25b64b3dd06bea0bf73c981dd41871b",
+  "native_score_sha256": "679207c9b20f9895e260e0473894e098e297ef31dd980f4b2b455ea3353abc63",
+  "assay": "MTORC1",
+  "site_pdb": "4JT5",
+  "site_chain": "C",
+  "native_site": "ATP site box only, archived 48-start native harness",
+  "folds": {
+    "3": {
+      "n": 6614,
+      "actives": 19,
+      "single_class_train": false
+    },
+    "0": {
+      "n": 6614,
+      "actives": 16,
+      "single_class_train": false
+    },
+    "1": {
+      "n": 6614,
+      "actives": 17,
+      "single_class_train": false
+    },
+    "2": {
+      "n": 6614,
+      "actives": 28,
+      "single_class_train": false
+    },
+    "4": {
+      "n": 6613,
+      "actives": 17,
+      "single_class_train": false
+    }
+  },
+  "prep_failed": 0,
+  "native_failed": 0,
+  "full_eligible": {
+    "n": 33069,
+    "actives": 97,
+    "metrics": {
+      "native": {
+        "ap": 0.002980317229611951,
+        "auroc": 0.5226171284351233,
+        "top1_cutoff": 331,
+        "top1_hits": 0,
+        "ef1": 0.0
+      },
+      "ligand": {
+        "ap": 0.024806627139360216,
+        "auroc": 0.7277208653140246,
+        "top1_cutoff": 331,
+        "top1_hits": 15,
+        "ef1": 15.449434702712804
+      },
+      "hybrid": {
+        "ap": 0.024477948457191458,
+        "auroc": 0.7250397400606076,
+        "top1_cutoff": 331,
+        "top1_hits": 16,
+        "ef1": 16.47939701622699
+      }
+    }
+  },
+  "matched": {
+    "n": 33060,
+    "actives": 97,
+    "published_overlap": {
+      "autodock_gpu": {
+        "n_published": 33069,
+        "n_matched": 33069,
+        "label_conflicts": [],
+        "score_sha256": "7b4743e26b44d3bffe12b1a5c756d03c0274c2f396f25a2fae9ce39193f8dc0f"
+      },
+      "autodock_gpu_gnina": {
+        "n_published": 33060,
+        "n_matched": 33060,
+        "label_conflicts": [],
+        "score_sha256": "3dd4bccb161a1dad95a09b7d372ecc222e0115e19e95b98229aa64539189f86e"
+      }
+    },
+    "metrics": {
+      "native": {
+        "ap": 0.0029816812713190912,
+        "auroc": 0.522673187775985,
+        "top1_cutoff": 331,
+        "top1_hits": 0,
+        "ef1": 0.0
+      },
+      "ligand": {
+        "ap": 0.024807659718216902,
+        "auroc": 0.7277243995219882,
+        "top1_cutoff": 331,
+        "top1_hits": 15,
+        "ef1": 15.445230012146883
+      },
+      "hybrid": {
+        "ap": 0.02447896750204159,
+        "auroc": 0.7250416039727141,
+        "top1_cutoff": 331,
+        "top1_hits": 16,
+        "ef1": 16.474912012956676
+      },
+      "autodock_gpu": {
+        "ap": 0.0028556994767607517,
+        "auroc": 0.4769959195111294,
+        "top1_cutoff": 331,
+        "top1_hits": 1,
+        "ef1": 1.0296820008097922
+      },
+      "autodock_gpu_gnina": {
+        "ap": 0.002954977793092538,
+        "auroc": 0.4974011786410943,
+        "top1_cutoff": 331,
+        "top1_hits": 0,
+        "ef1": 0.0
+      }
+    }
+  }
+}

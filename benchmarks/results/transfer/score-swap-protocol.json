@@ -1,0 +1,6 @@
+{
+  "population": "For each of four small LIT-PCBA assays and confirmatory MTORC1 use only the existing exact PubChem SID intersection with finite native, published GPU and published GPU+GNINA values and concordant measurements.",
+  "folds": "Keep each SID's original deterministic scaffold-held-out fold. For every arm reduce both training and held-out folds to the matched cohort before fitting or scoring.",
+  "model": "Unchanged model hyperparameters and training-only robust feature scaling. Fit one independent hybrid per single-score input: native energy, published AutoDock-GPU energy, and negated published GNINA CNNaffinity. High-is-better CNNaffinity is negated to the energy convention before transformation. No blending across sources. The ligand-only reference is trained on exactly the same common rows.",
+  "outcomes": "Pooled OOF AP, AUROC, top ceil(1%) hit counts and EF1. Also retain separate-fold AP and top-1% hits. Published columns enter these control models only."
+}

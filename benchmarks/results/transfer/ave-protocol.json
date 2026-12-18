@@ -1,0 +1,17 @@
+{
+  "assays": [
+    "ESR1_ant",
+    "ESR1_ago",
+    "PPARG",
+    "TP53",
+    "MTORC1",
+    "MAPK1"
+  ],
+  "source": "Original official LIT-PCBA AVE T and V memberships sealed in build-astra-ave-split-next. Complete V native energies from the official isomeric-chemistry redock in build-ave-exact-validation-next. No alternative receptors or archive model predictions.",
+  "training": "Fit frozen ligand_ensemble independently within each assay on the official T SMILES and measured binary labels only. Identify parents by the first standardized InChIKey block, remove T parents with conflicting labels, then remove any T parent appearing in same-assay official V using chemistry only. Keep the smallest numeric SID from each remaining consistent T parent. Preserve the whole official V roster. No V labels enter fitting, transforms or scoring.",
+  "predictions": "Apply the frozen 50:25:25 ligand-only and optional fixed 80:20 native-percentile mixture to the complete V candidate pool per assay. Save predictions before evaluation. Native docking failures rank last for native-only and back off to ligand-only for the hybrid. A missing or unsupported molecular graph remains enrolled with the lowest supervised score.",
+  "comparison": "Report complete official V for local methods. The matched primary comparison additionally requires exact canonical isomeric chemistry to the full-release comparator row, concordant labels with both published scores, and a fresh valid native score. This reproduces the strict match of build-ave-exact-validation-next. Published AutoDock-GPU and GPU plus GNINA scores serve solely as baselines.",
+  "metrics": "Report AP, AUROC, hit@1% and EF1 per assay. Use the top ceil(1%) of each reported cohort. AP/AUROC retain score ties; early ties use ascending numeric SID. For macro summaries average the two ESR1 assays as one accession before equal weighting across the five accessions. Sum the raw assay hit counts separately.",
+  "uncertainty": "Compare ligand and ligand-plus-native against native and each published comparator on the matched V cohort, plus ligand-plus-native vs ligand. Use paired whole-scaffold draws jointly across the six assays (2,000 draws with seed 6401), stratified by which assays contain at least one active on that scaffold. All acyclics share one group. Recalculate AP, EF1 and top-1% budgets in each draw. Also enumerate all 3,125 ordered paired draws of the five accessions with replacement. These intervals are conditional on the archived panels and fixed trained predictions.",
+  "overlap_audit": "Report T raw and retained counts and actives, duplicate and conflict counts, and structure-only T/V parent and scaffold overlap before and after exclusions. Report V preparation and score failures, each chemistry/published overlap and the final strict SID counts."
+}

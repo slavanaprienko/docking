@@ -1,0 +1,9 @@
+{
+  "cohort": "Use the existing five LIT-PCBA eligible cohorts and exact scaffold folds. Train on the complete eligible non-held folds per assay and evaluate the shared finite-score SID cohorts used in the original ligand-plus-native comparison.",
+  "ligand_morgan": "Reuse the frozen independent balanced Morgan-count logistic margins from the exact same training and validation folds.",
+  "ligand_nearest": "Maximum radius-two, 2048-bit, achiral binary Morgan Tanimoto similarity to an experimentally measured active in the training folds. Return a constant if there are none.",
+  "ligand_nonlinear": "Balanced histogram gradient boosting on the repository's 12 heavy-atom and physicochemical descriptors plus the 64 highest-variance binarized Morgan bits in the training folds. Resolve variance ties by bit index. Use 120 iterations, 15 leaf nodes, learning rate .06, L2 regularization 1, minimum leaf size 20, no early stopping and seed 6209. Return a constant for a single-class training fold.",
+  "ensemble": "Within each complete held-out fold, convert each unlabeled score vector to a high-is-better midrank percentile and use fixed weights 0.50 Morgan logistic, 0.25 nearest active and 0.25 nonlinear.",
+  "native_arm": "Convert negated finite native energy to a percentile within the complete held-out fold. Mix 0.80 ligand ensemble and 0.20 native percentile. When docking is unavailable use the ligand ensemble alone.",
+  "outcomes": "Report per-assay pooled held-out AP, AUROC, and top ceil(1%) active hits for the ensemble, ensemble-plus-native and prior ligand-plus-native logistic on the identical matched IDs and folds. Also report within-fold early counts and constituent metrics. SHA256 compound-ID ties for early hits and tied score groups for AP. No tuning, external comparator scores or held labels enter fitting or percentile construction."
+}

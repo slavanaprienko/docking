@@ -1,0 +1,816 @@
+{
+  "protocol_sha256": "7c476c209aef053215b9a9788d3cd86120b73614cfd62788b3f56c073ce298d9",
+  "model_sha256": "851da159c30add3062dda7265abe4f232118a7d65719bc2e0d6bb7b664a03672",
+  "terms_sha256": "204582186b6ac7fd34216ca01bb5035c433490e70dac1baddcfffd46f1efff89",
+  "source_results_sha256": "76e387d5afa13a22711df007e8612b11f03ae3edd5849cfd022aaac1076c5fcd",
+  "native_pool": "thorough_fitted",
+  "vina_version": "AutoDock Vina v1.2.7",
+  "panels": {
+    "known": {
+      "all": {
+        "intended": 21,
+        "matched": 21,
+        "missing": {},
+        "native_first": 3,
+        "selector_first": 2,
+        "vina_first": 3,
+        "native_top9": 7,
+        "selector_gains": [],
+        "selector_losses": [
+          "1C5M"
+        ]
+      },
+      "accession_disjoint": {
+        "intended": 9,
+        "matched": 9,
+        "missing": {},
+        "native_first": 0,
+        "selector_first": 0,
+        "vina_first": 2,
+        "native_top9": 3,
+        "selector_gains": [],
+        "selector_losses": []
+      },
+      "training_accession_overlap": {
+        "1XBA": {
+          "accession": "P43405",
+          "training_cases": [
+            "6ZCY_QF8"
+          ]
+        },
+        "5K38": {
+          "accession": "P51449",
+          "training_cases": [
+            "7NP6_UK8",
+            "7OFK_VCH",
+            "8FAV_4Y5"
+          ]
+        },
+        "1C5M": {
+          "accession": "P00742",
+          "training_cases": [
+            "7BMI_U4B"
+          ]
+        },
+        "6Y23": {
+          "accession": "Q08345",
+          "training_cases": [
+            "5SB2_1K2"
+          ]
+        },
+        "1IA8": {
+          "accession": "O14757",
+          "training_cases": [
+            "7BJJ_TVW"
+          ]
+        },
+        "4Z8L": {
+          "accession": "Q9Y4B6",
+          "training_cases": [
+            "8F8E_XJI"
+          ]
+        },
+        "1PDB": {
+          "accession": "P00374",
+          "training_cases": [
+            "7XI7_4RI"
+          ]
+        },
+        "5J80": {
+          "accession": "P07900",
+          "training_cases": [
+            "7LT0_ONJ"
+          ]
+        },
+        "3AP5": {
+          "accession": "O00214",
+          "training_cases": [
+            "7P1M_4IU"
+          ]
+        },
+        "5ANO": {
+          "accession": "P24941",
+          "training_cases": [
+            "7QHL_D5P"
+          ]
+        },
+        "1XQZ": {
+          "accession": "P11309",
+          "training_cases": [
+            "7QFM_AY3"
+          ]
+        },
+        "2BTZ": {
+          "accession": "Q15119",
+          "training_cases": [
+            "7VBU_6I4"
+          ]
+        }
+      }
+    },
+    "predicted": {
+      "all": {
+        "intended": 21,
+        "matched": 20,
+        "missing": {
+          "8AWI": "no predicted site"
+        },
+        "native_first": 2,
+        "selector_first": 2,
+        "vina_first": 3,
+        "native_top9": 5,
+        "selector_gains": [
+          "3RZY"
+        ],
+        "selector_losses": [
+          "5ANO"
+        ]
+      },
+      "accession_disjoint": {
+        "intended": 9,
+        "matched": 8,
+        "missing": {
+          "8AWI": "no predicted site"
+        },
+        "native_first": 0,
+        "selector_first": 1,
+        "vina_first": 2,
+        "native_top9": 3,
+        "selector_gains": [
+          "3RZY"
+        ],
+        "selector_losses": []
+      },
+      "training_accession_overlap": {
+        "1XBA": {
+          "accession": "P43405",
+          "training_cases": [
+            "6ZCY_QF8"
+          ]
+        },
+        "5K38": {
+          "accession": "P51449",
+          "training_cases": [
+            "7NP6_UK8",
+            "7OFK_VCH",
+            "8FAV_4Y5"
+          ]
+        },
+        "1C5M": {
+          "accession": "P00742",
+          "training_cases": [
+            "7BMI_U4B"
+          ]
+        },
+        "6Y23": {
+          "accession": "Q08345",
+          "training_cases": [
+            "5SB2_1K2"
+          ]
+        },
+        "1IA8": {
+          "accession": "O14757",
+          "training_cases": [
+            "7BJJ_TVW"
+          ]
+        },
+        "4Z8L": {
+          "accession": "Q9Y4B6",
+          "training_cases": [
+            "8F8E_XJI"
+          ]
+        },
+        "1PDB": {
+          "accession": "P00374",
+          "training_cases": [
+            "7XI7_4RI"
+          ]
+        },
+        "5J80": {
+          "accession": "P07900",
+          "training_cases": [
+            "7LT0_ONJ"
+          ]
+        },
+        "3AP5": {
+          "accession": "O00214",
+          "training_cases": [
+            "7P1M_4IU"
+          ]
+        },
+        "5ANO": {
+          "accession": "P24941",
+          "training_cases": [
+            "7QHL_D5P"
+          ]
+        },
+        "1XQZ": {
+          "accession": "P11309",
+          "training_cases": [
+            "7QFM_AY3"
+          ]
+        },
+        "2BTZ": {
+          "accession": "Q15119",
+          "training_cases": [
+            "7VBU_6I4"
+          ]
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "entry": "1VR2",
+      "condition": "predicted",
+      "accession": "P35968",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 1,
+      "native_first_A": 10.039461453078223,
+      "selector_first_A": 10.039461453078223,
+      "native_best_A": 3.1228643896188797,
+      "vina_first_A": 3.5164212320295665
+    },
+    {
+      "entry": "1XBA",
+      "condition": "predicted",
+      "accession": "P43405",
+      "training_overlap": [
+        "6ZCY_QF8"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 3,
+      "native_first_A": 3.52751302168363,
+      "selector_first_A": 6.498106344239123,
+      "native_best_A": 3.52751302168363,
+      "vina_first_A": 6.775160978697781
+    },
+    {
+      "entry": "4H39",
+      "condition": "predicted",
+      "accession": "P53779",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 5,
+      "native_first_A": 10.746480773215755,
+      "selector_first_A": 7.0430632039827845,
+      "native_best_A": 5.137884967682807,
+      "vina_first_A": 7.670967120526372
+    },
+    {
+      "entry": "5K38",
+      "condition": "predicted",
+      "accession": "P51449",
+      "training_overlap": [
+        "7NP6_UK8",
+        "7OFK_VCH",
+        "8FAV_4Y5"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 7,
+      "native_first_A": 15.301734679822959,
+      "selector_first_A": 15.654590366605659,
+      "native_best_A": 15.004656248266471,
+      "vina_first_A": 14.65265435467265
+    },
+    {
+      "entry": "1C5M",
+      "condition": "predicted",
+      "accession": "P00742",
+      "training_overlap": [
+        "7BMI_U4B"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 1,
+      "native_first_A": 3.52653672355625,
+      "selector_first_A": 3.52653672355625,
+      "native_best_A": 2.022994166264977,
+      "vina_first_A": 3.9217087905814125
+    },
+    {
+      "entry": "3EDW",
+      "condition": "predicted",
+      "accession": "P04818",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 6,
+      "native_first_A": 12.241432318133764,
+      "selector_first_A": 11.185576206187953,
+      "native_best_A": 10.578420574833624,
+      "vina_first_A": 11.685871850628095
+    },
+    {
+      "entry": "6Y23",
+      "condition": "predicted",
+      "accession": "Q08345",
+      "training_overlap": [
+        "5SB2_1K2"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 1,
+      "native_first_A": 20.485407929882825,
+      "selector_first_A": 20.485407929882825,
+      "native_best_A": 17.56038271293679,
+      "vina_first_A": 20.991733307244928
+    },
+    {
+      "entry": "1IA8",
+      "condition": "predicted",
+      "accession": "O14757",
+      "training_overlap": [
+        "7BJJ_TVW"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 2,
+      "native_first_A": 7.381253388840366,
+      "selector_first_A": 9.29927153408377,
+      "native_best_A": 3.6638181653691855,
+      "vina_first_A": 7.252824442297407
+    },
+    {
+      "entry": "4Z8L",
+      "condition": "predicted",
+      "accession": "Q9Y4B6",
+      "training_overlap": [
+        "8F8E_XJI"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 8,
+      "native_first_A": 6.223991389274375,
+      "selector_first_A": 7.839213413307587,
+      "native_best_A": 6.223991389274375,
+      "vina_first_A": 7.510045047561514
+    },
+    {
+      "entry": "1XGD",
+      "condition": "predicted",
+      "accession": "P15121",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 2,
+      "native_first_A": 9.218933224737428,
+      "selector_first_A": 5.66960376763346,
+      "native_best_A": 5.2858199653021645,
+      "vina_first_A": 5.3077505383297865
+    },
+    {
+      "entry": "1PDB",
+      "condition": "predicted",
+      "accession": "P00374",
+      "training_overlap": [
+        "7XI7_4RI"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 1,
+      "native_first_A": 7.115368555764755,
+      "selector_first_A": 7.115368555764755,
+      "native_best_A": 5.023650814910359,
+      "vina_first_A": 7.067872662708833
+    },
+    {
+      "entry": "5J80",
+      "condition": "predicted",
+      "accession": "P07900",
+      "training_overlap": [
+        "7LT0_ONJ"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 2,
+      "native_first_A": 1.273985847836672,
+      "selector_first_A": 1.9550151942658023,
+      "native_best_A": 1.273985847836672,
+      "vina_first_A": 1.3121482656040855
+    },
+    {
+      "entry": "3AP5",
+      "condition": "predicted",
+      "accession": "O00214",
+      "training_overlap": [
+        "7P1M_4IU"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 7,
+      "native_first_A": 9.313019375825682,
+      "selector_first_A": 6.433370587368992,
+      "native_best_A": 5.949986965735706,
+      "vina_first_A": 7.328993026456381
+    },
+    {
+      "entry": "5ANO",
+      "condition": "predicted",
+      "accession": "P24941",
+      "training_overlap": [
+        "7QHL_D5P"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 7,
+      "native_first_A": 1.9797195872045434,
+      "selector_first_A": 2.8653439338375066,
+      "native_best_A": 1.9797195872045434,
+      "vina_first_A": 8.887528485036018
+    },
+    {
+      "entry": "6XVD",
+      "condition": "predicted",
+      "accession": "P00749",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 5,
+      "native_first_A": 2.9601644309656527,
+      "selector_first_A": 2.32952581502761,
+      "native_best_A": 0.9814635215265671,
+      "vina_first_A": 2.770073604156362
+    },
+    {
+      "entry": "1I09",
+      "condition": "predicted",
+      "accession": "P49841",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 9,
+      "native_first_A": 11.819871498802149,
+      "selector_first_A": 6.338437062151408,
+      "native_best_A": 1.1977561347484802,
+      "vina_first_A": 1.542352572011733
+    },
+    {
+      "entry": "1XQZ",
+      "condition": "predicted",
+      "accession": "P11309",
+      "training_overlap": [
+        "7QFM_AY3"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 3,
+      "native_first_A": 6.652093370938872,
+      "selector_first_A": 4.313634675102175,
+      "native_best_A": 2.4363467218574413,
+      "vina_first_A": 6.14600657976731
+    },
+    {
+      "entry": "8AWI",
+      "condition": "predicted",
+      "accession": "P02766",
+      "training_overlap": [],
+      "status": "no predicted site"
+    },
+    {
+      "entry": "3RZY",
+      "condition": "predicted",
+      "accession": "P15090",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 6,
+      "native_first_A": 4.532468878220077,
+      "selector_first_A": 1.9678582739553117,
+      "native_best_A": 1.2509812678281425,
+      "vina_first_A": 1.3685426372713634
+    },
+    {
+      "entry": "1U46",
+      "condition": "predicted",
+      "accession": "Q07912",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 7,
+      "native_first_A": 4.6686077498351,
+      "selector_first_A": 7.880274631548879,
+      "native_best_A": 3.8806348922310545,
+      "vina_first_A": 5.112161388847672
+    },
+    {
+      "entry": "2BTZ",
+      "condition": "predicted",
+      "accession": "Q15119",
+      "training_overlap": [
+        "7VBU_6I4"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 1,
+      "native_first_A": 27.540331635734038,
+      "selector_first_A": 27.540331635734038,
+      "native_best_A": 26.864047682092675,
+      "vina_first_A": 27.7184051644595
+    },
+    {
+      "entry": "1VR2",
+      "condition": "known",
+      "accession": "P35968",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 3,
+      "native_first_A": 9.636735250655256,
+      "selector_first_A": 2.4491120838231835,
+      "native_best_A": 2.4491120838231835,
+      "vina_first_A": 9.739573849280557
+    },
+    {
+      "entry": "1XBA",
+      "condition": "known",
+      "accession": "P43405",
+      "training_overlap": [
+        "6ZCY_QF8"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 1,
+      "native_first_A": 3.3347093944603667,
+      "selector_first_A": 3.3347093944603667,
+      "native_best_A": 3.3347093944603667,
+      "vina_first_A": 6.744220336651238
+    },
+    {
+      "entry": "4H39",
+      "condition": "known",
+      "accession": "P53779",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 6,
+      "native_first_A": 8.78039374007454,
+      "selector_first_A": 5.02337942865529,
+      "native_best_A": 5.02337942865529,
+      "vina_first_A": 7.755341096490797
+    },
+    {
+      "entry": "5K38",
+      "condition": "known",
+      "accession": "P51449",
+      "training_overlap": [
+        "7NP6_UK8",
+        "7OFK_VCH",
+        "8FAV_4Y5"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 1,
+      "native_first_A": 5.572305588923342,
+      "selector_first_A": 5.572305588923342,
+      "native_best_A": 1.9412648854536119,
+      "vina_first_A": 5.584637163416041
+    },
+    {
+      "entry": "1C5M",
+      "condition": "known",
+      "accession": "P00742",
+      "training_overlap": [
+        "7BMI_U4B"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 7,
+      "native_first_A": 1.9605482125104439,
+      "selector_first_A": 3.4954913366804723,
+      "native_best_A": 1.8649032600339874,
+      "vina_first_A": 3.9132267950302393
+    },
+    {
+      "entry": "3EDW",
+      "condition": "known",
+      "accession": "P04818",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 3,
+      "native_first_A": 4.865684424048871,
+      "selector_first_A": 5.591524503568827,
+      "native_best_A": 4.6643390213192095,
+      "vina_first_A": 10.271165160664111
+    },
+    {
+      "entry": "6Y23",
+      "condition": "known",
+      "accession": "Q08345",
+      "training_overlap": [
+        "5SB2_1K2"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 1,
+      "native_first_A": 10.244069279520431,
+      "selector_first_A": 10.244069279520431,
+      "native_best_A": 6.1123127854112305,
+      "vina_first_A": 9.811075866896067
+    },
+    {
+      "entry": "1IA8",
+      "condition": "known",
+      "accession": "O14757",
+      "training_overlap": [
+        "7BJJ_TVW"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 8,
+      "native_first_A": 7.349693867616869,
+      "selector_first_A": 6.5921004296029455,
+      "native_best_A": 3.9992341424347044,
+      "vina_first_A": 7.163844847392137
+    },
+    {
+      "entry": "4Z8L",
+      "condition": "known",
+      "accession": "Q9Y4B6",
+      "training_overlap": [
+        "8F8E_XJI"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 4,
+      "native_first_A": 8.544740717885675,
+      "selector_first_A": 7.132480338770656,
+      "native_best_A": 6.638635739087303,
+      "vina_first_A": 7.520913611182444
+    },
+    {
+      "entry": "1XGD",
+      "condition": "known",
+      "accession": "P15121",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 3,
+      "native_first_A": 5.51866620917977,
+      "selector_first_A": 7.722619368791167,
+      "native_best_A": 5.181894938371208,
+      "vina_first_A": 5.323714553768596
+    },
+    {
+      "entry": "1PDB",
+      "condition": "known",
+      "accession": "P00374",
+      "training_overlap": [
+        "7XI7_4RI"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 5,
+      "native_first_A": 6.681637375331201,
+      "selector_first_A": 6.368181857767779,
+      "native_best_A": 3.0925435513062722,
+      "vina_first_A": 3.2602781345306715
+    },
+    {
+      "entry": "5J80",
+      "condition": "known",
+      "accession": "P07900",
+      "training_overlap": [
+        "7LT0_ONJ"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 1,
+      "native_first_A": 1.0976568268090487,
+      "selector_first_A": 1.0976568268090487,
+      "native_best_A": 1.0976568268090487,
+      "vina_first_A": 1.3240875359116167
+    },
+    {
+      "entry": "3AP5",
+      "condition": "known",
+      "accession": "O00214",
+      "training_overlap": [
+        "7P1M_4IU"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 1,
+      "native_first_A": 8.75371194786019,
+      "selector_first_A": 8.75371194786019,
+      "native_best_A": 5.067868079445762,
+      "vina_first_A": 7.305273263940747
+    },
+    {
+      "entry": "5ANO",
+      "condition": "known",
+      "accession": "P24941",
+      "training_overlap": [
+        "7QHL_D5P"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 9,
+      "native_first_A": 8.664477186948968,
+      "selector_first_A": 6.427329130402984,
+      "native_best_A": 2.1001888072724264,
+      "vina_first_A": 9.023853764615325
+    },
+    {
+      "entry": "6XVD",
+      "condition": "known",
+      "accession": "P00749",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 2,
+      "native_first_A": 2.8726132551502293,
+      "selector_first_A": 2.090617163139768,
+      "native_best_A": 1.1243411403836978,
+      "vina_first_A": 2.5057881998338316
+    },
+    {
+      "entry": "1I09",
+      "condition": "known",
+      "accession": "P49841",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 9,
+      "native_first_A": 12.421577248072422,
+      "selector_first_A": 9.94655014803946,
+      "native_best_A": 1.233771060802751,
+      "vina_first_A": 6.777458636896067
+    },
+    {
+      "entry": "1XQZ",
+      "condition": "known",
+      "accession": "P11309",
+      "training_overlap": [
+        "7QFM_AY3"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 3,
+      "native_first_A": 6.758345908565992,
+      "selector_first_A": 4.103170298232873,
+      "native_best_A": 2.5446226776161747,
+      "vina_first_A": 6.163129149342034
+    },
+    {
+      "entry": "8AWI",
+      "condition": "known",
+      "accession": "P02766",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 2,
+      "native_first_A": 3.3323497875350094,
+      "selector_first_A": 3.31576367403813,
+      "native_best_A": 2.1143900918710083,
+      "vina_first_A": 1.7604020405705145
+    },
+    {
+      "entry": "3RZY",
+      "condition": "known",
+      "accession": "P15090",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 1,
+      "native_first_A": 4.653894986891021,
+      "selector_first_A": 4.653894986891021,
+      "native_best_A": 1.2386004600651264,
+      "vina_first_A": 1.394164670620326
+    },
+    {
+      "entry": "1U46",
+      "condition": "known",
+      "accession": "Q07912",
+      "training_overlap": [],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 3,
+      "native_first_A": 4.5766279880981156,
+      "selector_first_A": 5.10510312478177,
+      "native_best_A": 3.884620290158486,
+      "vina_first_A": 4.982122287619978
+    },
+    {
+      "entry": "2BTZ",
+      "condition": "known",
+      "accession": "Q15119",
+      "training_overlap": [
+        "7VBU_6I4"
+      ],
+      "status": "ok",
+      "modes": 9,
+      "selected_rank": 1,
+      "native_first_A": 1.045178131285142,
+      "selector_first_A": 1.045178131285142,
+      "native_best_A": 1.045178131285142,
+      "vina_first_A": 2.100953593354642
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "test_panel": "The 21 human unbound receptor complexes and their archived supplied-site and protein-predicted-site conditions in build/sol_apo/results.json",
+  "candidate_pool": "Only the archived seed-one thorough fitted Fixed Dock arm with CASF two-range weights and up to nine modes. Apply the original frozen PoseBusters model once per saved pool.",
+  "inputs": "Use the same prepared apo receptor, docking chain restriction, independent CCD ligand, and scored pose coordinates. The selector derives all features independently of the reference and does not get the site center.",
+  "outcomes": "First-pose RMSD strictly below 2 A from the archived evaluation. Compare native and selector on the same candidate pool, and Vina's first pose from the corresponding archived condition. Report the fitted native best-of-nine ceiling.",
+  "missingness": "Record an absent predicted site or missing mode separately. Report matched completed cases and counts over all intended cases.",
+  "overlap": "Report any apo receptor accession present among the original human PoseBusters training entities after removing UniProt isoform suffixes. Report a second row per site condition excluding overlapping accessions."
+}

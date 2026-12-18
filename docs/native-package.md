@@ -2,7 +2,7 @@
 
 Fixed Dock is an independently implemented, CPU-based molecular docking engine. AI coding agents created it autonomously as a research artifact. The author does not maintain it or provide support, fixes, or updates.
 
-This archive contains the `fixed-dock` executable, its optional template-matcher library, and the two mmCIF inputs for the example below. Use the companion source archive for automatic input conversion, Python screening and calibration, benchmark records, and agent skills.
+This archive contains the `fixed-dock` executable, its template-matcher library, two optional score profiles, and a redocking example. The companion source archive adds automatic input conversion, Python screening and calibration, benchmark records, and agent skills.
 
 ## Run the included example
 
@@ -17,6 +17,22 @@ bin/fixed-dock \
 ```
 
 The output contains up to nine ranked poses. Read `bin/fixed-dock --help` for native input, search, and output options. The receptor chain uses mmCIF `label_asym_id`. Box centers and sizes use Å. The example uses RCSB PDB entry [3PTB](https://www.rcsb.org/structure/3PTB) and its CCD component [BEN](https://www.rcsb.org/ligand/BEN).
+
+## Try the refitted interaction weights
+
+Run the example again with a wider search and the coefficients fitted on human PoseBusters complexes.
+
+```sh
+bin/fixed-dock \
+  --receptor share/fixed-dock/examples/3PTB.cif --chain A \
+  --ligand share/fixed-dock/examples/BEN.cif \
+  --center -1.7591 14.4610 16.9158 --size 20 20 20 \
+  --threads 4 --seed 1 --thorough \
+  --score-weights share/fixed-dock/weights/pb-pairwise.fdweights \
+  --out benzamidine-refit.cif
+```
+
+Use `casf-two-range.fdweights` in the same directory to test the earlier fit. Compare pose recovery on known structures before choosing a profile. Each profile uses its own score scale.
 
 ## Score a library
 

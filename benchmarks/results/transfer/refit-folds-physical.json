@@ -1,0 +1,2639 @@
+{
+  "versions": {
+    "posebusters": "0.6.5",
+    "rdkit": "2026.9.3"
+  },
+  "source_results_sha256": "8c9acb432758aa2aeaae3d3fa7c0ebb34e6c28d28cd2cff0a440b31fc84b298e",
+  "cases": [
+    {
+      "key": "5SIS_JSM",
+      "group": "5SIS_JSM",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 10.670415008579212
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 8.853735546719815
+      },
+      "status": "ok"
+    },
+    {
+      "key": "6YYO_Q1K",
+      "group": "6YYO_Q1K",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 7.538565085541634
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.026573172777554
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7BJJ_TVW",
+      "group": "7BJJ_TVW",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.706854669589911
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.687913270071615
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7FT9_4MB",
+      "group": "7FT9_4MB",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 5.807346489515302
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 5.741800461403323
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7JY3_VUD",
+      "group": "7JY3_VUD",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 5.024513864268088
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.939454599784609
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7N03_ZRP",
+      "group": "7N03_ZRP",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.785377302090329
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.32800391727047
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7NUT_GLP",
+      "group": "7NUT_GLP",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.482930372396155
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.4736624806498257
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7NXO_UU8",
+      "group": "7NXO_UU8",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.9717005053118637
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.353742721125399
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7Q25_8J9",
+      "group": "7Q25_8J9",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 9.485587262118923
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.5243861646913
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7Q27_8KC",
+      "group": "7Q25_8J9",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.4932342626166744
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 9.600947873963875
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7TUO_KL9",
+      "group": "7TUO_KL9",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.21939786356491
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.1678620549248666
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7TYP_KUR",
+      "group": "7TYP_KUR",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.729695395538625
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.6301292838174757
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7V14_ORU",
+      "group": "7V14_ORU",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 8.701974480459675
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.2695509712590414
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7WPW_F15",
+      "group": "7WPW_F15",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.9943319420811045
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.00918596732407
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7WQQ_5Z6",
+      "group": "7WQQ_5Z6",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.9670696977831383
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.559587939337377
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7XI7_4RI",
+      "group": "7XI7_4RI",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.11205691351664
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.1617314383382595
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8BOM_QU6",
+      "group": "8BOM_QU6",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.8437921147151355
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.9156164767911438
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8DSC_NCA",
+      "group": "8DSC_NCA",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.722376342398018
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.7210681869890836
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8EAB_VN2",
+      "group": "8EAB_VN2",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.0123409421236103
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.967164957340323
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8EXL_799",
+      "group": "8EXL_799",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.9950574715295508
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.5920703906337113
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8F8E_XJI",
+      "group": "8F8E_XJI",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.2121559827644812
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.7133394902836732
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8FLV_ZB9",
+      "group": "8FLV_ZB9",
+      "fold": 1,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.2358972796558465
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.3863575966963433
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7DUA_HJ0",
+      "group": "7DUA_HJ0",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.8039863524982664
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.530801197534772
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7EBG_J0L",
+      "group": "7EBG_J0L",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.0076120341820916
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.7787168360285314
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7JXX_VP7",
+      "group": "7JXX_VP7",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.5914697696154945
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.5413888789010994
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7K0V_VQP",
+      "group": "7K0V_VQP",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.2034494074326514
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.0780948971159727
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7LMO_NYO",
+      "group": "7LMO_NYO",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.568720273715025
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.767549389876431
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7LT0_ONJ",
+      "group": "7LT0_ONJ",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.6041699966487801
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.3328555831580389
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7MSR_DCA",
+      "group": "7MSR_DCA",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 11.210224467612383
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 11.644473714636101
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7MYU_ZR7",
+      "group": "7MYU_ZR7",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.5210352668025613
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.4793849579180804
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7N4N_0BK",
+      "group": "7N4N_0BK",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.603585008660283
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.7033927156560225
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7NR8_UOE",
+      "group": "7NR8_UOE",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.1139780773825347
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.9782586173627322
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7OPG_06N",
+      "group": "7OPG_06N",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 5.6010404687550315
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 5.200539632677808
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7PJQ_OWH",
+      "group": "7PJQ_OWH",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.272694654313599
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.272093298606668
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7QFM_AY3",
+      "group": "7QFM_AY3",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.5947487756448306
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 5.722368859921564
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7QGP_DJ8",
+      "group": "7QGP_DJ8",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.6151307670499243
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.5426762023264226
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7QHL_D5P",
+      "group": "7QHL_D5P",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 8.569856592110122
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 8.572664238516131
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7RH3_59O",
+      "group": "7RH3_59O",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 5.494398578927237
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.864126874577285
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7ROU_66I",
+      "group": "7ROU_66I",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 9.094290859894407
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 9.32171472028673
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7THI_PGA",
+      "group": "7THI_PGA",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.164325475670473
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.9075196288051666
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7U3J_L6U",
+      "group": "7U3J_L6U",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.16050968377469
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.610777838744212
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7XFA_D9J",
+      "group": "7RH3_59O",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 5.697343994353861
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 8.736215781977245
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7ZHP_IQY",
+      "group": "7JXX_VP7",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.8164503917705118
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.7959982602809953
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8BTI_RFO",
+      "group": "8BTI_RFO",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.184827658445587
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.2072006889705746
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8D19_GSH",
+      "group": "8D19_GSH",
+      "fold": 2,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.455341785261822
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.968256695411379
+      },
+      "status": "ok"
+    },
+    {
+      "key": "5SB2_1K2",
+      "group": "5SB2_1K2",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.4919012112880659
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.47171751610471285
+      },
+      "status": "ok"
+    },
+    {
+      "key": "6WTN_RXT",
+      "group": "6WTN_RXT",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.7016798996984788
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.644115269558043
+      },
+      "status": "ok"
+    },
+    {
+      "key": "6YQV_8K2",
+      "group": "6YQV_8K2",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.3011103008584637
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 8.949291047340006
+      },
+      "status": "ok"
+    },
+    {
+      "key": "6YQW_82I",
+      "group": "6YQW_82I",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 7.209449018538733
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.6298875570651118
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7A1P_QW2",
+      "group": "7A1P_QW2",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.4251570250360555
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.8623492969489246
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7AKL_RK5",
+      "group": "7AKL_RK5",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.0248259010038832
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.7733506500254185
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7BMI_U4B",
+      "group": "7BMI_U4B",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.47632713629314916
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.4547251105380567
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7CD9_FVR",
+      "group": "7CD9_FVR",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.7692604665457665
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.937957742955292
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7KC5_BJZ",
+      "group": "7KC5_BJZ",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.6361548715765823
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.4568749013241005
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7NPL_UKZ",
+      "group": "7NPL_UKZ",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.7054578437151715
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.8591194964958361
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7PL1_SFG",
+      "group": "7PL1_SFG",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 7.696673821540392
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.7797482537892604
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7RSV_7IQ",
+      "group": "7RSV_7IQ",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.6396029858435622
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.5927052889084086
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7UAS_MBU",
+      "group": "7UAS_MBU",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.2837959480579455
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.2011577549099024
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7UJ4_OQ4",
+      "group": "7UJ4_OQ4",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.206524190874112
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 7.277307710944531
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7USH_82V",
+      "group": "7USH_82V",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 7.437267895822415
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 7.5251563051234
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7Z2O_IAJ",
+      "group": "7Z2O_IAJ",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.156013315538631
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.3382453690774134
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7Z7F_IF3",
+      "group": "7Z7F_IF3",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.6699270450685549
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.7415029722510503
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7ZL5_IWE",
+      "group": "7ZL5_IWE",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.1495219890230715
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.4518736279075277
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7ZZW_KKW",
+      "group": "7ZZW_KKW",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 9.690069784311545
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 7.728017078852406
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8AAU_LH0",
+      "group": "8AAU_LH0",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.0835584702813772
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 8.892355599427335
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8EX2_Q2Q",
+      "group": "6WTN_RXT",
+      "fold": 3,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.8123688322525577
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.762960343267982
+      },
+      "status": "ok"
+    },
+    {
+      "key": "6M2B_EZO",
+      "group": "6M2B_EZO",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 9.239228678910377
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.739754691232168
+      },
+      "status": "ok"
+    },
+    {
+      "key": "6YT6_PKE",
+      "group": "6YT6_PKE",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.5018924790775394
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 8.49275227551268
+      },
+      "status": "ok"
+    },
+    {
+      "key": "6Z2C_Q5E",
+      "group": "6Z2C_Q5E",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.8949634490186305
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.9236906803269678
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7BTT_F8R",
+      "group": "7BTT_F8R",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 7.122523709928947
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 7.213267701725064
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7FRX_O88",
+      "group": "7FRX_O88",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.0694470830404805
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.3304923204479064
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7NFB_GEN",
+      "group": "7NFB_GEN",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 7.054005608092469
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 7.020975683371935
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7NP6_UK8",
+      "group": "7NFB_GEN",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.6076519205618458
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.3865523238353382
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7OEO_V9Z",
+      "group": "7OEO_V9Z",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.465837627339941
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.324532047554909
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7OFK_VCH",
+      "group": "7NFB_GEN",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.6154975072713669
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.6554380866879748
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7P1M_4IU",
+      "group": "7P1M_4IU",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.49632562941748914
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 8.384431758001453
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7POM_7VZ",
+      "group": "7POM_7VZ",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.5489234438796509
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.262414312387835
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7PUV_84Z",
+      "group": "7PUV_84Z",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.706693359140756
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.2960552802960734
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7R59_I5F",
+      "group": "7R59_I5F",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.0986806164826506
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.0975826016558274
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7R7R_AWJ",
+      "group": "7BTT_F8R",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.9858100991139981
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.0650623925385778
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7SFO_98L",
+      "group": "7NFB_GEN",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.9912459720977432
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.6200999412997875
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7T1D_E7K",
+      "group": "7T1D_E7K",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.1773098633799703
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.0531988988734442
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7TS6_KMI",
+      "group": "7TS6_KMI",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 9.525889231426731
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 8.902455722737075
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7UJF_R3V",
+      "group": "7NFB_GEN",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.131851944043978
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.254640311949119
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7UQ3_O2U",
+      "group": "7UQ3_O2U",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.5464741042965043
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.5767371101001445
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7VBU_6I4",
+      "group": "7VBU_6I4",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.3187738668038225
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.129436430000275
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7WL4_JFU",
+      "group": "7OEO_V9Z",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.607694301743545
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.569205619873414
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7ZTL_BCN",
+      "group": "7ZTL_BCN",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.8152371403718446
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.32474076280354
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7ZU2_DHT",
+      "group": "7ZU2_DHT",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.8596987955369126
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.7832700002766181
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8A2D_KXY",
+      "group": "8A2D_KXY",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.4650336045231858
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.307324981666087
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8AEM_LVF",
+      "group": "8AEM_LVF",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.331047382754237
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.305070063262948
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8AQL_PLG",
+      "group": "8AQL_PLG",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.282687528643667
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.2468597512750526
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8DHG_T78",
+      "group": "6M2B_EZO",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.846973002436998
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.7314329372637558
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8FAV_4Y5",
+      "group": "7NFB_GEN",
+      "fold": 4,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.5184458336453699
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.4328629403766453
+      },
+      "status": "ok"
+    },
+    {
+      "key": "6ZC3_JOR",
+      "group": "6ZC3_JOR",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 5.2455327853962235
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 4.127107867340841
+      },
+      "status": "ok"
+    },
+    {
+      "key": "6ZCY_QF8",
+      "group": "6ZCY_QF8",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.1914085440207254
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.9467205260229297
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7B94_ANP",
+      "group": "7B94_ANP",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.8983311184085716
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.509135464978506
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7F5D_EUO",
+      "group": "7F5D_EUO",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.121268513960158
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 6.037447983094465
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7FB7_8NF",
+      "group": "7FB7_8NF",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.5417336091967473
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.3460114770093936
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7FHA_ADX",
+      "group": "7FHA_ADX",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 7.388017682707588
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.62189020122042
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7JG0_GAR",
+      "group": "7JG0_GAR",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.7538224794557864
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 3.8973022703032814
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7LCU_XTA",
+      "group": "7LCU_XTA",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.050105206573034
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.9690478848214488
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7LZD_YHY",
+      "group": "7LZD_YHY",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.7246512330083554
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.941931141783766
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7N6F_0I1",
+      "group": "7N6F_0I1",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 8.093174463849627
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 7.690169050557592
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7PRM_81I",
+      "group": "7PRM_81I",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 10.179857976170398
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 9.942534306610414
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7QHG_T3B",
+      "group": "7QHG_T3B",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.6682657212406742
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.6019235181047637
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7QPP_VDX",
+      "group": "7QPP_VDX",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.8233129570464124
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.6055763124186906
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7R9N_F97",
+      "group": "7R9N_F97",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.5356489628482077
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.040942827285638
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7SCW_GSP",
+      "group": "7SCW_GSP",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.9072935267872244
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.4322441197077753
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7SIU_9ID",
+      "group": "7R9N_F97",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.7121668167211312
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.6941115888255542
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7SZA_DUI",
+      "group": "7SZA_DUI",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.7886198964564832
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 2.287614744881664
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7V3S_5I9",
+      "group": "7V3S_5I9",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.0235550409441132
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.9074347558103731
+      },
+      "status": "ok"
+    },
+    {
+      "key": "7VWF_K55",
+      "group": "7VWF_K55",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.336804899524961
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.1121983008002807
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8CNH_V6U",
+      "group": "8CNH_V6U",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.5071973048035646
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 0.40351451275016126
+      },
+      "status": "ok"
+    },
+    {
+      "key": "8FO5_Y4U",
+      "group": "8FO5_Y4U",
+      "fold": 5,
+      "original": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 5.394570133667633
+      },
+      "refit": {
+        "failed": [],
+        "unavailable": [],
+        "all_26": true,
+        "uff_attempted": true,
+        "uff_pass": true,
+        "first_A": 1.688545998955384
+      },
+      "status": "ok"
+    }
+  ],
+  "all_26": {
+    "original": 115,
+    "refit": 115,
+    "paired": 115,
+    "groups": 102,
+    "gains": [],
+    "losses": [],
+    "paired_delta_pp": 0.0,
+    "cluster_ci95_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "all_26_and_sub2_first": {
+    "original": 55,
+    "refit": 57,
+    "paired": 115,
+    "groups": 102,
+    "gains": [
+      "7N03_ZRP",
+      "8EAB_VN2",
+      "7THI_PGA",
+      "7U3J_L6U",
+      "6YQW_82I",
+      "7A1P_QW2",
+      "7Z2O_IAJ",
+      "6M2B_EZO",
+      "7OEO_V9Z",
+      "7PUV_84Z",
+      "7FHA_ADX",
+      "8FO5_Y4U"
+    ],
+    "losses": [
+      "8EXL_799",
+      "6YQV_8K2",
+      "7UAS_MBU",
+      "8AAU_LH0",
+      "8EX2_Q2Q",
+      "6YT6_PKE",
+      "7P1M_4IU",
+      "7POM_7VZ",
+      "7JG0_GAR",
+      "7SZA_DUI"
+    ],
+    "paired_delta_pp": 1.7391304347826086,
+    "cluster_ci95_pp": [
+      -6.363636363636363,
+      9.734513274336283
+    ]
+  },
+  "all_26_plus_uff": {
+    "original": 115,
+    "refit": 115,
+    "paired": 115,
+    "groups": 102,
+    "gains": [],
+    "losses": [],
+    "paired_delta_pp": 0.0,
+    "cluster_ci95_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "all_26_plus_uff_and_sub2_first": {
+    "original": 55,
+    "refit": 57,
+    "paired": 115,
+    "groups": 102,
+    "gains": [
+      "7N03_ZRP",
+      "8EAB_VN2",
+      "7THI_PGA",
+      "7U3J_L6U",
+      "6YQW_82I",
+      "7A1P_QW2",
+      "7Z2O_IAJ",
+      "6M2B_EZO",
+      "7OEO_V9Z",
+      "7PUV_84Z",
+      "7FHA_ADX",
+      "8FO5_Y4U"
+    ],
+    "losses": [
+      "8EXL_799",
+      "6YQV_8K2",
+      "7UAS_MBU",
+      "8AAU_LH0",
+      "8EX2_Q2Q",
+      "6YT6_PKE",
+      "7P1M_4IU",
+      "7POM_7VZ",
+      "7JG0_GAR",
+      "7SZA_DUI"
+    ],
+    "paired_delta_pp": 1.7391304347826086,
+    "cluster_ci95_pp": [
+      -6.363636363636363,
+      9.734513274336283
+    ]
+  }
+}

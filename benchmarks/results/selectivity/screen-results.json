@@ -1,0 +1,3156 @@
+{
+  "protocol_sha256": "f68073950f2a5b66d7d3221f8b45da3123ed3f5e6656e78fba92533bbc1885d6",
+  "activity_sha256": "36f95504441fce3a3b56fc313d945e90abfb91036ec5dba852aed475c308383f",
+  "native_sha256": "8e9808374de2c9b6281af22a52fa5a2d352c5ece9cfa00b82351a8475c1873e2",
+  "ligand_sha256": "6518f340aae1132ebded3b4fe3e2475c6842f27f77b2a0cfdca5b1ba3c0f0eb8",
+  "rankings_sha256": "be9ce03ac0915140229d8be2d48c6b927105857e63bd5e46c434632b43b950ce",
+  "enrolled": 645,
+  "score_complete": 628,
+  "missing_ids": [
+    "P012",
+    "P025",
+    "P028",
+    "P030",
+    "P036",
+    "P041",
+    "P054",
+    "P080",
+    "P160",
+    "P197",
+    "P371",
+    "P487",
+    "P506",
+    "P548",
+    "P564",
+    "P638",
+    "P644"
+  ],
+  "target_cutoffs": {
+    "top1": 7,
+    "top5": 32
+  },
+  "primary": {
+    "evaluable_receptors": [
+      "EGFR",
+      "KIT",
+      "LCK",
+      "MET"
+    ],
+    "targets": {
+      "BRAF": {
+        "measured_positives": 0,
+        "common_positives": 0,
+        "metrics": {
+          "prototype": {
+            "ap": {
+              "point": null,
+              "interval95": null,
+              "bootstrap_draws": 0
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "raw": {
+            "ap": {
+              "point": null,
+              "interval95": null,
+              "bootstrap_draws": 0
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": null,
+              "interval95": null,
+              "bootstrap_draws": 0
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": null,
+              "interval95": null,
+              "bootstrap_draws": 0
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": null,
+              "interval95": null,
+              "bootstrap_draws": 0
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        },
+        "prototype_minus_baseline": {
+          "raw": {
+            "ap": {
+              "point": null,
+              "interval95": null,
+              "bootstrap_draws": 0
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": null,
+              "interval95": null,
+              "bootstrap_draws": 0
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": null,
+              "interval95": null,
+              "bootstrap_draws": 0
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": null,
+              "interval95": null,
+              "bootstrap_draws": 0
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        }
+      },
+      "EGFR": {
+        "measured_positives": 7,
+        "common_positives": 7,
+        "metrics": {
+          "prototype": {
+            "ap": {
+              "point": 0.036655464558057106,
+              "interval95": [
+                0.009595191521641431,
+                0.18690737377166255
+              ],
+              "bootstrap_draws": 1998
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                2.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                3.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "raw": {
+            "ap": {
+              "point": 0.05650098226080554,
+              "interval95": [
+                0.021789746037281114,
+                0.14154018365646134
+              ],
+              "bootstrap_draws": 1998
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                3.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": 0.011006630385362528,
+              "interval95": [
+                0.004682724994101643,
+                0.0331538070355048
+              ],
+              "bootstrap_draws": 1998
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": 0.011302803592615198,
+              "interval95": [
+                0.004847239732438786,
+                0.03140131921877435
+              ],
+              "bootstrap_draws": 1998
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": 0.25820132248703676,
+              "interval95": [
+                0.11613525346342685,
+                0.5491599326599329
+              ],
+              "bootstrap_draws": 1998
+            },
+            "hits1": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                4.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 6.0,
+              "interval95": [
+                2.0,
+                11.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        },
+        "prototype_minus_baseline": {
+          "raw": {
+            "ap": {
+              "point": -0.019845517702748436,
+              "interval95": [
+                -0.10202024218618927,
+                0.12407294049726078
+              ],
+              "bootstrap_draws": 1998
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                2.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                -3.0,
+                3.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": 0.025648834172694576,
+              "interval95": [
+                0.00429393077315857,
+                0.15628097163059548
+              ],
+              "bootstrap_draws": 1998
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                2.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                3.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": 0.025352660965441906,
+              "interval95": [
+                0.00415841672974524,
+                0.16013470208939343
+              ],
+              "bootstrap_draws": 1998
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                2.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                3.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": -0.22154585792897966,
+              "interval95": [
+                -0.5070653786356657,
+                -0.01835203913820312
+              ],
+              "bootstrap_draws": 1998
+            },
+            "hits1": {
+              "point": -1.0,
+              "interval95": [
+                -4.0,
+                2.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": -5.0,
+              "interval95": [
+                -9.0,
+                -1.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        }
+      },
+      "KIT": {
+        "measured_positives": 14,
+        "common_positives": 14,
+        "metrics": {
+          "prototype": {
+            "ap": {
+              "point": 0.01915707024704346,
+              "interval95": [
+                0.010520415005419233,
+                0.03430345855753075
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "raw": {
+            "ap": {
+              "point": 0.02138729740988086,
+              "interval95": [
+                0.01213806531995641,
+                0.03864175360303147
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": 0.021294068756817174,
+              "interval95": [
+                0.011786190319501748,
+                0.03823219859329397
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": 0.022151667283383882,
+              "interval95": [
+                0.01218763722848668,
+                0.04195096223735375
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": 0.09357000522223735,
+              "interval95": [
+                0.03650135129544425,
+                0.23579544888615578
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                3.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 4.0,
+              "interval95": [
+                1.0,
+                8.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        },
+        "prototype_minus_baseline": {
+          "raw": {
+            "ap": {
+              "point": -0.002230227162837401,
+              "interval95": [
+                -0.01053258283613542,
+                0.004969053927030976
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": -0.002136998509773714,
+              "interval95": [
+                -0.007879530066941727,
+                0.002443067049407748
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": -0.002994597036340422,
+              "interval95": [
+                -0.010667188471101714,
+                0.001527920780607237
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": -0.07441293497519388,
+              "interval95": [
+                -0.21192323424775458,
+                -0.021127820640793504
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                -3.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": -4.0,
+              "interval95": [
+                -8.0,
+                -1.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        }
+      },
+      "LCK": {
+        "measured_positives": 2,
+        "common_positives": 2,
+        "metrics": {
+          "prototype": {
+            "ap": {
+              "point": 0.006057422969187675,
+              "interval95": [
+                0.0035460992907801418,
+                0.017917430960918912
+              ],
+              "bootstrap_draws": 1740
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "raw": {
+            "ap": {
+              "point": 0.002721875736728177,
+              "interval95": [
+                0.001610305958132045,
+                0.008164810758108786
+              ],
+              "bootstrap_draws": 1740
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": 0.007449022055763629,
+              "interval95": [
+                0.0035842293906810036,
+                0.02361037564466433
+              ],
+              "bootstrap_draws": 1740
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": 0.008661359280554327,
+              "interval95": [
+                0.0035842293906810036,
+                0.030639806589783398
+              ],
+              "bootstrap_draws": 1740
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": 0.003940753291483807,
+              "interval95": [
+                0.002521913085515101,
+                0.01113993909186392
+              ],
+              "bootstrap_draws": 1740
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        },
+        "prototype_minus_baseline": {
+          "raw": {
+            "ap": {
+              "point": 0.003335547232459498,
+              "interval95": [
+                0.0013290284549470743,
+                0.010333875299403899
+              ],
+              "bootstrap_draws": 1740
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": -0.0013915990865759542,
+              "interval95": [
+                -0.011150722370598247,
+                0.002977941639101579
+              ],
+              "bootstrap_draws": 1740
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": -0.0026039363113666515,
+              "interval95": [
+                -0.018657212081648188,
+                0.0029324270291257158
+              ],
+              "bootstrap_draws": 1740
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": 0.0021166696777038686,
+              "interval95": [
+                0.0008331222330090216,
+                0.00699564405968152
+              ],
+              "bootstrap_draws": 1740
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        }
+      },
+      "MET": {
+        "measured_positives": 1,
+        "common_positives": 1,
+        "metrics": {
+          "prototype": {
+            "ap": {
+              "point": 0.0019569471624266144,
+              "interval95": [
+                0.0019000584411367884,
+                0.007656991445337873
+              ],
+              "bootstrap_draws": 1269
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "raw": {
+            "ap": {
+              "point": 0.002398081534772182,
+              "interval95": [
+                0.002288329519450801,
+                0.009389671361502348
+              ],
+              "bootstrap_draws": 1269
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": 0.0022371364653243847,
+              "interval95": [
+                0.002145922746781116,
+                0.00866760353494864
+              ],
+              "bootstrap_draws": 1269
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": 0.002403846153846154,
+              "interval95": [
+                0.0022988505747126436,
+                0.009345794392523364
+              ],
+              "bootstrap_draws": 1269
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": 0.3333333333333333,
+              "interval95": [
+                0.16666666666666666,
+                1.0
+              ],
+              "bootstrap_draws": 1269
+            },
+            "hits1": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                3.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                3.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        },
+        "prototype_minus_baseline": {
+          "raw": {
+            "ap": {
+              "point": -0.0004411343723455677,
+              "interval95": [
+                -0.0017226352924461159,
+                -0.0003213972515943601
+              ],
+              "bootstrap_draws": 1269
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": -0.00028018930289777037,
+              "interval95": [
+                -0.001065424862563938,
+                -0.00020219843067219707
+              ],
+              "bootstrap_draws": 1269
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": -0.0004468989914195396,
+              "interval95": [
+                -0.0016644679250033053,
+                -0.0003495442878658247
+              ],
+              "bootstrap_draws": 1269
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": -0.3313763861709067,
+              "interval95": [
+                -0.9980593813501919,
+                -0.1647424781384319
+              ],
+              "bootstrap_draws": 1269
+            },
+            "hits1": {
+              "point": -1.0,
+              "interval95": [
+                -3.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": -1.0,
+              "interval95": [
+                -3.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        }
+      }
+    },
+    "macro": {
+      "prototype": {
+        "ap": {
+          "point": 0.015956726234178716,
+          "interval95": [
+            0.009373802406581162,
+            0.054947848514825974
+          ],
+          "bootstrap_draws": 1106
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.5
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.25,
+          "interval95": [
+            0.0,
+            0.75
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "raw": {
+        "ap": {
+          "point": 0.02075205923554669,
+          "interval95": [
+            0.012153550430499198,
+            0.044145218625363164
+          ],
+          "bootstrap_draws": 1106
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.25,
+          "interval95": [
+            0.0,
+            0.75
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "mean_margin": {
+        "ap": {
+          "point": 0.010496714415816929,
+          "interval95": [
+            0.008092786210924569,
+            0.019043391574237283
+          ],
+          "bootstrap_draws": 1106
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "median_margin": {
+        "ap": {
+          "point": 0.011129919077599889,
+          "interval95": [
+            0.00859741190431601,
+            0.020816182044179413
+          ],
+          "bootstrap_draws": 1106
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "ligand": {
+        "ap": {
+          "point": 0.1722613535835228,
+          "interval95": [
+            0.12846417884206318,
+            0.3722463265841928
+          ],
+          "bootstrap_draws": 1106
+        },
+        "hits1": {
+          "point": 0.5,
+          "interval95": [
+            0.0,
+            1.75
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 2.75,
+          "interval95": [
+            1.25,
+            4.25
+          ],
+          "bootstrap_draws": 2000
+        }
+      }
+    },
+    "macro_prototype_minus_baseline": {
+      "raw": {
+        "ap": {
+          "point": -0.004795333001367974,
+          "interval95": [
+            -0.02613680535937104,
+            0.03310746580347529
+          ],
+          "bootstrap_draws": 1106
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.5
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.0,
+          "interval95": [
+            -0.75,
+            0.75
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "mean_margin": {
+        "ap": {
+          "point": 0.005460011818361787,
+          "interval95": [
+            -0.0010720078893957504,
+            0.039019112898357064
+          ],
+          "bootstrap_draws": 1106
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.5
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.25,
+          "interval95": [
+            0.0,
+            0.75
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "median_margin": {
+        "ap": {
+          "point": 0.004826807156578827,
+          "interval95": [
+            -0.0025548032637686367,
+            0.03795928670426232
+          ],
+          "bootstrap_draws": 1106
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.5
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.25,
+          "interval95": [
+            0.0,
+            0.75
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "ligand": {
+        "ap": {
+          "point": -0.15630462734934408,
+          "interval95": [
+            -0.3536438127729734,
+            -0.10055034967544155
+          ],
+          "bootstrap_draws": 1106
+        },
+        "hits1": {
+          "point": -0.5,
+          "interval95": [
+            -1.75,
+            0.25
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": -2.5,
+          "interval95": [
+            -4.0,
+            -1.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      }
+    },
+    "sum_hits": {
+      "prototype": {
+        "ap": {
+          "point": null,
+          "interval95": null,
+          "bootstrap_draws": 0
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            2.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 1.0,
+          "interval95": [
+            0.0,
+            3.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "raw": {
+        "ap": {
+          "point": null,
+          "interval95": null,
+          "bootstrap_draws": 0
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 1.0,
+          "interval95": [
+            0.0,
+            3.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "mean_margin": {
+        "ap": {
+          "point": null,
+          "interval95": null,
+          "bootstrap_draws": 0
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "median_margin": {
+        "ap": {
+          "point": null,
+          "interval95": null,
+          "bootstrap_draws": 0
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "ligand": {
+        "ap": {
+          "point": null,
+          "interval95": null,
+          "bootstrap_draws": 0
+        },
+        "hits1": {
+          "point": 2.0,
+          "interval95": [
+            0.0,
+            7.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 11.0,
+          "interval95": [
+            5.0,
+            17.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "evaluable_receptors": [
+      "BRAF",
+      "EGFR",
+      "KIT",
+      "LCK",
+      "MET"
+    ],
+    "targets": {
+      "BRAF": {
+        "measured_positives": 1,
+        "common_positives": 1,
+        "metrics": {
+          "prototype": {
+            "ap": {
+              "point": 0.0017605633802816902,
+              "interval95": [
+                0.0017241379310344827,
+                0.006971985576250675
+              ],
+              "bootstrap_draws": 1270
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "raw": {
+            "ap": {
+              "point": 0.0020242914979757085,
+              "interval95": [
+                0.0019597290971182994,
+                0.007984031936127744
+              ],
+              "bootstrap_draws": 1270
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": 0.0017574692442882249,
+              "interval95": [
+                0.0017203571280704555,
+                0.006944444444444444
+              ],
+              "bootstrap_draws": 1270
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": 0.00234192037470726,
+              "interval95": [
+                0.0022458054113971885,
+                0.009138167037605923
+              ],
+              "bootstrap_draws": 1270
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": 0.027777777777777776,
+              "interval95": [
+                0.02127659574468085,
+                0.1028072502210432
+              ],
+              "bootstrap_draws": 1270
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                2.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        },
+        "prototype_minus_baseline": {
+          "raw": {
+            "ap": {
+              "point": -0.00026372811769401834,
+              "interval95": [
+                -0.0010001922670927637,
+                -0.00019800362380240161
+              ],
+              "bootstrap_draws": 1270
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": 3.0941359934653304e-06,
+              "interval95": [
+                -6.904560148134195e-05,
+                9.232730029386868e-05
+              ],
+              "bootstrap_draws": 1270
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": -0.0005813569944255698,
+              "interval95": [
+                -0.002162117503593921,
+                -0.0004892618811335267
+              ],
+              "bootstrap_draws": 1270
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": -0.026017214397496085,
+              "interval95": [
+                -0.09688173802357612,
+                -0.01955163892257377
+              ],
+              "bootstrap_draws": 1270
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                -2.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        }
+      },
+      "EGFR": {
+        "measured_positives": 22,
+        "common_positives": 22,
+        "metrics": {
+          "prototype": {
+            "ap": {
+              "point": 0.07972225123996371,
+              "interval95": [
+                0.042886921005137295,
+                0.16497104604399007
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                2.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 4.0,
+              "interval95": [
+                0.0,
+                7.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "raw": {
+            "ap": {
+              "point": 0.0816067577138177,
+              "interval95": [
+                0.04727741521710357,
+                0.14787969529912542
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                4.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": 0.040435823719074955,
+              "interval95": [
+                0.023971936972994934,
+                0.07710320011747107
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                3.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": 0.0415634458936773,
+              "interval95": [
+                0.024674372333998468,
+                0.08198273509712413
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                1.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                3.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": 0.46802971862918247,
+              "interval95": [
+                0.30451910185155984,
+                0.7101691035951077
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 2.0,
+              "interval95": [
+                0.0,
+                6.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 17.0,
+              "interval95": [
+                11.0,
+                23.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        },
+        "prototype_minus_baseline": {
+          "raw": {
+            "ap": {
+              "point": -0.0018845064738539918,
+              "interval95": [
+                -0.05949706023147135,
+                0.07122697007419579
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                2.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 3.0,
+              "interval95": [
+                -2.0,
+                6.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": 0.039286427520888755,
+              "interval95": [
+                0.01486986823030544,
+                0.10208098352444327
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                2.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 3.0,
+              "interval95": [
+                -1.0,
+                6.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": 0.038158805346286406,
+              "interval95": [
+                0.01077736521167964,
+                0.1018799479237518
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                -1.0,
+                2.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 3.0,
+              "interval95": [
+                -1.0,
+                6.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": -0.38830746738921873,
+              "interval95": [
+                -0.6188149405477862,
+                -0.20357968731939285
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": -2.0,
+              "interval95": [
+                -5.0,
+                1.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": -13.0,
+              "interval95": [
+                -19.0,
+                -7.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        }
+      },
+      "KIT": {
+        "measured_positives": 36,
+        "common_positives": 36,
+        "metrics": {
+          "prototype": {
+            "ap": {
+              "point": 0.05223577648373914,
+              "interval95": [
+                0.036166974710306624,
+                0.08436527760636114
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                1.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                3.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "raw": {
+            "ap": {
+              "point": 0.07721966400954197,
+              "interval95": [
+                0.04962334234043756,
+                0.13192662605487737
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                1.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 3.0,
+              "interval95": [
+                0.0,
+                6.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": 0.08689186968911708,
+              "interval95": [
+                0.04648198202355719,
+                0.18213008516034207
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 2.0,
+              "interval95": [
+                0.0,
+                4.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 3.0,
+              "interval95": [
+                0.0,
+                6.024999999999864
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": 0.08971206660657442,
+              "interval95": [
+                0.049616545943167965,
+                0.18856512492683605
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 2.0,
+              "interval95": [
+                0.0,
+                4.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 3.0,
+              "interval95": [
+                0.0,
+                6.024999999999864
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": 0.23061141400085075,
+              "interval95": [
+                0.13315110411995787,
+                0.36850383303890416
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                4.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 9.0,
+              "interval95": [
+                4.0,
+                15.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        },
+        "prototype_minus_baseline": {
+          "raw": {
+            "ap": {
+              "point": -0.024983887525802835,
+              "interval95": [
+                -0.06195559752411064,
+                -0.006607109316928497
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                -1.0,
+                1.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": -2.0,
+              "interval95": [
+                -5.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": -0.03465609320537794,
+              "interval95": [
+                -0.1107266390857476,
+                -0.005197380210392834
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": -2.0,
+              "interval95": [
+                -4.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": -2.0,
+              "interval95": [
+                -5.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": -0.037476290122835286,
+              "interval95": [
+                -0.11433416357617941,
+                -0.00921868967190768
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": -2.0,
+              "interval95": [
+                -4.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": -2.0,
+              "interval95": [
+                -5.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": -0.1783756375171116,
+              "interval95": [
+                -0.3027268106292062,
+                -0.0844701420181002
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits1": {
+              "point": -1.0,
+              "interval95": [
+                -4.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": -8.0,
+              "interval95": [
+                -14.0,
+                -3.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        }
+      },
+      "LCK": {
+        "measured_positives": 3,
+        "common_positives": 3,
+        "metrics": {
+          "prototype": {
+            "ap": {
+              "point": 0.0059004793723821,
+              "interval95": [
+                0.0018639345173573473,
+                0.016788631044286163
+              ],
+              "bootstrap_draws": 1901
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "raw": {
+            "ap": {
+              "point": 0.0043620579542320665,
+              "interval95": [
+                0.0016181229773462784,
+                0.01302423934310392
+              ],
+              "bootstrap_draws": 1901
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": 0.006678343470965707,
+              "interval95": [
+                0.0017123287671232876,
+                0.022060016220600165
+              ],
+              "bootstrap_draws": 1901
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": 0.007619257970554054,
+              "interval95": [
+                0.0018433195381677573,
+                0.027234398357767663
+              ],
+              "bootstrap_draws": 1901
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": 0.012135953687327448,
+              "interval95": [
+                0.002570694087403599,
+                0.06181678026387095
+              ],
+              "bootstrap_draws": 1901
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        },
+        "prototype_minus_baseline": {
+          "raw": {
+            "ap": {
+              "point": 0.0015384214181500336,
+              "interval95": [
+                -0.00456412403582274,
+                0.009103171098405147
+              ],
+              "bootstrap_draws": 1901
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": -0.0007778640985836071,
+              "interval95": [
+                -0.009179450086794338,
+                0.002413508432455958
+              ],
+              "bootstrap_draws": 1901
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": -0.0017187785981719536,
+              "interval95": [
+                -0.014924637337066598,
+                0.0023387024591030557
+              ],
+              "bootstrap_draws": 1901
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": -0.006235474314945348,
+              "interval95": [
+                -0.05389790696431539,
+                0.00566038220482621
+              ],
+              "bootstrap_draws": 1901
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        }
+      },
+      "MET": {
+        "measured_positives": 7,
+        "common_positives": 6,
+        "metrics": {
+          "prototype": {
+            "ap": {
+              "point": 0.019017892960209132,
+              "interval95": [
+                0.006549540407619784,
+                0.0432867850366771
+              ],
+              "bootstrap_draws": 1992
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "raw": {
+            "ap": {
+              "point": 0.029843736501615228,
+              "interval95": [
+                0.006562523868573429,
+                0.1312143287660441
+              ],
+              "bootstrap_draws": 1992
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                3.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": 0.013144704458709766,
+              "interval95": [
+                0.004738410963269362,
+                0.031109174316699014
+              ],
+              "bootstrap_draws": 1992
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": 0.012908066854652568,
+              "interval95": [
+                0.005040978504858553,
+                0.02964858258831182
+              ],
+              "bootstrap_draws": 1992
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": 0.10260921971045249,
+              "interval95": [
+                0.010119466922191046,
+                0.4832778860364224
+              ],
+              "bootstrap_draws": 1992
+            },
+            "hits1": {
+              "point": 1.0,
+              "interval95": [
+                0.0,
+                3.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 2.0,
+              "interval95": [
+                0.0,
+                5.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        },
+        "prototype_minus_baseline": {
+          "raw": {
+            "ap": {
+              "point": -0.010825843541406095,
+              "interval95": [
+                -0.09691886518163445,
+                0.007690103751774591
+              ],
+              "bootstrap_draws": 1992
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": -1.0,
+              "interval95": [
+                -3.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "mean_margin": {
+            "ap": {
+              "point": 0.005873188501499366,
+              "interval95": [
+                -0.00034982607923575047,
+                0.01605552130444006
+              ],
+              "bootstrap_draws": 1992
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "median_margin": {
+            "ap": {
+              "point": 0.006109826105556564,
+              "interval95": [
+                0.000188060647381125,
+                0.01708245800051375
+              ],
+              "bootstrap_draws": 1992
+            },
+            "hits1": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": 0.0,
+              "interval95": [
+                0.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          },
+          "ligand": {
+            "ap": {
+              "point": -0.08359132675024336,
+              "interval95": [
+                -0.4689657296420206,
+                0.009961961646362807
+              ],
+              "bootstrap_draws": 1992
+            },
+            "hits1": {
+              "point": -1.0,
+              "interval95": [
+                -3.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            },
+            "hits5": {
+              "point": -2.0,
+              "interval95": [
+                -5.0,
+                0.0
+              ],
+              "bootstrap_draws": 2000
+            }
+          }
+        }
+      }
+    },
+    "macro": {
+      "prototype": {
+        "ap": {
+          "point": 0.031727392687315156,
+          "interval95": [
+            0.025625982616370176,
+            0.0516345380990154
+          ],
+          "bootstrap_draws": 1206
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.6
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 1.0,
+          "interval95": [
+            0.2,
+            1.8
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "raw": {
+        "ap": {
+          "point": 0.039011301535436534,
+          "interval95": [
+            0.031143425507030514,
+            0.06597057970534698
+          ],
+          "bootstrap_draws": 1206
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            0.4
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 1.0,
+          "interval95": [
+            0.2,
+            2.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "mean_margin": {
+        "ap": {
+          "point": 0.02978164211643115,
+          "interval95": [
+            0.022545925784069318,
+            0.05210491424919461
+          ],
+          "bootstrap_draws": 1206
+        },
+        "hits1": {
+          "point": 0.4,
+          "interval95": [
+            0.0,
+            0.8
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.8,
+          "interval95": [
+            0.2,
+            1.6
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "median_margin": {
+        "ap": {
+          "point": 0.030828951540033116,
+          "interval95": [
+            0.023333663295746435,
+            0.054676648177283176
+          ],
+          "bootstrap_draws": 1206
+        },
+        "hits1": {
+          "point": 0.4,
+          "interval95": [
+            0.0,
+            1.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.8,
+          "interval95": [
+            0.2,
+            1.6
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "ligand": {
+        "ap": {
+          "point": 0.16823281676111818,
+          "interval95": [
+            0.1298823829815949,
+            0.2595515823353108
+          ],
+          "bootstrap_draws": 1206
+        },
+        "hits1": {
+          "point": 0.8,
+          "interval95": [
+            0.2,
+            2.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 5.6,
+          "interval95": [
+            4.0,
+            7.4
+          ],
+          "bootstrap_draws": 2000
+        }
+      }
+    },
+    "macro_prototype_minus_baseline": {
+      "raw": {
+        "ap": {
+          "point": -0.007283908848121377,
+          "interval95": [
+            -0.02784759708380934,
+            0.007188961352149683
+          ],
+          "bootstrap_draws": 1206
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            -0.2,
+            0.4049999999999727
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.0,
+          "interval95": [
+            -1.2000000000000002,
+            0.8
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "mean_margin": {
+        "ap": {
+          "point": 0.0019457505708840063,
+          "interval95": [
+            -0.013481623690506137,
+            0.0154679775124269
+          ],
+          "bootstrap_draws": 1206
+        },
+        "hits1": {
+          "point": -0.4,
+          "interval95": [
+            -0.8,
+            0.2
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.19999999999999996,
+          "interval95": [
+            -0.8,
+            0.9999999999999999
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "median_margin": {
+        "ap": {
+          "point": 0.0008984411472820406,
+          "interval95": [
+            -0.015902107728088432,
+            0.014764992369521281
+          ],
+          "bootstrap_draws": 1206
+        },
+        "hits1": {
+          "point": -0.4,
+          "interval95": [
+            -0.8,
+            0.2
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 0.19999999999999996,
+          "interval95": [
+            -0.8,
+            0.9999999999999999
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "ligand": {
+        "ap": {
+          "point": -0.136505424073803,
+          "interval95": [
+            -0.22366488422050054,
+            -0.0924967409658258
+          ],
+          "bootstrap_draws": 1206
+        },
+        "hits1": {
+          "point": -0.8,
+          "interval95": [
+            -1.8,
+            0.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": -4.6,
+          "interval95": [
+            -6.6,
+            -3.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      }
+    },
+    "sum_hits": {
+      "prototype": {
+        "ap": {
+          "point": null,
+          "interval95": null,
+          "bootstrap_draws": 0
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            3.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 5.0,
+          "interval95": [
+            1.0,
+            9.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "raw": {
+        "ap": {
+          "point": null,
+          "interval95": null,
+          "bootstrap_draws": 0
+        },
+        "hits1": {
+          "point": 0.0,
+          "interval95": [
+            0.0,
+            2.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 5.0,
+          "interval95": [
+            1.0,
+            10.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "mean_margin": {
+        "ap": {
+          "point": null,
+          "interval95": null,
+          "bootstrap_draws": 0
+        },
+        "hits1": {
+          "point": 2.0,
+          "interval95": [
+            0.0,
+            4.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 4.0,
+          "interval95": [
+            1.0,
+            8.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "median_margin": {
+        "ap": {
+          "point": null,
+          "interval95": null,
+          "bootstrap_draws": 0
+        },
+        "hits1": {
+          "point": 2.0,
+          "interval95": [
+            0.0,
+            5.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 4.0,
+          "interval95": [
+            1.0,
+            8.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      },
+      "ligand": {
+        "ap": {
+          "point": null,
+          "interval95": null,
+          "bootstrap_draws": 0
+        },
+        "hits1": {
+          "point": 4.0,
+          "interval95": [
+            1.0,
+            10.0
+          ],
+          "bootstrap_draws": 2000
+        },
+        "hits5": {
+          "point": 28.0,
+          "interval95": [
+            20.0,
+            37.0
+          ],
+          "bootstrap_draws": 2000
+        }
+      }
+    }
+  }
+}

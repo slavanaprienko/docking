@@ -35,6 +35,9 @@ Python helper filenames in these tables live under `benchmarks/`. Run `python be
 
 | Command | Purpose |
 | --- | --- |
+| `ligand_ensemble.py --train measured.tsv --library library.tsv --out ranked.tsv` | [Rank a complete query pool](workflows.md#rank-an-unlabeled-library-with-measured-controls) from measured labels. Optionally blend native docking ranks with `--rank-by ligand_native`. |
+| `pocket_screen.py measured.tsv held-out.tsv` | Evaluate a fingerprint classifier with and without the native energy on held-out scaffolds. |
+| `selectivity.py matrix.tsv --output ranks.csv` | Compare four unsupervised rankings of a complete compound-by-target energy table. |
 | `fingerprint_screen.py build/fit/scan` | Cache SMILES fingerprints, fit a model from labeled actives and inactives, and rank a library. |
 | `fingerprint_screen.py similarity/similarity-panel` | Rank by nearest known binder for one or more targets. |
 | `fingerprint_screen.py diverse` | Sample candidates with no labels or binders. |
@@ -52,6 +55,7 @@ The original [local development notes](../benchmarks/local-workflows.md) describ
 | --- | --- |
 | `pose_reference.py` | Compare predicted poses to complete deposited ligand copies in the receptor frame. |
 | `pose_checks.py` | Apply the recorded PoseBusters checks to a benchmark report. |
+| `pose_selector.py --receptor protein.cif --ligand query.cif --poses poses.cif` | [Rank up to nine poses](../benchmarks/results/transfer/README.md#reproduce-the-coefficient-fit) from the CASF thorough profile using a frozen model. Build `fixed-dock-pose-terms` first. |
 | `pose_diagnostics.py` | Diagnose ranking, geometry, and native energy contributions in a pose set. |
 | `run.py`, `astex.py`, and `posebusters_panel.py` | Run bundled known-pocket docking panels and compute pose recovery. |
 | `second_baseline.py` | Use separately installed smina or rDock under the comparison harness. |

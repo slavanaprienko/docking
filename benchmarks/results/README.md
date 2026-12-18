@@ -1,5 +1,7 @@
 # Fixed Dock research snapshot
 
+Start with the [0.6 pose and screening comparisons](transfer/README.md) for refitted interaction weights, ligand ensembles, official validation splits and matched controls. The [selectivity report](selectivity/README.md) covers alternate pose ranking, kinase selectivity and additional decoy panels. The [0.5 report](comparison/README.md) records comparisons with Vina, DOCK and published neural rescoring. The earlier experiments below use different protocols.
+
 The strongest prepared-pocket comparison favored Fixed Dock on 13 new ligand scaffolds. A broader predicted-pocket comparison favored Vina on physically valid top-nine recovery. Separately, a target-specific ligand model improved early recovery of measured actives across eight human targets.
 
 ## Pose accuracy

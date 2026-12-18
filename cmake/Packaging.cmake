@@ -3,6 +3,8 @@ install(FILES docs/native-package.md
         RENAME README.md)
 install(FILES benchmarks/structures/3PTB.cif benchmarks/components/BEN.cif
         DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/fixed-dock/examples")
+install(FILES benchmarks/weights/pb-pairwise.fdweights benchmarks/weights/casf-two-range.fdweights
+        DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/fixed-dock/weights")
 
 set(CPACK_GENERATOR TGZ)
 set(CPACK_PACKAGE_NAME fixed-dock)

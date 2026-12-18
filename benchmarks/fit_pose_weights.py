@@ -24,13 +24,7 @@ WEIGHT_FORMATS = {RECEPTOR_TERMS: "FDWEIGHTS1", RECEPTOR_TERMS + STRAIN_TERMS: "
                   ADDITIVE_TERMS: "FDWEIGHTS3", TERMS: "FDWEIGHTS4"}
 
 
-def fit(data, legacy_only=False):
-    """Require near-native decoys to score below distant ones within each complex."""
-    names = tuple(data["terms"])
-    if names not in WEIGHT_FORMATS:
-        raise ValueError("Unexpected interaction terms or order")
-    reference = {*RECEPTOR_TERMS[:7], *STRAIN_TERMS[:2]}
-    prior = np.array([1. if name in reference else 0. for name in names])
+def training_pairs(data, names, bad_threshold, *, require_zero_internal=False):
     training = []
     for case in data["cases"]:
         terms = np.asarray(case["features"], dtype=float)
@@ -40,11 +34,24 @@ def fit(data, legacy_only=False):
                 or not case["accession"] or not all(np.isfinite(x).all() for x in (terms, internal, rmsd))
                 or np.any(rmsd < 0)):
             raise ValueError(f"Invalid training features for {case['id']}")
-        good, bad = rmsd < 2.0, rmsd >= 2.5
+        if require_zero_internal and np.any(internal != 0):
+            raise ValueError(f"Prior refit requires zero fixed_internal offsets for {case['id']}")
+        good, bad = rmsd < 2.0, rmsd >= bad_threshold
         if good.any() and bad.any():
             delta = terms[good, None] - terms[None, bad]
             shift = internal[good, None] - internal[None, bad]
             training.append((case["accession"], delta.reshape(-1, len(names)), shift.ravel()))
+    return training
+
+
+def fit(data, legacy_only=False):
+    """Require near-native decoys to score below distant ones within each complex."""
+    names = tuple(data["terms"])
+    if names not in WEIGHT_FORMATS:
+        raise ValueError("Unexpected interaction terms or order")
+    reference = {*RECEPTOR_TERMS[:7], *STRAIN_TERMS[:2]}
+    prior = np.array([1. if name in reference else 0. for name in names])
+    training = training_pairs(data, names, 2.5)
     groups = Counter(accession for accession, _, _ in training)
     if len(groups) < 2:
         raise ValueError("Need ranked pose pairs from at least two receptor accessions")
@@ -80,18 +87,82 @@ def fit(data, legacy_only=False):
     }
 
 
+def validate_prior(prior):
+    values = np.asarray(prior, dtype=float)
+    if (values.shape != (len(TERMS),) or not np.isfinite(values).all()
+            or np.any(values < 0) or np.any(values > 20) or values[0] <= 0):
+        raise ValueError("Prior must have finite native coefficients from 0 to 20 and positive steric weight")
+    return values
+
+
+def read_prior(path):
+    """Read native FDWEIGHTS1–4 into the complete term order."""
+    tokens = path.read_text(encoding="utf-8").split()
+    formats = {fmt: names for names, fmt in WEIGHT_FORMATS.items()}
+    if not tokens or tokens[0] not in formats:
+        raise ValueError("Expected a prior coefficient file in FDWEIGHTS1–4 format")
+    names = formats[tokens[0]]
+    if len(tokens) != 1 + 2 * len(names) or set(tokens[1::2]) != set(names):
+        raise ValueError(f"Expected every {tokens[0]} coefficient exactly once")
+    weights = {name: float(value) for name, value in zip(tokens[1::2], tokens[2::2], strict=True)}
+    default_internal = dict.fromkeys(STRAIN_TERMS[:2], 1.0)
+    return validate_prior([weights.get(name, default_internal.get(name, 0.0)) for name in TERMS])
+
+
+def refit_prior(data, prior):
+    """Refit receptor terms around a native prior while holding saturation and strain fixed."""
+    if tuple(data["terms"]) != TERMS:
+        raise ValueError("Prior refit requires the complete FDWEIGHTS4 interaction term order")
+    prior = validate_prior(prior)
+    training = training_pairs(data, TERMS, 2.0, require_zero_internal=True)
+    if not training:
+        raise ValueError("Need at least one complex with both successful and unsuccessful poses")
+
+    design = np.vstack([delta for _, delta, _ in training])
+    importance = np.concatenate([np.full(len(delta), 1.0 / len(delta)) for _, delta, _ in training])
+
+    def objective(weights):
+        logits = design @ weights
+        penalty = weights - prior
+        loss = importance @ np.logaddexp(0, logits) + penalty @ penalty
+        gradient = design.T @ (importance * expit(logits)) + 2 * penalty
+        return loss, gradient
+
+    fitted_terms = RECEPTOR_TERMS + CONTACT_TERMS
+    bounds = [(0., 2.)] * len(fitted_terms) + [(value, value) for value in prior[len(fitted_terms):]]
+    bounds[0] = (0.6, 1.5)
+    bounds[4:6] = [(0.25, 2.)] * 2
+    result = minimize(objective, prior, method="L-BFGS-B", jac=True, bounds=bounds)
+    if not result.success:
+        raise RuntimeError(str(result.message))
+    return result.x, {
+        "weighted_complexes": len(training), "receptor_accessions": len({a for a, _, _ in training}),
+        "pairs": len(design), "prior_loss": float(objective(prior)[0]), "fitted_loss": float(result.fun),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--legacy-only", action="store_true", help="Fix the four new coefficients at zero for an ablation")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--legacy-only", action="store_true", help="Fix the four new coefficients at zero for an ablation")
+    mode.add_argument("--refit-prior", type=Path, help="Refit receptor terms around an existing native coefficient file")
     args = parser.parse_args()
-    data = json.loads(args.data.read_text())
-    weights, metrics = fit(data, args.legacy_only)
-    with args.output.open("x") as stream:
-        stream.write(WEIGHT_FORMATS[tuple(data["terms"])] + "\n")
-        for name, value in zip(data["terms"], weights, strict=True):
-            stream.write(f"{name} {value:.8f}\n")
+    try:
+        data = json.loads(args.data.read_text())
+        if args.refit_prior is None:
+            weights, metrics = fit(data, args.legacy_only)
+            precision = ".8f"
+        else:
+            weights, metrics = refit_prior(data, read_prior(args.refit_prior))
+            precision = ".9g"
+        with args.output.open("x") as stream:
+            stream.write(WEIGHT_FORMATS[tuple(data["terms"])] + "\n")
+            for name, value in zip(data["terms"], weights, strict=True):
+                stream.write(f"{name} {value:{precision}}\n")
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+        parser.exit(1, f"{parser.prog}: {error}\n")
     print(json.dumps({**metrics, "coefficients": dict(zip(data["terms"], map(float, weights), strict=True))}, indent=2))
 
 

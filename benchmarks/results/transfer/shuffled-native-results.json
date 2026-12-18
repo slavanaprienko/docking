@@ -1,0 +1,2202 @@
+{
+  "protocol_sha256": "ddf71aed83ecf6faae317b48b1fd3ecaef4d27e10104e941598cd014f466fdb9",
+  "model_sha256": "af12c42354a3baef216e0f77640f1adb6333fe5025f235825cff18d568be486b",
+  "panels": {
+    "ESR1_ant": {
+      "matched": 3914,
+      "actives": 80,
+      "within_fold": {
+        "4": {
+          "native": {
+            "ap": 0.06570270779360654,
+            "auroc": 0.6500914494741655,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.1707826625073757,
+            "auroc": 0.6603509373571101,
+            "top1_cutoff": 8,
+            "top1_hits": 3,
+            "ef1": 11.765625
+          },
+          "hybrid": {
+            "ap": 0.18882920032105607,
+            "auroc": 0.6856424325560128,
+            "top1_cutoff": 8,
+            "top1_hits": 3,
+            "ef1": 11.765625
+          },
+          "autodock_gpu": {
+            "ap": 0.06360631818467866,
+            "auroc": 0.6704961133973479,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.12853217234444186,
+            "auroc": 0.7508573388203017,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 3.921875
+          }
+        },
+        "3": {
+          "native": {
+            "ap": 0.034443337581429354,
+            "auroc": 0.5453569511540526,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.18083637793019325,
+            "auroc": 0.7088328263851613,
+            "top1_cutoff": 8,
+            "top1_hits": 4,
+            "ef1": 16.347826086956523
+          },
+          "hybrid": {
+            "ap": 0.20597870381371675,
+            "auroc": 0.7400250492037932,
+            "top1_cutoff": 8,
+            "top1_hits": 3,
+            "ef1": 12.26086956521739
+          },
+          "autodock_gpu": {
+            "ap": 0.0366141264501155,
+            "auroc": 0.5852865748195861,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.060866121166894376,
+            "auroc": 0.6583169320689449,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          }
+        },
+        "0": {
+          "native": {
+            "ap": 0.03751201436326667,
+            "auroc": 0.8113128491620112,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.014918545614091814,
+            "auroc": 0.5456703910614524,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "hybrid": {
+            "ap": 0.01891170553756499,
+            "auroc": 0.5842178770949721,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu": {
+            "ap": 0.06195316928878513,
+            "auroc": 0.8162709497206704,
+            "top1_cutoff": 10,
+            "top1_hits": 1,
+            "ef1": 11.2875
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.024834432518320612,
+            "auroc": 0.737709497206704,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          }
+        },
+        "1": {
+          "native": {
+            "ap": 0.040270755472892106,
+            "auroc": 0.7004032258064516,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.06878807431008317,
+            "auroc": 0.6498655913978495,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 9.425
+          },
+          "hybrid": {
+            "ap": 0.06994514434093387,
+            "auroc": 0.7311827956989247,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 9.425
+          },
+          "autodock_gpu": {
+            "ap": 0.042789586734482125,
+            "auroc": 0.7589381720430107,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.07511603200651314,
+            "auroc": 0.6056451612903225,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 9.425
+          }
+        },
+        "2": {
+          "native": {
+            "ap": 0.029409863819454207,
+            "auroc": 0.5895974672094075,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.12869626478295534,
+            "auroc": 0.7861148801447309,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 6.266666666666667
+          },
+          "hybrid": {
+            "ap": 0.16180871886733722,
+            "auroc": 0.7876074174581637,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 6.266666666666667
+          },
+          "autodock_gpu": {
+            "ap": 0.05007470270951163,
+            "auroc": 0.7573043871551335,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.07660674720517635,
+            "auroc": 0.8247851650836725,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 6.266666666666667
+          }
+        }
+      },
+      "within_fold_sum": {
+        "native": {
+          "top1_hits": 0,
+          "top1_slots": 42
+        },
+        "ligand": {
+          "top1_hits": 9,
+          "top1_slots": 42
+        },
+        "hybrid": {
+          "top1_hits": 8,
+          "top1_slots": 42
+        },
+        "autodock_gpu": {
+          "top1_hits": 1,
+          "top1_slots": 42
+        },
+        "autodock_gpu_gnina": {
+          "top1_hits": 3,
+          "top1_slots": 42
+        }
+      },
+      "scaffold_bootstrap": {
+        "groups": 1369,
+        "hybrid_minus_ligand": {
+          "pooled_ap": {
+            "point": 0.018238645160954872,
+            "interval95": [
+              0.006549808809461772,
+              0.03181200990910602
+            ],
+            "valid_draws": 2000
+          },
+          "pooled_top1_hits": {
+            "point": 2,
+            "interval95": [
+              -2.0,
+              4.0
+            ],
+            "valid_draws": 2000
+          },
+          "fold_sum_top1_hits": {
+            "point": -1,
+            "interval95": [
+              -2.0,
+              3.0
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "shuffled_native": [
+        {
+          "seed": 6208,
+          "pooled": {
+            "ap": 0.09637876387168726,
+            "auroc": 0.6766660146061555,
+            "top1_cutoff": 40,
+            "top1_hits": 8,
+            "ef1": 9.785
+          },
+          "within_fold": {
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.16328440875113065,
+                "auroc": 0.6630086877000457,
+                "top1_cutoff": 8,
+                "top1_hits": 3,
+                "ef1": 11.765625
+              }
+            },
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.18168879406819077,
+                "auroc": 0.7082960577324506,
+                "top1_cutoff": 8,
+                "top1_hits": 4,
+                "ef1": 16.347826086956523
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.015339013037010615,
+                "auroc": 0.5483240223463687,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.06890260180966468,
+                "auroc": 0.6510752688172043,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 9.425
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.12344417282384215,
+                "auroc": 0.7777476255088196,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 6.266666666666667
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 9,
+            "top1_slots": 42
+          }
+        },
+        {
+          "seed": 6209,
+          "pooled": {
+            "ap": 0.0968995846834155,
+            "auroc": 0.6787819509650495,
+            "top1_cutoff": 40,
+            "top1_hits": 10,
+            "ef1": 12.23125
+          },
+          "within_fold": {
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.16119221842782563,
+                "auroc": 0.6557498856881574,
+                "top1_cutoff": 8,
+                "top1_hits": 3,
+                "ef1": 11.765625
+              }
+            },
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.17907502964798364,
+                "auroc": 0.7235045028925866,
+                "top1_cutoff": 8,
+                "top1_hits": 3,
+                "ef1": 12.26086956521739
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.015038062769691166,
+                "auroc": 0.5491620111731843,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.06992107223335271,
+                "auroc": 0.6524193548387096,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 9.425
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.13236021791881653,
+                "auroc": 0.7839891451831751,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 6.266666666666667
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 8,
+            "top1_slots": 42
+          }
+        },
+        {
+          "seed": 6210,
+          "pooled": {
+            "ap": 0.09941929392204032,
+            "auroc": 0.6776864893062075,
+            "top1_cutoff": 40,
+            "top1_hits": 8,
+            "ef1": 9.785
+          },
+          "within_fold": {
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.17107154760592472,
+                "auroc": 0.66026520347508,
+                "top1_cutoff": 8,
+                "top1_hits": 3,
+                "ef1": 11.765625
+              }
+            },
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.17921600944936342,
+                "auroc": 0.7115166696487149,
+                "top1_cutoff": 8,
+                "top1_hits": 4,
+                "ef1": 16.347826086956523
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.014863869323557186,
+                "auroc": 0.5463687150837988,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.07137920984255262,
+                "auroc": 0.6583333333333332,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 9.425
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.13223994600679845,
+                "auroc": 0.7819086386250566,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 6.266666666666667
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 9,
+            "top1_slots": 42
+          }
+        },
+        {
+          "seed": 6211,
+          "pooled": {
+            "ap": 0.09990986728537829,
+            "auroc": 0.678671100678143,
+            "top1_cutoff": 40,
+            "top1_hits": 8,
+            "ef1": 9.785
+          },
+          "within_fold": {
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.17041264221992586,
+                "auroc": 0.6612368541380887,
+                "top1_cutoff": 8,
+                "top1_hits": 3,
+                "ef1": 11.765625
+              }
+            },
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.18205161366734215,
+                "auroc": 0.7078189300411523,
+                "top1_cutoff": 8,
+                "top1_hits": 4,
+                "ef1": 16.347826086956523
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.015111785188761728,
+                "auroc": 0.546927374301676,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.06838074232603264,
+                "auroc": 0.6512096774193548,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 9.425
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.12868386235594045,
+                "auroc": 0.7860696517412936,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 6.266666666666667
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 9,
+            "top1_slots": 42
+          }
+        },
+        {
+          "seed": 6212,
+          "pooled": {
+            "ap": 0.09777492923301481,
+            "auroc": 0.6759715701617109,
+            "top1_cutoff": 40,
+            "top1_hits": 9,
+            "ef1": 11.008125
+          },
+          "within_fold": {
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.17643724170660777,
+                "auroc": 0.657978966620942,
+                "top1_cutoff": 8,
+                "top1_hits": 3,
+                "ef1": 11.765625
+              }
+            },
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.17603389214306353,
+                "auroc": 0.706566469851494,
+                "top1_cutoff": 8,
+                "top1_hits": 3,
+                "ef1": 12.26086956521739
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.014958121454740672,
+                "auroc": 0.5448324022346369,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.06834639423661529,
+                "auroc": 0.6474462365591398,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 9.425
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.12557168193035426,
+                "auroc": 0.7838986883763003,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 6.266666666666667
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 8,
+            "top1_slots": 42
+          }
+        }
+      ]
+    },
+    "ESR1_ago": {
+      "matched": 4372,
+      "actives": 7,
+      "within_fold": {
+        "3": {
+          "native": {
+            "ap": null,
+            "auroc": null,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": null
+          },
+          "ligand": {
+            "ap": null,
+            "auroc": null,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": null
+          },
+          "hybrid": {
+            "ap": null,
+            "auroc": null,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": null
+          },
+          "autodock_gpu": {
+            "ap": null,
+            "auroc": null,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": null
+          },
+          "autodock_gpu_gnina": {
+            "ap": null,
+            "auroc": null,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": null
+          }
+        },
+        "2": {
+          "native": {
+            "ap": 0.008061832430111745,
+            "auroc": 0.7132701421800949,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.00284901681982176,
+            "auroc": 0.203001579778831,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "hybrid": {
+            "ap": 0.0028859690844325785,
+            "auroc": 0.21445497630331756,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu": {
+            "ap": 0.00518269618686003,
+            "auroc": 0.5655608214849921,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.005466652509105885,
+            "auroc": 0.5857030015797788,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": 0.0
+          }
+        },
+        "0": {
+          "native": {
+            "ap": 0.001081081081081081,
+            "auroc": 0.04742268041237119,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.06666666666666667,
+            "auroc": 0.9855670103092784,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "hybrid": {
+            "ap": 0.06666666666666667,
+            "auroc": 0.9855670103092784,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu": {
+            "ap": 0.0021691973969631237,
+            "auroc": 0.5283505154639175,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.002066115702479339,
+            "auroc": 0.5020618556701031,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          }
+        },
+        "1": {
+          "native": {
+            "ap": null,
+            "auroc": null,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": null
+          },
+          "ligand": {
+            "ap": null,
+            "auroc": null,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": null
+          },
+          "hybrid": {
+            "ap": null,
+            "auroc": null,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": null
+          },
+          "autodock_gpu": {
+            "ap": null,
+            "auroc": null,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": null
+          },
+          "autodock_gpu_gnina": {
+            "ap": null,
+            "auroc": null,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": null
+          }
+        },
+        "4": {
+          "native": {
+            "ap": 0.0037423670211077366,
+            "auroc": 0.37612877895563407,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.0032749193722503536,
+            "auroc": 0.3121319199057715,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "hybrid": {
+            "ap": 0.003048101094313949,
+            "auroc": 0.2626619552414605,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu": {
+            "ap": 0.0034280885408990596,
+            "auroc": 0.2553985080486847,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.07470591402191176,
+            "auroc": 0.8924224577934824,
+            "top1_cutoff": 9,
+            "top1_hits": 1,
+            "ef1": 31.555555555555557
+          }
+        }
+      },
+      "within_fold_sum": {
+        "native": {
+          "top1_hits": 0,
+          "top1_slots": 46
+        },
+        "ligand": {
+          "top1_hits": 0,
+          "top1_slots": 46
+        },
+        "hybrid": {
+          "top1_hits": 0,
+          "top1_slots": 46
+        },
+        "autodock_gpu": {
+          "top1_hits": 0,
+          "top1_slots": 46
+        },
+        "autodock_gpu_gnina": {
+          "top1_hits": 1,
+          "top1_slots": 46
+        }
+      },
+      "scaffold_bootstrap": {
+        "groups": 1559,
+        "hybrid_minus_ligand": {
+          "pooled_ap": {
+            "point": -0.00015371727157398579,
+            "interval95": [
+              -0.0012554545014809369,
+              0.0007516841345936146
+            ],
+            "valid_draws": 2000
+          },
+          "pooled_top1_hits": {
+            "point": 0,
+            "interval95": [
+              -1.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          },
+          "fold_sum_top1_hits": {
+            "point": 0,
+            "interval95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "shuffled_native": [
+        {
+          "seed": 6208,
+          "pooled": {
+            "ap": 0.004834271963903547,
+            "auroc": 0.24516445753559155,
+            "top1_cutoff": 44,
+            "top1_hits": 1,
+            "ef1": 14.194805194805195
+          },
+          "within_fold": {
+            "3": {
+              "shuffled_hybrid": {
+                "ap": null,
+                "auroc": null,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": null
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.0025578176901457673,
+                "auroc": 0.08767772511848344,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.047619047619047616,
+                "auroc": 0.979381443298969,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": null,
+                "auroc": null,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": null
+              }
+            },
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.0032276400586798175,
+                "auroc": 0.30231645072634467,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 0,
+            "top1_slots": 46
+          }
+        },
+        {
+          "seed": 6209,
+          "pooled": {
+            "ap": 0.005970543900423612,
+            "auroc": 0.2994272623138603,
+            "top1_cutoff": 44,
+            "top1_hits": 1,
+            "ef1": 14.194805194805195
+          },
+          "within_fold": {
+            "3": {
+              "shuffled_hybrid": {
+                "ap": null,
+                "auroc": null,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": null
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.002903679121840498,
+                "auroc": 0.21840442338072666,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.06666666666666667,
+                "auroc": 0.9855670103092784,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": null,
+                "auroc": null,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": null
+              }
+            },
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.0032792002968098886,
+                "auroc": 0.3129171574401256,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 0,
+            "top1_slots": 46
+          }
+        },
+        {
+          "seed": 6210,
+          "pooled": {
+            "ap": 0.006736201382812124,
+            "auroc": 0.28420880379643265,
+            "top1_cutoff": 44,
+            "top1_hits": 1,
+            "ef1": 14.194805194805195
+          },
+          "within_fold": {
+            "3": {
+              "shuffled_hybrid": {
+                "ap": null,
+                "auroc": null,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": null
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.002889784241788959,
+                "auroc": 0.2144549763033175,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.07142857142857142,
+                "auroc": 0.98659793814433,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": null,
+                "auroc": null,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": null
+              }
+            },
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.003118713408717198,
+                "auroc": 0.28032979976442873,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 0,
+            "top1_slots": 46
+          }
+        },
+        {
+          "seed": 6211,
+          "pooled": {
+            "ap": 0.006707979597434525,
+            "auroc": 0.25979381443298966,
+            "top1_cutoff": 44,
+            "top1_hits": 1,
+            "ef1": 14.194805194805195
+          },
+          "within_fold": {
+            "3": {
+              "shuffled_hybrid": {
+                "ap": null,
+                "auroc": null,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": null
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.002795594242124564,
+                "auroc": 0.18601895734597154,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.07692307692307693,
+                "auroc": 0.9876288659793815,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": null,
+                "auroc": null,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": null
+              }
+            },
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.0031033402580710485,
+                "auroc": 0.2701217118178249,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 0,
+            "top1_slots": 46
+          }
+        },
+        {
+          "seed": 6212,
+          "pooled": {
+            "ap": 0.0063247771762327785,
+            "auroc": 0.29180166912125677,
+            "top1_cutoff": 44,
+            "top1_hits": 1,
+            "ef1": 14.194805194805195
+          },
+          "within_fold": {
+            "3": {
+              "shuffled_hybrid": {
+                "ap": null,
+                "auroc": null,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": null
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.002864261844341752,
+                "auroc": 0.20616113744075829,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.07142857142857142,
+                "auroc": 0.98659793814433,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": null,
+                "auroc": null,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": null
+              }
+            },
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.003283930316057801,
+                "auroc": 0.3140950137416568,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 0,
+            "top1_slots": 46
+          }
+        }
+      ]
+    },
+    "PPARG": {
+      "matched": 4102,
+      "actives": 22,
+      "within_fold": {
+        "4": {
+          "native": {
+            "ap": 0.015864026300919504,
+            "auroc": 0.8379864636209813,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.3634674922600619,
+            "auroc": 0.9475465313028764,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 32.958333333333336
+          },
+          "hybrid": {
+            "ap": 0.37555555555555553,
+            "auroc": 0.9682741116751269,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 32.958333333333336
+          },
+          "autodock_gpu": {
+            "ap": 0.013489396358333407,
+            "auroc": 0.7895516074450085,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.02187044117114358,
+            "auroc": 0.8443316412859561,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          }
+        },
+        "0": {
+          "native": {
+            "ap": 0.009165062121101674,
+            "auroc": 0.7542918454935621,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.004839587530370396,
+            "auroc": 0.4556509298998569,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "hybrid": {
+            "ap": 0.005469464598240095,
+            "auroc": 0.5057224606580829,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu": {
+            "ap": 0.005482874910389581,
+            "auroc": 0.5967453505007153,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.019116161616161618,
+            "auroc": 0.7721745350500715,
+            "top1_cutoff": 10,
+            "top1_hits": 0,
+            "ef1": 0.0
+          }
+        },
+        "1": {
+          "native": {
+            "ap": 0.016953073364177132,
+            "auroc": 0.6991150442477876,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.004137845849802372,
+            "auroc": 0.5467762326169405,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "hybrid": {
+            "ap": 0.006231831395348837,
+            "auroc": 0.6491782553729457,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu": {
+            "ap": 0.009446693657219974,
+            "auroc": 0.6024020227560051,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.018814518814518816,
+            "auroc": 0.8084702907711757,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          }
+        },
+        "3": {
+          "native": {
+            "ap": 0.02715669316420556,
+            "auroc": 0.6683651804670914,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.18546482460103875,
+            "auroc": 0.7076433121019108,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 16.479166666666668
+          },
+          "hybrid": {
+            "ap": 0.18692272165368282,
+            "auroc": 0.7677282377919321,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 16.479166666666668
+          },
+          "autodock_gpu": {
+            "ap": 0.035416175870174184,
+            "auroc": 0.6787685774946921,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 16.479166666666668
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.09534741618125098,
+            "auroc": 0.6666666666666667,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 16.479166666666668
+          }
+        },
+        "2": {
+          "native": {
+            "ap": 0.06189759807077112,
+            "auroc": 0.8419961734693877,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.0742321656709684,
+            "auroc": 0.7855548469387755,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 12.375
+          },
+          "hybrid": {
+            "ap": 0.11399062153779134,
+            "auroc": 0.810905612244898,
+            "top1_cutoff": 8,
+            "top1_hits": 1,
+            "ef1": 12.375
+          },
+          "autodock_gpu": {
+            "ap": 0.03448588955258607,
+            "auroc": 0.8285235969387754,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.06628871870934244,
+            "auroc": 0.924904336734694,
+            "top1_cutoff": 8,
+            "top1_hits": 0,
+            "ef1": 0.0
+          }
+        }
+      },
+      "within_fold_sum": {
+        "native": {
+          "top1_hits": 0,
+          "top1_slots": 42
+        },
+        "ligand": {
+          "top1_hits": 3,
+          "top1_slots": 42
+        },
+        "hybrid": {
+          "top1_hits": 3,
+          "top1_slots": 42
+        },
+        "autodock_gpu": {
+          "top1_hits": 1,
+          "top1_slots": 42
+        },
+        "autodock_gpu_gnina": {
+          "top1_hits": 1,
+          "top1_slots": 42
+        }
+      },
+      "scaffold_bootstrap": {
+        "groups": 1412,
+        "hybrid_minus_ligand": {
+          "pooled_ap": {
+            "point": 0.00745831205132862,
+            "interval95": [
+              0.0021510096843136506,
+              0.02083812827668403
+            ],
+            "valid_draws": 2000
+          },
+          "pooled_top1_hits": {
+            "point": 1,
+            "interval95": [
+              0.0,
+              3.0
+            ],
+            "valid_draws": 2000
+          },
+          "fold_sum_top1_hits": {
+            "point": 0,
+            "interval95": [
+              0.0,
+              2.0
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "shuffled_native": [
+        {
+          "seed": 6208,
+          "pooled": {
+            "ap": 0.03749469461897002,
+            "auroc": 0.6913658645276293,
+            "top1_cutoff": 42,
+            "top1_hits": 2,
+            "ef1": 8.878787878787879
+          },
+          "within_fold": {
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.36290726817042607,
+                "auroc": 0.9471235194585448,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 32.958333333333336
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.0045022089470987655,
+                "auroc": 0.4427753934191702,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.003947253958127936,
+                "auroc": 0.5309734513274336,
+                "top1_cutoff": 8,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.18860898516236987,
+                "auroc": 0.7067940552016985,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 16.479166666666668
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.08830893237500909,
+                "auroc": 0.780452806122449,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 12.375
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 3,
+            "top1_slots": 42
+          }
+        },
+        {
+          "seed": 6209,
+          "pooled": {
+            "ap": 0.027687332516594883,
+            "auroc": 0.6899844028520499,
+            "top1_cutoff": 42,
+            "top1_hits": 2,
+            "ef1": 8.878787878787879
+          },
+          "within_fold": {
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.3612858141160028,
+                "auroc": 0.9420473773265652,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 32.958333333333336
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.004746882571798946,
+                "auroc": 0.44778254649499283,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.004070444836136587,
+                "auroc": 0.5391908975979772,
+                "top1_cutoff": 8,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.1858546448811824,
+                "auroc": 0.7101910828025477,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 16.479166666666668
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.07744603455518757,
+                "auroc": 0.778061224489796,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 12.375
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 3,
+            "top1_slots": 42
+          }
+        },
+        {
+          "seed": 6210,
+          "pooled": {
+            "ap": 0.025264078376804534,
+            "auroc": 0.6947303921568627,
+            "top1_cutoff": 42,
+            "top1_hits": 2,
+            "ef1": 8.878787878787879
+          },
+          "within_fold": {
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.35486338797814204,
+                "auroc": 0.929357021996616,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 32.958333333333336
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.00510212851764068,
+                "auroc": 0.46423462088698136,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.003923302015446503,
+                "auroc": 0.5189633375474083,
+                "top1_cutoff": 8,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.1855698398811641,
+                "auroc": 0.7099787685774948,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 16.479166666666668
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.07850903184306147,
+                "auroc": 0.7857142857142857,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 12.375
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 3,
+            "top1_slots": 42
+          }
+        },
+        {
+          "seed": 6211,
+          "pooled": {
+            "ap": 0.031616723272686914,
+            "auroc": 0.6951203208556149,
+            "top1_cutoff": 42,
+            "top1_hits": 2,
+            "ef1": 8.878787878787879
+          },
+          "within_fold": {
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.36279761904761904,
+                "auroc": 0.9467005076142132,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 32.958333333333336
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.00466653015397223,
+                "auroc": 0.4527896995708154,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.00414939472510776,
+                "auroc": 0.5575221238938053,
+                "top1_cutoff": 8,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.1857025712356174,
+                "auroc": 0.7065817409766455,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 16.479166666666668
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.07019392364412054,
+                "auroc": 0.7836415816326531,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 12.375
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 3,
+            "top1_slots": 42
+          }
+        },
+        {
+          "seed": 6212,
+          "pooled": {
+            "ap": 0.029041720980664158,
+            "auroc": 0.6914438502673796,
+            "top1_cutoff": 42,
+            "top1_hits": 2,
+            "ef1": 8.878787878787879
+          },
+          "within_fold": {
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.3631452581032413,
+                "auroc": 0.9462774957698815,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 32.958333333333336
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.004784381511151952,
+                "auroc": 0.4574391988555078,
+                "top1_cutoff": 10,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.0038894623568860014,
+                "auroc": 0.5151706700379267,
+                "top1_cutoff": 8,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.1851266059436742,
+                "auroc": 0.7050955414012738,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 16.479166666666668
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.07556028479809183,
+                "auroc": 0.7850765306122449,
+                "top1_cutoff": 8,
+                "top1_hits": 1,
+                "ef1": 12.375
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 3,
+            "top1_slots": 42
+          }
+        }
+      ]
+    },
+    "TP53": {
+      "matched": 3418,
+      "actives": 64,
+      "within_fold": {
+        "3": {
+          "native": {
+            "ap": 0.04027619478272397,
+            "auroc": 0.5254409456090128,
+            "top1_cutoff": 7,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.11246607985371199,
+            "auroc": 0.7464678178963894,
+            "top1_cutoff": 7,
+            "top1_hits": 1,
+            "ef1": 5.495798319327731
+          },
+          "hybrid": {
+            "ap": 0.13047478968479248,
+            "auroc": 0.7378335949764522,
+            "top1_cutoff": 7,
+            "top1_hits": 2,
+            "ef1": 10.991596638655462
+          },
+          "autodock_gpu": {
+            "ap": 0.07739220590685289,
+            "auroc": 0.3474004986610028,
+            "top1_cutoff": 7,
+            "top1_hits": 1,
+            "ef1": 5.495798319327731
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.04896048305872071,
+            "auroc": 0.3773201588327639,
+            "top1_cutoff": 7,
+            "top1_hits": 1,
+            "ef1": 5.495798319327731
+          }
+        },
+        "0": {
+          "native": {
+            "ap": 0.0516569969651997,
+            "auroc": 0.6161725067385444,
+            "top1_cutoff": 9,
+            "top1_hits": 1,
+            "ef1": 12.73015873015873
+          },
+          "ligand": {
+            "ap": 0.01959434099822288,
+            "auroc": 0.6238993710691824,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "hybrid": {
+            "ap": 0.04525680485534386,
+            "auroc": 0.6582210242587601,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu": {
+            "ap": 0.030243475493072408,
+            "auroc": 0.7406109613656784,
+            "top1_cutoff": 9,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.052738565748420736,
+            "auroc": 0.6876909254267745,
+            "top1_cutoff": 9,
+            "top1_hits": 1,
+            "ef1": 12.73015873015873
+          }
+        },
+        "2": {
+          "native": {
+            "ap": 0.03267102563052994,
+            "auroc": 0.6637276785714286,
+            "top1_cutoff": 7,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "ligand": {
+            "ap": 0.2117180745354526,
+            "auroc": 0.7420758928571428,
+            "top1_cutoff": 7,
+            "top1_hits": 1,
+            "ef1": 6.673469387755102
+          },
+          "hybrid": {
+            "ap": 0.2421272366747555,
+            "auroc": 0.7522321428571429,
+            "top1_cutoff": 7,
+            "top1_hits": 3,
+            "ef1": 20.020408163265305
+          },
+          "autodock_gpu": {
+            "ap": 0.030047414876210918,
+            "auroc": 0.6151227678571428,
+            "top1_cutoff": 7,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.03218698726227372,
+            "auroc": 0.6078125,
+            "top1_cutoff": 7,
+            "top1_hits": 0,
+            "ef1": 0.0
+          }
+        },
+        "1": {
+          "native": {
+            "ap": 0.04414609184149387,
+            "auroc": 0.5402157164869029,
+            "top1_cutoff": 7,
+            "top1_hits": 1,
+            "ef1": 18.685714285714287
+          },
+          "ligand": {
+            "ap": 0.01309374433208946,
+            "auroc": 0.609553158705701,
+            "top1_cutoff": 7,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "hybrid": {
+            "ap": 0.01271329996628777,
+            "auroc": 0.6212634822804315,
+            "top1_cutoff": 7,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu": {
+            "ap": 0.018518211822355024,
+            "auroc": 0.5701078582434514,
+            "top1_cutoff": 7,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.010205409549633967,
+            "auroc": 0.47519260400616337,
+            "top1_cutoff": 7,
+            "top1_hits": 0,
+            "ef1": 0.0
+          }
+        },
+        "4": {
+          "native": {
+            "ap": 0.05619372619099676,
+            "auroc": 0.5189197321898744,
+            "top1_cutoff": 7,
+            "top1_hits": 1,
+            "ef1": 4.448979591836735
+          },
+          "ligand": {
+            "ap": 0.23381356286987767,
+            "auroc": 0.7503949447077408,
+            "top1_cutoff": 7,
+            "top1_hits": 4,
+            "ef1": 17.79591836734694
+          },
+          "hybrid": {
+            "ap": 0.18639376489796444,
+            "auroc": 0.7326412397502445,
+            "top1_cutoff": 7,
+            "top1_hits": 3,
+            "ef1": 13.346938775510203
+          },
+          "autodock_gpu": {
+            "ap": 0.02345908687767858,
+            "auroc": 0.34104415857970355,
+            "top1_cutoff": 7,
+            "top1_hits": 0,
+            "ef1": 0.0
+          },
+          "autodock_gpu_gnina": {
+            "ap": 0.025246973401134406,
+            "auroc": 0.3896035507409915,
+            "top1_cutoff": 7,
+            "top1_hits": 0,
+            "ef1": 0.0
+          }
+        }
+      },
+      "within_fold_sum": {
+        "native": {
+          "top1_hits": 3,
+          "top1_slots": 37
+        },
+        "ligand": {
+          "top1_hits": 6,
+          "top1_slots": 37
+        },
+        "hybrid": {
+          "top1_hits": 8,
+          "top1_slots": 37
+        },
+        "autodock_gpu": {
+          "top1_hits": 1,
+          "top1_slots": 37
+        },
+        "autodock_gpu_gnina": {
+          "top1_hits": 2,
+          "top1_slots": 37
+        }
+      },
+      "scaffold_bootstrap": {
+        "groups": 1186,
+        "hybrid_minus_ligand": {
+          "pooled_ap": {
+            "point": 0.007216967728347484,
+            "interval95": [
+              -0.013423001956320537,
+              0.0271502489442572
+            ],
+            "valid_draws": 2000
+          },
+          "pooled_top1_hits": {
+            "point": 1,
+            "interval95": [
+              -3.0,
+              5.0
+            ],
+            "valid_draws": 2000
+          },
+          "fold_sum_top1_hits": {
+            "point": 2,
+            "interval95": [
+              -2.0,
+              4.0
+            ],
+            "valid_draws": 2000
+          }
+        }
+      },
+      "shuffled_native": [
+        {
+          "seed": 6208,
+          "pooled": {
+            "ap": 0.11004812357157755,
+            "auroc": 0.7204690295169947,
+            "top1_cutoff": 35,
+            "top1_hits": 8,
+            "ef1": 12.207142857142857
+          },
+          "within_fold": {
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.10961073730263883,
+                "auroc": 0.745867577800351,
+                "top1_cutoff": 7,
+                "top1_hits": 1,
+                "ef1": 5.495798319327731
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.019226922246257133,
+                "auroc": 0.6141958670260557,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.21030948768209393,
+                "auroc": 0.7412946428571427,
+                "top1_cutoff": 7,
+                "top1_hits": 1,
+                "ef1": 6.673469387755102
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.01328091698195533,
+                "auroc": 0.6110939907550077,
+                "top1_cutoff": 7,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.25314564816003426,
+                "auroc": 0.756488377341458,
+                "top1_cutoff": 7,
+                "top1_hits": 4,
+                "ef1": 17.79591836734694
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 6,
+            "top1_slots": 37
+          }
+        },
+        {
+          "seed": 6209,
+          "pooled": {
+            "ap": 0.10828970916329292,
+            "auroc": 0.7200497540250447,
+            "top1_cutoff": 35,
+            "top1_hits": 9,
+            "ef1": 13.733035714285714
+          },
+          "within_fold": {
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.11400497715366548,
+                "auroc": 0.7487302613353033,
+                "top1_cutoff": 7,
+                "top1_hits": 1,
+                "ef1": 5.495798319327731
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.018892651904292387,
+                "auroc": 0.6262353998203054,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.18436377226173653,
+                "auroc": 0.7310267857142858,
+                "top1_cutoff": 7,
+                "top1_hits": 2,
+                "ef1": 13.346938775510203
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.013077822032909458,
+                "auroc": 0.6092449922958397,
+                "top1_cutoff": 7,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.23666923730345482,
+                "auroc": 0.7503949447077409,
+                "top1_cutoff": 7,
+                "top1_hits": 3,
+                "ef1": 13.346938775510203
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 6,
+            "top1_slots": 37
+          }
+        },
+        {
+          "seed": 6210,
+          "pooled": {
+            "ap": 0.1049889137309976,
+            "auroc": 0.722034324686941,
+            "top1_cutoff": 35,
+            "top1_hits": 9,
+            "ef1": 13.733035714285714
+          },
+          "within_fold": {
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.10950554184391387,
+                "auroc": 0.7416197248130021,
+                "top1_cutoff": 7,
+                "top1_hits": 1,
+                "ef1": 5.495798319327731
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.01853868189113414,
+                "auroc": 0.6249775381850854,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.2113824370582834,
+                "auroc": 0.7425223214285714,
+                "top1_cutoff": 7,
+                "top1_hits": 1,
+                "ef1": 6.673469387755102
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.013278839623256876,
+                "auroc": 0.6224961479198767,
+                "top1_cutoff": 7,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.23039508731882347,
+                "auroc": 0.750094034454224,
+                "top1_cutoff": 7,
+                "top1_hits": 3,
+                "ef1": 13.346938775510203
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 5,
+            "top1_slots": 37
+          }
+        },
+        {
+          "seed": 6211,
+          "pooled": {
+            "ap": 0.10131134066071011,
+            "auroc": 0.7183819692903994,
+            "top1_cutoff": 35,
+            "top1_hits": 7,
+            "ef1": 10.68125
+          },
+          "within_fold": {
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.10794220348063524,
+                "auroc": 0.7374642164558131,
+                "top1_cutoff": 7,
+                "top1_hits": 1,
+                "ef1": 5.495798319327731
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.020098830004186607,
+                "auroc": 0.6265947888589398,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.2117328336568418,
+                "auroc": 0.7424107142857141,
+                "top1_cutoff": 7,
+                "top1_hits": 1,
+                "ef1": 6.673469387755102
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.013454940971838986,
+                "auroc": 0.6089368258859785,
+                "top1_cutoff": 7,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.2147794723215951,
+                "auroc": 0.7496426690739487,
+                "top1_cutoff": 7,
+                "top1_hits": 3,
+                "ef1": 13.346938775510203
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 5,
+            "top1_slots": 37
+          }
+        },
+        {
+          "seed": 6212,
+          "pooled": {
+            "ap": 0.10684112510259344,
+            "auroc": 0.7221740831842575,
+            "top1_cutoff": 35,
+            "top1_hits": 9,
+            "ef1": 13.733035714285714
+          },
+          "within_fold": {
+            "3": {
+              "shuffled_hybrid": {
+                "ap": 0.1123498778556256,
+                "auroc": 0.7455905439098716,
+                "top1_cutoff": 7,
+                "top1_hits": 1,
+                "ef1": 5.495798319327731
+              }
+            },
+            "0": {
+              "shuffled_hybrid": {
+                "ap": 0.019576189751361793,
+                "auroc": 0.6240790655884996,
+                "top1_cutoff": 9,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "2": {
+              "shuffled_hybrid": {
+                "ap": 0.15642678449094732,
+                "auroc": 0.7482142857142857,
+                "top1_cutoff": 7,
+                "top1_hits": 2,
+                "ef1": 13.346938775510203
+              }
+            },
+            "1": {
+              "shuffled_hybrid": {
+                "ap": 0.013205589942839501,
+                "auroc": 0.6064714946070878,
+                "top1_cutoff": 7,
+                "top1_hits": 0,
+                "ef1": 0.0
+              }
+            },
+            "4": {
+              "shuffled_hybrid": {
+                "ap": 0.25891287419919234,
+                "auroc": 0.7584442939893177,
+                "top1_cutoff": 7,
+                "top1_hits": 4,
+                "ef1": 17.79591836734694
+              }
+            }
+          },
+          "within_fold_sum": {
+            "top1_hits": 7,
+            "top1_slots": 37
+          }
+        }
+      ]
+    }
+  }
+}

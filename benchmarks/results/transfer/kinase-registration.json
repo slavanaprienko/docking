@@ -1,0 +1,41 @@
+{
+  "source_sha256": {
+    "masked_roster": "33ac8eab17bc894237e20f3469abf671eaf8066f3487a084125e9fa039b93a0d",
+    "roster": "49ff6c9a1422f3af9459adf99f6ef47936df7ab254d5cc878d5de62c40e3a96c",
+    "frozen_scores": "6518f340aae1132ebded3b4fe3e2475c6842f27f77b2a0cfdca5b1ba3c0f0eb8",
+    "native_states": "8e9808374de2c9b6281af22a52fa5a2d352c5ece9cfa00b82351a8475c1873e2",
+    "assays": "36f95504441fce3a3b56fc313d945e90abfb91036ec5dba852aed475c308383f",
+    "davis_model": "2439f8545d8fa46034808d38d69c44b0446881196f1fdd2e6f3f898bbcfc8bd0"
+  },
+  "protocol_sha256": "b1d21259ee0f0e8936c84b735b75af24432681550b047d6ec5274d47507e6c7c",
+  "module_sha256": "fa93babc26a0fccefaa37db73ff6c6ac557cde8069694897cc23000ed6327770",
+  "extractor_sha256": "c4928f94318f2c83966458eb58113fb28ddd5edbff697933834864fa70ac912c",
+  "features_sha256": "e49c85b9ae531f1f59eaa54f6d1aad3fc8501b3b725f78879574598ed4532075",
+  "target_axes": [
+    "BRAF",
+    "EGFR",
+    "KIT",
+    "LCK",
+    "MET"
+  ],
+  "dock_state_axes": [
+    "historical",
+    "alternate"
+  ],
+  "ligands": 596,
+  "families": 122,
+  "fold_sizes": [
+    120,
+    119,
+    119,
+    119,
+    119
+  ],
+  "held_parents_in_Davis": 0,
+  "held_scaffolds_in_Davis": 0,
+  "missing_native": [
+    "P025"
+  ],
+  "shuffles": 31,
+  "rdkit": "2023.09.5"
+}

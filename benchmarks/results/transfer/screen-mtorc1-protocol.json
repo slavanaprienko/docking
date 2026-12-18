@@ -1,0 +1,6 @@
+{
+  "protocol": "Apply the unchanged frozen four-assay supervised screening protocol to the complete archived LIT-PCBA MTORC1 assay.",
+  "docking_arm": "Only the archived 4JT5 ATP-site box.tsv, with its deposited chain C and original default box-only score. No redocking or receptor selection.",
+  "cohort": "All 33,069 archived eligible measured compound IDs for full local evaluation. Match exact PubChem SIDs with concordant labels and finite scores in both published comparison tables for the shared evaluation.",
+  "outputs": "Full and shared pooled held-out AP, AUROC, EF1 and top-1% hits with the same five scaffold folds, separate from the four-panel results."
+}

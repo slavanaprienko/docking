@@ -1,0 +1,5 @@
+{
+  "within_fold": "Use exact matched SID cohorts and frozen validation folds. Compute AP and top ceil(1%) hits for each method within each validation fold, then sum the fold-specific hits and slots per assay. AP is null when a fold has no positives.",
+  "bootstrap": "2,000 paired draws, seed 6207. Within a validation fold, resample its full joined scaffold and connectivity groups with replacement, retaining every eligible copy. Evaluate both fixed hybrid and ligand margins on the same draw. Recalculate cutoffs from the resampled cohort. Report percentile intervals for pooled AP difference, pooled top-1% hit difference and summed within-fold top-1% hit difference. Keep score ties intact for AP and neutral ID tie order for the hit cutoffs.",
+  "shuffled_control": "Five repeats, seed sequence 6208 through 6212, permute only finite native energies, independently in training and validation sets of each fold. Preserve missing-score masks, folds, compound labels, and held-out IDs. Fit the unchanged hybrid independently for each repeat. Report matched pooled and separate-fold top-1% hits and AP without selecting a repeat."
+}

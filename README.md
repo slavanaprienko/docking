@@ -1,42 +1,32 @@
 # Fixed Dock
 
-**Fixed Dock recovered a correct, physically valid pose in its first nine predictions for 394 of 612 human PoseX cross-docking cases (64.4%). Vina 1.2.7 did so for 263 (43.0%).** Both engines knew the pocket and started from the same ligand geometry. A hit had to pass the physical checks and fall within 2 Å of the experimental pose. The difference was 21.4 percentage points (paired 95% interval +11.6 to +32.4).
+Fixed Dock is an independent docking engine for small molecules. Give it a protein pocket and a ligand, and it predicts up to nine ways the molecule could bind. It runs locally on a CPU.
 
-At rank one the counts were 222 versus 159. Among the 236 cases with no receptor overlap with an earlier PoseBusters study, the rank-one counts were 87 versus 88 and the top-nine counts were 163 versus 119. The clearest gain is in the set of poses available for review. [See all 860 cases, including failures and overlap checks](benchmarks/results/external07/README.md).
+**In 612 matched human cross-docking cases, Fixed Dock’s first nine predictions included a correct pose 64.4% of the time, compared with 43.0% for AutoDock Vina.** Both engines knew the pocket and started with the same ligand geometry. A hit required a heavy-atom RMSD below 2 Å from the experimental pose and a pass on every physical check.
 
-[Download Fixed Dock 0.7.0](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.7.0) · [Release notes](docs/release-notes.md) · [Quick start](#install-and-run)
+[Download 0.7.0](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.7.0) · [Run the example](#install-and-run) · [Inspect the benchmark](benchmarks/results/external07/README.md)
 
 > **Unmaintained research artifact.** AI coding agents created Fixed Dock autonomously. The author provides no maintenance or support.
 
-Fixed Dock is an independent CPU docking engine for small molecules. Use it to predict poses, transfer binding patterns from earlier co-crystals, compare receptor structures or prioritize a library using measured assay data. It runs locally. The optional pose model runs in C++ and requires no external docking engine or downloaded neural checkpoint.
+## Why keep nine poses?
 
-[Install and run](#install-and-run) · [Prepare a pocket](docs/preparation.md) · [Screen a library](docs/workflows.md#rank-an-unlabeled-library-with-measured-controls) · [Review the evidence](benchmarks/results/README.md)
+Suppose you have a crystal structure of a protein bound to one molecule. How would a *different* molecule fit into that pocket? This is cross-docking. The search often finds the right orientation, but a plausible alternative can score better on energy.
 
-## How does it compare?
+In the 612 PoseX cases above, sorting Fixed Dock’s candidates by energy put a correct pose first **98 times**. The optional pose ranker raised that to **222**. The ranker looks at which atoms make contact, how well the protein surrounds the ligand and whether other placements support the same orientation. It then picks a diverse set for review.
 
-**Against 24 published methods.** A separate PoseX evaluation measures first-pose geometry after local alignment. On the same 638 cross-docking identifiers, the independent ranker recovered 205 cases and the version with guided contacts recovered 279. Published GNINA recovered 298, AlphaFold 3 recovered 440 and SurfDock recovered 487. Inputs, training sets and relaxation procedures differ. [Read the comparison and its limits](benchmarks/results/external07/ALIGNED.md)
+| Same pocket and starting ligand | Correct first pose | Correct pose among nine |
+| --- | ---: | ---: |
+| Fixed Dock, thorough search with energy ordering | 98 | 248 |
+| AutoDock Vina 1.2.7, exhaustiveness 8 | 159 | 263 |
+| **Fixed Dock, thorough search with pose ranking** | **222** | **394** |
 
-**What changed in 0.7?** Fixed Dock now ranks the full pool of candidate poses. On the 638 human PoseX cross-docking cases, this raised valid first poses from 102 to 227 using the same search and counting failures as misses. When earlier co-crystals were available, matching the older ligands and their contacts raised that count to 288. This last method uses extra experimental data. [Compare the methods](benchmarks/results/external07/README.md#when-earlier-co-crystals-are-available) · [Review the 905 development complexes](benchmarks/results/preparation/README.md)
-
-In the published **0.6** comparison, the new energy weights recovered 20 first poses on 32 human Astex complexes. Vina and the earlier fit each recovered 15. The advantage did not carry over to the unbound-receptor test. Each cell counts correct first poses. A geometric hit requires symmetry-aware heavy-atom RMSD below 2 Å. The Astex and PoseBusters rows also require physical validity. Both Fixed Dock columns use the same thorough search. This table predates the full-pool ranker.
-
-| Test | Earlier weights | Refitted weights | Vina 1.2.7 |
-| --- | ---: | ---: | ---: |
-| Human Astex, supplied pocket | 15/32 | **20/32** | 15/32 |
-| Human PoseBusters, held-out receptor groups | 55/115 | **57/115** | — |
-| Unbound receptors, supplied pocket, geometry only | 3/21 | 3/21 | 3/21 |
-
-Astex excluded receptors linked to PoseBusters training by accession or identical sequence. The refit gained nine first poses and lost four against Vina. Both found a correct pose in the first nine for 24 of 32 cases. The sample is too small to establish superiority. [Per-case results, training overlap and uncertainty](benchmarks/results/transfer/README.md#pose-recovery-with-refitted-weights)
-
-**Virtual screening.** A ligand-only ensemble recovered 48 actives in 492 shortlist slots across five assays with held-out scaffolds. Adding 20% native docking rank reduced the count to 40. On the separate six-assay official validation split, those methods found 10 and 7 actives in 274 slots. Both used known assay labels. [Screening results and matched comparisons](benchmarks/results/transfer/README.md#screening-with-known-assay-labels)
-
-**Speed.** In an earlier four-thread Apple M2 test, Fixed Dock 0.2.1 and Vina 1.2.7 each recovered 61 top-nine hits on 80 Astex complexes. Median times were 37 ms and 4.41 s. The median paired speedup was **117.7×**. Each engine used its own preparation and search settings. This timing predates the thorough preset. [Timing records](benchmarks/results/runtime/astex-vina.json) · [Search budgets](benchmarks/results/deep-search/README.md)
+The strongest evidence favors keeping several poses. After excluding receptors from an earlier PoseBusters study, Fixed Dock and Vina were nearly tied at rank one (87 versus 88 of 236). Within nine poses, Fixed Dock still led 163 to 119. [See the paired intervals, failures and overlap audit](benchmarks/results/external07/README.md). Several methods recovered more first poses than Fixed Dock in a [separate comparison using local alignment](benchmarks/results/external07/ALIGNED.md).
 
 ## Install and run
 
-Use the [source package](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.7.0/fixed-dock-0.7.0-source.tar.gz) for the complete workflows, benchmark evidence and agent skills. The [native archive](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.7.0/fixed-dock-0.7.0-macos-arm64.tar.gz) runs on Apple Silicon with macOS 14 or later. [Installation and package guide](docs/installation.md)
+The [source archive](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.7.0/fixed-dock-0.7.0-source.tar.gz) includes the Python tools, examples, model weights and benchmark records. For a ready-to-run CLI on Apple Silicon with macOS 14 or later, download the [native archive](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.7.0/fixed-dock-0.7.0-macos-arm64.tar.gz) and follow its [three examples](docs/native-package.md).
 
-To build the source, install a C++20 compiler, CMake 3.20 or newer, and the Gemmi C++ headers. On macOS with Homebrew, install the latter with `brew install cmake gemmi`.
+To build from source, install a C++20 compiler, CMake 3.20 or newer, the Gemmi C++ headers and Python 3.12. On macOS, Homebrew provides CMake and Gemmi with `brew install cmake gemmi`. Run these commands from the project root.
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DFIXED_DOCK_BUILD_POSE_ARCHIVE=ON
@@ -45,7 +35,7 @@ python3.12 -m venv build/.venv
 build/.venv/bin/python -m pip install -r benchmarks/requirements.txt
 ```
 
-Dock the included SMILES library into a pocket defined by a benzamidine co-crystal. The new output directory contains `scores.tsv` with original ligand IDs and a pose file for each success.
+Start with trypsin. The crystal structure shows where benzamidine binds. Fixed Dock uses that location to dock six molecules from a SMILES file, including benzamidine itself.
 
 ```sh
 build/.venv/bin/python -m fixed_dock \
@@ -54,32 +44,36 @@ build/.venv/bin/python -m fixed_dock \
   --out-dir build/first-docking
 ```
 
-The ranker selects placements of each individual ligand. Its output energy is the energy of the selected pose. To compare energy ordering alone, replace `--pose-ranker benchmarks/weights/pose-pool.fdpose` with `--thorough` and choose a different output directory. For a PDB receptor and SDF library, use `--receptor protein.pdb --ligand candidates.sdf` and supply the pocket with `--center X Y Z`. PDB or mmCIF receptors and ligand files may be gzip-compressed. Run `python -m fixed_dock --help` for conversion, box, and output options. For prepared CCD inputs, `build/fixed-dock --help` lists the native search and streaming options.
+Open `build/first-docking/scores.tsv`. Each row links the original ligand ID to its pose file or explains why preparation failed. The first row points to `poses/ligand-1-poses.cif`. Overlay those nine predictions on the receptor and compare them with the observed benzamidine. The score in the table is the energy of the first selected pose. A later pose can have a lower energy.
 
-For a separate run with the 0.6 interaction weights, replace the pose-ranker option with `--thorough --score-weights benchmarks/weights/pb-pairwise.fdweights` and use a new output directory. See [the thorough and iterative presets](docs/workflows.md#spend-more-cpu-time-on-pose-accuracy). On 24 targets with protein-predicted sites, both fitted profiles recovered 8 physically valid top-nine hits versus 9 for Vina. [Results and limitations](benchmarks/results/deep-search/README.md)
+For your own experiment, use a PDB or mmCIF receptor and a SMILES, SDF or CCD ligand file. If you know the pocket coordinates, replace `--cocrystal-instance C` with `--center X Y Z` in Å. Choose a fresh output directory for each run. [Input formats and options](docs/command-reference.md) · [Build and verification guide](docs/installation.md)
 
-## Choose a workflow
+## What else do you know about the pocket?
 
-| Starting information | Example |
+**If you have earlier co-crystals**, use them to identify recurring contacts and align shared parts of the ligands. On 624 human cross-docking cases, adding that information raised correct first poses from 227 to 288. [See how the historical controls worked](benchmarks/results/external07/README.md#when-earlier-co-crystals-are-available).
+
+Try the same workflow on two carbonic anhydrase structures.
+
+```sh
+build/.venv/bin/python examples/pocket_demo.py --out-dir build/ca-demo
+```
+
+Open `build/ca-demo/ensemble/ensemble.sdf` to inspect the poses. Its companion `ensemble.tsv` identifies the receptor that produced each one. Use that structure to [check residue contacts with PLIP or ProLIF](docs/preparation.md#read-residue-contacts).
+
+**If you have assay results**, use them to decide which compounds to test. A model that chooses a pose for one molecule has a different job from a model that ranks thousands of molecules. Across five assays with held-out chemical scaffolds, a ligand-only model found 48 actives in 492 shortlist slots. Adding docking rank reduced that to 40. [Compare both rankings on your own controls](docs/workflows.md#rank-an-unlabeled-library-with-measured-controls) before committing to a screen.
+
+| Starting point | Workflow |
 | --- | --- |
-| A co-crystal with a known site | [Redock at the observed pocket](docs/workflows.md#redock-at-a-co-crystal-pocket) |
-| Earlier structures with different bound molecules | [Align templates and rank by residue contacts](docs/preparation.md#prepare-a-reusable-pocket) |
-| Alternative protonation states or incomplete side chains | [Test ligand states, PROPKA and OpenMM](docs/preparation.md#try-alternative-ligand-states) |
-| Selected poses to inspect | [Compare distance contacts, PLIP and ProLIF](docs/preparation.md#read-residue-contacts) |
-| Measured actives and inactives | [Train a ligand ensemble and rank a library](docs/workflows.md#rank-an-unlabeled-library-with-measured-controls) |
-| Known binders only | [Rank a library and dock the shortlist](docs/workflows.md#rank-with-known-binders) |
-| A receptor with no known ligands | [Use a supplied or protein-predicted site](docs/workflows.md#dock-without-known-ligands) |
-| Several structures of the same pocket | [Compare states with a shared shortlist](docs/workflows.md#compare-receptor-states) |
-| Co-crystals and assay controls | [Fit and qualify a receptor ensemble](docs/workflows.md#fit-and-qualify-a-pocket-campaign) |
+| A protein with no known ligand | [Choose or predict a pocket](docs/workflows.md#dock-without-known-ligands) |
+| Known binders without measured inactives | [Select a shortlist by similarity](docs/workflows.md#rank-with-known-binders) |
+| Several receptor structures | [Compare the same ligands across states](docs/workflows.md#compare-receptor-states) |
+| Co-crystals and assay controls | [Fit and evaluate a pocket-specific campaign](docs/workflows.md#fit-and-qualify-a-pocket-campaign) |
+| Uncertain protonation or missing side chains | [Test chemical states and receptor preparation](docs/preparation.md#try-alternative-ligand-states) |
 
-## Documentation and agent skills
+## Reproduce the research
 
-- [Command reference](docs/command-reference.md) covers file formats, docking, streaming, preparation, ranking, and evaluation.
-- [Two-receptor demo](examples/pocket_demo.py) prepares two pockets, docks a small library and traces the consensus poses to their receptors.
-- [Pose selection and training](benchmarks/pose_ranking/README.md) describes the bundled model, input digests, development splits and retraining commands.
-- [Runnable inputs](examples/) include a SMILES library, a two-receptor CA II panel, and a small campaign manifest.
-- [Benchmark protocols](benchmarks/README.md), [research results](benchmarks/results/README.md), and [dataset sources](benchmarks/datasets/README.md) document the comparisons and their artifacts.
-- [Local experiment notes](benchmarks/local-workflows.md) record historical workflows and external dependencies.
-- [Codex skill](.agents/skills/fixed-dock/SKILL.md) and [Claude Code skill](.claude/skills/fixed-dock/SKILL.md) route agent sessions to the appropriate workflow. From a checkout, invoke `$fixed-dock` in [Codex](https://developers.openai.com/api/reference/cli) or `/fixed-dock` in [Claude Code](https://code.claude.com/docs/en/skills).
+Read the [pose model and training guide](benchmarks/pose_ranking/README.md), [benchmark protocols](benchmarks/README.md) and [per-case evidence](benchmarks/results/README.md). The [screening study](benchmarks/results/transfer/README.md#screening-with-known-assay-labels) includes the held-out assay results and instructions for refitting the model.
 
-The C++ engine is in [`src/`](src/), the format-aware Python frontend in [`fixed_dock/`](fixed_dock/), and its integration tests in [`tests/`](tests/). Follow the [verification steps](docs/installation.md#verify) to check a fresh checkout.
+For planning CPU time, the [original Astex speed test](benchmarks/results/runtime/astex-vina.json) recorded medians of 37 ms for Fixed Dock 0.2.1 and 4.41 s for Vina 1.2.7 on four Apple M2 threads. Both found a correct pose among nine in 61 of 80 cases. This test predates the [thorough search](docs/workflows.md#spend-more-cpu-time-on-pose-accuracy) used by the current ranker.
+
+From a checkout, invoke [`$fixed-dock` in Codex](.agents/skills/fixed-dock/SKILL.md) or [`/fixed-dock` in Claude Code](.claude/skills/fixed-dock/SKILL.md) to follow the workflows with an agent.

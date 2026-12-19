@@ -75,13 +75,15 @@ def validate(pool):
 
 
 def refine(receptor, ligand, pool, model_dir, library_path, *, chain=None, modes=9,
-           rerank=True, move=True):
+           rerank=True, move=True, threads=1):
     """Refine a thorough, ranked native archive. No reference coordinates are required.
 
     Receptor and ligand paths must describe the exact inputs to the supplied archive.
     Input energies refer exclusively to input_xyz. An undersized archive retains
     the ordinary learned order and coordinates, as reported in diagnostics.
     """
+    if type(threads) is not int or not 1 <= threads <= 256:
+        raise ValueError("Use 1 to 256 threads")
     if type(modes) is not int or not 1 <= modes <= 9:
         raise ValueError("Request between one and nine poses")
     if not (rerank or move):
@@ -95,7 +97,8 @@ def refine(receptor, ligand, pool, model_dir, library_path, *, chain=None, modes
     order = ranked
     if rerank and not fallback:
         selected = candidates(mass, pref)
-        changes[selected] = choice.shift(receptor, ligand, pool, selected, model_dir / "choice", chain)
+        changes[selected] = choice.shift(receptor, ligand, pool, selected, model_dir / "choice",
+                                         chain, native=library(library_path), threads=threads)
         delta = np.stack([np.zeros(len(selected), np.float32), changes[selected]])
         picks = cover(library(library_path), xyz[selected], mass[selected][None, :] + delta,
                       pref[selected][None, :] + delta)

@@ -349,7 +349,7 @@ def _diverse(distance2, score):
     return (selected + [int(i) for i in order if i not in selected])[:_MAX_MODES]
 
 
-def _cover(distance2, score, prior):
+def _cover(distance2, score, prior, *, first=None):
     density = np.exp(-.5 * distance2 / (.75 * .75))
     kernel = np.exp(-.5 * distance2 / (2.0 * .66)**2)
     relative = score - score.max()
@@ -361,22 +361,37 @@ def _cover(distance2, score, prior):
     for _ in range(_MAX_MODES):
         if not available.any():
             break
-        gain = (kernel @ posterior) * preference
-        i = int(np.argmax(np.where(available, gain, -1.)))
+        if first is not None and not selected:
+            if not 0 <= first < len(score):
+                raise ValueError("Invalid first pose for history selection")
+            i = int(first)
+        else:
+            gain = (kernel @ posterior) * preference
+            i = int(np.argmax(np.where(available, gain, -1.)))
         selected.append(i)
         available[distance2[i] < 1.45**2] = False
+        available[i] = False
         posterior *= 1 - kernel[i]
     order = np.argsort(-score, kind="stable")
     return (selected + [int(i) for i in order if i not in selected])[:_MAX_MODES]
 
 
-def _history_order(xyz, energy, evidence, preference, scores, confidence, overlap, similarity):
+def _history_prior(energy, scores, confidence, overlap=None, similarity=None):
     anchors = np.argsort(energy, kind="stable")[:max(20, len(energy) // 5)]
 
     def zscore(values, floor):
         return (values - values[anchors].mean()) / max(floor, values[anchors].std())
 
     prior = .65 * (confidence * zscore(scores[:, 6], .055)) + .35 * (confidence * zscore(scores[:, 7], .065))
+    if overlap is None:
+        return prior, None
+    scale = .30 if similarity >= .40 else .65
+    return prior, prior + scale * np.clip(zscore(overlap, .15), -2.5, 3.5)
+
+
+def _history_order(xyz, energy, evidence, preference, scores, confidence, overlap, similarity):
+    prior, with_contacts = _history_prior(energy, scores, confidence, overlap, similarity)
+
     def combine(signal):
         mass = evidence + signal
         vote = preference + 1.3 * signal
@@ -384,10 +399,7 @@ def _history_order(xyz, energy, evidence, preference, scores, confidence, overla
         return subset[_cover(_distances(xyz[subset]), mass[subset], vote[subset])]
 
     combined = combine(prior)
-    contacts = None
-    if overlap is not None:
-        scale = .30 if similarity >= .40 else .65
-        contacts = combine(prior + scale * np.clip(zscore(overlap, .15), -2.5, 3.5))
+    contacts = combine(with_contacts) if with_contacts is not None else None
     order = np.argsort(-prior, kind="stable")[:384]
     only = order[_diverse(_distances(xyz[order]), prior[order])]
     return combined, only, contacts

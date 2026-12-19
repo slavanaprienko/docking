@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import _native
 from ._environment import AtomEnvironment
 from ._trees import load_forests
 
@@ -41,13 +42,15 @@ def _normalize(scores, controls):
 
 def shift(receptor: str | Path, ligand: str | Path, pool: Mapping,
           indices: Sequence[int] | np.ndarray, model_dir: str | Path,
-          chain: str | None = None) -> np.ndarray:
+          chain: str | None = None, *, native=None, threads=1) -> np.ndarray:
     """Return float32 corrections in the order of the supplied candidate indices.
 
     Supply the prepared receptor mmCIF, prepared ligand CCD, and native pose pool.
     The coordinates and CCD names must use the prepared CCD's heavy-atom order.
     Pass a receptor mmCIF label_asym_id as chain to restrict the environment.
     """
+    if type(threads) is not int or not 1 <= threads <= 256:
+        raise ValueError("Use 1 to 256 threads")
     if chain is not None and (not isinstance(chain, str) or not chain):
         raise ValueError("Expected a nonempty receptor chain label")
     try:
@@ -77,13 +80,17 @@ def shift(receptor: str | Path, ligand: str | Path, pool: Mapping,
     anchors = np.searchsorted(ids, controls)
 
     env = AtomEnvironment.from_files(receptor, ligand, chain=chain)
-    table = env.transform(np.ascontiguousarray(poses[ids]), atom_names=atom_names)
+    kernels = _native.kernels(native)
+    xyz = np.ascontiguousarray(poses[ids])
+    table = (env.transform(xyz, atom_names=atom_names) if kernels is None else
+             _native.transform(kernels, env, xyz, atom_names, threads))
     if not np.isfinite(table).all() or np.max(np.abs(table)) >= 64000:
         raise ValueError("Choice atom-environment features exceed the supported range")
     values = table.reshape(-1, table.shape[-1]).astype(np.float16).astype(np.float32)
     folds = []
     for model in load_forests(Path(model_dir).resolve()):
-        raw = model.predict(values).reshape(table.shape[:2])
-        folds.append(_normalize(raw, anchors))
+        raw = (model.predict(values) if kernels is None else
+               _native.scores(kernels[1], values, model, threads))
+        folds.append(_normalize(raw.reshape(table.shape[:2]), anchors))
     correction = .55 * np.mean(folds, axis=0)
     return correction[np.searchsorted(ids, chosen)]

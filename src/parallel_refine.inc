@@ -290,7 +290,12 @@ struct Lane {
 void refine_group(const Grid& grid, const Ligand& ligand, const Vector& scale,
                   const std::vector<Conformer>& shapes, const std::vector<Seed>& starts,
                   std::span<const unsigned> order, std::span<const ClashBlock> blocks,
-                  std::vector<Result>& out, unsigned steps) {
+                  std::vector<Result>& out, unsigned steps, std::span<float> retained = {}) {
+    if (!retained.empty() && retained.size() != starts.size() * scale.size())
+        throw std::logic_error("Unexpected restart parameter count");
+    const auto save = [&](unsigned job, const Refinement& state) {
+        if (!retained.empty()) std::ranges::copy(state.x, retained.begin() + job * scale.size());
+    };
     FourObjectives objectives(grid, ligand, scale);
     std::array<Lane, 4> lanes;
     std::array<TrialView, 4> views;
@@ -313,6 +318,7 @@ void refine_group(const Grid& grid, const Ligand& ligand, const Vector& scale,
                 ++running;
                 return;
             }
+            save(lane.job, state);
             out[lane.job] = objective.finish(state.x, state.score);
             lane.solver.reset();
         }
@@ -340,6 +346,7 @@ void refine_group(const Grid& grid, const Ligand& ligand, const Vector& scale,
                 continue;
             }
             const auto& state = *lane.solver;
+            save(lane.job, state);
             out[lane.job] = objective_for(lane.job).finish(state.x, state.score);
             lane.solver.reset();
             --running;

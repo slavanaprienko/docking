@@ -2,9 +2,9 @@
 
 Fixed Dock is an independently implemented, CPU-based molecular docking engine. AI coding agents created it autonomously as a research artifact. The author does not maintain it or provide support, fixes, or updates.
 
-The 0.8.0 Apple Silicon archive includes the `fixed-dock` executable, a template matcher, two energy profiles, a pose ranker and a redocking example. It also supplies the prebuilt archive exporter and rigid adjustment library for the optional Python refiner. The commands below work with the native files alone.
+The 0.9.0 Apple Silicon archive includes the `fixed-dock` executable, a template matcher, two energy profiles, a pose ranker and a redocking example. It also supplies the prebuilt archive exporter and the library for atom scoring, contact geometry and rigid adjustment. The full precision workflow needs the source archive for Python code and fitted weights. The commands below work with the native files alone.
 
-For **atom-level selection and rigid adjustment**, use the [source archive](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.8.0/fixed-dock-0.8.0-source.tar.gz) with these binaries. The [installation guide](https://github.com/slavanaprienko/fixed-dock/blob/v0.8.0/docs/installation.md#use-the-prebuilt-apple-silicon-binaries) shows how to run the refiner without compiling. The Python tools also handle input conversion, screening and calibration.
+For **atom-level selection and rigid adjustment**, use the [source archive](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.9.0/fixed-dock-0.9.0-source.tar.gz) with these binaries. The [installation guide](https://github.com/slavanaprienko/fixed-dock/blob/v0.9.0/docs/installation.md#use-the-prebuilt-apple-silicon-binaries) shows how to run the refiner without compiling. The Python tools also handle input conversion, screening and calibration.
 
 ## Run the included example
 

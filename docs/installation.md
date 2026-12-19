@@ -4,18 +4,18 @@ Start with the source archive or Git checkout for the full project. It includes 
 
 ## Use the prebuilt Apple Silicon binaries
 
-The [macOS arm64 download](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.8.0/fixed-dock-0.8.0-macos-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
+The [macOS arm64 download](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.9.0/fixed-dock-0.9.0-macos-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
 
-For the new refiner, download both archives and `SHA256SUMS` from the [0.8.0 release](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.8.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
+For the 0.9 precision workflow, download both archives and `SHA256SUMS` from the [0.9.0 release](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.9.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-tar -xzf fixed-dock-0.8.0-source.tar.gz
-tar -xzf fixed-dock-0.8.0-macos-arm64.tar.gz
-cd fixed-dock-0.8.0-source
+tar -xzf fixed-dock-0.9.0-source.tar.gz
+tar -xzf fixed-dock-0.9.0-macos-arm64.tar.gz
+cd fixed-dock-0.9.0-source
 mkdir -p build
-cp ../fixed-dock-0.8.0-macos-arm64/bin/fixed-dock* build/
-cp ../fixed-dock-0.8.0-macos-arm64/lib/libfixed-dock-*.dylib build/
+cp ../fixed-dock-0.9.0-macos-arm64/bin/fixed-dock* build/
+cp ../fixed-dock-0.9.0-macos-arm64/lib/libfixed-dock-*.dylib build/
 build/fixed-dock --version
 ```
 
@@ -63,6 +63,10 @@ python -m unittest discover -s benchmarks -p 'test_*.py'
 python -m unittest discover -s benchmarks/pose_ranking -p 'test_*.py'
 python -m unittest discover -s tests -p 'test_*.py'
 python -m unittest discover -s fixed_dock/refine -t . -p 'test_*.py'
+python -m benchmarks.pose_refinement.physics.refit
+python benchmarks/results/precision09/check.py
+python benchmarks/results/precision09/intervals.py
+python benchmarks/results/precision09/aligned/check.py check
 python benchmarks/run.py --engine fixed --case 3PTB --seeds 1 \
   --fixed build/fixed-dock --output build/benchmark-smoke
 shasum -a 256 -c benchmarks/results/SHA256SUMS

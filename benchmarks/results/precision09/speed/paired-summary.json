@@ -1,0 +1,1042 @@
+{
+  "binaries": {
+    "v08": {
+      "archive_sha256": "e25641dc052eb61e244faf951c04a3979a94a5b3a323dad91fce78b19a20e808",
+      "library_sha256": "e9a69001b9c2929be81542950ef5e5e4e57c6f82fd0d9a0b15f3272c1c6011a5",
+      "ranker_sha256": "6ece142c14639e08f1d0bebc46d3774ef8d784d24504edfbb87c33863c3c9616"
+    },
+    "v09": {
+      "archive_sha256": "89f1f1b4595b879d888f60967b8b5781ee509df1321bed7603fd07809dabbb3f",
+      "library_sha256": "20ef5b6439dd1bce5de178d46e9b5c88806e38c2ae2139c18c5fc5ec6f98231a",
+      "ranker_sha256": "6ece142c14639e08f1d0bebc46d3774ef8d784d24504edfbb87c33863c3c9616"
+    }
+  },
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 6206,
+  "cluster": "exact supplied receptor SHA-256",
+  "csv_sha256": "d4c96092e071cf7b76e4d974212a5780466f8aadbafc9a64ca536365bedb8627",
+  "host": {
+    "cpus": 8,
+    "nice": 15,
+    "processor": "arm64",
+    "release": "25.5.0",
+    "system": "Darwin"
+  },
+  "plan_sha256": "9e5af50d305182ee0b24293a524a85692c8f313919114377a1a0fe483758d27d",
+  "procedure": "fixed_dock.refine --method both",
+  "processor": "Apple M2",
+  "qualified": true,
+  "report_sha256": "49677c0acf69588caba0e0736289783f4b2d859a5af642e1854ce3f775211a89",
+  "schema": 1,
+  "seal_sha256": "ddf6a012f234ca370d7c321558e483e1311ddd8abb346ffb5eba892cb8634329",
+  "workloads": {
+    "batch-1t": {
+      "all_intended": {
+        "cpu_speedup": {
+          "ci95": [
+            2.3527823217429327,
+            2.474973760724518
+          ],
+          "equal_receptor_ci95": [
+            2.350883959342148,
+            2.478794518576044
+          ],
+          "equal_receptor_ratio": 2.4118887447856054,
+          "ratio": 2.4095964263168574
+        },
+        "engines": {
+          "candidate": {
+            "attempted_ligands_per_s": 0.512079602651333,
+            "command_status_counts": {
+              "ok": 16
+            },
+            "docked": 48,
+            "docked_ligands_per_s": 0.512079602651333,
+            "failures": 0,
+            "ligand_status_counts": {
+              "docked": 48
+            },
+            "median_command_wall_s": 5.9150004585,
+            "requested": 48,
+            "system_s": 3.267911999999996,
+            "user_s": 56.843068999999815,
+            "wall_s": 93.735426585
+          },
+          "reference": {
+            "attempted_ligands_per_s": 0.194866991920131,
+            "command_status_counts": {
+              "ok": 16
+            },
+            "docked": 48,
+            "docked_ligands_per_s": 0.194866991920131,
+            "failures": 0,
+            "ligand_status_counts": {
+              "docked": 48
+            },
+            "median_command_wall_s": 14.114925917,
+            "requested": 48,
+            "system_s": 8.397364000000003,
+            "user_s": 136.44584100000006,
+            "wall_s": 246.321860501
+          }
+        },
+        "fraction_faster_on_candidate": 1.0,
+        "median_command_speedup": 2.5483600033357887,
+        "pairs": 16,
+        "receptors": 8,
+        "staging_inclusive_wall_speedup": {
+          "ci95": [
+            2.479361560342344,
+            2.780492002984265
+          ],
+          "equal_receptor_ci95": [
+            2.4611632128093786,
+            2.783458171692421
+          ],
+          "equal_receptor_ratio": 2.614100693730333,
+          "ratio": 2.621527713852605
+        },
+        "wall_speedup": {
+          "ci95": [
+            2.4874412646379653,
+            2.7860309169614488
+          ],
+          "equal_receptor_ci95": [
+            2.468926988185288,
+            2.7881749912751927
+          ],
+          "equal_receptor_ratio": 2.6204567706327766,
+          "ratio": 2.627841676035191
+        }
+      },
+      "by_first_engine": {
+        "candidate": {
+          "cpu_speedup": {
+            "ci95": [
+              2.2420172760515418,
+              2.41617291466646
+            ],
+            "equal_receptor_ci95": [
+              2.2421367970912183,
+              2.4284057697186756
+            ],
+            "equal_receptor_ratio": 2.3304684759340084,
+            "ratio": 2.324764824791258
+          },
+          "engines": {
+            "candidate": {
+              "attempted_ligands_per_s": 0.5083712420075799,
+              "command_status_counts": {
+                "ok": 8
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.5083712420075799,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 6.307169646,
+              "requested": 24,
+              "system_s": 1.677880999999998,
+              "user_s": 28.87986799999988,
+              "wall_s": 47.209594125
+            },
+            "reference": {
+              "attempted_ligands_per_s": 0.2012741419840799,
+              "command_status_counts": {
+                "ok": 8
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.2012741419840799,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 15.267485624999999,
+              "requested": 24,
+              "system_s": 4.107516000000003,
+              "user_s": 66.93206399999995,
+              "wall_s": 119.240354292
+            }
+          },
+          "fraction_faster_on_candidate": 1.0,
+          "median_command_speedup": 2.4151670163766488,
+          "pairs": 8,
+          "receptors": 8,
+          "staging_inclusive_wall_speedup": {
+            "ci95": [
+              2.2930797797649305,
+              2.7716510635354616
+            ],
+            "equal_receptor_ci95": [
+              2.188949787030383,
+              2.661393781026626
+            ],
+            "equal_receptor_ratio": 2.4207440274544965,
+            "ratio": 2.5177840215976253
+          },
+          "wall_speedup": {
+            "ci95": [
+              2.3030350551584595,
+              2.774562420040759
+            ],
+            "equal_receptor_ci95": [
+              2.1934309433701435,
+              2.6659641406718797
+            ],
+            "equal_receptor_ratio": 2.4271479184514533,
+            "ratio": 2.5257652920353295
+          }
+        },
+        "reference": {
+          "cpu_speedup": {
+            "ci95": [
+              2.3988892837623843,
+              2.695080369727065
+            ],
+            "equal_receptor_ci95": [
+              2.400287136983651,
+              2.7385346078743917
+            ],
+            "equal_receptor_ratio": 2.5283431314900215,
+            "ratio": 2.497311461568747
+          },
+          "engines": {
+            "candidate": {
+              "attempted_ligands_per_s": 0.5158424628002884,
+              "command_status_counts": {
+                "ok": 8
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.5158424628002884,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 5.731560729,
+              "requested": 24,
+              "system_s": 1.590030999999998,
+              "user_s": 27.963200999999934,
+              "wall_s": 46.52583246
+            },
+            "reference": {
+              "attempted_ligands_per_s": 0.18885517425745071,
+              "command_status_counts": {
+                "ok": 8
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.18885517425745071,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 14.114925917,
+              "requested": 24,
+              "system_s": 4.289848000000001,
+              "user_s": 69.51377700000009,
+              "wall_s": 127.081506209
+            }
+          },
+          "fraction_faster_on_candidate": 1.0,
+          "median_command_speedup": 2.602375991375945,
+          "pairs": 8,
+          "receptors": 8,
+          "staging_inclusive_wall_speedup": {
+            "ci95": [
+              2.5390113493969735,
+              2.944142389454067
+            ],
+            "equal_receptor_ci95": [
+              2.519409994966574,
+              2.985533900497767
+            ],
+            "equal_receptor_ratio": 2.7202129012433405,
+            "ratio": 2.727084762860421
+          },
+          "wall_speedup": {
+            "ci95": [
+              2.543323233753014,
+              2.948072708860545
+            ],
+            "equal_receptor_ci95": [
+              2.525034621294499,
+              2.9917855674786824
+            ],
+            "equal_receptor_ratio": 2.7258363071160225,
+            "ratio": 2.7314182141341954
+          }
+        }
+      },
+      "exact_pairs": 16,
+      "nonmatching_pairs": [],
+      "pairs": 16,
+      "qualified": true,
+      "repeat": {
+        "output_drift": {
+          "candidate": [],
+          "reference": []
+        },
+        "second_over_first_wall_median": {
+          "candidate": 0.40770192509155,
+          "reference": 0.32381480305782
+        }
+      }
+    },
+    "batch-4t": {
+      "all_intended": {
+        "cpu_speedup": {
+          "ci95": [
+            2.192252917983609,
+            2.3489806747839515
+          ],
+          "equal_receptor_ci95": [
+            2.1766311806568526,
+            2.3335002516641876
+          ],
+          "equal_receptor_ratio": 2.2542278288227524,
+          "ratio": 2.2761025235846346
+        },
+        "engines": {
+          "candidate": {
+            "attempted_ligands_per_s": 0.7110208307632362,
+            "command_status_counts": {
+              "ok": 16
+            },
+            "docked": 48,
+            "docked_ligands_per_s": 0.7110208307632362,
+            "failures": 0,
+            "ligand_status_counts": {
+              "docked": 48
+            },
+            "median_command_wall_s": 4.7204844375,
+            "requested": 48,
+            "system_s": 3.6479919999999924,
+            "user_s": 63.695420000000055,
+            "wall_s": 67.508570668
+          },
+          "reference": {
+            "attempted_ligands_per_s": 0.23163050905465551,
+            "command_status_counts": {
+              "ok": 16
+            },
+            "docked": 48,
+            "docked_ligands_per_s": 0.23163050905465551,
+            "failures": 0,
+            "ligand_status_counts": {
+              "docked": 48
+            },
+            "median_command_wall_s": 14.237644625000001,
+            "requested": 48,
+            "system_s": 9.460849000000007,
+            "user_s": 143.81966099999988,
+            "wall_s": 207.226587706
+          }
+        },
+        "fraction_faster_on_candidate": 1.0,
+        "median_command_speedup": 3.0739237777164057,
+        "pairs": 16,
+        "receptors": 8,
+        "staging_inclusive_wall_speedup": {
+          "ci95": [
+            2.9043909847661733,
+            3.2751865936376374
+          ],
+          "equal_receptor_ci95": [
+            2.9350424151450247,
+            3.2374669895226362
+          ],
+          "equal_receptor_ratio": 3.0663514947995467,
+          "ratio": 3.062786099569586
+        },
+        "wall_speedup": {
+          "ci95": [
+            2.9105867833372825,
+            3.282898457880958
+          ],
+          "equal_receptor_ci95": [
+            2.941444516489182,
+            3.245484678962639
+          ],
+          "equal_receptor_ratio": 3.073174999794526,
+          "ratio": 3.0696337613948073
+        }
+      },
+      "by_first_engine": {
+        "candidate": {
+          "cpu_speedup": {
+            "ci95": [
+              2.136140128329005,
+              2.346362948103329
+            ],
+            "equal_receptor_ci95": [
+              2.080700594504876,
+              2.334282329829086
+            ],
+            "equal_receptor_ratio": 2.219632100073233,
+            "ratio": 2.257833058200977
+          },
+          "engines": {
+            "candidate": {
+              "attempted_ligands_per_s": 0.7046191176312809,
+              "command_status_counts": {
+                "ok": 8
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.7046191176312809,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 4.256555188,
+              "requested": 24,
+              "system_s": 1.7923999999999873,
+              "user_s": 31.687244000000007,
+              "wall_s": 34.060954918
+            },
+            "reference": {
+              "attempted_ligands_per_s": 0.22338350828084416,
+              "command_status_counts": {
+                "ok": 8
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.22338350828084416,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 13.998620771,
+              "requested": 24,
+              "system_s": 4.645842000000013,
+              "user_s": 70.94560499999996,
+              "wall_s": 107.438548999
+            }
+          },
+          "fraction_faster_on_candidate": 1.0,
+          "median_command_speedup": 3.1524593805890406,
+          "pairs": 8,
+          "receptors": 8,
+          "staging_inclusive_wall_speedup": {
+            "ci95": [
+              2.885003503716719,
+              3.4518768675954297
+            ],
+            "equal_receptor_ci95": [
+              2.771636244112739,
+              3.387380144859005
+            ],
+            "equal_receptor_ratio": 3.07193776234942,
+            "ratio": 3.147727460693513
+          },
+          "wall_speedup": {
+            "ci95": [
+              2.8902805438483523,
+              3.4598779987953674
+            ],
+            "equal_receptor_ci95": [
+              2.7781451854580244,
+              3.395026546625822
+            ],
+            "equal_receptor_ratio": 3.078991456054955,
+            "ratio": 3.1543023164691886
+          }
+        },
+        "reference": {
+          "cpu_speedup": {
+            "ci95": [
+              2.1851756038611363,
+              2.371679405145783
+            ],
+            "equal_receptor_ci95": [
+              2.100319126916128,
+              2.3624860375108847
+            ],
+            "equal_receptor_ratio": 2.244944197715563,
+            "ratio": 2.2941647544951236
+          },
+          "engines": {
+            "candidate": {
+              "attempted_ligands_per_s": 0.7175399340683948,
+              "command_status_counts": {
+                "ok": 8
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.7175399340683948,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 4.8720482910000005,
+              "requested": 24,
+              "system_s": 1.855592000000005,
+              "user_s": 32.00817600000005,
+              "wall_s": 33.44761575
+            },
+            "reference": {
+              "attempted_ligands_per_s": 0.2405097876557066,
+              "command_status_counts": {
+                "ok": 8
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.2405097876557066,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 14.4654008335,
+              "requested": 24,
+              "system_s": 4.815006999999994,
+              "user_s": 72.87405599999994,
+              "wall_s": 99.788038707
+            }
+          },
+          "fraction_faster_on_candidate": 1.0,
+          "median_command_speedup": 2.959824940480911,
+          "pairs": 8,
+          "receptors": 8,
+          "staging_inclusive_wall_speedup": {
+            "ci95": [
+              2.733300111019652,
+              3.192896564777251
+            ],
+            "equal_receptor_ci95": [
+              2.6169582217934138,
+              3.142306013881536
+            ],
+            "equal_receptor_ratio": 2.884212548093432,
+            "ratio": 2.9763320784831033
+          },
+          "wall_speedup": {
+            "ci95": [
+              2.740658526284886,
+              3.20016707502399
+            ],
+            "equal_receptor_ci95": [
+              2.624010624226818,
+              3.150548784715388
+            ],
+            "equal_receptor_ratio": 2.891145025917816,
+            "ratio": 2.9834126131098
+          }
+        }
+      },
+      "exact_pairs": 16,
+      "nonmatching_pairs": [],
+      "pairs": 16,
+      "qualified": true,
+      "repeat": {
+        "output_drift": {
+          "candidate": [],
+          "reference": []
+        },
+        "second_over_first_wall_median": {
+          "candidate": 0.5691236371077685,
+          "reference": 0.5640805700000652
+        }
+      }
+    },
+    "single-1t": {
+      "all_intended": {
+        "cpu_speedup": {
+          "ci95": [
+            1.6086630413304652,
+            1.7667749363962348
+          ],
+          "equal_receptor_ci95": [
+            1.6146210804623897,
+            1.7652966867923483
+          ],
+          "equal_receptor_ratio": 1.6942912694192624,
+          "ratio": 1.6935518037051231
+        },
+        "engines": {
+          "candidate": {
+            "attempted_ligands_per_s": 0.313157861208606,
+            "command_status_counts": {
+              "ok": 48
+            },
+            "docked": 48,
+            "docked_ligands_per_s": 0.313157861208606,
+            "failures": 0,
+            "ligand_status_counts": {
+              "docked": 48
+            },
+            "median_command_wall_s": 3.462882,
+            "requested": 48,
+            "system_s": 8.010775000000002,
+            "user_s": 90.67226299999959,
+            "wall_s": 153.277327335
+          },
+          "reference": {
+            "attempted_ligands_per_s": 0.18415403263658622,
+            "command_status_counts": {
+              "ok": 48
+            },
+            "docked": 48,
+            "docked_ligands_per_s": 0.18415403263658622,
+            "failures": 0,
+            "ligand_status_counts": {
+              "docked": 48
+            },
+            "median_command_wall_s": 5.7486239789999996,
+            "requested": 48,
+            "system_s": 11.231144000000006,
+            "user_s": 155.89369300000052,
+            "wall_s": 260.651365125
+          }
+        },
+        "fraction_faster_on_candidate": 1.0,
+        "median_command_speedup": 1.6843797316723315,
+        "pairs": 48,
+        "receptors": 8,
+        "staging_inclusive_wall_speedup": {
+          "ci95": [
+            1.600618272371519,
+            1.796689999970593
+          ],
+          "equal_receptor_ci95": [
+            1.6016027855053379,
+            1.7985420797879175
+          ],
+          "equal_receptor_ratio": 1.6991720480231411,
+          "ratio": 1.6987444602448298
+        },
+        "wall_speedup": {
+          "ci95": [
+            1.6024533643665457,
+            1.7984371766718916
+          ],
+          "equal_receptor_ci95": [
+            1.6031921567391976,
+            1.8000158543912659
+          ],
+          "equal_receptor_ratio": 1.7008546345355293,
+          "ratio": 1.700521333826009
+        }
+      },
+      "by_first_engine": {
+        "candidate": {
+          "cpu_speedup": {
+            "ci95": [
+              1.6055298284730586,
+              1.7725719944585165
+            ],
+            "equal_receptor_ci95": [
+              1.6156934966176852,
+              1.7730414624754405
+            ],
+            "equal_receptor_ratio": 1.696513341962546,
+            "ratio": 1.6910748422032698
+          },
+          "engines": {
+            "candidate": {
+              "attempted_ligands_per_s": 0.32603371929080044,
+              "command_status_counts": {
+                "ok": 24
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.32603371929080044,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 3.1782624795,
+              "requested": 24,
+              "system_s": 3.9173770000000063,
+              "user_s": 44.32094099999955,
+              "wall_s": 73.61201796
+            },
+            "reference": {
+              "attempted_ligands_per_s": 0.19326622859781492,
+              "command_status_counts": {
+                "ok": 24
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.19326622859781492,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 5.0503013335,
+              "requested": 24,
+              "system_s": 5.429705000000004,
+              "user_s": 76.1449010000004,
+              "wall_s": 124.181033459
+            }
+          },
+          "fraction_faster_on_candidate": 1.0,
+          "median_command_speedup": 1.6603441001298553,
+          "pairs": 24,
+          "receptors": 8,
+          "staging_inclusive_wall_speedup": {
+            "ci95": [
+              1.6029322122737997,
+              1.7795371862857348
+            ],
+            "equal_receptor_ci95": [
+              1.6005594543097392,
+              1.7862315179057462
+            ],
+            "equal_receptor_ratio": 1.6860895504879392,
+            "ratio": 1.6854670958047968
+          },
+          "wall_speedup": {
+            "ci95": [
+              1.6041679386056804,
+              1.7809601211864028
+            ],
+            "equal_receptor_ci95": [
+              1.6020783859991825,
+              1.7875014673822442
+            ],
+            "equal_receptor_ratio": 1.687554527865987,
+            "ratio": 1.686966841833879
+          }
+        },
+        "reference": {
+          "cpu_speedup": {
+            "ci95": [
+              1.6123938284246118,
+              1.76440720992422
+            ],
+            "equal_receptor_ci95": [
+              1.6127228973209624,
+              1.7612757575178095
+            ],
+            "equal_receptor_ratio": 1.6930633441809917,
+            "ratio": 1.6959204253686029
+          },
+          "engines": {
+            "candidate": {
+              "attempted_ligands_per_s": 0.3012603627386591,
+              "command_status_counts": {
+                "ok": 24
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.3012603627386591,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 3.604786979,
+              "requested": 24,
+              "system_s": 4.093397999999995,
+              "user_s": 46.351322000000046,
+              "wall_s": 79.665309375
+            },
+            "reference": {
+              "attempted_ligands_per_s": 0.1758623995927411,
+              "command_status_counts": {
+                "ok": 24
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.1758623995927411,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 6.1890734375,
+              "requested": 24,
+              "system_s": 5.801439000000002,
+              "user_s": 79.74879200000012,
+              "wall_s": 136.470331666
+            }
+          },
+          "fraction_faster_on_candidate": 1.0,
+          "median_command_speedup": 1.7616595966711062,
+          "pairs": 24,
+          "receptors": 8,
+          "staging_inclusive_wall_speedup": {
+            "ci95": [
+              1.5682224318403382,
+              1.8313500857776697
+            ],
+            "equal_receptor_ci95": [
+              1.5480744278511698,
+              1.8288655061830368
+            ],
+            "equal_receptor_ratio": 1.7025462208774824,
+            "ratio": 1.7110046005008863
+          },
+          "wall_speedup": {
+            "ci95": [
+              1.5702755432970745,
+              1.8333491777705013
+            ],
+            "equal_receptor_ci95": [
+              1.5497769144245366,
+              1.830664337464592
+            ],
+            "equal_receptor_ratio": 1.7043117236918799,
+            "ratio": 1.7130459008651782
+          }
+        }
+      },
+      "exact_pairs": 48,
+      "nonmatching_pairs": [],
+      "pairs": 48,
+      "qualified": true,
+      "repeat": {
+        "output_drift": {
+          "candidate": [],
+          "reference": []
+        },
+        "second_over_first_wall_median": {
+          "candidate": 0.34424114383963633,
+          "reference": 0.33210091041648765
+        }
+      }
+    },
+    "single-4t": {
+      "all_intended": {
+        "cpu_speedup": {
+          "ci95": [
+            1.5619244580669898,
+            1.756480656520987
+          ],
+          "equal_receptor_ci95": [
+            1.5710963275567575,
+            1.748560001273941
+          ],
+          "equal_receptor_ratio": 1.658270238945884,
+          "ratio": 1.6588830703856727
+        },
+        "engines": {
+          "candidate": {
+            "attempted_ligands_per_s": 0.37927935438073446,
+            "command_status_counts": {
+              "ok": 48
+            },
+            "docked": 48,
+            "docked_ligands_per_s": 0.37927935438073446,
+            "failures": 0,
+            "ligand_status_counts": {
+              "docked": 48
+            },
+            "median_command_wall_s": 2.6793058954999998,
+            "requested": 48,
+            "system_s": 8.115075000000019,
+            "user_s": 93.10874299999982,
+            "wall_s": 126.555794418
+          },
+          "reference": {
+            "attempted_ligands_per_s": 0.1990345667354704,
+            "command_status_counts": {
+              "ok": 48
+            },
+            "docked": 48,
+            "docked_ligands_per_s": 0.1990345667354704,
+            "failures": 0,
+            "ligand_status_counts": {
+              "docked": 48
+            },
+            "median_command_wall_s": 5.127003332999999,
+            "requested": 48,
+            "system_s": 11.52588199999997,
+            "user_s": 156.39259600000028,
+            "wall_s": 241.164139412
+          }
+        },
+        "fraction_faster_on_candidate": 1.0,
+        "median_command_speedup": 1.8180287400479882,
+        "pairs": 48,
+        "receptors": 8,
+        "staging_inclusive_wall_speedup": {
+          "ci95": [
+            1.7412140161582714,
+            2.055715565459284
+          ],
+          "equal_receptor_ci95": [
+            1.7737593626748438,
+            2.0481586134905574
+          ],
+          "equal_receptor_ratio": 1.915370311209216,
+          "ratio": 1.903057979400885
+        },
+        "wall_speedup": {
+          "ci95": [
+            1.7435505995094662,
+            2.0582492923624245
+          ],
+          "equal_receptor_ci95": [
+            1.7759773365180507,
+            2.0505557155345557
+          ],
+          "equal_receptor_ratio": 1.9178353511465414,
+          "ratio": 1.9055953978326834
+        }
+      },
+      "by_first_engine": {
+        "candidate": {
+          "cpu_speedup": {
+            "ci95": [
+              1.5610495461317981,
+              1.7497026761211403
+            ],
+            "equal_receptor_ci95": [
+              1.57236392975511,
+              1.7396565871366485
+            ],
+            "equal_receptor_ratio": 1.6576535682369897,
+            "ratio": 1.6602635379610318
+          },
+          "engines": {
+            "candidate": {
+              "attempted_ligands_per_s": 0.3666300514634593,
+              "command_status_counts": {
+                "ok": 24
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.3666300514634593,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 2.933345,
+              "requested": 24,
+              "system_s": 4.101138000000009,
+              "user_s": 47.076915999999756,
+              "wall_s": 65.461082375
+            },
+            "reference": {
+              "attempted_ligands_per_s": 0.19198704651110018,
+              "command_status_counts": {
+                "ok": 24
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.19198704651110018,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 5.4265216875,
+              "requested": 24,
+              "system_s": 5.912849999999986,
+              "user_s": 79.05620700000037,
+              "wall_s": 125.00843383
+            }
+          },
+          "fraction_faster_on_candidate": 1.0,
+          "median_command_speedup": 1.827487112179913,
+          "pairs": 24,
+          "receptors": 8,
+          "staging_inclusive_wall_speedup": {
+            "ci95": [
+              1.7520610269073449,
+              2.0509054820967547
+            ],
+            "equal_receptor_ci95": [
+              1.7639476574618311,
+              2.047429080678051
+            ],
+            "equal_receptor_ratio": 1.9051244210662694,
+            "ratio": 1.9070797364402146
+          },
+          "wall_speedup": {
+            "ci95": [
+              1.7545681845778667,
+              2.0538089091908502
+            ],
+            "equal_receptor_ci95": [
+              1.7663223638345953,
+              2.0501251100212463
+            ],
+            "equal_receptor_ratio": 1.9077157145596617,
+            "ratio": 1.9096603553524727
+          }
+        },
+        "reference": {
+          "cpu_speedup": {
+            "ci95": [
+              1.5578425472491884,
+              1.7715007337020057
+            ],
+            "equal_receptor_ci95": [
+              1.5642561409760851,
+              1.7675022645633078
+            ],
+            "equal_receptor_ratio": 1.6600488190092406,
+            "ratio": 1.6574713696048236
+          },
+          "engines": {
+            "candidate": {
+              "attempted_ligands_per_s": 0.39283268874576566,
+              "command_status_counts": {
+                "ok": 24
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.39283268874576566,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 2.4659479375,
+              "requested": 24,
+              "system_s": 4.013937000000011,
+              "user_s": 46.031827000000064,
+              "wall_s": 61.094712043
+            },
+            "reference": {
+              "attempted_ligands_per_s": 0.20661920892949356,
+              "command_status_counts": {
+                "ok": 24
+              },
+              "docked": 24,
+              "docked_ligands_per_s": 0.20661920892949356,
+              "failures": 0,
+              "ligand_status_counts": {
+                "docked": 24
+              },
+              "median_command_wall_s": 4.5530415205,
+              "requested": 24,
+              "system_s": 5.6130319999999845,
+              "user_s": 77.33638899999991,
+              "wall_s": 116.155705582
+            }
+          },
+          "fraction_faster_on_candidate": 1.0,
+          "median_command_speedup": 1.8077041803247487,
+          "pairs": 24,
+          "receptors": 8,
+          "staging_inclusive_wall_speedup": {
+            "ci95": [
+              1.701358906960485,
+              2.119843814046062
+            ],
+            "equal_receptor_ci95": [
+              1.7376309713195,
+              2.1072033621340442
+            ],
+            "equal_receptor_ratio": 1.9173836685237038,
+            "ratio": 1.898748478857452
+          },
+          "wall_speedup": {
+            "ci95": [
+              1.7034999905842545,
+              2.1224532813921426
+            ],
+            "equal_receptor_ci95": [
+              1.739533052468576,
+              2.1097315194272697
+            ],
+            "equal_receptor_ratio": 1.9198650105882993,
+            "ratio": 1.9012399223724417
+          }
+        }
+      },
+      "exact_pairs": 48,
+      "nonmatching_pairs": [],
+      "pairs": 48,
+      "qualified": true,
+      "repeat": {
+        "output_drift": {
+          "candidate": [],
+          "reference": []
+        },
+        "second_over_first_wall_median": {
+          "candidate": 0.36112144982268307,
+          "reference": 0.3261465507545094
+        }
+      }
+    }
+  }
+}

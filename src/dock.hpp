@@ -269,6 +269,7 @@ public:
          Box box, float spacing, unsigned threads);
     std::size_t prepare(std::span<const Ligand> ligands, unsigned threads);
     std::size_t prepare_all(unsigned threads);
+    bool permits_incremental_archive_maps(unsigned types, unsigned threads) const;
     GridSample sample(Type type, Vec position) const;
     std::vector<ScoreTerms> pose_terms(const Ligand& ligand, std::span<const Vec> heavy_coordinates) const;
     StrainWeights strain_weights() const {

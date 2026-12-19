@@ -1,5 +1,7 @@
 # Benchmarks and target campaigns
 
+For Fixed Dock 0.9, start with the [paired human PoseX study](results/precision09/README.md), the [aligned external comparison](results/precision09/aligned/README.md) and the [geometry model fit](pose_refinement/physics/README.md). To apply the model to your own pocket, follow the [calibration example](../docs/preparation.md#calibrate-a-pocket-for-precision-ranking).
+
 Start with the [project quick start](../README.md#install-and-run) and the [research snapshot](results/README.md). The snapshot includes selected protocols and measured outputs. Paths beginning with `build-` identify historical run archives. These directories are absent from the public package. The small native harness and its deposited inputs are available in a clean checkout.
 
 The development panel contains five public RCSB PDB complexes. The separate holdout contains four structures selected from the Astex Diverse Set before running Fixed Dock on them. The structures and ligand definitions come directly from RCSB in mmCIF and CCD CIF format. The Astex panel uses the deposited coordinates and CCD ligand geometries with the protocol below. The original Astex publication used its own preparation protocol. [Astex Diverse Set paper](https://doi.org/10.1021/jm061277y), [PoseBench Astex manifest](https://huggingface.co/datasets/BioinfoMachineLearning/astex_diverse_set/blob/main/test.csv).

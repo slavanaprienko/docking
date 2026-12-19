@@ -182,6 +182,11 @@ def main():
                         help="Earlier co-crystal and its ligand CCD file, repeatable")
     create.add_argument("--bound", type=Path, action="append", default=[],
                         help="Bound SDF, MOL or MOL2 in the receptor frame, repeatable")
+    create.add_argument("--calibrate", action="store_true",
+                        help="Redock earlier ligands for fixed_dock.refine --pocket")
+    create.add_argument("--archive-binary", type=Path)
+    create.add_argument("--threads", type=int, default=1)
+    create.add_argument("--timeout", type=float, default=180., help="Seconds per calibration search")
     create.add_argument("--out-dir", type=Path, required=True)
     dock = commands.add_parser("dock", help="Rank a new query library against the prepared pocket")
     dock.add_argument("--pocket", type=Path, required=True)
@@ -204,6 +209,8 @@ def main():
     if args.out_dir.exists():
         parser.error("Choose a new output directory")
     if args.action == "prepare":
+        if not 1 <= args.threads <= 256 or not math.isfinite(args.timeout) or args.timeout <= 0:
+            parser.error("Use 1 to 256 threads and a finite positive timeout")
         if args.site_residues and not args.chain:
             parser.error("--site-residues requires --chain")
     else:

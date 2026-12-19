@@ -133,7 +133,11 @@ void accumulate_row(const RowCells& row, float* map, float* strongest, unsigned 
 }
 #endif
 
-#if defined(FIXED_DOCK_PARALLEL_NEON)
+// Match the compiler and floating-point configuration qualified for this fill.
+#if defined(__APPLE__) && defined(__aarch64__) && defined(__clang__) && \
+    defined(__apple_build_version__) && __apple_build_version__ == 21000101 && \
+    defined(NDEBUG) && !defined(__FAST_MATH__)
+#define FIXED_DOCK_INTERLEAVED_FILL
 #include "interleaved_grid.inc"
 #endif
 
@@ -182,6 +186,20 @@ Grid::Grid(std::span<const Atom> receptor, std::span<const Ligand> ligands, Box 
            float spacing, unsigned threads)
     : Grid(receptor, box, spacing) {
     prepare(ligands, threads);
+}
+
+bool Grid::permits_incremental_archive_maps([[maybe_unused]] unsigned types,
+                                           [[maybe_unused]] unsigned threads) const {
+#if defined(FIXED_DOCK_INTERLEAVED_FILL)
+    // Restrict sharing to the fill whose independent type lanes use identical
+    // arithmetic for every supported pack width. Never mix fill algorithms.
+    const auto [nx, ny, nz] = dimensions_;
+    const auto plane = static_cast<std::size_t>(nx) * ny;
+    const auto slabs = std::min(static_cast<unsigned>(nz), 2 * threads);
+    return !weights_ && types > 0 && types <= 24 && plane * std::min(threads, slabs) <= 65536;
+#else
+    return false;
+#endif
 }
 
 std::size_t Grid::prepare(std::span<const Ligand> ligands, unsigned threads) {
@@ -278,7 +296,7 @@ std::size_t Grid::prepare_types(const std::array<bool, type_count>& needed, unsi
     if (weights_) {
         fill_weighted_grid(types, threads);
     } else
-#if defined(FIXED_DOCK_PARALLEL_NEON)
+#if defined(FIXED_DOCK_INTERLEAVED_FILL)
     if (!fill_interleaved(types, sites_, receptor_types, dimensions_, spacing_, maps, bond_maps, threads))
 #endif
     {

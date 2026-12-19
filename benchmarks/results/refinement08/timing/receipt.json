@@ -1,0 +1,609 @@
+{
+  "accuracy": {
+    "engines": {
+      "fixed": {
+        "archived_statuses": {
+          "ok": 612
+        },
+        "endpoints": {
+          "energy_joint_first": {
+            "archived": 222,
+            "fresh": 222,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "energy_joint_nine": {
+            "archived": 394,
+            "fresh": 394,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "geom_first": {
+            "archived": 222,
+            "fresh": 222,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "geom_nine": {
+            "archived": 394,
+            "fresh": 394,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "joint_first": {
+            "archived": 222,
+            "fresh": 222,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "joint_nine": {
+            "archived": 394,
+            "fresh": 394,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "short_energy_joint_first": {
+            "archived": 222,
+            "fresh": 202,
+            "losses_vs_archived": 20,
+            "wins_vs_archived": 0
+          },
+          "short_energy_joint_nine": {
+            "archived": 393,
+            "fresh": 362,
+            "losses_vs_archived": 31,
+            "wins_vs_archived": 0
+          },
+          "valid_first": {
+            "archived": 610,
+            "fresh": 610,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "valid_nine": {
+            "archived": 612,
+            "fresh": 612,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          }
+        },
+        "fresh_statuses": {
+          "ok": 612
+        }
+      },
+      "refined": {
+        "archived_statuses": {
+          "ok": 612
+        },
+        "endpoints": {
+          "energy_joint_first": {
+            "archived": 273,
+            "fresh": 273,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "energy_joint_nine": {
+            "archived": 414,
+            "fresh": 414,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "geom_first": {
+            "archived": 275,
+            "fresh": 275,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "geom_nine": {
+            "archived": 414,
+            "fresh": 414,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "joint_first": {
+            "archived": 273,
+            "fresh": 273,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "joint_nine": {
+            "archived": 414,
+            "fresh": 414,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "short_energy_joint_first": {
+            "archived": 271,
+            "fresh": 251,
+            "losses_vs_archived": 20,
+            "wins_vs_archived": 0
+          },
+          "short_energy_joint_nine": {
+            "archived": 411,
+            "fresh": 380,
+            "losses_vs_archived": 31,
+            "wins_vs_archived": 0
+          },
+          "valid_first": {
+            "archived": 608,
+            "fresh": 608,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "valid_nine": {
+            "archived": 612,
+            "fresh": 612,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          }
+        },
+        "fresh_statuses": {
+          "ok": 612
+        }
+      },
+      "vina": {
+        "archived_statuses": {
+          "ok": 612
+        },
+        "endpoints": {
+          "energy_joint_first": {
+            "archived": 159,
+            "fresh": 159,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "energy_joint_nine": {
+            "archived": 263,
+            "fresh": 262,
+            "losses_vs_archived": 1,
+            "wins_vs_archived": 0
+          },
+          "geom_first": {
+            "archived": 162,
+            "fresh": 162,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "geom_nine": {
+            "archived": 268,
+            "fresh": 267,
+            "losses_vs_archived": 1,
+            "wins_vs_archived": 0
+          },
+          "joint_first": {
+            "archived": 159,
+            "fresh": 159,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "joint_nine": {
+            "archived": 263,
+            "fresh": 262,
+            "losses_vs_archived": 1,
+            "wins_vs_archived": 0
+          },
+          "short_energy_joint_first": {
+            "archived": 158,
+            "fresh": 158,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "short_energy_joint_nine": {
+            "archived": 261,
+            "fresh": 261,
+            "losses_vs_archived": 0,
+            "wins_vs_archived": 0
+          },
+          "valid_first": {
+            "archived": 595,
+            "fresh": 590,
+            "losses_vs_archived": 5,
+            "wins_vs_archived": 0
+          },
+          "valid_nine": {
+            "archived": 609,
+            "fresh": 604,
+            "losses_vs_archived": 5,
+            "wins_vs_archived": 0
+          }
+        },
+        "fresh_statuses": {
+          "ok": 607,
+          "timeout": 5
+        }
+      }
+    },
+    "n_cases": 612,
+    "new_audits": 11012,
+    "paired": {
+      "fixed_vs_vina": {
+        "all": {
+          "endpoints": {
+            "energy_joint_first": {
+              "fixed_wins": 102,
+              "ties": 471,
+              "vina_wins": 39
+            },
+            "energy_joint_nine": {
+              "fixed_wins": 165,
+              "ties": 414,
+              "vina_wins": 33
+            },
+            "geom_first": {
+              "fixed_wins": 101,
+              "ties": 470,
+              "vina_wins": 41
+            },
+            "geom_nine": {
+              "fixed_wins": 162,
+              "ties": 415,
+              "vina_wins": 35
+            },
+            "joint_first": {
+              "fixed_wins": 102,
+              "ties": 471,
+              "vina_wins": 39
+            },
+            "joint_nine": {
+              "fixed_wins": 165,
+              "ties": 414,
+              "vina_wins": 33
+            },
+            "short_energy_joint_first": {
+              "fixed_wins": 87,
+              "ties": 482,
+              "vina_wins": 43
+            },
+            "short_energy_joint_nine": {
+              "fixed_wins": 142,
+              "ties": 429,
+              "vina_wins": 41
+            },
+            "valid_first": {
+              "fixed_wins": 22,
+              "ties": 588,
+              "vina_wins": 2
+            },
+            "valid_nine": {
+              "fixed_wins": 8,
+              "ties": 604,
+              "vina_wins": 0
+            }
+          },
+          "n": 612
+        },
+        "both_success": {
+          "endpoints": {
+            "energy_joint_first": {
+              "fixed_wins": 101,
+              "ties": 467,
+              "vina_wins": 39
+            },
+            "energy_joint_nine": {
+              "fixed_wins": 163,
+              "ties": 411,
+              "vina_wins": 33
+            },
+            "geom_first": {
+              "fixed_wins": 100,
+              "ties": 466,
+              "vina_wins": 41
+            },
+            "geom_nine": {
+              "fixed_wins": 160,
+              "ties": 412,
+              "vina_wins": 35
+            },
+            "joint_first": {
+              "fixed_wins": 101,
+              "ties": 467,
+              "vina_wins": 39
+            },
+            "joint_nine": {
+              "fixed_wins": 163,
+              "ties": 411,
+              "vina_wins": 33
+            },
+            "short_energy_joint_first": {
+              "fixed_wins": 87,
+              "ties": 477,
+              "vina_wins": 43
+            },
+            "short_energy_joint_nine": {
+              "fixed_wins": 142,
+              "ties": 424,
+              "vina_wins": 41
+            },
+            "valid_first": {
+              "fixed_wins": 17,
+              "ties": 588,
+              "vina_wins": 2
+            },
+            "valid_nine": {
+              "fixed_wins": 3,
+              "ties": 604,
+              "vina_wins": 0
+            }
+          },
+          "n": 607
+        }
+      },
+      "refined_vs_fixed": {
+        "all": {
+          "endpoints": {
+            "energy_joint_first": {
+              "fixed_wins": 12,
+              "refined_wins": 63,
+              "ties": 537
+            },
+            "energy_joint_nine": {
+              "fixed_wins": 8,
+              "refined_wins": 28,
+              "ties": 576
+            },
+            "geom_first": {
+              "fixed_wins": 10,
+              "refined_wins": 63,
+              "ties": 539
+            },
+            "geom_nine": {
+              "fixed_wins": 8,
+              "refined_wins": 28,
+              "ties": 576
+            },
+            "joint_first": {
+              "fixed_wins": 12,
+              "refined_wins": 63,
+              "ties": 537
+            },
+            "joint_nine": {
+              "fixed_wins": 8,
+              "refined_wins": 28,
+              "ties": 576
+            },
+            "short_energy_joint_first": {
+              "fixed_wins": 9,
+              "refined_wins": 58,
+              "ties": 545
+            },
+            "short_energy_joint_nine": {
+              "fixed_wins": 8,
+              "refined_wins": 26,
+              "ties": 578
+            },
+            "valid_first": {
+              "fixed_wins": 4,
+              "refined_wins": 2,
+              "ties": 606
+            },
+            "valid_nine": {
+              "fixed_wins": 0,
+              "refined_wins": 0,
+              "ties": 612
+            }
+          },
+          "n": 612
+        },
+        "both_success": {
+          "endpoints": {
+            "energy_joint_first": {
+              "fixed_wins": 12,
+              "refined_wins": 63,
+              "ties": 537
+            },
+            "energy_joint_nine": {
+              "fixed_wins": 8,
+              "refined_wins": 28,
+              "ties": 576
+            },
+            "geom_first": {
+              "fixed_wins": 10,
+              "refined_wins": 63,
+              "ties": 539
+            },
+            "geom_nine": {
+              "fixed_wins": 8,
+              "refined_wins": 28,
+              "ties": 576
+            },
+            "joint_first": {
+              "fixed_wins": 12,
+              "refined_wins": 63,
+              "ties": 537
+            },
+            "joint_nine": {
+              "fixed_wins": 8,
+              "refined_wins": 28,
+              "ties": 576
+            },
+            "short_energy_joint_first": {
+              "fixed_wins": 9,
+              "refined_wins": 58,
+              "ties": 545
+            },
+            "short_energy_joint_nine": {
+              "fixed_wins": 8,
+              "refined_wins": 26,
+              "ties": 578
+            },
+            "valid_first": {
+              "fixed_wins": 4,
+              "refined_wins": 2,
+              "ties": 606
+            },
+            "valid_nine": {
+              "fixed_wins": 0,
+              "refined_wins": 0,
+              "ties": 612
+            }
+          },
+          "n": 612
+        }
+      },
+      "refined_vs_vina": {
+        "all": {
+          "endpoints": {
+            "energy_joint_first": {
+              "refined_wins": 140,
+              "ties": 446,
+              "vina_wins": 26
+            },
+            "energy_joint_nine": {
+              "refined_wins": 170,
+              "ties": 424,
+              "vina_wins": 18
+            },
+            "geom_first": {
+              "refined_wins": 140,
+              "ties": 445,
+              "vina_wins": 27
+            },
+            "geom_nine": {
+              "refined_wins": 168,
+              "ties": 423,
+              "vina_wins": 21
+            },
+            "joint_first": {
+              "refined_wins": 140,
+              "ties": 446,
+              "vina_wins": 26
+            },
+            "joint_nine": {
+              "refined_wins": 170,
+              "ties": 424,
+              "vina_wins": 18
+            },
+            "short_energy_joint_first": {
+              "refined_wins": 124,
+              "ties": 457,
+              "vina_wins": 31
+            },
+            "short_energy_joint_nine": {
+              "refined_wins": 145,
+              "ties": 441,
+              "vina_wins": 26
+            },
+            "valid_first": {
+              "refined_wins": 22,
+              "ties": 586,
+              "vina_wins": 4
+            },
+            "valid_nine": {
+              "refined_wins": 8,
+              "ties": 604,
+              "vina_wins": 0
+            }
+          },
+          "n": 612
+        },
+        "both_success": {
+          "endpoints": {
+            "energy_joint_first": {
+              "refined_wins": 139,
+              "ties": 442,
+              "vina_wins": 26
+            },
+            "energy_joint_nine": {
+              "refined_wins": 168,
+              "ties": 421,
+              "vina_wins": 18
+            },
+            "geom_first": {
+              "refined_wins": 139,
+              "ties": 441,
+              "vina_wins": 27
+            },
+            "geom_nine": {
+              "refined_wins": 166,
+              "ties": 420,
+              "vina_wins": 21
+            },
+            "joint_first": {
+              "refined_wins": 139,
+              "ties": 442,
+              "vina_wins": 26
+            },
+            "joint_nine": {
+              "refined_wins": 168,
+              "ties": 421,
+              "vina_wins": 18
+            },
+            "short_energy_joint_first": {
+              "refined_wins": 124,
+              "ties": 452,
+              "vina_wins": 31
+            },
+            "short_energy_joint_nine": {
+              "refined_wins": 145,
+              "ties": 436,
+              "vina_wins": 26
+            },
+            "valid_first": {
+              "refined_wins": 17,
+              "ties": 586,
+              "vina_wins": 4
+            },
+            "valid_nine": {
+              "refined_wins": 3,
+              "ties": 604,
+              "vina_wins": 0
+            }
+          },
+          "n": 607
+        }
+      }
+    },
+    "reused_audits": 5339
+  },
+  "accuracy_environment": {
+    "gemmi": "0.7.5",
+    "numpy": "2.5.5",
+    "posebusters": "0.6.5",
+    "rdkit": "2026.9.3"
+  },
+  "archived": {
+    "primary_evaluation_sha256": "a93492054fb6a04ec7482d4d0620e8bdb2307d1a5894a1de15a752408cae744b",
+    "primary_prediction_seal_sha256": "684210d37521a813ccc32dc6e4684b308bc845b37b2954df1933ec9daabb22a9",
+    "reference_archive_sha256": "66e2314ddcd9eea769a8fb000ffe21be5d6bbf799eb3ebe288ad657490eae186",
+    "refine_evaluation_sha256": "c3a23459c04f90fda78850d10ef40ff1a53b0473f9341fd6ca2f79d246659ff8",
+    "refine_prediction_seal_sha256": "03fd0f4df620078806ca8d4deecd3ef260021df783a8c752f77a4ec1325f2151"
+  },
+  "evaluation_packets_sha256": "175cb2a1b6c5c834a730f215027e1f168744c0478ce3ce1842861af96a432f1a",
+  "evaluation_report_sha256": "3f508952194473cb0306d53a8e93ce2dcbe991315ca6806b10d4a1805b04427f",
+  "evaluation_sha256": "866dcc1945ee6d025fd57cd7301606ce964c4294ba01664e5f55781fa4382a0d",
+  "export_code_sha256": "2d32efa17245cfa3a1ca0fc808144feb2bb23f4f01d80c8237183b209c499545",
+  "files": {
+    "publication.py": "5d2a5aef0ce70a0aadad9bae7a78451b0e8e87b605ff5a319bb16e8a8ea93475",
+    "repeats.csv.gz": "d3a5ea8497451fb2cadb88be410d66156e1dde8552024df095e595a5038ca4ac",
+    "runtime.py": "64f83381ba1fbe4d28dd697642598824c0a130c60ce3ac1c3945b688204ebc59",
+    "supplement.py": "54c8d95d5d9428a3dc93f5c76767c81e9ac155d584f1a415d9ce155778811659",
+    "test_supplement.py": "d79a2b816799c17040601649a24fb92a26307cb4431c132d9017120a3588f5da",
+    "timing.csv.gz": "916d82291c14ab18398c73c13be1475bf2a4e663323a70649a0297dc0ad62931"
+  },
+  "host": {
+    "arch": "arm64",
+    "cpu": "Apple M2",
+    "cpus": 8,
+    "macOS": "26.5.2",
+    "nice": 0,
+    "python": "3.12.0"
+  },
+  "n_cases": 612,
+  "n_no_pb115": 236,
+  "n_repeats": 36,
+  "plan_sha256": "25e8513b26a69b831fb11f4ae7a66ee6f0906df3996e0bcf8e1c2fe90d4cd8f2",
+  "public_inputs": {
+    "posex-cases.csv": "95e900aa0d4f543819f01ab64a0cce0d9b775c7fde92f9b646cf88fbec948ff5",
+    "posex-receipt.json": "bd7cc831b28b1ea5106dd9f5140834efe87ceb7f3387d1064b4d15184d6c5b62",
+    "posex.csv": "9a81a123c633ac82a4fb98a20bb37c0a6db1c188439d755ec12cf6f97ae42ce2"
+  },
+  "repeat_seal_sha256": "043ea218cb36799ae80ed1d8750d340fdcfb1a6b9bd03e1a80e708da8fc2c0ae",
+  "schema": 1,
+  "timing_environment": {
+    "gemmi": "0.7.5",
+    "meeko": "0.8.0",
+    "numpy": "1.26.4",
+    "rdkit": "2023.9.5"
+  },
+  "timing_seal_sha256": "c71139f06777501782bb8c2bf88a2684e95958ca3cb6d7df7ce4d2f10282d4a4"
+}

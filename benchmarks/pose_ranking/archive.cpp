@@ -1,4 +1,5 @@
 // Write native candidate poses and optional ranking data without reference inputs.
+#include "archive_worker.hpp"
 #include "historical_search.hpp"
 #include "pose_ranker.hpp"
 
@@ -9,6 +10,7 @@
 #include <fstream>
 #include <iostream>
 #include <limits>
+#include <memory>
 #include <stdexcept>
 #include <string_view>
 #include <unordered_map>
@@ -19,7 +21,9 @@ namespace {
 constexpr std::string_view usage =
     "usage: fixed-dock-pose-archive --receptor FILE --ligand FILE --center X Y Z --size X Y Z "
     "[--chain ID] [--seed N] [--threads N] [--pose-ranker FDPOSE1 | --training] "
-    "[--historical-guide FDHMAP1 --historical-output FDHIST1 [--historical-arms both|free|release]]";
+    "[--historical-guide FDHMAP1 --historical-output FDHIST1 [--historical-arms both|free|release]]\n"
+    "       fixed-dock-pose-archive --worker --receptor FILE --center X Y Z --size X Y Z "
+    "[--chain ID] [--threads N] --pose-ranker FDPOSE1";
 constexpr unsigned mode_limit = 24;
 constexpr std::uint32_t ranked_flag = 1, training_flag = 2;
 static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559);
@@ -32,6 +36,7 @@ struct Options {
     std::uint64_t seed = 1;
     unsigned threads = 1;
     bool training = false;
+    bool worker = false;
     dock::HistoricalArms historical_arms = dock::HistoricalArms::both;
 };
 
@@ -71,6 +76,7 @@ Options parse(int argc, char** argv) {
             options.ranker = value();
             if (options.ranker.empty()) throw std::runtime_error("--pose-ranker requires a file");
         } else if (name == "--training") options.training = true;
+        else if (name == "--worker") options.worker = true;
         else if (name == "--threads") {
             const std::string_view token(value());
             const auto [end, error] = std::from_chars(token.data(), token.data() + token.size(), options.threads);
@@ -84,8 +90,12 @@ Options parse(int argc, char** argv) {
                 throw std::runtime_error("--seed requires an unsigned 64-bit integer");
         } else throw std::runtime_error("unknown option " + std::string(name));
     }
-    if (options.receptor.empty() || options.ligand.empty() || !options.center || !options.size)
+    if (options.receptor.empty() || (!options.worker && options.ligand.empty()) || !options.center || !options.size)
         throw std::runtime_error(std::string(usage));
+    if (options.worker && (options.ranker.empty() || seen.contains("--ligand") || seen.contains("--seed") ||
+                           options.training || seen.contains("--historical-guide") ||
+                           seen.contains("--historical-output") || seen.contains("--historical-arms")))
+        throw std::runtime_error("worker requires a ranker and accepts ligand and seed only through stdin");
     if (options.training && !options.ranker.empty())
         throw std::runtime_error("--training and --pose-ranker are mutually exclusive");
     if (seen.contains("--historical-guide") || seen.contains("--historical-output") || seen.contains("--historical-arms")) {
@@ -266,9 +276,59 @@ void write_historical(const Options& options, const dock::Grid& grid, std::span<
         throw std::runtime_error("could not write historical pose sidecar");
 }
 
-std::string build_archive(const Options& options) {
-    const auto receptor = dock::read_receptor(options.receptor, options.chain);
-    const auto ligand = dock::read_ligand(options.ligand);
+// Own at most one grid. The native grid enforces its 768 MiB map limit.
+class PocketGrid {
+    std::span<const dock::Atom> receptor_;
+    dock::Box box_;
+    unsigned threads_;
+    std::unique_ptr<dock::Grid> grid_;
+    std::uint64_t resident_{};
+    bool incremental_{};
+
+    void reset() {
+        grid_.reset();
+        resident_ = 0;
+        incremental_ = false;
+    }
+
+public:
+    PocketGrid(std::span<const dock::Atom> receptor, dock::Box box, unsigned threads)
+        : receptor_(receptor), box_(box), threads_(threads) {}
+
+    const dock::Grid& prepare(const dock::Ligand& ligand) {
+        static_assert(dock::type_count <= 64);
+        std::uint64_t needed{};
+        for (const auto i : ligand.heavy_atoms)
+            needed |= std::uint64_t{1} << dock::type_index(ligand.atoms.at(i).type);
+        const bool share = grid_ && incremental_ &&
+            grid_->permits_incremental_archive_maps(std::popcount(needed), threads_);
+        if (grid_ && (share ? (needed & resident_) == needed : !incremental_ && needed == resident_))
+            return *grid_;
+
+        if (share) {
+            try {
+                grid_->prepare(std::span(&ligand, 1), threads_);
+                resident_ |= needed;
+                return *grid_;
+            } catch (const std::exception&) {
+                // A large union can exceed the native memory cap even when the
+                // request fits alone. Discard any partially prepared state.
+                reset();
+            }
+        }
+
+        reset();
+        auto grid = std::make_unique<dock::Grid>(receptor_, std::span(&ligand, 1), box_, 0.375f, threads_);
+        incremental_ = grid->permits_incremental_archive_maps(std::popcount(needed), threads_);
+        resident_ = needed;
+        grid_ = std::move(grid);
+        return *grid_;
+    }
+};
+
+std::string build_archive(const Options& options, std::span<const dock::Atom> receptor,
+                          const dock::Ligand& ligand, const dock::PoseRanker* ranker,
+                          PocketGrid& grids) {
     std::string names;
     std::unordered_set<std::string_view> seen_names;
     for (const auto atom : ligand.heavy_atoms) {
@@ -280,12 +340,10 @@ std::string build_archive(const Options& options) {
     }
     if (ligand.heavy_atoms.empty()) throw std::runtime_error("ligand has no heavy atoms");
 
-    std::optional<dock::PoseRanker> ranker;
-    if (!options.ranker.empty()) ranker.emplace(options.ranker);
     std::vector<dock::HistoricalMapping> mappings;
     if (!options.historical_guide.empty()) mappings = read_historical_guide(options.historical_guide, ligand);
     const dock::Box box{*options.center, *options.size};
-    const dock::Grid grid(receptor, std::span(&ligand, 1), box, 0.375f, options.threads);
+    const auto& grid = grids.prepare(ligand);
     dock::SearchOptions search;
     search.thorough();
     search.modes = mode_limit;
@@ -363,6 +421,73 @@ std::string build_archive(const Options& options) {
     return bytes;
 }
 
+std::string build_once(const Options& options) {
+    const auto receptor = dock::read_receptor(options.receptor, options.chain);
+    const auto ligand = dock::read_ligand(options.ligand);
+    std::optional<dock::PoseRanker> ranker;
+    if (!options.ranker.empty()) ranker.emplace(options.ranker);
+    PocketGrid grids(receptor, {*options.center, *options.size}, options.threads);
+    return build_archive(options, receptor, ligand, ranker ? &*ranker : nullptr, grids);
+}
+
+template<std::unsigned_integral Integer>
+Integer decode(const char* bytes) {
+    Integer result{};
+    for (std::size_t i = 0; i < sizeof(Integer); ++i)
+        result |= static_cast<Integer>(static_cast<unsigned char>(bytes[i])) << (8 * i);
+    return result;
+}
+
+void respond(std::ostream& output, std::uint32_t status, std::string_view bytes) {
+    std::string header;
+    append(header, status);
+    append(header, count(bytes.size()));
+    output.write(header.data(), static_cast<std::streamsize>(header.size()));
+    output.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
+    if (!output.flush()) throw std::runtime_error("could not write worker response");
+}
+
+int worker(Options options, std::istream& input, std::ostream& output) {
+    constexpr std::size_t maximum_path = 4096;
+    constexpr std::uint32_t maximum_frame = 1024 * 1024;
+    constexpr std::uintmax_t maximum_ligand = 16 * 1024 * 1024;
+    const auto receptor = dock::read_receptor(options.receptor, options.chain);
+    const dock::PoseRanker ranker(options.ranker);
+    PocketGrid grids(receptor, {*options.center, *options.size}, options.threads);
+    std::array<char, sizeof(std::uint32_t)> header{};
+    for (;;) {
+        input.read(header.data(), header.size());
+        if (input.eof() && input.gcount() == 0) return 0;
+        if (!input || decode<std::uint32_t>(header.data()) > maximum_frame) {
+            respond(output, 1, "invalid worker frame length");
+            return 1;
+        }
+        std::string payload(decode<std::uint32_t>(header.data()), '\0');
+        if (!input.read(payload.data(), static_cast<std::streamsize>(payload.size()))) {
+            respond(output, 1, "truncated worker frame");
+            return 1;
+        }
+        std::string bytes;
+        try {
+            constexpr auto seed_size = sizeof(options.seed);
+            if (payload.size() <= seed_size || payload.size() > seed_size + maximum_path ||
+                payload.find('\0', seed_size) != std::string::npos)
+                throw std::runtime_error("invalid worker ligand path");
+            options.seed = decode<std::uint64_t>(payload.data());
+            options.ligand = payload.substr(seed_size);
+            if (!std::filesystem::is_regular_file(options.ligand) ||
+                std::filesystem::file_size(options.ligand) > maximum_ligand)
+                throw std::runtime_error("worker ligand must be a regular file no larger than 16 MiB");
+            const auto ligand = dock::read_archive_worker_ligand(options.ligand);
+            bytes = build_archive(options, receptor, ligand, &ranker, grids);
+        } catch (const std::exception& error) {
+            respond(output, 1, std::string_view(error.what()).substr(0, 4096));
+            continue;
+        }
+        respond(output, 0, bytes);
+    }
+}
+
 } // namespace
 
 int main(int argc, char** argv) {
@@ -371,7 +496,13 @@ int main(int argc, char** argv) {
             std::cout << usage << '\n';
             return 0;
         }
-        const auto bytes = build_archive(parse(argc, argv));
+        const auto options = parse(argc, argv);
+        if (options.worker) {
+            std::ios::sync_with_stdio(false);
+            std::cin.tie(nullptr);
+            return worker(options, std::cin, std::cout);
+        }
+        const auto bytes = build_once(options);
         std::cout.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
         if (!std::cout.flush()) throw std::runtime_error("could not write native pose archive");
     } catch (const std::exception& error) {

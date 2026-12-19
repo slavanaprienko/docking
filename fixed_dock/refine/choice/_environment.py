@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
 
+from .._prepared import prepared
 from ._site_geometry import (
     bell, bond_axes, dot, enclosure, hbond_range, max_at, min_at, oriented_factors, ramp,
     ring_geometry, sum_at, unit,
@@ -88,10 +89,10 @@ def internal_context(ligand, xyz, confidence, normal, hydrogen):
                      (np.square(hydrogen).sum(axis=-1) > .25).any(axis=-1)), axis=-1).reshape(n, atoms, -1)
 
 
-def aromatic_environment(ligand, receptor, xyz, center, normal):
+def aromatic_environment(ligand, receptor, xyz, center, normal, *, include_atoms=True):
     n, atoms, _ = xyz.shape
     out = np.zeros((n, atoms, len(AROMATIC_NAMES)), np.float32)
-    if len(receptor.ring_center):
+    if include_atoms and len(receptor.ring_center):
         delta = xyz[:, :, None] - receptor.ring_center[None, None]
         r = np.linalg.norm(delta, axis=-1)
         vertical = abs(np.einsum("parj,rj->par", delta, receptor.ring_normal))
@@ -203,7 +204,8 @@ class AtomEnvironment:
     @classmethod
     def from_files(cls, receptor_cif, ligand_cif, chain=None):
         """Load one receptor mmCIF and one graph-only ligand CCD mmCIF."""
-        return cls(Receptor.from_cif(Path(receptor_cif), chain), Ligand.from_ccd(Path(ligand_cif)))
+        return cls(prepared(Receptor.from_cif, Path(receptor_cif), chain),
+                   Ligand.from_ccd(Path(ligand_cif)))
 
     def transform(self, xyz_A, *, hydrogen_xyz_A=None, atom_names=None, batch_size=16):
         """Return C-contiguous float32 with axes pose, heavy CCD atom, and feature."""

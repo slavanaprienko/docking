@@ -9,6 +9,7 @@ import gemmi
 import numpy as np
 from scipy.spatial import cKDTree
 
+from .._prepared import prepared
 from ._native import ligand_properties, receptor_properties
 
 
@@ -167,9 +168,9 @@ def receptor_bonds(xyz, tree, atom_keys, metal, residue_index):
     return np.asarray(edges, dtype=np.intp).reshape(-1, 2)
 
 
-def _receptor_rows(lib, path, chain, center):
+def _receptor_columns(path, chain):
     records = _receptor_records(path, chain)
-    xyz = np.array([position(atom) for _, atom in records]) - center
+    xyz = np.array([position(atom) for _, atom in records])
     atom_keys = tuple((residue, atom[2]) for residue, atom in records)
     if len(set(atom_keys)) != len(atom_keys):
         raise ValueError("Prepared receptor contains duplicate selected atom identities")
@@ -179,6 +180,14 @@ def _receptor_rows(lib, path, chain, center):
     elements = [atom[1].upper() for _, atom in records]
     residues = [r.residue for r, _ in records]
     metal = np.array([r.kind == "metal" for r, _ in records])
+    return xyz, atom_keys, residue_index, names, elements, residues, metal
+
+
+def _receptor_rows(lib, path, chain, center):
+    # Typing and bond tests use the same centered floats as the uncached path.
+    data = prepared(_receptor_columns, path, chain)
+    coordinates, atom_keys, residue_index, names, elements, residues, metal = data
+    xyz = coordinates - center
     native = receptor_properties(lib, names, elements, residues, xyz)
     tree = cKDTree(xyz)
     native[:, 3:6] = outward(xyz, receptor_bonds(xyz, tree, atom_keys, metal, residue_index))

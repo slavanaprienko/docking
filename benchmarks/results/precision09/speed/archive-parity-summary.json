@@ -1,0 +1,74 @@
+{
+  "archive_build_configurations": {
+    "native09": "Qualified AppleClang native ARM64 release archive with vector search",
+    "portable09": "Portable ARM64 release archive"
+  },
+  "archive_comparison": "Exact comparison of complete validated FDARCH1 bytes for successful docks.",
+  "archive_executable_sha256": {
+    "native09": "17fd1190d064708e81eafddd43b12c9a9a1ce9833f97577b98d44ccb593f16d6",
+    "portable09": "89f1f1b4595b879d888f60967b8b5781ee509df1321bed7603fd07809dabbb3f",
+    "public080": "e25641dc052eb61e244faf951c04a3979a94a5b3a323dad91fce78b19a20e808"
+  },
+  "box_size_A": [
+    20,
+    20,
+    20
+  ],
+  "by_size_band": {
+    "large": {
+      "native09_exact": 38,
+      "planned": 40,
+      "portable09_exact": 38,
+      "unsupported_input": 2
+    },
+    "medium": {
+      "native09_exact": 40,
+      "planned": 40,
+      "portable09_exact": 40
+    },
+    "small": {
+      "native09_exact": 37,
+      "planned": 40,
+      "portable09_exact": 37,
+      "unsupported_input": 3
+    }
+  },
+  "csv_sha256": "39dabefad4d8d705cf48e4869b234ee526f1f23e639cd853c33e2a1746051589",
+  "exact_archive_matches_against_public080": {
+    "native09": 115,
+    "portable09": 115
+  },
+  "original_speed_panel_slots": 24,
+  "planned_slots": 120,
+  "platform": "Apple arm64",
+  "qualification_plan_sha256": "be85a0e89b32aaa45a1978c2c80b6ef293d8a7f75ac3aca6ae1c75146a141016",
+  "qualification_seal_sha256": "1de7a7172acd1cd0dbb3f2b1a5a843e189c561ff6c390b2cccfdfaa62ad9f7fc",
+  "ranker_sha256": "6ece142c14639e08f1d0bebc46d3774ef8d784d24504edfbb87c33863c3c9616",
+  "reference_baseline_replays": 115,
+  "roster_sha256": "1f13388306ee318f647a30d1a10460ec9af259fc351681cefabfe503481dc307",
+  "schema": 1,
+  "scope": "historical human known-pocket native archive parity",
+  "seed": 1,
+  "size_bands_heavy_atoms": {
+    "large": "33 or more",
+    "medium": "21\u201332",
+    "small": "2\u201320"
+  },
+  "status_counts": {
+    "native09": {
+      "ok": 115,
+      "unsupported_input": 5
+    },
+    "portable09": {
+      "ok": 115,
+      "unsupported_input": 5
+    },
+    "public080": {
+      "ok": 115,
+      "unsupported_input": 5
+    }
+  },
+  "threads": 1,
+  "unsupported_input": "The existing CCD component-type check excluded these slots before execution. All slots were retained.",
+  "unsupported_inputs": 5
+}

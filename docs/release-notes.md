@@ -1,3 +1,18 @@
+# Fixed Dock 0.9.0
+
+On 638 human PoseX cross-docks, **312 first poses** met both the geometry and physical criteria with earlier co-crystals, up from **282** in the matched 0.8 procedure. Among nine poses, recoveries rose from 436 to 455. The new unassisted workflow gained five first poses, from 278 to 283. The [paired results](../benchmarks/results/precision09/README.md) include failed preparations, estimates by receptor group and the subset outside the prior receptor panel. This was a retrospective comparison. Performance on a new protein remains uncertain.
+
+On 24 molecules at eight pockets, the 0.9 implementation ran the previous unassisted procedure **1.70× to 3.07× faster** across the tested thread counts and batch sizes. All 128 paired commands reproduced the earlier outputs. The new precision method adds work. Its [separate timing study](../benchmarks/results/precision09/speed/README.md) includes elapsed and CPU seconds for both methods.
+
+## Use 0.9
+
+- `python -m fixed_dock.refine` now defaults to `--method precision`. It adds fitted interaction geometry and a bounded coordinate adjustment. Use `--method both` to run the unassisted 0.8 procedure. The ordinary native command retains its default energy ordering.
+- [Prepare a pocket](preparation.md#calibrate-a-pocket-for-precision-ranking) with `python -m fixed_dock.history prepare --calibrate` and reuse it with `python -m fixed_dock.refine --pocket DIR`. The directory stores earlier ligand observations, native redock alternatives and digests. A pocket made without the flag supplies the original shape and common-core evidence.
+- [Run the two-receptor example](preparation.md#run-both-calibrated-receptors) with `--precision` to follow each selected pose back to its receptor and inspect contacts.
+- [Refit the geometry coefficients](../benchmarks/pose_refinement/physics/README.md) from the included sufficient statistics. Use the [aligned comparison](../benchmarks/results/precision09/aligned/README.md) for published neural methods and the [screening study](../benchmarks/results/transfer/README.md#screening-with-known-assay-labels) for active-compound ranking.
+
+**Upgrading from 0.8** requires rebuilding the archive exporter and refinement library or installing [both matching downloads](installation.md#use-the-prebuilt-apple-silicon-binaries). The Python tools can reuse the native search process and receptor features for several molecules. Keep the source, binaries and weights from the same version.
+
 # Fixed Dock 0.8.0
 
 **Better first poses from the same search.** On 638 retrospective human PoseX cross-docks, Fixed Dock 0.8 recovered 278 correct first poses, compared with 227 in 0.7. The new models gained 63 cases and lost 12. The paired gain was 8.0 percentage points (95% interval 4.9 to 10.9), or 6.6 points with equal weight per receptor group. Within nine poses, recovery rose from 405 to 425.

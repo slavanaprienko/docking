@@ -21,6 +21,12 @@
 #define FIXED_DOCK_SCREEN_FOUR
 #endif
 
+#if defined(FIXED_DOCK_ARCHIVE_VECTOR) && defined(FIXED_DOCK_SCREEN_FOUR) && \
+    defined(__apple_build_version__) && \
+    __apple_build_version__ == 21000101 && defined(NDEBUG)
+#define FIXED_DOCK_VECTOR_SEARCH_QUALIFIED
+#endif
+
 namespace dock {
 
 #if defined(FIXED_DOCK_SCREEN_FOUR)
@@ -73,9 +79,13 @@ struct SeedSampler {
         }
     };
 
-    template<bool Gradient = false>
-    static Four sample(const Grid& grid, std::conditional_t<Gradient, std::array<Type, 4>, Type> type,
-                       Points position, Points* gradient = nullptr) {
+    using Maps = std::array<const float*, 4>;
+    static const float* values(const Grid& grid, Type type) {
+        return grid.values_[type_index(type)].data();
+    }
+
+    template<bool Gradient = false, class Source = std::conditional_t<Gradient, std::array<Type, 4>, Type>>
+    static Four sample(const Grid& grid, Source type, Points position, Points* gradient = nullptr) {
         struct Cell { int32x4_t index; Four fraction, delta; };
         auto cell = [](Four point, float lo, float hi, float inverse_step, int count) {
             const Four bounded = vmaxnmq_f32(vdupq_n_f32(lo), vminnmq_f32(point, vdupq_n_f32(hi)));
@@ -90,8 +100,9 @@ struct SeedSampler {
         const auto z = cell(position.z, grid.minimum_.z, grid.maximum_.z, grid.inverse_spacing_.z, nz);
         const auto offset = (z.index * ny + y.index) * nx + x.index;
         const auto map = [&](unsigned j) {
-            if constexpr (Gradient) return grid.values_[type_index(type[j])].data();
-            else return grid.values_[type_index(type)].data();
+            if constexpr (std::is_same_v<Source, Maps>) return type[j];
+            else if constexpr (Gradient) return values(grid, type[j]);
+            else return values(grid, type);
         };
         const auto interpolate = [&](int row, Four& dx) {
             const auto ab = vcombine_f32(vld1_f32(map(0) + offset[0] + row), vld1_f32(map(1) + offset[1] + row));
@@ -794,8 +805,13 @@ std::vector<Seed> starting_poses(const Grid& grid, Box box, const Ligand& ligand
 #else
     unsigned width = 1;
 #if defined(FIXED_DOCK_SCREEN_FOUR)
-    // A group must fit in one conformer and use the precomputed schedule.
+    // Each group of four must use one conformer. The qualified archive can
+    // also construct consecutive orientations without a precomputed schedule.
+#if defined(FIXED_DOCK_VECTOR_SEARCH_QUALIFIED)
+    if (options.orientations % 4 == 0) width = 4;
+#else
     if (!schedule.empty() && options.orientations % 4 == 0) width = 4;
+#endif
 #endif
     parallel_for(count / width, options.threads, [&](unsigned job) {
         const auto i = job * width;
@@ -803,8 +819,15 @@ std::vector<Seed> starting_poses(const Grid& grid, Box box, const Ligand& ligand
         const auto n = i % options.orientations + 1;
 #if defined(FIXED_DOCK_SCREEN_FOUR)
         if (width == 4) {
-            screen_four(grid, box, ligand, shapes[ci], ci, pairs[ci], n,
-                        schedule.data() + i, pool.data() + std::size_t(i) * placements);
+            auto* dest = pool.data() + std::size_t(i) * placements;
+            if (schedule.empty()) {
+                std::array<Orientation, 4> samples;
+                for (unsigned j = 0; j < samples.size(); ++j)
+                    samples[j] = orientation(ci, n + j, options.seed);
+                screen_four(grid, box, ligand, shapes[ci], ci, pairs[ci], n, samples.data(), dest);
+            } else {
+                screen_four(grid, box, ligand, shapes[ci], ci, pairs[ci], n, schedule.data() + i, dest);
+            }
             return;
         }
 #endif
@@ -831,11 +854,84 @@ std::vector<Seed> starting_poses(const Grid& grid, Box box, const Ligand& ligand
     return select_starts(ligand, shapes, pool, order, options.starts, 0.0f);
 }
 
+#if defined(FIXED_DOCK_VECTOR_SEARCH_QUALIFIED)
+void score_box_four(const Grid& grid, Box box, const Ligand& ligand, const Conformer& shape,
+                    unsigned ci, const std::array<Quaternion, 4>& q, bool relax, Seed* out) {
+    using Four = SeedSampler::Four;
+    using Points = SeedSampler::Points;
+    const SeedSampler::Rotation rotation{
+        {q[0].w, q[1].w, q[2].w, q[3].w},
+        {{q[0].v.x, q[1].v.x, q[2].v.x, q[3].v.x},
+         {q[0].v.y, q[1].v.y, q[2].v.y, q[3].v.y},
+         {q[0].v.z, q[1].v.z, q[2].v.z, q[3].v.z}}};
+    std::array<Vec, 4> origins;
+    origins.fill(box.center);
+    unsigned active = 15;
+    for (unsigned lane = 0; lane < 4; ++lane)
+        out[lane] = {{q[lane], box.center}, ci, std::numeric_limits<float>::infinity()};
+    constexpr float steps[] = {1.4f, 1.0f, 0.6f};
+    for (unsigned trial = 0; active; ++trial) {
+        const bool translate = relax && trial < std::size(steps);
+        const Points offsets{
+            {origins[0].x, origins[1].x, origins[2].x, origins[3].x},
+            {origins[0].y, origins[1].y, origins[2].y, origins[3].y},
+            {origins[0].z, origins[1].z, origins[2].z, origins[3].z}};
+        Four score = vdupq_n_f32(shape.strain);
+        Points slope{};
+        const auto evaluate = [&]<bool Gradient>() {
+            for (const auto atom : ligand.heavy_atoms) {
+                const auto pos = offsets + rotation.rotate(shape.points[atom]);
+                const auto type = ligand.atoms[atom].type;
+                Points gradient;
+                Four energy;
+                if constexpr (Gradient)
+                    energy = SeedSampler::sample<true>(grid, {type, type, type, type}, pos, &gradient);
+                else
+                    energy = SeedSampler::sample(grid, type, pos);
+                const auto soften = vcgtq_f32(energy, vdupq_n_f32(1));
+                const Four term = vbslq_f32(soften, vsqrtq_f32(vmaxnmq_f32(energy, vdupq_n_f32(0))), energy);
+                score += term;
+                if constexpr (Gradient) {
+                    const Four denominator = vbslq_f32(soften, term, vdupq_n_f32(1));
+                    const Four scale = vbslq_f32(soften, vdupq_n_f32(.5f) / denominator, vdupq_n_f32(1));
+                    slope = slope + gradient * scale;
+                }
+            }
+        };
+        if (translate) evaluate.operator()<true>();
+        else evaluate.operator()<false>();
+        for (unsigned lane = 0; lane < 4; ++lane) {
+            if (!(active & (1u << lane))) continue;
+            if (score[lane] < out[lane].score) out[lane] = {{q[lane], origins[lane]}, ci, score[lane]};
+            if (!translate) continue;
+            const Vec g{slope.x[lane], slope.y[lane], slope.z[lane]};
+            const float norm = std::sqrt(dot(g, g));
+            if (norm > 1e-5f) origins[lane] -= g * (steps[trial] / norm);
+            else active &= ~(1u << lane);
+        }
+        if (!translate) break;
+    }
+}
+#endif
+
 std::vector<Seed> box_starts(const Grid& grid, Box box, const Ligand& ligand,
                              const std::vector<Conformer>& shapes, const SearchOptions& options) {
     const unsigned count = static_cast<unsigned>(shapes.size()) * options.orientations;
     const auto schedule = orientation_schedule<true>(options, count);
     std::vector<Seed> pool(count);
+#if defined(FIXED_DOCK_VECTOR_SEARCH_QUALIFIED)
+    if (options.orientations % 4 == 0) {
+        parallel_for(count / 4, options.threads, [&](unsigned job) {
+            const auto i = 4 * job;
+            const auto ci = i / options.orientations;
+            std::array<Quaternion, 4> rotation;
+            for (unsigned j = 0; j < rotation.size(); ++j)
+                rotation[j] = schedule.empty() ? orientation(ci, i % options.orientations + j + 1, options.seed).rotation
+                                               : schedule[i + j].rotation;
+            score_box_four(grid, box, ligand, shapes[ci], ci, rotation, options.relax_box, pool.data() + i);
+        });
+    } else
+#endif
     parallel_for(count, options.threads, [&](unsigned i) {
         const unsigned ci = i / options.orientations;
         const auto rotation = schedule.empty() ? orientation(ci, i % options.orientations + 1, options.seed).rotation
@@ -1154,7 +1250,7 @@ class SearchObjective {
     std::vector<Vec> hydration_gradients;
     std::vector<Wrench> groups;
 #if defined(FIXED_DOCK_SCREEN_FOUR)
-    bool dense = true;
+    std::vector<SeedSampler::Maps> maps;
 #endif
 
     Vec build(std::span<const float> x, Vec& rotation) {
@@ -1177,8 +1273,15 @@ public:
           angles(c.angles.size()), gradients(ligand.atoms.size()),
           hydration_gradients(hydration_sites.empty() ? 0 : ligand.atoms.size()), groups(angles.size() + 1) {
 #if defined(FIXED_DOCK_SCREEN_FOUR)
+        bool dense = true;
         for (unsigned i = 0; i < ligand.heavy_atoms.size(); ++i)
             if (ligand.heavy_atoms[i] != i) { dense = false; break; }
+        if (dense) {
+            maps.resize(ligand.heavy_atoms.size() / 4);
+            for (unsigned i = 0; i < maps.size(); ++i)
+                for (unsigned j = 0; j < 4; ++j)
+                    maps[i][j] = SeedSampler::values(grid, ligand.atoms[4*i + j].type);
+        }
 #endif
     }
 
@@ -1192,20 +1295,19 @@ public:
 #if defined(FIXED_DOCK_SCREEN_FOUR)
         using Points = SeedSampler::Points;
         const Points shift{vdupq_n_f32(offset.x), vdupq_n_f32(offset.y), vdupq_n_f32(offset.z)};
-        if (dense) {
-            for (; next + 4 <= ligand.heavy_atoms.size(); next += 4) {
+        {
+            for (const auto& map : maps) {
                 const auto raw = SeedSampler::load(geometry.points.data() + next);
                 const Points points{raw.val[0], raw.val[1], raw.val[2]};
-                std::array<Type, 4> types;
-                for (unsigned j = 0; j < 4; ++j) types[j] = ligand.atoms[next + j].type;
                 Points gradient;
-                const auto values = SeedSampler::sample<true>(grid, types, points + shift, &gradient);
+                const auto values = SeedSampler::sample<true>(grid, map, points + shift, &gradient);
                 SeedSampler::store(gradients.data() + next, {{gradient.x, gradient.y, gradient.z}});
                 // Preserve both scalar reductions in original atom order.
                 for (unsigned j = 0; j < 4; ++j) {
                     score += values[j];
                     total += Vec{gradient.x[j], gradient.y[j], gradient.z[j]};
                 }
+                next += 4;
             }
         }
 #endif
@@ -1403,7 +1505,7 @@ Result refine(ObjectiveType objective, const Vector& scale, unsigned steps,
     return objective.finish(state.x, state.score);
 }
 
-#if defined(FIXED_DOCK_PARALLEL_NEON)
+#if defined(FIXED_DOCK_VECTOR_SEARCH_QUALIFIED) || defined(FIXED_DOCK_PARALLEL_NEON)
 #include "parallel_refine.inc"
 #endif
 
@@ -1638,8 +1740,12 @@ std::vector<Result> refine_starts(const Grid& grid, Box box, const Ligand& ligan
                 refined[i] = refine(std::move(objective), scale, options.steps, nullptr, parameters(i));
             }
         });
-#if defined(FIXED_DOCK_PARALLEL_NEON)
-    } else if (!local_count && options.threads == 1 && starts.size() >= 8 && dimensions <= trial_capacity
+#if defined(FIXED_DOCK_VECTOR_SEARCH_QUALIFIED) || defined(FIXED_DOCK_PARALLEL_NEON)
+    } else if (
+#if !defined(FIXED_DOCK_VECTOR_SEARCH_QUALIFIED)
+               !local_count &&
+#endif
+               options.threads == 1 && starts.size() >= 8 && dimensions <= trial_capacity
                && (options.hydration_sites.empty() || options.hydration_weight == 0)) {
         // Each queue uses one model. The model determines the local torsion
         // frames and coordinate scales. Result slots retain the seed order.
@@ -1650,10 +1756,11 @@ std::vector<Result> refine_starts(const Grid& grid, Box box, const Ligand& ligan
             const auto& order = batches[geometry];
             if (order.size() >= 8 && scaling[geometry].size() <= trial_capacity) {
                 const auto& model = geometry ? alternates[geometry - 1] : ligand;
-                refine_group(grid, model, scaling[geometry], shapes, starts, order, blocks, refined, options.steps);
+                refine_group(grid, model, scaling[geometry], shapes, starts, order, blocks,
+                             refined, options.steps, retained_parameters);
             } else {
                 for (const auto i : order)
-                    refined[i] = refine(objective_for(i), scale_for(i), options.steps);
+                    refined[i] = refine(objective_for(i), scale_for(i), options.steps, nullptr, parameters(i));
             }
         }
 #endif

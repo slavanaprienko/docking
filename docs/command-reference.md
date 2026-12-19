@@ -23,15 +23,17 @@ Run [the worked example](workflows.md#spend-more-cpu-time-on-pose-accuracy) afte
 
 | Option | Meaning |
 | --- | --- |
-| `--method both` | Re-rank poses, then adjust the selected molecules. This is the default. |
+| `--method precision` | Default in 0.9. Combine local atom scores with interaction geometry, then apply the bounded adjustment. |
+| `--pocket DIR` | Use a [prepared pocket](preparation.md#calibrate-a-pocket-for-precision-ranking) with precision. The directory supplies the receptor, chain, center and size. |
+| `--method both` | Use the 0.8 unassisted atom selection and adjustment. |
 | `--method choice` | Change the selection while keeping all coordinates fixed. |
 | `--method rigid` | Adjust the original learned selections without changing their order. |
-| `--threads 4` | Use four native search workers for one ligand. The default is one. |
+| `--threads 4` | Use four native search and atom-scoring workers per ligand. The default is one. |
 | `--modes 1` | Write only the first pose from each stage. The default and maximum are nine. |
 | `--timeout 180` | Limit each native search to 180 seconds. |
 | `--archive-binary`, `--refinement-library`, `--model-dir` | Override the archive exporter, compiled library or refinement weight directory. |
 
-For successful rows in `scores.tsv`, open `baseline_pose_file` for the original order, `input_pose_file` for the selected poses before adjustment and `pose_file` for the final poses. Each mmCIF has a companion SDF with candidate IDs, original energies and displacement in Å. The first selected pose's original energy is in `input_native_score`. The `score` column stays empty because the refiner does not recompute energy at the final coordinates. Check `fallback` for small pools that retained the original predictions. Inspect `run.json` for parameters and diagnostics. See [model fitting](../benchmarks/pose_refinement/README.md) for the optional training recipe.
+For successful rows in `scores.tsv`, open `baseline_pose_file` for the original order, `input_pose_file` for the selected poses before adjustment and `pose_file` for the final poses. Each mmCIF has a companion SDF with candidate IDs, original energies and displacement in Å. The first selected pose's original energy is in `input_native_score`. The `score` column stays empty because the refiner does not recompute energy at the final coordinates. Check `fallback` for small pools that retained the original predictions. Inspect `run.json` for parameters and model hashes and `ranking.jsonl` for per-query diagnostics. When fewer than 24 modes are available, the refiner returns the original ranked poses and marks the fallback. See [model fitting](../benchmarks/pose_refinement/README.md) for the optional training recipe.
 
 ### Select poses and control protonation
 
@@ -41,7 +43,7 @@ Use `--ligand-protonation auto` to honor the `_fixed_dock_ligand.protonation sup
 
 | Command | Inputs and outputs |
 | --- | --- |
-| `python -m fixed_dock.history prepare` | Align earlier co-crystals or import positioned binders. Write `pocket.json`, receptor, ligand files and residue contacts. |
+| `python -m fixed_dock.history prepare` | Align earlier co-crystals or import positioned binders. Add `--calibrate` to generate redocks for `refine --pocket`. Write `pocket.json`, receptor, ligand files and residue contacts. |
 | `python -m fixed_dock.history dock` | Screen against a prepared pocket. Add `--guided` for shared-core starts and `--contact-prior` for the mapped contact profile. Inspect `ranking.jsonl`, `scores.tsv` and pose files. |
 | `python -m fixed_dock.ensemble` | Align runs from several prepared pockets and trace each retained pose to its receptor. |
 | `python -m fixed_dock.ligand_states` | Enumerate supplied or pH-dependent states with parent identities and a record of failures. |

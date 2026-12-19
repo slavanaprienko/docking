@@ -7,7 +7,7 @@ Run the examples from the source root with Python 3.12. Each example writes to n
 | Inputs | Suggested first run | What to inspect |
 | --- | --- | --- |
 | Receptor and a defined site | [Rank a pose pool](#rank-a-pose-pool) | The first pose and alternatives |
-| Earlier co-crystals of the same pocket | [Prepare a reusable pocket](#prepare-a-reusable-pocket) | Accepted alignments, common cores and residue contacts |
+| Earlier co-crystals of the same pocket | [Calibrate the pocket](#calibrate-a-pocket-for-precision-ranking) | Aligned references and redocked alternatives |
 | Several receptor structures | [Compare receptor states](#compare-receptor-states) | Which receptor generated each pose |
 | A ligand with uncertain ionization | [Try alternative ligand states](#try-alternative-ligand-states) | State identities, charge and parent-level coverage |
 | A suspected histidine ambiguity | [Inspect protein protonation](#inspect-protein-protonation) | Ring assignments and metal coordination |
@@ -32,6 +32,66 @@ python -m fixed_dock --receptor benchmarks/structures/3MXF.cif --chain A \
 The co-crystal defines the box. The ligand starts from its ideal CCD geometry. For a site without a co-crystal replace `--cocrystal-instance B` with `--center X Y Z` in Å or use the [site prediction workflow](workflows.md#dock-without-known-ligands). Use `--ligand library.smi`, `--ligand candidates.sdf` or `--smiles 'CCO'` for new molecules.
 
 The optional selector scores the entire pool of refined placements. It normally enables the thorough search. The native energy in `scores.tsv` belongs to the selected first pose. A later pose can have a lower energy. The selector learned pose quality and has no calibration to binding affinity. Use the [training notes](../benchmarks/pose_ranking/README.md) to check for overlap before evaluating it.
+
+## Calibrate a pocket for precision ranking
+
+This workflow uses an earlier ligand in a measured binding position. With only a list of binders, start with [ligand similarity](workflows.md#rank-with-known-binders). If you have no earlier ligands, give [the refiner](workflows.md#spend-more-cpu-time-on-pose-accuracy) the receptor and box directly.
+
+For a worked example, assemble a pocket from two human carbonic anhydrase II complexes. The target receptor is 3HS4, the protein chain is A and the bound ligand instance that defines the center is D. Each `--template` supplies a structure, a protein chain, a ligand instance and the ligand’s chemical dictionary.
+
+```sh
+python -m fixed_dock.history prepare \
+  --receptor benchmarks/structures/3HS4.cif --chain A --cocrystal-instance D \
+  --template benchmarks/structures/3HS4.cif A D benchmarks/components/AZM.cif \
+  --template benchmarks/astex/structures/1OQ5.cif A C benchmarks/astex/components/CEL.cif \
+  --calibrate --threads 2 --out-dir build/ca-template
+
+python -m fixed_dock.refine --pocket build/ca-template \
+  --smiles 'CCC(=O)Nc1nnc(S(N)(=O)=O)s1' --threads 2 --out-dir build/ca-single
+```
+
+The two commands do different jobs. Preparation aligns each structure, redocks its ligand into the original receptor and maps up to nine alternatives into the target frame. It stores a receptor, observed ligand coordinates, contact information, chemical dictionaries, redock outcomes and checksums. Inspect `pocket.json` and `calibration.json` before starting a large run. A failed redock leaves the observed template available for matching. The local fit requires at least two alternatives for that ligand.
+
+At prediction time, the command selects at most six distinct earlier molecules for each query. It excludes matching source IDs and identical elemental connectivity. The connectivity rule can also exclude a different charge state or tautomer. The software cannot determine whether a file was available at the date of an experiment. Remove later structures and the query’s own co-crystal before preparing a pocket.
+
+If the bound molecules are already in the target coordinate frame, repeat `--bound observed.sdf` instead of or alongside `--template`. MOL and MOL2 are also accepted. This path uses the supplied internal geometry for redocking into the target receptor, since there is no source receptor. Use measured 3D positions, with the correct bonds and stereochemistry. Unpositioned compounds and generated conformers belong in the query library.
+
+### Read the diagnostic record
+
+Open `build/ca-single/ranking.jsonl`. The bundled analogue uses both earlier ligands. Each line belongs to one query in `scores.tsv`.
+
+| Field | What to inspect |
+| --- | --- |
+| `templates` and `rejected` | Source IDs, mappings and reasons a template was excluded |
+| `typed_ligands` and `calibrated_ligands` | Counts available for chemical matching and for the local fit |
+| `history_confidence` | Strength of the evidence used for the earlier-ligand vote. This is not a probability of binding. |
+| `calibration.train` | How often the observed reference outranked its own redocks in the fit |
+| `calibration.held_earlier` | The same comparison after leaving one earlier ligand out of the fit, when several are available |
+| `unassisted_order`, `order` and `selected` | Candidate indices before and after adding earlier evidence, and the indices actually written |
+| `displacement_A` | Per-pose RMSD from the selected input geometry to the adjusted coordinates |
+
+A positive margin means the observed pose scored higher than a redock. These checks use earlier ligands only. A perfect training count says little about a new scaffold. With no usable alternatives, `calibration` is null. A pocket prepared without `--calibrate` still supplies shape and common-core information. Prepare a fresh directory with the flag to include typed matching and the local fit.
+
+### Check whether the extra information helps
+
+Run the same library with the same receptor, chain, center, box and seed, omitting all templates. The following control uses the same default 20 Å box and seed 1.
+
+```sh
+python -m fixed_dock.refine \
+  --receptor benchmarks/structures/3HS4.cif --chain A --cocrystal-instance D \
+  --smiles 'CCC(=O)Nc1nnc(S(N)(=O)=O)s1' --threads 2 --out-dir build/ca-control
+```
+
+For your own study, measure first-pose accuracy and shortlist coverage on withheld complexes. For screening, reserve labeled compounds and [measure active recovery](workflows.md#rank-an-unlabeled-library-with-measured-controls). The example analogue has no assigned outcome. See [the paired study](../benchmarks/results/precision09/README.md) for performance with and without earlier structures.
+
+### Run both calibrated receptors
+
+```sh
+python examples/pocket_demo.py --precision --threads 2 --out-dir build/ca-precision
+python -m fixed_dock.interactions --ensemble build/ca-precision/ensemble --out-dir build/ca-precision-contacts
+```
+
+This invokes calibration for each structure, docks nine molecules in each receptor, combines the two ranked lists and reports contacts for 81 selected poses. Read the [receptor comparison](#compare-receptor-states) before interpreting the consensus. The [guided workflow](#prepare-a-reusable-pocket) below can also start native searches from shared cores.
 
 ## Prepare a reusable pocket
 

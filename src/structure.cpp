@@ -1,3 +1,4 @@
+#include "archive_worker.hpp"
 #include "chemistry.hpp"
 
 #include <gemmi/cif.hpp>
@@ -203,7 +204,7 @@ std::vector<Atom> read_receptor(const std::filesystem::path& path, const std::st
 namespace {
 
 Ligand ligand_from_block(gemmi::cif::Block& block, const std::string& source,
-                         LigandProtonation protonation) {
+                         LigandProtonation protonation, std::size_t maximum_atoms = SIZE_MAX) {
     const auto tag = block.find_values("_fixed_dock_ligand.protonation");
     if (tag.length() && (tag.length() != 1 || tag.str(0) != "supplied")) {
         throw std::runtime_error(source + " has invalid _fixed_dock_ligand.protonation");
@@ -217,6 +218,9 @@ Ligand ligand_from_block(gemmi::cif::Block& block, const std::string& source,
     });
     if (atom_rows.length() == 0) {
         throw std::runtime_error(source + " requires CCD atom records with ideal coordinates");
+    }
+    if (atom_rows.length() > maximum_atoms) {
+        throw std::runtime_error("worker ligand exceeds 512 CCD atoms");
     }
     std::unordered_map<std::string, unsigned> by_name;
     std::vector<ChemicalAtom> atoms;
@@ -287,6 +291,12 @@ Ligand ligand_from_block(gemmi::cif::Block& block, const std::string& source,
 Ligand read_ligand(const std::filesystem::path& path, LigandProtonation protonation) {
     auto document = gemmi::cif::read_file(path.string());
     return ligand_from_block(document.sole_block(), document.source, protonation);
+}
+
+Ligand read_archive_worker_ligand(const std::filesystem::path& path) {
+    constexpr std::size_t maximum_atoms = 512;
+    auto document = gemmi::cif::read_file(path.string());
+    return ligand_from_block(document.sole_block(), document.source, LigandProtonation::from_file, maximum_atoms);
 }
 
 void read_ligand_batches(std::istream& input, const std::string& source, std::size_t batch_size,

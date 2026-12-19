@@ -233,6 +233,10 @@ def pocket_contents(directory, args):
     contact_digest = write_contacts(directory, protein, records)
     report = dict(format=1, contacts_sha256=contact_digest, center=center.tolist(), size=size.tolist(), label_chain=args.chain,
                   alignment_chain=anchor[0], receptor_sha256=digest(target), templates=records)
+    if getattr(args, "calibrate", False):
+        from .history import exporter
+        from .refine.calibration import calibrate
+        report.update(calibrate(directory, args, records, exporter(args.archive_binary)))
     (directory / "pocket.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     return report
 
@@ -248,6 +252,8 @@ def prepare(args):
             raise FileExistsError(out)
         folder.rename(out)
     print(f"Prepared {len(info['templates'])} templates for {out}")
+    if "redocked" in info:
+        print(f"Saved native alternatives for {info['redocked']} of {len(info['templates'])} templates")
     return 0
 
 
@@ -256,6 +262,15 @@ def load_pocket(path):
     rec = path / "receptor.cif"
     if info["format"] != 1 or digest(rec) != info["receptor_sha256"]:
         raise ValueError("Unexpected pocket format or modified receptor")
+    chain = info.get("label_chain")
+    if chain is not None and (not isinstance(chain, str) or not chain.strip()):
+        raise ValueError("Expected a chain label or null")
+    for field in ("center", "size"):
+        values = info.get(field)
+        if (not isinstance(values, list) or len(values) != 3
+                or any(type(x) not in (int, float) or not np.isfinite(x) for x in values)
+                or (field == "size" and min(values) <= 0)):
+            raise ValueError(f"Invalid pocket {field}")
     templates = []
     for i, record in enumerate(info["templates"], 1):
         graph = path / f"template-{i}.mol"

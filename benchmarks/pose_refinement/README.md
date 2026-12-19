@@ -1,4 +1,6 @@
-# Refit the pose refinement add-on
+# Refit the pose refinement models
+
+For the 0.9 interaction geometry score, [rebuild the 645 fitted coefficients](physics/README.md) from the included statistics. The instructions below cover the atom and motion models used in both 0.8 and 0.9.
 
 This optional recipe trains the atom-environment choice and rigid-motion models
 from the public [development manifest](../pose_ranking/development.json). It is

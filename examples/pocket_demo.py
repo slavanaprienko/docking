@@ -25,12 +25,21 @@ def main():
     parser.add_argument("--out-dir", required=True, type=Path, help="New directory for the two pockets and runs")
     parser.add_argument("--archive-binary", type=Path, help="Path to fixed-dock-pose-archive")
     parser.add_argument("--save-archives", action="store_true", help="Also keep the unfiltered pose pools")
+    parser.add_argument("--precision", action="store_true",
+                        help="Calibrate both pockets and apply the 0.9 ranker and rigid adjustment")
+    parser.add_argument("--threads", type=int, default=1, help="Native workers for --precision")
     args = parser.parse_args()
+    if args.precision and args.save_archives:
+        parser.error("--save-archives is available for the guided history workflow only")
+    if not 1 <= args.threads <= 256 or (args.threads != 1 and not args.precision):
+        parser.error("--threads requires --precision and a value from 1 to 256")
     destination = args.out_dir.resolve()
     if destination.exists():
         parser.error("Choose a new output directory")
     binary = ["--archive-binary", args.archive_binary.resolve()] if args.archive_binary else []
     keep = ["--save-archives"] if args.save_archives else []
+    workers = ["--threads", args.threads]
+    calibrate = ["--calibrate", *binary, *workers] if args.precision else []
     templates, queries, runs = [], [], []
     for _, receptor, instance, ligand in COMPLEXES:
         templates.extend(["--template", receptor, "A", instance, ligand])
@@ -41,9 +50,12 @@ def main():
         pocket = destination / ("pocket-" + name)
         docked = destination / ("run-" + name)
         invoke("history", "prepare", "--receptor", receptor, "--chain", "A",
-               "--cocrystal-instance", instance, *templates, "--out-dir", pocket)
-        invoke("history", "dock", "--pocket", pocket, *queries, *binary, *keep,
-               "--guided", "--contact-prior", "--out-dir", docked)
+               "--cocrystal-instance", instance, *templates, *calibrate, "--out-dir", pocket)
+        if args.precision:
+            invoke("refine", "--pocket", pocket, *queries, *binary, *workers, "--out-dir", docked)
+        else:
+            invoke("history", "dock", "--pocket", pocket, *queries, *binary, *keep,
+                   "--guided", "--contact-prior", "--out-dir", docked)
         runs.extend(["--run", docked])
 
     ensemble = destination / "ensemble"

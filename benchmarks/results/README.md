@@ -1,5 +1,7 @@
 # Fixed Dock research snapshot
 
+The [0.9 known-pocket study](precision09/README.md) compares workflows with and without earlier ligands. On 638 human PoseX cross-docks, the number of physically valid first poses within 2 Å rose from 282 to **312** when both procedures could use earlier complexes. The [case-level evidence](precision09/paired_cases.csv) and [paired intervals](precision09/intervals.py) cover all 860 cross-docks and redocks. A separate [aligned comparison](precision09/aligned/README.md) includes GNINA, AlphaFold 3 and SurfDock under their published input conditions.
+
 The [refinement study](refinement08/README.md) reuses the original candidate sets. It raised the number of physically valid first poses from 222 to **273 of 612** matched human cross-docks. The [full search audit](refinement08/CEILING.md) found a correct candidate in 503 of them. The [aligned comparison](refinement08/aligned/README.md) reports first-pose accuracy alongside published neural methods under a separate scoring protocol.
 
 The [input audit](posex-inputs/README.md) compares what each method sees, counts repeated sequence and ligand inputs, and measures how much orientation information a reference-shaped pocket can contain. The [five-pocket potency study](refinement08/potency/README.md) tests a different question about ranking compounds by binding strength.

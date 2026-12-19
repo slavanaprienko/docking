@@ -1,6 +1,7 @@
-"""Experiment with atom-specific ranking and rigid adjustment of native poses."""
+"""Rank native poses using atom environments, interaction geometry and optional earlier complexes."""
 
 import argparse
+from contextlib import nullcontext
 import csv
 import json
 import math
@@ -20,6 +21,8 @@ from fixed_dock.inputs import Record, heavy_graph, prepare_library, receptor_inp
 from fixed_dock.receptor import pocket_center
 from fixed_dock.templates import digest
 
+from ._prepared import reuse_receptor
+from ._worker import LibrarySearch
 from .choice._trees import load_forests
 from .output import save
 from .prediction import refine
@@ -39,19 +42,37 @@ def check_models(args):
     if args.method != "choice":
         load(models / "rigid")
         hashes["rigid_manifest"] = digest(models / "rigid" / "manifest.json")
+    if args.method == "precision":
+        from .precision import coefficients
+        coefficients(models)
+        hashes["physics"] = digest(models / "physics.json")
     return hashes
 
 
-def predict_one(args, binary, native, receptor, chain, center, path, row, out):
+def predict_one(args, binary, native, receptor, chain, center, path, row, out, search=None, pocket=None):
     block = gemmi.cif.read_file(str(path)).sole_block()
     graph = heavy_graph(read_ccd_block(block, path.name)[0])
     row["heavy_atoms"] = graph.GetNumAtoms()
-    pool = predict(binary, receptor, path, center, args.size, chain=chain or "", seed=args.seed,
-                   ranker=args.pose_ranker, timeout=args.timeout, threads=args.threads)
+    if search is None:
+        pool = predict(binary, receptor, path, center, args.size, chain=chain or "", seed=args.seed,
+                       ranker=args.pose_ranker, timeout=args.timeout, threads=args.threads)
+    else:
+        pool = search(path)
     if tuple(pool["ccd_names"]) != tuple(a.GetProp("ccd_name") for a in graph.GetAtoms()):
         raise ValueError("Archive heavy-atom order does not match prepared CCD")
-    result = refine(receptor, path, pool, args.model_dir, native, chain=chain, modes=args.modes,
-                    rerank=args.method != "rigid", move=args.method != "choice")
+    options = dict(chain=chain, modes=args.modes, threads=args.threads)
+    if args.method == "precision":
+        from .precision import predict as rank_precision
+        plan, examples = None, None
+        if pocket is not None:
+            from benchmarks.pose_ranking.history import plan_history
+            templates, examples = pocket
+            plan = plan_history(graph, templates, query_source_id=row["id"], pocket_center=center)
+        result = rank_precision(receptor, path, pool, args.model_dir, native,
+                                plan=plan, examples=examples, **options)
+    else:
+        result = refine(receptor, path, pool, args.model_dir, native, **options,
+                        rerank=args.method != "rigid", move=args.method != "choice")
     save(out, row, graph, pool, result)
     tagged = supplied_protonation(Record(block.name, block))
     return dict(**result.diagnostics, ligand_protonation="supplied" if tagged else "infer",
@@ -68,14 +89,24 @@ def run(args):
         apply_site_manifest(args)
     binary = exporter(args.archive_binary)
     native = native_path(args.refinement_library, binary)
-    library(native)
+    lib = library(native)
+    if args.method == "precision":
+        from .physics.basis import _configure
+        _configure(lib)
     checks = check_models(args)
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".refine-", dir=target.parent) as tmp:
         work = Path(tmp)
-        receptor, chain = receptor_input(args.receptor, work, args.chain)
-        center = (predicted_center(args) if args.predicted_pockets is not None else
-                  pocket_center(receptor, chain, args.center, args.cocrystal_instance, args.site_residues))
+        pocket = None
+        if args.pocket:
+            from .calibration import load as load_calibration
+            receptor, profile, templates, examples = load_calibration(args.pocket)
+            chain, center, args.size = profile["label_chain"], profile["center"], profile["size"]
+            pocket = templates, examples
+        else:
+            receptor, chain = receptor_input(args.receptor, work, args.chain)
+            center = (predicted_center(args) if args.predicted_pockets is not None else
+                      pocket_center(receptor, chain, args.center, args.cocrystal_instance, args.site_residues))
         if not all(math.isfinite(x) for x in (*center, *args.size)) or min(args.size) <= 0:
             raise ValueError("Use a finite center and positive box widths")
         rows, prepared, _ = prepare_library(args, work)
@@ -88,18 +119,25 @@ def run(args):
         for row in rows:
             row.update(input_native_score="", input_pose_file="", baseline_pose_file="", fallback="")
         notes = {}
-        for path, row in prepared:
-            try:
-                diagnostic = predict_one(args, binary, native, receptor, chain, center, path, row, out)
-            except (ValueError, RuntimeError, KeyError, IndexError, FloatingPointError,
-                    np.linalg.LinAlgError, subprocess.TimeoutExpired) as exc:
-                for directory in ("before", "poses", "baseline"):
-                    for suffix in ("sdf", "cif"):
-                        (out / directory / f"ligand-{row['index']}-poses.{suffix}").unlink(missing_ok=True)
-                row.update(status="docking_failed", error=str(exc), poses="", pose_file="",
-                           input_native_score="", input_pose_file="", baseline_pose_file="", fallback="")
-                diagnostic = dict(error=str(exc))
-            notes[row["index"]] = diagnostic
+        session = nullcontext()
+        if len(prepared) > 1:
+            session = LibrarySearch(binary, receptor, center, args.size, chain=chain or "",
+                                    ranker=args.pose_ranker, threads=args.threads, seed=args.seed,
+                                    timeout=args.timeout)
+        cache = reuse_receptor() if len(prepared) > 1 else nullcontext()
+        with cache, session as search:
+            for path, row in prepared:
+                try:
+                    diagnostic = predict_one(args, binary, native, receptor, chain, center, path, row, out, search, pocket)
+                except (ValueError, RuntimeError, KeyError, IndexError, FloatingPointError,
+                        np.linalg.LinAlgError, subprocess.TimeoutExpired) as exc:
+                    for directory in ("before", "poses", "baseline"):
+                        for suffix in ("sdf", "cif"):
+                            (out / directory / f"ligand-{row['index']}-poses.{suffix}").unlink(missing_ok=True)
+                    row.update(status="docking_failed", error=str(exc), poses="", pose_file="",
+                               input_native_score="", input_pose_file="", baseline_pose_file="", fallback="")
+                    diagnostic = dict(error=str(exc))
+                notes[row["index"]] = diagnostic
         with (out / "ranking.jsonl").open("w", encoding="utf-8") as f:
             for row in rows:
                 note = dict(index=row["index"], id=row["id"], status=row["status"],
@@ -120,6 +158,8 @@ def run(args):
                              "Input energies belong to the unadjusted coordinates in before/.",
                              "Archive indices are zero-based. Ligand indices and ranks are one-based.",
                              "The adjusted poses have no recomputed energy or activity prediction."])
+        if args.pocket:
+            report["pocket_sha256"] = digest(args.pocket / "pocket.json")
         (out / "run.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         if target.exists() or target.is_symlink():
             raise ValueError("Output directory appeared during the run")
@@ -142,11 +182,13 @@ def main():
     location.add_argument("--cocrystal-instance", metavar="LIGAND")
     location.add_argument("--predicted-pockets", type=Path)
     location.add_argument("--site-manifest", type=Path)
+    location.add_argument("--pocket", type=Path, help="A directory from fixed_dock.history prepare")
     p.add_argument("--pocket-rank", type=int, default=1)
-    p.add_argument("--size", type=float, nargs=3, default=[20.] * 3)
-    p.add_argument("--method", choices=("both", "choice", "rigid"), default="both")
+    p.add_argument("--size", type=float, nargs=3, help="Box widths in Å (default 20 20 20)")
+    p.add_argument("--method", choices=("precision", "both", "choice", "rigid"), default="precision",
+                   help="Use precision (default), the 0.8 pair of stages (both), or one 0.8 stage")
     p.add_argument("--seed", type=int, default=1)
-    p.add_argument("--threads", type=int, default=1, help="Native search workers per ligand (1 to 256)")
+    p.add_argument("--threads", type=int, default=1, help="Native search and refinement workers per ligand (1 to 256)")
     p.add_argument("--modes", type=int, default=9)
     p.add_argument("--timeout", type=float, default=180., help="Seconds per native search")
     p.add_argument("--archive-binary", type=Path)
@@ -158,8 +200,11 @@ def main():
     args = p.parse_args()
     if not 1 <= args.threads <= 256:
         p.error("Use 1 to 256 threads")
-    if not (args.receptor or args.site_manifest) or not (args.ligand or args.smiles):
-        p.error("Supply a receptor or site manifest and at least one ligand file or SMILES")
+    if not (args.receptor or args.site_manifest or args.pocket) or not (args.ligand or args.smiles):
+        p.error("Supply a receptor, site manifest or prepared pocket and at least one ligand file or SMILES")
+    if args.pocket and (args.chain or args.receptor or args.size or args.method != "precision"):
+        p.error("--pocket requires precision and supplies the receptor, chain and box")
+    args.size = args.size or [20.] * 3
     if args.site_manifest and (args.chain or args.receptor):
         p.error("--site-manifest already supplies the receptor and chain")
     if args.pocket_rank != 1 and args.predicted_pockets is None:

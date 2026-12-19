@@ -40,6 +40,8 @@ Open the result's `scores.tsv` for original input IDs and the corresponding pose
 
 ### Spend more CPU time on pose accuracy
 
+With [earlier bound structures](preparation.md#calibrate-a-pocket-for-precision-ranking), prepare an aligned pocket once and reuse it with `python -m fixed_dock.refine --pocket DIR`. With a receptor alone, use the direct workflow below. In both cases the default `--method precision` adds the 0.9 interaction score. To run the 0.8 control, supply the receptor and site directly and pass `--method both`.
+
 For a known pocket, run the optional [pose refiner](command-reference.md#refine-a-shortlist). It searches with Fixed Dock, uses local chemistry to re-rank poses, then adjusts the position and orientation of the selected molecules. Build with `-DFIXED_DOCK_BUILD_POSE_REFINER=ON`. You need the source tree and Python dependencies for this workflow.
 
 ```sh

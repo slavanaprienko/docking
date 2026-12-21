@@ -5,7 +5,7 @@
 | Interface | Inputs and output |
 | --- | --- |
 | `python -m fixed_dock` | Accepts protein PDB, ENT, or mmCIF and ligands from SMILES, SMILES files, SDF, MOL, single-molecule MOL2, or CCD CIF. Supports gzip inputs and one or more ligand files. Writes indexed pose mmCIFs, `scores.tsv`, `run.json`, and native diagnostics. |
-| `python -m fixed_dock --device cuda` | [Experimental GPU search and ranking](../fixed_dock/gpu/README.md) writes multi-record SDF files, `scores.tsv` and `run.json`. Requires the refiner library and CUDA PyTorch. Use `torch-cpu` to test this algorithm on CPU. |
+| `python -m fixed_dock --device cuda` | [CUDA search and ranking](../fixed_dock/gpu/README.md) writes multi-record SDF files, `scores.tsv` and `run.json`. Requires the refiner library and CUDA PyTorch. Use `torch-cpu` to test this algorithm on CPU. |
 | `python -m fixed_dock.refine` | Uses the same molecule formats for the optional [pose refiner](#refine-a-shortlist). Exports the original and adjusted selections as both SDF and mmCIF. |
 | `fixed-dock --ligand query.cif --out poses.cif` | Runs a single CCD ligand against a receptor mmCIF. For this native command, include `--receptor`, `--center`, and `--size`. |
 | `fixed-dock --ligand-batch library.cif --scores-out scores.tsv` | Streams a multi-block CCD library through shared maps. A dash reads stdin or writes stdout. |
@@ -24,7 +24,7 @@ Run [the worked example](workflows.md#spend-more-cpu-time-on-pose-accuracy) afte
 
 | Option | Meaning |
 | --- | --- |
-| `--method precision` | Default in 0.9. Combine local atom scores with interaction geometry, then apply the bounded adjustment. |
+| `--method precision` | Default for CPU precision. Combine local atom scores with interaction geometry, then apply the bounded adjustment. |
 | `--pocket DIR` | Use a [prepared pocket](preparation.md#calibrate-a-pocket-for-precision-ranking) with precision. The directory supplies the receptor, chain, center and size. |
 | `--method both` | Use the 0.8 unassisted atom selection and adjustment. |
 | `--method choice` | Change the selection while keeping all coordinates fixed. |

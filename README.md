@@ -1,6 +1,8 @@
 # Fixed Dock
 
-Fixed Dock predicts how a small molecule fits into a known protein pocket. **Version 0.10 adds experimental CUDA docking.** The CPU precision workflow from 0.9 remains our recommendation for accuracy.
+Fixed Dock predicts how small molecules fit into protein pockets. **The latest release, 0.10.0, includes both CPU precision docking and NVIDIA CUDA docking.** Choose CPU precision for the strongest measured pose recovery in this release.
+
+[**Download Fixed Dock 0.10.0**](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.10.0) · [Run on CPU](#install-and-run) · [Run on CUDA](#run-on-cuda) · [Choose a workflow](docs/workflows.md)
 
 **On 612 human cross-docks, Fixed Dock found a correct pose among its first nine in 175 cases that AutoDock Vina missed. Vina did the same in 17 cases.**
 
@@ -9,25 +11,23 @@ Fixed Dock predicts how a small molecule fits into a known protein pocket. **Ver
 | **Fixed Dock · CPU precision** | **45.1%** (276) | **68.8%** (421) |
 | AutoDock Vina 1.2.7 | 26.0% (159) | 43.0% (263) |
 
-Both programs started with the same ligand geometry and a receptor crystallized with a different ligand. Neither used earlier co-crystals. A hit required less than 2 Å RMSD and all 26 physical checks on the same pose. These [retrospective results](benchmarks/results/precision09/README.md#comparison-with-other-engines) come from the CPU precision workflow introduced in 0.9.
-
-[Download 0.10.0](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.10.0) · [Run on CPU](#install-and-run) · [Run on CUDA](#run-on-cuda) · [Use earlier co-crystals](#use-earlier-co-crystals) · [Choose a workflow](docs/workflows.md)
+Both programs started with the same ligand geometry and a receptor crystallized with a different ligand. Neither used earlier co-crystals. A hit required less than 2 Å RMSD and all 26 physical checks on the same pose. The [benchmark](benchmarks/results/precision09/README.md#comparison-with-other-engines) tested the CPU precision method included unchanged in 0.10.0.
 
 > **Unmaintained research artifact.** AI coding agents created Fixed Dock autonomously. The author provides no maintenance or support.
 
-## What improved in 0.10?
+## Which mode should I use?
 
-Fixed Dock can now search, rank and refine poses on an NVIDIA GPU. The CPU precision method and weights are unchanged. **We haven’t established an accuracy gain over 0.9 or a speedup at matched accuracy.**
+| Your goal | Start here |
+|---|---|
+| Recover a pose in a known pocket | [CPU precision](#install-and-run) searches, ranks and adjusts up to nine final poses. |
+| Use an NVIDIA GPU | [CUDA docking](#run-on-cuda) runs flexible search, neural ranking and coordinate repair on the GPU. |
+| Use earlier structures of the same pocket | [Calibrate CPU precision](#use-earlier-co-crystals) with known co-crystals. |
 
-On one H100, the full CUDA command wrote 54 ranked poses for six molecules in 8.04 seconds. We checked each molecule’s identity and pose order. The [115 ligands per second](benchmarks/gpu/FLEX_SCREEN.md) figure measures a separate batched search on prepared inputs. It excludes preparation and final reranking.
+On [86 human cross-docks](benchmarks/gpu/CLI.md), CPU precision recovered 63 correct shortlists. CUDA recovered 52 with extra conformers and 46 with default settings.
 
-In a [follow-up test of the released command](benchmarks/gpu/CLI.md), CPU precision found a correct first pose in 40 of 86 cross-docks. CUDA found 31 by default and 35 with extra conformers.
+On one H100, the complete CUDA command wrote 54 ranked poses for six example molecules in 8.04 seconds. A [separate batched search](benchmarks/gpu/FLEX_SCREEN.md) processed 115 prepared ligands per second, excluding preparation and final reranking.
 
-### Where the research is improving
-
-The [first experimental hybrid](benchmarks/gpu/EXTENSION.md) recovered 55 of 157 valid first poses after local alignment, compared with 58 for CPU precision. Its early gain didn’t repeat. The difference was too uncertain to establish which method was better.
-
-In [later experiments](benchmarks/gpu/FOLLOWUP.md), we changed when the GPU search discards candidates. Scoring all 256 poses and letting nearby predictions vote raised successful shortlists from **73 to 95 of 157** against an energy filter on the same candidates. The improved search is still experimental. These studies use different settings from the released CUDA command.
+[Ongoing ranking research](benchmarks/gpu/FOLLOWUP.md) raised successful shortlists from 73 to 95 on 157 cross-docks by scoring all 256 candidates and letting nearby poses vote. These results describe work after 0.10.0.
 
 ## How an eighth choice became the first
 

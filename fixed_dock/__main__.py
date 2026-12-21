@@ -133,7 +133,7 @@ def dock(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", choices=("cpu", "cuda", "torch-cpu"), default="cpu",
-                        help="Native CPU (default), experimental CUDA, or PyTorch CPU for testing")
+                        help="Native CPU (default), NVIDIA CUDA, or PyTorch CPU for testing")
     parser.add_argument("--receptor", type=Path, help="Protein PDB or mmCIF")
     parser.add_argument("--chain", help="PDB author chain or mmCIF label chain")
     parser.add_argument("--ligand", type=Path, action="append", default=[], help="Ligand file, repeatable")

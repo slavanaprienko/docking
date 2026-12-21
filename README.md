@@ -1,53 +1,61 @@
 # Fixed Dock
 
-Fixed Dock predicts how small molecules fit into protein pockets. **The latest release, 0.10.0, includes both CPU precision docking and NVIDIA CUDA docking.** Choose CPU precision for the strongest measured pose recovery in this release.
+Fixed Dock predicts how small molecules bind in a known protein pocket. **[Fixed Dock 0.10.0](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.10.0) is the latest release.** It includes CPU precision docking and adds flexible docking on NVIDIA GPUs.
 
-[**Download Fixed Dock 0.10.0**](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.10.0) · [Run on CPU](#install-and-run) · [Run on CUDA](#run-on-cuda) · [Choose a workflow](docs/workflows.md)
+[Download 0.10.0](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.10.0) · [Run on CPU](#install-and-run) · [Run on CUDA](#run-on-cuda) · [Choose a workflow](docs/workflows.md)
 
-**On 612 human cross-docks, Fixed Dock found a correct pose among its first nine in 175 cases that AutoDock Vina missed. Vina did the same in 17 cases.**
+## Pose accuracy against AutoDock Vina
 
-| Known-pocket cross-docking | Correct first pose | Correct pose in the first nine |
-| --- | ---: | ---: |
+**Fixed Dock recovered a valid pose in its first nine predictions on 69% of 612 human cross-docks, compared with 43% for Vina.** Fixed Dock succeeded on 175 cases that Vina missed. Vina succeeded on 17 that Fixed Dock missed.
+
+| Human PoseX cross-docking | Correct first pose | Correct pose in the first nine |
+|---|---:|---:|
 | **Fixed Dock · CPU precision** | **45.1%** (276) | **68.8%** (421) |
-| AutoDock Vina 1.2.7 | 26.0% (159) | 43.0% (263) |
+| AutoDock Vina 1.2.7 · exhaustiveness 8 | 26.0% (159) | 43.0% (263) |
 
-Both programs started with the same ligand geometry and a receptor crystallized with a different ligand. Neither used earlier co-crystals. A hit required less than 2 Å RMSD and all 26 physical checks on the same pose. The [benchmark](benchmarks/results/precision09/README.md#comparison-with-other-engines) tested the CPU precision method included unchanged in 0.10.0.
+Both engines started with the same ligand geometry and a receptor crystallized with a different ligand. Neither used earlier co-crystals. The same pose had to pass all 26 PoseBusters checks and fall below 2 Å symmetry-aware heavy-atom RMSD in the supplied frame. The [matched comparison](benchmarks/results/precision09/README.md#comparison-with-other-engines) covers cases completed by all original methods. The CPU precision method carries over unchanged in 0.10.0.
 
-> **Unmaintained research artifact.** AI coding agents created Fixed Dock autonomously. The author provides no maintenance or support.
+## CPU speed against Vina and QuickVina
+
+On the human Astex redocking subset, **Vina took 50× as long as standard Fixed Dock and QuickVina took 32× as long**. Fixed Dock led on top-nine recovery. Vina led on first-pose recovery.
+
+| Apple M2 · one thread | Total time · 39 cases | Median per case | First pose <2 Å | Any of nine <2 Å |
+|---|---:|---:|---:|---:|
+| **Fixed Dock 0.10.0 · standard** | **2.16 s** | **0.054 s** | 16/41 | **30/41** |
+| QuickVina 2.1 | 69.13 s | 1.785 s | 16/41 | 18/41 |
+| AutoDock Vina 1.2.7 | 108.58 s | 2.445 s | **20/41** | 23/41 |
+
+Times cover the 39 cases all three engines completed. Accuracy includes all 41 cases. QuickVina rejected the CG0 atom type in 1MZC and 1U4D, which count as misses. Both Vina programs used exhaustiveness 1. This [single-run test](benchmarks/results/speed010/README.md) measures geometry only and excludes external input preparation. The speed ratios apply only to standard search. [CPU precision timings](benchmarks/results/precision09/speed/README.md) cover a separate workload.
+
+## First-pose accuracy against learned models
+
+On a broader human PoseX panel, **Fixed Dock with earlier co-crystals recovered 282 valid first poses, alongside 281 for GNINA before relaxation**. SurfDock gained the most from relaxation, reaching 460.
+
+| Method | Cross-docking · 638 cases | Redocking · 221 cases |
+|---|---:|---:|
+| Fixed Dock · CPU precision | 251 | 125 |
+| Fixed Dock · CPU precision with earlier co-crystals | 282 | 142 |
+| GNINA | 281 → 302 | 152 → 159 |
+| AlphaFold 3 | 361 → 403 | 115 → 151 |
+| SurfDock | 251 → **460** | 112 → **179** |
+
+Arrows show published counts before and after relaxation. Fixed Dock has one result per workflow. This [comparison](benchmarks/results/precision09/aligned/README.md) uses local protein alignment, RMSD ≤2 Å and physical validity. The [inputs and compute differ](benchmarks/results/posex-inputs/README.md). For example, the public PoseX workflow uses the experimental ligand to crop SurfDock’s protein surface. AlphaFold 3 can change the receptor.
 
 ## Which mode should I use?
 
-| Your goal | Start here |
-|---|---|
-| Recover a pose in a known pocket | [CPU precision](#install-and-run) searches, ranks and adjusts up to nine final poses. |
-| Use an NVIDIA GPU | [CUDA docking](#run-on-cuda) runs flexible search, neural ranking and coordinate repair on the GPU. |
-| Use earlier structures of the same pocket | [Calibrate CPU precision](#use-earlier-co-crystals) with known co-crystals. |
+| Fixed Dock 0.10.0 | First pose · 86 cross-docks | First nine · 86 cross-docks | Best use |
+|---|---:|---:|---|
+| [CPU precision](#install-and-run) | **40** | **63** | Highest measured cross-docking recovery |
+| [CUDA with diverse conformers](#run-on-cuda) | 35 | 52 | Explore more starting ligand shapes on NVIDIA GPUs |
+| [CUDA default](#run-on-cuda) | 31 | 46 | Run flexible search and neural ranking on NVIDIA GPUs |
 
-On [86 human cross-docks](benchmarks/gpu/CLI.md), CPU precision recovered 63 correct shortlists. CUDA recovered 52 with extra conformers and 46 with default settings.
+The [release comparison](benchmarks/gpu/CLI.md) tested the same 86 cases in each mode. If you have [earlier co-crystals](#use-earlier-co-crystals), CPU precision can learn which contacts to favor. On the [full 638-case panel](benchmarks/results/precision09/README.md#how-an-earlier-ligand-changed-the-ranking), this raised fixed-frame first-pose hits from 283 to 312.
 
-On one H100, the complete CUDA command wrote 54 ranked poses for six example molecules in 8.04 seconds. A [separate batched search](benchmarks/gpu/FLEX_SCREEN.md) processed 115 prepared ligands per second, excluding preparation and final reranking.
+On one H100, the complete CUDA command wrote 54 ranked poses for six example molecules in **8.04 seconds**. A [separate batched search](benchmarks/gpu/FLEX_SCREEN.md) processed **115 prepared ligands per second**, excluding preparation and final reranking.
 
-[Ongoing ranking research](benchmarks/gpu/FOLLOWUP.md) raised successful shortlists from 73 to 95 on 157 cross-docks by scoring all 256 candidates and letting nearby poses vote. These results describe work after 0.10.0.
+[Virtual screening results](#can-it-prioritize-active-compounds) · [Research since 0.10.0](benchmarks/gpu/FOLLOWUP.md)
 
-## How an eighth choice became the first
-
-Consider the human enzyme NOTUM. The [test receptor](https://www.rcsb.org/structure/7BCD) had been crystallized with a different molecule. Where would a new ligand, SWT, sit? A [second structure](https://www.rcsb.org/structure/7B4X) supplied the experimental answer.
-
-Fixed Dock's first prediction was 4.24 Å from the answer. Its eighth was just **0.96 Å** away and passed all 26 physical checks. When we gave the ranker six earlier co-crystals, it put that same pose first.
-
-![The first predicted pose of SWT moves from 4.24 Å to 0.96 Å RMSD when the ranker uses earlier co-crystals. Gray shows the experimental pose in both panels.](benchmarks/results/precision09/notum.svg)
-
-Fixed Dock can learn from earlier structures by redocking their ligands. It compares the contacts in the crystal with those in alternative poses, then uses those differences alongside distance, angle and packing measurements to rank a new molecule. A final step adjusts each selected pose as a rigid body.
-
-Across the full 638-case panel, using earlier structures where available turned 60 first-pose misses into hits and 31 hits into misses. Correct first poses rose from **283 to 312**, and correct shortlists from **432 to 455**. The benefit varied by protein. The [case study](benchmarks/results/precision09/README.md#how-an-earlier-ligand-changed-the-ranking) shows the ranks, measurements and uncertainty behind those numbers.
-
-## What the comparison measures
-
-In this retrospective PoseX test, the pocket location was known, and the receptor had been solved with another ligand. A correct pose had to fall below 2 Å symmetry-aware heavy-atom RMSD from the experimental pose in the supplied frame and pass all 26 PoseBusters checks. The comparison with Vina at exhaustiveness 8 covers the 612 cases completed by all original methods. The [full analysis](benchmarks/results/precision09/README.md) counts failures as misses and reports uncertainty across related receptors.
-
-For [CPU timings](benchmarks/results/precision09/speed/README.md), we measured the full command, including preparation, ranking and output. On an Apple M2, docking 24 molecules in eight batches took 57 seconds with four threads. Running the same molecules one at a time took 76 seconds. Both produced the same poses.
-
-In a [separate comparison with local alignment](benchmarks/results/precision09/aligned/README.md) on 638 cases, the CPU workflow with earlier co-crystals recovered 282 physically valid first poses. Published results after relaxation reached 302 for GNINA and 460 for SurfDock. The methods received [different inputs](benchmarks/results/posex-inputs/README.md). Predicting which compounds bind is a [separate screening task](#can-it-prioritize-active-compounds).
+> **Unmaintained research artifact.** AI coding agents created Fixed Dock autonomously. The author provides no maintenance or support.
 
 ## Install and run
 

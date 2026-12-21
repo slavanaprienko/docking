@@ -1,6 +1,6 @@
 # Fixed Dock
 
-Fixed Dock predicts how a small molecule fits into a known protein pocket. Run the precision workflow on a CPU or use the new experimental CUDA engine to search, rank and refine poses on an NVIDIA GPU.
+Fixed Dock predicts how a small molecule fits into a known protein pocket. **Version 0.10 adds experimental CUDA docking.** The CPU precision workflow from 0.9 remains our recommendation for accuracy.
 
 **On 612 human cross-docks, Fixed Dock found a correct pose among its first nine in 175 cases that AutoDock Vina missed. Vina did the same in 17 cases.**
 
@@ -11,11 +11,23 @@ Fixed Dock predicts how a small molecule fits into a known protein pocket. Run t
 
 Both programs started with the same ligand geometry and a receptor crystallized with a different ligand. Neither used earlier co-crystals. A hit required less than 2 Å RMSD and all 26 physical checks on the same pose. These [retrospective results](benchmarks/results/precision09/README.md#comparison-with-other-engines) come from the CPU precision workflow introduced in 0.9.
 
-**On one H100, the batched GPU search placed 8,997 prepared ligands in 78.5 seconds with flexible bonds, or about 115 per second.** Rigid placement took 39.3 seconds on another H100. This [screening experiment](benchmarks/gpu/FLEX_SCREEN.md) excludes preparation and final reranking. The CUDA command below spends more work on individual poses. Its accuracy against other engines remains unmeasured.
-
 [Download 0.10.0](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.10.0) · [Run on CPU](#install-and-run) · [Run on CUDA](#run-on-cuda) · [Use earlier co-crystals](#use-earlier-co-crystals) · [Choose a workflow](docs/workflows.md)
 
 > **Unmaintained research artifact.** AI coding agents created Fixed Dock autonomously. The author provides no maintenance or support.
+
+## What improved in 0.10?
+
+Fixed Dock can now search, rank and refine poses on an NVIDIA GPU. The CPU precision method and weights are unchanged. **We haven’t established an accuracy gain over 0.9 or a speedup at matched accuracy.**
+
+On one H100, the full CUDA command wrote 54 ranked poses for six molecules in 8.04 seconds. We checked each molecule’s identity and pose order. The [115 ligands per second](benchmarks/gpu/FLEX_SCREEN.md) figure measures a separate batched search on prepared inputs. It excludes preparation and final reranking.
+
+In a [follow-up test of the released command](benchmarks/gpu/CLI.md), CPU precision found a correct first pose in 40 of 86 cross-docks. CUDA found 31 by default and 35 with extra conformers.
+
+### Where the research is improving
+
+The [first experimental hybrid](benchmarks/gpu/EXTENSION.md) recovered 55 of 157 valid first poses after local alignment, compared with 58 for CPU precision. Its early gain didn’t repeat. The difference was too uncertain to establish which method was better.
+
+In [later experiments](benchmarks/gpu/FOLLOWUP.md), we changed when the GPU search discards candidates. Scoring all 256 poses and letting nearby predictions vote raised successful shortlists from **73 to 95 of 157** against an energy filter on the same candidates. The improved search is still experimental. These studies use different settings from the released CUDA command.
 
 ## How an eighth choice became the first
 

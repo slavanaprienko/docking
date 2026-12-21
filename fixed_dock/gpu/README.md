@@ -19,7 +19,7 @@ Each ligand gets 256 starts by default. The engine ranks up to 24 distinct candi
 
 CUDA requires a cubic search box and inferred protonation. The default box is 20 Å wide with a soft boundary. Use the native engine for supplied protonation states, custom weights, grid files and native search presets. If CUDA is unavailable the command exits with an error. For a small diagnostic run, use `--device torch-cpu --starts 16` to exercise the same algorithm on CPU.
 
-The [hybrid benchmark](../../benchmarks/gpu/EXTENSION.md) combines multiple searches and does not measure this command’s accuracy. Keep the [CPU results](../../benchmarks/results/precision09/README.md) separate too.
+For accuracy-sensitive runs, use CPU precision. The [released CLI comparison](../../benchmarks/gpu/CLI.md) found valid shortlists in 63 of 86 cross-docks with CPU precision, 46 with CUDA defaults and 52 with extra CUDA conformers. The [hybrid benchmark](../../benchmarks/gpu/EXTENSION.md) combines multiple searches and does not measure this command’s accuracy. Keep the [CPU results](../../benchmarks/results/precision09/README.md) separate too.
 
 ## Use your own structures
 

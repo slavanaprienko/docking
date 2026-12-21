@@ -1,10 +1,20 @@
 # Fixed Dock 0.10.0
 
-Fixed Dock now runs flexible pose search, neural ranking and coordinate repair on NVIDIA GPUs. The native CPU engine remains the default. The CPU precision command and its fitted weights are unchanged.
+**0.10 adds an end-to-end experimental CUDA workflow.** CPU precision uses the same method and weights as 0.9. We have not demonstrated higher accuracy than 0.9 or faster docking at matched accuracy. The [Vina comparison](../benchmarks/results/precision09/README.md) belongs to CPU precision.
 
-Use the [CUDA guide](../fixed_dock/gpu/README.md) to install PyTorch and dock the six example molecules. On one H100 the full command wrote 54 ranked poses in 8.04 seconds. We read back every SDF record and checked molecular identity and rank. The Apple Silicon archive contains the CPU binaries. Download the source archive for Python, CUDA and the three Contest networks.
+## What was tested
 
-The [batched search study](../benchmarks/gpu/FLEX_SCREEN.md) measured 115 prepared entries per second with flexible bonds. Flexibility did not improve early enrichment over the rigid energy blend. The [hybrid study](../benchmarks/gpu/EXTENSION.md) also found no clear first-pose gain on a larger panel. Neither study measures the accuracy of the new CUDA command. The [comparison with Vina](../benchmarks/results/precision09/README.md) describes CPU precision docking.
+- The [CUDA command](../fixed_dock/gpu/README.md) wrote 54 ranked poses for six example molecules in 8.04 seconds on one H100. We verified molecular identity and rank. This checks that the workflow runs.
+- The [batched search experiment](../benchmarks/gpu/FLEX_SCREEN.md) processed 8,997 prepared ligands in 78.5 seconds, about 115 per second. It excludes preparation and final reranking.
+- The [experimental hybrid](../benchmarks/gpu/EXTENSION.md) recovered 55 of 157 physically valid first poses after alignment versus 58 for unassisted CPU 0.9. The pilot gain did not repeat. The paired interval of −7.0 to +4.2 percentage points leaves the direction uncertain. This hybrid combines multiple searches and differs from the released command.
+
+## Choosing a download
+
+Use the [source archive](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.10.0/fixed-dock-0.10.0-source.tar.gz) for Python, CUDA and the trained networks. The Apple Silicon archive supplies prebuilt CPU binaries. See [installation and checksums](installation.md) and [examples](../README.md#install-and-run).
+
+## Research after release
+
+A [subsequent benchmark of the released command](../benchmarks/gpu/CLI.md) favored CPU precision for shortlists. [New ranking experiments](../benchmarks/gpu/FOLLOWUP.md) subsequently improved GPU shortlist recovery on the development panel. These changes are outside the 0.10 downloads.
 
 # Fixed Dock 0.9.0
 

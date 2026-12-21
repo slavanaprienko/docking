@@ -1,6 +1,8 @@
 # H100 pilot
 
-The latest [226-case extension](EXTENSION.md) found no clear first-pose advantage over 0.9.
+See the [released CUDA benchmark](CLI.md) and [subsequent ranking experiments](FOLLOWUP.md) for the current evidence.
+
+The earlier [226-case extension](EXTENSION.md) found no clear first-pose advantage over 0.9.
 
 An experimental ranker compares where each ligand atom lands across 24
 poses. Graph layers share that information between bonded atoms. Three

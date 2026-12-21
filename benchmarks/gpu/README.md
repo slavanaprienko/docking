@@ -195,3 +195,5 @@ The [spatial attention study](SPATIAL.md) adds direct interactions between ligan
 The [expanded training experiment](EXTRA.md) tests 135,806 additional search poses.
 The [single-hit study](SINGLE.md) tests whether training can help recognize a lone correct pose.
 The [contact calibration study](GATE.md) compares learned corrections with keeping the first pose and filling the shortlist by contact score.
+
+The [GPU screening test](RIGID_SCREEN.md) measures the effect of rigid docking on the first 1% of a ligand-ranked library across nine assays.

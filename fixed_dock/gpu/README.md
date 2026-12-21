@@ -1,8 +1,54 @@
-# Experimental GPU geometry and refinement
+# Dock on an NVIDIA GPU
 
-This module computes the 890 interaction measurements used in the Fixed Dock 0.9 geometry correction. It uses PyTorch with explicit CUDA, MPS or CPU device selection. The CLI still uses the CPU implementation. PyTorch is optional for the rest of Fixed Dock.
+The command line uses the native CPU engine by default. Choose `--device cuda` to run flexible pose search, the Contest neural ranker and coordinate repair with PyTorch. Input preparation, receptor typing and some ranking features still run on the CPU.
 
-Start with the [native refiner and Python environment](../../docs/installation.md). Install a PyTorch build appropriate for the host in that environment. Run from the source root.
+Follow the [installation guide](../../docs/installation.md), including the native refiner build with `-DFIXED_DOCK_BUILD_POSE_REFINER=ON`. Install CUDA-enabled PyTorch in the Python environment. Run from the source root with a new output directory.
+
+```sh
+python -m fixed_dock --device cuda \
+  --receptor benchmarks/structures/3PTB.cif --chain A \
+  --cocrystal-instance C --ligand examples/ligands.smi \
+  --out-dir cuda-example
+```
+
+Each ligand gets 256 starts by default. The engine ranks up to 24 distinct candidates and writes up to nine repaired poses to a multi-record SDF, best first. Use `--starts` to change the search budget or `--diverse-conformers` for additional starting shapes. Ligands run sequentially with parallel starts. The separate [batched screening experiment](../../benchmarks/gpu/FLEX_SCREEN.md) measures a different workload.
+
+- Read `scores.tsv` for status, pose count, file path and the first pose’s search energy. Lower energy is preferred during search.
+- Inspect each SDF record’s `rank`, `search_energy` and `pose_score`. Higher Contest scores are preferred within a ligand. Both scores precede repair. Neither estimates binding affinity.
+- Check `run.json` for device, PyTorch version and settings. Use `--scores-only` to omit structures.
+
+CUDA requires a cubic search box and inferred protonation. The default box is 20 Å wide with a soft boundary. Use the native engine for supplied protonation states, custom weights, grid files and native search presets. If CUDA is unavailable the command exits with an error. For a small diagnostic run, use `--device torch-cpu --starts 16` to exercise the same algorithm on CPU.
+
+The [hybrid benchmark](../../benchmarks/gpu/EXTENSION.md) combines multiple searches and does not measure this command’s accuracy. Keep the [CPU results](../../benchmarks/results/precision09/README.md) separate too.
+
+## Use your own structures
+
+The H100 example ran on Linux with Python 3.12 and PyTorch 2.8.0 built for CUDA 12.8. For that environment, after installing the project requirements, run the following commands from the checkout.
+
+```sh
+source build/.venv/bin/activate
+python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+python -c 'import torch; print(torch.__version__, torch.cuda.get_device_name(0))'
+python -m unittest -v fixed_dock.gpu.test_cli
+```
+
+If you have a PDB receptor and an SDF library, replace the center with the pocket coordinates in your receptor’s frame. The example uses the center of the 3PTB site.
+
+```sh
+python -m fixed_dock --device cuda --receptor receptor.pdb --chain A \
+  --center -1.7591 14.4610 16.9158 --ligand library.sdf \
+  --diverse-conformers --starts 512 --modes 5 --out-dir library-poses
+```
+
+For a small installation check without an NVIDIA GPU, run the same PyTorch code on the CPU with a single SMILES string.
+
+```sh
+python -m fixed_dock --device torch-cpu \
+  --receptor benchmarks/structures/3PTB.cif --chain A --cocrystal-instance C \
+  --smiles 'NC(=N)c1ccccc1' --starts 16 --modes 3 --out-dir torch-check
+```
+
+## Developer checks
 
 ```sh
 python -m unittest -v fixed_dock.gpu.test_geometry

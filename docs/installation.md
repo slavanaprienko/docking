@@ -2,20 +2,22 @@
 
 Start with the source archive or Git checkout for the full project. It includes native code, Python tools, working examples, project skills, and benchmark evidence. The smaller native archive adds a ready-to-run executable for its labeled operating system and architecture. Its quick start is under `share/doc/fixed-dock/README.md`.
 
+For NVIDIA GPUs, build the native refiner from source, install the Python tools, then follow the [CUDA setup and examples](../fixed_dock/gpu/README.md#use-your-own-structures). CPU users can skip PyTorch.
+
 ## Use the prebuilt Apple Silicon binaries
 
-The [macOS arm64 download](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.9.0/fixed-dock-0.9.0-macos-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
+The [macOS arm64 download](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.10.0/fixed-dock-0.10.0-macos-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
 
-For the 0.9 precision workflow, download both archives and `SHA256SUMS` from the [0.9.0 release](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.9.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
+For the CPU precision workflow, download both archives and `SHA256SUMS` from the [0.10.0 release](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.10.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-tar -xzf fixed-dock-0.9.0-source.tar.gz
-tar -xzf fixed-dock-0.9.0-macos-arm64.tar.gz
-cd fixed-dock-0.9.0-source
+tar -xzf fixed-dock-0.10.0-source.tar.gz
+tar -xzf fixed-dock-0.10.0-macos-arm64.tar.gz
+cd fixed-dock-0.10.0-source
 mkdir -p build
-cp ../fixed-dock-0.9.0-macos-arm64/bin/fixed-dock* build/
-cp ../fixed-dock-0.9.0-macos-arm64/lib/libfixed-dock-*.dylib build/
+cp ../fixed-dock-0.10.0-macos-arm64/bin/fixed-dock* build/
+cp ../fixed-dock-0.10.0-macos-arm64/lib/libfixed-dock-*.dylib build/
 build/fixed-dock --version
 ```
 

@@ -5,6 +5,7 @@
 | Interface | Inputs and output |
 | --- | --- |
 | `python -m fixed_dock` | Accepts protein PDB, ENT, or mmCIF and ligands from SMILES, SMILES files, SDF, MOL, single-molecule MOL2, or CCD CIF. Supports gzip inputs and one or more ligand files. Writes indexed pose mmCIFs, `scores.tsv`, `run.json`, and native diagnostics. |
+| `python -m fixed_dock --device cuda` | [Experimental GPU search and ranking](../fixed_dock/gpu/README.md) writes multi-record SDF files, `scores.tsv` and `run.json`. Requires the refiner library and CUDA PyTorch. Use `torch-cpu` to test this algorithm on CPU. |
 | `python -m fixed_dock.refine` | Uses the same molecule formats for the optional [pose refiner](#refine-a-shortlist). Exports the original and adjusted selections as both SDF and mmCIF. |
 | `fixed-dock --ligand query.cif --out poses.cif` | Runs a single CCD ligand against a receptor mmCIF. For this native command, include `--receptor`, `--center`, and `--size`. |
 | `fixed-dock --ligand-batch library.cif --scores-out scores.tsv` | Streams a multi-block CCD library through shared maps. A dash reads stdin or writes stdout. |

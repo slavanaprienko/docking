@@ -1,3 +1,11 @@
+# Fixed Dock 0.10.0
+
+Fixed Dock now runs flexible pose search, neural ranking and coordinate repair on NVIDIA GPUs. The native CPU engine remains the default. The CPU precision command and its fitted weights are unchanged.
+
+Use the [CUDA guide](../fixed_dock/gpu/README.md) to install PyTorch and dock the six example molecules. On one H100 the full command wrote 54 ranked poses in 8.04 seconds. We read back every SDF record and checked molecular identity and rank. The Apple Silicon archive contains the CPU binaries. Download the source archive for Python, CUDA and the three Contest networks.
+
+The [batched search study](../benchmarks/gpu/FLEX_SCREEN.md) measured 115 prepared entries per second with flexible bonds. Flexibility did not improve early enrichment over the rigid energy blend. The [hybrid study](../benchmarks/gpu/EXTENSION.md) also found no clear first-pose gain on a larger panel. Neither study measures the accuracy of the new CUDA command. The [comparison with Vina](../benchmarks/results/precision09/README.md) describes CPU precision docking.
+
 # Fixed Dock 0.9.0
 
 On 638 human PoseX cross-docks, **312 first poses** met both the geometry and physical criteria with earlier co-crystals, up from **282** in the matched 0.8 procedure. Among nine poses, recoveries rose from 436 to 455. The new unassisted workflow gained five first poses, from 278 to 283. The [paired results](../benchmarks/results/precision09/README.md) include failed preparations, estimates by receptor group and the subset outside the prior receptor panel. This was a retrospective comparison. Performance on a new protein remains uncertain.

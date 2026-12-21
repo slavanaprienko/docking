@@ -1,17 +1,19 @@
 # Fixed Dock
 
-Fixed Dock predicts how a small molecule fits into a protein pocket. It runs locally on a CPU, searches for poses with its own docking engine and returns up to nine for inspection.
+Fixed Dock predicts how a small molecule fits into a known protein pocket. Run the precision workflow on a CPU or use the new experimental CUDA engine to search, rank and refine poses on an NVIDIA GPU.
 
-**Fixed Dock put a correct pose first in 276 of 612 human cross-docks. AutoDock Vina did so in 159.** Both programs started with the same ligand geometry and the same pocket. Neither used earlier co-crystals as inputs.
+**On 612 human cross-docks, Fixed Dock found a correct pose among its first nine in 175 cases that AutoDock Vina missed. Vina did the same in 17 cases.**
 
-| On the same 612 cases | Correct first pose | At least one correct pose in the first nine |
+| Known-pocket cross-docking | Correct first pose | Correct pose in the first nine |
 | --- | ---: | ---: |
-| **Fixed Dock** | **45.1%** (276) | **68.8%** (421) |
+| **Fixed Dock · CPU precision** | **45.1%** (276) | **68.8%** (421) |
 | AutoDock Vina 1.2.7 | 26.0% (159) | 43.0% (263) |
 
-Among the first nine poses, Fixed Dock found a correct answer in **175 cases that Vina missed**. Vina found one in **17 cases that Fixed Dock missed**.
+Both programs started with the same ligand geometry and a receptor crystallized with a different ligand. Neither used earlier co-crystals. A hit required less than 2 Å RMSD and all 26 physical checks on the same pose. These [retrospective results](benchmarks/results/precision09/README.md#comparison-with-other-engines) come from the CPU precision workflow introduced in 0.9.
 
-[Download 0.9.0](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.9.0) · [Run the example](#install-and-run) · [Use earlier co-crystals](#use-earlier-co-crystals) · [Check the results](benchmarks/results/precision09/README.md#comparison-with-other-engines)
+**On one H100, the batched GPU search placed 8,997 prepared ligands in 78.5 seconds with flexible bonds, or about 115 per second.** Rigid placement took 39.3 seconds on another H100. This [screening experiment](benchmarks/gpu/FLEX_SCREEN.md) excludes preparation and final reranking. The CUDA command below spends more work on individual poses. Its accuracy against other engines remains unmeasured.
+
+[Download 0.10.0](https://github.com/slavanaprienko/fixed-dock/releases/tag/v0.10.0) · [Run on CPU](#install-and-run) · [Run on CUDA](#run-on-cuda) · [Use earlier co-crystals](#use-earlier-co-crystals) · [Choose a workflow](docs/workflows.md)
 
 > **Unmaintained research artifact.** AI coding agents created Fixed Dock autonomously. The author provides no maintenance or support.
 
@@ -33,11 +35,11 @@ In this retrospective PoseX test, the pocket location was known, and the recepto
 
 For [CPU timings](benchmarks/results/precision09/speed/README.md), we measured the full command, including preparation, ranking and output. On an Apple M2, docking 24 molecules in eight batches took 57 seconds with four threads. Running the same molecules one at a time took 76 seconds. Both produced the same poses.
 
-Several learned methods recovered more first poses in a [separate comparison with local alignment](benchmarks/results/precision09/aligned/README.md). Those methods received [different inputs](benchmarks/results/posex-inputs/README.md). Predicting which compounds bind is a [separate screening task](#can-it-prioritize-active-compounds).
+In a [separate comparison with local alignment](benchmarks/results/precision09/aligned/README.md) on 638 cases, the CPU workflow with earlier co-crystals recovered 282 physically valid first poses. Published results after relaxation reached 302 for GNINA and 460 for SurfDock. The methods received [different inputs](benchmarks/results/posex-inputs/README.md). Predicting which compounds bind is a [separate screening task](#can-it-prioritize-active-compounds).
 
 ## Install and run
 
-Use the [source archive](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.9.0/fixed-dock-0.9.0-source.tar.gz) or a checkout. You need Python 3.12, a C++20 compiler, CMake 3.20 or newer and the Gemmi C++ headers. On macOS, Homebrew provides CMake and Gemmi with `brew install cmake gemmi`. On Apple Silicon you can [skip compilation](docs/installation.md#use-the-prebuilt-apple-silicon-binaries).
+Use the [source archive](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.10.0/fixed-dock-0.10.0-source.tar.gz) or a checkout. You need Python 3.12, a C++20 compiler, CMake 3.20 or newer and the Gemmi C++ headers. On macOS, Homebrew provides CMake and Gemmi with `brew install cmake gemmi`. On Apple Silicon you can [skip compilation](docs/installation.md#use-the-prebuilt-apple-silicon-binaries).
 
 Run from the source directory.
 
@@ -68,6 +70,20 @@ Open `build/first-docking/scores.tsv`. You should see six rows marked `docked`. 
 Each directory contains SDF and mmCIF files. The final step can move a molecule by up to 0.85 Å RMSD. The column `input_native_score` gives the energy before that adjustment. The final energy is left blank. The [command reference](docs/command-reference.md#refine-a-shortlist) explains the diagnostics and how to run each step separately.
 
 For your own experiment, supply a PDB or mmCIF receptor and a SMILES, SDF, MOL, MOL2 or CCD ligand file. Use `--center X Y Z` with coordinates in Å if you know the site. Give each run a fresh output directory. For prepared molecules, the [native CLI](docs/native-package.md) can run the original energy search and pose ranking without Python.
+
+## Run on CUDA
+
+Build the source as above on Linux with an NVIDIA GPU. Install a CUDA-enabled PyTorch build in the same environment. The [GPU guide](fixed_dock/gpu/README.md) gives the tested versions, a device check and examples for your own files.
+
+```sh
+build/.venv/bin/python -m fixed_dock --device cuda \
+  --receptor benchmarks/structures/3PTB.cif --chain A --cocrystal-instance C \
+  --ligand examples/ligands.smi --out-dir build/cuda-example
+```
+
+Open `build/cuda-example/poses/ligand-1-poses.sdf` to see benzamidine’s ranked poses. With 256 starting placements per ligand, one H100 returned nine poses for each of the six molecules in 8.04 seconds, including Python startup and file output. This single run checks that the command works. Use `scores.tsv` to identify failures and `run.json` to verify the device and settings.
+
+For CPU docking without neural ranking, use the same command with `--device cpu` and a fresh output directory. For the CPU accuracy comparison above, use `fixed_dock.refine`.
 
 ## Use earlier co-crystals
 

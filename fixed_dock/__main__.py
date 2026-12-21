@@ -1,4 +1,4 @@
-"""Run native Fixed Dock on PDB, mmCIF, and common ligand file formats."""
+"""Run Fixed Dock on PDB, mmCIF, and common ligand file formats."""
 
 import argparse
 import csv
@@ -28,7 +28,15 @@ def native_binary(explicit):
 
 
 def dock(args):
-    binary = native_binary(args.native)
+    binary = None
+    if args.device == "cpu":
+        binary = native_binary(args.native)
+    else:
+        try:
+            from .gpu.cli import Backend
+        except ImportError as exc:
+            raise RuntimeError(f"Install the optional PyTorch backend dependencies ({exc}).") from exc
+        backend = Backend(args)
     if args.site_manifest:
         apply_site_manifest(args)
     source = args.receptor
@@ -45,11 +53,15 @@ def dock(args):
             raise ValueError("Use a finite center and positive box widths in angstroms.")
         rows, prepared, tagged = prepare_library(args, work)
 
+        if binary is None:
+            backend.prepare(args, tagged)
         out.mkdir(parents=True)
         if args.keep_prepared:
             save_inputs(out, args.receptor, prepared)
         rc = None
-        if prepared:
+        if binary is None:
+            backend.run(args, prepared, center, out)
+        elif prepared:
             paths = work / "ligands.txt"
             paths.write_text("".join(f"{path}\n" for path, _ in prepared))
             command = [binary, "--receptor", str(args.receptor), "--ligand-list", str(paths), "--scores-out", "-",
@@ -110,13 +122,18 @@ def dock(args):
                       score_weights=str(args.score_weights) if args.score_weights else None,
                       pose_ranker=str(args.pose_ranker) if args.pose_ranker else None,
                       docked=sum(row["status"] == "docked" for row in rows), native_exit=rc)
+        report["device"] = args.device
+        if binary is None:
+            report.update(backend.metadata)
         (out / "run.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(f"Docked {report['docked']}/{report['requested']} ligands. Results: {out / 'scores.tsv'}")
-    return int(report["docked"] != report["requested"] or rc != 0)
+    return int(report["docked"] != report["requested"] or rc not in (None, 0))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", choices=("cpu", "cuda", "torch-cpu"), default="cpu",
+                        help="Native CPU (default), experimental CUDA, or PyTorch CPU for testing")
     parser.add_argument("--receptor", type=Path, help="Protein PDB or mmCIF")
     parser.add_argument("--chain", help="PDB author chain or mmCIF label chain")
     parser.add_argument("--ligand", type=Path, action="append", default=[], help="Ligand file, repeatable")
@@ -145,7 +162,7 @@ def main():
                          help="Expand conformer sampling and refinement to up to 1,152 starts per ligand")
     presets.add_argument("--iterative", dest="preset", action="store_const", const="iterative",
                          help="Run independent basin walks with up to 2,560 refinements per ligand")
-    parser.add_argument("--starts", type=int, help="Primary search budget (default 96)")
+    parser.add_argument("--starts", type=int, help="Primary search budget (96 native, 256 PyTorch)")
     parser.add_argument("--box-restart", type=int,
                         help="Additional refinements from rotations at the pocket center")
     parser.add_argument("--relax-box", action="store_true",
@@ -173,7 +190,8 @@ def main():
             parser.error("The preset sets the search budget. Omit --starts, --box-restart and --staged.")
         args.starts, args.box_restart = 768, 256
     else:
-        args.starts = 96 if args.starts is None else args.starts
+        if args.starts is None:
+            args.starts = 96 if args.device == "cpu" else 256
         args.box_restart = 0 if args.box_restart is None else args.box_restart
     if min(args.threads, args.modes, args.pocket_rank, args.starts) < 1 or args.seed < 0:
         parser.error("Use positive thread, mode, pocket rank, and start counts and a nonnegative seed.")

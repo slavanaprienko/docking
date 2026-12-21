@@ -187,3 +187,5 @@ The [larger classifier](VERIFIER.md) and [multi-receptor experiment](RECEPTORS.m
 The [interface model](INTERFACE.md) adds explicit protein atom messages and predicts pose corrections.
 
 The [matched augmentation experiment](SHIFT.md) evaluates two larger models and their translation gradients.
+
+The [winter temporal panel](winter/README.md) reserves recent structures for a future frozen comparison.

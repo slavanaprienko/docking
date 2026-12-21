@@ -49,3 +49,26 @@ class SamplingTest(unittest.TestCase):
             torch.testing.assert_close(d[k], torch.arange(24).expand(2, -1))
         resample(batch, 41, 0)
         torch.testing.assert_close(first, d["rms"])
+
+
+class SingleHitTest(unittest.TestCase):
+    def test_hit_miss_and_padding(self):
+        from benchmarks.gpu.train_extra import single_hit
+
+        rms = torch.full((4, 50), 2.0)
+        rms[0, :5] = 1.0
+        rms[1, :30] = 1.0
+        rms[2, 35:] = 0.0
+        rms[3, 30] = 0.0
+        counts = torch.tensor([44, 46, 35, 42])
+        u = torch.rand(rms.shape)
+        for ranked in (True, False):
+            idx = single_hit(rms, counts, u, ranked=ranked)
+            self.assertTrue((idx < counts[:, None]).all())
+            self.assertTrue(all(len(row.unique()) == 24 for row in idx))
+            good = (rms.gather(1, idx) < 2).sum(1)
+            self.assertEqual(good[[0, 2, 3]].tolist(), [1, 0, 1])
+            self.assertGreaterEqual(good[1].item(), 8)
+            if ranked:
+                self.assertEqual((idx[0] < 24).sum().item(), 20)
+                self.assertEqual((idx[3] < 24).sum().item(), 23)

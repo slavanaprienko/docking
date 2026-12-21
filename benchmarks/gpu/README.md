@@ -193,3 +193,4 @@ The [winter temporal panel](winter/README.md) reserves recent structures for a f
 The [width comparison](WIDTH.md) tests six larger networks with the same input features and objective.
 The [spatial attention study](SPATIAL.md) adds direct interactions between ligand atoms within each pose.
 The [expanded training experiment](EXTRA.md) tests 135,806 additional search poses.
+The [single-hit study](SINGLE.md) tests whether training can help recognize a lone correct pose.

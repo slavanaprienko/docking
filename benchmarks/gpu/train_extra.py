@@ -29,7 +29,25 @@ def augment(batches, folder):
             d["counts"] = torch.as_tensor(counts, device=device) + 24
 
 
-def resample(batches, seed, epoch):
+def single_hit(rms, counts, u, *, ranked=False):
+    """Keep uniform samples when there is no hit or fewer than 23 misses."""
+    col = torch.arange(u.size(1), device=u.device)
+    valid = col < counts[:, None]
+    hits = valid & (rms < 2)
+    misses = valid & ~hits
+    feasible = hits.any(1) & (misses.sum(1) >= 23)
+    # Choose the positive uniformly. In the ranked arm give the first 24
+    # search misses priority over additional archive candidates.
+    chosen = u.masked_fill(~hits, 2).argmin(1, keepdim=True)
+    cost = u + (col >= 24) if ranked else u
+    cost = cost.masked_fill(~misses, 3).scatter(1, chosen, -1.0)
+    cost = torch.where(feasible[:, None], cost, u.masked_fill(~valid, 3))
+    selected = cost.topk(24, largest=False).indices
+    # Retain original search order so the selected hit has no designated slot.
+    return selected.sort(1).values
+
+
+def resample(batches, seed, epoch, *, strategy="uniform"):
     """Keep six original passes, sample without replacement on six others."""
     for j, (d, _, _) in enumerate(batches):
         pool = d["pool"]
@@ -43,7 +61,14 @@ def resample(batches, seed, epoch):
         )
         u = torch.rand(pool["rms"].shape, generator=g, device=counts.device)
         col = torch.arange(u.size(1), device=u.device)
-        idx = u.masked_fill(col >= counts[:, None], 2).topk(24, largest=False).indices
+        if strategy == "uniform":
+            idx = (
+                u.masked_fill(col >= counts[:, None], 2).topk(24, largest=False).indices
+            )
+        elif strategy in ("single", "ranked"):
+            idx = single_hit(pool["rms"], counts, u, ranked=strategy == "ranked")
+        else:
+            raise ValueError(strategy)
         idx = torch.where(counts[:, None] == 24, col[:24], idx)
         row = torch.arange(len(counts), device=u.device)[:, None]
         for k in CHANNELS:

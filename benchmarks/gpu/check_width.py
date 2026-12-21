@@ -14,7 +14,8 @@ SEEDS = (41, 113, 997)
 
 def folders(base, root, spatial, extra):
     if extra:
-        return base, root / "small/checkpoints", root / "large/checkpoints"
+        models = ("small", "large") if extra is True else extra
+        return base, *(root / name / "checkpoints" for name in models)
     return base, spatial or root / "wide/checkpoints", root / "slow/checkpoints"
 
 
@@ -137,7 +138,15 @@ def check(methods=METHODS, prefix="width"):
             ids = [k for k in roster if k.startswith(task + "-")]
             groups = [ref[k]["accession" if historical else "cluster"] for k in ids]
             print(panel, task, len(ids))
-            if historical and prefix == "extra":
+            if prefix == "single":
+                control = read(HERE / f"extra_{panel}.csv", "case")
+                if control.keys() != data.keys() or any(
+                    control[k]["base" + n] != data[k]["base" + n]
+                    for k in ids
+                    for n in ("1", "9")
+                ):
+                    raise ValueError("Unmatched uniform control")
+            if historical and prefix in ("extra", "single"):
                 metrics = read(HERE / "width_metrics.csv", "case")
                 for lo, hi in ((0, 0), (1, 1), (2, 4), (5, 24)):
                     part = [k for k in ids if lo <= int(metrics[k]["positives"]) <= hi]
@@ -154,6 +163,29 @@ def check(methods=METHODS, prefix="width"):
                 for m in methods[1:]:
                     x, y = h[m], h["base"]
                     print(m, sum(x > y), sum(x < y), difference(x, y, groups))
+                if prefix == "single":
+                    y = np.array([int(control[k]["small" + n]) for k in ids])
+                    print("uniform", y.sum())
+                    for m in methods[1:]:
+                        x = h[m]
+                        print(
+                            m,
+                            "vs uniform",
+                            sum(x > y),
+                            sum(x < y),
+                            difference(x, y, groups),
+                        )
+                        if historical and n == "1":
+                            mask = np.array(
+                                [int(metrics[k]["positives"]) == 1 for k in ids]
+                            )
+                            print(
+                                m,
+                                "one hit vs uniform",
+                                x[mask].sum(),
+                                y[mask].sum(),
+                                difference(x[mask], y[mask], np.asarray(groups)[mask]),
+                            )
                 if "large" in h:
                     previous = read(HERE / f"width_{panel}.csv", "case")
                     y = np.array([int(previous[k]["slow" + n]) for k in ids])
@@ -186,9 +218,16 @@ if __name__ == "__main__":
     p.add_argument(
         "--checkpoints", type=Path, help="Spatial model directory for regeneration"
     )
-    p.add_argument("--extra", action="store_true", help="Test extended training pools")
+    pools = p.add_mutually_exclusive_group()
+    pools.add_argument(
+        "--single", action="store_true", help="Test one-hit training lists"
+    )
+    pools.add_argument(
+        "--extra", action="store_true", help="Test extended training pools"
+    )
     args = p.parse_args()
-    if args.extra and (args.spatial or args.checkpoints):
+    names = ("single", "ranked") if args.single else args.extra
+    if names and (args.spatial or args.checkpoints):
         p.error("Choose one experiment")
     if bool(args.spatial) != bool(args.checkpoints) and (
         args.history or args.extension
@@ -204,13 +243,15 @@ if __name__ == "__main__":
     )
     if args.extra:
         config = (("base", "small", "large"), "extra")
+    if args.single:
+        config = (("base", *names), "single")
     if args.history:
         save(
             "history",
             history(
                 *args.history,
                 spatial=args.checkpoints,
-                extra=args.extra,
+                extra=names,
             ),
             *config,
         )
@@ -220,7 +261,7 @@ if __name__ == "__main__":
             extension(
                 *args.extension,
                 spatial=args.checkpoints,
-                extra=args.extra,
+                extra=names,
             ),
             *config,
         )

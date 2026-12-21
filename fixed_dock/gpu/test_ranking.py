@@ -97,3 +97,35 @@ class LiveRanking(unittest.TestCase):
                 slate = dict(row, scalar=row["scalar"][ix], pos=row["pos"][ix])
                 expected[ix] += self.ranker.scores(slate, prior=0) / 2
         np.testing.assert_allclose(self.ranker.pooled_scores(row), expected, atol=1e-5)
+
+    def test_coverage(self):
+        from .portfolio import merge
+
+        x = np.zeros((4, 2, 3))
+        x[:, :, 0] = np.array([0, 0.1, 9, 20])[:, None]
+        a, b = [0, 2, 3], [1, 2]
+        np.testing.assert_array_equal(merge(x, a, b, coverage=False), [0, 1, 2, 3])
+        ids, gains = merge(x, a, b, return_gains=True)
+        self.assertEqual(set(ids), set(range(4)))
+        self.assertEqual(ids[1], 2)
+        self.assertAlmostEqual(gains.sum(), 1)
+        self.assertTrue((np.diff(gains) <= 1e-12).all())
+        with self.assertRaises(ValueError):
+            merge(x, [0, 0], b)
+        result = dock(
+            self.mol,
+            self.encoded,
+            fixture.LIGAND,
+            self.xyz[0].mean(0),
+            self.ranker,
+            device="cpu",
+            starts=32,
+            steps=3,
+            keep=12,
+            coverage=True,
+            repair=True,
+        )
+        self.assertTrue(1 <= len(result.poses) <= 9)
+        self.assertEqual(len(result.energy), len(result.order))
+        self.assertTrue(np.all(np.diff(result.scores) <= 1e-12))
+        self.assertTrue(np.isfinite(result.poses).all())

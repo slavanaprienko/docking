@@ -173,3 +173,44 @@ The experimental Python API accepts `cuda_graph=True` on CUDA. The live
 demo takes `--cuda-graph --workers 6 --broad --repair --conformers 64`.
 The demo repairs every retained pose, whereas the paired timing script
 repairs only the first nine.
+
+## Combining both shortlists
+
+The two selectors found different usable poses in the same H100 searches.
+After repair, each recovered 56 of 86 cross-docks in nine choices. Together
+they covered 68 in up to 18 choices. That is an upper bound on reordering
+these lists alone. We did not save all 2,048 poses.
+
+We tested a way to compress both lists into nine choices. Each list gets
+equal weight and a pose's weight halves every three ranks. Shared search
+IDs accumulate weight. Each step picks the pose with greatest additional
+coverage of the weighted pool, using a Gaussian kernel of width 1 Å on
+atom-ordered RMSD before repair. No reference coordinates enter selection.
+Evaluation uses the original symmetry-aware fixed-frame criterion and
+counts every preparation failure as a miss.
+
+| Method | Cross first / nine, 86 | Redock first / nine, 32 |
+|---|---:|---:|
+| 0.9 unassisted | 40 / 63 | 15 / 25 |
+| 0.9 with earlier structures | 44 / 68 | 19 / 29 |
+| Repaired broad | 43 / 56 | 21 / 28 |
+| Alternate lists, broad first | 43 / 62 | 21 / 29 |
+| Greedy coverage | 48 / 62 | 20 / 30 |
+
+The cross-dock first-pose gain over unassisted 0.9 was 9.3 percentage
+points (95% paired cluster interval −4.7 to +23.3). The top-nine change
+was −1.2 points (−12.5 to +10.5). The 32 redocks improved by five hits
+at nine (+3.1 to +28.1 points for the interval). These are exploratory,
+individual intervals on a reused panel. The experiment followed inspection
+of the union counts. It cannot establish a general advantage.
+
+Run `python -m benchmarks.gpu.check_portfolio` to compare the
+[case results](portfolio.csv) to the release and verify the repaired
+control. The table replays saved H100 predictions with archived CPU
+repairs. With both private pilot directories, regenerate it using
+`python -m benchmarks.gpu.portfolio ORIGINAL REPAIRED`. For fresh inputs,
+the experimental dock function accepts `coverage=True, repair=True`
+and the live demo accepts `--coverage --repair --conformers 64`.
+The live mode returns up to nine poses with marginal coverage gains as
+scores. It has passed a CPU smoke test. End-to-end CUDA timing and parity
+with the archived replay remain unverified.

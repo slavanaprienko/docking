@@ -24,6 +24,7 @@ def run(
     repair=False,
     workers=1,
     cuda_graph=False,
+    coverage=False,
 ):
     t = perf_counter()
     ccd = case.data_directory / "components" / (case.component + ".cif")
@@ -48,6 +49,7 @@ def run(
         device=device,
         starts=starts,
         broad=broad,
+        coverage=coverage,
         repair=repair,
         workers=workers,
         cuda_graph=cuda_graph,
@@ -74,6 +76,7 @@ if __name__ == "__main__":
     parser.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
     parser.add_argument("--starts", type=int, default=2048)
     parser.add_argument("--conformers", type=int, default=0)
+    parser.add_argument("--coverage", action="store_true")
     parser.add_argument("--broad", action="store_true")
     parser.add_argument("--repair", action="store_true")
     parser.add_argument("--workers", type=int, default=1)
@@ -93,4 +96,5 @@ if __name__ == "__main__":
             args.repair,
             args.workers,
             args.cuda_graph,
+            args.coverage,
         )

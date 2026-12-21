@@ -145,8 +145,13 @@ def tournament(ranker, encoded, ccd, poses, *, keep=24, seed=17, workers=1):
         raise ValueError("Empty candidate pool")
     row = features(encoded, ccd, poses, workers=workers)
     scores = ranker.pooled_scores(row, seed)
+    return diverse(poses, np.argsort(-scores, kind="stable"), keep)
+
+
+def diverse(poses, indices, keep):
+    """Keep the earliest candidates separated by at least one angstrom."""
     selected = []
-    for i in np.argsort(-scores, kind="stable"):
+    for i in indices:
         if selected and np.any(
             np.square(poses[selected] - poses[i]).sum(-1).mean(-1) < 1
         ):

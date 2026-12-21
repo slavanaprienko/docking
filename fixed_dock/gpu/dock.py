@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass
 import numpy as np
-from .ranking import features, tournament
+from .ranking import features, tournament, diverse
+from .portfolio import merge
 from .search import search
 from .relax import relax
 
@@ -32,6 +33,7 @@ def dock(
     prior=0.5,
     shapes=None,
     broad=False,
+    coverage=False,
     workers=1,
     repair=False,
     cache=None,
@@ -41,6 +43,8 @@ def dock(
 
     Optional repair moves coordinates after ranking. Energies and scores
     refer to the pre-repair poses. Workers parallelize broad CPU features.
+    Coverage combines grid and broad shortlists and returns at most nine
+    poses, with marginal coverage gains in place of network scores.
     """
     energy, xyz = search(
         mol,
@@ -55,16 +59,33 @@ def dock(
         cache=cache,
         capture=cuda_graph,
         direct=cuda_graph,
-        return_all=broad,
+        return_all=broad or coverage,
     )
     poses = xyz.cpu().numpy().astype(float)
     if not len(poses):
         raise ValueError("Search produced no finite poses")
     energy = energy.cpu().numpy()
-    if broad:
+    if broad or coverage:
         indices = tournament(
             ranker, encoded, ccd, poses, keep=keep, seed=seed, workers=workers
         )
+        if coverage:
+            grid = diverse(poses, range(len(poses)), keep)
+
+            def shortlist(ids):
+                s = ranker.scores(features(encoded, ccd, poses[ids]), prior=prior)
+                return ids[np.argsort(-s, kind="stable")[:9]]
+
+            chosen, gains = merge(
+                poses, shortlist(indices), shortlist(grid), return_gains=True
+            )
+            chosen = chosen[: min(keep, 9)]
+            selected = poses[chosen]
+            if repair:
+                selected = relax(mol, encoded, selected, device=device)
+            return Docked(
+                selected, energy[chosen], gains[: len(chosen)], np.arange(len(chosen))
+            )
         poses = poses[indices]
         energy = energy[indices]
     row = features(encoded, ccd, poses)

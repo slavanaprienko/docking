@@ -185,3 +185,5 @@ See the [virtual screening experiment](ACTIVITY.md) for results on nine assays.
 The [larger classifier](VERIFIER.md) and [multi-receptor experiment](RECEPTORS.md) test independent scoring and agreement across structures.
 
 The [interface model](INTERFACE.md) adds explicit protein atom messages and predicts pose corrections.
+
+The [matched augmentation experiment](SHIFT.md) evaluates two larger models and their translation gradients.

@@ -183,3 +183,5 @@ selection on the saved pool. A full GPU comparison remains pending.
 See the [virtual screening experiment](ACTIVITY.md) for results on nine assays.
 
 The [larger classifier](VERIFIER.md) and [multi-receptor experiment](RECEPTORS.md) test independent scoring and agreement across structures.
+
+The [interface model](INTERFACE.md) adds explicit protein atom messages and predicts pose corrections.

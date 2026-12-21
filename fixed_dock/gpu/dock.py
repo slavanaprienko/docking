@@ -37,6 +37,7 @@ def dock(
     workers=1,
     repair=False,
     cache=None,
+    shell_weights=None,
     cuda_graph=False,
 ):
     """Generate poses and rank without a reference.
@@ -57,6 +58,7 @@ def dock(
         keep=keep,
         shapes=shapes,
         cache=cache,
+        shell_weights=shell_weights,
         capture=cuda_graph,
         direct=cuda_graph,
         return_all=broad or coverage,

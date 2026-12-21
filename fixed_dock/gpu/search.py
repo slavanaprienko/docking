@@ -21,6 +21,26 @@ class PocketGrid:
         self.capacity = capacity
         self._key = None
         self._grids = {}
+        self._shell_key = None
+        self._shell = None
+
+    def _shell_field(self, encoded, center, radius, n, weights):
+        """Keep one extra 10-channel field for the current physical grid."""
+        from .shells import field
+
+        values = np.asarray(weights, dtype=float)
+        if values.shape != (3, 10, 10, 9):
+            raise ValueError("Invalid shell weight dimensions")
+        key = (
+            self._key,
+            sha256(np.ascontiguousarray(encoded.p_types, dtype=np.int64)).digest(),
+            sha256(np.ascontiguousarray(values)).digest(),
+        )
+        if self._shell_key != key:
+            grid = field(encoded, center.cpu().numpy(), radius, n, values)
+            self._shell = center.new_tensor(grid)
+            self._shell_key = key
+        return self._shell
 
     def fields(self, encoded, center, radius, n, types):
         key = (
@@ -34,6 +54,7 @@ class PocketGrid:
         )
         if self._key != key:
             self._grids.clear()
+            self._shell_key = self._shell = None
             self._key = key
         keys = list(map(tuple, types))
         if len(keys) > self.capacity:
@@ -107,12 +128,14 @@ def search(
     return_all=False,
     shapes=None,
     cache=None,
+    shell_weights=None,
     direct=False,
     capture=False,
 ):
     """Use the first conformer unless an explicit shape bank is supplied. Pass a heavy graph in encoded atom order.
     Returns sorted energies and coordinates, with up to keep distinct poses.
     With return_all=True return the best step of every start in energy order.
+    Optional shell_weights add direction-sensitive learned contacts to the energy.
     Distinctness uses 1 A direct RMSD without symmetry correction.
     """
     if not (starts >= keep >= 1 and steps >= 0 and radius > 0 and n >= 3):
@@ -129,6 +152,32 @@ def search(
     if origin.shape != (3,) or not torch.isfinite(origin).all():
         raise ValueError("Expected finite center")
     fields, index = _fields(encoded, origin, radius, n, cache)
+    if shell_weights is not None:
+        from .shells import field
+
+        roles = np.asarray(encoded.l_types)
+        if (
+            roles.shape != (mol.GetNumAtoms(),)
+            or roles.dtype.kind not in "iu"
+            or roles.min() < 0
+            or roles.max() >= 10
+        ):
+            raise ValueError("Invalid ligand roles")
+        values = (
+            origin.new_tensor(
+                field(encoded, origin.cpu().numpy(), radius, n, shell_weights)
+            )
+            if cache is None
+            else cache._shell_field(encoded, origin, radius, n, shell_weights)
+        )
+        # Numeric atom properties can coincide for distinct chemical roles.
+        # Split their shared physical channel only when the learned field differs.
+        channels, inverse = np.unique(
+            np.column_stack([index.cpu().numpy(), roles]), axis=0, return_inverse=True
+        )
+        ids = torch.as_tensor(channels, dtype=torch.long, device=origin.device)
+        fields = (fields[0][ids[:, 0]] - values[ids[:, 1]])[None]
+        index = torch.as_tensor(inverse.reshape(-1), device=origin.device)
     torsions = Torsions(mol, device=device)
     if shapes is None:
         shapes = encoded.ligand[:1, :, :3]

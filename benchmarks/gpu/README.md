@@ -173,3 +173,5 @@ selection on the saved pool. A full GPU comparison remains pending.
 [Combined CPU and GPU search with directional contact scoring](HYBRID.md)
 
 [Contact scoring on 409 archived cross-docks](TRANSFER.md)
+
+[Paired search with contact guidance](GUIDANCE.md)

@@ -59,3 +59,67 @@ def evaluate(encoded, poses, weights):
         encoded.l_types,
     )
     return table.reshape(len(poses), -1) @ weights.ravel()
+
+
+def field(encoded, center, radius, n, weights):
+    """Tabulate the learned contact score once per pocket for grid search.
+
+    Build sparse point-atom contacts on the host. The result stores every
+    ligand type in z,y,x order for trilinear interpolation on the device.
+    """
+    p = np.asarray(encoded.protein, dtype=float)
+    types = np.asarray(encoded.p_types)
+    weights = np.asarray(weights, dtype=float)
+    if (
+        weights.shape != (3, 10, 10, 9)
+        or not np.isfinite(weights).all()
+        or types.shape != (len(p),)
+        or types.dtype.kind not in "iu"
+        or not len(p)
+        or types.min() < 0
+        or types.max() >= 10
+    ):
+        raise ValueError("Invalid pocket or shell table")
+    xyz = p[:, :3]
+    tree = cKDTree(xyz)
+    burial = np.clip(
+        (tree.query_ball_point(xyz, 5, return_length=True) - 18) / 15, -1, 1
+    )
+    axis = np.linspace(-radius, radius, n)
+    points = (
+        np.stack(np.meshgrid(axis, axis, axis, indexing="ij"), -1).reshape(-1, 3)[
+            :, ::-1
+        ]
+        + center
+    )
+    # The terminal knot at 6.5 A has zero weight.
+    table = (
+        np.pad(weights, ((0, 0), (0, 0), (0, 0), (0, 1)))
+        .transpose(2, 3, 0, 1)
+        .reshape(100, 3, 10)
+    )
+    result = np.empty((len(points), 10), np.float32)
+    for start in range(0, len(points), 4096):
+        batch = points[start : start + 4096]
+        pairs = cKDTree(batch).sparse_distance_matrix(tree, 6.5, output_type="ndarray")
+        i, j, d = pairs["i"], pairs["j"], pairs["v"]
+        direction = np.einsum("ij,ij->i", batch[i] - xyz[j], p[j, 3:6]) / np.maximum(
+            d, 1.0e-6
+        )
+        u = np.maximum(0.0, 2 * (d - 2.0))
+        lo = np.minimum(8, u.astype(int))
+        t = u - lo
+        t = t * t * (3 - 2 * t)
+        ix = i * 100 + types[j].astype(int) * 10 + lo
+
+        def accumulate(v):
+            return (
+                np.bincount(ix, v * (1 - t), minlength=len(batch) * 100)
+                + np.bincount(ix + 1, v * t, minlength=len(batch) * 100)
+            ).reshape(len(batch), 100)
+
+        result[start : start + len(batch)] = sum(
+            accumulate(v) @ table[:, k, :]
+            for k, v in enumerate((1.0, direction, burial[j]))
+        )
+    return np.ascontiguousarray(result.T).reshape(10, n, n, n)

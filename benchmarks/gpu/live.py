@@ -25,6 +25,7 @@ def run(
     workers=1,
     cuda_graph=False,
     coverage=False,
+    shell_weights=None,
 ):
     t = perf_counter()
     ccd = case.data_directory / "components" / (case.component + ".cif")
@@ -50,6 +51,7 @@ def run(
         starts=starts,
         broad=broad,
         coverage=coverage,
+        shell_weights=shell_weights,
         repair=repair,
         workers=workers,
         cuda_graph=cuda_graph,
@@ -77,6 +79,7 @@ if __name__ == "__main__":
     parser.add_argument("--starts", type=int, default=2048)
     parser.add_argument("--conformers", type=int, default=0)
     parser.add_argument("--coverage", action="store_true")
+    parser.add_argument("--shell-weights", help="Optional contact table for search")
     parser.add_argument("--broad", action="store_true")
     parser.add_argument("--repair", action="store_true")
     parser.add_argument("--workers", type=int, default=1)
@@ -84,6 +87,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     torch.set_num_threads(6)
     ranker = Ranker(args.checkpoints, device=args.device)
+    weights = np.load(args.shell_weights) if args.shell_weights else None
     print("entry count seconds initial1 contest1 initial9 contest9 best")
     for case in CASES + HOLDOUT_CASES:
         run(
@@ -97,4 +101,5 @@ if __name__ == "__main__":
             args.workers,
             args.cuda_graph,
             args.coverage,
+            weights,
         )

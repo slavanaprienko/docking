@@ -1,0 +1,57 @@
+"""Small synthetic paired CPU/CUDA search checks."""
+
+import unittest
+from types import SimpleNamespace
+import numpy as np
+import torch
+from rdkit import Chem
+from .search import search
+
+
+class SearchTest(unittest.TestCase):
+    def setUp(self):
+        self.mol = Chem.MolFromSmiles("CCCC")
+        p = np.zeros((2, 11))
+        p[:, 0] = [-4, 4]
+        p[:, 6:8] = [1.6, 1.0]
+        ligand = np.zeros((1, 4, 11))
+        ligand[0, :, :3] = [[0, 0, 0], [1, 1, 0], [2, 1, 1], [3, 2, 1]]
+        ligand[:, :, 6:8] = [1.6, 1.0]
+        self.enc = SimpleNamespace(
+            protein=p, ligand=ligand, p_types=np.zeros(2, dtype=int)
+        )
+
+    def dock(self, device, steps):
+        return search(
+            self.mol,
+            self.enc,
+            [0, 0, 0],
+            device=device,
+            starts=16,
+            steps=steps,
+            n=17,
+            keep=4,
+            radius=6,
+        )
+
+    def test_optimization(self):
+        initial, _ = self.dock("cpu", 0)
+        energies, poses = self.dock("cpu", 8)
+        self.assertLess(energies[0], initial[0])
+        self.assertTrue(torch.all(energies[1:] >= energies[:-1]))
+        torch.testing.assert_close(
+            poses.diff(dim=1).norm(dim=2), torch.full_like(poses[:, 1:, 0], 2**0.5)
+        )
+        self.assertTrue(torch.all(torch.pdist(poses.flatten(1)) >= 2))
+
+    @unittest.skipUnless(torch.cuda.is_available(), "requires CUDA")
+    def test_gpu(self):
+        for cpu, gpu in zip(self.dock("cpu", 3), self.dock("cuda", 3)):
+            torch.testing.assert_close(cpu, gpu.cpu(), atol=1e-4, rtol=1e-4)
+
+    def test_order(self):
+        for a in self.mol.GetAtoms():
+            a.SetProp("ccd_name", str(a.GetIdx()))
+        self.enc.names = ("1", "0", "2", "3")
+        with self.assertRaises(ValueError):
+            self.dock("cpu", 0)

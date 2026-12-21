@@ -1,0 +1,141 @@
+"""Batched known-pocket search. Lower energies are preferred, in arbitrary units."""
+
+import numpy as np
+import torch
+from torch.nn import functional as F
+from rdkit import Chem
+from .torsions import Torsions
+
+
+def _fields(encoded, center, radius, n):
+    """Tabulate smooth pair potentials once per distinct ligand atom type."""
+    types, index = np.unique(encoded.ligand[0, :, 6:], axis=0, return_inverse=True)
+    index = torch.as_tensor(index.reshape(-1), device=center.device)
+    axis = torch.linspace(-radius, radius, n, device=center.device)
+    points = torch.cartesian_prod(axis, axis, axis).flip(-1)
+    mask = np.max(np.abs(encoded.protein[:, :3] - center.cpu().numpy()), 1) < radius + 7
+    p = center.new_tensor(encoded.protein[mask])
+    if not len(p):
+        raise ValueError("Empty pocket")
+    metal = center.new_tensor(encoded.p_types[mask] == 7)
+    pxyz = p[:, :3] - center
+    chunks = []
+    for xyz in points.split(max(1, 2000000 // len(p))):
+        d = torch.cdist(xyz, pxyz, compute_mode="donot_use_mm_for_euclid_dist")
+        sw = (7 - d).clamp(0, 1)
+        sw = sw.square() * (3 - 2 * sw)
+
+        def peak(dist, mu, width):
+            return (-((dist - mu) / width).square()).exp()
+
+        polar = 1.65 * peak(d, 2.92, 0.44)
+        charge = 2.4 * p[:, 10] * peak(d, 3.08, 1.35)
+        zinc = 3.2 * metal * peak(d, 2.12, 0.3)
+        rows = []
+        for r, h, don, acc, q in types:
+            gap = d - p[:, 6] - float(r)
+            pair = 5.5 * F.relu(-gap - 0.24 - 0.56 * metal).square()
+            pair -= 0.12 * peak(gap, 0.35, 0.88) * (1 + float(h) * p[:, 7])
+            pair -= polar * (float(don) * p[:, 9] + float(acc) * p[:, 8]).clamp_max(1)
+            pair += float(q) * charge - float(acc) * zinc
+            rows.append((sw * pair).sum(1))
+        chunks.append(torch.stack(rows))
+    return torch.cat(chunks, 1).reshape(1, -1, n, n, n), index
+
+
+def search(
+    mol,
+    encoded,
+    center,
+    *,
+    device="cuda",
+    starts=512,
+    steps=60,
+    seed=17,
+    radius=10.0,
+    n=33,
+    keep=9,
+):
+    """Use the first conformer only. Pass a heavy graph in encoded atom order.
+    Returns sorted energies and coordinates, with up to keep distinct poses.
+    Distinctness uses 1 A direct RMSD without symmetry correction.
+    """
+    if not (starts >= keep >= 1 and steps >= 0 and radius > 0 and n >= 3):
+        raise ValueError("Invalid search parameters")
+    if mol.GetNumAtoms() != encoded.ligand.shape[1] or any(
+        a.GetAtomicNum() == 1 for a in mol.GetAtoms()
+    ):
+        raise ValueError("Heavy atom count mismatch")
+    if all(a.HasProp("ccd_name") for a in mol.GetAtoms()) and tuple(
+        a.GetProp("ccd_name") for a in mol.GetAtoms()
+    ) != tuple(encoded.names):
+        raise ValueError("Ligand order mismatch")
+    origin = torch.tensor(center, device=device, dtype=torch.float32)
+    if origin.shape != (3,) or not torch.isfinite(origin).all():
+        raise ValueError("Expected finite center")
+    fields, index = _fields(encoded, origin, radius, n)
+    torsions = Torsions(mol, device=device)
+    base = origin.new_tensor(encoded.ligand[0, :, :3]).expand(starts, -1, -1)
+    radii = origin.new_tensor(encoded.ligand[0, :, 6])
+    i, j = torch.as_tensor(
+        np.array(np.where(np.triu(Chem.GetDistanceMatrix(mol) > 3))), device=device
+    )
+    limit = 0.8 * (radii[i] + radii[j])
+    # Shared CPU random stream for paired CPU/GPU tests.
+    rng = np.random.default_rng(seed)
+    init = rng.standard_normal((starts, 7 + torsions.count))
+    init[:, :3] *= 1.6
+    init[:, 3:7] /= np.linalg.norm(init[:, 3:7], axis=1, keepdims=True)
+    init[::2, 7:] = 0
+    x = origin.new_tensor(init).requires_grad_()
+    rate = origin.new_tensor([0.16] * 3 + [0.04] * 4 + [0.08] * torsions.count)
+    m = v = 0.0
+    best = origin.new_full((starts,), float("inf"))
+    poses = torch.zeros_like(base)
+    for t in range(steps + 1):
+        lig = torsions.apply(base, x[:, 7:])
+        lig = lig - lig.mean(1, keepdim=True)
+        q = F.normalize(x[:, None, 3:7], dim=-1)
+        axis = q[..., 1:].expand_as(lig)
+        a = torch.linalg.cross(axis, lig)
+        xyz = lig + 2 * (a * q[..., :1] + torch.linalg.cross(axis, a)) + x[:, None, :3]
+        values = F.grid_sample(
+            fields,
+            (xyz / radius)[None, None],
+            padding_mode="border",
+            align_corners=True,
+        )[0, :, 0]
+        energy = values.gather(0, index[None, None].expand(1, starts, -1))[0].sum(1)
+        energy = energy + 5 * F.relu(xyz.abs() - radius).square().sum((1, 2))
+        energy = energy + 4 * F.relu(
+            limit - (lig[:, i] - lig[:, j]).norm(dim=-1)
+        ).square().sum(1)
+        with torch.no_grad():
+            wins = energy < best
+            best = torch.where(wins, energy, best)
+            poses = torch.where(wins[:, None, None], xyz, poses)
+        if t == steps:
+            break
+        (grad,) = torch.autograd.grad(energy.sum(), x)
+        with torch.no_grad():
+            m = 0.9 * m + 0.1 * grad
+            v = 0.999 * v + 0.001 * grad.square()
+            factor = (
+                (1 - 0.9 * t / steps)
+                * (1 - 0.999 ** (t + 1)) ** 0.5
+                / (1 - 0.9 ** (t + 1))
+            )
+            x -= factor * rate * m / (v.sqrt() + 1e-8)
+    scores = []
+    chosen = []
+    for _ in range(keep):
+        idx = best.argmin().view(1)
+        pose = poses.index_select(0, idx)
+        chosen.append(pose)
+        scores.append(best.index_select(0, idx))
+        best = best.masked_fill(
+            (poses - pose).square().sum(-1).mean(-1) < 1, float("inf")
+        )
+    scores = torch.cat(scores)
+    ok = scores.isfinite()
+    return scores[ok], torch.cat(chosen)[ok] + origin

@@ -59,3 +59,5 @@ early neural, energy-filtered and CPU order. Flags denote joint hits
 (`-`). Selection indices start at zero. To regenerate the table from the
 private arrays and physical audits, add `--archive DIRECTORY`. The original
 top-nine coordinates matched exactly for all 225 prepared cases.
+
+A [pilot-trained correction](SELECTOR.md) also reduced first-pose recovery.

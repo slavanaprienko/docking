@@ -165,3 +165,5 @@ recovered all nine within its top nine, but lost the first pose on 1R1H.
 The table records the original sequential scoring run. The batched
 implementation passed a per-slate parity test and reproduced the 3MXF
 selection on the saved pool. A full GPU comparison remains pending.
+
+[H100 paired trial on 118 human PoseX cases](PANEL.md)

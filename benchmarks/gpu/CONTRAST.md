@@ -86,3 +86,5 @@ To train from the original derived Contest bank run
 `python -m benchmarks.gpu.train_contrast NEW_DIRECTORY --prepare-from BANK`.
 That private bank is separate from the repository. Training and scoring
 of the tree model run locally on CPU.
+
+The [candidate audit](PARTIAL.md) measures the contribution of each search and tests partial atom agreement.

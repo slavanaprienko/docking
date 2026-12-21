@@ -3,15 +3,28 @@
 import numpy as np
 
 
-def merge(poses, broad, grid, *extra, logits=None, coverage=True, return_gains=False):
+def merge(
+    poses,
+    broad,
+    grid,
+    *extra,
+    logits=None,
+    coverage=True,
+    return_gains=False,
+    partial_weight=0.0,
+):
     """Return unique search IDs in alternating or greedy coverage order.
 
     Each list contributes equal mass, halving every three ranks. Credit a
     representative for nearby alternatives only to the extent that earlier
     choices have not already represented them. Distances use the input atom
     ordering and receptor frame. Optional aligned neural logits tilt the
-    rank prior with a softmax at temperature two. The kernel is a heuristic, not a probability.
+    rank prior with a softmax at temperature two. Partial weight interpolates
+    from whole-pose agreement to the mean agreement of individual atoms.
+    These kernels provide heuristic weights.
     """
+    if not 0 <= partial_weight <= 1 or (partial_weight and not coverage):
+        raise ValueError("Partial agreement requires coverage and weight in [0, 1]")
     poses = np.asarray(poses)
     arms = [np.asarray(a) for a in (broad, grid, *extra)]
     if (
@@ -45,8 +58,11 @@ def merge(poses, broad, grid, *extra, logits=None, coverage=True, return_gains=F
         if return_gains:
             raise ValueError("No coverage gains for alternation")
         return ids
-    d2 = np.square(xyz[:, None] - xyz[None, :]).sum(-1).mean(-1)
-    affinity = np.exp(-d2 / 2)
+    atom_d2 = np.square(xyz[:, None] - xyz[None, :]).sum(-1)
+    affinity = np.exp(-atom_d2.mean(-1) / 2)
+    if partial_weight:
+        local = np.exp(-atom_d2 / 2).mean(-1)
+        affinity += partial_weight * (local - affinity)
     mass = np.array(list(weights.values()))
     if logits is not None:
         scores = np.asarray(logits, dtype=float)

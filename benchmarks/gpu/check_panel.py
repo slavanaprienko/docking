@@ -71,10 +71,29 @@ def main():
         "self-8UCC_WFQ"
     }:
         raise ValueError("Wrong pilot roster")
+    repairs = read(HERE / "repair.csv", "case")
+    if repairs.keys() != paired.keys():
+        raise ValueError("Unexpected repair roster")
     for panel in ("cross", "self"):
         for table in (paired, aligned):
             keys = [k for k in table if release[k]["panel"] == panel]
             clusters = [release[k]["dependency_cluster"] for k in keys]
+            frame = "fixed" if table is paired else "aligned"
+            corrected = [int(repairs[k][frame + "_joint"]) for k in keys]
+            previous = [
+                fixed(table[k], "broad")[1]
+                if table is paired
+                else int(table[k]["broad_joint"])
+                for k in keys
+            ]
+            print(
+                "repair",
+                frame,
+                panel,
+                sum(previous),
+                sum(corrected),
+                difference(corrected, previous, clusters),
+            )
             if table is paired:
                 values = {
                     arm: np.array([fixed(table[k], arm) for k in keys])

@@ -14,7 +14,7 @@ from fixed_dock.gpu.conformers import conformers
 from fixed_dock.gpu.ranking import Ranker
 
 
-def run(case, ranker, device, starts, count=0, broad=False):
+def run(case, ranker, device, starts, count=0, broad=False, repair=False, workers=1):
     t = perf_counter()
     ccd = case.data_directory / "components" / (case.component + ".cif")
     mol = heavy_graph(read_ccd(ccd)[0])
@@ -38,6 +38,8 @@ def run(case, ranker, device, starts, count=0, broad=False):
         device=device,
         starts=starts,
         broad=broad,
+        repair=repair,
+        workers=workers,
         shapes=conformers(mol, count, threads=4),
     )
     elapsed = perf_counter() - t
@@ -62,9 +64,20 @@ if __name__ == "__main__":
     parser.add_argument("--starts", type=int, default=2048)
     parser.add_argument("--conformers", type=int, default=0)
     parser.add_argument("--broad", action="store_true")
+    parser.add_argument("--repair", action="store_true")
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     torch.set_num_threads(6)
     ranker = Ranker(args.checkpoints, device=args.device)
     print("entry count seconds initial1 contest1 initial9 contest9 best")
     for case in CASES + HOLDOUT_CASES:
-        run(case, ranker, args.device, args.starts, args.conformers, args.broad)
+        run(
+            case,
+            ranker,
+            args.device,
+            args.starts,
+            args.conformers,
+            args.broad,
+            args.repair,
+            args.workers,
+        )

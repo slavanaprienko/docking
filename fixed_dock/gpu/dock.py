@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import numpy as np
 from .ranking import features, tournament
 from .search import search
+from .relax import relax
 
 
 @dataclass(frozen=True)
@@ -31,8 +32,15 @@ def dock(
     prior=0.5,
     shapes=None,
     broad=False,
+    workers=1,
+    repair=False,
+    cache=None,
 ):
-    """Generate and rank new poses without using a reference ligand pose."""
+    """Generate poses and rank without a reference.
+
+    Optional repair moves coordinates after ranking. Energies and scores
+    refer to the pre-repair poses. Workers parallelize broad CPU features.
+    """
     energy, xyz = search(
         mol,
         encoded,
@@ -43,6 +51,7 @@ def dock(
         seed=seed,
         keep=keep,
         shapes=shapes,
+        cache=cache,
         return_all=broad,
     )
     poses = xyz.cpu().numpy().astype(float)
@@ -50,9 +59,13 @@ def dock(
         raise ValueError("Search produced no finite poses")
     energy = energy.cpu().numpy()
     if broad:
-        indices = tournament(ranker, encoded, ccd, poses, keep=keep, seed=seed)
+        indices = tournament(
+            ranker, encoded, ccd, poses, keep=keep, seed=seed, workers=workers
+        )
         poses = poses[indices]
         energy = energy[indices]
     row = features(encoded, ccd, poses)
     scores = ranker.scores(row, prior=prior)
+    if repair:
+        poses = relax(mol, encoded, poses, device=device)
     return Docked(poses, energy, scores, np.argsort(-scores, kind="stable"))

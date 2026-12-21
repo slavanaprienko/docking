@@ -1,5 +1,6 @@
 """Batched known-pocket search. Lower energies are preferred, in arbitrary units."""
 
+from hashlib import sha256
 import numpy as np
 import torch
 from torch.nn import functional as F
@@ -7,10 +8,58 @@ from rdkit import Chem
 from .torsions import Torsions
 
 
-def _fields(encoded, center, radius, n):
-    """Tabulate smooth pair potentials once per distinct ligand atom type."""
+class PocketGrid:
+    """Reuse exact atom-type grids on one device within a single screening worker.
+
+    Changing the receptor, grid bounds or device clears the cached fields.
+    The cache only retains the most recent pocket and is not thread-safe.
+    """
+
+    def __init__(self, capacity=128):
+        if capacity < 1:
+            raise ValueError("Empty cache")
+        self.capacity = capacity
+        self._key = None
+        self._grids = {}
+
+    def fields(self, encoded, center, radius, n, types):
+        key = (
+            center.device,
+            center.dtype,
+            n,
+            radius,
+            tuple(center.tolist()),
+            sha256(np.ascontiguousarray(encoded.protein, dtype=np.float64)).digest(),
+            sha256(np.ascontiguousarray(encoded.p_types == 7)).digest(),
+        )
+        if self._key != key:
+            self._grids.clear()
+            self._key = key
+        keys = list(map(tuple, types))
+        if len(keys) > self.capacity:
+            return _build(encoded, center, radius, n, types)
+        missing = [k for k in keys if k not in self._grids]
+        if missing:
+            fresh = _build(encoded, center, radius, n, missing)
+            # Clone channels to avoid retaining a larger grid after eviction.
+            for k, field in zip(missing, fresh[0], strict=True):
+                self._grids[k] = field.clone()
+            for k in list(self._grids):
+                if len(self._grids) <= self.capacity:
+                    break
+                if k not in keys:
+                    del self._grids[k]
+        return torch.stack([self._grids[k] for k in keys])[None]
+
+
+def _fields(encoded, center, radius, n, cache=None):
     types, index = np.unique(encoded.ligand[0, :, 6:], axis=0, return_inverse=True)
     index = torch.as_tensor(index.reshape(-1), device=center.device)
+    builder = _build if cache is None else cache.fields
+    return builder(encoded, center, radius, n, types), index
+
+
+def _build(encoded, center, radius, n, types):
     axis = torch.linspace(-radius, radius, n, device=center.device)
     points = torch.cartesian_prod(axis, axis, axis).flip(-1)
     mask = np.max(np.abs(encoded.protein[:, :3] - center.cpu().numpy()), 1) < radius + 7
@@ -40,7 +89,7 @@ def _fields(encoded, center, radius, n):
             pair += float(q) * charge - float(acc) * zinc
             rows.append((sw * pair).sum(1))
         chunks.append(torch.stack(rows))
-    return torch.cat(chunks, 1).reshape(1, -1, n, n, n), index
+    return torch.cat(chunks, 1).reshape(1, -1, n, n, n)
 
 
 def search(
@@ -57,6 +106,7 @@ def search(
     keep=9,
     return_all=False,
     shapes=None,
+    cache=None,
 ):
     """Use the first conformer unless an explicit shape bank is supplied. Pass a heavy graph in encoded atom order.
     Returns sorted energies and coordinates, with up to keep distinct poses.
@@ -76,7 +126,7 @@ def search(
     origin = torch.tensor(center, device=device, dtype=torch.float32)
     if origin.shape != (3,) or not torch.isfinite(origin).all():
         raise ValueError("Expected finite center")
-    fields, index = _fields(encoded, origin, radius, n)
+    fields, index = _fields(encoded, origin, radius, n, cache)
     torsions = Torsions(mol, device=device)
     if shapes is None:
         shapes = encoded.ligand[:1, :, :3]

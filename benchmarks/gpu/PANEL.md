@@ -81,3 +81,54 @@ or to an object with center (three coordinates in Å), ligand and receptor
 (SHA-256 hex digests of the prepared CCD and mmCIF files). Each input file
 is named by its digest followed by .cif. Use a fresh output directory per
 experiment. No reference coordinates are required by this command.
+
+## Restrained clash repair
+
+We kept the rankings fixed and ran 60 iterations of heavy-atom clash
+relief on both sets of nine predictions from the H100, using CPU PyTorch.
+The primary comparison uses the broad arm. The correction optimizes rigid
+motion and rotatable bonds against soft repulsion plus a displacement
+penalty. It rejects iterates that move any atom more than 1.2 Å. It does
+not model full molecular mechanics or move receptor atoms.
+
+| Broad selection | First before | First after | Paired change in points, 95% interval |
+|---|---:|---:|---:|
+| Cross, supplied frame, 86 | 41 | 43 | +2.3 (0.0 to +6.0) |
+| Redock, supplied frame, 32 | 20 | 21 | +3.1 (0.0 to +9.4) |
+| Cross, aligned, 86 | 38 | 41 | +3.5 (0.0 to +8.0) |
+| Redock, aligned, 31 | 18 | 19 | +3.2 (0.0 to +9.7) |
+
+The fixed-frame first poses that passed the physical filter rose from
+71 to 78 among 86 cross-docks. Geometric first hits stayed at 46 and joint
+top-nine hits stayed at 56. All previous joint first hits survived. The
+intervals include zero. This analysis revisits the pilot that motivated
+the change. The separate energy ratio diagnostic failed for some molecules
+and is outside the 26-check endpoint. The [case results](repair.csv) can
+be summarized with the same check_panel command.
+
+Use `--repair` in benchmarks.gpu.live to apply the correction after
+selection. The energy and ranking scores describe the original poses.
+
+## Repeated pocket timing
+
+`python -m benchmarks.gpu.cache_timing INPUTS` uses the first ligand of
+the 7PRM pair to populate a PocketGrid, then measures the other ligand
+three times per condition at the same pocket center. The CPU test uses
+four PyTorch threads, 2,048 starts, 64 additional conformers, early
+selection and restrained repair. It includes preparation, search, ranking
+and repair, excluding model loading and the initial cache warm-up.
+
+| Path | Seconds, three runs | Median |
+|---|---|---:|
+| Rebuild fields, one feature worker | 7.453, 7.468, 7.530 | 7.468 |
+| Reuse fields, four feature workers | 5.948, 5.114, 4.893 | 5.114 |
+
+The median speedup was 1.46× for this one repeated ligand. All three
+pairs had identical energies, poses, scores and ranked indices. This
+compares two CPU configurations of the experimental PyTorch backend.
+It provides no estimate of GPU or whole-library throughput.
+
+For library screening, create one `fixed_dock.gpu.search.PocketGrid()`
+per worker and pass it as `cache` to `dock` along with `workers=4`.
+The cache retains only one pocket. Receptor properties, metal roles,
+grid center, spacing, radius, precision and device must match for reuse.

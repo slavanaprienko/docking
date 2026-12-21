@@ -261,11 +261,9 @@ class Prepared:
         return (out, detail) if extensions else out
 
 
-def encode_extended(mol, env, xyz):
+def prepare(mol, env):
     ligand = _reorder_ligand(
         _inputs.Ligand.from_ccd(Path(env["ligand_cif"])), tuple(mol.names)
     )
     receptor = _receptor_from_packed(env)
-    return Prepared(receptor, ligand, "reconstructed", "ligand_cif").transform(
-        xyz, extensions=True
-    )
+    return Prepared(receptor, ligand, "reconstructed", "ligand_cif")

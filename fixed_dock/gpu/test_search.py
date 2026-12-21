@@ -55,3 +55,27 @@ class SearchTest(unittest.TestCase):
         self.enc.names = ("1", "0", "2", "3")
         with self.assertRaises(ValueError):
             self.dock("cpu", 0)
+
+    def test_cache(self):
+        from .search import PocketGrid, _fields
+
+        cache = PocketGrid(capacity=2)
+
+        def check(center):
+            arg = (self.enc, torch.tensor(center, dtype=torch.float32), 6, 11)
+            ref = _fields(*arg)
+            got = _fields(*arg, cache)
+            for a, b in zip(ref, got):
+                torch.testing.assert_close(a, b, rtol=0, atol=0)
+
+        check([0, 0, 0])
+        check([0, 0, 0])
+        self.enc.ligand[0, 1, 6] = 1.2
+        check([0, 0, 0])
+        self.enc.ligand[0, 1, 6] = 1.4
+        check([0, 0, 0])
+        check([1, 0, 0])
+        self.enc.protein[0, 0] += 1
+        check([1, 0, 0])
+        self.enc.p_types[1] = 7
+        check([1, 0, 0])

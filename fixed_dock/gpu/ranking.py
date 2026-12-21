@@ -1,6 +1,7 @@
 """Encode fresh candidate poses and rank with trained Contest networks."""
 
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import torch
 from scipy.spatial import cKDTree
@@ -8,7 +9,7 @@ from . import _ligand, _contacts, _relief
 from .contest import Contest
 
 
-def features(encoded, ccd, xyz, *, crop_poses=None):
+def features(encoded, ccd, xyz, *, crop_poses=None, workers=1):
     """Build training-compatible atom features in encoded heavy-atom order."""
     xyz = np.asarray(xyz, dtype=float)
     if (
@@ -42,19 +43,33 @@ def features(encoded, ccd, xyz, *, crop_poses=None):
         l_roles=encoded.l_types,
         l_props=encoded.ligand[0, :, 6:].astype("e").astype(float),
     )
-    core, extra = _contacts.encode_extended(mol, env, xyz)
-    rigid = _relief.encode(mol, env, xyz)
-    s = np.concatenate([core, extra, rigid.scalar], axis=2)
-    if s.shape != (*xyz.shape[:2], 222) or not np.isfinite(s).all():
-        raise ValueError("Invalid Contest channels")
+    if workers < 1:
+        raise ValueError("Expected a positive number of CPU workers")
+    contacts = _contacts.prepare(mol, env)
+    relief = _relief.prepare(mol, env)
+
+    def extract(block):
+        core, extra = contacts.transform(block, extensions=True, batch_size=96)
+        rigid = relief.encode(block)
+        s = np.concatenate([core, extra, rigid.scalar], axis=2)
+        if s.shape != (*block.shape[:2], 222) or not np.isfinite(s).all():
+            raise ValueError("Invalid Contest channels")
+        return np.rint(np.arcsinh(2.5 * s).clip(-6.0, 6.0) * (127.0 / 6.0)).astype(
+            np.int8
+        )
+
+    parts = min(workers, max(1, len(xyz) // 96))
+    if parts == 1:
+        scalar = extract(xyz)
+    else:
+        with ThreadPoolExecutor(parts) as pool:
+            scalar = np.concatenate(list(pool.map(extract, np.array_split(xyz, parts))))
     adj = np.zeros((len(mol.names),) * 2, float)
     if len(mol.bonds):
         i, j = mol.bonds.T
         adj[i, j] = adj[j, i] = 1.0
     return dict(
-        scalar=np.rint(np.arcsinh(2.5 * s).clip(-6.0, 6.0) * (127.0 / 6.0)).astype(
-            np.int8
-        ),
+        scalar=scalar,
         pos=(xyz - xyz[:24].mean((0, 1))).astype("f"),
         lig=mol.features.astype("e"),
         adj=(adj / np.maximum(1.0, adj.sum(1, keepdims=True))).astype("e"),
@@ -124,11 +139,11 @@ class Ranker:
         return result
 
 
-def tournament(ranker, encoded, ccd, poses, *, keep=24, seed=17):
+def tournament(ranker, encoded, ccd, poses, *, keep=24, seed=17, workers=1):
     """Compare two shuffles before pruning to distinct poses."""
     if not len(poses) or keep < 1:
         raise ValueError("Empty candidate pool")
-    row = features(encoded, ccd, poses)
+    row = features(encoded, ccd, poses, workers=workers)
     scores = ranker.pooled_scores(row, seed)
     selected = []
     for i in np.argsort(-scores, kind="stable"):

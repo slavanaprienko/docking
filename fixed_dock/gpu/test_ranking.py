@@ -129,3 +129,21 @@ class LiveRanking(unittest.TestCase):
         self.assertEqual(len(result.energy), len(result.order))
         self.assertTrue(np.all(np.diff(result.scores) <= 1e-12))
         self.assertTrue(np.isfinite(result.poses).all())
+
+    def test_hybrid(self):
+        from .portfolio import consensus
+
+        weights = np.load(
+            Path(__file__).resolve().parents[2] / "benchmarks/weights/shells.npy"
+        )
+        ix, gain = consensus(
+            self.encoded,
+            fixture.LIGAND,
+            self.ranker,
+            self.xyz,
+            self.xyz[:1],
+            self.xyz[1:],
+            weights=weights,
+        )
+        np.testing.assert_array_equal(np.sort(ix), np.arange(4))
+        self.assertAlmostEqual(gain.sum(), 1.0)

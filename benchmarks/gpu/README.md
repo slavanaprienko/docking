@@ -169,3 +169,5 @@ selection on the saved pool. A full GPU comparison remains pending.
 [H100 paired trial on 118 human PoseX cases](PANEL.md)
 
 [Assay-specific screening results and training instructions](SCREEN.md)
+
+[Combined CPU and GPU search with directional contact scoring](HYBRID.md)

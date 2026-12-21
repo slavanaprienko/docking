@@ -197,3 +197,4 @@ The [single-hit study](SINGLE.md) tests whether training can help recognize a lo
 The [contact calibration study](GATE.md) compares learned corrections with keeping the first pose and filling the shortlist by contact score.
 
 The [GPU screening test](RIGID_SCREEN.md) measures the effect of rigid docking on the first 1% of a ligand-ranked library across nine assays.
+The [flexible screening comparison](FLEX_SCREEN.md) repeats the test with optimized ligand torsions.

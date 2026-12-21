@@ -1,4 +1,4 @@
-"""Run a prepared rigid screening bank with no activity labels."""
+"""Run a prepared rigid or flexible screening bank with no activity labels."""
 
 import argparse
 from pathlib import Path
@@ -10,8 +10,9 @@ from fixed_dock.gpu.grid_energy import build
 from fixed_dock.gpu.batch_rigid import place, sample
 
 
-def run(folder, output, device, *, starts=256, steps=48, batch=64):
+def run(folder, output, device, *, starts=256, steps=48, batch=64, flexible=False):
     output.mkdir(exist_ok=False)
+    torsion_rng = np.random.default_rng(1771)
     rng = np.random.default_rng(711)
     for receptor in sorted(folder.glob("*_receptor.npz")):
         name = receptor.stem.removesuffix("_receptor")
@@ -25,6 +26,10 @@ def run(folder, output, device, *, starts=256, steps=48, batch=64):
                 k: torch.as_tensor(f[k], device=device)
                 for k in ("xyz", "mask", "roles", "idx")
             }
+            if flexible:
+                for k in ("bonds", "moving", "limits"):
+                    data[k] = torch.as_tensor(f[k], device=device)
+                lengths = f["moving"].any(2).sum(1)
             ids = f["ids"]
         n = data["mask"].sum(1).cpu().numpy()
         results = []
@@ -40,8 +45,19 @@ def run(folder, output, device, *, starts=256, steps=48, batch=64):
             initial[:, :, 3:] /= np.linalg.norm(
                 initial[:, :, 3:], axis=2, keepdims=True
             )
+            flex = None
+            if flexible:
+                rotors = int(lengths[sub].max())
+                angles = torsion_rng.normal(size=(len(sub), starts, rotors))
+                angles[:, ::2] = 0
+                initial = np.concatenate((initial, angles), axis=2)
+                flex = dict(
+                    bonds=data["bonds"][sub, :rotors],
+                    moving=data["moving"][sub, :rotors, :count].float(),
+                    limits=data["limits"][sub, :count, :count],
+                )
             energy, poses = place(
-                grid, xyz, idx, mask, origin.new_tensor(initial), steps=steps
+                grid, xyz, idx, mask, origin.new_tensor(initial), steps=steps, flex=flex
             )
             scores, index = energy.topk(8, largest=False)
             best = poses[torch.arange(len(sub), device=device)[:, None], index]
@@ -74,6 +90,7 @@ if __name__ == "__main__":
     p.add_argument("folder", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--device", default="cuda")
+    p.add_argument("--flexible", action="store_true")
     args = p.parse_args()
-    run(args.folder, args.output, args.device)
+    run(args.folder, args.output, args.device, flexible=args.flexible)
     print("complete", flush=True)

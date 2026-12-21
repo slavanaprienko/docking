@@ -189,3 +189,5 @@ The [interface model](INTERFACE.md) adds explicit protein atom messages and pred
 The [matched augmentation experiment](SHIFT.md) evaluates two larger models and their translation gradients.
 
 The [winter temporal panel](winter/README.md) reserves recent structures for a future frozen comparison.
+
+The [width comparison](WIDTH.md) tests six larger networks with the same input features and objective.

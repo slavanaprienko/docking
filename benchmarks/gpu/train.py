@@ -86,12 +86,12 @@ def evaluate(model, batches):
     return result
 
 
-def fit(seed, batches, root):
+def fit(seed, batches, root, *, width=64, learning_rate=0.002):
     random.seed(seed)
     torch.manual_seed(seed)
-    model = Contest().to(device)
+    model = Contest(width=width).to(device)
     opt = torch.optim.AdamW(
-        model.parameters(), lr=0.002, weight_decay=0.015, fused=True
+        model.parameters(), lr=learning_rate, weight_decay=0.015, fused=True
     )
     start = time.time()
     for epoch in range(epochs):
@@ -128,9 +128,9 @@ def fit(seed, batches, root):
             flush=True,
         )
         if epoch == 7:
-            opt.param_groups[0]["lr"] = 0.0005
+            opt.param_groups[0]["lr"] = learning_rate / 4
     target = root / "checkpoints" / f"contest-{seed}.pt"
-    torch.save(dict(state=model.state_dict(), seed=seed, epochs=epochs), target)
+    torch.save(dict(state=model.state_dict(), seed=seed, epochs=epochs, width=width), target)
     result = evaluate(model, batches)
     assert len(result) == 2189
     (root / "checkpoints" / f"validation-{seed}.json").write_text(json.dumps(result))

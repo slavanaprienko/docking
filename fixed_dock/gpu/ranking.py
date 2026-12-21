@@ -90,7 +90,12 @@ class Ranker:
             )
             if checkpoint["seed"] != seed or checkpoint["epochs"] != 12:
                 raise ValueError("Unexpected Contest checkpoint")
-            model = Contest()
+            width = checkpoint.get("width", 64)
+            if width not in (64, 512) or (
+                self.models and width != self.models[0].scalar.out_features
+            ):
+                raise ValueError("Invalid or inconsistent Contest width")
+            model = Contest(width=width)
             model.load_state_dict(checkpoint["state"])
             self.models.append(model.to(device).eval())
 

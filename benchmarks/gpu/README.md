@@ -104,3 +104,64 @@ Run `python -m benchmarks.gpu.replay` to audit the frozen selections
 against the published 0.9 tables without model weights. Output counts
 are release, blend, mean alone and any of nine, followed by gains, losses
 and the paired interval for the blend.
+
+## Docking new molecules with the pilot model
+
+The research branch includes the three trained Contest checkpoints.
+Rebuild the native refiner to include the extra contact and directional
+features. Use the benchmark Python dependencies and a compatible PyTorch
+installation. On Linux, from the repository root, run
+
+```sh
+cmake -S . -B build-gpu -DCMAKE_BUILD_TYPE=Release -DFIXED_DOCK_BUILD_POSE_REFINER=ON
+cmake --build build-gpu --target fixed-dock-rigid --parallel 6
+export FIXED_DOCK_RIGID_LIBRARY="$PWD/build-gpu/libfixed-dock-rigid.so"
+python -m benchmarks.gpu.live benchmarks/weights/contest --device cuda
+```
+
+For macOS use the .dylib suffix and `--device cpu`. For multiple starting
+shapes add `--conformers 64`. This keeps the number of starts fixed and
+allocates them in pairs across the input and additional ETKDGv3 shapes.
+MMFF optimization runs when the parameters are available. Embedding and
+atom feature extraction run on CPU. Search and the neural ensemble use
+the requested device. The optional `return_all=True` argument to
+`fixed_dock.gpu.search.search` keeps the best step of each search start
+before diversity filtering for diagnosing failures.
+
+The live test uses each deposited ligand to specify its pocket center
+and evaluate symmetry-aware RMSD. It starts the search from the chemical
+component dictionary geometry. These bundled examples have been used
+during development and measure geometric recovery only. The model was
+trained on archive poses, so applying it to grid-search outputs tests
+a change in the source of the proposals.
+
+For the 0.9 replay, the integrated feature extractor reproduced the
+archived scalar, position, ligand and adjacency arrays exactly on both
+sets of nine adjusted poses for all 842 prepared cases. The pocket crop
+in that comparison used the union of the two slates.
+
+### Scoring before pruning
+
+Pass `--conformers 64 --broad` to score the lowest-energy step from
+every start before discarding any for grid rank. We shuffle candidates
+twice into groups of at most 24 poses, average each pose's ensemble
+logits across rounds, and greedily retain up to 24 poses separated by
+at least 1 Å of direct heavy-atom RMSD. The final Contest comparison
+uses this order as its prior. In broad mode the initial columns of the
+live report describe the first selection stage. Without that flag they
+describe grid order.
+
+The motivation came from 3MXF. With 2,048 starts from the original
+ligand shape, even the closest of the 2,048 retained minima was 3.34 Å
+from the reference. With added conformers, eight fell below 2 Å, yet
+the best grid rank among those eight was 45. The broad method selected
+a 1.22 Å pose first. This example directly informed the design.
+
+[Local CPU smoke test](live_cpu.csv), 2,048 starts and seed 17, RMSD in Å.
+The single-shape run recovered 5/9 first poses by grid energy and 8/9
+after Contest. With additional conformers, Contest recovered 7/9 first
+poses after grid pruning and 8/9 with broad selection. Broad selection
+recovered all nine within its top nine, but lost the first pose on 1R1H.
+The table records the original sequential scoring run. The batched
+implementation passed a per-slate parity test and reproduced the 3MXF
+selection on the saved pool. A full GPU comparison remains pending.

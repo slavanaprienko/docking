@@ -55,9 +55,12 @@ def search(
     radius=10.0,
     n=33,
     keep=9,
+    return_all=False,
+    shapes=None,
 ):
-    """Use the first conformer only. Pass a heavy graph in encoded atom order.
+    """Use the first conformer unless an explicit shape bank is supplied. Pass a heavy graph in encoded atom order.
     Returns sorted energies and coordinates, with up to keep distinct poses.
+    With return_all=True return the best step of every start in energy order.
     Distinctness uses 1 A direct RMSD without symmetry correction.
     """
     if not (starts >= keep >= 1 and steps >= 0 and radius > 0 and n >= 3):
@@ -75,7 +78,18 @@ def search(
         raise ValueError("Expected finite center")
     fields, index = _fields(encoded, origin, radius, n)
     torsions = Torsions(mol, device=device)
-    base = origin.new_tensor(encoded.ligand[0, :, :3]).expand(starts, -1, -1)
+    if shapes is None:
+        shapes = encoded.ligand[:1, :, :3]
+    bank = origin.new_tensor(shapes)
+    if (
+        bank.ndim != 3
+        or bank.shape[1:] != (mol.GetNumAtoms(), 3)
+        or not len(bank)
+        or not torch.isfinite(bank).all()
+    ):
+        raise ValueError("Expected finite heavy atom conformers")
+    # Give each shape a starting pair with and without randomized torsions.
+    base = bank[(torch.arange(starts, device=device) // 2) % len(bank)]
     radii = origin.new_tensor(encoded.ligand[0, :, 6])
     i, j = torch.as_tensor(
         np.array(np.where(np.triu(Chem.GetDistanceMatrix(mol) > 3))), device=device
@@ -126,6 +140,10 @@ def search(
                 / (1 - 0.9 ** (t + 1))
             )
             x -= factor * rate * m / (v.sqrt() + 1e-8)
+    if return_all:
+        ids = best.argsort(stable=True)
+        ids = ids[best[ids].isfinite()]
+        return best[ids], poses[ids] + origin
     scores = []
     chosen = []
     for _ in range(keep):

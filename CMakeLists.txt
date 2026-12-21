@@ -159,6 +159,7 @@ if(FIXED_DOCK_BUILD_POSE_REFINER)
     add_library(fixed-dock-rigid SHARED
                 src/refinement/coverage.cpp src/refinement/directions.cpp src/refinement/typing.cpp
                 src/refinement/atom_contacts.cpp src/refinement/choice_forest.cpp
+                src/refinement/contest_contacts.cpp src/refinement/contest_relief.cpp
                 src/refinement/physics/basis.cpp
                 src/structure.cpp src/chemistry.cpp src/ring.cpp src/hydrogen.cpp)
     target_link_libraries(fixed-dock-rigid PRIVATE Threads::Threads)

@@ -198,3 +198,4 @@ The [contact calibration study](GATE.md) compares learned corrections with keepi
 
 The [GPU screening test](RIGID_SCREEN.md) measures the effect of rigid docking on the first 1% of a ligand-ranked library across nine assays.
 The [flexible screening comparison](FLEX_SCREEN.md) repeats the test with optimized ligand torsions.
+The [strain analysis](STRAIN.md) checks whether internal energy can guide the choice between rigid and flexible results.

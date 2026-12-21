@@ -61,3 +61,5 @@ per-seed scores (pred) and a zero-based order into sid. Invalid entries
 keep their original slots. The archived matrices, forecasts and raw assay
 data are separate from this code. The CSV supports statistical replay
 without those inputs.
+
+The [pose control experiment](ACTIVITY.md) tests whether rescoring the earlier shortlist helps.

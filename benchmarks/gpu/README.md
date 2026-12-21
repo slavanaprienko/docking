@@ -179,3 +179,5 @@ selection on the saved pool. A full GPU comparison remains pending.
 [Paired search with contact guidance](GUIDANCE.md)
 
 [Pairwise decision trees and neural scoring on saved poses](CONTRAST.md)
+
+See the [virtual screening experiment](ACTIVITY.md) for results on nine assays.

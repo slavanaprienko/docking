@@ -12,14 +12,16 @@ METHODS = ("base", "wide", "slow", "all")
 SEEDS = (41, 113, 997)
 
 
-def history(base, root, *, raw=False, spatial=None):
+def folders(base, root, spatial, extra):
+    if extra:
+        return base, root / "small/checkpoints", root / "large/checkpoints"
+    return base, spatial or root / "wide/checkpoints", root / "slow/checkpoints"
+
+
+def history(base, root, *, raw=False, spatial=None, extra=False):
     results = [
         [json.loads((folder / f"validation-{seed}.json").read_text()) for seed in SEEDS]
-        for folder in (
-            base,
-            spatial or root / "wide/checkpoints",
-            root / "slow/checkpoints",
-        )
+        for folder in folders(base, root, spatial, extra)
     ]
     if spatial is not None:
         for seed, run in zip(SEEDS, results[1]):
@@ -46,7 +48,7 @@ def history(base, root, *, raw=False, spatial=None):
         ]
         if np.shape(scores) != (3, 24) or not np.isfinite(scores).all():
             raise ValueError(k)
-        if spatial is None:
+        if spatial is None and not extra:
             scores.append(np.mean(scores, axis=0))
         yield (
             k,
@@ -55,7 +57,7 @@ def history(base, root, *, raw=False, spatial=None):
         )
 
 
-def extension(root, poses, features, *, spatial=None):
+def extension(root, poses, features, *, spatial=None, extra=False):
     import torch
     import lightgbm as lgb
     from fixed_dock.gpu.portfolio import merge
@@ -66,19 +68,14 @@ def extension(root, poses, features, *, spatial=None):
     weights = HERE.parent / "weights"
     tree = lgb.Booster(model_file=str(weights / "contrast.txt"))
     models = [
-        Ranker(path)
-        for path in (
-            weights / "contest",
-            spatial or root / "wide/checkpoints",
-            root / "slow/checkpoints",
-        )
+        Ranker(path) for path in folders(weights / "contest", root, spatial, extra)
     ]
     for k, r in read(HERE / "partial.csv", "case").items():
         if not r["flags"]:
             yield (
                 k,
                 np.array([], bool),
-                [[] for _ in range(4 if spatial is None else 3)],
+                [[] for _ in range(4 if spatial is None and not extra else 3)],
             )
             continue
         with (
@@ -87,7 +84,7 @@ def extension(root, poses, features, *, spatial=None):
         ):
             data = dict(row)
             logits = [model.scores(data, prior=0) for model in models]
-            if spatial is None:
+            if spatial is None and not extra:
                 logits.append(np.mean(logits, axis=0))
             trees = tree.predict(describe(data), num_threads=1)
             contacts = z["scores"] - blend(trees, logits[0])
@@ -140,12 +137,33 @@ def check(methods=METHODS, prefix="width"):
             ids = [k for k in roster if k.startswith(task + "-")]
             groups = [ref[k]["accession" if historical else "cluster"] for k in ids]
             print(panel, task, len(ids))
+            if historical and prefix == "extra":
+                metrics = read(HERE / "width_metrics.csv", "case")
+                for lo, hi in ((0, 0), (1, 1), (2, 4), (5, 24)):
+                    part = [k for k in ids if lo <= int(metrics[k]["positives"]) <= hi]
+                    print(
+                        "hits in candidate pool",
+                        lo,
+                        hi,
+                        len(part),
+                        {m: sum(int(data[k][m + "1"]) for k in part) for m in methods},
+                    )
             for n in ("1", "9"):
                 h = {m: np.array([int(data[k][m + n]) for k in ids]) for m in methods}
                 print(n, {k: int(x.sum()) for k, x in h.items()})
                 for m in methods[1:]:
                     x, y = h[m], h["base"]
                     print(m, sum(x > y), sum(x < y), difference(x, y, groups))
+                if "large" in h:
+                    previous = read(HERE / f"width_{panel}.csv", "case")
+                    y = np.array([int(previous[k]["slow" + n]) for k in ids])
+                    x = h["large"]
+                    print(
+                        "large vs slow",
+                        sum(x > y),
+                        sum(x < y),
+                        difference(x, y, groups),
+                    )
                 if "spatial" in h:
                     x, y = h["spatial"], h["slow"]
                     print(
@@ -168,7 +186,10 @@ if __name__ == "__main__":
     p.add_argument(
         "--checkpoints", type=Path, help="Spatial model directory for regeneration"
     )
+    p.add_argument("--extra", action="store_true", help="Test extended training pools")
     args = p.parse_args()
+    if args.extra and (args.spatial or args.checkpoints):
+        p.error("Choose one experiment")
     if bool(args.spatial) != bool(args.checkpoints) and (
         args.history or args.extension
     ):
@@ -181,8 +202,26 @@ if __name__ == "__main__":
         if args.spatial
         else (METHODS, "width")
     )
+    if args.extra:
+        config = (("base", "small", "large"), "extra")
     if args.history:
-        save("history", history(*args.history, spatial=args.checkpoints), *config)
+        save(
+            "history",
+            history(
+                *args.history,
+                spatial=args.checkpoints,
+                extra=args.extra,
+            ),
+            *config,
+        )
     if args.extension:
-        save("extension", extension(*args.extension, spatial=args.checkpoints), *config)
+        save(
+            "extension",
+            extension(
+                *args.extension,
+                spatial=args.checkpoints,
+                extra=args.extra,
+            ),
+            *config,
+        )
     check(*config)

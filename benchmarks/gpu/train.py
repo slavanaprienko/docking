@@ -28,7 +28,7 @@ def load(path):
 
 
 def inputs(data, idx):
-    q = {k: v[idx] for k, v in data.items()}
+    q = {k: v[idx] for k, v in data.items() if k not in ("pool", "counts")}
     m = q["meta"]
     mask = torch.arange(q["lig"].shape[1], device=device)[None, :] < m[:, 2:3]
     return (
@@ -86,7 +86,16 @@ def evaluate(model, batches):
     return result
 
 
-def fit(seed, batches, root, *, width=64, learning_rate=0.002, architecture="contest"):
+def fit(
+    seed,
+    batches,
+    root,
+    *,
+    width=64,
+    learning_rate=0.002,
+    architecture="contest",
+    sampler=None,
+):
     random.seed(seed)
     torch.manual_seed(seed)
     if architecture == "spatial":
@@ -102,6 +111,8 @@ def fit(seed, batches, root, *, width=64, learning_rate=0.002, architecture="con
     )
     start = time.time()
     for epoch in range(epochs):
+        if sampler is not None:
+            sampler(batches, seed, epoch)
         model.train()
         jobs = []
         for d, meta, _ in batches:

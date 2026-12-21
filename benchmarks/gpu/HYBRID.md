@@ -116,3 +116,28 @@ The unassisted hybrid interval against relaxed GNINA on cross-docks spans
 These are retrospective individual intervals, without correction for
 multiple experiments. They do not establish superiority on new targets
 or screening performance.
+
+## Which proteins had training examples?
+
+A [case-level audit](overlap.csv) compared the actual training partitions
+of the two new learned components with the 118 pilot cases. Neither
+component trained on a matching query or receptor PDB entry. The shell
+table had zero matching accessions, ligand components or exact graph
+hashes. Contest shared receptor accessions with 62 of 86 cross-docks and
+24 of 32 redocks. Four cases shared ligand components and graph hashes
+with Contest training, one of which had an unseen protein accession.
+
+| Cross-docking subset | Cases | Unassisted hybrid | Unassisted 0.9 | Relaxed GNINA | Relaxed SurfDock | Relaxed AlphaFold 3 |
+|---|---:|---:|---:|---:|---:|---:|
+| Contest saw the accession | 62 | 37 | 23 | 36 | 51 | 39 |
+| Contest did not see the accession | 24 | 15 | 10 | 10 | 13 | 15 |
+| Also exclude matching components and graphs | 23 | 15 | 10 | 10 | 12 | 14 |
+
+Counts use the aligned joint first-pose endpoint. The last two rows
+are nested. The 23-case subset spans just 12 dependency clusters. Its
+paired interval against relaxed SurfDock runs from −18.2 to +41.7 points.
+The audit covers Contest and the shell table, leaving the 0.9 input
+pipeline, external models, related proteins, similar scaffolds and prior
+development exposure outside its scope. This post hoc subset cannot
+establish prospective generalization. Run
+`python -m benchmarks.gpu.check_overlap` to recompute the comparison.

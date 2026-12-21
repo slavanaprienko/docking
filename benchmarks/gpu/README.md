@@ -181,3 +181,5 @@ selection on the saved pool. A full GPU comparison remains pending.
 [Pairwise decision trees and neural scoring on saved poses](CONTRAST.md)
 
 See the [virtual screening experiment](ACTIVITY.md) for results on nine assays.
+
+The [larger classifier](VERIFIER.md) and [multi-receptor experiment](RECEPTORS.md) test independent scoring and agreement across structures.

@@ -1,6 +1,9 @@
 """Run paired search filters from a content-addressed directory of blind inputs."""
 
-import json, time, hashlib, traceback
+import json
+import time
+import hashlib
+import traceback
 from argparse import ArgumentParser
 from pathlib import Path
 import numpy as np

@@ -1,0 +1,79 @@
+# H100 pilot
+
+An experimental ranker compares where each ligand atom lands across 24
+poses. Graph layers share that information between bonded atoms. Three
+independently initialized networks predict pose quality and atom agreement.
+We average their pose logits and subtract half the natural logarithm of
+the one-based archive rank. The ranking rule was fixed before evaluation.
+
+## Does it pick a better pose?
+
+The primary comparison changes only the ordering of the same 24 candidates.
+A hit requires symmetry-aware heavy-atom RMSD below 2 Å. Intervals describe
+the paired change in percentage points over 10,000 accession bootstrap samples.
+
+| Historical cases | Accessions | First before | First after | Change (95% interval) | Best of nine before → after |
+|---|---:|---:|---:|---:|---:|
+| Human cross-dock development | 99 | 104/455 | 135/455 | +6.8 (+3.7 to +10.1) | 212 → 225 |
+| Cross-dock validation | 46 | 350/993 | 427/993 | +7.8 (+6.1 to +10.4) | 621 → 651 |
+| Redock validation | 90 | 722/1196 | 839/1196 | +9.8 (+6.7 to +13.6) | 1069 → 1094 |
+
+On the development panel the model gained 40 first poses and lost nine.
+The first network alone recovered 127, the unblended ensemble 128, and
+the full candidate pool contained a hit in 242 cases. On cross-dock
+validation the unblended ensemble did better than the blend (435 vs 427).
+We kept the prespecified rule for all three comparisons.
+
+The human panel starts from an earlier learned ranking. The full 0.9
+search and correction pipeline has a different candidate pool. These
+results establish neither an improvement over 0.9 nor physical validity
+or activity enrichment. The splits exclude overlapping accessions and
+exact query graphs. Related proteins and similar scaffolds may remain.
+
+## Running the experiments
+
+Use the optional native refiner build, benchmark dependencies and CUDA
+PyTorch. Run from the repository root. The pilot used PyTorch 2.8.0+cu128.
+
+- `python -m benchmarks.gpu.timing` runs the bundled search examples.
+- `python -m benchmarks.gpu.train RUN_DIRECTORY` fits the historical pilot.
+  This requires the local derived bank, which is not distributed. The
+  training split contains 7,217 complexes. Validation reserves accessions
+  by SHA-256 of h100-v1: followed by the accession, modulo five equal to
+  zero. Training also excludes the reserved ligand codes and graphs.
+  Each bank/b*.npz has a companion JSON array of case ID and accession
+  pairs. The arrays contain metadata (split, cross flag, atom count,
+  accession frequency), scalar (24 × atoms × 222 signed bytes), lig
+  (atoms × 69), pos (24 × atoms × 3), adj (atoms × atoms), err
+  (24 × atoms) and rms (24), each with a leading case dimension.
+  The trainer writes weights and validation predictions under checkpoints.
+
+## Flexible search
+
+The separate search prototype starts from an ideal ligand and a known
+pocket center. It tabulates receptor fields and optimizes translation,
+orientation and rotatable bonds with a soft clash penalty. Its simple
+grid energy omits angular terms and torsion strain. These timings exclude
+model training and reranking. The test uses six PyTorch CPU threads versus
+one H100 SXM, with identical random starts. Total time includes file
+reading, typing, grid construction, optimization and coordinate transfers.
+RMSD evaluation and interpreter startup are excluded.
+
+Median seconds over three runs after training finished. The first CUDA
+call took 1.433 s on 3PTB with 16 starts, slower than the CPU median.
+A warm service and a one-shot command can favor different devices.
+
+| Example | Starts | CPU | H100 | Speedup |
+|---|---:|---:|---:|---:|
+| 3PTB | 16 | 0.921 | 0.575 | 1.60× |
+| 3PTB | 2048 | 1.274 | 0.582 | 2.19× |
+| 1IEP | 16 | 2.060 | 1.188 | 1.73× |
+| 1IEP | 2048 | 5.898 | 1.196 | 4.93× |
+| 3HS4 | 16 | 1.755 | 0.756 | 2.32× |
+| 3HS4 | 2048 | 2.465 | 0.767 | 3.21× |
+
+The two devices agreed on which first poses and shortlists passed 2 Å in
+these six settings. Their coordinates sometimes differed. With 2,048 starts
+on 1IEP, the GPU recovered 1.50 Å within nine but placed a 6.26 Å pose
+first. This test measures the new search in isolation, without Contest.
+There is no timing comparison here against the optimized C++ release.

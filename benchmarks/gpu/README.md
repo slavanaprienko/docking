@@ -1,5 +1,7 @@
 # H100 pilot
 
+The latest [226-case extension](EXTENSION.md) found no clear first-pose advantage over 0.9.
+
 An experimental ranker compares where each ligand atom lands across 24
 poses. Graph layers share that information between bonded atoms. Three
 independently initialized networks predict pose quality and atom agreement.

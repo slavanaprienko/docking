@@ -1,5 +1,7 @@
 # Complementary searches and directional contacts
 
+**Follow-up.** The improvement did not repeat on the [226-case extension](EXTENSION.md).
+
 On 86 human cross-docks, combining two search engines from Fixed Dock
 and scoring their poses together recovered **57 physically valid first
 poses** without using earlier structures. The 0.9 baseline recovered 40.

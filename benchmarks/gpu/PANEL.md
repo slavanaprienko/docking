@@ -132,3 +132,44 @@ For library screening, create one `fixed_dock.gpu.search.PocketGrid()`
 per worker and pass it as `cache` to `dock` along with `workers=4`.
 The cache retains only one pocket. Receptor properties, metal roles,
 grid center, spacing, radius, precision and device must match for reuse.
+
+## H100 search and full pipeline timings
+
+On seven cases from the pilot, the accelerated pipeline took **16.03 s**
+versus **26.23 s** for the original path. All 63 selected pose IDs and
+all returned coordinates after repair matched exactly. Both runs include
+input reading, 64 attempted extra conformers, 2,048 independent starts,
+60 optimizer steps, early Contest selection, final scoring and repair of
+nine poses. They exclude initial input conversion, model loading, output
+file writing and evaluation. This is a small warm timing test on one H100
+SXM. It does not measure library throughput or compare competing engines.
+
+| Stage, mean seconds per case | Baseline | Accelerated |
+|---|---:|---:|
+| Input and preparation | 1.243 | 1.230 |
+| Search | 0.445 | 0.232 |
+| Feature extraction and ranking | 1.710 | 0.496 |
+| Repair | 0.348 | 0.333 |
+| Total | 3.747 | 2.290 |
+
+The accelerated arm used six CPU feature workers instead of one, CUDA
+graph replay of the optimizer step and atom-specific grid sampling. We
+did not cache receptor fields between cases. We used every 19th case in
+the sorted list of 115 successful preparations, starting with the first.
+One warm-up preceded the seven pairs. Execution order alternated.
+[Per-case results](full_h100.csv) come from
+`python -m benchmarks.gpu.full_timing INPUTS`.
+
+A separate [search-only ablation](search_h100.csv) used three runs per
+case and mode. Mean times were 455 ms for eager PyTorch, 448 ms for
+atom-specific interpolation, 238 ms for graph replay, 233 ms for both,
+and 158 ms for both with an already populated grid cache. All 2,048
+energies and coordinate arrays per run matched the eager result. Graph
+capture time was included. The cached condition deliberately repeats a
+pocket and ligand, so it represents a warm-cache scenario.
+Use `python -m benchmarks.gpu.search_timing INPUTS` for this experiment.
+
+The experimental Python API accepts `cuda_graph=True` on CUDA. The live
+demo takes `--cuda-graph --workers 6 --broad --repair --conformers 64`.
+The demo repairs every retained pose, whereas the paired timing script
+repairs only the first nine.

@@ -14,7 +14,17 @@ from fixed_dock.gpu.conformers import conformers
 from fixed_dock.gpu.ranking import Ranker
 
 
-def run(case, ranker, device, starts, count=0, broad=False, repair=False, workers=1):
+def run(
+    case,
+    ranker,
+    device,
+    starts,
+    count=0,
+    broad=False,
+    repair=False,
+    workers=1,
+    cuda_graph=False,
+):
     t = perf_counter()
     ccd = case.data_directory / "components" / (case.component + ".cif")
     mol = heavy_graph(read_ccd(ccd)[0])
@@ -40,6 +50,7 @@ def run(case, ranker, device, starts, count=0, broad=False, repair=False, worker
         broad=broad,
         repair=repair,
         workers=workers,
+        cuda_graph=cuda_graph,
         shapes=conformers(mol, count, threads=4),
     )
     elapsed = perf_counter() - t
@@ -66,6 +77,7 @@ if __name__ == "__main__":
     parser.add_argument("--broad", action="store_true")
     parser.add_argument("--repair", action="store_true")
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--cuda-graph", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(6)
     ranker = Ranker(args.checkpoints, device=args.device)
@@ -80,4 +92,5 @@ if __name__ == "__main__":
             args.broad,
             args.repair,
             args.workers,
+            args.cuda_graph,
         )

@@ -79,3 +79,26 @@ class SearchTest(unittest.TestCase):
         check([1, 0, 0])
         self.enc.p_types[1] = 7
         check([1, 0, 0])
+
+    def test_direct_lookup(self):
+        self.enc.ligand[0, 1, 6] = 1.45
+        for device in ["cpu", "cuda"] if torch.cuda.is_available() else ["cpu"]:
+
+            def run(**kw):
+                return search(
+                    self.mol,
+                    self.enc,
+                    [0, 0, 0],
+                    device=device,
+                    starts=16,
+                    steps=12,
+                    n=17,
+                    keep=4,
+                    radius=6,
+                    **kw,
+                )
+
+            ref = run()
+            for capture in [True, False] if device == "cuda" else [False]:
+                for a, b in zip(ref, run(direct=True, capture=capture)):
+                    torch.testing.assert_close(a, b, atol=1e-4, rtol=1e-4)

@@ -107,6 +107,8 @@ def search(
     return_all=False,
     shapes=None,
     cache=None,
+    direct=False,
+    capture=False,
 ):
     """Use the first conformer unless an explicit shape bank is supplied. Pass a heavy graph in encoded atom order.
     Returns sorted energies and coordinates, with up to keep distinct poses.
@@ -153,43 +155,86 @@ def search(
     init[::2, 7:] = 0
     x = origin.new_tensor(init).requires_grad_()
     rate = origin.new_tensor([0.16] * 3 + [0.04] * 4 + [0.08] * torsions.count)
-    m = v = 0.0
+    if direct:
+        # The batch dimension selects an atom's field once, outside the loop.
+        fields = fields[0].index_select(0, index)[:, None]
+    m = torch.zeros_like(x)
+    v = torch.zeros_like(x)
     best = origin.new_full((starts,), float("inf"))
     poses = torch.zeros_like(base)
-    for t in range(steps + 1):
+
+    def step(factor):
+        nonlocal x
         lig = torsions.apply(base, x[:, 7:])
         lig = lig - lig.mean(1, keepdim=True)
         q = F.normalize(x[:, None, 3:7], dim=-1)
         axis = q[..., 1:].expand_as(lig)
         a = torch.linalg.cross(axis, lig)
         xyz = lig + 2 * (a * q[..., :1] + torch.linalg.cross(axis, a)) + x[:, None, :3]
-        values = F.grid_sample(
-            fields,
-            (xyz / radius)[None, None],
-            padding_mode="border",
-            align_corners=True,
-        )[0, :, 0]
-        energy = values.gather(0, index[None, None].expand(1, starts, -1))[0].sum(1)
+        if direct:
+            values = F.grid_sample(
+                fields,
+                (xyz / radius).transpose(0, 1)[:, None, None, :, :],
+                padding_mode="border",
+                align_corners=True,
+            )
+            energy = values[:, 0, 0, 0, :].T.contiguous().sum(1)
+        else:
+            values = F.grid_sample(
+                fields,
+                (xyz / radius)[None, None],
+                padding_mode="border",
+                align_corners=True,
+            )[0, :, 0]
+            energy = values.gather(0, index[None, None].expand(1, starts, -1))[0].sum(1)
         energy = energy + 5 * F.relu(xyz.abs() - radius).square().sum((1, 2))
         energy = energy + 4 * F.relu(
             limit - (lig[:, i] - lig[:, j]).norm(dim=-1)
         ).square().sum(1)
         with torch.no_grad():
             wins = energy < best
-            best = torch.where(wins, energy, best)
-            poses = torch.where(wins[:, None, None], xyz, poses)
-        if t == steps:
-            break
+            best.copy_(torch.where(wins, energy, best))
+            poses.copy_(torch.where(wins[:, None, None], xyz, poses))
+        if factor is None:
+            return
         (grad,) = torch.autograd.grad(energy.sum(), x)
         with torch.no_grad():
-            m = 0.9 * m + 0.1 * grad
-            v = 0.999 * v + 0.001 * grad.square()
-            factor = (
-                (1 - 0.9 * t / steps)
-                * (1 - 0.999 ** (t + 1)) ** 0.5
-                / (1 - 0.9 ** (t + 1))
-            )
+            m.copy_(0.9 * m + 0.1 * grad)
+            v.copy_(0.999 * v + 0.001 * grad.square())
             x -= factor * rate * m / (v.sqrt() + 1e-8)
+
+    factors = [
+        (1 - 0.9 * t / steps) * (1 - 0.999 ** (t + 1)) ** 0.5 / (1 - 0.9 ** (t + 1))
+        for t in range(steps)
+    ]
+    if capture and not origin.is_cuda:
+        raise ValueError("Graph capture requires CUDA")
+    if capture and steps > 3:
+        # Warm up on a side stream. Replay the same operations with mutable
+        # state and an on-device step counter, including the captured step.
+        stream = torch.cuda.Stream(device=origin.device)
+        parent = torch.cuda.current_stream(origin.device)
+        stream.wait_stream(parent)
+        with torch.cuda.stream(stream):
+            schedule = origin.new_tensor(factors)
+            counter = torch.zeros(1, dtype=torch.long, device=device)
+
+            def update():
+                step(schedule.index_select(0, counter))
+                counter.add_(1)
+
+            for _ in range(3):
+                update()
+            graph = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(graph, stream=stream):
+                update()
+            for _ in range(steps - 3):
+                graph.replay()
+        parent.wait_stream(stream)
+    else:
+        for factor in factors:
+            step(factor)
+    step(None)
     if return_all:
         ids = best.argsort(stable=True)
         ids = ids[best[ids].isfinite()]

@@ -63,3 +63,5 @@ data are separate from this code. The CSV supports statistical replay
 without those inputs.
 
 The [pose control experiment](ACTIVITY.md) tests whether rescoring the earlier shortlist helps.
+
+The [shortlist comparison](RETRIEVAL.md) checks how many active compounds never reached docking.

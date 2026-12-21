@@ -77,3 +77,30 @@ these six settings. Their coordinates sometimes differed. With 2,048 starts
 on 1IEP, the GPU recovered 1.50 Å within nine but placed a 6.26 Å pose
 first. This test measures the new search in isolation, without Contest.
 There is no timing comparison here against the optimized C++ release.
+
+## Does the ranker help on the actual 0.9 shortlist?
+
+We ran the H100-trained models locally on the nine final adjusted poses
+from each 0.9 workflow. This retrospective PoseX replay leaves all coordinates
+and physical checks unchanged. A hit requires RMSD below 2 Å in the supplied
+frame and all 26 conditioned PoseBusters checks passing on the same pose.
+Fourteen failed cross-docks and four failed redocks count as misses.
+
+| Panel | Earlier ligands | 0.9 | Contest blend | Gains / losses | Paired change in points (95% interval) | Mean alone |
+|---|---|---:|---:|---:|---:|---:|
+| Cross, 638 | Yes | 312 | 329 | 33 / 16 | +2.66 (−0.48 to +6.23) | 331 |
+| Cross, 638 | No | 283 | 320 | 46 / 9 | +5.80 (+3.44 to +8.88) | 324 |
+| Redock, 222 | Yes | 152 | 155 | 11 / 8 | +1.35 (−2.50 to +5.29) | 152 |
+| Redock, 222 | No | 134 | 150 | 23 / 7 | +7.21 (+2.68 to +11.84) | 146 |
+
+The primary comparison used earlier ligands and remains inconclusive.
+The largest supported gains came in the secondary workflows without them.
+We resampled whole dependency clusters 10,000 times. The intervals are
+individual estimates without a multiple-comparison adjustment. PoseX has
+informed development. This replay does not evaluate the GPU search, new
+targets, or virtual screening.
+
+Run `python -m benchmarks.gpu.replay` to audit the frozen selections
+against the published 0.9 tables without model weights. Output counts
+are release, blend, mean alone and any of nine, followed by gains, losses
+and the paired interval for the blend.

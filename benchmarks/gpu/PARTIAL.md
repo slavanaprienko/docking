@@ -61,3 +61,5 @@ private arrays and physical audits, add `--archive DIRECTORY`. The original
 top-nine coordinates matched exactly for all 225 prepared cases.
 
 A [pilot-trained correction](SELECTOR.md) also reduced first-pose recovery.
+
+[Multi-receptor voting](RECEPTORS.md) tests whether aligned predictions help select a local pose.

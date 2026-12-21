@@ -73,5 +73,13 @@ class ContestTest(unittest.TestCase):
             self.assertGreater(parameter.grad.abs().sum().item(), 0)
 
 
+class SpatialTest(ContestTest):
+    def setUp(self):
+        from .spatial import SpatialContest
+
+        super().setUp()
+        self.model = SpatialContest(width=32).eval()
+
+
 if __name__ == "__main__":
     unittest.main()

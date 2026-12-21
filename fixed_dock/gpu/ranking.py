@@ -95,7 +95,14 @@ class Ranker:
                 self.models and width != self.models[0].scalar.out_features
             ):
                 raise ValueError("Invalid or inconsistent Contest width")
-            model = Contest(width=width)
+            from .spatial import SpatialContest
+
+            cls = {"contest": Contest, "spatial": SpatialContest}.get(
+                checkpoint.get("architecture", "contest")
+            )
+            if cls is None or (self.models and type(self.models[0]) is not cls):
+                raise ValueError("Unexpected or mixed Contest architecture")
+            model = cls(width=width)
             model.load_state_dict(checkpoint["state"])
             self.models.append(model.to(device).eval())
 

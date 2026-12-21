@@ -86,10 +86,17 @@ def evaluate(model, batches):
     return result
 
 
-def fit(seed, batches, root, *, width=64, learning_rate=0.002):
+def fit(seed, batches, root, *, width=64, learning_rate=0.002, architecture="contest"):
     random.seed(seed)
     torch.manual_seed(seed)
-    model = Contest(width=width).to(device)
+    if architecture == "spatial":
+        from fixed_dock.gpu.spatial import SpatialContest
+
+        model = SpatialContest(width=width).to(device)
+    elif architecture == "contest":
+        model = Contest(width=width).to(device)
+    else:
+        raise ValueError(architecture)
     opt = torch.optim.AdamW(
         model.parameters(), lr=learning_rate, weight_decay=0.015, fused=True
     )
@@ -130,7 +137,16 @@ def fit(seed, batches, root, *, width=64, learning_rate=0.002):
         if epoch == 7:
             opt.param_groups[0]["lr"] = learning_rate / 4
     target = root / "checkpoints" / f"contest-{seed}.pt"
-    torch.save(dict(state=model.state_dict(), seed=seed, epochs=epochs, width=width), target)
+    torch.save(
+        dict(
+            state=model.state_dict(),
+            seed=seed,
+            epochs=epochs,
+            width=width,
+            architecture=architecture,
+        ),
+        target,
+    )
     result = evaluate(model, batches)
     assert len(result) == 2189
     (root / "checkpoints" / f"validation-{seed}.json").write_text(json.dumps(result))

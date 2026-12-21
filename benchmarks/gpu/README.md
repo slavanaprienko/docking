@@ -191,3 +191,4 @@ The [matched augmentation experiment](SHIFT.md) evaluates two larger models and 
 The [winter temporal panel](winter/README.md) reserves recent structures for a future frozen comparison.
 
 The [width comparison](WIDTH.md) tests six larger networks with the same input features and objective.
+The [spatial attention study](SPATIAL.md) adds direct interactions between ligand atoms within each pose.

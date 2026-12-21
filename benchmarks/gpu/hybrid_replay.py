@@ -15,7 +15,7 @@ from fixed_dock.refine import physics
 from fixed_dock.refine.rigid import _native
 
 
-def combine(inputs, case, gpu, cpu, ranker, weights):
+def combine(inputs, case, gpu, cpu, ranker, weights, contrast=None):
     def source(name):
         path = inputs / (case[name] + ".cif")
         if sha256(path.read_bytes()).hexdigest() != case[name]:
@@ -35,7 +35,9 @@ def combine(inputs, case, gpu, cpu, ranker, weights):
         if arm == "assisted" and arm + "_adjusted" not in cpu:
             continue
         slates = (broad, grid, cpu[arm + "_adjusted"])
-        ids, gains = consensus(enc, ccd, ranker, *slates, weights=weights)
+        ids, gains = consensus(
+            enc, ccd, ranker, *slates, weights=weights, contrast=contrast
+        )
         out[arm] = np.concatenate(slates)[ids[:9]]
         out[arm + "_indices"] = ids[:9]
         out[arm + "_gains"] = gains[:9]
@@ -46,7 +48,15 @@ def main():
     parser = ArgumentParser(description=__doc__)
     for name in ("inputs", "gpu", "cpu", "output"):
         parser.add_argument(name, type=Path)
+    parser.add_argument(
+        "--contrast", type=Path, help="Optional experimental LightGBM ranker"
+    )
     args = parser.parse_args()
+    contrast = None
+    if args.contrast:
+        import lightgbm
+
+        contrast = lightgbm.Booster(model_file=str(args.contrast))
     torch.set_num_threads(1)
     folder = Path(__file__).resolve().parents[1] / "weights"
     ranker = Ranker(folder / "contest")
@@ -59,7 +69,7 @@ def main():
             raise ValueError("Invalid case name")
         name = key + ".npz"
         with np.load(args.gpu / name) as gpu, np.load(args.cpu / name) as cpu:
-            result = combine(args.inputs, case, gpu, cpu, ranker, weights)
+            result = combine(args.inputs, case, gpu, cpu, ranker, weights, contrast)
         np.savez_compressed(args.output / name, **result)
         print(key, flush=True)
 

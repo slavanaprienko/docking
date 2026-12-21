@@ -177,3 +177,5 @@ selection on the saved pool. A full GPU comparison remains pending.
 [Contact scoring on 409 archived cross-docks](TRANSFER.md)
 
 [Paired search with contact guidance](GUIDANCE.md)
+
+[Pairwise decision trees and neural scoring on saved poses](CONTRAST.md)

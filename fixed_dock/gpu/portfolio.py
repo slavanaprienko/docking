@@ -66,7 +66,7 @@ def merge(poses, broad, grid, *extra, logits=None, coverage=True, return_gains=F
     return (ids[order], np.array(gains)) if return_gains else ids[order]
 
 
-def consensus(encoded, ccd, ranker, *slates, weights=None):
+def consensus(encoded, ccd, ranker, *slates, weights=None, contrast=None):
     """Rank independent slates in a shared heavy-atom order and receptor frame.
 
     Return indices into the concatenation, and marginal gains. Provide the
@@ -77,7 +77,12 @@ def consensus(encoded, ccd, ranker, *slates, weights=None):
     if len(slates) < 2 or any(np.ndim(a) != 3 or not len(a) for a in slates):
         raise ValueError("Need at least two nonempty slates")
     xyz = np.concatenate(slates)
-    logits = ranker.scores(features(encoded, ccd, xyz), prior=0)
+    row = features(encoded, ccd, xyz)
+    logits = ranker.scores(row, prior=0)
+    if contrast is not None:
+        from .contrast import describe, blend
+
+        logits = blend(contrast.predict(describe(row), num_threads=1), logits)
     if weights is not None:
         from .shells import evaluate
 

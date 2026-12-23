@@ -10,7 +10,7 @@ from posebusters import PoseBusters
 from posebusters.modules.rmsd import check_rmsd
 from posebusters.tools.loading import safe_load_mol,safe_supply_mols
 
-root=Path('build/frontier');experiment=root/sys.argv[1];control=sys.argv[2];fields=next(csv.reader(open('benchmarks/independent/outcomes.csv')))[6:]
+root=Path('build/frontier');experiment=root/sys.argv[1];control=sys.argv[2];panels=set(sys.argv[3:]);fields=next(csv.reader(open('benchmarks/independent/outcomes.csv')))[6:]
 buster=None
 
 def run(folder):
@@ -45,7 +45,7 @@ def run(folder):
 if __name__=='__main__':
     with ProcessPoolExecutor(1)as pool:
         while True:
-            dirs=[p.parent for p in experiment.glob('*/*/result.json')if not (p.parent/'scores.json').exists()and list(p.parent.glob('*.sdf'))]
+            dirs=[p.parent for p in experiment.glob('*/*/result.json')if not (p.parent/'scores.json').exists()and list(p.parent.glob('*.sdf')) and (not panels or p.parent.parent.name in panels)]
             if dirs:
                 list(pool.map(run,dirs,chunksize=2))
             else:time.sleep(10)

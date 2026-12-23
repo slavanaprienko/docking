@@ -2,8 +2,8 @@
 from concurrent.futures import ProcessPoolExecutor
 from collections import defaultdict
 from pathlib import Path
-from tempfile import TemporaryDirectory
-import hashlib,json,sys,os
+from tempfile import TemporaryDirectory,NamedTemporaryFile
+import hashlib,json,sys,os,gc,shutil
 
 import gemmi
 import lightgbm as lgb
@@ -19,11 +19,29 @@ from docking.refine import precision as P, rosette, quay
 from train_sextant import aligned_marker, ligand_info, root, corpus, blocked
 
 output=root/'quay';output.mkdir(exist_ok=True)
+ligand_cache=root/'quay-ligands';ligand_cache.mkdir(exist_ok=True)
 budget=os.environ.get('DOCKING_CROSSDOCK_BUDGET','full')
 collect_atoms=os.environ.get('DOCKING_CROSSDOCK_ATOMS')=='1'
 training_threads=int(os.environ.get('DOCKING_TRAIN_THREADS','3'))
 model_path=Path('benchmarks/weights/refinement').resolve();native_path=Path('build/libdocking-rigid.dylib').resolve()
 binary=Path('build/docking-pose-archive').resolve();ranker=Path('benchmarks/weights/pose-pool.fdpose').resolve()
+
+def independent_ligand(query, original):
+    ligand=ligand_cache/(query+'.cif')
+    if ligand.exists():
+        return ligand
+    mol=Chem.AddHs(original);mol.RemoveAllConformers()
+    params=AllChem.ETKDGv3();params.randomSeed=17;params.numThreads=1;params.maxIterations=250
+    if AllChem.EmbedMolecule(mol,params):
+        params.useRandomCoords=True
+        if AllChem.EmbedMolecule(mol,params):return None
+    if AllChem.MMFFHasAllMoleculeParams(mol):AllChem.MMFFOptimizeMolecule(mol,maxIters=200)
+    with TemporaryDirectory()as tmp:
+        prepared=write_ccd(mol,Path(tmp),1)
+        with NamedTemporaryFile(dir=ligand_cache,delete=False)as f:
+            f.write(prepared.read_bytes());temporary=Path(f.name)
+        temporary.replace(ligand)
+    return ligand
 
 def run(pair):
     query,donor=pair.split('__');dest=output/(pair+'.npz')
@@ -41,16 +59,12 @@ def run(pair):
         ids=[lookup[a.GetProp('ccd_name')] for a in original.GetAtoms()]
         reference=reference[ids];elements=np.array([a.GetAtomicNum()for a in original.GetAtoms()])
         assert np.array_equal(elements,ref_elements[ids])
-        mol=Chem.AddHs(original);mol.RemoveAllConformers()
-        params=AllChem.ETKDGv3();params.randomSeed=17;params.numThreads=1;params.maxIterations=250
-        if AllChem.EmbedMolecule(mol,params):
-            params.useRandomCoords=True
-            if AllChem.EmbedMolecule(mol,params):return pair,'embedding'
-        if AllChem.MMFFHasAllMoleculeParams(mol):AllChem.MMFFOptimizeMolecule(mol,maxIters=200)
+        ligand=independent_ligand(query,original)
+        if ligand is None:return pair,'embedding'
         receptor=corpus/donor/'receptor.cif'
         low,high=marker.min(0),marker.max(0);center=(low+high)/2;size=np.maximum(20,high-low+8)
         with TemporaryDirectory() as tmp:
-            directory=Path(tmp);ligand=write_ccd(mol,directory,1)
+            directory=Path(tmp)
             field=directory/'marker.txt';field.write_text('\n'.join(' '.join(map(str,[*xyz,int(z)]))for xyz,z in zip(marker,marker_elements))+'\n')
             pool=predict(binary,receptor,ligand,center,size,seed=17,ranker=ranker,site_field=field,site_strength=1.6,site_extra=True,budget=budget)
             x,e,ev,pr,names,base,ranked=P.validate(pool)
@@ -94,7 +108,8 @@ def run(pair):
                 environment=AtomEnvironment.from_files(receptor,ligand)
                 local=_native.transform(_native.kernels(native),environment,changed,tuple(names),1)
                 extra=dict(atom_environment=local.astype(np.float16),edges=environment.ligand.edges,
-                           shortlist_energy=energy[selected].astype(np.float32))
+                           shortlist_energy=energy[selected].astype(np.float32),shortlist_xyz=changed.astype(np.float32),
+                           archive_xyz=xyz.astype(np.float32),ccd_names=np.asarray(names))
             partial = dest.with_suffix('.tmp.npz')
             np.savez_compressed(partial,features=features,rmsd=rmsd.astype(np.float32),base=int(selecting[0]),family=family,
                                 shortlist=shortlist,short_box=short_box,shortlist_rmsd=shortlist_rmsd.astype(np.float32),budget=budget,**extra)
@@ -105,7 +120,12 @@ def run(pair):
 def train():
     train=[];valid=[]
     for p in sorted(output.glob('*.npz')):
-        row=dict(np.load(p));family=str(row['family'])
+        if p.name.endswith('.tmp.npz'):
+            continue
+        with np.load(p) as archive:
+            fields=('features','rmsd','base','family','shortlist','short_box','shortlist_rmsd')
+            row={field:archive[field] for field in fields if field in archive}
+        family=str(row['family']).split('-')[0]
         row['pair']=p.stem;assert all(x[:4] not in blocked for x in p.stem.split('__'))
         rows=valid if int(hashlib.sha256(('quay-family17'+family).encode()).hexdigest()[:8],16)%5==0 else train
         rows.append(row)
@@ -129,9 +149,13 @@ def train():
         rates.append(count)
     print('validation top1',list(zip(options,rates)),flush=True)
     n=options[int(np.argmax(rates))]
+    del xt,yt,nt,xv,yv,nv,a,b,model
+    gc.collect()
     x,y,g=flatten(train+valid)
     final=lgb.train(params,lgb.Dataset(x,y,group=g),num_boost_round=n)
     final.save_model(str(root/'quay.txt'))
+    del x,y,g,final
+    gc.collect()
     (root/'quay-training.json').write_text(json.dumps(dict(training=[r['pair']for r in train],validation=[r['pair']for r in valid],trees=n,hits=rates),indent=2))
     for feature in ('shortlist','short_box'):
         def flatten_short(rows):
@@ -171,4 +195,4 @@ if __name__=='__main__':
     n=int(sys.argv[1])if len(sys.argv)>1 else len(pairs)
     with ProcessPoolExecutor(int(os.environ.get("DOCKING_CROSSDOCK_WORKERS","3"))) as pool:
         for r in pool.map(run,pairs[:n],chunksize=2):print(*r,flush=True)
-    if n>=100:train()
+    if n>=100 and os.environ.get('DOCKING_DATA_ONLY')!='1':train()

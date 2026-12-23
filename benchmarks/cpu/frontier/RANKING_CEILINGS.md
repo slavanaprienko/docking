@@ -11,6 +11,8 @@ We evaluated all 14,652 saved poses from the four cross-docking and redocking ru
 
 The existing lists contain enough valid candidates to attain 40% on Astex, 75% on PoseBusters and 35% on Wierbowski through candidate selection alone. This sets a concrete target for learned pose ranking on training data from other complexes.
 
+The site-guided search prototype also produced nine poses for every case in the 463-case PoseX-CD independent-pocket panel. We evaluated all 4,167 poses with the pinned protein-aligned RMSD and physical checks. Its valid top-1, top-3, top-5 and top-9 counts are 210, 256, 270 and 280, respectively. A total of 284 cases contain a geometrically near-native pose within the nine. The 55% target therefore lies within the existing shortlist coverage.
+
 The unfiltered native archives from a deterministic pilot show additional geometric headroom, including poses discarded before detailed feature-based ranking.
 
 | Benchmark | Pilot cases | Any native candidate | Retained for detailed scoring | Native top 24 | Native top 9 |

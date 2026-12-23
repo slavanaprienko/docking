@@ -17,8 +17,8 @@ def _terms():
     return tuple(np.asarray(indices) for indices in groups.values())
 
 
-def features(poses, elements, marker, marker_elements, energy, interactions):
-    """Describe both a candidate's fit and whether the template gives reliable guidance."""
+def spatial_features(poses, elements, marker, marker_elements, energy):
+    """Calculate template overlap and composition without detailed receptor scoring."""
     poses = np.asarray(poses, dtype=float)
     elements, marker_elements = np.asarray(elements), np.asarray(marker_elements)
     query_count, marker_count = len(elements), len(marker_elements)
@@ -40,17 +40,24 @@ def features(poses, elements, marker, marker_elements, energy, interactions):
                 current.extend((np.exp(-d.min(2) / width).mean(1), np.exp(-d.min(1) / width).mean(1)))
         matches.append(np.column_stack(current))
     matches = np.concatenate(matches)
-    # Aggregate the existing interaction basis by physical term. The model
-    # learns when geometry should override an interaction or strain penalty.
-    terms = np.column_stack([interactions[:, ids].sum(1) / query_count for ids in _terms()])
     energy = np.asarray(energy) / query_count
-    raw = np.column_stack((score, shape, matches, energy, terms))
-    relative = (raw - raw.mean(0)) / np.maximum(raw.std(0), .06)
+    geometry = np.column_stack((score, shape, matches, energy))
     composition = [abs(np.mean(elements == z) - np.mean(marker_elements == z)) for z in (6, 7, 8, 9, 16, 17, 35)]
     context = np.array([np.log1p(query_count), np.log1p(marker_count), np.log(query_count / marker_count),
                         *composition, score.max(), score.std(), *shape.max(0)])
+    return geometry, np.broadcast_to(context, (len(geometry), len(context)))
+
+
+def features(poses, elements, marker, marker_elements, energy, interactions):
+    """Describe both a candidate's fit and whether the template gives reliable guidance."""
+    geometry, context = spatial_features(poses, elements, marker, marker_elements, energy)
+    # Aggregate the existing interaction basis by physical term. The model
+    # learns when geometry should override an interaction or strain penalty.
+    terms = np.column_stack([interactions[:, ids].sum(1) / len(elements) for ids in _terms()])
+    raw = np.column_stack((geometry, terms))
+    relative = (raw - raw.mean(0)) / np.maximum(raw.std(0), .06)
     return np.ascontiguousarray(np.column_stack((raw, np.clip(relative, -6, 6),
-                                                 np.broadcast_to(context, (len(raw), len(context))))), dtype=np.float32)
+                                                 context)), dtype=np.float32)
 
 
 @lru_cache(maxsize=3)

@@ -47,7 +47,7 @@ def check_models(args):
         from .precision import coefficients
         coefficients(models)
         hashes["physics"] = digest(models / "physics.json")
-    for key in ("meridian_model", "sextant_model"):
+    for key in ("meridian_model", "sextant_model", "quay_model"):
         path = getattr(args, key)
         if path is not None:
             hashes[key] = digest(path)
@@ -84,9 +84,9 @@ def predict_one(args, binary, native, receptor, chain, center, path, row, out, s
             plan = plan_history(graph, templates, query_source_id=row["id"], pocket_center=center)
         if args.site_prior is not None:
             options.update(inlay=args.site_prior, elements=[a.GetAtomicNum() for a in graph.GetAtoms()])
-        if args.site_early or args.meridian_model is not None or args.sextant_model is not None or args.wide_rank:
+        if args.site_early or args.meridian_model is not None or args.sextant_model is not None or args.wide_rank or args.quay_model is not None:
             from .frontier import predict as rank_precision
-            options.update(site_early=args.site_early, meridian_model=args.meridian_model, sextant_model=args.sextant_model, wide_rank=args.wide_rank)
+            options.update(site_early=args.site_early, meridian_model=args.meridian_model, sextant_model=args.sextant_model, wide_rank=args.wide_rank, quay_model=args.quay_model)
         result = rank_precision(receptor, path, pool, args.model_dir, native,
                                 plan=plan, examples=examples, **options)
     else:
@@ -250,6 +250,7 @@ def main(argv=None, *, prog=None):
     p.add_argument("--site-early", action="store_true", help="Select detailed candidates after scoring the independent marker")
     p.add_argument("--meridian-model", type=Path, help="Optional external-training nonlinear ranker")
     p.add_argument("--sextant-model", type=Path, help="Optional template-conditioned ranker")
+    p.add_argument("--quay-model", type=Path, help="Optional ranker trained on external cross-docking candidate archives")
     p.add_argument("--arclight", action="store_true", help="Generate additional independent ligand conformations")
     p.add_argument("--pocket-triplets", action="store_true", help="Generate initial placements from receptor pharmacophore triangles")
     p.add_argument("--wide-rank", action="store_true", help="Evaluate chemical and physical corrections before narrowing the native archive")
@@ -274,9 +275,9 @@ def main(argv=None, *, prog=None):
         p.error("--inlay and --rosette require precision and either --site or --cocrystal-instance")
     if args.site_search is not None and (not args.rosette or args.pipeline or not 0 < args.site_search <= 8):
         p.error("--site-search requires --rosette, no pipeline, and a strength in (0, 8]")
-    if (args.site_early or args.meridian_model is not None or args.sextant_model is not None or args.wide_rank) and (args.method != "precision" or args.pocket):
+    if (args.site_early or args.meridian_model is not None or args.sextant_model is not None or args.wide_rank or args.quay_model is not None) and (args.method != "precision" or args.pocket):
         p.error("Experimental ranking requires an ordinary precision workflow")
-    if (args.site_early or args.sextant_model is not None) and not args.rosette:
+    if (args.site_early or args.sextant_model is not None or args.quay_model is not None) and not args.rosette:
         p.error("Site-aware ranking requires --rosette")
     if args.site_extra and args.site_search is None:
         p.error("--site-extra requires --site-search")

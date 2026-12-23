@@ -3,12 +3,13 @@
 from pathlib import Path
 import numpy as np
 
-from . import precision as P, meridian, sextant
+from . import precision as P, meridian, sextant, quay, draft
 
 
 def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, modes=9,
             threads=1, plan=None, examples=None, inlay=None, elements=None,
-            site_early=False, meridian_model=None, sextant_model=None, wide_rank=False):
+            site_early=False, meridian_model=None, sextant_model=None, wide_rank=False,
+            quay_model=None, draft_model=None):
     if plan is not None:
         raise ValueError("Frontier ranking currently requires an ordinary independent pocket")
     model_dir = Path(model_dir).resolve()
@@ -22,6 +23,15 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
         ids = np.arange(len(x), dtype=np.intp)
         if inlay is not None:
             prior = inlay.adjustment(x, elements)
+    elif draft_model is not None:
+        if inlay is None:
+            raise ValueError("Template-aware candidate selection requires a site marker")
+        prior = inlay.adjustment(x, elements)
+        learned = draft.scores(draft_model, x, elements, inlay.points, inlay.elements,
+                               e, ev, pr, prior)
+        shift = prior + 1.6 * P._scaled(learned, .2)
+        alternate = P.candidates(ev + shift, pr + shift)
+        ids = np.union1d(cold, alternate)
     elif site_early:
         if inlay is None:
             raise ValueError("Early site scoring requires a marker")
@@ -40,22 +50,28 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
     features = matrix.astype(np.float16).astype(np.float64)
     atom = P.choice.shift(receptor,ligand,pool,ids,model_dir/"choice",chain,native=native,threads=threads)
     linear = (features*np.sqrt(25./len(names)))@P.coefficients(model_dir)
-    if wide_rank:
-        reference = linear[cold]
+    if wide_rank or draft_model is not None:
+        reference = linear[np.searchsorted(ids, cold)]
         linear = np.clip((linear-reference.mean()) / max(reference.std(), .08), -2.5, 2.5)
     else:
         linear = P._scaled(linear)
-    correction = atom + .45 * linear + prior[ids]
+    linear_adjustment = .45 * linear
+    correction = atom + linear_adjustment + prior[ids]
     if meridian_model is not None:
         prediction=meridian.scores(meridian_model,features,e[ids],len(names))
         correction += 1.4 * P._scaled(prediction,.2)
     if sextant_model is not None:
         prediction = sextant.scores(sextant_model, x[ids], elements, inlay.points, inlay.elements, e[ids], features)
         correction += 1.6 * P._scaled(prediction, .2)
-    if wide_rank:
-        covered = P.candidates(ev + correction, pr + correction)
-        order = covered[P.cover(native, x[covered], (ev[covered]+correction[covered])[None],
-                                (pr[covered]+correction[covered])[None])[0]]
+    if quay_model is not None:
+        prediction = quay.scores(quay_model, x[ids], elements, inlay.points, inlay.elements, e[ids], features,
+                                 ev[ids], pr[ids], atom, linear_adjustment, prior[ids])
+        correction += 1.6 * P._scaled(prediction, .2)
+    if wide_rank or draft_model is not None:
+        mass, preference = ev[ids] + correction, pr[ids] + correction
+        covered = P.candidates(mass, preference)
+        order = ids[covered[P.cover(native, x[ids[covered]], mass[covered][None],
+                                    preference[covered][None])[0]]]
     else:
         order = ids[P.cover(native,x[ids],(ev[ids]+correction)[None],(pr[ids]+correction)[None])[0]]
     moved, details = P._shift(receptor,ligand,names,x,order,order,model_dir,library_path,chain)
@@ -66,5 +82,6 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
               step_factor=details["factors"][:modes].tolist(),
               displacement_A=details["rmsd"][:modes].tolist(),
               site_early=site_early,meridian=meridian_model is not None,
-              sextant=sextant_model is not None, wide_rank=wide_rank)
+              sextant=sextant_model is not None, wide_rank=wide_rank, quay=quay_model is not None,
+              draft=draft_model is not None)
     return P.Refined(picked,x[picked].astype(float),moved[:modes],e[picked].copy(),info)

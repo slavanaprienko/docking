@@ -53,7 +53,7 @@ def run(row):
                     value=P._scaled(scores,.2)
                     for penalty in (0.,.3,.6,1.0):
                         choices[f'{label}-{penalty}']=int(np.argmax(value-penalty*rank_cost))+1
-            elif mode in ('quay','mainsail'):
+            elif mode in ('quay','mainsail','crossbeam'):
                 feature='shortlist' if row['site']else 'short_box';name='quay-'+feature+suffix
                 f=quay.shortlist_features(xyz,elements,energy,finals,
                         np.asarray(rank.get('atom_adjustment',np.zeros(len(xyz)))),np.asarray(rank.get('displacement_A',np.zeros(len(xyz)))),marker,marker_elements)
@@ -61,12 +61,17 @@ def run(row):
                     config=json.loads((root/(name+'.json')).read_text())
                     scores=quay.load(str((root/(name+'.txt')).resolve())).predict(f,num_threads=1)
                     penalty=config['penalty']
-                else:
+                elif mode=='mainsail':
                     import torch
                     from docking.refine import mainsail
                     torch.set_num_threads(1)
                     scores,penalty=mainsail.scores(root/f'mainsail-{feature}{suffix}.pt',f)
-                choices[mode]=int(np.argmax(scores-penalty*rank_cost))+1
+                if mode=='crossbeam':
+                    from docking.refine import crossbeam
+                    config=json.loads((root/f'crossbeam-{feature}.json').read_text())
+                    choices[mode]=crossbeam.choose(root/f'crossbeam-{feature}.txt',f,config['kind'],config['threshold'])+1
+                else:
+                    choices[mode]=int(np.argmax(scores-penalty*rank_cost))+1
             dest.write_text(json.dumps(dict(status=0,choices=choices)))
             return panel,key,'ok'
     except Exception as error:

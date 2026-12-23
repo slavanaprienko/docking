@@ -6,6 +6,8 @@ import numpy as np
 import pandas as pd
 from rdkit import Chem
 from posebusters import PoseBusters
+from posebusters.tools.loading import safe_load_mol,safe_supply_mols
+from posebusters.modules.rmsd import check_rmsd
 
 root=Path('build/frontier');fields=next(csv.reader(open('benchmarks/independent/outcomes.csv')))[6:]
 buster=None
@@ -34,10 +36,17 @@ def score(row):
                     Chem.MolToMolFile(pred,str(path))
                     data=pd.DataFrame([dict(mol_pred=str(path),mol_true=str(root/'answers'/panel/key/'truth.sdf'),
                                             mol_cond=str(root/'inputs'/panel/key/'protein.pdb'))])
-                    r=buster.bust_table(data,full_report=True).iloc[0]
-                g=pd.notna(r.rmsd) and 0<=float(r.rmsd)<=2
-                flags={k:bool(pd.notna(r[k]) and r[k])for k in fields}
-                value=dict(rmsd=float(r.rmsd) if pd.notna(r.rmsd) else None,geometry=bool(g),joint=bool(g and all(flags.values())),flags=flags,**meta)
+                    truth=safe_load_mol(root/'answers'/panel/key/'truth.sdf',**buster.config['loading']['mol_true'])
+                    loaded=next(safe_supply_mols(path,**buster.config['loading']['mol_pred']))
+                    rmsd=float(check_rmsd(loaded,truth)['results']['rmsd'])
+                    g=bool(np.isfinite(rmsd)and 0<=rmsd<=2)
+                    flags={}
+                    if g:
+                        r=buster.bust_table(data,full_report=True).iloc[0]
+                        rmsd=float(r.rmsd)if pd.notna(r.rmsd)else float('nan')
+                        g=bool(np.isfinite(rmsd)and 0<=rmsd<=2)
+                        flags={k:bool(pd.notna(r[k])and r[k])for k in fields}
+                value=dict(rmsd=rmsd if np.isfinite(rmsd)else None,geometry=g,joint=bool(g and len(flags)==len(fields)and all(flags.values())),flags=flags,**meta)
             except Exception as e:value=dict(error=repr(e),geometry=False,joint=False,**meta)
     temp=output.with_suffix('.tmp');temp.write_text(json.dumps(value));temp.replace(output)
     return panel,key,value['joint']

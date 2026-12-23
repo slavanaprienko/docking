@@ -89,6 +89,8 @@ The single highest aggregate configuration recovered 899 valid first poses on th
 
 Beacon learned typed ligand occupancy from 1,554,434 sampled points in external experimental complexes and validated on 581,721 sampled points from held-out protein accessions. Its occupancy average precision was 0.816 against a positive-class prevalence of 0.354. The initial sampling method adds a half-budget search biased toward predicted hotspots. On the 308-case PoseBusters panel, the control with Ballast and Fender recovered 190 valid first poses and the Beacon arm recovered 187. On 235 Astex apo cases the counts were 38 and 39. The model's field prediction took a mean 1.9 seconds per case during the shared Linux run.
 
+Scoring all nine uncorrected poses found valid recoveries for 245 control and 243 Beacon PoseBusters cases, and 78 control and 79 Beacon Astex apo cases. The additional sampling did not materially increase shortlist coverage.
+
 Keel grows ligands through a receptor-conditioned fragment beam with the same native refinement budget as the control. The 256-case subset comprises query molecules with at least nine RDKit rotatable bonds. Of its 165 Astex cases, 134 cross-dock the same HIV protease query into different receptors.
 
 | Panel | Cases | Control + Fender | Keel + Fender | Control valid top-nine | Keel valid top-nine |

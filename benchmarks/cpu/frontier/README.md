@@ -70,6 +70,37 @@ All 2,091 available cases were evaluated on each variant. The three unavailable 
 
 Shoal increased geometric first-pose recovery from 3,740 to 3,839 of 7,547 external validation cross-docks. A second confidence model trained to decide whether to replace Quay's first pose increased the held-out count from 1,490 to 1,493 in 3,379 cases and decreased the calibration count from 1,291 to 1,289 in 2,113 cases. The confidence model was left out of the benchmark experiment.
 
+## Combine independent ranking checkpoints
+
+Both Quay checkpoints were crossed with the 31,850-example and 41,808-example Ballast checkpoints. The two-model ensemble averages their standardized scores after applying each model's rank cost. A candidate must exceed the incumbent by at least 0.15 standardized score units to replace it. All variants apply Fender after selection. Six of the 4,182 individual-model selections differed from the original runs when recomputed from saved SDF coordinates.
+
+| Quay training pairs | Ballast | Astex | PoseX-CD | PoseBusters | Wierbowski | Tide | Total |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 2,807 | Ensemble | 397 | 242 | 194 | 50 | 16 | **899** |
+| 32,903 | Ensemble | 393 | 242 | 194 | 54 | 15 | 898 |
+| 2,807 | 31,850 examples | 403 | 233 | 191 | 47 | 17 | 891 |
+| 32,903 | 31,850 examples | 398 | 230 | 191 | 52 | 16 | 887 |
+| 2,807 | 41,808 examples | 364 | 242 | 196 | 51 | 17 | 870 |
+| 32,903 | 41,808 examples | 360 | 242 | 196 | 53 | 16 | 867 |
+
+The single highest aggregate configuration recovered 899 valid first poses on the 2,094-case roster, including the three unavailable Astex cases as misses. [Per-case results](recombined-results.csv).
+
+## Receptor-only fields and flexible search
+
+Beacon learned typed ligand occupancy from 1,554,434 sampled points in external experimental complexes and validated on 581,721 sampled points from held-out protein accessions. Its occupancy average precision was 0.816 against a positive-class prevalence of 0.354. The initial sampling method adds a half-budget search biased toward predicted hotspots. On the 308-case PoseBusters panel, the control with Ballast and Fender recovered 190 valid first poses and the Beacon arm recovered 187. On 235 Astex apo cases the counts were 38 and 39. The model's field prediction took a mean 1.9 seconds per case during the shared Linux run.
+
+Keel grows ligands through a receptor-conditioned fragment beam with the same native refinement budget as the control. The 256-case subset comprises query molecules with at least nine RDKit rotatable bonds. Of its 165 Astex cases, 134 cross-dock the same HIV protease query into different receptors.
+
+| Panel | Cases | Control + Fender | Keel + Fender | Control valid top-nine | Keel valid top-nine |
+|---|---:|---:|---:|---:|---:|
+| Astex | 165 | 8 | 11 | 20 | 21 |
+| PoseBusters | 44 | 13 | 12 | 18 | 19 |
+| PoseX-CD | 6 | 3 | 3 | 4 | 4 |
+| Wierbowski | 38 | 4 | 5 | 6 | 6 |
+| Tide | 3 | 0 | 1 | 2 | 2 |
+
+The top-nine endpoint uses the nine raw ranked poses, before Fender. The first-pose endpoint uses the corrected pose. [Per-case search results](search-results.csv). The two methods were evaluated on identical permitted inputs and the same receptor structures.
+
 ## Experiment environment
 
 Run from the checkout root. The training scripts use the extracted inputs, answers, and prior outputs under `build/frontier`, and the independent training corpus under `../sol_corpus/full`. The full score scripts require the pinned PoseBusters 0.4.4/RDKit 2024.09.1 evaluator. Python ranking experiments require LightGBM 4.6.0 in the development environment. The shape generator uses RDKit 2024.09.1. The candidate generation and model training environment uses the repository's standard RDKit version.

@@ -52,7 +52,7 @@ def document(title, sections):
 def accuracy(board: Leaderboard, backend):
     sections = [
         "[Benchmark index](README.md) · [Frozen cohorts](COHORTS.md) · [Timing](TIMING.md) · "
-        + ("[GPU leaderboard](GPU.md)" if backend == "CPU" else "[CPU leaderboard](CPU.md)") + " · [Research results](RESEARCH.md)",
+        + ("[GPU leaderboard](GPU.md) · [Expanded CPU leaderboard](EXPANDED_CPU.md)" if backend == "CPU" else "[CPU leaderboard](CPU.md)") + " · [Research results](RESEARCH.md)",
         "Tables are ordered by physically valid first poses on each frozen roster. The joint endpoint for the "
         "known-pocket cohorts requires symmetry-aware heavy-atom RMSD ≤2 Å and all 20 PoseBusters 0.4.4 "
         "checks on that pose. All roster cases remain in the denominator, including preparation errors, docking errors, evaluation "
@@ -304,6 +304,114 @@ def research(board):
     return document("CPU research results", sections)
 
 
+def completed_rate(summary, geometric=False):
+    if not summary.complete:
+        return f"Pending ({summary.missing:,} missing)"
+    return hit_fraction(summary.near if geometric else summary.valid, summary.cases)
+
+
+def expansion_order(board, spec, cohorts):
+    backend = spec["backend"]
+    original = [family["original"] for family in spec["families"] if family["original"] in cohorts]
+
+    def rank(engine):
+        summary = board.combined_summary(cohorts, backend, engine)
+        old = sum(board.summary(c, backend, engine).valid for c in original)
+        return (not summary.complete, -summary.valid if summary.complete else -old, spec["engines"].index(engine))
+    return sorted(spec["engines"], key=rank)
+
+
+def expanded_cpu(board):
+    spec = board.registry["expanded_cpu"]
+    backend = spec["backend"]
+    families = spec["families"]
+    original = [family["original"] for family in families]
+    added = [cohort for family in families for cohort in family["added"]]
+    all_cohorts = original + added
+    n_original = spec["expected_original_cases"]
+    n_added = spec["expected_added_cases"]
+    reference = spec["reference"]
+    sections = [
+        "[Benchmark index](README.md) · [Published CPU leaderboard](CPU.md) · [GPU leaderboard](GPU.md) · "
+        "[Frozen cohorts](COHORTS.md) · [Hardware and study timing](TIMING.md) · [Research results](RESEARCH.md)",
+        "Expanded results combine the published frozen known-pocket CPU cohorts with independently registered additions. "
+        "The joint endpoint is RMSD ≤2 Å with all 20 PoseBusters 0.4.4 checks on the first pose. "
+        "Recorded preparation, engine and evaluator failures count as misses. An engine receives an expanded accuracy "
+        "only after every case in the corresponding frozen roster has a recorded outcome. Pending cells show the missing "
+        "record count. The six included engine identities are the verified Trim 0.14 release, GNINA 1.3.3 default and fast, "
+        "AutoDock Vina 1.2.7, QuickVina 2.1 and smina 2020.12.10. Timing retains each hardware and study in the [timing tables](TIMING.md).",
+        "## Frozen expanded population",
+        table(["Benchmark family", "Original", "Added", "Combined"], [
+            [family["title"], len(board.cohorts[family["original"]].cases),
+             sum(len(board.cohorts[c].cases) for c in family["added"]),
+             sum(len(board.cohorts[c].cases) for c in [family["original"], *family["added"]])]
+            for family in families] + [["Total", n_original, n_added, n_original + n_added]]),
+        "PoseX includes 625 human cross-docks and 301 nonhuman cross-docks, for 926 all-species cases. "
+        "Original and additional groups retain their registered identifiers. Shared PoseX group, Wierbowski pocket "
+        "and Tide accession keys are merged within their respective families for group-macro accuracy and paired intervals.",
+        "## Expanded CPU aggregate",
+        "The equal-family macro is the mean of the five benchmark-family joint accuracies. The pooled case-weighted "
+        "accuracy uses 2,772 cases. PoseBusters lacks a complete protein-group assignment, so an all-family group-bootstrap "
+        "interval is unavailable.",
+    ]
+    overall = []
+    for engine in expansion_order(board, spec, all_cohorts):
+        old = board.combined_summary(original, backend, engine)
+        new = board.combined_summary(added, backend, engine)
+        combined = board.combined_summary(all_cohorts, backend, engine)
+        family_rows = [board.combined_summary([f["original"], *f["added"]], backend, engine) for f in families]
+        macro = sum(row.valid / row.cases for row in family_rows) / len(family_rows) if combined.complete else None
+        overall.append([engine, completed_rate(old), completed_rate(new), completed_rate(combined),
+                        completed_rate(combined, geometric=True), percent(macro), combined.preparation,
+                        combined.docking, combined.evaluation, combined.missing])
+    sections.append(table(["Engine", f"Original ({n_original:,})", f"Added ({n_added:,})",
+                           f"Combined ({n_original + n_added:,})", "Geometric combined", "Equal-family macro",
+                           "Preparation failures", "Docking failures", "Evaluation failures", "Missing"], overall))
+    complete = sum(board.combined_summary(all_cohorts, backend, engine).complete for engine in spec["engines"])
+    sections.append(f"Complete expanded records for {complete} of {len(spec['engines'])} engines. "
+                    "Recorded failure counts include the available receipts. Pending engines are ordered by original accuracy.")
+    for family in families:
+        old_id = family["original"]
+        ids = [old_id, *family["added"]]
+        sections.append(f"## {family['title']}")
+        group_count = len({case.group for c in ids for case in board.cohorts[c].cases.values()}) if all(board.cohorts[c].grouped for c in ids) else None
+        if group_count is not None:
+            sections.append(f"Group macro and paired 95% cluster-bootstrap intervals use {group_count} shared group identifiers "
+                            "(10,000 replicates, seed 17).")
+        else:
+            sections.append("A complete group assignment is unavailable for this family.")
+        parts = [("Original", [old_id])]
+        labels = family.get("added_labels", ["Added"] * len(family["added"]))
+        parts.extend((label, [cohort]) for label, cohort in zip(labels, family["added"], strict=True))
+        parts.extend((subtotal["title"], subtotal["cohorts"]) for subtotal in family.get("subtotals", []))
+        if family["added"]:
+            parts.append(("Combined", ids))
+        headers = ["Engine"] + [f"{title} ({sum(len(board.cohorts[c].cases) for c in cohorts):,})" for title, cohorts in parts]
+        headers += ["Geometric", "Group macro", f"Δ vs {reference}, pp [95% CI]", "Missing"]
+        rows = []
+        for engine in expansion_order(board, spec, ids):
+            combined = board.combined_summary(ids, backend, engine, common_groups=True)
+            rates = [completed_rate(board.combined_summary(cohorts, backend, engine)) for _, cohorts in parts]
+            interval = board.combined_paired_interval(ids, backend, engine, reference) if engine != reference else None
+            rows.append([engine, *rates, completed_rate(combined, geometric=True), percent(combined.macro),
+                         interval_text(interval), combined.missing])
+        sections.append(table(headers, rows))
+        for subtotal in family.get("subtotals", []):
+            subtotal_ids = subtotal["cohorts"]
+            rows = []
+            for engine in expansion_order(board, spec, subtotal_ids):
+                summary = board.combined_summary(subtotal_ids, backend, engine, common_groups=True)
+                interval = board.combined_paired_interval(subtotal_ids, backend, engine, reference) if engine != reference else None
+                rows.append([engine, completed_rate(summary), completed_rate(summary, geometric=True), percent(summary.macro),
+                             interval_text(interval), summary.missing])
+            sections.extend([f"### {subtotal['title']} group comparison", table(
+                ["Engine", "Valid top-1", "Geometric top-1", "Group macro", f"Δ vs {reference}, pp [95% CI]", "Missing"], rows)])
+    return document("Expanded CPU benchmark leaderboard", sections)
+
+
 def generate(board):
-    return {"CPU.md": accuracy(board, "CPU"), "GPU.md": accuracy(board, "GPU"),
-            "COHORTS.md": cohorts(board), "TIMING.md": timing(board), "RESEARCH.md": research(board)}
+    documents = {"CPU.md": accuracy(board, "CPU"), "GPU.md": accuracy(board, "GPU"),
+                 "COHORTS.md": cohorts(board), "TIMING.md": timing(board), "RESEARCH.md": research(board)}
+    if "expanded_cpu" in board.registry:
+        documents["EXPANDED_CPU.md"] = expanded_cpu(board)
+    return documents

@@ -3,6 +3,7 @@
 | Results | Scope |
 | --- | --- |
 | [CPU leaderboard](CPU.md) | Released Trim and CPU comparators, pooled published known-pocket cohorts and separate per-cohort results |
+| [Expanded CPU leaderboard](EXPANDED_CPU.md) | Frozen original plus added cohorts (2,772 cases) with complete-engine combined accuracy |
 | [GPU leaderboard](GPU.md) | Mooring, GNINA and other accelerator-backed comparators |
 | [Frozen cohorts](COHORTS.md) | Case rosters, pocket information, group assignments and outcome sources |
 | [Timing](TIMING.md) | Invocation time by study and hardware, paired version timings, library throughput and GPU batch throughput |
@@ -25,6 +26,8 @@ The released CPU tables use the evidence published with [v0.14.0](https://github
 - [Fresh CPU research receipts](../cpu/frontier/rigging-weft-fresh-results.csv) from `b1de9b3` are shown in the research table.
 
 The per-case sources are registered in [registry.json](registry.json). The compact literature [accuracy](evidence/aligndock-reported-comparators.csv) and published GPU [batch timing](evidence/posex-gpu-batch-timing.csv) CSVs retain their source and measurement definition. Recompute metrics from these receipts using ordinary Python. Reproducing pose prediction, molecular alignment and physical checks also requires the original structures, executable versions and pinned verifier described in the source protocols.
+
+The expanded comparison retains the 2,094 original cases and adds 678 independently registered cases (162 human PoseX, 301 nonhuman PoseX, 178 Wierbowski and 37 Tide). The [expanded CPU leaderboard](EXPANDED_CPU.md) displays original, added and combined accuracy for the six unchanged engine identities. A combined cell remains pending until its entire frozen case roster has recorded outcomes. Group names are shared across the corresponding original and added cohorts.
 
 The original five cohorts are retrospective development benchmarks. Some panels informed model or workflow choices. The additional rosters are tracked separately so that eligibility and evaluation can be audited without changing published denominators. The aggregate describes recovery on these existing panels.
 
@@ -54,4 +57,4 @@ Rosters have a unique `target` case ID, the grouping column above and `status`. 
 
 CPU outcomes follow the original [CPU outcomes schema](../cpu/outcomes.csv), using `case` equal to the roster's `target` and `panel` equal to `Wierbowski-extension`, `PoseX-extension-human`, `PoseX-extension-nonhuman` or `Tide-extension`. The `cpu` field records the actual processor, `seconds` records elapsed invocation time, and `evaluation_error` identifies the failure stage (`preparation_failure`, `engine_failure` or `evaluation_failure`). A preparation failure has no invocation time. The extension registry maps `trim` to the verified `v0.14.0` release and the established comparator codes to their published names. Register an explicit different engine identifier for a subsequent version or research configuration. An optional `group` column in CPU outcomes must match the frozen roster when present.
 
-For a GPU extension, place `gpu-outcomes.csv` alongside the corresponding CPU outcome file, with the original [independent-pocket outcome columns](../independent/outcomes.csv) plus `panel`. Use the same frozen case IDs and group assignments. Optional `hardware` and `seconds` fields record measured invocation time. Batch throughput uses a separately registered source. The extension outcomes populate their own tables and remain outside the published pooled comparison. The registry's protocol and metric fields must match for any future pooled leaderboard.
+For a GPU extension, place `gpu-outcomes.csv` alongside the corresponding CPU outcome file, with the original [independent-pocket outcome columns](../independent/outcomes.csv) plus `panel`. Use the same frozen case IDs and group assignments. Optional `hardware` and `seconds` fields record measured invocation time. Batch throughput uses a separately registered source. The extension outcomes populate their own tables and the expanded CPU rollup. The published pooled comparison retains its original denominator. The registry's protocol and metric fields must match for any future pooled leaderboard.

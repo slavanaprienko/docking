@@ -134,7 +134,6 @@
     {
       "id": "wierbowski-extension",
       "title": "Wierbowski extension",
-      "optional": true,
       "description": "Additional frozen cross-docking pairs beyond the original 178-case subset.",
       "protocol": "known-pocket-pb044",
       "metric": "joint-top1",
@@ -149,12 +148,14 @@
       "reference_cpu": "Trim 0.14",
       "disjoint_from": [
         "wierbowski"
-      ]
+      ],
+      "expected_cases": 178,
+      "expected_groups": 84,
+      "optional": true
     },
     {
       "id": "posex-extension-human",
       "title": "PoseX human extension",
-      "optional": true,
       "description": "Additional frozen human cross-docking cases, separate from the original 463.",
       "protocol": "known-pocket-pb044",
       "metric": "joint-top1",
@@ -167,19 +168,20 @@
         },
         "case_column": "target",
         "group_column": "group",
-        "site": "independent",
-        "allow_empty": true
+        "site": "independent"
       },
       "reference_cpu": "Trim 0.14",
       "reference_gpu": "Mooring + Lodestar",
       "disjoint_from": [
         "posex"
-      ]
+      ],
+      "expected_cases": 162,
+      "expected_groups": 7,
+      "optional": true
     },
     {
       "id": "posex-extension-nonhuman",
       "title": "PoseX nonhuman extension",
-      "optional": true,
       "description": "Additional frozen nonhuman cross-docking cases with verified taxonomy.",
       "protocol": "known-pocket-pb044",
       "metric": "joint-top1",
@@ -192,20 +194,21 @@
         },
         "case_column": "target",
         "group_column": "group",
-        "site": "independent",
-        "allow_empty": true
+        "site": "independent"
       },
       "reference_cpu": "Trim 0.14",
       "reference_gpu": "Mooring + Lodestar",
       "disjoint_from": [
         "posex",
         "posex-extension-human"
-      ]
+      ],
+      "expected_cases": 301,
+      "expected_groups": 39,
+      "optional": true
     },
     {
       "id": "tide-extension",
       "title": "Tide extension",
-      "optional": true,
       "description": "Additional temporally eligible cross-docking pairs, separate from Tide 2026.",
       "protocol": "known-pocket-pb044",
       "metric": "joint-top1",
@@ -220,7 +223,10 @@
       "reference_cpu": "Trim 0.14",
       "disjoint_from": [
         "tide"
-      ]
+      ],
+      "expected_cases": 37,
+      "expected_groups": 18,
+      "optional": true
     }
   ],
   "sources": [
@@ -595,5 +601,69 @@
       },
       "reference": "Trim 0.14"
     }
-  ]
+  ],
+  "expanded_cpu": {
+    "title": "Expanded known-pocket CPU cohorts",
+    "backend": "CPU",
+    "protocol": "known-pocket-pb044",
+    "metric": "joint-top1",
+    "reference": "Trim 0.14",
+    "engines": [
+      "Trim 0.14",
+      "GNINA default",
+      "GNINA fast",
+      "AutoDock Vina",
+      "QuickVina 2",
+      "smina"
+    ],
+    "expected_original_cases": 2094,
+    "expected_added_cases": 678,
+    "families": [
+      {
+        "title": "Astex Non-native",
+        "original": "astex",
+        "added": []
+      },
+      {
+        "title": "PoseX-CD all species",
+        "original": "posex",
+        "added": [
+          "posex-extension-human",
+          "posex-extension-nonhuman"
+        ],
+        "added_labels": [
+          "Added human",
+          "Added nonhuman"
+        ],
+        "subtotals": [
+          {
+            "title": "All human",
+            "cohorts": [
+              "posex",
+              "posex-extension-human"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "PoseBusters v2",
+        "original": "posebusters",
+        "added": []
+      },
+      {
+        "title": "Wierbowski",
+        "original": "wierbowski",
+        "added": [
+          "wierbowski-extension"
+        ]
+      },
+      {
+        "title": "Tide",
+        "original": "tide",
+        "added": [
+          "tide-extension"
+        ]
+      }
+    ]
+  }
 }

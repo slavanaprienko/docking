@@ -2,7 +2,7 @@
 
 # CPU benchmark leaderboard
 
-[Benchmark index](README.md) · [Frozen cohorts](COHORTS.md) · [Timing](TIMING.md) · [GPU leaderboard](GPU.md) · [Research results](RESEARCH.md)
+[Benchmark index](README.md) · [Frozen cohorts](COHORTS.md) · [Timing](TIMING.md) · [GPU leaderboard](GPU.md) · [Expanded CPU leaderboard](EXPANDED_CPU.md) · [Research results](RESEARCH.md)
 
 Tables are ordered by physically valid first poses on each frozen roster. The joint endpoint for the known-pocket cohorts requires symmetry-aware heavy-atom RMSD ≤2 Å and all 20 PoseBusters 0.4.4 checks on that pose. All roster cases remain in the denominator, including preparation errors, docking errors, evaluation errors and missing records. Geometric success and joint success are reported separately. Missing records indicate incomplete evidence. Ongoing results are provisional.
 

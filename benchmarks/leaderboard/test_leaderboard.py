@@ -6,8 +6,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from .model import FLAGS, Leaderboard, ROOT, cluster_interval, research_summaries
-from .report import generate
+from .model import FLAGS, Case, Cohort, Leaderboard, Outcome, ROOT, cluster_interval, research_summaries
+from .report import completed_rate, generate
 
 
 class PublishedEvidenceTest(unittest.TestCase):
@@ -60,6 +60,77 @@ class PublishedEvidenceTest(unittest.TestCase):
     def test_generated_documents(self):
         for name, content in generate(self.board).items():
             self.assertEqual((ROOT / "benchmarks/leaderboard" / name).read_text(), content, name)
+
+
+class ExpandedEvidenceTest(unittest.TestCase):
+    def test_frozen_expanded_denominators(self):
+        board = Leaderboard()
+        spec = board.registry["expanded_cpu"]
+        self.assertEqual(spec["expected_original_cases"], 2094)
+        self.assertEqual(spec["expected_added_cases"], 678)
+        expected = (162, 301, 178, 37)
+        ids = ("posex-extension-human", "posex-extension-nonhuman", "wierbowski-extension", "tide-extension")
+        self.assertEqual(tuple(len(board.cohorts[c].cases) for c in ids), expected)
+        self.assertNotIn("Trim 0.13", spec["engines"])
+        self.assertEqual(len(spec["engines"]), 6)
+
+    def test_no_partial_pooling_or_cross_version_merger(self):
+        board = Leaderboard()
+        ids = ["posex", "posex-extension-human", "posex-extension-nonhuman"]
+        good = Outcome(True, True, None, None, None, None, "synthetic")
+        fail = Outcome(False, False, "preparation", None, None, None, "synthetic")
+        for cohort in ids[1:]:
+            board.outcomes[(cohort, "CPU", "Trim 0.14")] = {}
+            # Different engine version cannot satisfy a missing original-version outcome.
+            board.outcomes[(cohort, "CPU", "Trim 0.15")] = dict.fromkeys(board.cohorts[cohort].cases, good)
+        human = board.cohorts[ids[1]].cases
+        case = next(iter(human))
+        board.outcomes[(ids[1], "CPU", "Trim 0.14")][case] = good
+        partial = board.combined_summary(ids, "CPU", "Trim 0.14", common_groups=True)
+        self.assertEqual(partial.cases, 926)
+        self.assertEqual(partial.missing, 462)
+        self.assertEqual(completed_rate(partial), "Pending (462 missing)")
+        self.assertIsNone(partial.macro)
+        self.assertIsNone(board.combined_paired_interval(ids, "CPU", "Trim 0.14", "GNINA default"))
+        for cohort in ids[1:]:
+            board.outcomes[(cohort, "CPU", "Trim 0.14")] = dict.fromkeys(board.cohorts[cohort].cases, good)
+        board.outcomes[(ids[1], "CPU", "Trim 0.14")][case] = fail
+        combined = board.combined_summary(ids, "CPU", "Trim 0.14", common_groups=True)
+        self.assertTrue(combined.complete)
+        self.assertEqual((combined.valid, combined.preparation, combined.missing), (224 + 462, 1, 0))
+        self.assertEqual(completed_rate(combined), "686/926 (74.1%)")
+        self.assertIsNotNone(combined.macro)
+        bad_spec = dict(board.registry["expanded_cpu"], engines=["Trim 0.15"])
+        with self.assertRaisesRegex(ValueError, "unchanged published identity"):
+            board.validate_expansion(bad_spec)
+
+    def test_duplicate_case_across_original_and_added_rejected(self):
+        board = Leaderboard()
+        original = board.cohorts["wierbowski"].cases
+        added = board.cohorts["wierbowski-extension"].cases
+        added.pop(next(iter(added)))
+        duplicate = next(iter(original))
+        added[duplicate] = original[duplicate]
+        with self.assertRaisesRegex(ValueError, "Duplicate case"):
+            board.validate_expansion(board.registry["expanded_cpu"])
+
+    def test_shared_group_macro_and_paired_interval(self):
+        board = Leaderboard.__new__(Leaderboard)
+        old = {key: Case(key, group, "independent") for key, group in [("a", "shared"), ("b", "other")]}
+        added = {key: Case(key, "shared", "independent") for key in ("c", "d", "e")}
+        board.cohorts = {name: Cohort({"protocol": "p", "metric": "m"}, cases, True)
+                         for name, cases in [("old", old), ("added", added)]}
+        good = Outcome(True, True, None, None, None, None, "synthetic")
+        miss = Outcome(False, False, None, None, None, None, "synthetic")
+        board.outcomes = {("old", "CPU", "A"): {"a": good, "b": miss},
+                          ("added", "CPU", "A"): dict.fromkeys(added, good),
+                          ("old", "CPU", "B"): dict.fromkeys(old, miss),
+                          ("added", "CPU", "B"): dict.fromkeys(added, miss)}
+        combined = board.combined_summary(["old", "added"], "CPU", "A", common_groups=True)
+        self.assertEqual(combined.macro, .5)
+        self.assertEqual((combined.valid, combined.cases), (4, 5))
+        estimate, lower, upper = board.combined_paired_interval(["old", "added"], "CPU", "A", "B", replicates=1000)
+        self.assertEqual((estimate, lower, upper), (80.0, 0.0, 100.0))
 
 
 class FrozenRosterTest(unittest.TestCase):

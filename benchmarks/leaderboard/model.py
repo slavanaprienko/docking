@@ -217,6 +217,8 @@ class Leaderboard:
             self.load_source(source)
         for pool in self.registry.get("pools", []):
             self.validate_pool(pool)
+        if "expanded_cpu" in self.registry:
+            self.validate_expansion(self.registry["expanded_cpu"])
 
     def load_source(self, source):
         path = source["path"]
@@ -267,7 +269,7 @@ class Leaderboard:
 
     def summary(self, cohort_id, backend, engine, site=None):
         cohort = self.cohorts[cohort_id]
-        outcomes = self.outcomes[(cohort_id, backend, engine)]
+        outcomes = self.outcomes.get((cohort_id, backend, engine), {})
         cases = [case for case in cohort.cases.values() if site is None or case.site == site]
         observed = [outcomes[case.id] for case in cases if case.id in outcomes]
         hits = sum(outcome.valid for outcome in observed)
@@ -308,6 +310,85 @@ class Leaderboard:
                                    sum(r.valid for r in rows), sum(r.preparation for r in rows), sum(r.docking for r in rows),
                                    sum(r.evaluation for r in rows), 0, None))
         return sorted(results, key=lambda row: (-row.valid, row.engine.casefold()))
+
+    def validate_expansion(self, spec):
+        """Protect the original and newly frozen denominators and engine identities."""
+        original = [family["original"] for family in spec["families"]]
+        added = [c for family in spec["families"] for c in family["added"]]
+        self.validate_pool(dict(spec, cohorts=original + added))
+        self.validate_combination(original + added)
+        if len(spec["engines"]) != len(set(spec["engines"])) or not spec["engines"]:
+            raise ValueError("Expansion requires distinct, explicitly registered engine identities")
+        for name, cohorts in (("original", original), ("added", added)):
+            total = sum(len(self.cohorts[c].cases) for c in cohorts)
+            if total != spec[f"expected_{name}_cases"]:
+                raise ValueError(f"Frozen expansion {name} denominator changed: {total}")
+        for family in spec["families"]:
+            ids = [family["original"], *family["added"]]
+            seen = set()
+            for cohort_id in ids:
+                cases = self.cohorts[cohort_id].cases.keys()
+                if seen & cases:
+                    raise ValueError(f"Duplicate case across expansion family {family['title']}")
+                seen.update(cases)
+            for subtotal in family.get("subtotals", []):
+                if not subtotal["cohorts"] or len(set(subtotal["cohorts"])) != len(subtotal["cohorts"]) or not set(subtotal["cohorts"]) <= set(ids):
+                    raise ValueError(f"Invalid expansion subtotal {subtotal['title']}")
+        for engine in spec["engines"]:
+            if any((c, spec["backend"], engine) not in self.outcomes for c in original):
+                raise ValueError(f"Expansion engine has no unchanged published identity: {engine}")
+
+    def validate_combination(self, ids):
+        if not ids or len(set(ids)) != len(ids):
+            raise ValueError("Combined summary requires distinct cohorts")
+        first = self.cohorts[ids[0]].spec
+        seen = set()
+        for cohort_id in ids:
+            cohort = self.cohorts[cohort_id]
+            if any(cohort.spec[key] != first[key] for key in ("protocol", "metric")):
+                raise ValueError(f"Incompatible cohort in combined summary: {cohort_id}")
+            overlap = seen & cohort.cases.keys()
+            if overlap:
+                raise ValueError(f"Duplicate case across combined cohorts: {sorted(overlap)[:5]}")
+            seen.update(cohort.cases)
+
+    def combined_summary(self, cohort_ids, backend, engine, *, common_groups=False):
+        """Summarize the frozen cases, combining group names only when explicitly shared.
+
+        A missing outcome contributes to the denominator. Callers must inspect
+        complete before publishing combined rates or comparing methods.
+        """
+        ids = list(cohort_ids)
+        self.validate_combination(ids)
+        rows = [self.summary(c, backend, engine) for c in ids]
+        macro = None
+        if common_groups and all(row.complete for row in rows) and all(self.cohorts[c].grouped for c in ids):
+            counts, hits = Counter(), Counter()
+            for cohort_id in ids:
+                outcomes = self.outcomes[(cohort_id, backend, engine)]
+                for case in self.cohorts[cohort_id].cases.values():
+                    counts[case.group] += 1
+                    hits[case.group] += int(outcomes[case.id].valid)
+            macro = sum(hits[group] / counts[group] for group in counts) / len(counts)
+        return Summary(engine, backend, sum(r.cases for r in rows), sum(r.near for r in rows),
+                       sum(r.valid for r in rows), sum(r.preparation for r in rows), sum(r.docking for r in rows),
+                       sum(r.evaluation for r in rows), sum(r.missing for r in rows), macro)
+
+    def combined_paired_interval(self, cohort_ids, backend, engine, reference, replicates=10000):
+        """Bootstrap shared group keys across original and added cases in one family."""
+        ids = list(cohort_ids)
+        self.validate_combination(ids)
+        counts, delta = Counter(), Counter()
+        for cohort_id in ids:
+            cohort = self.cohorts[cohort_id]
+            left = self.outcomes.get((cohort_id, backend, engine), {})
+            right = self.outcomes.get((cohort_id, backend, reference), {})
+            if not cohort.grouped or len(left) != len(cohort.cases) or len(right) != len(cohort.cases):
+                return None
+            for case in cohort.cases.values():
+                counts[case.group] += 1
+                delta[case.group] += int(left[case.id].valid) - int(right[case.id].valid)
+        return cluster_interval(counts, delta, replicates=replicates)
 
     def paired_interval(self, cohort_id, backend, engine, reference, replicates=10000):
         """Paired cluster bootstrap of the percentage-point difference in micro accuracy."""

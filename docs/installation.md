@@ -98,18 +98,18 @@ The source release is a Git snapshot. Public release assets omit workstation art
 
 ## Use the prebuilt Apple Silicon binaries
 
-The [macOS arm64 download](https://github.com/slavanaprienko/docking/releases/download/v0.11.0/docking-native-0.11.0-Darwin-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
+The [macOS arm64 download](https://github.com/slavanaprienko/docking/releases/download/v0.12.0/docking-native-0.12.0-Darwin-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
 
-For Trim, download both archives and `SHA256SUMS` from the [0.11.0 release](https://github.com/slavanaprienko/docking/releases/tag/v0.11.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
+For Trim, download both archives and `SHA256SUMS` from the [0.12.0 release](https://github.com/slavanaprienko/docking/releases/tag/v0.12.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-tar -xzf docking-0.11.0-source.tar.gz
-tar -xzf docking-native-0.11.0-Darwin-arm64.tar.gz
-cd docking-0.11.0-source
+tar -xzf docking-0.12.0-source.tar.gz
+tar -xzf docking-native-0.12.0-Darwin-arm64.tar.gz
+cd docking-0.12.0-source
 mkdir -p build
-cp ../docking-native-0.11.0-Darwin-arm64/bin/fixed-dock* build/
-cp ../docking-native-0.11.0-Darwin-arm64/lib/libfixed-dock-*.dylib build/
+cp ../docking-native-0.12.0-Darwin-arm64/bin/fixed-dock* build/
+cp ../docking-native-0.12.0-Darwin-arm64/lib/libfixed-dock-*.dylib build/
 build/fixed-dock --version
 ```
 

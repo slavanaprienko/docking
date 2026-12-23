@@ -2,6 +2,8 @@
 
 How often does a docking engine recover the position of a new molecule when a structure shows where a different molecule binds? This study uses 463 human cross-docks from [PoseX](https://huggingface.co/datasets/CataAI/PoseX), covering 128 receptor structures and 38 PoseX groups.
 
+The [Rosette CPU comparison](trim/README.md) uses the same case list and evaluator. It has separate case records and timings. The Trim control below is the original Linux run.
+
 ## Who gets to see what?
 
 1. Select one site per receptor. Align the source receptor mmCIF to the supplied benchmark protein by matching alpha carbons. If the assembly fit fails, try matching individual chains. Accept a fit within 0.25 Å. Two structures needed chain fits.

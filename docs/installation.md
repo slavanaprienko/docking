@@ -9,7 +9,7 @@ git clone https://github.com/slavanaprienko/docking.git
 cd docking
 ```
 
-Apple Silicon users can [install the matching native binaries](#use-the-prebuilt-apple-silicon-binaries) instead of compiling them.
+Build the native artifacts from the same version as the Python source. Apple Silicon users can also use the [prebuilt binaries](#use-the-prebuilt-apple-silicon-binaries).
 
 ## Build the native engine
 
@@ -30,7 +30,7 @@ The first switch builds the `docking-rigid` library and `docking-pose-archive`. 
 
 ## Install the Python tools
 
-Run from the source directory with Python 3.12. The same environment serves the input-conversion frontend, workflows, and benchmark scripts.
+Run from the source directory with Python 3.12. The same environment serves the input-conversion frontend, workflows, and benchmark scripts. The requirements include LightGBM for Trim's Quay model. Its weights are bundled with the source tree under `benchmarks/weights/refinement/`.
 
 ```sh
 python3.12 -m venv build/.venv
@@ -40,6 +40,8 @@ build/.venv/bin/python -m pip install -r benchmarks/requirements.txt
 ```
 
 To invoke `docking` from another directory, add the checkout’s `bin` directory to your `PATH` with `export PATH="$PWD/bin:$PATH"` while at the checkout root.
+
+Trim selects site-guided search, Quay and Fender when supplied a positioned molecule with `--site` or `--cocrystal-instance ID`. See the [Trim workflow](workflows.md#trim-cpu-docking).
 
 The native frontend looks for `build/docking` and then for `docking` on `PATH`. Use `--native /path/to/docking` with `python -m docking.native` to override it. The CPU refinement library and archive exporter can be selected with `--refinement-library` and `--archive-binary`. P2Rank is external and required only for predicting an unknown pocket. Vina, Meeko, PoseBusters, and neural checkpoints are optional dependencies of specific comparison or diagnostic tools.
 
@@ -98,18 +100,20 @@ The source release is a Git snapshot. Public release assets omit workstation art
 
 ## Use the prebuilt Apple Silicon binaries
 
-The [macOS arm64 download](https://github.com/slavanaprienko/docking/releases/download/v0.13.0/docking-native-0.13.0-Darwin-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
+Use the Docking 0.14.0 source and native archives together.
 
-For Trim, download both archives and `SHA256SUMS` from the [0.13.0 release](https://github.com/slavanaprienko/docking/releases/tag/v0.13.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
+The [macOS arm64 download](https://github.com/slavanaprienko/docking/releases/download/v0.14.0/docking-native-0.14.0-Darwin-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
+
+For Trim, download both archives and `SHA256SUMS` from the [0.14.0 release](https://github.com/slavanaprienko/docking/releases/tag/v0.14.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-tar -xzf docking-0.13.0-source.tar.gz
-tar -xzf docking-native-0.13.0-Darwin-arm64.tar.gz
-cd docking-0.13.0-source
+tar -xzf docking-0.14.0-source.tar.gz
+tar -xzf docking-native-0.14.0-Darwin-arm64.tar.gz
+cd docking-0.14.0-source
 mkdir -p build
-cp ../docking-native-0.13.0-Darwin-arm64/bin/docking* build/
-cp ../docking-native-0.13.0-Darwin-arm64/lib/libdocking-*.dylib build/
+cp ../docking-native-0.14.0-Darwin-arm64/bin/docking* build/
+cp ../docking-native-0.14.0-Darwin-arm64/lib/libdocking-*.dylib build/
 build/docking --version
 ```
 

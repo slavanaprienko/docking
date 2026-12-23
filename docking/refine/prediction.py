@@ -59,7 +59,8 @@ def validate(pool):
         xyz, energy, mass, pref, names, base, ranked = [np.asarray(pool[k]) for k in keys]
     except KeyError as exc:
         raise ValueError(f"Missing ranked archive field {exc.args[0]}") from exc
-    if (xyz.ndim != 3 or not 1 <= len(xyz) <= 1152 or xyz.shape[2] != 3 or
+    maximum = 1728 if bool(pool.get("site_extra", False)) else 1152
+    if (xyz.ndim != 3 or not 1 <= len(xyz) <= maximum or xyz.shape[2] != 3 or
             not 1 <= xyz.shape[1] <= 2048 or names.shape != (xyz.shape[1],) or
             names.dtype.kind != "U" or len(set(names)) != len(names) or
             any(not n or n.strip() != n or not n.isprintable() for n in names) or

@@ -78,7 +78,7 @@ Run the same library with the same receptor, chain, center, box and seed, omitti
 
 ```sh
 ./bin/docking cpu \
-  --receptor benchmarks/structures/3HS4.cif --chain A --cocrystal-instance D \
+  --receptor benchmarks/structures/3HS4.cif --chain A --cocrystal-instance D --box-only \
   --smiles 'CCC(=O)Nc1nnc(S(N)(=O)=O)s1' --threads 2 --out-dir build/ca-control
 ```
 

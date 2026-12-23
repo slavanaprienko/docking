@@ -21,16 +21,20 @@ namespace {
 constexpr std::string_view usage =
     "usage: docking-pose-archive --receptor FILE --ligand FILE --center X Y Z --size X Y Z "
     "[--chain ID] [--search-budget full|half|quarter] [--seed N] [--threads N] [--pose-ranker FDPOSE1 | --training] "
+    "[--site-field FILE [--site-strength S] [--site-extra]] "
     "[--historical-guide FDHMAP1 --historical-output FDHIST1 [--historical-arms both|free|release]]\n"
     "       docking-pose-archive --worker --receptor FILE --center X Y Z --size X Y Z "
-    "[--chain ID] [--search-budget full|half|quarter] [--threads N] --pose-ranker FDPOSE1";
+    "[--chain ID] [--search-budget full|half|quarter] [--threads N] --pose-ranker FDPOSE1 "
+    "[--site-field FILE [--site-strength S] [--site-extra]]";
 constexpr unsigned mode_limit = 24;
 constexpr std::uint32_t ranked_flag = 1, training_flag = 2;
 static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559);
 
 struct Options {
     std::filesystem::path receptor, ligand, ranker;
-    std::filesystem::path historical_guide, historical_output;
+    std::filesystem::path historical_guide, historical_output, site_field;
+    float site_strength = 1.6f;
+    bool site_extra = false;
     std::string chain;
     std::optional<dock::Vec> center, size;
     std::uint64_t seed = 1;
@@ -71,6 +75,9 @@ Options parse(int argc, char** argv) {
             else if (budget != "full") throw std::runtime_error("Unknown search budget");
         }
         else if (name == "--chain") options.chain = value();
+        else if (name == "--site-field") options.site_field = value();
+        else if (name == "--site-strength") options.site_strength = coordinate(value());
+        else if (name == "--site-extra") options.site_extra = true;
         else if (name == "--historical-guide") options.historical_guide = value();
         else if (name == "--historical-output") options.historical_output = value();
         else if (name == "--historical-arms") {
@@ -103,6 +110,12 @@ Options parse(int argc, char** argv) {
                            options.training || seen.contains("--historical-guide") ||
                            seen.contains("--historical-output") || seen.contains("--historical-arms")))
         throw std::runtime_error("worker requires a ranker and accepts ligand and seed only through stdin");
+    if (!options.site_field.empty() && (options.training || !options.historical_guide.empty() || options.ranker.empty()))
+        throw std::runtime_error("site field requires a ranked archive without historical scaffolds");
+    if (options.site_field.empty() && (seen.contains("--site-strength") || options.site_extra))
+        throw std::runtime_error("site search options require site field");
+    if (!options.site_field.empty() && (!(options.site_strength > 0) || options.site_strength > 8))
+        throw std::runtime_error("invalid site field strength");
     if (options.training && !options.ranker.empty())
         throw std::runtime_error("--training and --pose-ranker are mutually exclusive");
     if (seen.contains("--historical-guide") || seen.contains("--historical-output") || seen.contains("--historical-arms")) {
@@ -361,8 +374,49 @@ std::string build_archive(const Options& options, std::span<const dock::Atom> re
     search.seed = options.seed;
     search.threads = options.threads;
     std::vector<dock::Result> pool;
+    const bool guided = !options.site_field.empty();
+    std::vector<dock::SiteMarker> marker;
+    if (guided) {
+        std::ifstream input(options.site_field);
+        dock::SiteMarker m;
+        while (input >> m.position.x >> m.position.y >> m.position.z >> m.element)
+            marker.push_back(m);
+        if (!input.eof() || marker.empty()) throw std::runtime_error("invalid site field file");
+        if (!options.site_extra) {
+            search.starts /= 2;
+            search.box_restart /= 2;
+            search.basin_restart /= 2;
+            search.conformers /= 2;
+        }
+    }
     const auto baseline = dock::search(grid, box, ligand, search, &pool);
-    if (pool.size() > search.starts + search.box_restart + search.basin_restart || baseline.size() > mode_limit)
+    if (guided) {
+        auto biased = grid;
+        biased.add_site_prior(marker, options.site_strength, options.threads);
+        std::vector<dock::Result> extra;
+        auto guided_search = search;
+        if (options.site_extra) {
+            guided_search.starts /= 2;
+            guided_search.box_restart /= 2;
+            guided_search.basin_restart /= 2;
+            guided_search.conformers /= 2;
+        }
+        guided_search.seed += 1;
+        dock::search(biased, box, ligand, guided_search, &extra);
+        // The site field changes sampling only. Restore the ordinary energy
+        // before assembling the ranker's common candidate population.
+        for (auto& pose : extra) {
+            for (const auto atom : ligand.heavy_atoms) {
+                const auto type = ligand.atoms[atom].type;
+                const auto p = pose.coordinates[atom];
+                pose.score += grid.sample(type, p).score - biased.sample(type, p).score;
+            }
+            pool.push_back(std::move(pose));
+        }
+    }
+    const auto starts = search.starts + search.box_restart + search.basin_restart;
+    const auto cap = starts + (guided ? (options.site_extra ? starts / 2u : starts) : 0u);
+    if (pool.size() > cap || baseline.size() > mode_limit)
         throw std::runtime_error("native search exceeded its pose archive budget");
 
     std::unordered_map<std::string, std::uint32_t> unique;

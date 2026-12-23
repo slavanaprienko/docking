@@ -8,7 +8,7 @@ import time
 
 from benchmarks.pose_ranking import archive
 
-# The worker accepts up to 512 prepared atoms and 1152 poses. Leave room
+# The worker accepts up to 512 prepared atoms and 1728 poses. Leave room
 # for the header, atom names and ranking section. Validate the archive again
 # in the same reader used by the one-off CLI before exposing any arrays.
 _MAX_RESPONSE = 32 * 1024**2
@@ -42,7 +42,8 @@ class LibrarySearch:
     protocol. A failed or timed-out stream is never used for another request.
     """
 
-    def __init__(self, binary, receptor, center, size, *, chain, ranker, threads, seed, timeout, budget="full"):
+    def __init__(self, binary, receptor, center, size, *, chain, ranker, threads, seed, timeout, budget="full",
+                 site_field=None, site_strength=1.6, site_extra=False):
         self.args = binary, receptor, center, size
         self.kwargs = dict(chain=chain, ranker=ranker, threads=threads, seed=seed, timeout=timeout)
         self.box = archive._box(center, size)
@@ -54,6 +55,14 @@ class LibrarySearch:
         if budget != "full":
             self.command.extend(("--search-budget", budget))
             self.kwargs["budget"] = budget
+        self.site_extra = site_extra
+        if site_field is not None:
+            self.command.extend(("--site-field", os.fspath(site_field), "--site-strength", str(site_strength)))
+            if site_extra:
+                self.command.append("--site-extra")
+            self.kwargs.update(site_field=site_field, site_strength=site_strength, site_extra=site_extra)
+        elif site_extra:
+            raise ValueError("Additional site search requires a marker")
         self.seed = seed
         self.timeout = timeout
         self.process = None
@@ -105,7 +114,7 @@ class LibrarySearch:
             # A valid one-off request may exceed the worker's size limits.
             return None
         return archive.decode(response, expected_box=self.box, expected_seed=self.seed,
-                              expected_mode=archive._RANKED)
+                              expected_mode=archive._RANKED, site_extra=self.site_extra)
 
     def __call__(self, path):
         encoded = os.fsencode(path)

@@ -1,6 +1,6 @@
 # AlignDockBench
 
-Trim 0.13.0 recovered 266 of 369 query poses within 2 Å, including 242 that also passed all 20 physical checks. Every invocation completed. The mean wall time per ligand was 1.51 seconds (median 1.24 seconds) on an Apple M2.
+Trim 0.14.0 recovered 292 of 369 query poses within 2 Å (79.1%), including 273 that also passed all 20 physical checks (74.0%). Every invocation completed. Mean wall time per ligand was 5.38 seconds (median 5.19 seconds) on an AMD EPYC 7713.
 
 ## Data and inputs
 
@@ -18,13 +18,13 @@ python bin/docking cpu --receptor protein.pdb --site site.sdf \
   --out-dir result
 ```
 
-The `protein.pdb` and `site.sdf` are the template's protein and ligand, and `query.sdf` is the independently embedded query. We replayed all 369 predictions using the distributed Darwin arm64 package for [v0.13.0](https://github.com/slavanaprienko/docking/releases/tag/v0.13.0) and found identical first-pose coordinates to the initial run in every case.
+The `protein.pdb` and `site.sdf` are the template's protein and ligand, and `query.sdf` is the independently embedded query. All 369 predictions use the packaged 0.14 CLI with site-guided search, Quay ranking and the Fender physical correction.
 
 ## Accuracy and timing
 
-Evaluate the first ranked pose in the supplied receptor coordinate frame, using symmetry-aware heavy-atom RMSD without fitting the predicted ligand to the reference. The geometric endpoint is RMSD <2 Å. The joint endpoint applies the 20 checks in PoseBusters 0.4.4 with RDKit 2024.09.1 to the same pose and template receptor, with RMSD ≤2 Å. The two geometric cutoff conventions yield the same 266 hits on the initial RMSD calculation. The physical evaluation also checks the RMSD returned by PoseBusters after loading the pose and reference. Three poses that pass every physical flag fail that RMSD check. Both RMSD measurements are recorded. Missing outputs and failed checks count as misses. No separate relaxation was applied.
+Evaluate the first ranked pose in the supplied receptor coordinate frame, using symmetry-aware heavy-atom RMSD without fitting the predicted ligand to the reference. The geometric endpoint is RMSD <2 Å. The joint endpoint applies the 20 checks in PoseBusters 0.4.4 with RDKit 2024.09.1 to the same pose and template receptor, with RMSD ≤2 Å. Both RMSD measurements are recorded. Missing outputs and failed checks count as misses. The workflow includes Fender's bounded local correction before output. No separate relaxation was applied.
 
-The run timed a fresh Python process from launch through pose output, on an Apple M2 with 16 GB RAM. Each invocation used one search thread and numerical library thread counts of one. Three independent invocations ran concurrently. Time excludes shared input generation and subsequent evaluation.
+The run timed fresh Python processes from launch through pose output on an AMD EPYC 7713. Each invocation used one pinned logical CPU, one search thread and numerical library thread counts of one. Up to 16 independent invocations ran concurrently. Time excludes shared input generation and subsequent evaluation.
 
 Other methods' results come from Table 1 of the [published AlignDockBench comparison](https://arxiv.org/html/2506.06305v2#S4). Their ligand preparation, runtime environments and RMSD implementation differ from this run. Geometric percentages use all 369 pairs, including unsuccessful predictions. The published physical-validity comparison uses a subset of 263 reference-valid ligands (Figure S11). The full-panel joint scores in our README are available for Trim. The numerical comparison is a comparison of reported performance on the same pair list, with different preparation and compute.
 

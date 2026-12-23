@@ -125,6 +125,19 @@ Tessera fits a sparse differentiable residual potential to the native chemical i
 
 Compass conditions a mixture of four interaction fields on ligand chemistry and pocket geometry. Each query's mixture compiles into a single native-grid residual. The best checkpoint selects 3,614 geometric recoveries using a permitted reference marker and 3,609 using box-only context, out of the same 8,084 external validation sets. Actual end-to-end tests use the same prepared inputs and physical checks as the ordinary Trim configuration.
 
+The fresh native search comparison gives the following physically valid first-pose counts. Both arms use the same native refinement budget and the same initial Quay, two-model Ballast ensemble and Fender correction.
+
+| Benchmark | Ordinary search | Tessera field search | Either first pose (oracle) |
+|---|---:|---:|---:|
+| Astex Non-native | 377/1,112 | 342/1,112 | 426/1,112 |
+| PoseX-CD | 238/463 | 227/463 | 252/463 |
+| PoseBusters v2 | 192/308 | 96/308 | 197/308 |
+| Wierbowski | 52/178 | 47/178 | 60/178 |
+| Tide 2026 | 17/33 | 13/33 | 18/33 |
+| **Total** | **876/2,094** | **725/2,094** | **953/2,094** |
+
+The full-strength residual degrades search, especially in the box-only redocking panel. It nevertheless finds 77 successful first poses on cases missed by the ordinary search. Selecting either successful first pose using the experimental answer is an oracle diagnostic. It motivates training a selector on multiple independent sampling hypotheses. [Per-case field results](tessera-results.csv) include the pure field and mixed-score ablations. The ordinary arm is a fresh Linux replay, whereas the 899 recoveries above came from stored search pools. The remaining verification was moved to an isolated Linux CPU worker after reproducing 320 existing pose classifications with the pinned RDKit, PoseBusters and PyMOL versions.
+
 ## Experiment environment
 
 Run from the checkout root. The training scripts use the extracted inputs, answers, and prior outputs under `build/frontier`, and the independent training corpus under `../sol_corpus/full`. The full score scripts require the pinned PoseBusters 0.4.4/RDKit 2024.09.1 evaluator. Python ranking experiments require LightGBM 4.6.0 in the development environment. The shape generator uses RDKit 2024.09.1. The candidate generation and model training environment uses the repository's standard RDKit version.

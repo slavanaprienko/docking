@@ -7,8 +7,10 @@ import json
 import sys
 import time
 
+from rdkit import Chem
 from posebusters.tools.loading import safe_load_mol, safe_supply_mols
 from posebusters.modules.rmsd import check_rmsd
+from cached_verification import cached_scores, pose_key
 
 sys.path.insert(0, str(Path("../reference07").resolve()))
 import align07 as evaluator
@@ -33,6 +35,7 @@ def score(directory):
                 key = folder.name
                 source = Path("../trim-frontier-posex/frozen") / key
                 results = {}
+                cache = cached_scores("posex", key) if directory.name.startswith(("synthesis", "release-replay")) else {}
                 with TemporaryDirectory() as tmp:
                     work = Path(tmp)
                     prefix = f"posex_set/posex_cross_docking_set/{key}/{key}_"
@@ -44,12 +47,18 @@ def score(directory):
                     reference = safe_load_mol(files["ligands"], **buster.config["loading"]["mol_true"])
                     for prediction in sorted(folder.glob("*.sdf")):
                         try:
+                            molecule = Chem.MolFromMolFile(str(prediction))
+                            identity = pose_key(molecule)
+                            if identity in cache:
+                                results[prediction.stem] = cache[identity]
+                                continue
                             files["predicted"].write_bytes(prediction.read_bytes())
                             evaluator.align(app.cmd, files, work)
                             aligned = next(safe_supply_mols(work / "predicted_aligned.sdf", **buster.config["loading"]["mol_pred"]))
                             rmsd = evaluator.finite(check_rmsd(aligned, reference)["results"]["rmsd"])
                             result = (evaluator.checks(buster, files, work) if evaluator.success(rmsd)
                                       else dict(rmsd=rmsd, geometry=False, joint=False))
+                            cache[identity] = result
                         except Exception as error:
                             result = dict(error=repr(error), geometry=False, joint=False)
                         results[prediction.stem] = result

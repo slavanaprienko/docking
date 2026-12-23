@@ -92,6 +92,9 @@ def predict_one(args, binary, native, receptor, chain, center, path, row, out, s
     else:
         result = refine(receptor, path, pool, args.model_dir, native, **options,
                         rerank=args.method != "rigid", move=args.method != "choice")
+    if args.fender:
+        from .fender import refine_result
+        result = refine_result(receptor, graph, result, chain)
     save(out, row, graph, pool, result)
     tagged = supplied_protonation(Record(block.name, block))
     return dict(**result.diagnostics, ligand_protonation="supplied" if tagged else "infer",
@@ -205,6 +208,8 @@ def run(args):
             report["pocket_triplets"] = True
         if args.wide_rank:
             report["wide_rank"] = True
+        if args.fender:
+            report["fender"] = True
         if args.pocket:
             report["pocket_sha256"] = digest(args.pocket / "pocket.json")
         (out / "run.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -254,6 +259,7 @@ def main(argv=None, *, prog=None):
     p.add_argument("--arclight", action="store_true", help="Generate additional independent ligand conformations")
     p.add_argument("--pocket-triplets", action="store_true", help="Generate initial placements from receptor pharmacophore triangles")
     p.add_argument("--wide-rank", action="store_true", help="Evaluate chemical and physical corrections before narrowing the native archive")
+    p.add_argument("--fender", action="store_true", help="Apply bounded steric and intramolecular-strain correction to the ranked poses")
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--threads", type=int, default=1, help="Native search and refinement workers per ligand (1 to 256)")
     p.add_argument("--modes", type=int, default=9)

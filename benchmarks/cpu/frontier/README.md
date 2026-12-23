@@ -26,6 +26,18 @@ Site-guided search builds an element-sensitive spatial attraction field around t
 
 The atom-cloud shape experiment constructs an unbonded reference from the permitted site coordinates and elements, aligns independent query conformers, and refines the resulting rigid placements with chemical-environment matching. Fender tests bounded repulsive rigid adjustments and constrained internal strain optimization inside the docking workflow. Both methods use the prepared receptor and query independently of the experimental answer.
 
+Fender was applied to every first pose from Quay (the broad candidate scorer was used for PoseBusters). It recovered 35 additional physically valid first poses without losing an existing valid recovery. Geometric top-1 counts were unchanged. The 299 modified predictions were rechecked with the pinned verifier. Identical predictions retain their previous verifier results.
+
+| Benchmark | Prior valid top-1 | Rigid correction | Rigid and internal correction |
+|---|---:|---:|---:|
+| Astex Non-native | 365 | 382 | 385/1,112 |
+| PoseX-CD | 221 | 225 | 229/463 |
+| PoseBusters v2 | 184 | 185 | 189/308 |
+| Wierbowski | 44 | 45 | 45/178 |
+| Tide 2026 | 16 | 17 | 17/33 |
+
+[Per-case verification results and correction times](physical-refinement-results.csv). These are integrated, bounded docking refinement experiments, using the original receptor geometry. The timing receipts measure the correction on stored predictions during concurrent CPU workloads.
+
 ## Experiment environment
 
 Run from the checkout root. The training scripts use the extracted inputs, answers, and prior outputs under `build/frontier`, and the independent training corpus under `../sol_corpus/full`. The full score scripts require the pinned PoseBusters 0.4.4/RDKit 2024.09.1 evaluator. Python ranking experiments require LightGBM 4.6.0 in the development environment. The shape generator uses RDKit 2024.09.1. The candidate generation and model training environment uses the repository's standard RDKit version.

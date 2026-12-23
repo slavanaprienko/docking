@@ -9,6 +9,7 @@ from rdkit import Chem
 from posebusters import PoseBusters
 from posebusters.modules.rmsd import check_rmsd
 from posebusters.tools.loading import safe_load_mol,safe_supply_mols
+from cached_verification import cached_scores, pose_key
 
 root=Path('build/frontier');experiment=root/sys.argv[1];control=sys.argv[2];panels=set(sys.argv[3:]);fields=next(csv.reader(open('benchmarks/independent/outcomes.csv')))[6:]
 buster=None
@@ -24,11 +25,11 @@ def run(folder):
         buster=PoseBusters(config='redock',top_n=None,max_workers=0);buster.config['loading']['mol_true']['load_all']=True
     truth=safe_load_mol(reference,**buster.config['loading']['mol_true'])
     original=Chem.SDMolSupplier(str(baseline/'poses.sdf'))[0]if (baseline/'poses.sdf').exists()else None
-    saved={};cache={}
+    saved={};cache=cached_scores(panel,key)if experiment.name.startswith(('synthesis','release-replay'))else {}
     for file in sorted(folder.glob('*.sdf')):
-        mol=Chem.MolFromMolFile(str(file));xyz=mol.GetConformer().GetPositions();key_bytes=(Chem.MolToSmiles(mol),xyz.tobytes())
+        mol=Chem.MolFromMolFile(str(file));key_bytes=pose_key(mol)
         if key_bytes in cache:value=cache[key_bytes]
-        elif original is not None and Chem.MolToSmiles(original)==key_bytes[0] and np.array_equal(original.GetConformer().GetPositions(),xyz):value=dict(old)
+        elif original is not None and pose_key(original)==key_bytes:value=dict(old)
         else:
             try:
                 with TemporaryDirectory()as tmp:

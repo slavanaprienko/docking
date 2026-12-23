@@ -1,6 +1,8 @@
 """Repair severe local contacts while preserving a predicted ligand pose."""
 
 import numpy as np
+from dataclasses import replace
+from pathlib import Path
 from rdkit import Chem
 from rdkit.Chem import AllChem
 from scipy.optimize import minimize
@@ -99,3 +101,44 @@ def strain_repair(molecule, reference, receptor):
     if energy is None or energy > .7 * initial or after > before + .0025:
         return molecule, False
     return adjusted, True
+
+
+def repair(molecule, reference, receptor):
+    """Return the rigid and strain-corrected poses and their movement receipts."""
+    xyz, moved = rigid_repair(molecule, receptor)
+    rigid = with_coordinates(molecule, xyz)
+    adjusted, strain = strain_repair(rigid, reference, receptor)
+    second_move = False
+    if strain:
+        xyz, second_move = rigid_repair(adjusted, receptor)
+        adjusted = with_coordinates(adjusted, xyz)
+    return rigid, adjusted, dict(rigid=moved, strain=strain, second_move=second_move)
+
+
+def refine_result(receptor_path, graph, result, chain=None):
+    """Apply the bounded correction to the ranked poses of a docking result."""
+    from benchmarks.run import place
+    from ._prepared import prepared
+    from .choice._site_inputs import Receptor
+
+    receptor = prepared(Receptor.from_cif, Path(receptor_path), chain)
+    corrected = result.xyz.copy()
+    receipts = []
+    for index, coords in enumerate(result.xyz):
+        # Keep the same coordinate precision used in the reported SDF poses.
+        molecule = Chem.MolFromMolBlock(Chem.MolToMolBlock(place(graph, coords)))
+        if molecule is None:
+            receipts.append(dict(error="Could not read the prepared pose"))
+            continue
+        try:
+            _, adjusted, details = repair(molecule, graph, receptor)
+            if details["rigid"] or details["strain"] or details["second_move"]:
+                corrected[index] = adjusted.GetConformer().GetPositions()
+        except (ValueError, RuntimeError) as error:
+            details = dict(error=repr(error))
+        receipts.append(details)
+    displacement = np.sqrt(np.square(corrected - result.input_xyz).sum(2).mean(1))
+    diagnostics = dict(result.diagnostics, fender=receipts,
+                       displacement_before_fender_A=result.diagnostics["displacement_A"],
+                       displacement_A=displacement.tolist())
+    return replace(result, xyz=corrected, diagnostics=diagnostics)

@@ -35,14 +35,8 @@ def run(row):
         receptor = Receptor.from_cif(source / "receptor.cif")
         if molecule is None or molecule.GetNumAtoms() != reference.GetNumAtoms():
             raise ValueError("Malformed saved ligand")
-        xyz, moved = fender.rigid_repair(molecule, receptor)
-        rigid = fender.with_coordinates(molecule, xyz)
-        adjusted, strain = fender.strain_repair(rigid, reference, receptor)
-        if strain:
-            xyz, second_move = fender.rigid_repair(adjusted, receptor)
-            adjusted = fender.with_coordinates(adjusted, xyz)
-        else:
-            second_move = False
+        rigid, adjusted, details = fender.repair(molecule, reference, receptor)
+        moved, strain, second_move = details["rigid"], details["strain"], details["second_move"]
         # Preserve exact saved coordinates when the physical model finds no issue.
         if moved:
             Chem.MolToMolFile(rigid, str(destination / "fender-rigid.sdf"))

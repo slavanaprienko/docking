@@ -1,10 +1,22 @@
-# Historical release notes
+# Docking release notes
+
+## Docking 0.11.0 (in preparation)
+
+Start with [the source checkout](../README.md) for both engines. Use `./docking cpu` for Trim or `./docking gpu` for Mooring. Both accept a receptor and a different molecule that marks the binding site. Trim also accepts an explicit search box.
+
+- **Trim** brings the CPU precision workflow under the shared command.
+- **Mooring** combines flexible CUDA search, three learned pose scores, and agreement with the shape and protein contacts of the site molecule.
+- **Independent Pocket** compares first poses before and after a separate OpenMM minimization. [The protocol](../benchmarks/independent/README.md) explains which inputs each engine sees and how failures count.
+
+The `docking-native` archive contains the C++ CPU tools. Existing scripts can keep using the `fixed-dock` binary and `fixed_dock` Python imports.
+
+## Earlier releases
 
 These notes describe the published Fixed Dock versions through 0.10.0. Their benchmark numbers and commands refer to the matching tags. The [current checkout guide](installation.md) describes the Trim and Mooring workflows.
 
 ## Fixed Dock 0.10.0
 
-**Use Fixed Dock 0.10.0 for both CPU and NVIDIA GPU docking.** This release adds flexible search, neural pose ranking and coordinate repair on CUDA. It includes the same CPU precision method and weights that produced the [Vina comparison](../benchmarks/results/precision09/README.md).
+Version 0.10.0 added flexible search, neural pose ranking and coordinate repair on CUDA. It includes the same CPU precision method and weights that produced the [Vina comparison](../benchmarks/results/precision09/README.md).
 
 For the strongest measured pose recovery in this release, start with CPU precision. On [86 human cross-docks](../benchmarks/gpu/CLI.md), it recovered 63 correct shortlists. CUDA recovered 52 with extra conformers and 46 by default.
 

@@ -18,6 +18,9 @@ This design controls which structure defines the site. It lets each workflow use
 - **SurfDock** uses the site points to define the pocket and crop the surface. We ran both released [models](https://github.com/Intelligent-Drug-Discovery-Lab/SurfDock/tree/6420335c79c7dc83157ffc2ea8e15f84f4bf5e5c) with 40 draws, 20 steps, a 3 Å scoring cutoff and ESM-2 layer 33 embeddings. The highest-confidence draw goes to minimization.
 - **AutoDock Vina 1.2.7**, **QuickVina 2.1**, **GNINA 1.3.3** and **smina 2020.12.10** use the same bounds as Trim, seed 17, exhaustiveness 8 and up to nine modes. The first mode is the prediction. Vina and QuickVina use shared Meeko PDBQT inputs. GNINA and smina use the receptor PDB and starting SDF. Meeko may discard unmatched residues. For receptors that failed standard preparation we used protein atom records and resolved alternate atom locations before conversion.
 - **Uni-Dock 1.2.0** uses the same bounds and Meeko inputs with GPU detail mode and Vina scoring.
+- **Uni-Dock 2** uses the same box with the balanced search preset, seed 17 and up to nine poses. The input receptor is converted to DMS and queries are grouped by receptor.
+- **Vina-GPU 2.1** uses the Meeko inputs and the same box with 8,000 search lanes, heuristic search depth and seed 17.
+- **AutoDock-GPU 1.6** uses AutoGrid 4.2.6 maps with 0.375 Å spacing. We round each box dimension up to an even number of grid intervals. The engine returns its lowest-energy pose from 20 genetic algorithm runs with heuristics and automatic stopping enabled, using seed 17.
 
 GPU refers to the docking engine’s use of CUDA or OpenCL. GNINA combines CPU search and GPU neural scoring. CPU docking can run without a GPU. All workflows used GPU post-processing in the after-relaxation comparison.
 
@@ -34,3 +37,9 @@ The [published PoseX scorer](https://github.com/CataAI/PoseX/blob/3d563881f9744e
 This is a development panel, reused throughout the project. We have not established training independence across every model. The score depends on receptor preparation, ligand chemistry, the site selector and sampling budget. It does not establish generalization to new protein families, affinity prediction or the ability to prioritize actives. For a prospective claim, freeze the engines and test on a separate, previously unused panel.
 
 The early research names for Trim and Mooring were Precision and Keelson. Earlier reports used different case lists, reference-derived boxes, fixed-frame metrics or other validity checks. Do not pool those scores with this table.
+
+## Verify the tables
+
+From the checkout root, run `python3 benchmarks/independent/check.py` with NumPy installed. The script reads `outcomes.csv`, checks that each engine has one record for every case, then prints hit counts and failure counts. Each record contains the case, receptor group, engine, backend, two binary hit flags and any failure stage. A completed prediction outside the threshold scores zero without a failure label. The file supports checking the arithmetic. Repeating alignment and physical validation requires the original structures and poses.
+
+Cases sharing a receptor group can have similar outcomes. For each comparison, we resample all 38 groups with replacement 20,000 times using seed 17, keeping all cases and both engines together within each sampled group. Each replicate computes the difference in hit rates over the resampled cases. We report the 2.5th and 97.5th percentiles in percentage points. These intervals describe individual comparisons on this panel. They do not adjust for testing multiple methods or repeated development on these cases.

@@ -70,7 +70,7 @@ def predict_one(args, binary, native, receptor, chain, center, path, row, out, s
             templates, examples = pocket
             plan = plan_history(graph, templates, query_source_id=row["id"], pocket_center=center)
         if args.site_prior is not None:
-            options.update(inlay=args.site_prior, compass=args.compass, elements=[a.GetAtomicNum() for a in graph.GetAtoms()])
+            options.update(inlay=args.site_prior, elements=[a.GetAtomicNum() for a in graph.GetAtoms()])
         result = rank_precision(receptor, path, pool, args.model_dir, native,
                                 plan=plan, examples=examples, **options)
     else:
@@ -113,13 +113,13 @@ def run(args):
         if not all(math.isfinite(x) for x in (*center, *args.size)) or min(args.size) <= 0:
             raise ValueError("Use a finite center and positive box widths")
         args.site_prior = None
-        if args.inlay or args.rosette or args.compass:
+        if args.inlay or args.rosette:
             from .inlay import Inlay
             from .rosette import Rosette
             from fixed_dock.site import site_coordinates, cocrystal_coordinates
             atoms = (site_coordinates(args.site, with_elements=True) if args.site else
                      cocrystal_coordinates(receptor, args.cocrystal_instance, with_elements=True))
-            args.site_prior = (Rosette if args.rosette or args.compass else Inlay)(*atoms)
+            args.site_prior = (Rosette if args.rosette else Inlay)(*atoms)
         rows, prepared, _ = prepare_library(args, work)
         if not rows:
             raise ValueError("No ligand records")
@@ -161,7 +161,7 @@ def run(args):
             table.writeheader()
             table.writerows(rows)
         report = dict(method=args.method, pipeline_workers=args.search_workers,
-                      search_budget=args.search_budget, inlay=args.inlay, rosette=args.rosette, compass=args.compass,
+                      search_budget=args.search_budget, inlay=args.inlay, rosette=args.rosette,
                       center=list(center), label_chain=chain, size=args.size,
                       seed=args.seed, threads=args.threads,
                       requested=len(rows), modes=args.modes, docked=sum(r["status"] == "docked" for r in rows),
@@ -209,8 +209,6 @@ def main(argv=None, *, prog=None):
     p.add_argument("--search-budget", choices=("full", "half", "quarter"), default="full",
                    help="Scale the number of search starts, restarts and initial conformers")
     scoring = p.add_mutually_exclusive_group()
-    scoring.add_argument("--compass", action="store_true",
-                         help="Apply Rosette to the entire pool before detailed scoring")
     scoring.add_argument("--rosette", action="store_true",
                          help="Rank poses by agreement with the reference molecule's atomic neighborhoods")
     scoring.add_argument("--inlay", action="store_true",
@@ -232,8 +230,8 @@ def main(argv=None, *, prog=None):
         p.error("Supply a receptor, site manifest or prepared pocket and at least one ligand file or SMILES")
     if args.pocket and (args.chain or args.receptor or args.size or args.method != "precision"):
         p.error("--pocket requires precision and supplies the receptor, chain and box")
-    if (args.inlay or args.rosette or args.compass) and (args.method != "precision" or not (args.site or args.cocrystal_instance)):
-        p.error("--inlay, --rosette and --compass require precision and either --site or --cocrystal-instance")
+    if (args.inlay or args.rosette) and (args.method != "precision" or not (args.site or args.cocrystal_instance)):
+        p.error("--inlay and --rosette require precision and either --site or --cocrystal-instance")
     if args.site:
         if args.size is not None:
             p.error("--site supplies the box center and size")

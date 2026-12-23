@@ -107,7 +107,7 @@ def _shift(receptor, ligand, names, xyz, selected, cold, model_dir, library_path
 
 
 def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, modes=9,
-            threads=1, plan=None, examples=None, inlay=None, elements=None, compass=False):
+            threads=1, plan=None, examples=None, inlay=None, elements=None):
     """Rank a prepared native pose archive using the 0.9 accuracy workflow.
 
     `plan` is an optional HistoryPlan for this query. The examples mapping
@@ -121,8 +121,6 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
         raise ValueError("Use 1 to 256 threads")
     model_dir = Path(model_dir).resolve()
     xyz, energy, evidence, preference, names, base, ranked = validate(pool)
-    if compass and (inlay is None or plan is not None):
-        raise ValueError("Compass requires a site ligand and cannot use a history plan")
     if min(len(base), len(ranked)) < 24:
         return refine(receptor, ligand, pool, model_dir, library_path, chain=chain,
                       modes=modes, threads=threads)
@@ -138,12 +136,7 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
     mass = evidence + prior
     vote = preference + 1.3 * prior
     assisted = candidates(mass, vote)
-    if compass:
-        # Choose expensive evaluations only after seeing the independent site.
-        guidance = inlay.adjustment(xyz, elements)
-        assisted = np.union1d(np.argsort(-(evidence + guidance), kind="stable")[:80],
-                              np.argsort(-(preference + guidance), kind="stable")[:48])
-    ids = assisted if compass else np.union1d(cold, assisted)
+    ids = np.union1d(cold, assisted)
     a, s = np.searchsorted(ids, cold), np.searchsorted(ids, assisted)
     delta = choice.shift(receptor, ligand, pool, ids, model_dir / "choice", chain,
                          native=native, threads=threads)
@@ -155,23 +148,13 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
     g = geometry.astype(np.float64)
     coef = coefficients(model_dir)
     size = np.sqrt(25. / len(names))
-    if compass:
-        a = s
     correction = delta[a] + .45 * _scaled((g[a] * size) @ coef)
-    if compass:
-        correction += guidance[ids]
-    elif inlay is not None:
+    if inlay is not None:
         correction += inlay.adjustment(xyz[cold], elements)
-    if compass:
-        replay = cold[cover(native, xyz[cold], evidence[cold][None], preference[cold][None])[0]]
-        indices = cover(native, xyz[ids], (evidence[ids] + correction)[None],
-                        (preference[ids] + correction)[None])
-        unassisted = ids[indices[0]]
-    else:
-        steps = np.stack([np.zeros(len(a)), correction])
-        indices = cover(native, xyz[cold], evidence[cold][None, :] + steps,
-                        preference[cold][None, :] + steps)
-        replay, unassisted = cold[indices]
+    steps = np.stack([np.zeros(len(a)), correction])
+    indices = cover(native, xyz[cold], evidence[cold][None, :] + steps,
+                    preference[cold][None, :] + steps)
+    replay, unassisted = cold[indices]
     if not np.array_equal(replay, ranked):
         raise ValueError("Native ranking replay failed. Check the pose model and library versions")
     anchors, donors = _references(plan, examples)

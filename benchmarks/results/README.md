@@ -1,4 +1,6 @@
-# Fixed Dock research snapshot
+# Historical benchmark results
+
+For the current CPU and GPU comparison, see [PoseX-CD Human 463 — Independent Pocket](../independent/README.md). The studies below use earlier workflows and scoring rules.
 
 The [0.9 known-pocket study](precision09/README.md) compares workflows with and without earlier ligands. On 638 human PoseX cross-docks, the number of physically valid first poses within 2 Å rose from 282 to **312** when both procedures could use earlier complexes. The [case-level evidence](precision09/paired_cases.csv) and [paired intervals](precision09/intervals.py) cover all 860 cross-docks and redocks. A separate [aligned comparison](precision09/aligned/README.md) includes GNINA, AlphaFold 3 and SurfDock under their published input conditions.
 

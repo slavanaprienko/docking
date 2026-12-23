@@ -99,15 +99,26 @@ def search(
     shell_weights=None,
     direct=False,
     capture=False,
+    placement_trials=1,
+    select_starts=None,
+    probe_steps=0,
 ):
     """Use the first conformer unless an explicit shape bank is supplied. Pass a heavy graph in encoded atom order.
     Returns sorted energies and coordinates, with up to keep distinct poses.
     With return_all=True return the best step of every start in energy order.
     Optional shell_weights add direction-sensitive learned contacts to the energy.
+    Optional select_starts receives detached best coordinates and energies after
+    probe_steps updates. It returns unique indices to continue with intact optimizer state.
     Distinctness uses 1 A direct RMSD without symmetry correction.
     """
     if not (starts >= keep >= 1 and steps >= 0 and radius > 0 and n >= 3):
         raise ValueError("Invalid search parameters")
+    if (
+        not isinstance(probe_steps, int)
+        or not 0 <= probe_steps <= steps
+        or (probe_steps and select_starts is None)
+    ):
+        raise ValueError("Invalid probe length")
     if mol.GetNumAtoms() != encoded.ligand.shape[1] or any(
         a.GetAtomicNum() == 1 for a in mol.GetAtoms()
     ):
@@ -170,7 +181,12 @@ def search(
     init[:, :3] *= 1.6
     init[:, 3:7] /= np.linalg.norm(init[:, 3:7], axis=1, keepdims=True)
     init[::2, 7:] = 0
-    x = origin.new_tensor(init).requires_grad_()
+    x = origin.new_tensor(init)
+    if placement_trials != 1:
+        from .placement import compete
+
+        x = compete(base, torsions, x, fields, index, radius, placement_trials, rng)
+    x.requires_grad_()
     rate = origin.new_tensor([0.16] * 3 + [0.04] * 4 + [0.08] * torsions.count)
     if direct:
         # The batch dimension selects an atom's field once, outside the loop.
@@ -224,6 +240,29 @@ def search(
         (1 - 0.9 * t / steps) * (1 - 0.999 ** (t + 1)) ** 0.5 / (1 - 0.9 ** (t + 1))
         for t in range(steps)
     ]
+    if select_starts is not None:
+        for factor in factors[:probe_steps]:
+            step(factor)
+        step(None)
+        with torch.no_grad():
+            chosen = select_starts(poses + origin, best.clone())
+            ids = torch.as_tensor(chosen, device=origin.device)
+            if (
+                ids.ndim != 1
+                or ids.dtype not in (torch.int32, torch.int64)
+                or not keep <= len(ids) <= starts
+                or ids.min() < 0
+                or ids.max() >= starts
+                or ids.unique().numel() != len(ids)
+            ):
+                raise ValueError("Expected distinct valid trajectory indices")
+            base, x, m, v, best, poses = [
+                z.index_select(0, ids) for z in (base, x, m, v, best, poses)
+            ]
+        x.requires_grad_()
+        starts = len(ids)
+        factors = factors[probe_steps:]
+        steps -= probe_steps
     if capture and not origin.is_cuda:
         raise ValueError("Graph capture requires CUDA")
     if capture and steps > 3:

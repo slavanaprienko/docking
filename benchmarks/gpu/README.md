@@ -1,4 +1,6 @@
-# H100 pilot
+# Historical GPU experiments
+
+For the current CPU and GPU comparison, see [PoseX-CD Human 463 — Independent Pocket](../independent/README.md). The studies below use earlier workflows and scoring rules.
 
 See the [released CUDA benchmark](CLI.md) and [subsequent ranking experiments](FOLLOWUP.md) for the current evidence.
 

@@ -1,19 +1,55 @@
 # Docking and screening workflows
 
-The examples run from the source directory after the [installation steps](installation.md). Commands using the six-compound [sample library](../examples/ligands.smi) illustrate the software. Its IDs carry no activity labels.
+Run the examples from the checkout after [installation](installation.md). Use a fresh output directory for each run. The six molecules in [the sample library](../examples/ligands.smi) demonstrate input and output handling. Their IDs carry no activity labels.
 
-| What you have | Where to start |
+| Inputs | Workflow |
 | --- | --- |
-| One receptor and a co-crystal | [Redock at the observed pocket](#redock-at-a-co-crystal-pocket) |
-| Earlier co-crystals and a new compound | [Transfer a binding pattern to a new ligand](preparation.md#prepare-a-reusable-pocket) |
+| One receptor and a known pocket center, residues or co-crystal | [Trim CPU](#trim-cpu-docking) |
+| A receptor, NVIDIA GPU and an independently positioned site ligand | [Mooring GPU](#mooring-gpu-docking) |
+| Earlier co-crystals and a new ligand | [Calibrate a pocket for Trim](preparation.md#calibrate-a-pocket-for-precision-ranking) |
 | Ambiguous ligand or receptor chemistry | [Compare chemical states and contacts](preparation.md#try-alternative-ligand-states) |
-| Several pockets already prepared | [Merge predicted poses across receptor states](preparation.md#compare-receptor-states) |
-| Measured assay labels and a candidate library | [Fit the TSV ensemble](#rank-an-unlabeled-library-with-measured-controls) |
-| One receptor and a known binder or measured labels | [Rank by ligand evidence](#rank-with-known-binders) |
-| One receptor and no known ligands | [Dock at a supplied or predicted pocket](#dock-without-known-ligands) |
-| Several structures of the same pocket | [Compare receptor states](#compare-receptor-states) |
-| Co-crystals and measured active and inactive controls | [Fit and qualify a campaign](#fit-and-qualify-a-pocket-campaign) |
-| A library and no usable receptor | Use [ligand-only ranking](#rank-with-known-binders). With no binders or labels, use the diversity sampler. |
+| Several receptor states | [Compare receptor states](preparation.md#compare-receptor-states) |
+| No known ligand or pocket | [Predict a pocket and dock](#dock-without-known-ligands) |
+| Known binders, or measured assay controls | [Ligand-based screening](#rank-with-known-binders) or [held-out assay ranking](#rank-an-unlabeled-library-with-measured-controls) |
+| Co-crystals and measured active and inactive controls | [Qualify a campaign](#fit-and-qualify-a-pocket-campaign) |
+
+<a id="spend-more-cpu-time-on-pose-accuracy"></a>
+
+## Trim CPU docking
+
+Trim searches the protein pocket, uses local chemistry to rank poses, and then adjusts the position and orientation of the selected molecules. It runs on the CPU, including on Apple Silicon. See [installation](installation.md) for the native refiner and Python dependencies.
+
+```sh
+. build/.venv/bin/activate
+./docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
+  --cocrystal-instance C --ligand examples/ligands.smi \
+  --threads 4 --out-dir build/trim-example
+```
+
+This example obtains the pocket center from the deposited benzamidine in trypsin. For a receptor with a supplied center, replace `--cocrystal-instance C` with `--center X Y Z` in Å. For an independently positioned site ligand, replace the co-crystal flag with `--site earlier-binder.sdf`. For a single query, use `--smiles 'NC(=N)c1ccccc1'` in place of `--ligand`. The [command reference](command-reference.md#refine-a-shortlist) explains the scores and diagnostics.
+
+Open `scores.tsv` to find the original inputs, status and pose files. Inspect `poses/ligand-1-poses.sdf` with the receptor in its original coordinate frame. `baseline/` contains the original ranked poses, and `before/` contains the new selections before adjustment. The energy `input_native_score` belongs to the selected pre-adjustment pose. The final energy is unreported.
+
+Trim can also use [earlier bound structures](preparation.md#calibrate-a-pocket-for-precision-ranking) by preparing an aligned pocket and running `./docking cpu --pocket DIR`. The legacy `python -m fixed_dock.refine` entry point remains available for research and reproduction.
+
+## Mooring GPU docking
+
+Mooring requires an NVIDIA GPU with CUDA-enabled PyTorch and an independently positioned ligand or site shape in the same frame as the receptor. It uses those coordinates as a spatial prior during pose ranking. Use a previously observed binder to define the site when predicting a new molecule. In a retrospective test, using the experimental query ligand as the site supplies information about the answer.
+
+```sh
+. build/.venv/bin/activate
+./docking gpu --receptor benchmarks/structures/3PTB.cif --chain A \
+  --cocrystal-instance C --ligand examples/ligands.smi \
+  --out-dir build/mooring-example
+```
+
+The bundled co-crystal defines the site shape. The first query is benzamidine, so this example checks the program and output formats. For new molecules, use `--ligand library.sdf`, or a SMILES file. If you have site coordinates from an earlier structure already aligned to the receptor, use `--site site.sdf` in place of `--cocrystal-instance C`.
+
+Open `scores.tsv` and `run.json` to check per-ligand status and the executed settings. The SDF records under `poses/` contain ranked structures and scores. See [the GPU guide](../fixed_dock/gpu/README.md) for site requirements, GPU setup and the score definition. GPU and CPU scores describe different pose-ranking procedures.
+
+## Research and compatibility workflows
+
+The following examples preserve interfaces and protocols used in the historical studies. They include native scoring, screening and preparation experiments. Use Trim or Mooring above for the corresponding primary workflows.
 
 ## Redock at a co-crystal pocket
 
@@ -38,19 +74,7 @@ python -m fixed_dock --receptor protein.pdb --chain A \
 
 Open the result's `scores.tsv` for original input IDs and the corresponding pose files. `--keep-prepared` also saves `prepared/receptor.cif` and `prepared/library.cif` for use by the native and campaign tools.
 
-### Spend more CPU time on pose accuracy
-
-With [earlier bound structures](preparation.md#calibrate-a-pocket-for-precision-ranking), prepare an aligned pocket once and reuse it with `python -m fixed_dock.refine --pocket DIR`. With a receptor alone, use the direct workflow below. In both cases the default `--method precision` adds the 0.9 interaction score. To run the 0.8 control, supply the receptor and site directly and pass `--method both`.
-
-For a known pocket, run the optional [pose refiner](command-reference.md#refine-a-shortlist). It searches with Fixed Dock, uses local chemistry to re-rank poses, then adjusts the position and orientation of the selected molecules. Build with `-DFIXED_DOCK_BUILD_POSE_REFINER=ON`. You need the source tree and Python dependencies for this workflow.
-
-```sh
-build/.venv/bin/python -m fixed_dock.refine \
-  --receptor benchmarks/structures/3PTB.cif --chain A --cocrystal-instance C \
-  --smiles 'NC(=N)c1ccccc1' --threads 4 --out-dir build/refined
-```
-
-Inspect `build/refined/poses/ligand-1-poses.sdf` in the receptor frame. The files in `baseline/` show the original ranked poses, and those in `before/` show the new selections before adjustment. Compare candidate IDs across the files. To check a different question, such as whether a compound will bind, use [held-out assay controls](#rank-an-unlabeled-library-with-measured-controls).
+### Advanced native search presets
 
 For the original [full-pool ranker](preparation.md#rank-a-pose-pool), pass `--pose-ranker benchmarks/weights/pose-pool.fdpose` to `python -m fixed_dock` or the native binary. It runs the thorough search and may keep a placement that would otherwise be discarded. Neither method estimates activity across different molecules.
 
@@ -64,7 +88,7 @@ python -m fixed_dock --native build/fixed-dock \
   --out-dir build/thorough-search
 ```
 
-If the first pose matters most, try `--iterative` in place of `--thorough` and choose a new output directory. It explores up to 24 independent walks with up to 2,560 total refinements. Both presets run entirely in Fixed Dock. Omit `--score-weights` to retain the default scoring function. Use a single scoring function when comparing ligands.
+If the first pose matters most, try `--iterative` in place of `--thorough` and choose a new output directory. It explores up to 24 independent walks with up to 2,560 total refinements. Both presets run entirely in the native CPU engine. Omit `--score-weights` to retain the default scoring function. Use a single scoring function when comparing ligands.
 
 The [larger search comparison](../benchmarks/results/deep-search/README.md) reports gains on redocking and mixed results on protein-predicted sites. Neither preset changes the default. Avoid combining a preset with manual search budgets or `--staged`.
 
@@ -150,9 +174,9 @@ A similarity or model score ranks candidates for follow-up. The docking poses pr
 Use an annotated pocket center or a set of mmCIF `label_seq_id` residues. For a small library, dock directly at the chosen box. To reduce a large SMILES library before docking, sample a diverse subset with `fingerprint_screen.py diverse`.
 
 ```sh
-python -m fixed_dock --receptor benchmarks/structures/3PTB.cif --chain A \
+./docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
   --center -1.7591 14.4610 16.9158 --ligand examples/ligands.smi \
-  --scores-only --out-dir build/at-supplied-site
+  --out-dir build/at-supplied-site
 python benchmarks/fingerprint_screen.py diverse --cache build/screening/fingerprints \
   --keep 4 --pool-size 6 --seed 42 > build/screening/diverse.json
 ```
@@ -162,7 +186,7 @@ The example center is supplied to make the run reproducible. When the receptor i
 ```sh
 python benchmarks/predict_site.py --receptor benchmarks/structures/3PTB.cif --chain A \
   --prank /path/to/prank --out-dir build/predicted-site
-python -m fixed_dock --site-manifest build/predicted-site/site.json \
+./docking cpu --site-manifest build/predicted-site/site.json \
   --ligand examples/ligands.smi --out-dir build/predicted-docking
 ```
 

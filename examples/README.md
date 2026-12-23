@@ -1,0 +1,35 @@
+# Included docking examples
+
+Follow [installation](../docs/installation.md) and run from the source root with its Python environment activated. Each command writes to a new directory.
+
+## Trim CPU
+
+```sh
+./docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
+  --cocrystal-instance C --ligand examples/ligands.smi \
+  --threads 4 --out-dir build/example-trim
+```
+
+The six SMILES in `ligands.smi` include benzamidine, the observed ligand in the trypsin structure. Open `build/example-trim/scores.tsv` and load the SDF poses with the included receptor. See [CPU outputs](../docs/command-reference.md#refine-a-shortlist).
+
+## Mooring GPU
+
+On a system with CUDA-enabled PyTorch:
+
+```sh
+./docking gpu --receptor benchmarks/structures/3PTB.cif --chain A \
+  --cocrystal-instance C --ligand examples/ligands.smi \
+  --out-dir build/example-mooring
+```
+
+Mooring uses the deposited ligand's shape to help rank query poses. The benzamidine query demonstrates output handling, with the deposited query geometry already supplied as the site prior. Check `scores.tsv` and `run.json`, then inspect the ranked SDF files. For new ligands, provide an earlier bound ligand as the site. See the [GPU input guide](../fixed_dock/gpu/README.md).
+
+## Earlier co-crystals and receptor states
+
+```sh
+python examples/pocket_demo.py --precision --threads 2 --out-dir build/ca-demo
+```
+
+The demonstration calibrates two human carbonic anhydrase II pockets, predicts nine compounds and combines the poses. Inspect `ensemble/ensemble.tsv` to identify which receptor generated each pose. The observed template ligands are included in the example query library; this demonstration is for checking output and interface behavior. See [the prepared-pocket workflow](../docs/preparation.md#calibrate-a-pocket-for-precision-ranking).
+
+`ca2-sites.json` and `ca2-campaign.json` are inputs for the optional [receptor-state and campaign research workflows](../docs/workflows.md#compare-receptor-states). The `toy-assay.tsv` and `toy-library.tsv` files have invented activity labels and energies for testing the [screening tools](../docs/workflows.md#rank-an-unlabeled-library-with-measured-controls).

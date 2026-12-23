@@ -1,10 +1,10 @@
-# Fixed Dock native package
+# Docking native package
 
 This package contains the native CPU engine. The optional CUDA workflow requires the source distribution and an NVIDIA GPU. AI coding agents created it autonomously as a research artifact. The author does not maintain it or provide support, fixes, or updates.
 
-The 0.10.0 Apple Silicon archive includes the `fixed-dock` executable, a template matcher, two energy profiles, a pose ranker and a redocking example. It also supplies the prebuilt archive exporter and the library for atom scoring, contact geometry and rigid adjustment. The full precision workflow needs the source archive for Python code and fitted weights. The commands below work with the native files alone.
+The native package supplies the `fixed-dock` executable, a template matcher, two energy profiles, a pose ranker and a redocking example. When built with `-DFIXED_DOCK_BUILD_POSE_REFINER=ON` it also supplies the archive exporter and the library for atom scoring, contact geometry and rigid adjustment.
 
-For **atom-level selection and rigid adjustment**, use the [source archive](https://github.com/slavanaprienko/fixed-dock/releases/download/v0.10.0/fixed-dock-0.10.0-source.tar.gz) with these binaries. The [installation guide](https://github.com/slavanaprienko/fixed-dock/blob/v0.10.0/docs/installation.md#use-the-prebuilt-apple-silicon-binaries) shows how to run the refiner without compiling. The Python tools also handle input conversion, screening and calibration.
+For the primary Trim and Mooring workflows, use a matching source checkout for the Python code and fitted weights. See the [installation guide](https://github.com/slavanaprienko/docking/blob/HEAD/docs/installation.md). The commands below work with the native files alone.
 
 ## Run the included example
 

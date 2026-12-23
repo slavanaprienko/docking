@@ -1,4 +1,6 @@
-# Benchmarks and target campaigns
+# Docking benchmarks
+
+For the current CPU and GPU comparison, see [PoseX-CD Human 463 — Independent Pocket](independent/README.md). The studies below use earlier workflows and scoring rules.
 
 For Fixed Dock 0.9, start with the [paired human PoseX study](results/precision09/README.md), the [aligned external comparison](results/precision09/aligned/README.md) and the [geometry model fit](pose_refinement/physics/README.md). To apply the model to your own pocket, follow the [calibration example](../docs/preparation.md#calibrate-a-pocket-for-precision-ranking).
 

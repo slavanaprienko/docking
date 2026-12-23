@@ -7,12 +7,23 @@ from scipy.spatial import cKDTree
 from .torsions import Torsions
 
 
-def relax(mol, encoded, poses, *, device="cuda", steps=60, max_move=1.2):
+def relax(
+    mol,
+    encoded,
+    poses,
+    *,
+    device="cuda",
+    steps=60,
+    max_move=1.2,
+    guidance=None,
+    contact_model=None
+):
     """Return poses in the original order. Keep the best bounded iterate per pose.
 
     The score is a soft repulsion plus a displacement restraint. Heavy atom
     covalent geometry is preserved by rigid motions and rotations about
-    single bonds. A fixed neighbor list covers every admissible displacement.
+    single bonds. Optional Guidance replaces the displacement penalty.
+    A fixed neighbor list covers every admissible displacement.
     """
     xyz = np.asarray(poses, dtype=np.float64)
     if (
@@ -42,7 +53,8 @@ def relax(mol, encoded, poses, *, device="cuda", steps=60, max_move=1.2):
     left, right = lig[i % n], p[j]
     polar = (left[:, 8] * right[:, 9] + left[:, 9] * right[:, 8]) > 0
     contact = 0.83 * (left[:, 6] + right[:, 6]) - 0.19 * polar
-    contact = np.where((encoded.p_types[j] == 7) & (left[:, 9] > 0), 2.08, contact)
+    metal = (encoded.p_types[j] == 7) & (left[:, 9] > 0)
+    contact = np.where(metal, 2.08, contact)
     a, b = np.where(np.triu(Chem.GetDistanceMatrix(mol) >= 3, 1))
     inside = 0.78 * (lig[a, 6] + lig[b, 6])
     u, v = torch.as_tensor(np.stack([a, b]), device=device)
@@ -53,12 +65,25 @@ def relax(mol, encoded, poses, *, device="cuda", steps=60, max_move=1.2):
     limits = base.new_tensor(contact)
     internal = base.new_tensor(inside)
 
+    penalty = (
+        None if guidance is None else guidance.bind(base, pi, rec, polar, metal, limits)
+    )
+
+    adjust = None if contact_model is None else contact_model.bind(base, i, j, max_move)
+
     def objective(x):
         sep = (x.reshape(-1, 3)[pi] - rec).norm(dim=-1)
         pair = torch.relu(limits - sep).square()
         external = x.new_zeros(k).index_add(0, owner, pair)
+        if adjust is not None:
+            external = external + adjust(x, pair)
         strain = torch.relu(internal - (x[:, u] - x[:, v]).norm(dim=-1)).square().sum(1)
-        return external + 2 * strain + 0.035 * (x - base).square().sum((1, 2))
+        restraint = (
+            penalty(x, sep)
+            if penalty is not None
+            else 0.035 * (x - base).square().sum((1, 2))
+        )
+        return external + 2 * strain + restraint
 
     best = objective(base)
     keep = base

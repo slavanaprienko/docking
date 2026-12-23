@@ -26,7 +26,7 @@ def main():
     parser.add_argument("--archive-binary", type=Path, help="Path to fixed-dock-pose-archive")
     parser.add_argument("--save-archives", action="store_true", help="Also keep the unfiltered pose pools")
     parser.add_argument("--precision", action="store_true",
-                        help="Calibrate both pockets and apply the 0.9 ranker and rigid adjustment")
+                        help="Calibrate both pockets and apply Trim CPU ranking and rigid adjustment")
     parser.add_argument("--threads", type=int, default=1, help="Native workers for --precision")
     args = parser.parse_args()
     if args.precision and args.save_archives:

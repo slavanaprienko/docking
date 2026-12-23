@@ -35,7 +35,7 @@ The optional selector scores the entire pool of refined placements. It normally 
 
 ## Calibrate a pocket for precision ranking
 
-This workflow uses an earlier ligand in a measured binding position. With only a list of binders, start with [ligand similarity](workflows.md#rank-with-known-binders). If you have no earlier ligands, give [the refiner](workflows.md#spend-more-cpu-time-on-pose-accuracy) the receptor and box directly.
+This workflow uses an earlier ligand in a measured binding position. With only a list of binders, start with [ligand similarity](workflows.md#rank-with-known-binders). If you have no earlier ligands, give [the refiner](workflows.md#trim-cpu-docking) the receptor and box directly.
 
 For a worked example, assemble a pocket from two human carbonic anhydrase II complexes. The target receptor is 3HS4, the protein chain is A and the bound ligand instance that defines the center is D. Each `--template` supplies a structure, a protein chain, a ligand instance and the ligand’s chemical dictionary.
 
@@ -46,7 +46,7 @@ python -m fixed_dock.history prepare \
   --template benchmarks/astex/structures/1OQ5.cif A C benchmarks/astex/components/CEL.cif \
   --calibrate --threads 2 --out-dir build/ca-template
 
-python -m fixed_dock.refine --pocket build/ca-template \
+./docking cpu --pocket build/ca-template \
   --smiles 'CCC(=O)Nc1nnc(S(N)(=O)=O)s1' --threads 2 --out-dir build/ca-single
 ```
 
@@ -77,7 +77,7 @@ A positive margin means the observed pose scored higher than a redock. These che
 Run the same library with the same receptor, chain, center, box and seed, omitting all templates. The following control uses the same default 20 Å box and seed 1.
 
 ```sh
-python -m fixed_dock.refine \
+./docking cpu \
   --receptor benchmarks/structures/3HS4.cif --chain A --cocrystal-instance D \
   --smiles 'CCC(=O)Nc1nnc(S(N)(=O)=O)s1' --threads 2 --out-dir build/ca-control
 ```
@@ -170,7 +170,7 @@ build/analysis-env/bin/python -m fixed_dock.ligand_states \
 
 The input graph is retained alongside distinct proposals from [Open Babel](https://openbabel.org/docs/Command-line_tools/babel.html) and [Dimorphite-DL](https://pypi.org/project/dimorphite-dl/). Read `parents.tsv` for warnings or failed parents. `states.tsv` links each block of `states.cif` to its parent, methods, charge and SMILES. These are hypotheses. They carry no population estimates.
 
-Fixed Dock reads state tags automatically. The `supplied` policy requires formal charges and bonded hydrogens on polar atoms in a CCD. The `infer` policy applies the original basic-group rules even to tagged ligands. Compare each parent once in a screen. Choosing the best energy from an unequal number of states gives some molecules more chances.
+The native CPU workflow reads state tags automatically. The `supplied` policy requires formal charges and bonded hydrogens on polar atoms in a CCD. The `infer` policy applies the original basic-group rules even to tagged ligands. Compare each parent once in a screen. Choosing the best energy from an unequal number of states gives some molecules more chances.
 
 ## Inspect protein protonation
 

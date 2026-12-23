@@ -169,8 +169,8 @@ def run(args):
     return int(report["docked"] != report["requested"])
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
+def main(argv=None, *, prog=None):
+    p = argparse.ArgumentParser(prog=prog, description=__doc__)
     p.add_argument("--receptor", type=Path, help="Protein PDB or mmCIF")
     p.add_argument("--chain", help="PDB author chain or mmCIF label chain")
     p.add_argument("--ligand", type=Path, action="append", default=[], help="Ligand file, repeatable")
@@ -178,6 +178,7 @@ def main():
     p.add_argument("--regenerate-3d", action="store_true")
     location = p.add_mutually_exclusive_group(required=True)
     location.add_argument("--center", type=float, nargs=3, metavar=("X", "Y", "Z"))
+    location.add_argument("--site", type=Path, help="Positioned SDF, MOL or PDB defining an independent site box")
     location.add_argument("--site-residues", nargs="+", metavar="LABEL_SEQ_ID")
     location.add_argument("--cocrystal-instance", metavar="LIGAND")
     location.add_argument("--predicted-pockets", type=Path)
@@ -197,13 +198,21 @@ def main():
     p.add_argument("--model-dir", type=Path, default=WEIGHTS / "refinement")
     p.add_argument("--out-dir", type=Path, required=True)
     p.set_defaults(ligand_protonation="auto")
-    args = p.parse_args()
+    args = p.parse_args(argv)
     if not 1 <= args.threads <= 256:
         p.error("Use 1 to 256 threads")
     if not (args.receptor or args.site_manifest or args.pocket) or not (args.ligand or args.smiles):
         p.error("Supply a receptor, site manifest or prepared pocket and at least one ligand file or SMILES")
     if args.pocket and (args.chain or args.receptor or args.size or args.method != "precision"):
         p.error("--pocket requires precision and supplies the receptor, chain and box")
+    if args.site:
+        if args.size is not None:
+            p.error("--site supplies the box center and size")
+        from fixed_dock.site import site_box
+        try:
+            args.center, args.size = site_box(args.site)
+        except (ValueError, OSError, RuntimeError) as error:
+            p.error(str(error))
     args.size = args.size or [20.] * 3
     if args.site_manifest and (args.chain or args.receptor):
         p.error("--site-manifest already supplies the receptor and chain")

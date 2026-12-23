@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+"""Run the docking command from the source distribution or checkout."""
+
+from fixed_dock.cli import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

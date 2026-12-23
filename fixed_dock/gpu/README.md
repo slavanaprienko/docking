@@ -1,85 +1,50 @@
-# Dock on an NVIDIA GPU
+# Mooring GPU docking
 
-The command line uses the native CPU engine by default. Choose `--device cuda` to run flexible pose search, the Contest neural ranker and coordinate repair with PyTorch. Input preparation, receptor typing and some ranking features still run on the CPU.
+Mooring runs flexible ligand search, Contest neural pose scoring and coordinate repair on CUDA. A positioned site shape contributes to the final ranking. Input preparation, receptor typing and some ranking features run on the CPU.
 
-Follow the [installation guide](../../docs/installation.md), including the native refiner build with `-DFIXED_DOCK_BUILD_POSE_REFINER=ON`. Install CUDA-enabled PyTorch in the Python environment. Run from the source root with a new output directory.
+Follow the [installation guide](../../docs/installation.md#set-up-cuda-for-mooring), including the native refiner build and CUDA-enabled PyTorch environment. From the source root, run:
 
 ```sh
-python -m fixed_dock --device cuda \
-  --receptor benchmarks/structures/3PTB.cif --chain A \
+. build/.venv/bin/activate
+./docking gpu --receptor benchmarks/structures/3PTB.cif --chain A \
   --cocrystal-instance C --ligand examples/ligands.smi \
-  --out-dir cuda-example
+  --out-dir build/mooring-example
 ```
 
-Each ligand gets 256 starts by default. The engine ranks up to 24 distinct candidates and writes up to nine repaired poses to a multi-record SDF, best first. Use `--starts` to change the search budget or `--diverse-conformers` for additional starting shapes. Ligands run sequentially with parallel starts. The separate [batched screening experiment](../../benchmarks/gpu/FLEX_SCREEN.md) measures a different workload.
-
-- Read `scores.tsv` for status, pose count, file path and the first pose’s search energy. Lower energy is preferred during search.
-- Inspect each SDF record’s `rank`, `search_energy` and `pose_score`. Higher Contest scores are preferred within a ligand. Both scores precede repair. Neither estimates binding affinity.
-- Check `run.json` for device, PyTorch version and settings. Use `--scores-only` to omit structures.
-
-CUDA requires a cubic search box and inferred protonation. The default box is 20 Å wide with a soft boundary. Use the native engine for supplied protonation states, custom weights, grid files and native search presets. If CUDA is unavailable the command exits with an error. For a small diagnostic run, use `--device torch-cpu --starts 16` to exercise the same algorithm on CPU.
-
-For accuracy-sensitive runs, use CPU precision. The [released CLI comparison](../../benchmarks/gpu/CLI.md) found valid shortlists in 63 of 86 cross-docks with CPU precision, 46 with CUDA defaults and 52 with extra CUDA conformers. The [hybrid benchmark](../../benchmarks/gpu/EXTENSION.md) combines multiple searches and does not measure this command’s accuracy. Keep the [CPU results](../../benchmarks/results/precision09/README.md) separate too.
+The deposited benzamidine coordinates define the site. Its own SMILES is included in the six-ligand example, making this a demonstration of input and output handling. For a prospective docking, use a different ligand already observed in the pocket to define its shape. If only a pocket center is known, use [Trim CPU](../../docs/workflows.md#trim-cpu-docking).
 
 ## Use your own structures
 
-The H100 example ran on Linux with Python 3.12 and PyTorch 2.8.0 built for CUDA 12.8. For that environment, after installing the project requirements, run the following commands from the checkout.
+Supply a receptor PDB or mmCIF and a single positioned site ligand in SDF, MOL or PDB format. The site coordinates must be in the receptor's frame, in Å. Mooring uses them to define the pocket center and to calculate overlap with the occupied region and its contacts. An unpositioned SMILES or a newly embedded conformer cannot define the site's location and orientation. For a known ligand in a deposited receptor, use `--cocrystal-instance` with its mmCIF label chain or its author chain and residue (for example `A:123`) instead of the site file. SDF and MOL site files retain all supplied atom positions, including explicit hydrogens. PDB and co-crystal selections use occupied heavy-atom sites.
 
 ```sh
-source build/.venv/bin/activate
-python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
-python -c 'import torch; print(torch.__version__, torch.cuda.get_device_name(0))'
-python -m unittest -v fixed_dock.gpu.test_cli
+./docking gpu --receptor receptor.pdb --chain A --site earlier-binder.sdf \
+  --ligand library.sdf --modes 5 --out-dir build/library-poses
 ```
 
-If you have a PDB receptor and an SDF library, replace the center with the pocket coordinates in your receptor’s frame. The example uses the center of the 3PTB site.
+Use `--ligand` repeatedly for multiple input files or `--smiles` for individual queries. The default output contains up to nine poses per query, and `--modes` accepts values from 1 to 40. `--keep-prepared` retains the converted input files. `--regenerate-3d` regenerates the query's starting geometry. `--scores-only` omits pose files. Mooring uses inferred protonation (`--ligand-protonation infer` by default). `--ligand-protonation auto` rejects input records marked with supplied protonation. Run `./docking gpu --help` for the exact options.
 
-```sh
-python -m fixed_dock --device cuda --receptor receptor.pdb --chain A \
-  --center -1.7591 14.4610 16.9158 --ligand library.sdf \
-  --diverse-conformers --starts 512 --modes 5 --out-dir library-poses
-```
+The method uses a fixed search budget of 1,024 starts, 80 steps and up to 40 candidate poses. It considers up to 17 starting shapes, including the input, and repairs the resulting coordinates. It uses eight placement trials, a 10 Å search radius and seed 17. The number of ligands and the molecular size affect the runtime.
 
-For a small installation check without an NVIDIA GPU, run the same PyTorch code on the CPU with a single SMILES string.
+## Inspect outputs
 
-```sh
-python -m fixed_dock --device torch-cpu \
-  --receptor benchmarks/structures/3PTB.cif --chain A --cocrystal-instance C \
-  --smiles 'NC(=N)c1ccccc1' --starts 16 --modes 3 --out-dir torch-check
-```
+- `scores.tsv` identifies the input molecules, statuses, counts and output paths.
+- `poses/ligand-N-poses.sdf` contains the retained poses of each molecule, ordered by `rank`. Each record reports `pose_score`, `contest_score`, `site_overlap` and `search_energy`. Open with the receptor in the same coordinate frame.
+- `run.json` records the device and settings.
 
-## Developer checks
+The pose score combines standardized Contest scores with a mean-centered site overlap term, weighted by six. The site term combines contact overlap with two measures of spatial overlap. Higher combined scores favor a pose within its candidate pool. They depend on the other poses of the query and have no calibration to binding affinity or library-level activity ranking.
 
-```sh
-python -m unittest -v fixed_dock.gpu.test_geometry
-```
-
-The test always runs on CPU and adds each available GPU backend. To require a single visible H100 before testing a new CUDA environment, run this check first.
+## Check the CUDA environment
 
 ```sh
 nvidia-smi
-python - <<'PY'
-import torch
-if torch.cuda.device_count() != 1 or "H100" not in torch.cuda.get_device_name(0):
-    raise SystemExit("Expected exactly one visible H100")
-print(torch.cuda.get_device_name(0), torch.__version__, torch.version.cuda)
-PY
+python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available()); print(torch.cuda.get_device_name(0))'
 ```
 
-For a prepared pose pool, pass the same receptor, CCD, ligand atom names and coordinates in Å used by the CPU geometry scorer. All coordinates must be in the receptor frame.
+For development or compatibility tests without an NVIDIA GPU, `--device torch-cpu` runs the same method using CPU PyTorch. The fixed search budget can make this slow. The ordinary CPU docking workflow is `./docking cpu`.
 
-```python
-from pathlib import Path
-from fixed_dock.refine import physics
-from fixed_dock.refine.precision import coefficients
-from fixed_dock.refine.rigid import _native
-from fixed_dock.gpu.refinement import proposals
+## Earlier GPU research
 
-complexes = physics.encode(receptor, ccd, names, xyz, native=_native.library(), chain=chain)
-weights = coefficients(Path("benchmarks/weights/refinement"))
-initial, proposed, coordinates = proposals(complexes, weights, device="cuda")
-```
+The previous GPU interface, `python -m fixed_dock --device cuda`, uses the 0.10.0 search and ranking procedure. Its [release guide](https://github.com/slavanaprienko/docking/blob/v0.10.0/fixed_dock/gpu/README.md), [CLI comparison](../../benchmarks/gpu/CLI.md), and [batched screening experiment](../../benchmarks/gpu/FLEX_SCREEN.md) describe earlier workloads. See [GPU research records](../../benchmarks/gpu/) for other experimental methods and their settings.
 
-The optimizer adjusts translation and rotation, including polar axes, and retains the best geometry score within 0.85 Å RMSD of the input. It uses continuous features before the CPU ranker's half-precision rounding and standardization. The 0.9 geometry fit is only one component of the ranker. A higher geometry score does not establish improved RMSD, physical validity or activity. Preserve the input pool as a control and evaluate experimental proposals separately.
-
-This first implementation materializes all ligand–receptor atom pairs within a batch. Lower the batch size for large receptors. CUDA reductions can differ slightly in rounding order. There is no validated GPU speedup or accuracy claim.
+For development of the geometry and ranking components, run `python -m unittest -v fixed_dock.gpu.test_geometry` in the built source environment.

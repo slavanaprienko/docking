@@ -769,6 +769,269 @@ std::vector<Seed> select_starts(const Ligand& ligand, const std::vector<Conforme
     return chosen;
 }
 
+// Keel: condition the largest rigid fragment on the receptor, then grow
+// independently articulated ligands from a diverse set of fragment placements.
+constexpr unsigned fragment_roots = 32;
+constexpr unsigned fragment_width = 6;
+
+struct FragmentClash {
+    unsigned atom, previous_atom;
+    float radius, cutoff_squared, weight;
+};
+
+struct FragmentGroup {
+    std::vector<unsigned> atoms;
+    std::vector<FragmentClash> clashes;
+    Vector angles;
+};
+
+std::vector<Seed> fragment_root_poses(const Grid& grid, Box box, const Ligand& ligand,
+                                      const SearchOptions& options, const FragmentGroup& root,
+                                      const std::vector<Conformer>& shapes, const std::vector<Seed>& starts,
+                                      std::span<const std::size_t> native_order, Vec& center) {
+    Ligand fragment;
+    fragment.atoms = ligand.atoms;
+    fragment.heavy_atoms = root.atoms;
+    std::vector<Conformer> root_shapes(1);
+    auto& shape = root_shapes.front();
+    shape.points.resize(ligand.atoms.size());
+    for (const auto i : root.atoms) center += ligand.atoms[i].position;
+    center = center * (1.0f / root.atoms.size());
+    for (const auto i : root.atoms) shape.points[i] = ligand.atoms[i].position - center;
+    const auto pairs = anchor_pairs(grid, fragment, shape);
+    const auto score = [&](const Transform& pose) {
+        float energy = 0;
+        for (const auto i : root.atoms)
+            energy += grid.sample(ligand.atoms[i].type, pose(shape.points[i])).score;
+        return energy;
+    };
+
+    constexpr unsigned orientations = 1024;
+    std::vector<Seed> pool(orientations * placements);
+    parallel_for(orientations, options.threads, [&](unsigned job) {
+        auto* out = pool.data() + job * placements;
+        const auto sample = orientation(0, job + 1, options.seed + 0x4b45454c);
+        const auto place = [&](Quaternion rotation, auto origins) {
+            for (const auto origin : origins) {
+                const Transform pose{rotation, origin};
+                *out++ = {pose, 0, score(pose)};
+            }
+        };
+        place_seeds(grid, box, fragment, shape, pairs, job + 1, sample, place);
+    });
+
+    // Recenter the native placements on the root of their articulated shape.
+    // Alternate ring geometries use different coordinate frames.
+    unsigned retained = 0;
+    for (const auto index : native_order) {
+        const auto& seed = starts[index];
+        const auto& native_shape = shapes[seed.conformer];
+        if (native_shape.geometry != 0) continue;
+        Vec local_center{};
+        for (const auto i : root.atoms) local_center += native_shape.points[i];
+        local_center = local_center * (1.0f / root.atoms.size());
+        const Transform pose{seed.pose.rotation, seed.pose(local_center)};
+        pool.push_back({pose, 0, score(pose)});
+        if (++retained == 96) break;
+    }
+
+    std::vector<std::size_t> order;
+    for (std::size_t j = 0; j < pool.size(); ++j)
+        if (std::isfinite(pool[j].score)) order.push_back(j);
+    std::stable_sort(order.begin(), order.end(), [&](auto a, auto b) {
+        return pool[a].score < pool[b].score;
+    });
+    order.resize(std::min(order.size(), std::size_t(fragment_roots) * 24));
+    return select_starts(fragment, root_shapes, pool, order, fragment_roots, .35f);
+}
+
+struct FragmentState {
+    Vector angles;
+    std::vector<Transform> frames;
+    std::vector<Vec> points;
+    float score;
+};
+
+struct FragmentExtension {
+    unsigned parent;
+    float angle;
+    Transform frame;
+    float score;
+};
+
+std::vector<FragmentState> grow_fragments(const Grid& grid, const Ligand& ligand,
+                                          std::span<const FragmentGroup> groups,
+                                          Transform root_frame, float root_score) {
+    const auto weights = grid.strain_weights();
+    FragmentState root{Vector(ligand.torsions.size()), std::vector<Transform>(groups.size()),
+                       std::vector<Vec>(ligand.atoms.size()), root_score};
+    root.frames[0] = root_frame;
+    for (const auto i : groups[0].atoms) root.points[i] = root_frame(ligand.atoms[i].position);
+    std::vector<FragmentState> beam;
+    beam.push_back(std::move(root));
+    std::vector<Vec> new_points(ligand.atoms.size());
+
+    for (unsigned g = 1; g < groups.size(); ++g) {
+        const auto& group = groups[g];
+        const auto& t = ligand.torsions[g - 1];
+        std::vector<FragmentExtension> extensions;
+        extensions.reserve(beam.size() * group.angles.size());
+        for (unsigned parent = 0; parent < beam.size(); ++parent) {
+            const auto& state = beam[parent];
+            const auto& frame = state.frames[t.parent_group];
+            for (const float angle : group.angles) {
+                const auto q = frame.rotation * Quaternion::axis_angle(t.axis, angle);
+                const Transform child{q, frame(t.pivot) - q.rotate(t.pivot)};
+                const float phase = t.periodicity * (angle - t.preference);
+                float score = state.score + .1f * weights.torsion * (1 - std::cos(phase));
+                for (const auto i : group.atoms) {
+                    new_points[i] = child(ligand.atoms[i].position);
+                    score += grid.sample(ligand.atoms[i].type, new_points[i]).score;
+                }
+                // The energy of each intergroup pair enters when its second
+                // group is assigned, using the same repulsion as internal().
+                for (const auto& pair : group.clashes) {
+                    const Vec d = new_points[pair.atom] - state.points[pair.previous_atom];
+                    const float squared = dot(d, d);
+                    if (squared >= pair.cutoff_squared) continue;
+                    const float overlap = pair.radius - std::sqrt(squared + 1e-8f);
+                    score += pair.weight * overlap * overlap;
+                }
+                if (std::isfinite(score)) extensions.push_back({parent, angle, child, score});
+            }
+        }
+        std::stable_sort(extensions.begin(), extensions.end(), [](const auto& a, const auto& b) {
+            return a.score < b.score;
+        });
+
+        // Angle-space diversity also preserves rotations of groups whose only
+        // heavy atom lies on the torsion axis but whose descendants can move.
+        const auto angular_distance = [&](const FragmentExtension& a, const FragmentExtension& b) {
+            const float delta = std::remainder(a.angle - b.angle, tau);
+            float squared = delta * delta;
+            for (unsigned j = 0; j + 1 < g; ++j) {
+                const float d = std::remainder(beam[a.parent].angles[j] - beam[b.parent].angles[j], tau);
+                squared += d * d;
+            }
+            return squared;
+        };
+        std::vector<const FragmentExtension*> selected;
+        for (const float radius : {tau / 8, 0.0f}) {
+            for (const auto& extension : extensions) {
+                if (selected.size() == fragment_width) break;
+                if (std::ranges::any_of(selected, [&](const auto* previous) {
+                    return angular_distance(extension, *previous) <= radius * radius;
+                })) continue;
+                selected.push_back(&extension);
+            }
+        }
+        std::vector<FragmentState> next;
+        next.reserve(selected.size());
+        for (const auto* extension : selected) {
+            auto state = beam[extension->parent];
+            state.angles[g - 1] = extension->angle;
+            state.frames[g] = extension->frame;
+            state.score = extension->score;
+            for (const auto i : group.atoms)
+                state.points[i] = extension->frame(ligand.atoms[i].position);
+            next.push_back(std::move(state));
+        }
+        beam = std::move(next);
+        if (beam.empty()) break;
+    }
+    return beam;
+}
+
+void add_fragment_starts(const Grid& grid, Box box, const Ligand& ligand, const SearchOptions& options,
+                         std::vector<Conformer>& shapes, std::vector<Seed>& starts) {
+    const auto limit = static_cast<unsigned>(starts.size() / 3);
+    if (!limit || ligand.torsions.size() < 8) return;
+    std::vector<FragmentGroup> groups(ligand.torsions.size() + 1);
+    for (const auto i : ligand.heavy_atoms) groups[ligand.atoms[i].group].atoms.push_back(i);
+    if (groups[0].atoms.size() < 3) return;
+
+    // Include rotamer wells, 30-degree intermediate bins, and the supplied
+    // angle. Deduplicate periodic equivalents before scoring.
+    for (unsigned g = 1; g < groups.size(); ++g) {
+        auto& angles = groups[g].angles;
+        const auto& t = ligand.torsions[g - 1];
+        const auto add = [&](float angle) {
+            angle = std::remainder(angle, tau);
+            if (std::ranges::none_of(angles, [&](float prior) {
+                return std::abs(std::remainder(angle - prior, tau)) < 1e-4f;
+            })) angles.push_back(angle);
+        };
+        for (unsigned j = 0; j < t.periodicity; ++j) add(t.preference + tau * j / t.periodicity);
+        for (unsigned j = 0; j < 12; ++j) add(t.preference + tau * j / 12);
+        add(0);
+    }
+    const auto weights = grid.strain_weights();
+    const auto add_clashes = [&](const auto& pairs, float scale, float weight) {
+        if (!weight) return;
+        for (const auto& p : pairs) {
+            unsigned i = p.first, j = p.second;
+            if (ligand.atoms[i].group < ligand.atoms[j].group) std::swap(i, j);
+            groups[ligand.atoms[i].group].clashes.push_back(
+                {i, j, scale * p.radius_sum, scale * scale * p.cutoff_squared, 5 * weight});
+        }
+    };
+    add_clashes(ligand.clash_pairs, contact, weights.nonbonded);
+    if (weights.one_four > 0) add_clashes(ligand.one_four_pairs, one_four_contact, weights.one_four);
+
+    std::vector<std::size_t> native_order(starts.size());
+    std::iota(native_order.begin(), native_order.end(), std::size_t{});
+    std::stable_sort(native_order.begin(), native_order.end(), [&](auto a, auto b) {
+        return starts[a].score < starts[b].score;
+    });
+    Vec root_center{};
+    const auto roots = fragment_root_poses(grid, box, ligand, options, groups[0],
+                                           shapes, starts, native_order, root_center);
+
+    // Each root's beam can run independently. Merge in root order for a
+    // deterministic search regardless of thread scheduling.
+    using Candidate = std::pair<Conformer, Seed>;
+    std::vector<std::vector<Candidate>> batches(roots.size());
+    parallel_for(static_cast<unsigned>(roots.size()), options.threads, [&](unsigned j) {
+        const auto& root = roots[j];
+        const Transform frame{root.pose.rotation, root.pose.origin - root.pose.rotation.rotate(root_center)};
+        auto beam = grow_fragments(grid, ligand, groups, frame, root.score);
+        Geometry geometry(ligand);
+        for (auto& state : beam) {
+            const auto center = geometry.build(ligand, state.angles);
+            const float strain = internal(ligand, state.angles, geometry.points, {}, {}, {}, weights);
+            const Transform pose{frame.rotation, frame(center)};
+            float score = strain;
+            for (const auto i : ligand.heavy_atoms) {
+                geometry.points[i] -= center;
+                score += grid.sample(ligand.atoms[i].type, pose(geometry.points[i])).score;
+            }
+            if (std::isfinite(score)) batches[j].emplace_back(
+                Conformer{std::move(state.angles), geometry.points, strain}, Seed{pose, 0, score});
+        }
+    });
+    std::vector<Conformer> fragment_shapes;
+    std::vector<Seed> pool;
+    for (auto& batch : batches) {
+        for (auto& [shape, seed] : batch) {
+            seed.conformer = static_cast<unsigned>(fragment_shapes.size());
+            pool.push_back(seed);
+            fragment_shapes.push_back(std::move(shape));
+        }
+    }
+    std::vector<std::size_t> order(pool.size());
+    std::iota(order.begin(), order.end(), std::size_t{});
+    std::stable_sort(order.begin(), order.end(), [&](auto a, auto b) {
+        return pool[a].score < pool[b].score;
+    });
+    auto chosen = select_starts(ligand, fragment_shapes, pool, order, limit, .35f);
+    for (std::size_t j = 0; j < chosen.size(); ++j) {
+        auto seed = chosen[j];
+        shapes.push_back(std::move(fragment_shapes[seed.conformer]));
+        seed.conformer = static_cast<unsigned>(shapes.size() - 1);
+        starts[native_order[starts.size() - chosen.size() + j]] = seed;
+    }
+}
+
 std::vector<Seed> starting_poses(const Grid& grid, Box box, const Ligand& ligand,
                                  const std::vector<Conformer>& shapes, const SearchOptions& options) {
     std::vector<std::vector<AnchorPair>> pairs;
@@ -1674,6 +1937,7 @@ std::vector<Result> refine_starts(const Grid& grid, Box box, const Ligand& ligan
     auto starts = at_box ? box_starts(grid, box, ligand, shapes, placement_budget)
                          : starting_poses(grid, box, ligand, shapes, placement_budget);
     if (!at_box) add_contact_starts(grid, ligand, shapes, options, starts);
+    if (options.fragment_beam && !at_box) add_fragment_starts(grid, box, ligand, options, shapes, starts);
     if (guide) {
         add_guided_starts(grid, ligand, shapes, *guide, starts);
         if (guide->use_reference_torsions) add_reference_start(grid, ligand, alternates, *guide, shapes, starts);

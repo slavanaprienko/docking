@@ -20,10 +20,10 @@ namespace {
 
 constexpr std::string_view usage =
     "usage: docking-pose-archive --receptor FILE --ligand FILE --center X Y Z --size X Y Z "
-    "[--chain ID] [--search-budget full|half|quarter] [--seed N] [--threads N] [--pose-ranker FDPOSE1 | --training] "
+    "[--chain ID] [--search-budget full|half|quarter] [--seed N] [--threads N] [--fragment-beam] [--pose-ranker FDPOSE1 | --training] "
     "[--historical-guide FDHMAP1 --historical-output FDHIST1 [--historical-arms both|free|release]]\n"
     "       docking-pose-archive --worker --receptor FILE --center X Y Z --size X Y Z "
-    "[--chain ID] [--search-budget full|half|quarter] [--threads N] --pose-ranker FDPOSE1";
+    "[--chain ID] [--search-budget full|half|quarter] [--threads N] [--fragment-beam] --pose-ranker FDPOSE1";
 constexpr unsigned mode_limit = 24;
 constexpr std::uint32_t ranked_flag = 1, training_flag = 2;
 static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559);
@@ -34,6 +34,7 @@ struct Options {
     float site_strength = 1.6f;
     bool site_extra = false;
     bool pocket_triplets = false;
+    bool fragment_beam = false;
     std::string chain;
     std::optional<dock::Vec> center, size;
     std::uint64_t seed = 1;
@@ -78,6 +79,7 @@ Options parse(int argc, char** argv) {
         else if (name == "--site-strength") options.site_strength = coordinate(value());
         else if (name == "--site-extra") options.site_extra = true;
         else if (name == "--pocket-triplets") options.pocket_triplets = true;
+        else if (name == "--fragment-beam") options.fragment_beam = true;
         else if (name == "--historical-guide") options.historical_guide = value();
         else if (name == "--historical-output") options.historical_output = value();
         else if (name == "--historical-arms") {
@@ -479,6 +481,7 @@ std::string build_archive(const Options& options, std::span<const dock::Atom> re
     search.contact_triplets = triplets;
     std::vector<dock::Result> pool;
     const bool guided = !options.site_field.empty();
+    search.fragment_beam = options.fragment_beam && !guided;
     std::vector<dock::SiteMarker> marker;
     if (guided) {
         std::ifstream input(options.site_field);
@@ -499,6 +502,7 @@ std::string build_archive(const Options& options, std::span<const dock::Atom> re
         biased.add_site_prior(marker, options.site_strength, options.threads);
         std::vector<dock::Result> extra;
         auto guided_search = search;
+        guided_search.fragment_beam = options.fragment_beam;
         if (options.site_extra) {
             guided_search.starts /= 2;
             guided_search.box_restart /= 2;

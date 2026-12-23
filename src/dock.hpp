@@ -193,6 +193,7 @@ struct SearchOptions {
     float hydration_weight = 1;
     float water_bridge = 0;
     std::span<const ContactTriplet> contact_triplets;
+    bool fragment_beam = false;
 
     void thorough(bool walks = false) {
         starts = 768;

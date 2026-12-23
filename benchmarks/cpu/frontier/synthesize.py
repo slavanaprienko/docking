@@ -53,7 +53,9 @@ def run(request):
     row, models, output = request
     torch.set_num_threads(1)
     panel, key = row["panel"], row["key"]
-    source = ROOT / "allowed" / panel / key
+    root = models.get("root", ROOT)
+    native_path = models.get("native", NATIVE)
+    source = root / "allowed" / panel / key
     destination = output / panel / key
     destination.mkdir(parents=True, exist_ok=True)
     receipt = destination / "result.json"
@@ -62,7 +64,7 @@ def run(request):
     start = time.perf_counter()
     try:
         receptor, ligand = source / "receptor.cif", source / "ligand.cif"
-        with np.load(ROOT / "raw-pools" / panel / key / "pool.npz") as data:
+        with np.load(root / "raw-pools" / panel / key / "pool.npz") as data:
             pool = dict(data)
         graph = heavy_graph(read_ccd_block(gemmi.cif.read_file(str(ligand)).sole_block())[0])
         names = tuple(atom.GetProp("ccd_name") for atom in graph.GetAtoms())
@@ -75,13 +77,14 @@ def run(request):
             with np.load(source / "marker.npz") as marker:
                 points, marker_elements = marker["points"], marker["elements"]
             prior = rosette.Rosette(points, marker_elements)
-        ranked = frontier.predict(receptor, ligand, pool, MODELS, NATIVE, inlay=prior,
+        ranked = frontier.predict(receptor, ligand, pool, MODELS, native_path, inlay=prior,
                                    elements=elements, quay_model=models["quay"] if prior is not None else None,
                                    draft_model=models["draft"] if prior is not None else None,
                                    shoal_model=models["shoal"] if prior is not None else None,
                                    shoal_threshold=models["shoal_threshold"],
                                    spinnaker_model=models["spinnaker"] if prior is not None else None,
-                                   wide_rank=prior is None, threads=1)
+                                   sieve_model=models.get("sieve"),
+                                   wide_rank=prior is None and models.get("sieve") is None, threads=1)
         ranking_seconds = time.perf_counter() - start
         shortlist = destination / "shortlist"
         shortlist.mkdir(exist_ok=True)
@@ -94,7 +97,7 @@ def run(request):
         error = None
         if len(ranked.xyz) > 1 and models["ballast"] is not None:
             try:
-                native = precision.library(NATIVE)
+                native = precision.library(native_path)
                 atom, edges = binnacle.atom_features(receptor, ligand, names, ranked.xyz, native=native)
                 interactions = precision.physics.encode(receptor, ligand, names, ranked.xyz, native=native).matrix()
                 atom_delta = np.asarray(ranked.diagnostics["atom_adjustment"])
@@ -132,11 +135,15 @@ if __name__ == "__main__":
     parser.add_argument("--draft", type=Path)
     parser.add_argument("--shoal", type=Path)
     parser.add_argument("--spinnaker", type=Path)
+    parser.add_argument("--sieve", type=Path, help="Optional full-archive candidate-preservation model")
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--native", type=Path, default=NATIVE)
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--suffix", default="-expanded")
     args = parser.parse_args()
-    rows = json.loads((ROOT / "allowed/roster.json").read_text())
+    rows = json.loads((args.root / "allowed/roster.json").read_text())
     # A fixed ordering provides a diverse, repeatable smoke run and checkpoints.
     rows.sort(key=lambda row: hashlib.sha256(("synthesis-17" + row["panel"] + row["key"]).encode()).digest())
     if args.limit:
@@ -151,9 +158,12 @@ if __name__ == "__main__":
         receipt = json.loads(args.spinnaker.with_suffix(".json").read_text())
         if hashlib.sha256(args.quay.read_bytes()).hexdigest() != receipt["teacher_sha256"]:
             parser.error("Spinnaker was trained with a different Quay model")
+    if args.sieve is not None and any(model is not None for model in (args.draft, args.shoal, args.spinnaker)):
+        parser.error("Sieve is an alternative to Draft, Shoal and Spinnaker candidate selection")
     models = dict(quay=args.quay, ballast=args.ballast, draft=args.draft,
-                  shoal=args.shoal, shoal_threshold=threshold, spinnaker=args.spinnaker)
-    output = ROOT / f"synthesis{args.suffix}"
+                  shoal=args.shoal, shoal_threshold=threshold, spinnaker=args.spinnaker,
+                  sieve=args.sieve, root=args.root.resolve(), native=args.native.resolve())
+    output = args.output or args.root / f"synthesis{args.suffix}"
     output.mkdir(exist_ok=True)
     (output / "roster.json").write_text(json.dumps(rows))
     with ProcessPoolExecutor(args.workers) as pool:

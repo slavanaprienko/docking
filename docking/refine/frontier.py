@@ -3,19 +3,22 @@
 from pathlib import Path
 import numpy as np
 
-from . import precision as P, meridian, sextant, quay, draft, shoal, spinnaker
+from . import precision as P, meridian, sextant, quay, draft, shoal, spinnaker, sieve
 
 
 def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, modes=9,
             threads=1, plan=None, examples=None, inlay=None, elements=None,
             site_early=False, meridian_model=None, sextant_model=None, wide_rank=False,
-            quay_model=None, draft_model=None, shoal_model=None, shoal_threshold=0., spinnaker_model=None):
+            quay_model=None, draft_model=None, shoal_model=None, shoal_threshold=0., spinnaker_model=None,
+            sieve_model=None):
     if plan is not None:
         raise ValueError("Frontier ranking currently requires an ordinary independent pocket")
     if shoal_model is not None and (quay_model is None or wide_rank or draft_model is not None):
         raise ValueError("Shoal requires the ordinary site-guided Quay candidate set")
     if spinnaker_model is not None and (quay_model is None or wide_rank or draft_model is not None or shoal_model is not None):
         raise ValueError("Spinnaker requires the ordinary site-guided Quay candidate set")
+    if sieve_model is not None and (wide_rank or draft_model is not None or shoal_model is not None or spinnaker_model is not None):
+        raise ValueError("Sieve requires an independent full archive and ordinary downstream candidate ranking")
     model_dir = Path(model_dir).resolve()
     x,e,ev,pr,names,base,ranked = P.validate(pool)
     if min(len(base),len(ranked)) < 24:
@@ -23,7 +26,28 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
     native = P.library(library_path)
     cold = P.candidates(ev,pr)
     prior = np.zeros(len(x))
-    if wide_rank:
+    sieve_info = {}
+    if sieve_model is not None:
+        if elements is None:
+            raise ValueError("Sieve requires ligand heavy-atom elements")
+        if site_early and inlay is None:
+            raise ValueError("Early site scoring requires a marker")
+        settings = sieve.configuration(str(Path(sieve_model).resolve()))
+        marker, marker_elements = None, None
+        ordinary = cold
+        if inlay is not None:
+            prior = inlay.adjustment(x, elements)
+            marker, marker_elements = inlay.points, inlay.elements
+            if site_early:
+                ordinary = np.union1d(cold, P.candidates(ev + prior, pr + prior))
+        learned = sieve.scores(sieve_model, x, elements, e, ev, pr, receptor, ligand, tuple(names),
+                               marker=marker, marker_elements=marker_elements, site_adjustment=prior, chain=chain)
+        ids, added = sieve.select(x, learned, ordinary, additional=settings[0], diversity=settings[1])
+        if inlay is not None and not site_early:
+            prior -= prior[cold].mean()
+        sieve_info.update(sieve=True, sieve_additional=added.tolist(), sieve_retained=ids.tolist(),
+                          sieve_budget=settings[0], sieve_diversity=settings[1])
+    elif wide_rank:
         ids = np.arange(len(x), dtype=np.intp)
         if inlay is not None:
             prior = inlay.adjustment(x, elements)
@@ -54,7 +78,7 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
     features = matrix.astype(np.float16).astype(np.float64)
     atom = P.choice.shift(receptor,ligand,pool,ids,model_dir/"choice",chain,native=native,threads=threads)
     linear = (features*np.sqrt(25./len(names)))@P.coefficients(model_dir)
-    if wide_rank or draft_model is not None:
+    if wide_rank or draft_model is not None or sieve_model is not None:
         reference = linear[np.searchsorted(ids, cold)]
         linear = np.clip((linear-reference.mean()) / max(reference.std(), .08), -2.5, 2.5)
     else:
@@ -72,7 +96,15 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
                                      ev[ids], pr[ids], atom, linear_adjustment, prior[ids])
         prediction = quay.load(str(Path(quay_model).resolve())).predict(quay_features, num_threads=1)
         correction += 1.6 * P._scaled(prediction, .2)
-    if wide_rank or draft_model is not None:
+    if sieve_model is not None:
+        mass, preference = ev[ids] + correction, pr[ids] + correction
+        if len(ids) <= 376:
+            covered = P.cover(native, x[ids], mass[None], preference[None])[0]
+        else:
+            covered = sieve.cover(x[ids], mass, preference)
+        order = ids[covered]
+        sieve_info["sieve_covered"] = ids.tolist()
+    elif wide_rank or draft_model is not None:
         mass, preference = ev[ids] + correction, pr[ids] + correction
         covered = P.candidates(mass, preference)
         order = ids[covered[P.cover(native, x[ids[covered]], mass[covered][None],
@@ -97,4 +129,5 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
               site_early=site_early,meridian=meridian_model is not None,
               sextant=sextant_model is not None, wide_rank=wide_rank, quay=quay_model is not None,
               draft=draft_model is not None, shoal=shoal_model is not None, spinnaker=spinnaker_model is not None)
+    info.update(sieve_info)
     return P.Refined(picked,x[picked].astype(float),moved[:modes],e[picked].copy(),info)

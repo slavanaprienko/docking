@@ -4,13 +4,38 @@ Predict how a small molecule fits into a known protein pocket. **Trim** runs on 
 
 ## PoseX-CD Human 463 — Independent Pocket
 
-Suppose a crystal structure shows how molecule A binds. Can we predict where molecule B will bind? We tested that question on 463 human cross-docks across 128 receptor structures. A different bound molecule defined the pocket for each receptor. We used the query’s crystal pose only to score predictions.
+A different bound molecule defined each pocket. The query’s crystal pose was used only for evaluation.
+
+A different bound molecule defined each pocket. The query’s crystal pose was used only for evaluation.
 
 <!-- results -->
-Benchmark in progress. Full results will replace this paragraph before publication.
+**Preliminary results.** Each table ranks engines by valid first poses before relaxation on cases scored by every engine in that table. The other columns show coverage so far. Each complete row has 463 cases at both stages.
+
+### CPU docking
+
+| Engine | Before, same 229 cases | Before, all scored | After, all scored | Batch s/output |
+|---|---:|---:|---:|---:|
+| **Trim** | 79/229 (34.5%) | 160/463 | 141/406 | 0.85 |
+| smina | 60/229 (26.2%) | 60/229 | 7/32 | 5.03 |
+| AutoDock Vina | 57/229 (24.9%) | 128/463 | 121/427 | 4.68 |
+| QuickVina 2 | 50/229 (21.8%) | 120/463 | 75/312 | 6.45 |
+
+### GPU docking
+
+| Engine | Before, same 96 cases | Before, all scored | After, all scored | Batch s/output |
+|---|---:|---:|---:|---:|
+| **Mooring** | 44/96 (45.8%) | 202/463 | 212/463 | 2.81 |
+| GNINA | 40/96 (41.7%) | 146/347 | 114/258 | 9.51 |
+| Uni-Dock | 23/96 (24.0%) | 93/316 | 6/28 | 3.43 |
+| SurfDock | 22/96 (22.9%) | 119/463 | 165/463 | 3.02 |
+| Uni-Dock 2 | 22/96 (22.9%) | 75/265 | 0/3 | 2.78 |
+| Vina-GPU 2.1 | 21/96 (21.9%) | 36/150 | 1/16 | 5.87 |
+| AutoDock-GPU | 20/96 (20.8%) | 87/350 | 0/4 | 2.61 |
+
+Batch times show average seconds between successful docking outputs on a shared machine. Worker counts differ. These measurements exclude relaxation and do not predict how long a single query will take.
 <!-- /results -->
 
-A hit means the **first pose** came within 2 Å of a crystal pose after pocket alignment and passed all 20 physical checks. Failed cases count as misses. The first column of results measures what each engine returned. The second measures what happened when we minimized that same pose with OpenMM. This extra step runs separately from the docking commands.
+A hit means the **first pose** came within 2 Å of a crystal pose after pocket alignment and passed all 20 physical checks. Failed cases count as misses. “Before” measures the pose each engine returned. “After” measures the same pose following OpenMM minimization. This extra step runs separately from the docking commands.
 
 All engines started with the same receptor, query conformer and source of pocket information. They used that information differently. Trim and the other box-based engines used the bounds of molecule A. SurfDock used A to crop a molecular surface. Mooring also compared candidate poses with A’s shape and protein contacts. The engines had different search budgets.
 

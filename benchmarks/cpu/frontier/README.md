@@ -38,6 +38,24 @@ Fender was applied to every first pose from Quay (the broad candidate scorer was
 
 [Per-case verification results and correction times](physical-refinement-results.csv). These are integrated, bounded docking refinement experiments, using the original receptor geometry. The timing receipts measure the correction on stored predictions during concurrent CPU workloads.
 
+## Learned selection after Quay
+
+The first expanded Ballast model uses 31,850 external docking archives, including both cross-docks and independently generated redocks. Training and validation use 23,224 and 8,626 examples from disjoint protein accessions. On the validation set the site head increased geometric first-pose recovery from 2,570 to 2,862 of 5,404 cases. The box head increased recovery from 3,995 to 4,406 of 8,626.
+
+The model was applied to the nine poses returned by the existing Quay model trained on 2,807 external cross-docks. Fender corrected the selected pose. All variants below share the same saved native candidate pools and pinned evaluation. The original full panels supply the denominators; three missing Astex pools count as misses.
+
+| Benchmark | Quay + Fender | Quay + Ballast + Fender | Gained | Lost |
+|---|---:|---:|---:|---:|
+| Astex Non-native | 385/1,112 | 403/1,112 | 38 | 20 |
+| PoseX-CD | 229/463 | 233/463 | 10 | 6 |
+| PoseBusters v2 | 189/308 | 190/308 | 11 | 10 |
+| Wierbowski | 45/178 | 47/178 | 8 | 6 |
+| Tide 2026 | 17/33 | 17/33 | 1 | 1 |
+
+The additional atom-context selection took an average of 0.24–0.52 seconds per case across the panels during the shared Linux CPU run. [Per-case results](ballast-secondary-results.csv). These are replay results from saved pools, whereas the 0.14 release reports fresh end-to-end invocations.
+
+Shoal uses the expanded cross-docking archives to measure spatial agreement between poses and their chemistry and search scores. Its training excludes the 2,807 examples used by its fixed Quay teacher. Its validation partition also excludes the teacher's protein accessions.
+
 ## Experiment environment
 
 Run from the checkout root. The training scripts use the extracted inputs, answers, and prior outputs under `build/frontier`, and the independent training corpus under `../sol_corpus/full`. The full score scripts require the pinned PoseBusters 0.4.4/RDKit 2024.09.1 evaluator. Python ranking experiments require LightGBM 4.6.0 in the development environment. The shape generator uses RDKit 2024.09.1. The candidate generation and model training environment uses the repository's standard RDKit version.

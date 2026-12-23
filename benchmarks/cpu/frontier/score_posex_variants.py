@@ -64,7 +64,9 @@ def score(directory, shard=0, shards=1):
                         except Exception as error:
                             result = dict(error=repr(error), geometry=False, joint=False)
                         results[prediction.stem] = result
-                (folder / "scores.json").write_text(json.dumps(results))
+                partial = folder / "scores.tmp"
+                partial.write_text(json.dumps(results))
+                partial.replace(folder / "scores.json")
                 print(key, {name: value["joint"] for name, value in results.items()}, flush=True)
             if not folders:
                 time.sleep(10)

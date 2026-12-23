@@ -41,7 +41,7 @@ def run(folder):
                         value.update(rmsd=float(r.rmsd)if pd.notna(r.rmsd)else None,geometry=bool(geometry),joint=bool(geometry and all(pd.notna(r[k])and bool(r[k])for k in fields)))
             except Exception as ex:value=dict(error=repr(ex),geometry=False,joint=False)
         cache[key_bytes]=value;saved[file.stem]=value
-    out.write_text(json.dumps(saved));print(panel,key,flush=True)
+    partial=out.with_suffix('.tmp');partial.write_text(json.dumps(saved));partial.replace(out);print(panel,key,flush=True)
 
 if __name__=='__main__':
     with ProcessPoolExecutor(int(os.environ.get("DOCKING_EVAL_WORKERS", "1")))as pool:

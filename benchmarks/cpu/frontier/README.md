@@ -105,6 +105,19 @@ The top-nine endpoint uses the nine raw ranked poses, before Fender. The first-p
 
 Grapnel adds partial scaffold anchors using the coordinates and inferred connectivity of the site marker. On the 210 occupied high-flexibility cases, the Ballast and Fender control recovered 16 valid first poses, and adding Grapnel also recovered 16. This sampling strategy is retained for research.
 
+Weft uses the same allowed partial scaffold correspondences to condition independent ETKDG conformer generation, followed by tethered force-field optimization and stereochemical checks. It passes up to four locally optimized alternate conformers to native search while preserving the native search budget. It generated alternate conformers in 185 of the 210 occupied, high-flexibility cases. All 210 cases completed. The fresh ordinary Quay and Ballast ensemble search provides the matched control.
+
+| Panel | Cases | Ordinary first pose | Weft first pose | Ordinary valid top-nine | Weft valid top-nine |
+|---|---:|---:|---:|---:|---:|
+| Astex | 163 | 8 | 41 | 20 | 74 |
+| PoseX-CD | 6 | 3 | 4 | 4 | 4 |
+| Wierbowski | 38 | 4 | 2 | 6 | 5 |
+| Tide | 3 | 1 | 2 | 2 | 2 |
+
+Of the 163 Astex cases, 133 use the same flexible HIV protease query, and recovery for that query increases from 3 to 33. Mean conformer generation took 4.90 seconds and the complete prepared-input Weft experiment took 8.50 seconds per eligible case during the shared CPU run. [Per-case results](weft-results.csv).
+
+A deterministic research configuration applies Weft to occupied pockets with at least nine RDKit rotatable bonds and uses fresh Spinnaker with the Ballast ensemble elsewhere. Composing the fresh outputs under this rule gives 413 Astex, 239 PoseX, 192 PoseBusters, 51 Wierbowski and 19 Tide recoveries, for 914/2,094 overall. Its integrated execution and matched latency remain to be measured.
+
 ## Wider atom-context learning
 
 Spinnaker learns to select from the 24 candidates retained by Quay before the final nine-pose shortlist. Training uses 22,012 external cross-docks and validation uses 7,547 cross-docks disjoint from the fixed Quay teacher's protein accessions. The site head recovered 4,043 geometric first poses out of 7,547 validation cases, compared with 3,740 from the teacher and an oracle of 5,656.

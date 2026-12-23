@@ -21,7 +21,7 @@ from benchmarks.cpu.frontier.synthesize import MODELS, NATIVE, ROOT, placed, wri
 from benchmarks.pose_ranking.archive import predict
 from benchmarks.run import read_ccd_block
 from docking.inputs import heavy_graph
-from docking.refine import ballast, binnacle, frontier, loom, precision, quay, rosette, weft
+from docking.refine import ballast, binnacle, frontier, loom, precision, quay, rigging, rosette, weft
 from docking.refine.choice._site_inputs import Receptor
 
 
@@ -42,6 +42,7 @@ class Settings:
     weft_min_rotors: int
     weft_max_rotors: int | None
     loom: bool = False
+    rigging_model: Path | None = None
 
 
 def case_order(row):
@@ -131,6 +132,19 @@ def copy_choice(directory, source, target):
         shutil.copyfile(directory / f"{source}{suffix}", directory / f"{target}{suffix}")
 
 
+def calibrated_choice(ranking):
+    scores, penalty, threshold = ranking
+    adjusted = scores - penalty * np.log1p(np.arange(len(scores)))
+    best = int(np.argmax(adjusted))
+    return best if adjusted[best] - adjusted[0] >= threshold else 0
+
+
+def ballast_choice(rankings):
+    if not rankings:
+        return 0
+    return calibrated_choice(rankings[0]) if len(rankings) == 1 else ballast.ensemble_choice(rankings)
+
+
 def ballot(models, receptor, ligand, names, ranked, elements, marker, marker_elements, native_path):
     if not models or len(ranked.xyz) < 2:
         return 0
@@ -142,12 +156,42 @@ def ballot(models, receptor, ligand, names, ranked, elements, marker, marker_ele
         np.asarray(ranked.diagnostics["atom_adjustment"]),
         np.asarray(ranked.diagnostics["displacement_A"]), marker, marker_elements)
     rankings = [ballast.scores(model, atom, edges, features, site=marker is not None) for model in models]
-    if len(rankings) == 1:
-        scores, penalty, threshold = rankings[0]
-        adjusted = scores - penalty * np.log1p(np.arange(len(scores)))
-        best = int(np.argmax(adjusted))
-        return best if adjusted[best] - adjusted[0] >= threshold else 0
-    return ballast.ensemble_choice(rankings)
+    return ballast_choice(rankings)
+
+
+def joint_ballot(settings, receptor, ligand, names, ranked, elements, marker, marker_elements):
+    """Evaluate both selectors from one native atom and physics feature pass."""
+    choices = {"rigging": 0}
+    if settings.ballast_models:
+        choices.update(ballast=0, ensemble=0)
+    if len(ranked.xyz) < 2:
+        return choices, dict.fromkeys(choices, 0.)
+    start = time.perf_counter()
+    native = precision.library(settings.native)
+    atom, edges, box, geometry, context = rigging.coordinate_contexts(
+        receptor, ligand, names, ranked.xyz, elements, ranked.input_energy,
+        np.asarray(ranked.diagnostics["atom_adjustment"]),
+        np.asarray(ranked.diagnostics["displacement_A"]), native=native,
+        marker=marker, marker_elements=marker_elements)
+    context_seconds = time.perf_counter() - start
+    begin = time.perf_counter()
+    rankings = [ballast.scores(model, atom, edges, context, site=marker is not None)
+                for model in settings.ballast_models]
+    timings = {}
+    if rankings:
+        choices["ballast"] = ballast_choice(rankings)
+        timings["ballast"] = context_seconds + time.perf_counter() - begin
+    ballast_seconds = time.perf_counter() - begin if rankings else 0.
+    begin = time.perf_counter()
+    score = rigging.scores(settings.rigging_model, atom, edges, box, geometry, metadata_available=True)
+    choices["rigging"] = calibrated_choice(score)
+    rigging_seconds = time.perf_counter() - begin
+    timings["rigging"] = context_seconds + rigging_seconds
+    if rankings:
+        begin = time.perf_counter()
+        choices["ensemble"] = ballast.ensemble_choice([*rankings, score])
+        timings["ensemble"] = context_seconds + ballast_seconds + rigging_seconds + time.perf_counter() - begin
+    return choices, timings
 
 
 def rank_arm(label, stem, ranked, ranking_seconds, settings, receptor, ligand, graph, molecule, names,
@@ -164,11 +208,19 @@ def rank_arm(label, stem, ranked, ranking_seconds, settings, receptor, ligand, g
     accurate_refinement_seconds = first_refinement_seconds
     accurate_ready_wall = first_ready_wall
     selected = first
+    extra_choices, extra_timings = {}, {}
+    if settings.rigging_model is not None:
+        extra_choices, extra_timings = joint_ballot(settings, receptor, ligand, names, ranked,
+                                                    elements, marker, marker_elements)
     if settings.ballast_models:
-        selection_start = time.perf_counter()
-        chosen = ballot(settings.ballast_models, receptor, ligand, names, ranked, elements,
-                        marker, marker_elements, settings.native)
-        selection_seconds = time.perf_counter() - selection_start
+        if settings.rigging_model is None:
+            selection_start = time.perf_counter()
+            chosen = ballot(settings.ballast_models, receptor, ligand, names, ranked, elements,
+                            marker, marker_elements, settings.native)
+            selection_seconds = time.perf_counter() - selection_start
+        else:
+            chosen = extra_choices["ballast"]
+            selection_seconds = extra_timings["ballast"]
         if chosen:
             physical_start = time.perf_counter()
             selected = write_and_correct(placed(molecule, ranked.xyz[chosen]), graph, rec, destination, ballast_label)
@@ -176,9 +228,31 @@ def rank_arm(label, stem, ranked, ranking_seconds, settings, receptor, ligand, g
         else:
             copy_choice(destination, label, ballast_label)
         accurate_ready_wall = time.perf_counter() - case_start
+    written = {0: (label, first, first_refinement_seconds)}
+    if chosen:
+        written[chosen] = (ballast_label, selected, accurate_refinement_seconds)
+    selectors = {}
+    selections = {"ballast": chosen + 1}
+    for method in ("rigging", "ensemble"):
+        if method not in extra_choices:
+            continue
+        index = extra_choices[method]
+        name = f"{label}-{method}"
+        if index in written:
+            previous_name, repaired, refinement_seconds = written[index]
+            copy_choice(destination, previous_name, name)
+        else:
+            physical_start = time.perf_counter()
+            repaired = write_and_correct(placed(molecule, ranked.xyz[index]), graph, rec, destination, name)
+            refinement_seconds = time.perf_counter() - physical_start
+            written[index] = (name, repaired, refinement_seconds)
+        selections[method] = index + 1
+        selectors[method] = dict(rank=index + 1, selection_seconds=extra_timings[method],
+                                 refinement_seconds=refinement_seconds,
+                                 ready_wall_seconds=time.perf_counter() - case_start, repair=repaired)
     serialization_start = time.perf_counter()
     save_shortlist(destination / "shortlist", stem, molecule, ranked)
-    return dict(raw_poses=len(ranked.xyz), chosen=chosen + 1, selections={"ballast": chosen + 1},
+    return dict(raw_poses=len(ranked.xyz), chosen=chosen + 1, selections=selections, selectors=selectors,
                 fallback=ranked.diagnostics.get("fallback"), ranking_seconds=ranking_seconds,
                 selection_seconds=selection_seconds, first_refinement_seconds=first_refinement_seconds,
                 accurate_refinement_seconds=accurate_refinement_seconds,
@@ -197,6 +271,16 @@ def profile(arm, label, common_seconds, *, accurate=False, ballast_enabled=False
                 selection_seconds=selection_seconds, refinement_seconds=refinement_seconds,
                 stage_sum_seconds=common_seconds + arm["ranking_seconds"] + selection_seconds + refinement_seconds,
                 ready_wall_seconds=arm["accurate_ready_wall_seconds"] if selected else arm["first_ready_wall_seconds"])
+
+
+def selector_profile(arm, label, method, common_seconds):
+    details = arm["selectors"][method]
+    selection_seconds, refinement_seconds = details["selection_seconds"], details["refinement_seconds"]
+    return dict(choice=f"{label}-{method}", shortlist="poses" if label == "quay" else label,
+                rank=details["rank"], ranking_seconds=arm["ranking_seconds"],
+                selection_seconds=selection_seconds, refinement_seconds=refinement_seconds,
+                stage_sum_seconds=common_seconds + arm["ranking_seconds"] + selection_seconds + refinement_seconds,
+                ready_wall_seconds=details["ready_wall_seconds"])
 
 
 def run(request):
@@ -286,6 +370,8 @@ def run(request):
                     copy_choice(destination, "quay", "spinnaker")
                     if settings.ballast_models:
                         copy_choice(destination, "ballast", "spinnaker-ballast")
+                    for method in base["selectors"]:
+                        copy_choice(destination, f"quay-{method}", f"spinnaker-{method}")
                     shortlist = destination / "shortlist"
                     shutil.copyfile(shortlist / "poses.sdf", shortlist / "spinnaker.sdf")
                     shutil.copyfile(shortlist / "ranking.json", shortlist / "spinnaker-ranking.json")
@@ -298,6 +384,10 @@ def run(request):
             copy_choice(destination, fast["choice"], "fast")
             copy_choice(destination, accurate["choice"], "accurate")
             result["profiles"] = dict(fast=fast, accurate=accurate)
+            for method in last["selectors"]:
+                selected = selector_profile(last, accurate_label, method, common)
+                copy_choice(destination, selected["choice"], method)
+                result["profiles"][method] = selected
         result["prepared_wall_seconds"] = time.perf_counter() - start
         result["seconds"] = result["prepared_wall_seconds"]
         atomic_json(receipt, result)
@@ -328,7 +418,7 @@ def timing_summary(rows, output):
     for panel, cases in groups.items():
         summary = {key: statistics([case[key] for case in cases]) for key in
                    ("preparation_seconds", "generation_seconds", "native_seconds", "prepared_wall_seconds")}
-        for profile_name in ("fast", "accurate"):
+        for profile_name in cases[0]["profiles"]:
             summary[profile_name] = {key: statistics([case["profiles"][profile_name][key] for case in cases])
                                      for key in ("ranking_seconds", "selection_seconds", "refinement_seconds",
                                                  "stage_sum_seconds", "ready_wall_seconds")}
@@ -345,6 +435,7 @@ def main():
     parser.add_argument("--spinnaker", type=Path)
     parser.add_argument("--ballast", type=Path, action="append", default=[], help="Repeat for a Ballast ensemble")
     parser.add_argument("--other-ballast", type=Path)
+    parser.add_argument("--rigging", type=Path, help="Evaluate Rigging alone and, with Ballast, their standardized ensemble")
     conditioning = parser.add_mutually_exclusive_group()
     conditioning.add_argument("--weft", action="store_true", help="Condition occupied queries within the RDKit rotor range")
     conditioning.add_argument("--loom", action="store_true", help="Condition occupied queries on compatible distant scaffold islands")
@@ -382,7 +473,7 @@ def main():
         upper = str(args.weft_max_rotors) if args.weft_max_rotors is not None else "plus"
         suffix = f"-rotors{args.weft_min_rotors}-{upper}"
     method = "-loom" if args.loom else "-weft" if args.weft else ""
-    output = args.output or args.root / ("pareto-" + args.budget + method
+    output = args.output or args.root / ("pareto-" + args.budget + method + ("-rigging" if args.rigging else "")
                                          + suffix + ("-timing" if args.timing_sample else ""))
     output.mkdir(parents=True, exist_ok=True)
     quay_hash = hashlib.sha256(args.quay.read_bytes()).hexdigest()
@@ -392,10 +483,11 @@ def main():
             parser.error("Spinnaker teacher checkpoint mismatch")
     settings = Settings(args.root.resolve(), args.binary.resolve(), args.native.resolve(), args.quay.resolve(),
                         args.spinnaker.resolve() if args.spinnaker else None, tuple(path.resolve() for path in models),
-                        output.resolve(), args.budget, args.weft, args.weft_min_rotors, args.weft_max_rotors, args.loom)
+                        output.resolve(), args.budget, args.weft, args.weft_min_rotors, args.weft_max_rotors, args.loom,
+                        args.rigging.resolve() if args.rigging else None)
     workers = 1 if args.timing_sample else args.workers
     paths = (args.binary, args.native, RANKER, args.quay, *models,
-             *((args.spinnaker,) if args.spinnaker else ()))
+             *((args.spinnaker,) if args.spinnaker else ()), *((args.rigging,) if args.rigging else ()))
     configuration = dict(budget=args.budget, seed=17, weft=args.weft, workers=workers,
                          weft_min_rotors=args.weft_min_rotors, weft_max_rotors=args.weft_max_rotors,
                          only_weft_eligible=args.only_weft_eligible,
@@ -404,6 +496,8 @@ def main():
                          input_sha256={str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths})
     if args.loom:
         configuration["loom"] = True
+    if args.rigging:
+        configuration["rigging"] = str(settings.rigging_model)
     config_path = output / "configuration.json"
     if config_path.exists() and json.loads(config_path.read_text()) != configuration:
         parser.error("Existing Pareto output belongs to a different configuration")

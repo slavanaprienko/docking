@@ -175,6 +175,19 @@ The Compass experiment reduces the learned field strength during native optimiza
 
 Compass generates 86 successful first poses on cases missed by the ordinary search. Its net result remains weaker across the five panels, reflecting a 22-pose loss on PoseBusters. [Per-case results](compass-results.csv).
 
+Breakwater adds local energy supervision to the decoy-ranking loss. It uses 11,721 permitted external crystals, generating 433,677 examples including their original poses and symmetric rigid perturbations at 0.5, 1 and 2 Å. The selected field ranks 95.2% of the held-out perturbations above their crystal structure's energy at the selected strength, compared with 89.4% for the initial Tessera coefficients at the same strength. Its sampled decoy-list recovery is 3,503/8,084.
+
+| Benchmark | Ordinary search | Tessera | Breakwater |
+|---|---:|---:|---:|
+| Astex Non-native | 377 | 342 | 365 |
+| PoseX-CD | 238 | 227 | 236 |
+| PoseBusters v2 | 192 | 96 | 140 |
+| Wierbowski | 52 | 47 | 49 |
+| Tide 2026 | 17 | 13 | 15 |
+| **Total** | **876** | **725** | **805** |
+
+Local physical supervision improves the learned field's actual search relative to the initial Tessera model. The ordinary search remains the stronger configuration. [Per-case results](breakwater-results.csv).
+
 Flotilla describes a pose using 586 rank-independent atom environment and optional marker geometry features. It uses 71,367 candidate lists from the external training corpus, containing 1,085,688 poses. The accession-held-out validation comprises 18,853 lists, with 52,514 used for fitting. The selected 120-tree checkpoint recovers 7,790 geometric first poses from 15,631 site-aware lists compared with 7,579 from their original ranking. With the marker withheld, it recovers 7,332 out of 18,853, compared with 9,004 from the original ranking. A further calibration and test split of external held-out accessions found that preserving Ballast's incumbent gave the higher accuracy. The field combination experiment therefore reports the unguarded Flotilla choices explicitly.
 
 | Flotilla candidate pool | Astex | PoseX-CD | PoseBusters | Wierbowski | Tide | Total |

@@ -118,6 +118,17 @@ Of the 163 Astex cases, 133 use the same flexible HIV protease query, and recove
 
 A deterministic research configuration applies Weft to occupied pockets with at least nine RDKit rotatable bonds and uses fresh Spinnaker with the Ballast ensemble elsewhere. Composing the fresh outputs under this rule gives 413 Astex, 239 PoseX, 192 PoseBusters, 51 Wierbowski and 19 Tide recoveries, for 914/2,094 overall. Its integrated execution and matched latency remain to be measured.
 
+We extended the same conditioning method to the 831 occupied-pocket cases with four to eight rotatable bonds. Both arms used the same native binary, starting inputs, search budget and CPU worker. The ordinary arm used the wider Spinnaker selector with the two-model Ballast ensemble.
+
+| Panel | Cases | Ordinary first pose | Weft first pose | Ordinary valid top-nine | Weft valid top-nine |
+|---|---:|---:|---:|---:|---:|
+| Astex | 463 | 253 | 264 | 332 | 335 |
+| PoseX-CD | 280 | 136 | 138 | 167 | 165 |
+| Wierbowski | 68 | 17 | 15 | 23 | 26 |
+| Tide | 20 | 12 | 10 | 14 | 13 |
+
+The original Quay and Ballast control raw top-nine counts come from the earlier matched native search oracle. The first-pose control uses Spinnaker. The broader conditioning rule adds nine valid first poses over the high-flexibility-only adaptive workflow across the full roster. [Weft predictions](weft-moderate-results.csv) · [Matched control](weft-moderate-control-results.csv) · [Weft shortlist oracle](weft-moderate-oracle.csv).
+
 ## Wider atom-context learning
 
 Spinnaker learns to select from the 24 candidates retained by Quay before the final nine-pose shortlist. Training uses 22,012 external cross-docks and validation uses 7,547 cross-docks disjoint from the fixed Quay teacher's protein accessions. The site head recovered 4,043 geometric first poses out of 7,547 validation cases, compared with 3,740 from the teacher and an oracle of 5,656.
@@ -225,6 +236,18 @@ Flotilla describes a pose using 586 rank-independent atom environment and option
 | All three | 333 | 210 | 143 | 52 | 16 | 754 |
 
 All 2,091 available cases were scored with the pinned joint endpoint. No confidence-gated choice replaced the Ballast incumbent. Its replay yielded 877 valid first poses, including one additional PoseBusters case after recomputing Fender from serialized shortlist coordinates. This change is unrelated to pose selection. [Per-case results](flotilla-results.csv). The research continues with a ranker that can preserve the native ranking evidence while comparing alternative atom environments.
+
+Rigging learns four atom-level prototypes across the corresponding atoms of candidates in a shortlist, two molecular graph message layers and a pooled pose-context encoder. Its 96-channel version contains 212,364 neural parameters. Training uses all 71,367 eligible external lists and 1,085,688 candidate poses. The selected checkpoint is epoch three, based on held-out accession validation. Training was stopped after epoch six when validation accuracy had declined for three consecutive full passes through the corpus.
+
+| Selector on the Spinnaker shortlist | Astex | PoseX-CD | PoseBusters | Wierbowski | Tide | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Ballast ensemble | 401 | 242 | 194 | 52 | 15 | 904 |
+| Rigging epoch one | 414 | 235 | 181 | 50 | 17 | 897 |
+| Three-model ensemble, epoch one | 409 | 240 | 195 | 53 | 17 | 914 |
+| Rigging epoch three | 408 | 239 | 182 | 50 | 18 | 897 |
+| Three-model ensemble, epoch three | 409 | 241 | 198 | 52 | 17 | 917 |
+
+These are same-pool replays on saved Spinnaker shortlists. The external validation-selected checkpoint gives the higher three-model ensemble count. [First checkpoint](rigging-first-results.csv) · [Selected checkpoint](rigging-best-results.csv).
 
 ## Experiment environment
 

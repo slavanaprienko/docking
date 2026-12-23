@@ -160,6 +160,19 @@ We also verified all 37,638 raw poses in the two nine-pose shortlists, before Fe
 
 The ordinary shortlist alone contains enough valid poses to attain each of the current research targets with a sufficiently accurate selector. The combined pools add 52 recoverable cases. [Per-pose oracle results](tessera-oracle.csv). Benchmark poses and oracle labels enter only the isolated verification pipeline.
 
+The Compass experiment reduces the learned field strength during native optimization to 0.5, retaining its externally selected score strength for the scoring ablation. It uses the same ordinary control, Quay and Ballast checkpoints.
+
+| Benchmark | Ordinary first pose | Compass first pose | Either first pose (oracle) |
+|---|---:|---:|---:|
+| Astex Non-native | 377 | 387 | 424 |
+| PoseX-CD | 238 | 241 | 253 |
+| PoseBusters v2 | 192 | 170 | 209 |
+| Wierbowski | 52 | 46 | 58 |
+| Tide 2026 | 17 | 17 | 18 |
+| **Total** | **876** | **861** | **962** |
+
+Compass generates 86 successful first poses on cases missed by the ordinary search. Its net result remains weaker across the five panels, reflecting a 22-pose loss on PoseBusters. [Per-case results](compass-results.csv).
+
 Flotilla describes a pose using 586 rank-independent atom environment and optional marker geometry features. It uses 71,367 candidate lists from the external training corpus, containing 1,085,688 poses. The accession-held-out validation comprises 18,853 lists, with 52,514 used for fitting. The selected 120-tree checkpoint recovers 7,790 geometric first poses from 15,631 site-aware lists compared with 7,579 from their original ranking. With the marker withheld, it recovers 7,332 out of 18,853, compared with 9,004 from the original ranking. A further calibration and test split of external held-out accessions found that preserving Ballast's incumbent gave the higher accuracy. The field combination experiment therefore reports the unguarded Flotilla choices explicitly.
 
 ## Experiment environment

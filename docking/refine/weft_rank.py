@@ -37,12 +37,15 @@ DIAGNOSTIC_NAMES = (
     "weft_attempted_mappings", "weft_embedded", "weft_admissible", "weft_selected",
     "weft_best_target_rmsd_A", "weft_best_site_score", "weft_minimum_relative_energy", "weft_force_field",
 )
+NATIVE_NAMES = ("native_context_available", "native_rank_log", "native_rank_present", "native_baseline_rank_log",
+                "native_baseline_rank_present", "native_evidence", "native_preference", "native_evidence_standard",
+                "native_preference_standard")
 FEATURE_NAMES = (flotilla.FEATURE_NAMES + tuple(f"site_{i}" for i in range(SITE_WIDTH))
-                 + tuple(f"box_{i}" for i in range(BOX_WIDTH)) + PAIR_NAMES + DIAGNOSTIC_NAMES
+                 + tuple(f"box_{i}" for i in range(BOX_WIDTH)) + NATIVE_NAMES + PAIR_NAMES + DIAGNOSTIC_NAMES
                  + tuple(f"incumbent_delta_site_{i}" for i in range(SITE_RAW))
                  + tuple(f"incumbent_delta_{name}" for name in ATOM_DELTA_NAMES))
 GATE_COLUMNS = [i for i, name in enumerate(FEATURE_NAMES)
-                if name in PAIR_NAMES or name in DIAGNOSTIC_NAMES or name in ATOM_DELTA_NAMES
+                if name in PAIR_NAMES or name in DIAGNOSTIC_NAMES or name in ATOM_DELTA_NAMES or name in NATIVE_NAMES
                 or name.startswith("incumbent_delta_") or name in {f"site_{i}" for i in range(SITE_RAW)}]
 GATE_NAMES = (tuple(f"old_{FEATURE_NAMES[i]}" for i in GATE_COLUMNS)
               + tuple(f"new_{FEATURE_NAMES[i]}" for i in GATE_COLUMNS)
@@ -80,12 +83,23 @@ def rank_arm(receptor, ligand, pool, names, elements, points, marker_elements, p
     box = quay.shortlist_features(ranked.xyz, elements, energy, physical, adjustment, displacement)
     rankings = [ballast.scores(model, atom, edges, site, site=True) for model in ballast_models]
     chosen = ballast.ensemble_choice(rankings)
+    evidence, preference = np.asarray(pool["evidence"]), np.asarray(pool["preference"])
+    native_ranks = []
+    for order in (pool["ranked_indices"], pool["baseline_indices"]):
+        order = np.asarray(order)
+        ranks = np.full(len(evidence), len(order), dtype=np.int32)
+        ranks[order] = np.arange(len(order))
+        selected_ranks = ranks[ranked.indices]
+        native_ranks.extend((np.log1p(selected_ranks), selected_ranks < len(order)))
+    native_context = np.column_stack((np.ones(POSES), *native_ranks, evidence[ranked.indices], preference[ranked.indices],
+                                      precision._scaled(evidence, .2)[ranked.indices], precision._scaled(preference, .2)[ranked.indices]))
     return dict(xyz=np.asarray(ranked.xyz, dtype=np.float32), atom_environment=atom.astype(np.float16), edges=edges,
                 short_box=box, shortlist=site, energy=energy, atom_adjustment=adjustment, displacement_A=displacement,
                 ballast_scores=np.stack([score for score, _, _ in rankings]),
                 ballast_penalties=np.asarray([penalty for _, penalty, _ in rankings], dtype=np.float64),
                 ballast_thresholds=np.asarray([threshold for _, _, threshold in rankings], dtype=np.float64),
-                chosen=np.asarray(chosen, dtype=np.int32), raw_count=np.asarray(len(pool["poses_A"]), dtype=np.int32))
+                native_context=native_context.astype(np.float32), chosen=np.asarray(chosen, dtype=np.int32),
+                raw_count=np.asarray(len(pool["poses_A"]), dtype=np.int32))
 
 
 def generate(receptor, ligand, names, elements, marker, marker_elements, center, size, *, binary,
@@ -168,7 +182,7 @@ class PairPool:
 
 def pair_features(arms, diagnostics, rotors, budget):
     """Keep exact per-arm metadata, deduplicate the geometry union and compare each arm to the incumbent."""
-    atoms, sites, boxes, xyz, raw, standards, means, chosen = [], [], [], [], [], [], [], []
+    atoms, sites, boxes, native_rows, xyz, raw, standards, means, chosen = [], [], [], [], [], [], [], [], []
     for label in ARMS:
         arm = arms[label]
         site, box = np.asarray(arm["shortlist"]), np.asarray(arm["short_box"])
@@ -189,6 +203,10 @@ def pair_features(arms, diagnostics, rotors, budget):
         atoms.append(summary)
         sites.append(site)
         boxes.append(box)
+        native_context = np.asarray(arm.get("native_context", np.zeros((POSES, len(NATIVE_NAMES)))), dtype=np.float32)
+        if native_context.shape != (POSES, len(NATIVE_NAMES)) or not np.isfinite(native_context).all():
+            raise ValueError("Invalid underlying native archive rank and score context")
+        native_rows.append(native_context)
         xyz.append(poses)
         raw.append(score.T)
         standards.append(standardized)
@@ -228,7 +246,7 @@ def pair_features(arms, diagnostics, rotors, budget):
                                       means[i] - means[0][chosen[0]])))
     diagnostics = diagnostic_values(diagnostics, coords.shape[1], rotors, budget)
     atom_rows, site_rows, box_rows = map(np.concatenate, (atoms, sites, boxes))
-    values = np.column_stack((atom_rows, site_rows, box_rows, np.concatenate(pairs),
+    values = np.column_stack((atom_rows, site_rows, box_rows, np.concatenate(native_rows), np.concatenate(pairs),
                               np.broadcast_to(diagnostics, (2 * POSES, len(diagnostics))),
                               site_rows[:, :SITE_RAW] - site_rows[incumbent_raw, :SITE_RAW],
                               atom_rows[:, ATOM_DELTA] - atom_rows[incumbent_raw, ATOM_DELTA]))

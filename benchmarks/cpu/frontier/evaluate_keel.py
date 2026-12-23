@@ -24,7 +24,7 @@ from synthesize import MODELS, NATIVE, ROOT, placed, write_and_correct
 RANKER = Path("benchmarks/weights/pose-pool.fdpose").resolve()
 
 
-def run(request, *, modes=None):
+def run(request, *, modes=None, spinnaker_model=None):
     row, binary, quay_model, ballast_model, output, variant, variant_options, save_ranks, other_ballast, pair_scoring, control_options = request
     torch.set_num_threads(1)
     panel, key = row["panel"], row["key"]
@@ -67,6 +67,7 @@ def run(request, *, modes=None):
                     raise ValueError("Prepared ligand atom order changed")
                 ranked = frontier.predict(receptor, ligand, pool, MODELS, NATIVE, elements=elements,
                                           inlay=prior, quay_model=quay_model if prior is not None else None,
+                                          spinnaker_model=spinnaker_model if prior is not None else None,
                                           wide_rank=prior is None, threads=1)
                 if save_ranks:
                     for index, xyz in enumerate(ranked.xyz, 1):

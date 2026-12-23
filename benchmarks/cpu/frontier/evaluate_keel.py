@@ -24,7 +24,7 @@ from synthesize import MODELS, NATIVE, ROOT, placed, write_and_correct
 RANKER = Path("benchmarks/weights/pose-pool.fdpose").resolve()
 
 
-def run(request):
+def run(request, *, modes=None):
     row, binary, quay_model, ballast_model, output, variant, variant_options, save_ranks, other_ballast, pair_scoring, control_options = request
     torch.set_num_threads(1)
     panel, key = row["panel"], row["key"]
@@ -56,7 +56,9 @@ def run(request):
                 field.write_text("\n".join(f"{x:.5f} {y:.5f} {z:.5f} {int(element)}" for (x, y, z), element in
                                            zip(points, marker_elements, strict=True)))
                 options.update(site_field=field, site_strength=1.6, site_extra=True)
-            for mode in ("control", variant) if variant else ("control",):
+            if modes is None:
+                modes = ("control", variant) if variant else ("control",)
+            for mode in modes:
                 start = time.perf_counter()
                 search_options = options | (variant_options if mode == variant else control_options)
                 pool = predict(binary, receptor, ligand, row["center"], row["size"], seed=17, threads=1,
@@ -115,7 +117,7 @@ def run(request):
                 details[mode] = dict(seconds=time.perf_counter() - start, candidates=len(pool["poses_A"]), chosen=chosen + 1)
                 details[mode]["selections"] = {method: index + 1 for method, index in selections.items()}
         receipt.write_text(json.dumps(details))
-        return panel, key, "ok", details["control"]["chosen"], details[variant]["chosen"] if variant else None
+        return panel, key, "ok", details.get("control", {}).get("chosen"), details.get(variant, {}).get("chosen")
     except Exception as error:
         receipt.write_text(json.dumps(dict(status=1, error=repr(error))))
         return panel, key, "failed", repr(error)

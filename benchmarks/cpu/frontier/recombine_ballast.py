@@ -75,10 +75,8 @@ def run(request):
                 adjusted = scores - penalty * np.log1p(np.arange(len(scores)))
                 best = int(np.argmax(adjusted))
                 chosen[name] = best if adjusted[best] - adjusted[0] >= threshold else 0
-                rankings[name] = precision._scaled(adjusted, .2)
-            average = np.mean(list(rankings.values()), axis=0)
-            best = int(np.argmax(average))
-            chosen["ensemble"] = best if average[best] - average[0] >= .15 else 0
+                rankings[name] = (scores, penalty, threshold)
+            chosen["ensemble"] = ballast.ensemble_choice(rankings.values())
             written = {}
             for method, index in chosen.items():
                 name = f"{label}-{method}"

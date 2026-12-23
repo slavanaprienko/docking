@@ -25,7 +25,7 @@ RANKER = Path("benchmarks/weights/pose-pool.fdpose").resolve()
 
 
 def run(request):
-    row, binary, quay_model, ballast_model, output = request
+    row, binary, quay_model, ballast_model, output, variant, variant_options, save_ranks, other_ballast = request
     torch.set_num_threads(1)
     panel, key = row["panel"], row["key"]
     source = ROOT / "allowed" / panel / key
@@ -46,7 +46,9 @@ def run(request):
                 points, marker_elements = data["points"], data["elements"]
             prior = rosette.Rosette(points, marker_elements)
         rec = Receptor.from_cif(receptor)
-        details = dict(status=0, rotors=row["rotors"])
+        details = dict(status=0)
+        if "rotors" in row:
+            details["rotors"] = row["rotors"]
         with TemporaryDirectory() as tmp:
             options = {}
             if prior is not None:
@@ -54,17 +56,25 @@ def run(request):
                 field.write_text("\n".join(f"{x:.5f} {y:.5f} {z:.5f} {int(element)}" for (x, y, z), element in
                                            zip(points, marker_elements, strict=True)))
                 options.update(site_field=field, site_strength=1.6, site_extra=True)
-            for mode in ("control", "keel"):
+            for mode in ("control", variant) if variant else ("control",):
                 start = time.perf_counter()
+                search_options = options | (variant_options if mode == variant else {})
                 pool = predict(binary, receptor, ligand, row["center"], row["size"], seed=17, threads=1,
-                               ranker=RANKER, timeout=300, fragment_beam=mode == "keel", **options)
+                               ranker=RANKER, timeout=300, **search_options)
                 if tuple(pool["ccd_names"]) != names:
                     raise ValueError("Prepared ligand atom order changed")
                 ranked = frontier.predict(receptor, ligand, pool, MODELS, NATIVE, elements=elements,
                                           inlay=prior, quay_model=quay_model if prior is not None else None,
                                           wide_rank=prior is None, threads=1)
-                for index, xyz in enumerate(ranked.xyz, 1):
-                    Chem.MolToMolFile(placed(molecule, xyz), str(destination / f"{mode}-r{index:02d}.sdf"))
+                if save_ranks:
+                    for index, xyz in enumerate(ranked.xyz, 1):
+                        Chem.MolToMolFile(placed(molecule, xyz), str(destination / f"{mode}-r{index:02d}.sdf"))
+                else:
+                    shortlist = destination / "shortlist"
+                    shortlist.mkdir(exist_ok=True)
+                    with Chem.SDWriter(str(shortlist / f"{mode}.sdf")) as writer:
+                        for xyz in ranked.xyz:
+                            writer.write(placed(molecule, xyz))
                 write_and_correct(placed(molecule, ranked.xyz[0]), graph, rec, destination, mode)
                 chosen = 0
                 if ballast_model is not None and len(ranked.xyz) > 1:
@@ -74,7 +84,12 @@ def run(request):
                     features = quay.shortlist_features(ranked.xyz, elements, ranked.input_energy, mat,
                                                        np.asarray(ranked.diagnostics["atom_adjustment"]),
                                                        np.asarray(ranked.diagnostics["displacement_A"]), points, marker_elements)
-                    chosen = ballast.choose(ballast_model, atom, edges, features, site=prior is not None)
+                    if other_ballast is None:
+                        chosen = ballast.choose(ballast_model, atom, edges, features, site=prior is not None)
+                    else:
+                        rankings = [ballast.scores(model, atom, edges, features, site=prior is not None)
+                                    for model in (ballast_model, other_ballast)]
+                        chosen = ballast.ensemble_choice(rankings)
                 if chosen == 0:
                     for suffix in ("", "-fender"):
                         (destination / f"{mode}-ballast{suffix}.sdf").write_bytes(
@@ -83,7 +98,7 @@ def run(request):
                     write_and_correct(placed(molecule, ranked.xyz[chosen]), graph, rec, destination, mode + "-ballast")
                 details[mode] = dict(seconds=time.perf_counter() - start, candidates=len(pool["poses_A"]), chosen=chosen + 1)
         receipt.write_text(json.dumps(details))
-        return panel, key, "ok", details["control"]["chosen"], details["keel"]["chosen"]
+        return panel, key, "ok", details["control"]["chosen"], details[variant]["chosen"] if variant else None
     except Exception as error:
         receipt.write_text(json.dumps(dict(status=1, error=repr(error))))
         return panel, key, "failed", repr(error)
@@ -105,6 +120,8 @@ if __name__ == "__main__":
     output.mkdir(exist_ok=True)
     (output / "roster.json").write_text(json.dumps(rows))
     with ProcessPoolExecutor(args.workers) as pool:
-        for result in pool.map(run, [(row, args.binary, args.quay, args.ballast, output) for row in rows], chunksize=2):
+        requests = [(row, args.binary, args.quay, args.ballast, output, "keel", {"fragment_beam": True}, True, None)
+                    for row in rows]
+        for result in pool.map(run, requests, chunksize=2):
             print(*result, flush=True)
     (output / "finished").touch()

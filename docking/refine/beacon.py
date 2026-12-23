@@ -86,7 +86,7 @@ def predict_sites(model, receptor_path, center, size, elements, *, spacing=.9):
     """Return element-typed local maxima inside the allowed search box."""
     receptor = Receptor.from_cif(receptor_path)
     center, size = np.asarray(center), np.asarray(size)
-    axes = [np.linspace(c - s / 2., c + s / 2., int(np.ceil(s / spacing)) + 1)
+    axes = [np.linspace(c - s / 2. + .2, c + s / 2. - .2, int(np.ceil(s / spacing)))
             for c, s in zip(center, size, strict=True)]
     points = np.stack(np.meshgrid(*axes, indexing="ij"), axis=-1).reshape(-1, 3)
     distance, _ = receptor.tree.query(points)

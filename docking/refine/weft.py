@@ -157,7 +157,7 @@ def candidates(original, mappings, points, elements, *, seed=17, limit=4):
     return selected, receipt
 
 
-def add_conformers(ligand, destination, points, elements, *, seed=17, limit=4):
+def add_conformers(ligand, destination, points, elements, *, seed=17, limit=4, mapping_builder=None):
     """Write a query CCD copy with complete conditioned alternate frames."""
     ligand, destination = Path(ligand), Path(destination)
     if ligand.resolve() == destination.resolve():
@@ -173,7 +173,7 @@ def add_conformers(ligand, destination, points, elements, *, seed=17, limit=4):
     original = read_ccd_block(block, str(ligand))[0]
     query = heavy_graph(original)
     names = tuple(atom.GetProp("ccd_name") for atom in query.GetAtoms())
-    mappings = grapnel.mappings(query, names, points, elements)
+    mappings = (mapping_builder or grapnel.mappings)(query, names, points, elements)
     columns = ("id", "atom_id", "x", "y", "z")
     previous = [list(row) for row in block.find("_docking_conformer.", columns)]
     used = {int(row[0]) for row in previous}

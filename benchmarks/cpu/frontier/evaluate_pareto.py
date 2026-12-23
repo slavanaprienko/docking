@@ -21,7 +21,7 @@ from benchmarks.cpu.frontier.synthesize import MODELS, NATIVE, ROOT, placed, wri
 from benchmarks.pose_ranking.archive import predict
 from benchmarks.run import read_ccd_block
 from docking.inputs import heavy_graph
-from docking.refine import ballast, binnacle, frontier, precision, quay, rosette, weft
+from docking.refine import ballast, binnacle, frontier, loom, precision, quay, rosette, weft
 from docking.refine.choice._site_inputs import Receptor
 
 
@@ -41,6 +41,7 @@ class Settings:
     weft: bool
     weft_min_rotors: int
     weft_max_rotors: int | None
+    loom: bool = False
 
 
 def case_order(row):
@@ -224,9 +225,10 @@ def run(request):
                 marker, marker_elements = data["points"], data["elements"]
             prior = rosette.Rosette(marker, marker_elements)
         rec = Receptor.from_cif(receptor)
-        conditioned = settings.weft and prior is not None and eligible_rotors(
+        conditioned = (settings.weft or settings.loom) and prior is not None and eligible_rotors(
             rotors, settings.weft_min_rotors, settings.weft_max_rotors)
         result["weft_eligible"] = conditioned
+        result["conditioning_method"] = ("loom" if settings.loom else "weft") if conditioned else None
         with TemporaryDirectory() as tmp:
             directory = Path(tmp)
             options = dict(seed=17, threads=1, ranker=RANKER, timeout=300, budget=settings.budget)
@@ -241,9 +243,11 @@ def run(request):
             if conditioned:
                 generation_start = time.perf_counter()
                 search_ligand = directory / "conditioned.cif"
-                generation = weft.add_conformers(ligand, search_ligand, marker, marker_elements, seed=17)
+                generator = loom if settings.loom else weft
+                generation = generator.add_conformers(ligand, search_ligand, marker, marker_elements, seed=17)
                 generation_seconds = time.perf_counter() - generation_start
-                result["weft_generation"] = dict(generation, conformers=len(generation["selected"]))
+                result[result["conditioning_method"] + "_generation"] = dict(
+                    generation, conformers=len(generation["selected"]))
             result["generation_seconds"] = generation_seconds
             native_start = time.perf_counter()
             pool = predict(settings.binary, receptor, search_ligand, row["center"], row["size"], **options)
@@ -341,11 +345,13 @@ def main():
     parser.add_argument("--spinnaker", type=Path)
     parser.add_argument("--ballast", type=Path, action="append", default=[], help="Repeat for a Ballast ensemble")
     parser.add_argument("--other-ballast", type=Path)
-    parser.add_argument("--weft", action="store_true", help="Condition occupied queries within the RDKit rotor range")
+    conditioning = parser.add_mutually_exclusive_group()
+    conditioning.add_argument("--weft", action="store_true", help="Condition occupied queries within the RDKit rotor range")
+    conditioning.add_argument("--loom", action="store_true", help="Condition occupied queries on compatible distant scaffold islands")
     parser.add_argument("--weft-min-rotors", type=int, default=9)
     parser.add_argument("--weft-max-rotors", type=int)
     parser.add_argument("--only-weft-eligible", action="store_true",
-                        help="Evaluate only occupied cases inside the specified RDKit rotor range; enables Weft")
+                        help="Evaluate only occupied cases inside the specified RDKit rotor range")
     parser.add_argument("--native", type=Path, default=NATIVE)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--roster", type=Path)
@@ -354,7 +360,7 @@ def main():
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--timing-sample", action="store_true", help="Evaluate a fixed 60-case panel-stratified sample sequentially")
     args = parser.parse_args()
-    args.weft = args.weft or args.only_weft_eligible
+    args.weft = args.weft or (args.only_weft_eligible and not args.loom)
     models = tuple(args.ballast + ([args.other_ballast] if args.other_ballast else []))
     if not 1 <= args.workers <= 256 or args.limit < 0 or len(models) > 2 or len(set(models)) != len(models):
         parser.error("Invalid worker count, case limit or Ballast checkpoints")
@@ -375,7 +381,8 @@ def main():
     if args.only_weft_eligible:
         upper = str(args.weft_max_rotors) if args.weft_max_rotors is not None else "plus"
         suffix = f"-rotors{args.weft_min_rotors}-{upper}"
-    output = args.output or args.root / ("pareto-" + args.budget + ("-weft" if args.weft else "")
+    method = "-loom" if args.loom else "-weft" if args.weft else ""
+    output = args.output or args.root / ("pareto-" + args.budget + method
                                          + suffix + ("-timing" if args.timing_sample else ""))
     output.mkdir(parents=True, exist_ok=True)
     quay_hash = hashlib.sha256(args.quay.read_bytes()).hexdigest()
@@ -385,7 +392,7 @@ def main():
             parser.error("Spinnaker teacher checkpoint mismatch")
     settings = Settings(args.root.resolve(), args.binary.resolve(), args.native.resolve(), args.quay.resolve(),
                         args.spinnaker.resolve() if args.spinnaker else None, tuple(path.resolve() for path in models),
-                        output.resolve(), args.budget, args.weft, args.weft_min_rotors, args.weft_max_rotors)
+                        output.resolve(), args.budget, args.weft, args.weft_min_rotors, args.weft_max_rotors, args.loom)
     workers = 1 if args.timing_sample else args.workers
     paths = (args.binary, args.native, RANKER, args.quay, *models,
              *((args.spinnaker,) if args.spinnaker else ()))
@@ -395,6 +402,8 @@ def main():
                          timing_sample=args.timing_sample, root=str(settings.root),
                          roster_sha256=hashlib.sha256(roster.read_bytes()).hexdigest(),
                          input_sha256={str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths})
+    if args.loom:
+        configuration["loom"] = True
     config_path = output / "configuration.json"
     if config_path.exists() and json.loads(config_path.read_text()) != configuration:
         parser.error("Existing Pareto output belongs to a different configuration")

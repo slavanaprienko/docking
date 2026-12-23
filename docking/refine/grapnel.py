@@ -8,7 +8,7 @@ from scipy.spatial.distance import cdist
 from . import rosette, shape_seeds
 
 
-def fragment_sets(query):
+def fragment_sets(query, *, minimum_atoms=6, include_rigid=False):
     """Enumerate connected combinations of rigid fragments without a full MCS search."""
     cuts = [query.GetBondBetweenAtoms(a, b).GetIdx() for a, b in query.GetSubstructMatches(Lipinski.RotatableBondSmarts)]
     cut = Chem.FragmentOnBonds(query, cuts, addDummies=False) if cuts else query
@@ -26,7 +26,7 @@ def fragment_sets(query):
         next_level = set()
         for group_set in sorted(level, key=lambda indices: tuple(sorted(indices))):
             atoms = tuple(sorted(atom for g in group_set for atom in groups[g]))
-            if 6 <= len(atoms) <= 26:
+            if minimum_atoms <= len(atoms) <= 26:
                 choices.add(atoms)
             if len(atoms) < 26:
                 for neighbor in set().union(*(links[g] for g in group_set)) - group_set:
@@ -35,7 +35,13 @@ def fragment_sets(query):
         level = next_level
     # Also retain the largest whole rigid fragment when it exceeds the cap.
     choices.update(tuple(sorted(group)) for group in groups if len(group) > 26)
-    return sorted(choices, key=lambda atoms: (-len(atoms), atoms))[:96], owner
+    selected = sorted(choices, key=lambda atoms: (-len(atoms), atoms))[:96]
+    if include_rigid:
+        # For multi-fragment correspondence, keep small remote rigid groups
+        # even if larger connected subgraphs occupy the usual inventory.
+        selected.extend(tuple(sorted(group)) for group in groups
+                        if len(group) >= minimum_atoms and tuple(sorted(group)) not in selected)
+    return selected, owner
 
 
 def pattern_for(query, atoms, *, relaxed=False):
@@ -58,7 +64,7 @@ def pattern_for(query, atoms, *, relaxed=False):
     return builder.GetMol()
 
 
-def mappings(query, names, points, elements):
+def mappings(query, names, points, elements, *, maximum=8, minimum_atoms=6, spread=False):
     """Return several atom correspondences using inferred marker connectivity only."""
     reference = shape_seeds.cloud_molecule(points, elements)
     try:
@@ -67,7 +73,7 @@ def mappings(query, names, points, elements):
         Chem.GetSymmSSSR(reference)
     except (RuntimeError, ValueError):
         return []
-    subsets, owner = fragment_sets(query)
+    subsets, owner = fragment_sets(query, minimum_atoms=minimum_atoms, include_rigid=spread)
     if not subsets:
         return []
     xyz = query.GetConformer().GetPositions()
@@ -102,19 +108,31 @@ def mappings(query, names, points, elements):
             candidates.append((quality, ids, target))
     candidates.sort(key=lambda item: -item[0])
     chosen = []
-    for quality, ids, target in candidates:
-        duplicate = False
+    def duplicate(ids, target):
         for _, prior_ids, prior_target in chosen:
             shared, ia, ib = np.intersect1d(ids, prior_ids, return_indices=True)
             if len(shared) >= .8 * min(len(ids), len(prior_ids)):
                 rmsd = np.sqrt(np.square(target[ia] - prior_target[ib]).sum(1).mean())
                 if rmsd < 1.:
-                    duplicate = True
-                    break
-        if not duplicate:
+                    return True
+        return False
+
+    if spread:
+        # Include high-quality maps that reach new query regions first. The
+        # ordinary ranked inventory below still supplies local alternatives.
+        covered = set()
+        for quality, ids, target in candidates:
+            if len(set(ids) - covered) < 3 or duplicate(ids, target):
+                continue
             chosen.append((quality, ids, target))
-        if len(chosen) == 8:
+            covered.update(ids)
+            if len(chosen) == maximum:
+                break
+    for quality, ids, target in candidates:
+        if len(chosen) == maximum:
             break
+        if not duplicate(ids, target):
+            chosen.append((quality, ids, target))
     if not chosen:
         return []
     budget = min(24, 96 // len(chosen))

@@ -10,11 +10,11 @@ import subprocess
 
 import numpy as np
 from scipy import sparse
+from docking.refine.tessera import WIDTH, pair_features
 
 
 ROOT = Path("build/frontier")
 DATA = ROOT / "tessera-data"
-WIDTH = 33 * 33 * 3 * 2 * 13
 SHARD_SIZE = 256
 
 
@@ -51,27 +51,7 @@ def prepare(request):
         energy = raw[:, 15] * heavy
         seed = int(hashlib.sha256(path.stem.encode()).hexdigest()[:8], 16)
         ids = choose_candidates(rmsd, energy, seed)
-        payload = str(len(ids)) + "\n" + "\n".join(" ".join(map(str, row)) for row in xyz[ids].reshape(-1, 3)) + "\n"
-        result = subprocess.run([str(binary), str(receptor), str(ligand)], input=payload, text=True,
-                                capture_output=True, check=True, timeout=120)
-        lines = result.stdout.splitlines()
-        if lines[0].split() != ["WIDTH", str(WIDTH), str(heavy)] or len(lines) != len(ids) + 1:
-            raise ValueError("Native pair-feature dimensions changed")
-        indptr = [0]
-        indices, values = [], []
-        for line in lines[1:]:
-            count, *entries = line.split()
-            if int(count) != len(entries):
-                raise ValueError("Native pair-feature record is truncated")
-            for entry in entries:
-                index, value = entry.split(":")
-                indices.append(int(index))
-                values.append(float(value))
-            indptr.append(len(indices))
-        matrix = sparse.csr_matrix((np.asarray(values, np.float32), np.asarray(indices, np.int32),
-                                    np.asarray(indptr, np.int32)), shape=(len(ids), WIDTH))
-        if not np.isfinite(matrix.data).all() or np.max(matrix.indices, initial=0) >= WIDTH:
-            raise ValueError("Invalid pair-field basis")
+        matrix = pair_features(binary, receptor, ligand, xyz[ids])
         partition = int(hashlib.sha256(("quay-family17" + family).encode()).hexdigest()[:8], 16) % 5
         return dict(pair=path.stem, family=family, validation=partition == 0, matrix=matrix,
                     energy=energy[ids], rmsd=rmsd[ids], heavy=heavy)

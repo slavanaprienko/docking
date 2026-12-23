@@ -16,7 +16,7 @@ import torch
 from benchmarks.pose_ranking.archive import predict
 from benchmarks.run import read_ccd_block
 from docking.inputs import heavy_graph
-from docking.refine import ballast, binnacle, frontier, precision, quay, rosette
+from docking.refine import ballast, binnacle, frontier, precision, quay, rosette, tessera
 from docking.refine.choice._site_inputs import Receptor
 from synthesize import MODELS, NATIVE, ROOT, placed, write_and_correct
 
@@ -25,7 +25,7 @@ RANKER = Path("benchmarks/weights/pose-pool.fdpose").resolve()
 
 
 def run(request):
-    row, binary, quay_model, ballast_model, output, variant, variant_options, save_ranks, other_ballast = request
+    row, binary, quay_model, ballast_model, output, variant, variant_options, save_ranks, other_ballast, pair_scoring = request
     torch.set_num_threads(1)
     panel, key = row["panel"], row["key"]
     source = ROOT / "allowed" / panel / key
@@ -77,6 +77,7 @@ def run(request):
                             writer.write(placed(molecule, xyz))
                 write_and_correct(placed(molecule, ranked.xyz[0]), graph, rec, destination, mode)
                 chosen = 0
+                rankings = []
                 if ballast_model is not None and len(ranked.xyz) > 1:
                     native = precision.library(NATIVE)
                     atom, edges = binnacle.atom_features(receptor, ligand, names, ranked.xyz, native=native)
@@ -84,19 +85,34 @@ def run(request):
                     features = quay.shortlist_features(ranked.xyz, elements, ranked.input_energy, mat,
                                                        np.asarray(ranked.diagnostics["atom_adjustment"]),
                                                        np.asarray(ranked.diagnostics["displacement_A"]), points, marker_elements)
+                    models = (ballast_model,) if other_ballast is None else (ballast_model, other_ballast)
+                    rankings = [ballast.scores(model, atom, edges, features, site=prior is not None) for model in models]
                     if other_ballast is None:
-                        chosen = ballast.choose(ballast_model, atom, edges, features, site=prior is not None)
+                        scores, penalty, threshold = rankings[0]
+                        adjusted = scores - penalty * np.log1p(np.arange(len(scores)))
+                        best = int(np.argmax(adjusted))
+                        chosen = best if adjusted[best] - adjusted[0] >= threshold else 0
                     else:
-                        rankings = [ballast.scores(model, atom, edges, features, site=prior is not None)
-                                    for model in (ballast_model, other_ballast)]
                         chosen = ballast.ensemble_choice(rankings)
-                if chosen == 0:
-                    for suffix in ("", "-fender"):
-                        (destination / f"{mode}-ballast{suffix}.sdf").write_bytes(
-                            (destination / f"{mode}{suffix}.sdf").read_bytes())
-                else:
-                    write_and_correct(placed(molecule, ranked.xyz[chosen]), graph, rec, destination, mode + "-ballast")
+                selections = {"ballast": chosen}
+                if pair_scoring is not None:
+                    model, feature_binary, strength = pair_scoring
+                    field_scores = -tessera.energy(model, feature_binary, receptor, ligand, ranked.xyz,
+                                                  ranked.input_energy, strength)
+                    selections["fieldscore"] = int(np.argmax(field_scores))
+                    selections["mixed"] = ballast.ensemble_choice([*rankings, (field_scores, 0., 0.)])
+                written = {0: mode}
+                for method, index in selections.items():
+                    name = mode + "-" + method
+                    if index in written:
+                        for suffix in ("", "-fender"):
+                            (destination / f"{name}{suffix}.sdf").write_bytes(
+                                (destination / f"{written[index]}{suffix}.sdf").read_bytes())
+                    else:
+                        write_and_correct(placed(molecule, ranked.xyz[index]), graph, rec, destination, name)
+                        written[index] = name
                 details[mode] = dict(seconds=time.perf_counter() - start, candidates=len(pool["poses_A"]), chosen=chosen + 1)
+                details[mode]["selections"] = {method: index + 1 for method, index in selections.items()}
         receipt.write_text(json.dumps(details))
         return panel, key, "ok", details["control"]["chosen"], details[variant]["chosen"] if variant else None
     except Exception as error:
@@ -120,7 +136,7 @@ if __name__ == "__main__":
     output.mkdir(exist_ok=True)
     (output / "roster.json").write_text(json.dumps(rows))
     with ProcessPoolExecutor(args.workers) as pool:
-        requests = [(row, args.binary, args.quay, args.ballast, output, "keel", {"fragment_beam": True}, True, None)
+        requests = [(row, args.binary, args.quay, args.ballast, output, "keel", {"fragment_beam": True}, True, None, None)
                     for row in rows]
         for result in pool.map(run, requests, chunksize=2):
             print(*result, flush=True)

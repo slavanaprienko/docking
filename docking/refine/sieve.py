@@ -155,15 +155,16 @@ def select(poses, scores, ordinary, *, additional=ADDITIONAL, diversity=.75, dis
     return np.union1d(ordinary, added), added
 
 
-def cover(poses, evidence, preference):
+def cover(poses, evidence, preference, *, first=None, squared=None):
     """Use the existing coverage rule on an expanded set beyond the native ABI limit."""
     from benchmarks.pose_ranking.history import _cover
 
     xyz = np.asarray(poses, dtype=np.float32)
-    flat = xyz.reshape(len(xyz), -1).astype(float)
-    squared = cdist(flat, flat, metric="sqeuclidean") / xyz.shape[1]
+    if squared is None:
+        flat = xyz.reshape(len(xyz), -1).astype(float)
+        squared = cdist(flat, flat, metric="sqeuclidean") / xyz.shape[1]
     mass, vote = (np.asarray(values, dtype=np.float32).astype(float) for values in (evidence, preference))
-    return np.asarray(_cover(squared, mass, vote), dtype=np.intp)
+    return np.asarray(_cover(squared, mass, vote, first=first), dtype=np.intp)
 
 
 @lru_cache(maxsize=2)
@@ -184,9 +185,12 @@ def configuration(path):
     return budget, diversity
 
 
-def scores(path, *args, **kwargs):
-    values = features(*args, **kwargs)
+def predict_features(path, values):
     model = load(str(Path(path).resolve()))
     if model.num_feature() != values.shape[1]:
         raise ValueError("Incompatible Sieve feature definition")
     return model.predict(values, num_threads=1)
+
+
+def scores(path, *args, **kwargs):
+    return predict_features(path, features(*args, **kwargs))

@@ -119,7 +119,9 @@ def main(argv=None):
     parser.add_argument("--threads", type=int, default=8)
     parser.add_argument("--checkpoint", action="store_true", help="Fit only completed external archives")
     args = parser.parse_args(argv)
-    if not 1 <= args.additional <= 376 or args.threads < 1 or args.model.exists() or args.model.with_suffix(".json").exists():
+    validation_model = args.model.with_name(args.model.stem + "-validation" + args.model.suffix)
+    if (not 1 <= args.additional <= 376 or args.threads < 1 or any(path.exists() for path in
+            (args.model, args.model.with_suffix(".json"), validation_model, validation_model.with_suffix(".json")))):
         parser.error("Choose a new model path and a valid fixed candidate budget")
     train, valid, missing, plan = read(args.input, args.checkpoint)
     print("training", len(train), "validation", len(valid), "missing or rejected", len(missing), flush=True)
@@ -135,20 +137,27 @@ def main(argv=None):
     model = lgb.train(params, a, num_boost_round=max(ROUNDS), valid_sets=[b], callbacks=[lgb.log_evaluation(40)])
     chosen, options = validate(model, valid, xv, args.threads, args.additional)
     print("selected", chosen, flush=True)
+    args.model.parent.mkdir(parents=True, exist_ok=True)
+    model.save_model(str(validation_model), num_iteration=chosen["rounds"])
+    receipt = dict(format=sieve.VERSION,
+                   plan_sha256=hashlib.sha256((args.input / "training-plan.json").read_bytes()).hexdigest(),
+                   native=json.loads((args.input / "native.json").read_text()),
+                   feature_width=xt.shape[1], additional=args.additional, diversity=chosen["diversity"],
+                   rounds=chosen["rounds"], held_out=chosen["coverage"], options=options,
+                   training=[dict(pair=row["pair"], arm=row["arm"], family=row["family"], candidates=len(row["rmsd"])) for row in train],
+                   validation=[dict(pair=row["pair"], arm=row["arm"], family=row["family"], candidates=len(row["rmsd"])) for row in valid],
+                   missing=missing, parameters=params)
+    validation_receipt = dict(receipt, model_sha256=hashlib.sha256(validation_model.read_bytes()).hexdigest(),
+                              final_fit="training families only; held-out families used to select rounds and diversity")
+    validation_model.with_suffix(".json").write_text(json.dumps(validation_receipt, indent=2) + "\n")
     del model, a, b, xt, yt, gt, xv, yv, gv
     gc.collect()
     x, y, groups = flatten(train + valid)
     final = lgb.train(params, lgb.Dataset(x, y, group=groups), num_boost_round=chosen["rounds"])
-    args.model.parent.mkdir(parents=True, exist_ok=True)
     final.save_model(str(args.model))
-    receipt = dict(format=sieve.VERSION, model_sha256=hashlib.sha256(args.model.read_bytes()).hexdigest(),
-                   plan_sha256=hashlib.sha256((args.input / "training-plan.json").read_bytes()).hexdigest(),
-                   native=json.loads((args.input / "native.json").read_text()),
-                   feature_width=x.shape[1], additional=args.additional, diversity=chosen["diversity"],
-                   rounds=chosen["rounds"], held_out=chosen["coverage"], options=options,
-                   training=[dict(pair=row["pair"], arm=row["arm"], family=row["family"], candidates=len(row["rmsd"])) for row in train],
-                   validation=[dict(pair=row["pair"], arm=row["arm"], family=row["family"], candidates=len(row["rmsd"])) for row in valid],
-                   missing=missing, parameters=params, final_fit="all available external families after held-out selection")
+    receipt.update(model_sha256=hashlib.sha256(args.model.read_bytes()).hexdigest(),
+                   final_fit="all available external families after held-out selection",
+                   validation_checkpoint_sha256=validation_receipt["model_sha256"])
     args.model.with_suffix(".json").write_text(json.dumps(receipt, indent=2) + "\n")
 
 

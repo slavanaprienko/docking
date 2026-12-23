@@ -6,10 +6,15 @@ from pathlib import Path
 import numpy as np
 
 from . import _native
-from ._environment import AtomEnvironment
+from ._environment import (AtomEnvironment, FEATURE_INDEX, LIGAND_CONTEXT_NAMES, PACKING_NAMES,
+                           DIRECTION_NAMES, COMPETITION_NAMES, ELECTROSTATIC_NAMES, AROMATIC_NAMES)
 from ._trees import load_forests
 
 __all__ = ["shift"]
+
+SUMMARY_FEATURES = (LIGAND_CONTEXT_NAMES + PACKING_NAMES + DIRECTION_NAMES + COMPETITION_NAMES
+                    + ELECTROSTATIC_NAMES + AROMATIC_NAMES)
+SUMMARY_INDICES = np.asarray([FEATURE_INDEX[name] for name in SUMMARY_FEATURES], dtype=np.intp)
 
 
 def _indices(values, count, label, *, allow_empty=False):
@@ -42,7 +47,7 @@ def _normalize(scores, controls):
 
 def shift(receptor: str | Path, ligand: str | Path, pool: Mapping,
           indices: Sequence[int] | np.ndarray, model_dir: str | Path,
-          chain: str | None = None, *, native=None, threads=1) -> np.ndarray:
+          chain: str | None = None, *, native=None, threads=1, return_summary=False):
     """Return float32 corrections in the order of the supplied candidate indices.
 
     Supply the prepared receptor mmCIF, prepared ligand CCD, and native pose pool.
@@ -74,7 +79,10 @@ def shift(receptor: str | Path, ligand: str | Path, pool: Mapping,
         raise ValueError("Expected ccd_names in the prepared CCD heavy-atom order")
     chosen = _indices(indices, len(poses), "candidate indices", allow_empty=True)
     if not len(chosen):
-        return np.empty(0, dtype=np.float32)
+        correction = np.empty(0, dtype=np.float32)
+        if return_summary:
+            return correction, np.empty((0, 3 * len(SUMMARY_INDICES)), dtype=np.float32)
+        return correction
     controls = _controls(energy, baseline)
     ids = np.union1d(controls, chosen)
     anchors = np.searchsorted(ids, controls)
@@ -93,4 +101,11 @@ def shift(receptor: str | Path, ligand: str | Path, pool: Mapping,
                _native.scores(kernels[1], values, model, threads))
         folds.append(_normalize(raw.reshape(table.shape[:2]), anchors))
     correction = .55 * np.mean(folds, axis=0)
-    return correction[np.searchsorted(ids, chosen)]
+    positions = np.searchsorted(ids, chosen)
+    if return_summary:
+        # Reuse the quantized native atom table already used by Choice. These
+        # pose-level summaries retain local contact extremes and means.
+        selected = values.reshape(table.shape)[positions][:, :, SUMMARY_INDICES]
+        summary = np.column_stack((selected.mean(1), selected.min(1), selected.max(1)))
+        return correction[positions], summary
+    return correction[positions]

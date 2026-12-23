@@ -84,6 +84,7 @@ def run(request):
                                    shoal_threshold=models["shoal_threshold"],
                                    spinnaker_model=models["spinnaker"] if prior is not None else None,
                                    sieve_model=models.get("sieve"),
+                                   braid_model=models.get("braid"),
                                    wide_rank=prior is None and models.get("sieve") is None, threads=1)
         ranking_seconds = time.perf_counter() - start
         shortlist = destination / "shortlist"
@@ -136,6 +137,7 @@ if __name__ == "__main__":
     parser.add_argument("--shoal", type=Path)
     parser.add_argument("--spinnaker", type=Path)
     parser.add_argument("--sieve", type=Path, help="Optional full-archive candidate-preservation model")
+    parser.add_argument("--braid", type=Path, help="Optional chemical ranker of the frozen Sieve expanded union")
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--native", type=Path, default=NATIVE)
     parser.add_argument("--output", type=Path)
@@ -160,9 +162,11 @@ if __name__ == "__main__":
             parser.error("Spinnaker was trained with a different Quay model")
     if args.sieve is not None and any(model is not None for model in (args.draft, args.shoal, args.spinnaker)):
         parser.error("Sieve is an alternative to Draft, Shoal and Spinnaker candidate selection")
+    if args.braid is not None and args.sieve is None:
+        parser.error("Braid requires its frozen Sieve model")
     models = dict(quay=args.quay, ballast=args.ballast, draft=args.draft,
                   shoal=args.shoal, shoal_threshold=threshold, spinnaker=args.spinnaker,
-                  sieve=args.sieve, root=args.root.resolve(), native=args.native.resolve())
+                  sieve=args.sieve, braid=args.braid, root=args.root.resolve(), native=args.native.resolve())
     output = args.output or args.root / f"synthesis{args.suffix}"
     output.mkdir(exist_ok=True)
     (output / "roster.json").write_text(json.dumps(rows))

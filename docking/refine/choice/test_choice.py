@@ -111,6 +111,11 @@ class ModelTests(unittest.TestCase):
                 "ccd_names": ["C1", "O1"]}
         selected = [57, 1, 29, 57]
         chain_a = shift(receptor, ligand, pool, selected, path, chain="A")
+        with_summary, summary = shift(receptor, ligand, pool, selected, path, chain="A", return_summary=True)
+        np.testing.assert_array_equal(chain_a, with_summary)
+        self.assertEqual(summary.shape[0], len(selected))
+        self.assertTrue(np.isfinite(summary).all())
+        np.testing.assert_array_equal(summary[0], summary[-1])
         chain_b = shift(receptor, ligand, pool, selected, path, chain="B")
         all_chains = shift(receptor, ligand, pool, selected, path)
         self.assertEqual(chain_a.dtype, np.float32)

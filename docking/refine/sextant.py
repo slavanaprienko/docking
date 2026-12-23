@@ -20,6 +20,12 @@ def _terms():
 def spatial_features(poses, elements, marker, marker_elements, energy):
     """Calculate template overlap and composition without detailed receptor scoring."""
     poses = np.asarray(poses, dtype=float)
+    if marker is None:
+        geometry = np.zeros((len(poses), 16))
+        geometry[:, -1] = np.asarray(energy) / len(elements)
+        context = np.zeros((len(poses), 14))
+        context[:, 0] = np.log1p(len(elements))
+        return geometry, context
     elements, marker_elements = np.asarray(elements), np.asarray(marker_elements)
     query_count, marker_count = len(elements), len(marker_elements)
     score = rosette.score(poses, elements, marker, marker_elements)

@@ -11,13 +11,15 @@ import time
 import gemmi
 import numpy as np
 from rdkit import Chem
-import torch
 
 from benchmarks.run import read_ccd_block
 from docking.inputs import heavy_graph
 from docking.refine import flotilla, precision
 from docking.refine.choice._site_inputs import Receptor
-from synthesize import NATIVE, ROOT, placed, write_and_correct
+
+
+ROOT = Path("build/frontier")
+NATIVE = Path("build/libdocking-rigid.dylib").resolve()
 
 
 def read_arms(arms):
@@ -83,7 +85,6 @@ def read_shortlists(arms, panel, key, graph):
 
 def run(request):
     row, arms, unions, model, native_path, root, output = request
-    torch.set_num_threads(1)
     panel, key = row["panel"], row["key"]
     source = root / "allowed" / panel / key
     destination = output / panel / key
@@ -106,6 +107,12 @@ def run(request):
         values = flotilla.features(receptor, ligand, names, xyz, native=native, elements=elements,
                                    marker=marker, marker_elements=marker_elements)
         score = flotilla.predict(model, values)
+        # The shared Fender writer imports PyTorch, which can initialize a
+        # different OpenMP runtime on macOS. Load LightGBM before the writer.
+        from synthesize import placed, write_and_correct
+        import torch
+
+        torch.set_num_threads(1)
         for label, members in unions.items():
             rows[label] = np.unique(np.concatenate([rows[member] for member in members]))
         rows["union"] = np.arange(len(xyz))

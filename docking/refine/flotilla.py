@@ -5,7 +5,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .choice._environment import FEATURE_INDEX, FEATURE_NAMES as ATOM_NAMES
+from .choice import _native
+from .choice._environment import AtomEnvironment, FEATURE_INDEX, FEATURE_NAMES as ATOM_NAMES
 
 
 GROUPS = ("ligand_donor", "ligand_acceptor", "ligand_hydrophobic")
@@ -80,9 +81,10 @@ def marker_features(poses, elements, marker, marker_elements):
 
 def features(receptor, ligand, names, poses, *, native, elements=None, marker=None,
              marker_elements=None, chain=None):
-    from . import binnacle
-
-    atom, _ = binnacle.atom_features(receptor, ligand, names, poses, native=native, chain=chain)
+    # Binnacle uses this same native transform. Flotilla does not need the
+    # graph-network edges or its PyTorch runtime.
+    environment = AtomEnvironment.from_files(receptor, ligand, chain=chain)
+    atom = _native.transform(_native.kernels(native), environment, np.asarray(poses), names, 1)
     geometry = None
     if marker is not None:
         if elements is None or marker_elements is None:

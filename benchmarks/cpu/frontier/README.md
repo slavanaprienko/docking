@@ -175,6 +175,17 @@ Compass generates 86 successful first poses on cases missed by the ordinary sear
 
 Flotilla describes a pose using 586 rank-independent atom environment and optional marker geometry features. It uses 71,367 candidate lists from the external training corpus, containing 1,085,688 poses. The accession-held-out validation comprises 18,853 lists, with 52,514 used for fitting. The selected 120-tree checkpoint recovers 7,790 geometric first poses from 15,631 site-aware lists compared with 7,579 from their original ranking. With the marker withheld, it recovers 7,332 out of 18,853, compared with 9,004 from the original ranking. A further calibration and test split of external held-out accessions found that preserving Ballast's incumbent gave the higher accuracy. The field combination experiment therefore reports the unguarded Flotilla choices explicitly.
 
+| Flotilla candidate pool | Astex | PoseX-CD | PoseBusters | Wierbowski | Tide | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Ordinary | 342 | 218 | 157 | 49 | 17 | 783 |
+| Tessera | 318 | 208 | 78 | 42 | 13 | 659 |
+| Compass | 349 | 206 | 140 | 50 | 16 | 761 |
+| Ordinary and Tessera | 334 | 217 | 150 | 50 | 15 | 766 |
+| Ordinary and Compass | 339 | 210 | 148 | 52 | 17 | 766 |
+| All three | 333 | 210 | 143 | 52 | 16 | 754 |
+
+All 2,091 available cases were scored with the pinned joint endpoint. No confidence-gated choice replaced the Ballast incumbent. Its replay yielded 877 valid first poses, including one additional PoseBusters case after recomputing Fender from serialized shortlist coordinates. This change is unrelated to pose selection. [Per-case results](flotilla-results.csv). The research continues with a ranker that can preserve the native ranking evidence while comparing alternative atom environments.
+
 ## Experiment environment
 
 Run from the checkout root. The training scripts use the extracted inputs, answers, and prior outputs under `build/frontier`, and the independent training corpus under `../sol_corpus/full`. The full score scripts require the pinned PoseBusters 0.4.4/RDKit 2024.09.1 evaluator. Python ranking experiments require LightGBM 4.6.0 in the development environment. The shape generator uses RDKit 2024.09.1. The candidate generation and model training environment uses the repository's standard RDKit version.

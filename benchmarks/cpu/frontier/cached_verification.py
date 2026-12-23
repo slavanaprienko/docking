@@ -62,6 +62,9 @@ def cached_scores(panel, key):
         folder_scores(cache, ROOT / "final-rankers" / panel / key)
     for experiment in ("remote/results/fender-pilot", "ballast-full-pilot", "ballast-full-checkpoint",
                        "remote/results/shape-site-pilot", "remote/results/draft-pilot-8000",
-                       "remote/results/synthesis-checkpoint"):
+                       "remote/results/synthesis-checkpoint", "remote/results/synthesis-secondary",
+                       "remote/results/synthesis-expanded", "remote/results/synthesis-shoal",
+                       "remote/results/synthesis-beacon", "remote/results/synthesis-recombined",
+                       "remote/results/synthesis-keel", "remote/results/synthesis-spinnaker"):
         folder_scores(cache, ROOT / experiment / panel / key)
     return cache

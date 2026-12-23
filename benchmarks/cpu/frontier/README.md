@@ -119,6 +119,16 @@ Spinnaker learns to select from the 24 candidates retained by Quay before the fi
 
 The box-only path uses the existing wide ranker. This experiment recovers 894 valid first poses across 2,094 cases, compared with 899 in the earlier two-model ensemble.
 
+Applying the two Ballast checkpoints to the Spinnaker shortlist produces the following replay results.
+
+| Ballast combination | Astex | PoseX-CD | PoseBusters | Wierbowski | Tide | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| 31,850 examples | **406** | 234 | 191 | 49 | 16 | 896 |
+| 41,808 examples | 368 | **244** | **196** | 51 | 16 | 875 |
+| Equal-weight ensemble | 401 | 242 | 194 | 52 | 15 | **904** |
+
+[Per-case ensemble results](spinnaker-ensemble-results.csv). These variants share stored native search pools. The equal-weight ensemble is the strongest single configuration in this replay study.
+
 ## Learnable native interaction fields
 
 Tessera fits a sparse differentiable residual potential to the native chemical interaction grid. The basis covers 33 ligand types, 33 receptor types, three residue roles, two radial and directional channels, and 13 distance knots from 2 to 6.8 Å. The model trained on sampled docking candidates from 22,012 external cross-docks. Its 8,084 held-out cross-docks contain 6,405 candidate sets with a pose within 2 Å. Native energy chooses a near-native pose in 1,234 sets. The learned residual chooses one in 3,438 sets at the selected strength of 1.5. These numbers measure selection on sampled training-style candidate pools.

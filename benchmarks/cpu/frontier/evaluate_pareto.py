@@ -1,0 +1,417 @@
+"""Evaluate Trim search-budget and shortlist profiles on matched prepared inputs."""
+
+import argparse
+from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
+import hashlib
+import json
+from pathlib import Path
+import shutil
+from tempfile import TemporaryDirectory
+import time
+
+import gemmi
+import numpy as np
+from rdkit import Chem
+from rdkit.Chem import rdMolDescriptors
+import torch
+
+from benchmarks.cpu.frontier.synthesize import MODELS, NATIVE, ROOT, placed, write_and_correct
+from benchmarks.pose_ranking.archive import predict
+from benchmarks.run import read_ccd_block
+from docking.inputs import heavy_graph
+from docking.refine import ballast, binnacle, frontier, precision, quay, rosette, weft
+from docking.refine.choice._site_inputs import Receptor
+
+
+RANKER = Path("benchmarks/weights/pose-pool.fdpose").resolve()
+
+
+@dataclass(frozen=True)
+class Settings:
+    root: Path
+    binary: Path
+    native: Path
+    quay: Path
+    spinnaker: Path | None
+    ballast_models: tuple[Path, ...]
+    output: Path
+    budget: str
+    weft: bool
+    weft_min_rotors: int
+    weft_max_rotors: int | None
+
+
+def case_order(row):
+    return hashlib.sha256(("pareto17/" + row["panel"] + "/" + row["key"]).encode()).digest()
+
+
+def timing_sample(rows, limit=60):
+    """Equal panel representation with occupied and box cases interleaved."""
+    groups = defaultdict(lambda: defaultdict(list))
+    for row in sorted(rows, key=case_order):
+        groups[row["panel"]][bool(row["site"])].append(row)
+    panels = []
+    for panel in sorted(groups):
+        strata = list(groups[panel].values())
+        panels.append([group[j] for j in range(max(map(len, strata))) for group in strata if j < len(group)])
+    return [group[j] for j in range(max(map(len, panels), default=0)) for group in panels if j < len(group)][:limit]
+
+
+def eligible_rotors(rotors, minimum, maximum):
+    return rotors >= minimum and (maximum is None or rotors <= maximum)
+
+
+def eligible_cases(rows, root, minimum, maximum):
+    selected = []
+    for row in rows:
+        if not row["site"]:
+            continue
+        path = root / "allowed" / row["panel"] / row["key"] / "ligand.cif"
+        graph = heavy_graph(read_ccd_block(gemmi.cif.read_file(str(path)).sole_block())[0])
+        rotors = int(rdMolDescriptors.CalcNumRotatableBonds(graph))
+        if eligible_rotors(rotors, minimum, maximum):
+            selected.append(dict(row, rotors=rotors))
+    return selected
+
+
+def atomic_json(path, data):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(data, indent=2))
+    temporary.replace(path)
+
+
+def output_graph(path, query):
+    """Keep the released SDF chemistry, explicitly in the archive's query order."""
+    molecule = Chem.SDMolSupplier(str(path))[0]
+    if molecule is None or molecule.GetNumAtoms() != query.GetNumAtoms() or molecule.GetNumBonds() != query.GetNumBonds():
+        raise ValueError("Prepared SDF and query CCD graph differ")
+    # The standard prepared inputs already use the CCD atom order. Preserve
+    # that exact graph and its serialization whenever the order agrees.
+    def signature(graph):
+        atoms = tuple((atom.GetAtomicNum(), atom.GetFormalCharge(), atom.GetIsotope()) for atom in graph.GetAtoms())
+        bonds = sorted((min(bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()),
+                        max(bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()), str(bond.GetBondType()))
+                       for bond in graph.GetBonds())
+        return atoms, bonds
+    if signature(molecule) == signature(query):
+        return molecule
+    match = molecule.GetSubstructMatch(query, useChirality=True)
+    if len(match) != query.GetNumAtoms():
+        raise ValueError("Prepared SDF changed the query chemistry")
+    molecule = Chem.RenumberAtoms(molecule, list(match))
+    if signature(molecule) != signature(query):
+        raise ValueError("Prepared SDF changed the query atom or bond types")
+    return molecule
+
+
+def save_shortlist(directory, stem, graph, ranked):
+    """Use the query graph in archive atom order and preserve per-pose metadata."""
+    count = len(ranked.xyz)
+    metadata = dict(ranked.diagnostics, original_energy=np.asarray(ranked.input_energy).tolist())
+    if (not 1 <= count <= 9 or np.asarray(ranked.xyz).shape != (count, graph.GetNumAtoms(), 3)
+            or not np.isfinite(ranked.xyz).all()):
+        raise ValueError("Invalid returned shortlist coordinates")
+    for key in ("original_energy", "atom_adjustment", "displacement_A"):
+        values = np.asarray(metadata[key])
+        if values.shape != (count,) or not np.isfinite(values).all():
+            raise ValueError(f"Invalid per-pose ranking metadata {key}")
+    directory.mkdir(exist_ok=True)
+    with Chem.SDWriter(str(directory / f"{stem}.sdf")) as writer:
+        for xyz in ranked.xyz:
+            writer.write(placed(graph, xyz))
+    name = "ranking.json" if stem == "poses" else f"{stem}-ranking.json"
+    atomic_json(directory / name, metadata)
+
+
+def copy_choice(directory, source, target):
+    for suffix in (".sdf", "-fender.sdf"):
+        shutil.copyfile(directory / f"{source}{suffix}", directory / f"{target}{suffix}")
+
+
+def ballot(models, receptor, ligand, names, ranked, elements, marker, marker_elements, native_path):
+    if not models or len(ranked.xyz) < 2:
+        return 0
+    native = precision.library(native_path)
+    atom, edges = binnacle.atom_features(receptor, ligand, names, ranked.xyz, native=native)
+    physical = precision.physics.encode(receptor, ligand, names, ranked.xyz, native=native).matrix()
+    features = quay.shortlist_features(
+        ranked.xyz, elements, ranked.input_energy, physical,
+        np.asarray(ranked.diagnostics["atom_adjustment"]),
+        np.asarray(ranked.diagnostics["displacement_A"]), marker, marker_elements)
+    rankings = [ballast.scores(model, atom, edges, features, site=marker is not None) for model in models]
+    if len(rankings) == 1:
+        scores, penalty, threshold = rankings[0]
+        adjusted = scores - penalty * np.log1p(np.arange(len(scores)))
+        best = int(np.argmax(adjusted))
+        return best if adjusted[best] - adjusted[0] >= threshold else 0
+    return ballast.ensemble_choice(rankings)
+
+
+def rank_arm(label, stem, ranked, ranking_seconds, settings, receptor, ligand, graph, molecule, names,
+             elements, marker, marker_elements, rec, destination, case_start):
+    """Report uncorrected shortlist, first-mode correction, and optional Ballast choice."""
+    begin = time.perf_counter()
+    ballast_label = "ballast" if label == "quay" else f"{label}-ballast"
+    first_start = time.perf_counter()
+    first = write_and_correct(placed(molecule, ranked.xyz[0]), graph, rec, destination, label)
+    first_refinement_seconds = time.perf_counter() - first_start
+    first_ready_wall = time.perf_counter() - case_start
+    chosen = 0
+    selection_seconds = 0.
+    accurate_refinement_seconds = first_refinement_seconds
+    accurate_ready_wall = first_ready_wall
+    selected = first
+    if settings.ballast_models:
+        selection_start = time.perf_counter()
+        chosen = ballot(settings.ballast_models, receptor, ligand, names, ranked, elements,
+                        marker, marker_elements, settings.native)
+        selection_seconds = time.perf_counter() - selection_start
+        if chosen:
+            physical_start = time.perf_counter()
+            selected = write_and_correct(placed(molecule, ranked.xyz[chosen]), graph, rec, destination, ballast_label)
+            accurate_refinement_seconds = time.perf_counter() - physical_start
+        else:
+            copy_choice(destination, label, ballast_label)
+        accurate_ready_wall = time.perf_counter() - case_start
+    serialization_start = time.perf_counter()
+    save_shortlist(destination / "shortlist", stem, molecule, ranked)
+    return dict(raw_poses=len(ranked.xyz), chosen=chosen + 1, selections={"ballast": chosen + 1},
+                fallback=ranked.diagnostics.get("fallback"), ranking_seconds=ranking_seconds,
+                selection_seconds=selection_seconds, first_refinement_seconds=first_refinement_seconds,
+                accurate_refinement_seconds=accurate_refinement_seconds,
+                first_ready_wall_seconds=first_ready_wall, accurate_ready_wall_seconds=accurate_ready_wall,
+                serialization_seconds=time.perf_counter() - serialization_start,
+                quay_repair=first, ballast_repair=selected, seconds=ranking_seconds + time.perf_counter() - begin)
+
+
+def profile(arm, label, common_seconds, *, accurate=False, ballast_enabled=False):
+    selected = accurate and ballast_enabled
+    filename = ("ballast" if label == "quay" else f"{label}-ballast") if selected else label
+    selection_seconds = arm["selection_seconds"] if selected else 0.
+    refinement_seconds = arm["accurate_refinement_seconds"] if selected else arm["first_refinement_seconds"]
+    return dict(choice=filename, shortlist="poses" if label == "quay" else label,
+                rank=arm["chosen"] if selected else 1, ranking_seconds=arm["ranking_seconds"],
+                selection_seconds=selection_seconds, refinement_seconds=refinement_seconds,
+                stage_sum_seconds=common_seconds + arm["ranking_seconds"] + selection_seconds + refinement_seconds,
+                ready_wall_seconds=arm["accurate_ready_wall_seconds"] if selected else arm["first_ready_wall_seconds"])
+
+
+def run(request):
+    row, settings = request
+    torch.set_num_threads(1)
+    panel, key = row["panel"], row["key"]
+    source = settings.root / "allowed" / panel / key
+    destination = settings.output / panel / key
+    destination.mkdir(parents=True, exist_ok=True)
+    receipt = destination / "result.json"
+    if receipt.exists():
+        return panel, key, "cached"
+    start = time.perf_counter()
+    result = dict(status=0, budget=settings.budget, site=bool(row["site"]))
+    try:
+        receptor, ligand = source / "receptor.cif", source / "ligand.cif"
+        graph = heavy_graph(read_ccd_block(gemmi.cif.read_file(str(ligand)).sole_block())[0])
+        names = tuple(atom.GetProp("ccd_name") for atom in graph.GetAtoms())
+        elements = np.array([atom.GetAtomicNum() for atom in graph.GetAtoms()])
+        molecule = output_graph(source / "poses.sdf", graph)
+        rotors = int(rdMolDescriptors.CalcNumRotatableBonds(graph))
+        result["rotors"] = rotors
+        marker, marker_elements, prior = None, None, None
+        if row["site"]:
+            with np.load(source / "marker.npz", allow_pickle=False) as data:
+                marker, marker_elements = data["points"], data["elements"]
+            prior = rosette.Rosette(marker, marker_elements)
+        rec = Receptor.from_cif(receptor)
+        conditioned = settings.weft and prior is not None and eligible_rotors(
+            rotors, settings.weft_min_rotors, settings.weft_max_rotors)
+        result["weft_eligible"] = conditioned
+        with TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            options = dict(seed=17, threads=1, ranker=RANKER, timeout=300, budget=settings.budget)
+            if prior is not None:
+                field = directory / "marker.txt"
+                field.write_text("\n".join(f"{x:.5f} {y:.5f} {z:.5f} {int(element)}"
+                                           for (x, y, z), element in zip(marker, marker_elements, strict=True)))
+                options.update(site_field=field, site_strength=1.6, site_extra=True)
+            result["preparation_seconds"] = time.perf_counter() - start
+            search_ligand = ligand
+            generation_seconds = 0.
+            if conditioned:
+                generation_start = time.perf_counter()
+                search_ligand = directory / "conditioned.cif"
+                generation = weft.add_conformers(ligand, search_ligand, marker, marker_elements, seed=17)
+                generation_seconds = time.perf_counter() - generation_start
+                result["weft_generation"] = dict(generation, conformers=len(generation["selected"]))
+            result["generation_seconds"] = generation_seconds
+            native_start = time.perf_counter()
+            pool = predict(settings.binary, receptor, search_ligand, row["center"], row["size"], **options)
+            result["native_seconds"] = time.perf_counter() - native_start
+            result["candidates"] = len(pool["poses_A"])
+            if tuple(pool["ccd_names"]) != names:
+                raise ValueError("Native archive changed the exact query atom order")
+
+            # Both ranking variants consume the same native pool. Weft changes
+            # only the search CCD; the learned models see the ordinary query.
+            rank_start = time.perf_counter()
+            ranked = frontier.predict(receptor, ligand, pool, MODELS, settings.native,
+                                      inlay=prior, elements=elements, quay_model=settings.quay if prior is not None else None,
+                                      wide_rank=prior is None, threads=1)
+            base = rank_arm("quay", "poses", ranked, time.perf_counter() - rank_start, settings, receptor,
+                            ligand, graph, molecule, names, elements, marker, marker_elements, rec, destination, start)
+            result["quay"] = base
+            result["poses"] = base  # Canonical stem used by saved-shortlist evaluators.
+            last = base
+            accurate_label = "quay"
+            use_spinnaker = settings.spinnaker is not None and prior is not None and not conditioned
+            result["spinnaker_used"] = use_spinnaker
+            if settings.spinnaker is not None:
+                if use_spinnaker:
+                    rank_start = time.perf_counter()
+                    wider = frontier.predict(receptor, ligand, pool, MODELS, settings.native,
+                                             inlay=prior, elements=elements, quay_model=settings.quay,
+                                             spinnaker_model=settings.spinnaker, threads=1)
+                    last = rank_arm("spinnaker", "spinnaker", wider, time.perf_counter() - rank_start, settings,
+                                    receptor, ligand, graph, molecule, names, elements, marker, marker_elements, rec,
+                                    destination, start)
+                    accurate_label = "spinnaker"
+                else:
+                    # Preserve the composed Weft/Quay and ordinary box-wide
+                    # branches without repeating equivalent ranking work.
+                    copy_choice(destination, "quay", "spinnaker")
+                    if settings.ballast_models:
+                        copy_choice(destination, "ballast", "spinnaker-ballast")
+                    shortlist = destination / "shortlist"
+                    shutil.copyfile(shortlist / "poses.sdf", shortlist / "spinnaker.sdf")
+                    shutil.copyfile(shortlist / "ranking.json", shortlist / "spinnaker-ranking.json")
+                    last = dict(base, reused_quay=True)
+                result["spinnaker"] = last
+
+            common = result["preparation_seconds"] + generation_seconds + result["native_seconds"]
+            fast = profile(base, "quay", common)
+            accurate = profile(last, accurate_label, common, accurate=True, ballast_enabled=bool(settings.ballast_models))
+            copy_choice(destination, fast["choice"], "fast")
+            copy_choice(destination, accurate["choice"], "accurate")
+            result["profiles"] = dict(fast=fast, accurate=accurate)
+        result["prepared_wall_seconds"] = time.perf_counter() - start
+        result["seconds"] = result["prepared_wall_seconds"]
+        atomic_json(receipt, result)
+        return panel, key, "ok", result["candidates"], accurate["rank"], round(result["seconds"], 3)
+    except Exception as error:
+        result.update(status=1, error=repr(error), prepared_wall_seconds=time.perf_counter() - start)
+        atomic_json(receipt, result)
+        return panel, key, "failed", repr(error)
+
+
+def timing_summary(rows, output):
+    groups = defaultdict(list)
+    failures = 0
+    for row in rows:
+        path = output / row["panel"] / row["key"] / "result.json"
+        if not path.is_file():
+            failures += 1
+            continue
+        data = json.loads(path.read_text())
+        if data["status"] != 0:
+            failures += 1
+            continue
+        groups["all"].append(data)
+        groups[row["panel"]].append(data)
+    def statistics(values):
+        return dict(mean=float(np.mean(values)), median=float(np.median(values)), p90=float(np.quantile(values, .9)))
+    summaries = {}
+    for panel, cases in groups.items():
+        summary = {key: statistics([case[key] for case in cases]) for key in
+                   ("preparation_seconds", "generation_seconds", "native_seconds", "prepared_wall_seconds")}
+        for profile_name in ("fast", "accurate"):
+            summary[profile_name] = {key: statistics([case["profiles"][profile_name][key] for case in cases])
+                                     for key in ("ranking_seconds", "selection_seconds", "refinement_seconds",
+                                                 "stage_sum_seconds", "ready_wall_seconds")}
+        summary["cases"] = len(cases)
+        summaries[panel] = summary
+    atomic_json(output / "timing.json", dict(requested=len(rows), failures=failures, groups=summaries))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--binary", type=Path, required=True)
+    parser.add_argument("--budget", choices=("quarter", "half", "full"), required=True)
+    parser.add_argument("--quay", type=Path, default=ROOT / "quay-2807.txt")
+    parser.add_argument("--spinnaker", type=Path)
+    parser.add_argument("--ballast", type=Path, action="append", default=[], help="Repeat for a Ballast ensemble")
+    parser.add_argument("--other-ballast", type=Path)
+    parser.add_argument("--weft", action="store_true", help="Condition occupied queries within the RDKit rotor range")
+    parser.add_argument("--weft-min-rotors", type=int, default=9)
+    parser.add_argument("--weft-max-rotors", type=int)
+    parser.add_argument("--only-weft-eligible", action="store_true",
+                        help="Evaluate only occupied cases inside the specified RDKit rotor range; enables Weft")
+    parser.add_argument("--native", type=Path, default=NATIVE)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--roster", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--timing-sample", action="store_true", help="Evaluate a fixed 60-case panel-stratified sample sequentially")
+    args = parser.parse_args()
+    args.weft = args.weft or args.only_weft_eligible
+    models = tuple(args.ballast + ([args.other_ballast] if args.other_ballast else []))
+    if not 1 <= args.workers <= 256 or args.limit < 0 or len(models) > 2 or len(set(models)) != len(models):
+        parser.error("Invalid worker count, case limit or Ballast checkpoints")
+    if args.weft_min_rotors < 0 or (args.weft_max_rotors is not None and args.weft_max_rotors < args.weft_min_rotors):
+        parser.error("Weft rotor range must be nonnegative and ordered")
+    roster = args.roster or args.root / "tessera-boxes.json"
+    rows = json.loads(roster.read_text())
+    if args.only_weft_eligible:
+        rows = eligible_cases(rows, args.root, args.weft_min_rotors, args.weft_max_rotors)
+    rows = timing_sample(rows) if args.timing_sample else sorted(rows, key=case_order)
+    if args.limit:
+        rows = rows[:args.limit]
+    if not rows:
+        parser.error("No prepared cases selected")
+    if len({(row["panel"], row["key"]) for row in rows}) != len(rows):
+        parser.error("Duplicated prepared case in roster")
+    suffix = ""
+    if args.only_weft_eligible:
+        upper = str(args.weft_max_rotors) if args.weft_max_rotors is not None else "plus"
+        suffix = f"-rotors{args.weft_min_rotors}-{upper}"
+    output = args.output or args.root / ("pareto-" + args.budget + ("-weft" if args.weft else "")
+                                         + suffix + ("-timing" if args.timing_sample else ""))
+    output.mkdir(parents=True, exist_ok=True)
+    quay_hash = hashlib.sha256(args.quay.read_bytes()).hexdigest()
+    if args.spinnaker is not None and args.spinnaker.with_suffix(".json").is_file():
+        teacher = json.loads(args.spinnaker.with_suffix(".json").read_text())["teacher_sha256"]
+        if teacher != quay_hash:
+            parser.error("Spinnaker teacher checkpoint mismatch")
+    settings = Settings(args.root.resolve(), args.binary.resolve(), args.native.resolve(), args.quay.resolve(),
+                        args.spinnaker.resolve() if args.spinnaker else None, tuple(path.resolve() for path in models),
+                        output.resolve(), args.budget, args.weft, args.weft_min_rotors, args.weft_max_rotors)
+    workers = 1 if args.timing_sample else args.workers
+    paths = (args.binary, args.native, RANKER, args.quay, *models,
+             *((args.spinnaker,) if args.spinnaker else ()))
+    configuration = dict(budget=args.budget, seed=17, weft=args.weft, workers=workers,
+                         weft_min_rotors=args.weft_min_rotors, weft_max_rotors=args.weft_max_rotors,
+                         only_weft_eligible=args.only_weft_eligible,
+                         timing_sample=args.timing_sample, root=str(settings.root),
+                         roster_sha256=hashlib.sha256(roster.read_bytes()).hexdigest(),
+                         input_sha256={str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths})
+    config_path = output / "configuration.json"
+    if config_path.exists() and json.loads(config_path.read_text()) != configuration:
+        parser.error("Existing Pareto output belongs to a different configuration")
+    atomic_json(config_path, configuration)
+    atomic_json(output / "roster.json", rows)
+    (output / "finished").unlink(missing_ok=True)
+    requests = [(row, settings) for row in rows]
+    if workers == 1:
+        for request in requests:
+            print(*run(request), flush=True)
+    else:
+        with ProcessPoolExecutor(workers) as pool:
+            for result in pool.map(run, requests, chunksize=2):
+                print(*result, flush=True)
+    timing_summary(rows, output)
+    (output / "finished").touch()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,6 @@
 #include "dock.hpp"
 #include "grid_cache.hpp"
+#include "pair_field.hpp"
 #include "parallel_refine.hpp"
 
 #if defined(__APPLE__) && defined(__aarch64__) && defined(__clang__) && !defined(__FAST_MATH__)
@@ -432,38 +433,7 @@ std::size_t Grid::prepare_types(const std::array<bool, type_count>& needed, unsi
             fill_grid.operator()<false>();
     }
 
-    parallel_for(map_count, threads, [&](unsigned i) {
-        const auto type = types[i];
-        const auto& values = values_[type_index(type)];
-        struct Minimum {
-            float score;
-            Vec position;
-        };
-        std::vector<Minimum> minima;
-        for (int z = 1; z < nz - 1; ++z) {
-            for (int y = 1; y < ny - 1; ++y) {
-                const auto row = static_cast<std::size_t>(z) * stride_z + static_cast<std::size_t>(y) * nx;
-                for (int x = 1; x < nx - 1; ++x) {
-                    const auto index = row + x;
-                    const float score = values[index];
-                    if (score >= -0.05f || score >= values[index - 1] || score > values[index + 1]
-                        || score >= values[index - nx] || score > values[index + nx]
-                        || score >= values[index - stride_z] || score > values[index + stride_z]) continue;
-                    minima.push_back({score, minimum_ + Vec{x * spacing_.x, y * spacing_.y, z * spacing_.z}});
-                }
-            }
-        }
-        std::ranges::sort(minima, {}, &Minimum::score);
-        auto& anchors = anchors_[type_index(type)];
-        for (const auto& minimum : minima) {
-            if (std::ranges::any_of(anchors, [&](Vec anchor) {
-                    const Vec gap = anchor - minimum.position;
-                    return dot(gap, gap) < 1.7f * 1.7f;
-                })) continue;
-            anchors.push_back(minimum.position);
-            if (anchors.size() == 48) break;
-        }
-    });
+    parallel_for(map_count, threads, [&](unsigned i) { refresh_anchors(types[i]); });
     if (!cache_.empty()) {
         const auto context_size = cache_key.size();
         for (const auto type : types) {
@@ -475,6 +445,123 @@ std::size_t Grid::prepare_types(const std::array<bool, type_count>& needed, unsi
         }
     }
     return requested;
+}
+
+void Grid::refresh_anchors(Type type) {
+    const auto [nx, ny, nz] = dimensions_;
+    const auto stride_z = static_cast<std::size_t>(nx) * ny;
+    const auto& values = values_[type_index(type)];
+    struct Minimum {
+        float score;
+        Vec position;
+    };
+    std::vector<Minimum> minima;
+    for (int z = 1; z < nz - 1; ++z) {
+        for (int y = 1; y < ny - 1; ++y) {
+            const auto row = static_cast<std::size_t>(z) * stride_z + static_cast<std::size_t>(y) * nx;
+            for (int x = 1; x < nx - 1; ++x) {
+                const auto index = row + x;
+                const float score = values[index];
+                if (score >= -0.05f || score >= values[index - 1] || score > values[index + 1]
+                    || score >= values[index - nx] || score > values[index + nx]
+                    || score >= values[index - stride_z] || score > values[index + stride_z]) continue;
+                minima.push_back({score, minimum_ + Vec{x * spacing_.x, y * spacing_.y, z * spacing_.z}});
+            }
+        }
+    }
+    std::ranges::sort(minima, {}, &Minimum::score);
+    auto& anchors = anchors_[type_index(type)];
+    anchors.clear();
+    for (const auto& minimum : minima) {
+        if (std::ranges::any_of(anchors, [&](Vec anchor) {
+                const Vec gap = anchor - minimum.position;
+                return dot(gap, gap) < 1.7f * 1.7f;
+            })) continue;
+        anchors.push_back(minimum.position);
+        if (anchors.size() == 48) break;
+    }
+}
+
+void Grid::add_pair_field(std::span<const float> coefficients, float strength, unsigned threads) {
+    if (!pair_field::valid(coefficients) || !std::isfinite(strength) || strength <= 0
+        || strength > pair_field::strength_limit || !threads || !cache_.empty() || weights_)
+        throw std::invalid_argument("invalid pair field or incompatible grid scoring");
+
+    struct Map {
+        float* values;
+        const float* base;
+        const float* directional;
+    };
+    struct PairMaps {
+        std::vector<Map> maps;
+        bool directional = false;
+    };
+    std::array<std::array<PairMaps, pair_field::role_count>, type_count> pair_maps;
+    std::vector<Type> prepared;
+    for (unsigned ligand = 0; ligand < type_count; ++ligand) {
+        if (values_[ligand].empty()) continue;
+        const auto ligand_type = static_cast<Type>(ligand);
+        prepared.push_back(ligand_type);
+        for (unsigned receptor = 0; receptor < type_count; ++receptor) {
+            const auto receptor_type = static_cast<Type>(receptor);
+            for (unsigned role = 0; role < pair_field::role_count; ++role) {
+                const auto offset = pair_field::index(ligand_type, receptor_type, static_cast<ReceptorRole>(role), 0);
+                const auto* base = coefficients.data() + offset;
+                const auto* directional = base + pair_field::knot_count;
+                const auto nonzero = [](const float* row) {
+                    return std::ranges::any_of(std::span(row, pair_field::knot_count), [](float value) { return value != 0; });
+                };
+                if (!pair_field::complementary(ligand_type, receptor_type) || !nonzero(directional))
+                    directional = nullptr;
+                if (!directional && !nonzero(base)) continue;
+                auto& pair = pair_maps[receptor][role];
+                pair.maps.push_back({values_[ligand].data(), base, directional});
+                pair.directional |= directional != nullptr;
+            }
+        }
+    }
+    if (prepared.empty()) throw std::invalid_argument("prepare interaction maps before adding a pair field");
+
+    // As in the native fill, workers own disjoint voxel slabs. Distances and
+    // receptor-axis alignments are calculated once across all ligand maps.
+    const auto [nx, ny, nz] = dimensions_;
+    const auto stride_z = static_cast<std::size_t>(nx) * ny;
+    const unsigned slabs = std::min(static_cast<unsigned>(nz), threads);
+    parallel_for(slabs, threads, [&](unsigned slab) {
+        const int begin = static_cast<int>(static_cast<std::size_t>(slab) * nz / slabs);
+        const int end = static_cast<int>(static_cast<std::size_t>(slab + 1) * nz / slabs);
+        for (const auto& site : sites_) {
+            const auto& pair = pair_maps[type_index(site.type)][static_cast<unsigned>(site.role)];
+            if (pair.maps.empty()) continue;
+            const auto [x0, x1] = range(site.position.x, spacing_.x, nx);
+            const auto [y0, y1] = range(site.position.y, spacing_.y, ny);
+            const auto [z0, z1] = range(site.position.z, spacing_.z, nz);
+            for (int z = std::max(begin, z0); z <= std::min(end - 1, z1); ++z) {
+                const float dz = z * spacing_.z - site.position.z;
+                for (int y = y0; y <= y1; ++y) {
+                    const float dy = y * spacing_.y - site.position.y;
+                    const float yyzz = dy * dy + dz * dz;
+                    if (yyzz >= squared_cutoff) continue;
+                    const auto offset = static_cast<std::size_t>(z) * stride_z + static_cast<std::size_t>(y) * nx;
+                    for (int x = x0; x <= x1; ++x) {
+                        const float dx = x * spacing_.x - site.position.x;
+                        const float squared = dx * dx + yyzz;
+                        if (squared < pair_field::minimum_distance * pair_field::minimum_distance || squared >= squared_cutoff)
+                            continue;
+                        const float distance = std::sqrt(squared);
+                        const auto basis = pair_field::radial(distance);
+                        const float angular = pair.directional ? pair_field::alignment(site.polar_axis, {dx, dy, dz}, distance) : 0.0f;
+                        for (const auto& map : pair.maps) {
+                            float value = pair_field::evaluate(map.base, basis);
+                            if (map.directional) value += angular * pair_field::evaluate(map.directional, basis);
+                            map.values[offset + x] += strength * value;
+                        }
+                    }
+                }
+            }
+        }
+    });
+    parallel_for(static_cast<unsigned>(prepared.size()), threads, [&](unsigned i) { refresh_anchors(prepared[i]); });
 }
 
 // Build a smooth bounded attraction to the occupied site. Each voxel uses

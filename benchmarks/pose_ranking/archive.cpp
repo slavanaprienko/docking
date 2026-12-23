@@ -1,6 +1,7 @@
 // Write native candidate poses and optional ranking data without reference inputs.
 #include "archive_worker.hpp"
 #include "historical_search.hpp"
+#include "pair_field.hpp"
 #include "pose_ranker.hpp"
 
 #include <bit>
@@ -21,6 +22,7 @@ namespace {
 constexpr std::string_view usage =
     "usage: docking-pose-archive --receptor FILE --ligand FILE --center X Y Z --size X Y Z "
     "[--chain ID] [--search-budget full|half|quarter] [--seed N] [--threads N] [--fragment-beam] [--pose-ranker FDPOSE1 | --training] "
+    "[--pair-field FDPAIR1 [--pair-strength N]] "
     "[--historical-guide FDHMAP1 --historical-output FDHIST1 [--historical-arms both|free|release]]\n"
     "       docking-pose-archive --worker --receptor FILE --center X Y Z --size X Y Z "
     "[--chain ID] [--search-budget full|half|quarter] [--threads N] [--fragment-beam] --pose-ranker FDPOSE1";
@@ -30,8 +32,9 @@ static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559);
 
 struct Options {
     std::filesystem::path receptor, ligand, ranker;
-    std::filesystem::path historical_guide, historical_output, site_field;
+    std::filesystem::path historical_guide, historical_output, site_field, pair_field;
     float site_strength = 1.6f;
+    float pair_strength = 1.0f;
     bool site_extra = false;
     bool pocket_triplets = false;
     bool fragment_beam = false;
@@ -78,6 +81,11 @@ Options parse(int argc, char** argv) {
         else if (name == "--site-field") options.site_field = value();
         else if (name == "--site-strength") options.site_strength = coordinate(value());
         else if (name == "--site-extra") options.site_extra = true;
+        else if (name == "--pair-field") {
+            options.pair_field = value();
+            if (options.pair_field.empty()) throw std::runtime_error("--pair-field requires a file");
+        }
+        else if (name == "--pair-strength") options.pair_strength = coordinate(value());
         else if (name == "--pocket-triplets") options.pocket_triplets = true;
         else if (name == "--fragment-beam") options.fragment_beam = true;
         else if (name == "--historical-guide") options.historical_guide = value();
@@ -118,6 +126,11 @@ Options parse(int argc, char** argv) {
         throw std::runtime_error("site search options require site field");
     if (!options.site_field.empty() && (!(options.site_strength > 0) || options.site_strength > 8))
         throw std::runtime_error("invalid site field strength");
+    if (options.pair_field.empty() && seen.contains("--pair-strength"))
+        throw std::runtime_error("--pair-strength requires --pair-field");
+    if (!options.pair_field.empty() && (options.worker || !(options.pair_strength > 0)
+                                       || options.pair_strength > dock::pair_field::strength_limit))
+        throw std::runtime_error("pair field requires a single archive request and strength in (0, 8]");
     if (options.training && !options.ranker.empty())
         throw std::runtime_error("--training and --pose-ranker are mutually exclusive");
     if (seen.contains("--historical-guide") || seen.contains("--historical-output") || seen.contains("--historical-arms")) {
@@ -466,8 +479,16 @@ std::string build_archive(const Options& options, std::span<const dock::Atom> re
 
     std::vector<dock::HistoricalMapping> mappings;
     if (!options.historical_guide.empty()) mappings = read_historical_guide(options.historical_guide, ligand);
+    std::vector<float> coefficients;
+    if (!options.pair_field.empty()) coefficients = dock::pair_field::read(options.pair_field);
     const dock::Box box{*options.center, *options.size};
     const auto& grid = grids.prepare(ligand);
+    const bool guided = !options.site_field.empty();
+    std::optional<dock::Grid> paired;
+    if (!guided && !coefficients.empty()) {
+        paired.emplace(grid);
+        paired->add_pair_field(coefficients, options.pair_strength, options.threads);
+    }
     dock::SearchOptions search;
     search.thorough();
     search.starts /= options.divisor;
@@ -477,10 +498,9 @@ std::string build_archive(const Options& options, std::span<const dock::Atom> re
     search.modes = mode_limit;
     search.seed = options.seed;
     search.threads = options.threads;
-    auto triplets = options.pocket_triplets ? pocket_triplets(grid, ligand, receptor) : std::vector<dock::ContactTriplet>{};
+    auto triplets = options.pocket_triplets ? pocket_triplets(paired ? *paired : grid, ligand, receptor) : std::vector<dock::ContactTriplet>{};
     search.contact_triplets = triplets;
     std::vector<dock::Result> pool;
-    const bool guided = !options.site_field.empty();
     search.fragment_beam = options.fragment_beam && !guided;
     std::vector<dock::SiteMarker> marker;
     if (guided) {
@@ -496,12 +516,35 @@ std::string build_archive(const Options& options, std::span<const dock::Atom> re
             search.conformers /= 2;
         }
     }
-    const auto baseline = dock::search(grid, box, ligand, search, &pool);
+    auto baseline = dock::search(paired ? *paired : grid, box, ligand, search, &pool);
+    // Both fields change sampling only. Restore native energies for every
+    // archived pose and selected baseline mode, including the internal strain.
+    const auto restore = [&](dock::Result& pose, const dock::Grid& biased) {
+        for (const auto atom : ligand.heavy_atoms) {
+            const auto type = ligand.atoms[atom].type;
+            const auto p = pose.coordinates[atom];
+            pose.score += grid.sample(type, p).score - biased.sample(type, p).score;
+        }
+    };
+    if (paired) {
+        for (auto& pose : pool) restore(pose, *paired);
+        for (auto& mode : baseline) restore(mode, *paired);
+        std::stable_sort(baseline.begin(), baseline.end(), [](const auto& a, const auto& b) {
+            return a.score < b.score;
+        });
+        paired.reset();
+    }
     if (guided) {
         auto biased = grid;
+        if (!coefficients.empty()) biased.add_pair_field(coefficients, options.pair_strength, options.threads);
         biased.add_site_prior(marker, options.site_strength, options.threads);
         std::vector<dock::Result> extra;
         auto guided_search = search;
+        std::vector<dock::ContactTriplet> guided_triplets;
+        if (!coefficients.empty() && options.pocket_triplets) {
+            guided_triplets = pocket_triplets(biased, ligand, receptor);
+            guided_search.contact_triplets = guided_triplets;
+        }
         guided_search.fragment_beam = options.fragment_beam;
         if (options.site_extra) {
             guided_search.starts /= 2;
@@ -511,14 +554,8 @@ std::string build_archive(const Options& options, std::span<const dock::Atom> re
         }
         guided_search.seed += 1;
         dock::search(biased, box, ligand, guided_search, &extra);
-        // The site field changes sampling only. Restore the ordinary energy
-        // before assembling the ranker's common candidate population.
         for (auto& pose : extra) {
-            for (const auto atom : ligand.heavy_atoms) {
-                const auto type = ligand.atoms[atom].type;
-                const auto p = pose.coordinates[atom];
-                pose.score += grid.sample(type, p).score - biased.sample(type, p).score;
-            }
+            restore(pose, biased);
             pool.push_back(std::move(pose));
         }
     }

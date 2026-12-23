@@ -275,6 +275,7 @@ public:
          Box box, float spacing, unsigned threads);
     std::size_t prepare(std::span<const Ligand> ligands, unsigned threads);
     std::size_t prepare_all(unsigned threads);
+    void add_pair_field(std::span<const float> coefficients, float strength, unsigned threads);
     void add_site_prior(std::span<const SiteMarker> marker, float strength, unsigned threads);
     bool permits_incremental_archive_maps(unsigned types, unsigned threads) const;
     GridSample sample(Type type, Vec position) const;
@@ -294,6 +295,7 @@ private:
     friend class TemplatePacking;
     std::size_t prepare_types(const std::array<bool, type_count>& needed, unsigned threads);
     void fill_weighted_grid(std::span<const Type> types, unsigned threads);
+    void refresh_anchors(Type type);
     static constexpr float wall_strength = 20;
     Vec minimum_, maximum_, spacing_, inverse_spacing_;
     std::array<int, 3> dimensions_;

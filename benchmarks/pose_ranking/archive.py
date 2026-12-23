@@ -195,12 +195,15 @@ def _run(command, timeout):
 
 def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=None, training=False,
             timeout=120, threads=1, budget="full", site_field=None, site_strength=1.6, site_extra=False,
-            pocket_triplets=False, fragment_beam=False):
+            pocket_triplets=False, fragment_beam=False, pair_field=None, pair_strength=1.0):
     """Run the native thorough exporter on prepared mmCIF and CCD inputs.
 
     Center and independent box widths are in angstroms. Ranker is an FDPOSE1
     file. Training requests the inference-compatible feature matrix without
     applying a learned ranker. One worker by default.
+
+    Pair field is an optional FDPAIR1 file for interaction-grid sampling.
+    Archive energies always use the original native scoring function.
     """
     if budget != "full" and (budget not in ("half", "quarter") or training):
         raise ValueError("Use full, half or quarter search, and full search for training")
@@ -223,6 +226,10 @@ def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=
             command.append("--site-extra")
     elif site_extra:
         raise ValueError("Additional site search requires a marker")
+    if pair_field is not None:
+        if not np.isfinite(pair_strength) or not 0 < pair_strength <= 8:
+            raise ValueError("Pair field strength must be in (0, 8]")
+        command.extend(("--pair-field", os.fspath(pair_field), "--pair-strength", str(pair_strength)))
     if pocket_triplets:
         command.append("--pocket-triplets")
     if fragment_beam:

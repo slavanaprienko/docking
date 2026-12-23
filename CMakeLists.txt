@@ -47,6 +47,7 @@ set(grid_cache_sources
     src/structure.cpp
     src/grid.cpp
     src/grid_cache.hpp
+    src/pair_field.hpp
     src/dock.hpp
     src/chemistry.cpp
     src/score_model.hpp
@@ -115,6 +116,20 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
 endif()
 if(tune_for_host AND DOCKING_HAS_NATIVE_FLAG)
     target_compile_options(docking-pose-terms PRIVATE $<$<CONFIG:Release>:${native_flag}>)
+endif()
+
+add_executable(docking-pair-features EXCLUDE_FROM_ALL benchmarks/pair_features.cpp
+               src/structure.cpp src/chemistry.cpp src/ring.cpp src/hydrogen.cpp)
+target_include_directories(docking-pair-features PRIVATE src)
+target_include_directories(docking-pair-features SYSTEM PRIVATE ${GEMMI_INCLUDE_DIR})
+target_compile_features(docking-pair-features PRIVATE cxx_std_20)
+set_target_properties(docking-pair-features PROPERTIES CXX_EXTENSIONS OFF)
+target_link_libraries(docking-pair-features PRIVATE Threads::Threads)
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
+    target_compile_options(docking-pair-features PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+if(tune_for_host AND DOCKING_HAS_NATIVE_FLAG)
+    target_compile_options(docking-pair-features PRIVATE $<$<CONFIG:Release>:${native_flag}>)
 endif()
 
 if(DOCKING_BUILD_PARALLEL_REFINE)

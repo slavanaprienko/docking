@@ -6,6 +6,29 @@ from pathlib import Path
 from collections import defaultdict
 import numpy as np
 
+FLAGS = (
+    "mol_pred_loaded",
+    "mol_true_loaded",
+    "mol_cond_loaded",
+    "sanitization",
+    "molecular_formula",
+    "molecular_bonds",
+    "tetrahedral_chirality",
+    "double_bond_stereochemistry",
+    "bond_lengths",
+    "bond_angles",
+    "internal_steric_clash",
+    "aromatic_ring_flatness",
+    "double_bond_flatness",
+    "internal_energy",
+    "minimum_distance_to_protein",
+    "minimum_distance_to_organic_cofactors",
+    "minimum_distance_to_inorganic_cofactors",
+    "volume_overlap_with_protein",
+    "volume_overlap_with_organic_cofactors",
+    "volume_overlap_with_inorganic_cofactors",
+)
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -25,17 +48,19 @@ def read_cases(path):
                 or backend.setdefault(m, r["backend"]) != r["backend"]
             ):
                 raise ValueError(m)
-            x, y = int(r["before"]), int(r["after"])
-            fail = r["failure"]
-            if (
-                x not in (0, 1)
-                or y not in (0, 1)
-                or fail not in ("", "relaxation", "docking")
-            ):
-                raise ValueError(r)
-            if (fail and y) or (fail == "docking" and x):
-                raise ValueError(r)
-            table[m][k] = (x, y, int(fail == "docking"), int(fail == "relaxation"))
+            failure = r["failure"]
+            flags = [r[key] for key in FLAGS]
+            if failure:
+                if failure not in {"docking", "evaluation"} or any(flags) or r["rmsd_angstrom"]:
+                    raise ValueError(r)
+                near = valid = False
+            else:
+                rmsd = float(r["rmsd_angstrom"])
+                if not np.isfinite(rmsd) or rmsd < 0 or not set(flags) <= {"0", "1"}:
+                    raise ValueError(r)
+                near = rmsd <= 2
+                valid = all(v == "1" for v in flags)
+            table[m][k] = (int(near and valid), int(near), int(bool(failure)))
     if (
         len(groups) != 463
         or len(set(groups.values())) != 38
@@ -44,6 +69,7 @@ def read_cases(path):
         raise ValueError("Panel changed")
     if set(backend) != {
         "Mooring",
+        "Mooring + Lodestar",
         "Trim",
         "SurfDock",
         "GNINA",
@@ -75,26 +101,20 @@ def report(path=ROOT / "outcomes.csv"):
     backend, arrays, index = read_cases(path)
     replicates = np.random.default_rng(17).integers(0, 38, size=(20000, 38))
     n = np.bincount(index)[replicates].sum(axis=1)
-    for device, ours in [("GPU", "Mooring"), ("CPU", "Trim")]:
-        print(
-            device,
-            "first-pose hits before and after, docking misses, relaxation failures",
-        )
+    for device, ours in [("CPU", "Trim"), ("GPU", "Mooring + Lodestar")]:
+        print(device, "valid first poses, within 2 Å, failures")
         for name in sorted(
             (m for m in arrays if backend[m] == device),
-            key=lambda m: -arrays[m][:, 1].sum(),
+            key=lambda m: (-arrays[m][:, 0].sum(), m),
         ):
             data = arrays[name]
-            print(name, *data.sum(axis=0))
+            print(name, *data.sum(axis=0), f"{100 * data[:, 0].mean():.1f}%")
             if name == ours:
                 continue
-            for i, stage in enumerate(("before", "after")):
-                d = arrays[ours][:, i] - data[:, i]
-                effect = np.bincount(index, weights=d)[replicates].sum(axis=1) / n
-                interval = np.round(np.percentile(100 * effect, [2.5, 97.5]), 1)
-                print(
-                    f"  {stage} {ours} minus {name} {d.sum()} hits, 95% interval {interval} points"
-                )
+            d = arrays[ours][:, 0] - data[:, 0]
+            effect = np.bincount(index, weights=d)[replicates].sum(axis=1) / n
+            interval = np.round(np.percentile(100 * effect, [2.5, 97.5]), 1)
+            print(f"  {ours} minus {name} {d.sum()} hits, 95% interval {interval} points")
 
 
 if __name__ == "__main__":

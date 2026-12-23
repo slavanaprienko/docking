@@ -6,7 +6,7 @@ Start with [the source checkout](../README.md) for both engines. Use `./docking 
 
 - **Trim** brings the CPU precision workflow under the shared command.
 - **Mooring** combines flexible CUDA search, three learned pose scores, and agreement with the shape and protein contacts of the site molecule.
-- **Independent Pocket** compares first poses before and after a separate OpenMM minimization. [The protocol](../benchmarks/independent/README.md) explains which inputs each engine sees and how failures count.
+- **Independent Pocket** compares first poses as returned by each engine, before any separate relaxation. [The protocol](../benchmarks/independent/README.md) explains which inputs each engine sees and how failures count.
 
 The `docking-native` archive contains the C++ CPU tools. Existing scripts can keep using the `fixed-dock` binary and `fixed_dock` Python imports.
 

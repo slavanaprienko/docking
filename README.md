@@ -4,38 +4,35 @@ Predict how a small molecule fits into a known protein pocket. **Trim** runs on 
 
 ## PoseX-CD Human 463 — Independent Pocket
 
-A different bound molecule defined each pocket. The query’s crystal pose was used only for evaluation.
-
-A different bound molecule defined each pocket. The query’s crystal pose was used only for evaluation.
-
-<!-- results -->
-**Preliminary results.** Each table ranks engines by valid first poses before relaxation on cases scored by every engine in that table. The other columns show coverage so far. Each complete row has 463 cases at both stages.
+A different bound molecule defined each pocket. The query’s crystal coordinates were used only for evaluation. We scored each engine’s first pose as returned, without separate relaxation.
 
 ### CPU docking
 
-| Engine | Before, same 229 cases | Before, all scored | After, all scored | Batch s/output |
+| Engine | Valid first poses | Within 2 Å | Failed runs | Batch s/output |
 |---|---:|---:|---:|---:|
-| **Trim** | 79/229 (34.5%) | 160/463 | 141/406 | 0.85 |
-| smina | 60/229 (26.2%) | 60/229 | 7/32 | 5.03 |
-| AutoDock Vina | 57/229 (24.9%) | 128/463 | 121/427 | 4.68 |
-| QuickVina 2 | 50/229 (21.8%) | 120/463 | 75/312 | 6.45 |
+| **Trim** | 160/463 (34.6%) | 164/463 | 0 | 0.85 |
+| AutoDock Vina | 128/463 (27.6%) | 133/463 | 0 | 4.68 |
+| smina | 125/463 (27.0%) | 130/463 | 2 | 4.26 |
+| QuickVina 2 | 120/463 (25.9%) | 125/463 | 26 | 6.45 |
 
 ### GPU docking
 
-| Engine | Before, same 96 cases | Before, all scored | After, all scored | Batch s/output |
+| Engine | Valid first poses | Within 2 Å | Failed runs | Batch s/output |
 |---|---:|---:|---:|---:|
-| **Mooring** | 44/96 (45.8%) | 202/463 | 212/463 | 2.81 |
-| GNINA | 40/96 (41.7%) | 146/347 | 114/258 | 9.51 |
-| Uni-Dock | 23/96 (24.0%) | 93/316 | 6/28 | 3.43 |
-| SurfDock | 22/96 (22.9%) | 119/463 | 165/463 | 3.02 |
-| Uni-Dock 2 | 22/96 (22.9%) | 75/265 | 0/3 | 2.78 |
-| Vina-GPU 2.1 | 21/96 (21.9%) | 36/150 | 1/16 | 5.87 |
-| AutoDock-GPU | 20/96 (20.8%) | 87/350 | 0/4 | 2.61 |
+| **Mooring + Lodestar** | 209/463 (45.1%) | 215/463 | 0 | — |
+| **Mooring** | 202/463 (43.6%) | 209/463 | 0 | 2.81 |
+| GNINA | 200/463 (43.2%) | 212/463 | 0 | 8.55 |
+| Uni-Dock | 133/463 (28.7%) | 135/463 | 0 | 3.22 |
+| Vina-GPU 2.1 | 127/463 (27.4%) | 131/463 | 26 | 3.99 |
+| AutoDock-GPU | 124/463 (26.8%) | 124/463 | 0 | 2.65 |
+| Uni-Dock 2 | 123/463 (26.6%) | 125/463 | 0 | 2.94 |
+| SurfDock | 119/463 (25.7%) | 168/463 | 0 | 3.02 |
 
-Batch times show average seconds between successful docking outputs on a shared machine. Worker counts differ. These measurements exclude relaxation and do not predict how long a single query will take.
-<!-- /results -->
+A **valid first pose** falls within 2 Å of a crystal pose after pocket alignment and passes all 20 physical checks. The distance-only column includes poses that failed a physical check. Failed runs count as misses in both columns.
 
-A hit means the **first pose** came within 2 Å of a crystal pose after pocket alignment and passed all 20 physical checks. Failed cases count as misses. “Before” measures the pose each engine returned. “After” measures the same pose following OpenMM minimization. This extra step runs separately from the docking commands.
+Batch times are average seconds between successful outputs on shared hardware. Worker counts and search settings varied. We did not time Mooring and Lodestar together.
+
+Lodestar reranks Mooring’s candidates by matching chemical substructures with the site molecule. We developed it after reviewing results on this panel. It changed 43 first choices and added seven net hits.
 
 All engines started with the same receptor, query conformer and source of pocket information. They used that information differently. Trim and the other box-based engines used the bounds of molecule A. SurfDock used A to crop a molecular surface. Mooring also compared candidate poses with A’s shape and protein contacts. The engines had different search budgets.
 

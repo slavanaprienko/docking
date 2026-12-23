@@ -39,7 +39,7 @@ build/.venv/bin/python -m pip install -r benchmarks/requirements.txt
 ./bin/docking cpu --help
 ```
 
-To invoke `docking` from another directory, add the checkout root to your `PATH` with `export PATH="$PWD:$PATH"` while at the checkout root.
+To invoke `docking` from another directory, add the checkout’s `bin` directory to your `PATH` with `export PATH="$PWD/bin:$PATH"` while at the checkout root.
 
 The native frontend looks for `build/docking` and then for `docking` on `PATH`. Use `--native /path/to/docking` with `python -m docking.native` to override it. The CPU refinement library and archive exporter can be selected with `--refinement-library` and `--archive-binary`. P2Rank is external and required only for predicting an unknown pocket. Vina, Meeko, PoseBusters, and neural checkpoints are optional dependencies of specific comparison or diagnostic tools.
 
@@ -98,4 +98,19 @@ The source release is a Git snapshot. Public release assets omit workstation art
 
 ## Use the prebuilt Apple Silicon binaries
 
-The [0.12.0 Apple Silicon packages](https://github.com/slavanaprienko/docking/releases/tag/v0.12.0) include their own [installation instructions](https://github.com/slavanaprienko/docking/blob/v0.12.0/docs/installation.md#use-the-prebuilt-apple-silicon-binaries). Build this checkout from source using the commands above.
+The [macOS arm64 download](https://github.com/slavanaprienko/docking/releases/download/v0.13.0/docking-native-0.13.0-Darwin-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
+
+For Trim, download both archives and `SHA256SUMS` from the [0.13.0 release](https://github.com/slavanaprienko/docking/releases/tag/v0.13.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
+
+```sh
+shasum -a 256 -c SHA256SUMS
+tar -xzf docking-0.13.0-source.tar.gz
+tar -xzf docking-native-0.13.0-Darwin-arm64.tar.gz
+cd docking-0.13.0-source
+mkdir -p build
+cp ../docking-native-0.13.0-Darwin-arm64/bin/docking* build/
+cp ../docking-native-0.13.0-Darwin-arm64/lib/libdocking-*.dylib build/
+build/docking --version
+```
+
+Continue with [Python setup](#install-the-python-tools) and [run Trim](../README.md#install-and-run). The source archive supplies Python commands and trained models. The macOS package is a local build without Apple notarization. If system policy blocks it, [compile from source](#build-the-native-engine).

@@ -1,5 +1,7 @@
 # CPU cross-docking · registered comparison
 
+The initial plan is retained below. The executed campaign covers the 178 Wierbowski generalization cases, all Astex Non-native cases, PoseBusters v2, Tide, and both GNINA CPU modes on PoseX-CD. See [the final methods and results](README.md).
+
 Freeze Docking v0.12.0 (0d2a4cd) and Tide's first-pose endpoint. Run Trim full with Rosette for occupied sites, Vina 1.2.7, QuickVina 2.1, smina 2020.12.10 and GNINA 1.3.3 CPU in two configurations (rescore with fast and rescore with the default ensemble). One CPU thread per process, no GPU, seed 17, up to nine poses, exhaustiveness 8 where supported, 300 s per invocation. Use isolated CPU affinity for each worker, run engines serially within a case and rotate order. Separate cohorts and hosts. Time fresh engine calls including startup, output and internal preparation, excluding shared input generation, external format conversion and evaluation. Report failures, all-case and common-success timing. Never pool translated and native runtimes.
 
 ## Wierbowski · GNINA subset

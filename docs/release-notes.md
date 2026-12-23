@@ -1,5 +1,13 @@
 # Docking release notes
 
+## Docking 0.13.0
+
+Trim recovered 343 valid first poses on 1,112 Astex Non-native cross-docks, against 342 for GNINA default and 164 for Vina. Mean single-threaded wall time was 2.88 s per ligand, compared with 113.65 s and 88.48 s. Separate occupied and apo results, all failures, and common-success timing are included.
+
+The release adds the full Astex Non-native, PoseBusters v2, Wierbowski generalization and Tide 2026 CPU comparisons. Both CPU GNINA runs on PoseX-CD Human 463 are complete. Trim full Rosette and GNINA default recover 200/463 valid first poses. GNINA fast recovers 192/463. [Benchmark tables](../README.md#cpu-benchmarks) · [Methods and case evidence](../benchmarks/cpu/README.md).
+
+The benchmarked numerical workflow is Trim 0.12.0. This release also names the Python package `docking`, uses `./bin/docking cpu` and `./bin/docking gpu` for the source workflows, and supplies native binaries and agent skills under the Docking name. [Install and run](installation.md).
+
 ## Docking 0.12.0
 
 Trim with Rosette recovered **200 of 463 valid first poses on a CPU**, matching the GNINA count on PoseX-CD Human 463 — Independent Pocket. The matched Trim control recovered 159. A different bound molecule defined each site. The query’s crystal coordinates were reserved for evaluation. We used this panel during development.

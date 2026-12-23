@@ -47,7 +47,7 @@ The bundled co-crystal defines the site shape. The first query is benzamidine, s
 
 Open `scores.tsv` and `run.json` to check per-ligand status and the executed settings. The SDF records under `poses/` contain ranked structures and scores. See [the GPU guide](../docking/gpu/README.md) for site requirements, GPU setup and the score definition. GPU and CPU scores describe different pose-ranking procedures.
 
-## Research and compatibility workflows
+## Additional research workflows
 
 The following examples preserve interfaces and protocols used in the historical studies. They include native scoring, screening and preparation experiments. Use Trim or Mooring above for the corresponding primary workflows.
 

@@ -1,29 +1,92 @@
 # Docking
 
-Predict how a small molecule fits into a known protein pocket. **Trim** runs on CPUs and **Mooring** runs on NVIDIA GPUs. Both accept a receptor, a molecule that marks the binding site, and one or more compounds to dock.
+Dock small molecules into known protein pockets. **Trim** runs on CPUs and **Mooring** runs on NVIDIA GPUs. Both accept protein structures, common ligand formats and a molecule that marks the binding site. Trim also accepts a search box.
 
-**Docking 0.12.0** adds Rosette to Trim. On the same 463 cross-docks, CPU Rosette and GPU-assisted GNINA each recovered **200 valid first poses**. [Download the release](https://github.com/slavanaprienko/docking/releases/tag/v0.12.0).
+On the 1,112-case Astex Non-native benchmark, Trim recovered **343 physically valid first poses**, compared with 342 for GNINA default and 164 for AutoDock Vina. Trim averaged **2.88 seconds per ligand** on one CPU thread, 39× faster than GNINA default and 31× faster than Vina. On the 1,017 cases where all six engines completed successfully, the speed ratios were 37× and 25× respectively.
 
-## PoseX-CD Human 463 — Independent Pocket
+[Download Docking 0.13.0](https://github.com/slavanaprienko/docking/releases/tag/v0.13.0) · [Installation](docs/installation.md)
 
-A different bound molecule (A) defined each pocket for the query (B). The query’s crystal coordinates were used only for evaluation. Both tables score the first pose before relaxation.
+## CPU benchmarks
 
-### CPU docking
+A valid top-1 recovery requires symmetry-aware heavy-atom RMSD ≤2 Å and all 20 PoseBusters physical checks on the first returned pose. All tables use predictions before separate relaxation. Failures and timeouts count as misses.
 
-| Workflow | Valid first poses | Within 2 Å | Apple M2 s/ligand |
-|---|---:|---:|---:|
-| **Trim + Rosette, full** | **200/463 (43.2%)** | 206/463 | 0.302 |
-| **Trim + Rosette, half** | **195/463 (42.1%)** | 198/463 | 0.231 |
-| Trim + Inlay | 186/463 (40.2%) | 193/463 | — |
-| Trim + Rosette, quarter | 178/463 (38.4%) | 184/463 | 0.213 |
-| Trim 0.11.0, local control | 159/463 (34.3%) | 166/463 | 0.407 |
-| AutoDock Vina | 128/463 (27.6%) | 133/463 | — |
-| smina | 125/463 (27.0%) | 130/463 | — |
-| QuickVina 2 | 120/463 (25.9%) | 125/463 | — |
+The four additional studies timed fresh processes with one CPU thread each on AMD EPYC hosts. All six engines for a case ran on the same host with the same query chemistry, starting conformer and source of pocket information. Timings include engine startup, internal preparation and output, and exclude shared external conversion and evaluation. The time limit was 300 seconds per invocation. Docking 0.13.0 includes the benchmarked Trim workflow. [Full methods and per-case results](benchmarks/cpu/README.md).
 
-**For libraries, try half budget.** It gave up five hits relative to full search and took 23% less time per ligand. The [matched CPU study](benchmarks/independent/trim/README.md) timed six seven-ligand libraries with two threads on an Apple M2. Rosette runs overlapped search and ranking. The Linux reference runs used different hardware and worker counts.
+### Astex Non-native
 
-### GPU docking
+Cross-docking into 1,112 alternative receptor structures across 65 targets. For occupied receptors, Trim uses Rosette with the deposited site molecule. For apo receptors, it uses a box defined by the aligned native pocket's protein residues.
+
+| CPU engine | Occupied (877) | Apo (235) | All 1,112 | Failed runs | s/ligand |
+|---|---:|---:|---:|---:|---:|
+| **Trim** | **300/877 (34.2%)** | 43/235 (18.3%) | **343/1,112 (30.8%)** | 3 | 2.88 |
+| GNINA default | 294/877 (33.5%) | 48/235 (20.4%) | 342/1,112 (30.8%) | 3 | 113.65 |
+| GNINA fast | 260/877 (29.6%) | 36/235 (15.3%) | 296/1,112 (26.6%) | 3 | 76.16 |
+| smina | 171/877 (19.5%) | 13/235 (5.5%) | 184/1,112 (16.5%) | 49 | 90.21 |
+| QuickVina 2 | 164/877 (18.7%) | 12/235 (5.1%) | 176/1,112 (15.8%) | 10 | 47.78 |
+| AutoDock Vina | 151/877 (17.2%) | 13/235 (5.5%) | 164/1,112 (14.7%) | 91 | 88.48 |
+
+### PoseX-CD Human 463 — Independent Pocket
+
+A different bound molecule defines the site for each query. Trim with Rosette full matches GNINA default on CPUs and on the previously measured GPU run.
+
+| CPU workflow | Valid top-1 | Within 2 Å | Apple M2 s/ligand | EPYC s/ligand |
+|---|---:|---:|---:|---:|
+| **Trim + Rosette full** | **200/463 (43.2%)** | 206 | **0.302** | — |
+| GNINA default | 200/463 (43.2%) | 212 | — | 105.43 |
+| **Trim + Rosette half** | **195/463 (42.1%)** | 198 | **0.231** | — |
+| GNINA fast | 192/463 (41.5%) | 201 | — | 67.18 |
+| Trim + Inlay | 186/463 (40.2%) | 193 | — | — |
+| Trim + Rosette quarter | 178/463 (38.4%) | 184 | 0.213 | — |
+| AutoDock Vina | 128/463 (27.6%) | 133 | — | — |
+| smina | 125/463 (27.0%) | 130 | — | — |
+| QuickVina 2 | 120/463 (25.9%) | 125 | — | — |
+
+The Apple M2 measurements cover 42 ligands in six libraries using two threads and pipelining for Rosette. The EPYC measurements cover all 463 single-ligand attempts using one thread. Seven GNINA default invocations failed. [Independent Pocket protocol](benchmarks/independent/README.md) · [Trim timing study](benchmarks/independent/trim/README.md).
+
+### PoseBusters v2
+
+Redocking 308 crystal complexes using supplied query starting conformers and a crystal-centered search box. Trim uses its box-only workflow.
+
+| CPU engine | Valid top-1 | Within 2 Å | Failed runs | s/ligand |
+|---|---:|---:|---:|---:|
+| GNINA default | 195/308 (63.3%) | 201 | 14 | 113.83 |
+| GNINA fast | 193/308 (62.7%) | 198 | 14 | 80.13 |
+| **Trim** | **183/308 (59.4%)** | 198 | 0 | 3.20 |
+| AutoDock Vina | 151/308 (49.0%) | 153 | 33 | 94.18 |
+| smina | 149/308 (48.4%) | 150 | 24 | 86.28 |
+| QuickVina 2 | 146/308 (47.4%) | 148 | 15 | 49.06 |
+
+### Wierbowski cross-docking
+
+The 178-case generalization subset published by GNINA 1.0. The separately bound site ligand defines the pocket. Trim uses Rosette.
+
+| CPU engine | Valid top-1 | Within 2 Å | Failed runs | s/ligand |
+|---|---:|---:|---:|---:|
+| GNINA default | 44/178 (24.7%) | 45 | 7 | 77.15 |
+| GNINA fast | 42/178 (23.6%) | 43 | 7 | 58.75 |
+| **Trim + Rosette** | **35/178 (19.7%)** | 38 | 0 | 1.81 |
+| smina | 31/178 (17.4%) | 31 | 14 | 67.29 |
+| QuickVina 2 | 24/178 (13.5%) | 30 | 7 | 25.88 |
+| AutoDock Vina | 24/178 (13.5%) | 29 | 17 | 74.99 |
+
+### Tide 2026
+
+A temporal panel of 33 human protein targets. The receptor and site ligand come from a structure released in 2025, and the query reference comes from a different structure released in 2026. [Selection and alignment protocol](benchmarks/tide/PROTOCOL.md).
+
+| CPU engine | Valid top-1 | Within 2 Å | Failed runs | s/ligand |
+|---|---:|---:|---:|---:|
+| GNINA fast | 12/33 (36.4%) | 12 | 0 | 27.55 |
+| AutoDock Vina | 12/33 (36.4%) | 12 | 0 | 39.56 |
+| GNINA default | 12/33 (36.4%) | 12 | 0 | 40.99 |
+| **Trim + Rosette** | **11/33 (33.3%)** | 12 | 0 | 1.14 |
+| smina | 11/33 (33.3%) | 11 | 0 | 33.42 |
+| QuickVina 2 | 10/33 (30.3%) | 10 | 1 | 16.91 |
+
+These retrospective benchmarks measure known-pocket pose recovery. Rosette uses the heavy-atom positions and elements of the site molecule, while the box-based engines use its bounds. The apo and redocking configurations use box-only Trim. See the [complete evidence](benchmarks/cpu/README.md) for input preparation, exact training-entry overlap checks, successful-run timings and the archived outcome manifest.
+
+## GPU benchmarks
+
+### PoseX-CD Human 463 — Independent Pocket
 
 | Engine | Valid first poses | Within 2 Å | Failed runs | Batch s/output |
 |---|---:|---:|---:|---:|
@@ -36,17 +99,9 @@ A different bound molecule (A) defined each pocket for the query (B). The query�
 | Uni-Dock 2 | 123/463 (26.6%) | 125/463 | 0 | 2.94 |
 | SurfDock | 119/463 (25.7%) | 168/463 | 0 | 3.02 |
 
-A **valid first pose** falls within 2 Å of a crystal pose after pocket alignment and passes all 20 physical checks. The distance-only column includes poses that failed a physical check. Failed runs count as misses in both columns.
+Lodestar reranks Mooring's candidates by matching chemical substructures to the site molecule. The nine-hit difference from GNINA has a group-bootstrap 95% interval of −4.1 to +8.7 percentage points. Its two-second matching limit can affect [repeatability](benchmarks/independent/README.md#ranking-replay).
 
-GPU batch times are average seconds between successful outputs on shared hardware. Worker counts and search settings varied. A dash means no comparable timing is available.
-
-Lodestar matches chemical substructures to the site molecule and reranks Mooring’s poses. It added seven valid first poses. Its two-second matching limit can affect [repeatability](benchmarks/independent/README.md#ranking-replay).
-
-Every engine received the same receptor and query conformer. Box-based engines used the bounds of A. Rosette compared atomic neighborhoods, SurfDock used A to crop the protein surface, and Mooring compared shapes and protein contacts. Search budgets varied.
-
-Mooring with Lodestar led GNINA by nine hits. The 95% interval for the difference spans −4.1 to +8.7 percentage points when resampling receptor groups.
-
-PoseX is a development benchmark for known pockets. [Read the protocol and check the results](benchmarks/independent/README.md).
+GPU batch times measure seconds between successful outputs on shared hardware with varying worker counts and search budgets. The combined Mooring and Lodestar workflow has no comparable timing. [GPU comparison protocol](benchmarks/independent/README.md).
 
 ## Choose an engine
 
@@ -99,7 +154,7 @@ Use a receptor PDB or mmCIF and a positioned site ligand from the same structure
   --out-dir build/library
 ```
 
-[More examples](examples/README.md) · [Command reference](docs/command-reference.md) · [Protein and ligand preparation](docs/preparation.md) · [Workflows for known binders, multiple receptors and screening](docs/workflows.md)
+[More examples](examples/README.md) · [Command reference](docs/command-reference.md) · [Protein and ligand preparation](docs/preparation.md) · [Workflows for known binders, multiple receptors and screening](docs/workflows.md) · [Codex skill](.agents/skills/docking/SKILL.md) · [Claude Code skill](.claude/skills/docking/SKILL.md)
 
 ## Research and support
 

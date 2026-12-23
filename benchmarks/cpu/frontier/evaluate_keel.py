@@ -25,7 +25,7 @@ RANKER = Path("benchmarks/weights/pose-pool.fdpose").resolve()
 
 
 def run(request):
-    row, binary, quay_model, ballast_model, output, variant, variant_options, save_ranks, other_ballast, pair_scoring = request
+    row, binary, quay_model, ballast_model, output, variant, variant_options, save_ranks, other_ballast, pair_scoring, control_options = request
     torch.set_num_threads(1)
     panel, key = row["panel"], row["key"]
     source = ROOT / "allowed" / panel / key
@@ -58,7 +58,7 @@ def run(request):
                 options.update(site_field=field, site_strength=1.6, site_extra=True)
             for mode in ("control", variant) if variant else ("control",):
                 start = time.perf_counter()
-                search_options = options | (variant_options if mode == variant else {})
+                search_options = options | (variant_options if mode == variant else control_options)
                 pool = predict(binary, receptor, ligand, row["center"], row["size"], seed=17, threads=1,
                                ranker=RANKER, timeout=300, **search_options)
                 if tuple(pool["ccd_names"]) != names:
@@ -95,8 +95,9 @@ def run(request):
                     else:
                         chosen = ballast.ensemble_choice(rankings)
                 selections = {"ballast": chosen}
-                if pair_scoring is not None:
-                    model, feature_binary, strength = pair_scoring
+                scorer = pair_scoring.get(mode) if isinstance(pair_scoring, dict) else pair_scoring
+                if scorer is not None:
+                    model, feature_binary, strength = scorer
                     field_scores = -tessera.energy(model, feature_binary, receptor, ligand, ranked.xyz,
                                                   ranked.input_energy, strength)
                     selections["fieldscore"] = int(np.argmax(field_scores))
@@ -136,7 +137,7 @@ if __name__ == "__main__":
     output.mkdir(exist_ok=True)
     (output / "roster.json").write_text(json.dumps(rows))
     with ProcessPoolExecutor(args.workers) as pool:
-        requests = [(row, args.binary, args.quay, args.ballast, output, "keel", {"fragment_beam": True}, True, None, None)
+        requests = [(row, args.binary, args.quay, args.ballast, output, "keel", {"fragment_beam": True}, True, None, None, {})
                     for row in rows]
         for result in pool.map(run, requests, chunksize=2):
             print(*result, flush=True)

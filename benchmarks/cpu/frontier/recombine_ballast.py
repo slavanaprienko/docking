@@ -99,13 +99,16 @@ def run(request):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--source", type=Path)
+    parser.add_argument("--suffix", default="recombined")
     args = parser.parse_args()
     rows = json.loads((ROOT / "allowed/roster.json").read_text())
     rows.sort(key=lambda row: hashlib.sha256(("recombine17" + row["panel"] + row["key"]).encode()).digest())
-    output = ROOT / "synthesis-recombined"
+    output = ROOT / ("synthesis-" + args.suffix)
     output.mkdir(exist_ok=True)
     (output / "roster.json").write_text(json.dumps(rows))
-    sources = dict(initial=ROOT / "synthesis-secondary", expanded=ROOT / "synthesis-expanded")
+    sources = (dict(spinnaker=args.source) if args.source is not None else
+               dict(initial=ROOT / "synthesis-secondary", expanded=ROOT / "synthesis-expanded"))
     models = dict(secondary=ROOT / "ballast-secondary.pt", full=ROOT / "ballast-expanded.pt")
     with ProcessPoolExecutor(args.workers) as pool:
         for result in pool.map(run, [(row, sources, models, output) for row in rows], chunksize=2):

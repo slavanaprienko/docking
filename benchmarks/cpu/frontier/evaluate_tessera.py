@@ -34,7 +34,7 @@ if __name__ == "__main__":
     (output / "roster.json").write_text(json.dumps(rows))
     options = dict(pair_field=args.field, pair_strength=strength) if variant else {}
     pair_scoring = (args.field, args.binary.parent / "docking-pair-features", strength) if variant else None
-    requests = [(row, args.binary, args.quay, args.ballast, output, variant, options, False, args.other_ballast, pair_scoring)
+    requests = [(row, args.binary, args.quay, args.ballast, output, variant, options, False, args.other_ballast, pair_scoring, {})
                 for row in rows]
     with ProcessPoolExecutor(args.workers) as pool:
         for result in pool.map(run, requests, chunksize=2):

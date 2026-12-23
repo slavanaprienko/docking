@@ -232,6 +232,8 @@ class Leaderboard:
             cohort_id = source.get("cohort")
             if "cohort_column" in source:
                 raw = row[source["cohort_column"]]
+                if "cohort_map" in source and raw not in source["cohort_map"]:
+                    raise ValueError(f"Unregistered panel {raw!r} in {path}")
                 cohort_id = source.get("cohort_map", {}).get(raw, raw)
             cohort = self.cohorts[cohort_id]
             engine = source.get("engine")

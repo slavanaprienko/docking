@@ -291,6 +291,18 @@ We investigated the complete saved ordinary native archives using the pinned sym
 
 The four non-PoseX cohorts have an exact threshold-existence result for every available archive. PoseX native nine and 24 are also exact. The larger PoseX stages report verified lower bounds after screening with a fixed protein transform and checking promising candidates with the official per-pose alignment. The largest proven pruning loss is in Astex, where 195 geometrically recoverable cases have no near-native candidate among the retained poses. [Per-case coverage](raw-archive-coverage.csv) · [Diagnostic implementation](score_raw_archive_oracle.py).
 
+The subsequent physical witness audit checks the unique near-native witnesses from each stage against the same joint endpoint before any physical correction. These are lower bounds on candidate-pool coverage because other near-native poses may also pass the checks.
+
+| Panel | Available archives | Native 9 | Native 24 | Retained | Entire archive |
+|---|---:|---:|---:|---:|---:|
+| Astex Non-native | 1,109 | 487 | 565 | 670 | ≥822 (74.1%) |
+| PoseX-CD | 463 | 274 | 288 | 301 | ≥357 (77.1%) |
+| PoseBusters v2 | 308 | 238 | 245 | 249 | ≥250 (81.2%) |
+| Wierbowski | 178 | 73 | 83 | 94 | ≥117 (65.7%) |
+| Tide | 33 | 22 | 22 | 23 | ≥26 (78.8%) |
+
+All 2,091 available archives completed the audit. The entire ordinary native archive contains verified physically valid poses in at least 1,572 of these cases. The lower bounds establish substantial room for candidate preservation and pose selection. [Per-case bounds](raw-joint-coverage.csv) · [Physical witness evaluator](score_raw_joint_oracle.py).
+
 ## Experiment environment
 
 Run from the checkout root. The training scripts use the extracted inputs, answers, and prior outputs under `build/frontier`, and the independent training corpus under `../sol_corpus/full`. The full score scripts require the pinned PoseBusters 0.4.4/RDKit 2024.09.1 evaluator. Python ranking experiments require LightGBM 4.6.0 in the development environment. The shape generator uses RDKit 2024.09.1. The candidate generation and model training environment uses the repository's standard RDKit version.

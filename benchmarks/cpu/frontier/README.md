@@ -148,6 +148,18 @@ The fresh native search comparison gives the following physically valid first-po
 
 The full-strength residual degrades search, especially in the box-only redocking panel. It nevertheless finds 77 successful first poses on cases missed by the ordinary search. Selecting either successful first pose using the experimental answer is an oracle diagnostic. It motivates training a selector on multiple independent sampling hypotheses. [Per-case field results](tessera-results.csv) include the pure field and mixed-score ablations. The ordinary arm is a fresh Linux replay, whereas the 899 recoveries above came from stored search pools. The remaining verification was moved to an isolated Linux CPU worker after reproducing 320 existing pose classifications with the pinned RDKit, PoseBusters and PyMOL versions.
 
+We also verified all 37,638 raw poses in the two nine-pose shortlists, before Fender. These counts measure whether at least one candidate passes the joint RMSD and physical-validity endpoint.
+
+| Benchmark | Ordinary top-nine | Tessera top-nine | Combined shortlist |
+|---|---:|---:|---:|
+| Astex Non-native | 575/1,112 | 500/1,112 | 607/1,112 |
+| PoseX-CD | 284/463 | 280/463 | 295/463 |
+| PoseBusters v2 | 249/308 | 131/308 | 250/308 |
+| Wierbowski | 77/178 | 74/178 | 83/178 |
+| Tide 2026 | 22/33 | 23/33 | 24/33 |
+
+The ordinary shortlist alone contains enough valid poses to attain each of the current research targets with a sufficiently accurate selector. The combined pools add 52 recoverable cases. [Per-pose oracle results](tessera-oracle.csv). Benchmark poses and oracle labels enter only the isolated verification pipeline.
+
 Flotilla describes a pose using 586 rank-independent atom environment and optional marker geometry features. It uses 71,367 candidate lists from the external training corpus, containing 1,085,688 poses. The accession-held-out validation comprises 18,853 lists, with 52,514 used for fitting. The selected 120-tree checkpoint recovers 7,790 geometric first poses from 15,631 site-aware lists compared with 7,579 from their original ranking. With the marker withheld, it recovers 7,332 out of 18,853, compared with 9,004 from the original ranking. A further calibration and test split of external held-out accessions found that preserving Ballast's incumbent gave the higher accuracy. The field combination experiment therefore reports the unguarded Flotilla choices explicitly.
 
 ## Experiment environment

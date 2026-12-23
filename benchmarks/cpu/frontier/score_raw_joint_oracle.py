@@ -1,0 +1,302 @@
+"""Test raw geometric witnesses with the pinned joint top-1 physical verifier.
+
+Run on the isolated evaluator only. A verified joint hit proves existence;
+untested candidates leave a lower bound unless geometric exclusion proves a miss.
+"""
+
+import argparse
+import csv
+from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+import hashlib
+import json
+import math
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import time
+
+
+STAGES = ("native9", "native24", "retained", "full")
+ORDINARY = ("astex", "posebusters", "wierbowski", "tide")
+ROOT = Path("build/frontier")
+CONFIG_SHA = "72e8ae64aab94a3d3c3ac533aca0fe93840e9837c22a599c9490b332c637c998"
+
+
+def positive(row):
+    value = row.get("rmsd")
+    return value is not None and math.isfinite(value) and 0 <= value <= 2
+
+
+def witness_indices(receipt, stages):
+    """Deduplicate all stage witnesses and other already verified near poses."""
+    known = {int(row["index"]): row for row in receipt["verified_candidates"]}
+    indices = []
+    for name in STAGES:
+        info = receipt["stages"][name]
+        witness = info.get("witness")
+        if info["candidates"] != len(stages[name]):
+            raise ValueError(f"Changed candidate count for {name}")
+        if info["hit"]:
+            if witness is None or witness not in stages[name] or not positive(known.get(witness, {})):
+                raise ValueError(f"Invalid geometric witness for {name}")
+            indices.append(witness)
+    indices.extend(sorted(index for index, row in known.items() if positive(row)))
+    return list(dict.fromkeys(indices)), known
+
+
+def stage_joint(stages, receipt, geometry, physical, eligible=None):
+    results = {}
+    for name in STAGES:
+        ids = {int(i) for i in stages[name]}
+        info = receipt["stages"][name]
+        checked = {i for i in ids if i in physical}
+        hits = [i for i in checked if physical[i].get("joint") is True and "error" not in physical[i]]
+        geom_positive = {i for i in ids if positive(geometry.get(i, {}))}
+        physical_unresolved = {i for i in geom_positive if i not in physical or "error" in physical[i]}
+        if eligible is None:
+            geometric_unresolved = int(info["unresolved"])
+        else:
+            geometric_unresolved = sum(not ("rmsd" in geometry.get(i, {})) for i in ids & eligible)
+        exact = bool(hits) or (geometric_unresolved == 0 and not physical_unresolved)
+        witness = min(hits, key=lambda i: physical[i]["rmsd"]) if hits else None
+        results[name] = dict(candidates=len(ids), hit=bool(hits), exact=exact, witness=witness,
+                             witness_rmsd_A=physical[witness]["rmsd"] if witness is not None else None,
+                             geometric_hit=bool(info["hit"] or geom_positive),
+                             geometric_exact=bool(info["exact"]), checked_physical=len(checked),
+                             physical_failures=sum("error" in physical[i] for i in checked),
+                             unresolved_geometry=geometric_unresolved,
+                             unresolved_physical=len(physical_unresolved))
+    return results
+
+
+def oracle_module():
+    from benchmarks.cpu.frontier import score_raw_archive_oracle as oracle
+    return oracle
+
+
+def config_check(oracle):
+    versions = oracle.check_versions()
+    encoded = (json.dumps(oracle.buster().config, sort_keys=True, allow_nan=False, ensure_ascii=True,
+                          separators=(",", ":")) + "\n").encode()
+    if hashlib.sha256(encoded).hexdigest() != CONFIG_SHA:
+        raise ValueError("Pinned PoseBusters configuration mismatch")
+    return versions
+
+
+def write_prediction(oracle, query, coords, path):
+    molecule = oracle.place(query, coords)
+    molecule.SetProp("_Name", "")
+    oracle.Chem.MolToMolFile(molecule, str(path))
+
+
+def ordinary_scorer(oracle, query, xyz, truth_path, protein, work):
+    import pandas as pd
+    with Path("benchmarks/independent/outcomes.csv").open() as handle:
+        flags_fields = next(csv.reader(handle))[6:]
+    if len(flags_fields) != 20:
+        raise ValueError("Unexpected physical-check schema")
+
+    if not protein.is_file() or not truth_path.is_file():
+        raise ValueError("Missing pinned receptor or reference ligand")
+    prediction = work / "predicted.sdf"
+    buster = oracle.buster()
+
+    def score(index):
+        write_prediction(oracle, query, xyz[index], prediction)
+        result = buster.bust_table(pd.DataFrame([dict(mol_pred=str(prediction), mol_true=str(truth_path),
+                                                      mol_cond=str(protein))]), full_report=True)
+        if len(result) != 1:
+            raise ValueError("Expected one physical-check row")
+        row = result.iloc[0]
+        rmsd = float(row.rmsd) if pd.notna(row.rmsd) else None
+        if rmsd is not None and not math.isfinite(rmsd):
+            rmsd = None
+        flags = {key: bool(pd.notna(row[key]) and row[key]) for key in flags_fields}
+        geometry = rmsd is not None and 0 <= rmsd <= 2
+        return dict(rmsd=rmsd, geometry=geometry, joint=bool(geometry and all(flags.values())), flags=flags)
+    return score
+
+
+def posex_scorer(oracle, query, xyz, key, work, args):
+    evaluator, app, archive = oracle.posex_runtime(args)
+    prefix = f"posex_set/posex_cross_docking_set/{key}/{key}_"
+    files = evaluator.load_ref(archive, dict(members=dict(reference_protein=prefix + "ref_protein.pdb",
+                                                          ligands=prefix + "ligands.sdf", protein=prefix + "protein.pdb")), work)
+    files["protein"].write_bytes((args.posex_frozen / key / (key + "_model_protein.pdb")).read_bytes())
+    files["predicted"] = work / "predicted.sdf"
+
+    def score(index):
+        write_prediction(oracle, query, xyz[index], files["predicted"])
+        evaluator.align(app.cmd, files, work)
+        return evaluator.checks(oracle.buster(), files, work)
+    return score
+
+
+def test_physical(index, score, physical):
+    if index not in physical:
+        try:
+            result = score(index)
+            if result["joint"] and not positive(result):
+                raise ValueError("Joint hit has invalid RMSD")
+            physical[index] = result
+        except Exception as error:
+            physical[index] = dict(error=repr(error)[:400])
+
+
+def extra_ordinary(oracle, query, xyz, elements, truth_path, stages, receipt, geometry, physical, score, budget):
+    """Bounded continuation after failed witnesses; preserve unresolved candidates."""
+    if not budget:
+        return None
+    truth = oracle.safe_load_mol(truth_path, **oracle.buster().config["loading"]["mol_true"])
+    reference, ref_elements = oracle.heavy_reference(truth)
+    bound = oracle.element_lower_bound(xyz, elements, reference, ref_elements)
+    eligible = set(map(int, oracle.np.flatnonzero(bound <= 2 + oracle.ROUNDING_MARGIN)))
+    for name in STAGES:
+        ids = [int(i) for i in stages[name]]
+        if any(physical.get(i, {}).get("joint") for i in ids):
+            continue
+        remaining = sorted((i for i in ids if i in eligible and "rmsd" not in geometry.get(i, {})),
+                           key=lambda i: bound[i])
+        for index in remaining[:budget]:
+            try:
+                value = oracle.exact_rmsd(query, xyz[index], truth)
+                if not math.isfinite(value) or value < 0:
+                    raise ValueError("Invalid exact RMSD")
+                geometry[index] = dict(rmsd=value)
+            except Exception as error:
+                geometry[index] = dict(error=repr(error)[:400])
+                continue
+            if positive(geometry[index]):
+                test_physical(index, score, physical)
+                if physical[index].get("joint"):
+                    break
+    return eligible
+
+
+def run(request):
+    row, args = request
+    panel, key = row["panel"], row["key"]
+    destination = args.output / panel / key
+    destination.mkdir(parents=True, exist_ok=True)
+    target = destination / "joint-coverage.json"
+    if target.is_file():
+        return panel, key, "cached"
+    oracle = oracle_module()
+    start = time.monotonic()
+    result = dict(panel=panel, key=key, status=0, method="raw physical witness verification")
+    try:
+        geometry_path = args.geometry_root / panel / key / "coverage.json"
+        source_bytes = geometry_path.read_bytes()
+        receipt = json.loads(source_bytes)
+        if receipt["status"] or (receipt["panel"], receipt["key"]) != (panel, key):
+            raise ValueError("Missing or invalid geometric receipt")
+        result["geometry_receipt_sha256"] = hashlib.sha256(source_bytes).hexdigest()
+        xyz, names, _, stages = oracle.read_pool(args.raw_root / panel / key / "pool.npz")
+        if receipt["raw_count"] != len(xyz):
+            raise ValueError("Raw archive count changed")
+        witnesses, geometry = witness_indices(receipt, stages)
+        if any(index < 0 or index >= len(xyz) for index in geometry):
+            raise ValueError("Geometric receipt index outside raw archive")
+        physical = {}
+        eligible = None
+        if witnesses or args.extra_per_stage and panel != "posex":
+            query, elements = oracle.query_graph(args.allowed_root / panel / key, names)
+            with TemporaryDirectory(prefix="raw-joint-") as temporary:
+                work = Path(temporary)
+                truth = args.answers_root / panel / key / "truth.sdf"
+                protein = args.receptors_root / panel / key / "protein.pdb"
+                score = (posex_scorer(oracle, query, xyz, key, work, args) if panel == "posex" else
+                         ordinary_scorer(oracle, query, xyz, truth, protein, work))
+                for index in witnesses:
+                    test_physical(index, score, physical)
+                if panel != "posex" and args.extra_per_stage:
+                    eligible = extra_ordinary(oracle, query, xyz, elements, truth, stages, receipt,
+                                               geometry, physical, score, args.extra_per_stage)
+        result["raw_count"] = len(xyz)
+        result["stages"] = stage_joint(stages, receipt, geometry, physical, eligible)
+        result["physical_candidates"] = [{"index": i, **physical[i]} for i in sorted(physical)]
+    except Exception as error:
+        result.update(status=1, error=repr(error))
+    result["seconds"] = time.monotonic() - start
+    oracle.write_json(target, result)
+    return panel, key, result["status"], {name: value["hit"] for name, value in result.get("stages", {}).items()}
+
+
+def summarize(output, roster):
+    groups = defaultdict(list)
+    for row in roster:
+        path = output / row["panel"] / row["key"] / "joint-coverage.json"
+        groups[row["panel"]].append(json.loads(path.read_text()) if path.is_file() else {"status": 1})
+    result = {}
+    for panel, rows in groups.items():
+        summary = dict(cases=len(rows), failed=sum(bool(row["status"]) for row in rows), stages={})
+        for name in STAGES:
+            stages = [row.get("stages", {}).get(name, {}) for row in rows]
+            hits = sum(bool(stage.get("hit")) for stage in stages)
+            exact_misses = sum(bool(stage.get("exact")) and not stage.get("hit") for stage in stages)
+            geometric_hits = sum(bool(stage.get("geometric_hit")) for stage in stages)
+            unresolved = len(rows) - hits - exact_misses
+            summary["stages"][name] = dict(verified_joint_hits=hits, exact_joint_misses=exact_misses,
+                                            unresolved=unresolved, geometric_hits=geometric_hits,
+                                            coverage_lower_bound=hits / len(rows),
+                                            coverage_upper_bound=(hits + unresolved) / len(rows),
+                                            joint_witness_fraction_of_geometric_hits=hits / geometric_hits if geometric_hits else None)
+        result[panel] = summary
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    for name in ("raw-root", "allowed-root", "answers-root", "receptors-root", "geometry-root", "roster", "output"):
+        parser.add_argument("--" + name, type=Path)
+    parser.add_argument("--panels", nargs="+", choices=(*ORDINARY, "posex"), default=list(ORDINARY))
+    parser.add_argument("--posex", action="store_true")
+    parser.add_argument("--posex-frozen", type=Path, default=Path("../trim-frontier-posex/frozen"))
+    parser.add_argument("--reference07", type=Path, default=Path("../reference07"))
+    parser.add_argument("--posex-archive", type=Path)
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--extra-per-stage", type=int, default=0, help="Optional bounded extra geometric checks on ordinary panels")
+    parser.add_argument("--limit", type=int, default=0)
+    args = parser.parse_args()
+    if not 1 <= args.workers <= 256 or args.extra_per_stage < 0 or args.limit < 0:
+        parser.error("Invalid worker or candidate budget")
+    oracle = oracle_module()
+    versions = config_check(oracle)
+    defaults = dict(raw_root="raw-pools", allowed_root="allowed", answers_root="answers", receptors_root="inputs",
+                    geometry_root="raw-archive-oracle", output="raw-joint-oracle")
+    for attribute, dirname in defaults.items():
+        setattr(args, attribute, (getattr(args, attribute) or args.root / dirname).resolve())
+    roster_path = args.roster or args.root / "tessera-boxes.json"
+    if not roster_path.exists() and args.roster is None:
+        roster_path = args.allowed_root / "roster.json"
+    roster = json.loads(roster_path.read_text())
+    if len({(row["panel"], row["key"]) for row in roster}) != len(roster):
+        raise ValueError("Repeated frozen roster case")
+    panels = set(args.panels)
+    if args.posex:
+        panels.add("posex")
+    rows = [row for row in roster if row["panel"] in panels]
+    if args.limit:
+        rows = rows[:args.limit]
+    if not rows:
+        raise ValueError("No selected raw archive cases")
+    args.output.mkdir(parents=True, exist_ok=True)
+    manifest = dict(version=1, versions=versions, configuration_sha256=CONFIG_SHA, extra_per_stage=args.extra_per_stage,
+                    **{attribute: str(getattr(args, attribute)) for attribute in defaults if attribute != "output"})
+    config = args.output / "configuration.json"
+    if config.is_file() and json.loads(config.read_text()) != manifest:
+        raise ValueError("Existing joint diagnostic belongs to a different input root or candidate budget")
+    oracle.write_json(config, manifest)
+    print("Frozen raw physical witness cases", len(rows), "workers", args.workers, flush=True)
+    with ProcessPoolExecutor(args.workers) as pool:
+        for result in pool.map(run, [(row, args) for row in rows], chunksize=1):
+            print(*result, flush=True)
+    covered = [row for row in roster if row["panel"] in panels or (args.output / row["panel"] / row["key"] / "joint-coverage.json").is_file()]
+    summary = summarize(args.output, covered)
+    oracle.write_json(args.output / "summary.json", summary)
+    print(json.dumps(summary, indent=2), flush=True)
+
+
+if __name__ == "__main__":
+    main()

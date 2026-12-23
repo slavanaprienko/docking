@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fit nonnegative Fixed Dock interaction coefficients on native pose decoys."""
+"""Fit nonnegative Docking interaction coefficients on native pose decoys."""
 
 import argparse
 from collections import Counter

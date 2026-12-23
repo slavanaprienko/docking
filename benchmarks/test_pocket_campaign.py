@@ -22,7 +22,7 @@ class PocketCampaignTests(unittest.TestCase):
         self.bundle = self.root / "pocket"
         self.bundle.mkdir()
         self.args = Namespace(bundle=self.bundle, output=self.root / "screen", library=self.root / "library.cif")
-        self.native = self.root / "fixed-dock"
+        self.native = self.root / "docking"
         self.native.write_text("binary")
 
     def prepare_fixture(self, qualified):

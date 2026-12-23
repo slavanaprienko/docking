@@ -8,7 +8,7 @@ import time
 import torch
 from torch.nn import functional as F
 import numpy as np
-from fixed_dock.gpu.shift import Shift, perturb
+from docking.gpu.shift import Shift, perturb
 
 
 def batches(root, device):

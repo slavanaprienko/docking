@@ -6,7 +6,7 @@ from pathlib import Path
 import argparse
 import numpy as np
 from .check_panel import read, HERE, difference
-from fixed_dock.gpu.portfolio import merge
+from docking.gpu.portfolio import merge
 
 
 def scale(x):
@@ -34,7 +34,7 @@ def historical(folder, validation):
 
 def transfer(root, rows, weights):
     import torch
-    from fixed_dock.gpu.verifier import Verifier, score_poses
+    from docking.gpu.verifier import Verifier, score_poses
 
     model = Verifier()
     model.load_state_dict(torch.load(weights, map_location="cpu", weights_only=True))

@@ -366,7 +366,7 @@ def cost_model(timing, rows):
     """Scale measured work, paying a full mean grid cost at each CLI barrier."""
     convert = float(timing["conversion_wall_seconds"])
     dock = float(timing["docking_wall_seconds"])
-    grid = float(timing["fixed_dock_grid_seconds"])
+    grid = float(timing["docking_grid_seconds"])
     blocks = int(timing["docking_cli_blocks"])
     if min(convert, dock, blocks) <= 0 or not 0 <= grid <= dock:
         raise ValueError("Invalid pilot wall times")
@@ -600,7 +600,7 @@ def main():
         "--oracle",
         type=Path,
         default=PILOT / "results.json",
-        help="Raw Fixed Dock pilot report",
+        help="Raw Docking pilot report",
     )
     parser.add_argument(
         "--out",

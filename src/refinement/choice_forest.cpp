@@ -76,7 +76,7 @@ void predict(const Forest& forest, const double* value, const float* x,
 }
 } // namespace
 
-FD_RIGID_API int fixed_dock_choice_predict(
+FD_RIGID_API int docking_choice_predict(
     std::size_t rows, const float* x, const std::uint8_t* feature, const double* threshold,
     const std::int8_t* left, const std::int8_t* right, const double* value,
     double* out, unsigned threads) noexcept {

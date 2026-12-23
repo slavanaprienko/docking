@@ -12,8 +12,8 @@ from unittest.mock import Mock, patch
 
 from rdkit import Chem
 
-from fixed_dock.cli import main
-from fixed_dock.site import site_box, site_coordinates
+from docking.cli import main
+from docking.site import site_box, site_coordinates
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class DockingCommandTests(unittest.TestCase):
     def test_help_without_chemistry_dependencies(self):
-        result = subprocess.run([sys.executable, "-S", str(ROOT / "docking"), "--help"],
+        result = subprocess.run([sys.executable, "-S", str(ROOT / "bin" / "docking"), "--help"],
                                 cwd=ROOT.parent, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("docking cpu --help", result.stdout)
@@ -35,7 +35,7 @@ class DockingCommandTests(unittest.TestCase):
         self.assertIn("--site", output.getvalue())
 
     def test_cpu_forwards_precision_options(self):
-        with patch("fixed_dock.refine.__main__.run", return_value=1) as run:
+        with patch("docking.refine.__main__.run", return_value=1) as run:
             status = main(["cpu", "--receptor", "protein.cif", "--smiles", "CCO", "--center", "1", "2", "3",
                            "--out-dir", "result", "--threads", "2"])
         self.assertEqual(status, 1)
@@ -46,7 +46,7 @@ class DockingCommandTests(unittest.TestCase):
 
     def test_gpu_forwards_options_and_exit_status(self):
         run = Mock(return_value=1)
-        with patch.dict(sys.modules, {"fixed_dock.gpu.mooring_cli": SimpleNamespace(main=run)}):
+        with patch.dict(sys.modules, {"docking.gpu.mooring_cli": SimpleNamespace(main=run)}):
             self.assertEqual(main(["gpu", "--site", "site.sdf", "--out-dir", "result"]), 1)
         run.assert_called_once_with(["--site", "site.sdf", "--out-dir", "result"], prog="docking gpu")
 
@@ -77,7 +77,7 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(site_coordinates(self.path).tolist(), [[-2., 3., 5.], [22., 7., 9.]])
         self.assertEqual(len(site_coordinates(self.path, heavy_only=False)), 8)
         self.assertEqual(site_box(self.path), ([10., 5., 7.], [32., 20., 20.]))
-        with patch("fixed_dock.refine.__main__.run", return_value=0) as run:
+        with patch("docking.refine.__main__.run", return_value=0) as run:
             self.assertEqual(main(["cpu", "--receptor", "protein.cif", "--smiles", "CCO",
                                    "--site", str(self.path), "--out-dir", "result"]), 0)
         self.assertEqual(run.call_args.args[0].center, [10., 5., 7.])

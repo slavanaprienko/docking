@@ -18,8 +18,8 @@ CIF_3HS4 = EXAMPLES / "structures/3HS4.cif"
 AZM = EXAMPLES / "components/AZM.cif"
 CIF_1OQ5 = EXAMPLES / "astex/structures/1OQ5.cif"
 CEL = EXAMPLES / "astex/components/CEL.cif"
-NATIVE = Path(os.environ.get("FIXED_DOCK_TEST_BINARY", ROOT / "build/fixed-dock"))
-LEGACY = os.environ.get("FIXED_DOCK_LEGACY_BINARY")
+NATIVE = Path(os.environ.get("DOCKING_TEST_BINARY", ROOT / "build/docking"))
+LEGACY = os.environ.get("DOCKING_LEGACY_BINARY")
 BOX = ("20", "20", "20")
 SITE_FIELDS = ("Cartn_x", "Cartn_y", "Cartn_z")
 
@@ -55,7 +55,7 @@ def close_residues(path, center):
     return [(seq, xyz) for _, seq, xyz in sorted(candidates)[:2]]
 
 
-@unittest.skipUnless(NATIVE.is_file(), "Build fixed-dock or set FIXED_DOCK_TEST_BINARY.")
+@unittest.skipUnless(NATIVE.is_file(), "Build docking or set DOCKING_TEST_BINARY.")
 class HumanResidueIdentityTests(unittest.TestCase):
     def setUp(self):
         workspace = TemporaryDirectory()
@@ -98,13 +98,13 @@ class HumanResidueIdentityTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertTrue(output.is_file())
         block = gemmi.cif.read_file(str(output)).sole_block()
-        self.assertTrue(len(block.find_values("_fixed_dock_pose.score")))
+        self.assertTrue(len(block.find_values("_docking_pose.score")))
         return output.read_bytes()
 
     def workflow(self, receptor, name, site, *, ligand=AZM):
         output = self.directory / name
         result = subprocess.run(
-            [sys.executable, "-B", "-m", "fixed_dock", "--native", NATIVE.resolve(),
+            [sys.executable, "-B", "-m", "docking.native", "--native", NATIVE.resolve(),
              "--receptor", receptor, "--ligand", ligand, "--chain", "A", *site, "--size", *BOX,
              "--threads", "1", "--seed", "1", "--modes", "3", "--out-dir", output],
             cwd=ROOT, check=False, text=True, capture_output=True, timeout=45,
@@ -213,7 +213,7 @@ class HumanResidueIdentityTests(unittest.TestCase):
                 self.assert_center(pdb_explicit_center, expected)
                 self.assertEqual(pdb_poses, pdb_explicit_poses)
 
-    @unittest.skipUnless(LEGACY and Path(LEGACY).is_file(), "Set FIXED_DOCK_LEGACY_BINARY for native parity.")
+    @unittest.skipUnless(LEGACY and Path(LEGACY).is_file(), "Set DOCKING_LEGACY_BINARY for native parity.")
     def test_well_formed_inputs_match_legacy_native_poses(self):
         for structure, ligand, label in ((CIF_3HS4, AZM, "D"), (CIF_1OQ5, CEL, "C")):
             with self.subTest(case=structure.stem):

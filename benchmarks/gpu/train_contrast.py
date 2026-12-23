@@ -51,7 +51,7 @@ def fit(x, rms, proteins, cross):
 def prepare(bank, root):
     """Project the same archived atom arrays used by train.py, omitting held-out RMSD."""
     import json
-    from fixed_dock.gpu.contrast import describe
+    from docking.gpu.contrast import describe
 
     root.mkdir(parents=True, exist_ok=False)
     for f in sorted(bank.glob("b*.npz")):

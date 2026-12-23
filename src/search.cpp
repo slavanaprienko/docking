@@ -18,18 +18,18 @@
 
 #if defined(__APPLE__) && defined(__aarch64__) && defined(__clang__) && !defined(__FAST_MATH__)
 #include <arm_neon.h>
-#define FIXED_DOCK_SCREEN_FOUR
+#define DOCKING_SCREEN_FOUR
 #endif
 
-#if defined(FIXED_DOCK_ARCHIVE_VECTOR) && defined(FIXED_DOCK_SCREEN_FOUR) && \
+#if defined(DOCKING_ARCHIVE_VECTOR) && defined(DOCKING_SCREEN_FOUR) && \
     defined(__apple_build_version__) && \
     __apple_build_version__ == 21000101 && defined(NDEBUG)
-#define FIXED_DOCK_VECTOR_SEARCH_QUALIFIED
+#define DOCKING_VECTOR_SEARCH_QUALIFIED
 #endif
 
 namespace dock {
 
-#if defined(FIXED_DOCK_SCREEN_FOUR)
+#if defined(DOCKING_SCREEN_FOUR)
 // Four seed orientations share one point and type. Refinement instead
 // interpolates four successive atoms with independent types and slopes.
 // In both cases keep the arithmetic order of Quaternion::rotate and Grid::sample.
@@ -195,7 +195,7 @@ constexpr float contact = nonbonded_contact;
 
 // Runs of eligible atom pairs share a left endpoint. If all four
 // distances clear their thresholds, skip the corresponding scalar tests.
-#if defined(FIXED_DOCK_SCREEN_FOUR)
+#if defined(DOCKING_SCREEN_FOUR)
 struct ClashBlock {
     unsigned first, second, begin, end;
     float32x4_t cut;
@@ -254,7 +254,7 @@ float internal(const Ligand& ligand, const Vector& angles, const std::vector<Vec
             gradients[pair.second] -= g;
         }
     };
-#if defined(FIXED_DOCK_SCREEN_FOUR)
+#if defined(DOCKING_SCREEN_FOUR)
     if (!blocks.empty()) {
         for (const auto& block : blocks) {
             const auto a = points[block.first];
@@ -582,7 +582,7 @@ std::span<const Orientation> orientation_schedule(const SearchOptions& options, 
 
 // Return the best acceptable second anchor. Ties use the earliest original index.
 std::optional<Vec> paired_anchor(std::span<const Vec> second, Vec p, float target, Vec center) {
-#if defined(FIXED_DOCK_SCREEN_FOUR)
+#if defined(DOCKING_SCREEN_FOUR)
     // The standard grid retains up to 48 ranked anchors of each type.
     constexpr unsigned count = 48;
     if (second.size() == count) {
@@ -692,7 +692,7 @@ void screen(const Grid& grid, Box box, const Ligand& ligand, const Conformer& c,
     place_seeds(grid, box, ligand, c, pairs, n, sample, place);
 }
 
-#if defined(FIXED_DOCK_SCREEN_FOUR)
+#if defined(DOCKING_SCREEN_FOUR)
 void screen_four(const Grid& grid, Box box, const Ligand& ligand, const Conformer& c,
                  unsigned ci, std::span<const AnchorPair> pairs, unsigned n,
                  const Orientation* samples, Seed* out) {
@@ -776,7 +776,7 @@ std::vector<Seed> starting_poses(const Grid& grid, Box box, const Ligand& ligand
     const unsigned count = static_cast<unsigned>(shapes.size()) * options.orientations;
     std::vector<Seed> pool(std::size_t(count) * placements);
     const auto schedule = orientation_schedule(options, count);
-#if defined(FIXED_DOCK_PARALLEL_NEON)
+#if defined(DOCKING_PARALLEL_NEON)
     // Every full group stays within one conformer. Each leftover orientation
     // has its own scalar job, retaining the original input and output slots.
     const unsigned groups = options.orientations / 4;
@@ -804,10 +804,10 @@ std::vector<Seed> starting_poses(const Grid& grid, Box box, const Ligand& ligand
     });
 #else
     unsigned width = 1;
-#if defined(FIXED_DOCK_SCREEN_FOUR)
+#if defined(DOCKING_SCREEN_FOUR)
     // Each group of four must use one conformer. The qualified archive can
     // also construct consecutive orientations without a precomputed schedule.
-#if defined(FIXED_DOCK_VECTOR_SEARCH_QUALIFIED)
+#if defined(DOCKING_VECTOR_SEARCH_QUALIFIED)
     if (options.orientations % 4 == 0) width = 4;
 #else
     if (!schedule.empty() && options.orientations % 4 == 0) width = 4;
@@ -817,7 +817,7 @@ std::vector<Seed> starting_poses(const Grid& grid, Box box, const Ligand& ligand
         const auto i = job * width;
         const auto ci = i / options.orientations;
         const auto n = i % options.orientations + 1;
-#if defined(FIXED_DOCK_SCREEN_FOUR)
+#if defined(DOCKING_SCREEN_FOUR)
         if (width == 4) {
             auto* dest = pool.data() + std::size_t(i) * placements;
             if (schedule.empty()) {
@@ -854,7 +854,7 @@ std::vector<Seed> starting_poses(const Grid& grid, Box box, const Ligand& ligand
     return select_starts(ligand, shapes, pool, order, options.starts, 0.0f);
 }
 
-#if defined(FIXED_DOCK_VECTOR_SEARCH_QUALIFIED)
+#if defined(DOCKING_VECTOR_SEARCH_QUALIFIED)
 void score_box_four(const Grid& grid, Box box, const Ligand& ligand, const Conformer& shape,
                     unsigned ci, const std::array<Quaternion, 4>& q, bool relax, Seed* out) {
     using Four = SeedSampler::Four;
@@ -919,7 +919,7 @@ std::vector<Seed> box_starts(const Grid& grid, Box box, const Ligand& ligand,
     const unsigned count = static_cast<unsigned>(shapes.size()) * options.orientations;
     const auto schedule = orientation_schedule<true>(options, count);
     std::vector<Seed> pool(count);
-#if defined(FIXED_DOCK_VECTOR_SEARCH_QUALIFIED)
+#if defined(DOCKING_VECTOR_SEARCH_QUALIFIED)
     if (options.orientations % 4 == 0) {
         parallel_for(count / 4, options.threads, [&](unsigned job) {
             const auto i = 4 * job;
@@ -1249,7 +1249,7 @@ class SearchObjective {
     std::vector<Vec> gradients;
     std::vector<Vec> hydration_gradients;
     std::vector<Wrench> groups;
-#if defined(FIXED_DOCK_SCREEN_FOUR)
+#if defined(DOCKING_SCREEN_FOUR)
     std::vector<SeedSampler::Maps> maps;
 #endif
 
@@ -1272,7 +1272,7 @@ public:
           hydration_weight(weight), water_bridge(bridge), geometry(ligand),
           angles(c.angles.size()), gradients(ligand.atoms.size()),
           hydration_gradients(hydration_sites.empty() ? 0 : ligand.atoms.size()), groups(angles.size() + 1) {
-#if defined(FIXED_DOCK_SCREEN_FOUR)
+#if defined(DOCKING_SCREEN_FOUR)
         bool dense = true;
         for (unsigned i = 0; i < ligand.heavy_atoms.size(); ++i)
             if (ligand.heavy_atoms[i] != i) { dense = false; break; }
@@ -1292,7 +1292,7 @@ public:
         float score = 0;
         Vec total{};
         unsigned next = 0;
-#if defined(FIXED_DOCK_SCREEN_FOUR)
+#if defined(DOCKING_SCREEN_FOUR)
         using Points = SeedSampler::Points;
         const Points shift{vdupq_n_f32(offset.x), vdupq_n_f32(offset.y), vdupq_n_f32(offset.z)};
         {
@@ -1505,7 +1505,7 @@ Result refine(ObjectiveType objective, const Vector& scale, unsigned steps,
     return objective.finish(state.x, state.score);
 }
 
-#if defined(FIXED_DOCK_VECTOR_SEARCH_QUALIFIED) || defined(FIXED_DOCK_PARALLEL_NEON)
+#if defined(DOCKING_VECTOR_SEARCH_QUALIFIED) || defined(DOCKING_PARALLEL_NEON)
 #include "parallel_refine.inc"
 #endif
 
@@ -1740,9 +1740,9 @@ std::vector<Result> refine_starts(const Grid& grid, Box box, const Ligand& ligan
                 refined[i] = refine(std::move(objective), scale, options.steps, nullptr, parameters(i));
             }
         });
-#if defined(FIXED_DOCK_VECTOR_SEARCH_QUALIFIED) || defined(FIXED_DOCK_PARALLEL_NEON)
+#if defined(DOCKING_VECTOR_SEARCH_QUALIFIED) || defined(DOCKING_PARALLEL_NEON)
     } else if (
-#if !defined(FIXED_DOCK_VECTOR_SEARCH_QUALIFIED)
+#if !defined(DOCKING_VECTOR_SEARCH_QUALIFIED)
                !local_count &&
 #endif
                options.threads == 1 && starts.size() >= 8 && dimensions <= trial_capacity

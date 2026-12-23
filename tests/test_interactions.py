@@ -15,11 +15,11 @@ import gemmi
 from rdkit import Chem
 
 from benchmarks.run import ATOM_FIELDS
-from fixed_dock import interactions as report
+from docking import interactions as report
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGINE = Path(os.environ.get("FIXED_DOCK_TEST_BINARY", ROOT / "build/fixed-dock"))
+ENGINE = Path(os.environ.get("DOCKING_TEST_BINARY", ROOT / "build/docking"))
 
 
 def receptor(path):
@@ -85,7 +85,7 @@ class TestContacts(TestCase):
     @skipUnless(ENGINE.is_file(), "Build the native engine")
     def test_pose_counts_and_optional_tool_errors(self):
         run = self.folder / "run"
-        subprocess.run([sys.executable, "-m", "fixed_dock", "--native", str(ENGINE),
+        subprocess.run([sys.executable, "-m", "docking.native", "--native", str(ENGINE),
                         "--receptor", str(ROOT / "benchmarks/structures/3HS4.cif"),
                         "--cocrystal-instance", "D", "--smiles", "NC(=N)c1ccccc1",
                         "--smiles", "CCO", "--modes", "3", "--threads", "1", "--starts", "12",

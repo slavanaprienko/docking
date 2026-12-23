@@ -258,7 +258,7 @@ def main():
     try:
         run(args)
     except (OSError, RuntimeError, ValueError, KeyError) as error:
-        parser.exit(1, f'fixed-dock-site: {error}\n')
+        parser.exit(1, f'docking-site: {error}\n')
 
 
 if __name__ == '__main__':

@@ -385,7 +385,7 @@ def summarize(results):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fixed", type=Path, default=PROJECT / "build/fixed-dock")
+    parser.add_argument("--fixed", type=Path, default=PROJECT / "build/docking")
     parser.add_argument("--vina", type=Path, default=PROJECT / "build-benchmark/vina")
     parser.add_argument("--engine", choices=("fixed", "vina", "both"), default="both")
     parser.add_argument("--panel", choices=("development", "holdout", "all"), default="development")

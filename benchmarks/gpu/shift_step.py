@@ -13,7 +13,7 @@ NAMES = ["base", "plain", "reverse_plain", "shift", "reverse_shift"]
 
 def predict(weights, archive, features, pockets, out):
     import torch
-    from fixed_dock.gpu.shift import Shift, translation_gradient
+    from docking.gpu.shift import Shift, translation_gradient
 
     torch.set_num_threads(2)
     out.mkdir(exist_ok=True)

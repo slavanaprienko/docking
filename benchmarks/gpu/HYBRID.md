@@ -2,7 +2,7 @@
 
 **Follow-up.** The improvement did not repeat on the [226-case extension](EXTENSION.md).
 
-On 86 human cross-docks, combining two search engines from Fixed Dock
+On 86 human cross-docks, combining two search engines from Docking
 and scoring their poses together recovered **57 physically valid first
 poses** without using earlier structures. The 0.9 baseline recovered 40.
 This is an exploratory replay of a development panel. It requires both
@@ -71,8 +71,8 @@ dependencies and the same receptor and ligand encoding as the search.
 
 ```python
 import numpy as np
-from fixed_dock.gpu.portfolio import consensus
-from fixed_dock.gpu.ranking import Ranker
+from docking.gpu.portfolio import consensus
+from docking.gpu.ranking import Ranker
 
 ranker = Ranker("benchmarks/weights/contest", device="cpu")
 weights = np.load("benchmarks/weights/shells.npy")
@@ -105,8 +105,8 @@ One redock has no published comparison.
 
 | Aligned joint first pose | Cross / 86 | Redock / 31 |
 |---|---:|---:|
-| Fixed Dock 0.9 unassisted | 33 | 14 |
-| Fixed Dock 0.9 assisted | 38 | 18 |
+| Docking 0.9 unassisted | 33 | 14 |
+| Docking 0.9 assisted | 38 | 18 |
 | Hybrid unassisted | 52 | 21 |
 | Hybrid assisted | 53 | 22 |
 | GNINA relaxed | 46 | 19 |

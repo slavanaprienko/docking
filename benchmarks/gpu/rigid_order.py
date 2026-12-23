@@ -3,7 +3,7 @@
 from pathlib import Path
 import sys
 import numpy as np
-from fixed_dock.gpu.screen_residual import residual, reorder
+from docking.gpu.screen_residual import residual, reorder
 
 
 def rerank(library, bank, results):

@@ -21,7 +21,7 @@ Trim searches the protein pocket, uses local chemistry to rank poses, and then a
 
 ```sh
 . build/.venv/bin/activate
-./docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
+./bin/docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
   --cocrystal-instance C --ligand examples/ligands.smi \
   --threads 4 --out-dir build/trim-example
 ```
@@ -30,7 +30,7 @@ This example obtains the pocket center from the deposited benzamidine in trypsin
 
 Open `scores.tsv` to find the original inputs, status and pose files. Inspect `poses/ligand-1-poses.sdf` with the receptor in its original coordinate frame. `baseline/` contains the original ranked poses, and `before/` contains the new selections before adjustment. The energy `input_native_score` belongs to the selected pre-adjustment pose. The final energy is unreported.
 
-Trim can also use [earlier bound structures](preparation.md#calibrate-a-pocket-for-precision-ranking) by preparing an aligned pocket and running `./docking cpu --pocket DIR`. The legacy `python -m fixed_dock.refine` entry point remains available for research and reproduction.
+Trim can also use [earlier bound structures](preparation.md#calibrate-a-pocket-for-precision-ranking) by preparing an aligned pocket and running `./bin/docking cpu --pocket DIR`. The legacy `python -m docking.refine` entry point remains available for research and reproduction.
 
 ## Mooring GPU docking
 
@@ -38,14 +38,14 @@ Mooring requires an NVIDIA GPU with CUDA-enabled PyTorch and an independently po
 
 ```sh
 . build/.venv/bin/activate
-./docking gpu --receptor benchmarks/structures/3PTB.cif --chain A \
+./bin/docking gpu --receptor benchmarks/structures/3PTB.cif --chain A \
   --cocrystal-instance C --ligand examples/ligands.smi \
   --out-dir build/mooring-example
 ```
 
 The bundled co-crystal defines the site shape. The first query is benzamidine, so this example checks the program and output formats. For new molecules, use `--ligand library.sdf`, or a SMILES file. If you have site coordinates from an earlier structure already aligned to the receptor, use `--site site.sdf` in place of `--cocrystal-instance C`.
 
-Open `scores.tsv` and `run.json` to check per-ligand status and the executed settings. The SDF records under `poses/` contain ranked structures and scores. See [the GPU guide](../fixed_dock/gpu/README.md) for site requirements, GPU setup and the score definition. GPU and CPU scores describe different pose-ranking procedures.
+Open `scores.tsv` and `run.json` to check per-ligand status and the executed settings. The SDF records under `poses/` contain ranked structures and scores. See [the GPU guide](../docking/gpu/README.md) for site requirements, GPU setup and the score definition. GPU and CPU scores describe different pose-ranking procedures.
 
 ## Research and compatibility workflows
 
@@ -57,7 +57,7 @@ Supply the receptor mmCIF and its bound ligand's mmCIF label chain. The center c
 
 ```sh
 . build/.venv/bin/activate
-python -m fixed_dock --receptor benchmarks/structures/3PTB.cif --chain A \
+python -m docking.native --receptor benchmarks/structures/3PTB.cif --chain A \
   --cocrystal-instance C --ligand benchmarks/components/BEN.cif \
   --threads 2 --seed 1 --out-dir build/redock
 ```
@@ -67,7 +67,7 @@ Use [`pose_reference.py`](command-reference.md#evaluate-poses-and-benchmarks) to
 For other input formats, this command reads a protein PDB and a multi-record ligand SDF. Repeat `--ligand` to add a SMILES library in the same run. Replace the center with coordinates in the receptor's frame.
 
 ```sh
-python -m fixed_dock --receptor protein.pdb --chain A \
+python -m docking.native --receptor protein.pdb --chain A \
   --center 10 20 30 --ligand candidates.sdf --ligand candidates.smi \
   --keep-prepared --grid-cache build/maps --out-dir build/mixed-input
 ```
@@ -76,12 +76,12 @@ Open the result's `scores.tsv` for original input IDs and the corresponding pose
 
 ### Advanced native search presets
 
-For the original [full-pool ranker](preparation.md#rank-a-pose-pool), pass `--pose-ranker benchmarks/weights/pose-pool.fdpose` to `python -m fixed_dock` or the native binary. It runs the thorough search and may keep a placement that would otherwise be discarded. Neither method estimates activity across different molecules.
+For the original [full-pool ranker](preparation.md#rank-a-pose-pool), pass `--pose-ranker benchmarks/weights/pose-pool.fdpose` to `python -m docking.native` or the native binary. It runs the thorough search and may keep a placement that would otherwise be discarded. Neither method estimates activity across different molecules.
 
 For a separate energy-based comparison, try the fitted thorough search. It samples more ligand shapes and refines up to 1,152 placements per ligand.
 
 ```sh
-python -m fixed_dock --native build/fixed-dock \
+python -m docking.native --native build/docking \
   --receptor benchmarks/structures/3PTB.cif --chain A --cocrystal-instance C \
   --ligand examples/ligands.smi --thorough \
   --score-weights benchmarks/weights/casf-two-range.fdweights \
@@ -99,7 +99,7 @@ To test the 0.6 profile, replace `casf-two-range.fdweights` with `pb-pairwise.fd
 Try the following search when the reference ligand may occupy a different part of the pocket. It uses up to 24 of 96 refinements for rotations near the supplied center. Before selecting those rotations, `--relax-box` lets each move up to 3 Å along the grid energy gradient toward lower energy.
 
 ```sh
-python -m fixed_dock --receptor benchmarks/structures/3PTB.cif --chain A \
+python -m docking.native --receptor benchmarks/structures/3PTB.cif --chain A \
   --cocrystal-instance C --ligand examples/ligands.smi \
   --starts 72 --box-restart 24 --diverse-conformers --relax-box \
   --out-dir build/relaxed-search
@@ -152,7 +152,7 @@ python benchmarks/fingerprint_screen.py build --source examples/ligands.smi \
 python benchmarks/fingerprint_screen.py similarity --cache build/screening/fingerprints \
   --ccd benchmarks/components/BEN.cif --keep 4 > build/screening/similar.json
 python benchmarks/dock_shortlist.py --shortlist build/screening/similar.json \
-  --source examples/ligands.smi --fixed-dock build/fixed-dock \
+  --source examples/ligands.smi --docking build/docking \
   --receptor benchmarks/structures/3PTB.cif --chain A --cocrystal-instance C \
   --threads 2 --workers 1 --pose-dir build/screening/poses > build/screening/docking.json
 ```
@@ -174,7 +174,7 @@ A similarity or model score ranks candidates for follow-up. The docking poses pr
 Use an annotated pocket center or a set of mmCIF `label_seq_id` residues. For a small library, dock directly at the chosen box. To reduce a large SMILES library before docking, sample a diverse subset with `fingerprint_screen.py diverse`.
 
 ```sh
-./docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
+./bin/docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
   --center -1.7591 14.4610 16.9158 --ligand examples/ligands.smi \
   --out-dir build/at-supplied-site
 python benchmarks/fingerprint_screen.py diverse --cache build/screening/fingerprints \
@@ -186,7 +186,7 @@ The example center is supplied to make the run reproducible. When the receptor i
 ```sh
 python benchmarks/predict_site.py --receptor benchmarks/structures/3PTB.cif --chain A \
   --prank /path/to/prank --out-dir build/predicted-site
-./docking cpu --site-manifest build/predicted-site/site.json \
+./bin/docking cpu --site-manifest build/predicted-site/site.json \
   --ligand examples/ligands.smi --out-dir build/predicted-docking
 ```
 
@@ -199,7 +199,7 @@ Use independent pocket centers in each structure's coordinate frame. The [CA II 
 ```sh
 python benchmarks/dock_panel.py --targets examples/ca2-sites.json \
   --shortlist build/screening/diverse.json --source examples/ligands.smi \
-  --fixed-dock build/fixed-dock --rescore-top 2 --threads 1 --workers 1 \
+  --docking build/docking --rescore-top 2 --threads 1 --workers 1 \
   --grid-cache build/ca2-maps > build/screening/ca2-panel.json
 ```
 
@@ -217,9 +217,9 @@ Use co-crystals to fit pose scoring and verify predicted contacts. Use measured 
 The [CA II campaign example](../examples/ca2-campaign.json) runs locally with two co-crystals and no assay controls. It illustrates alignment, fitting and a held-out pose check. It will report an unqualified campaign because it has too little assay evidence.
 
 ```sh
-cmake --build build --target fixed-dock-pose-terms
+cmake --build build --target docking-pose-terms
 python benchmarks/pocket_campaign.py prepare --manifest examples/ca2-campaign.json \
-  --binary build/fixed-dock --pose-terms build/fixed-dock-pose-terms \
+  --binary build/docking --pose-terms build/docking-pose-terms \
   --prior benchmarks/weights/casf-two-range.fdweights \
   --starts 24 --box-restart 0 --rounds 1 --seeds 1729 --threads 1 \
   --output build/ca2-campaign

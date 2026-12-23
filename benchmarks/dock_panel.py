@@ -270,7 +270,7 @@ def run_panel(args, *, preparation_pool=_panel_pool):
         failed_preparations = {}
     reports = []
     score_directory = getattr(args, 'score_cache', None)
-    with TemporaryDirectory(prefix='fixed-dock-panel-') as work, ExitStack() as stack:
+    with TemporaryDirectory(prefix='docking-panel-') as work, ExitStack() as stack:
         directory = Path(work)
         pool = preparation_pool(args, preparation_count, stack)
         grid_cache = args.grid_cache or directory / 'maps'
@@ -339,7 +339,7 @@ def run_shortlist_stream(args, input_stream, output_stream):
     with ExitStack() as resources:
         pools = {}
         if args.grid_cache is None:
-            args.grid_cache = Path(resources.enter_context(TemporaryDirectory(prefix='fixed-dock-panel-stream-')))
+            args.grid_cache = Path(resources.enter_context(TemporaryDirectory(prefix='docking-panel-stream-')))
 
         def stop_pools():
             while pools:
@@ -407,7 +407,7 @@ def main():
     shortlists.add_argument('--shortlist-stream', action='store_true',
                             help='Read shortlist requests and write panel reports as JSON lines')
     add_source_argument(parser)
-    parser.add_argument('--fixed-dock', default='fixed-dock')
+    parser.add_argument('--docking', default='docking')
     parser.add_argument('--rescore-top', type=docking.positive, required=True)
     parser.add_argument('--sites-at-once', type=docking.positive, default=4, help='Maximum simultaneous receptor maps')
     parser.add_argument('--threads', type=docking.positive, default=4, help='Native threads per site')

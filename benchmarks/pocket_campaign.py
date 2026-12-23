@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare, qualify, and screen a reusable Fixed Dock pocket."""
+"""Prepare, qualify, and screen a reusable Docking pocket."""
 
 import argparse
 from collections import defaultdict
@@ -852,7 +852,7 @@ def main():
     prep = commands.add_parser("prepare", help="Fit, tune, and qualify a pocket")
     for name in ("manifest", "binary", "pose-terms", "prior", "output"):
         prep.add_argument("--" + name, type=Path, required=True)
-    prep.add_argument("--protonate", type=Path, help="Fixed Dock histidine preparation executable")
+    prep.add_argument("--protonate", type=Path, help="Docking histidine preparation executable")
     prep.add_argument("--starts", type=int, default=144)
     prep.add_argument("--box-restart", type=int, default=48)
     prep.add_argument("--threads", type=int, default=2)

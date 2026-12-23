@@ -51,15 +51,15 @@ constexpr std::array<std::string_view, 5> histidine_ring{"CG", "ND1", "CD2", "CE
 
 std::map<Residue, HistidineSite> histidine_overrides(gemmi::cif::Block& block,
                                                      const std::string& model, const std::string& chain) {
-    auto category = block.find_mmcif_category("_fixed_dock_histidine.");
+    auto category = block.find_mmcif_category("_docking_histidine.");
     if (!category.ok()) return {};
-    auto rows = block.find("_fixed_dock_histidine.", {
+    auto rows = block.find("_docking_histidine.", {
         "model", "label_asym_id", "label_seq_id", "pdbx_PDB_ins_code", "state"
     });
-    const auto* schema = block.find_value("_fixed_dock_prep.schema");
+    const auto* schema = block.find_value("_docking_prep.schema");
     if (!rows.ok() || !rows.length() || !schema || gemmi::cif::as_string(*schema) != "histidine-v1")
-        throw std::runtime_error("invalid Fixed Dock histidine annotations");
-    const auto* pH_value = block.find_value("_fixed_dock_prep.pH");
+        throw std::runtime_error("invalid Docking histidine annotations");
+    const auto* pH_value = block.find_value("_docking_prep.pH");
     const auto pH = pH_value ? gemmi::cif::as_number(*pH_value) : std::numeric_limits<double>::quiet_NaN();
     if (!(pH >= 0 && pH <= 14)) throw std::runtime_error("invalid annotated receptor pH");
 
@@ -205,9 +205,9 @@ namespace {
 
 Ligand ligand_from_block(gemmi::cif::Block& block, const std::string& source,
                          LigandProtonation protonation, std::size_t maximum_atoms = SIZE_MAX) {
-    const auto tag = block.find_values("_fixed_dock_ligand.protonation");
+    const auto tag = block.find_values("_docking_ligand.protonation");
     if (tag.length() && (tag.length() != 1 || tag.str(0) != "supplied")) {
-        throw std::runtime_error(source + " has invalid _fixed_dock_ligand.protonation");
+        throw std::runtime_error(source + " has invalid _docking_ligand.protonation");
     }
     if (protonation == LigandProtonation::from_file) {
         protonation = tag.length() ? LigandProtonation::supplied : LigandProtonation::infer;
@@ -339,8 +339,8 @@ void write_poses(const std::filesystem::path& path, const Ligand& ligand,
     std::ofstream output(path);
     if (!output) throw std::runtime_error("cannot write " + path.string());
     output.imbue(std::locale::classic());
-    output << "data_fixed_dock\n#\nloop_\n_fixed_dock_pose.model_id\n_fixed_dock_pose.score\n";
-    if (archive) output << "_fixed_dock_pose.packing_score\n";
+    output << "data_docking\n#\nloop_\n_docking_pose.model_id\n_docking_pose.score\n";
+    if (archive) output << "_docking_pose.packing_score\n";
     output << std::setprecision(std::numeric_limits<float>::max_digits10);
     for (unsigned model = 0; model < results.size(); ++model) {
         output << model + 1 << ' ' << results[model].score;

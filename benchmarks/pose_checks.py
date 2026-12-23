@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check saved Fixed Dock Astex and PoseBusters panel poses with the redock profile."""
+"""Check saved Docking Astex and PoseBusters panel poses with the redock profile."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -94,7 +94,7 @@ def main():
     data_directory = POSEBUSTERS_DATA if "dataset_manifest_sha256" in source else ASTEX_DATA
     binaries = source.get("binaries") or source["settings"].get("binaries", {})
     if set(binaries) != {"fixed"}:
-        parser.error("--report requires a Fixed Dock Astex or PoseBusters subpanel report")
+        parser.error("--report requires a Docking Astex or PoseBusters subpanel report")
     buster = PoseBusters(config="redock", max_workers=0)
     for module in buster.config["modules"]:
         if module["function"] == "energy_ratio":

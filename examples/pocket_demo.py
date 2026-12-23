@@ -16,14 +16,14 @@ ANALOG = "CCC(=O)Nc1nnc(S(N)(=O)=O)s1"
 
 
 def invoke(module, *args):
-    command = [sys.executable, "-m", "fixed_dock." + module, *map(str, args)]
+    command = [sys.executable, "-m", "docking." + module, *map(str, args)]
     subprocess.run(command, cwd=ROOT, check=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", required=True, type=Path, help="New directory for the two pockets and runs")
-    parser.add_argument("--archive-binary", type=Path, help="Path to fixed-dock-pose-archive")
+    parser.add_argument("--archive-binary", type=Path, help="Path to docking-pose-archive")
     parser.add_argument("--save-archives", action="store_true", help="Also keep the unfiltered pose pools")
     parser.add_argument("--precision", action="store_true",
                         help="Calibrate both pockets and apply Trim CPU ranking and rigid adjustment")

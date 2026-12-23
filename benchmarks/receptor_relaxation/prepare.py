@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare selected standard protein chains for experimental Fixed Dock use."""
+"""Prepare selected standard protein chains for experimental Docking use."""
 
 import argparse
 from hashlib import sha256

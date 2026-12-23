@@ -108,9 +108,9 @@ void score(const Index& index, const std::int32_t* offsets, const std::int32_t* 
 
 } // namespace
 
-extern "C" std::uint32_t fixed_dock_tanimoto_abi() noexcept { return 1; }
+extern "C" std::uint32_t docking_tanimoto_abi() noexcept { return 1; }
 
-extern "C" Index* fixed_dock_tanimoto_prepare(const std::int32_t* offsets, const std::int32_t* columns,
+extern "C" Index* docking_tanimoto_prepare(const std::int32_t* offsets, const std::int32_t* columns,
                                               unsigned rows) noexcept {
     try {
         Index values;
@@ -132,7 +132,7 @@ extern "C" Index* fixed_dock_tanimoto_prepare(const std::int32_t* offsets, const
     }
 }
 
-extern "C" void fixed_dock_tanimoto_release(Index* index) noexcept { delete index; }
+extern "C" void docking_tanimoto_release(Index* index) noexcept { delete index; }
 
 namespace {
 template <bool prefix>
@@ -187,7 +187,7 @@ void score(const Index& index, const std::int32_t* offsets, const std::int32_t* 
 
 } // namespace
 
-extern "C" void fixed_dock_tanimoto_score(const Index* index, const std::int32_t* offsets,
+extern "C" void docking_tanimoto_score(const Index* index, const std::int32_t* offsets,
                                           const std::int32_t* columns, unsigned rows, unsigned cutoff,
                                           double* scores) noexcept {
     if (index->refs.size() >= min_prefix_rows && index->refs.size() <= max_prefix_rows &&

@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from torch.nn import functional as F
-from fixed_dock.gpu.verifier import Verifier
+from docking.gpu.verifier import Verifier
 from .train import load, inputs, evaluate, loss
 
 

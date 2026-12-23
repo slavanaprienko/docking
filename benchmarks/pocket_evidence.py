@@ -30,7 +30,7 @@ def fetch(url, destination, unpack=False):
         destination.parent.mkdir(parents=True, exist_ok=True)
         response = subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location",
                                    "--retry", "2", "--max-time", "45", "--proto", "=https",
-                                   "--user-agent", "Fixed-Dock-pocket-evidence/1.0", url], capture_output=True)
+                                   "--user-agent", "Docking-pocket-evidence/1.0", url], capture_output=True)
         if response.returncode:
             raise RuntimeError(f"Download failed ({response.stderr.decode(errors='replace').strip()})")
         data = response.stdout

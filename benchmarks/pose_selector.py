@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rank archived Fixed Dock poses with the experimental human-receptor selector.
+"""Rank archived Docking poses with the experimental human-receptor selector.
 
 Supply the prepared receptor mmCIF, the ligand CCD, and the scored pose mmCIF
 from the fitted thorough run. The first nine native modes define the candidate
@@ -23,7 +23,7 @@ from run import fixed_poses, read_ccd, rows
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_MODEL = HERE / "results/selectivity/frozen-pose-selector.json"
-DEFAULT_TERMS = HERE.parent / "build/fixed-dock-pose-terms"
+DEFAULT_TERMS = HERE.parent / "build/docking-pose-terms"
 MAX_MODES = 9
 GEOMETRY_FEATURES = (
     "clash_fraction", "contact_4A_fraction", "contact_5p5A_fraction", "mean_nearest_clipped_A",
@@ -68,7 +68,7 @@ class Selector:
 def scored_poses(path, molecule):
     block = gemmi.cif.read_file(str(path)).sole_block()
     score_rows = [(int(model), float(score)) for model, score in
-                  rows(block, "_fixed_dock_pose.", ("model_id", "score"))]
+                  rows(block, "_docking_pose.", ("model_id", "score"))]
     scores = dict(score_rows)
     atom_models = {int(model) for model in block.find_values("_atom_site.pdbx_PDB_model_num")}
     if not scores or len(score_rows) != len(scores) or scores.keys() != atom_models or min(scores) < 1:
@@ -155,10 +155,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     parser.add_argument("--receptor", required=True, type=Path, help="prepared receptor mmCIF used for docking")
     parser.add_argument("--ligand", required=True, type=Path, help="ligand CCD CIF used for docking")
-    parser.add_argument("--poses", required=True, type=Path, help="scored Fixed Dock pose mmCIF")
+    parser.add_argument("--poses", required=True, type=Path, help="scored Docking pose mmCIF")
     parser.add_argument("--chain", default="", help="same receptor label_asym_id restriction used for docking")
     parser.add_argument("--model", type=Path, default=DEFAULT_MODEL, help="frozen selector JSON")
-    parser.add_argument("--pose-terms", type=Path, default=DEFAULT_TERMS, help="fixed-dock-pose-terms executable")
+    parser.add_argument("--pose-terms", type=Path, default=DEFAULT_TERMS, help="docking-pose-terms executable")
     args = parser.parse_args()
     try:
         selector = Selector.load(args.model)

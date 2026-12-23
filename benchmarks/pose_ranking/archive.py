@@ -364,7 +364,7 @@ def predict_guided(binary, receptor, ligand, center, size, *, mappings, chain=""
         raise ValueError("guided search requires a ranker file")
     command, box, seed = _request(binary, receptor, ligand, center, size, chain, seed, timeout)
     guide, names, max_starts = _guide(mappings)
-    with TemporaryDirectory(prefix="fixed-dock-historical-") as directory:
+    with TemporaryDirectory(prefix="docking-historical-") as directory:
         input_path = Path(directory) / "mappings.txt"
         output_path = Path(directory) / "poses.fdhist"
         input_path.write_bytes(guide)

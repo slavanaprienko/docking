@@ -32,15 +32,15 @@ void properties(double* out, const dock::Atom& atom) {
 }
 }
 
-FD_RIGID_API int fixed_dock_rigid_abi() {
+FD_RIGID_API int docking_rigid_abi() {
     return 1;
 }
 
-FD_RIGID_API const char* fixed_dock_rigid_error() {
+FD_RIGID_API const char* docking_rigid_error() {
     return last.data();
 }
 
-FD_RIGID_API int fixed_dock_rigid_receptor_props(
+FD_RIGID_API int docking_rigid_receptor_props(
     std::size_t count, const char* const* names, const char* const* elements,
     const char* const* residues, double* rows
 ) {
@@ -70,7 +70,7 @@ FD_RIGID_API int fixed_dock_rigid_receptor_props(
     }
 }
 
-FD_RIGID_API int fixed_dock_rigid_ligand_props(
+FD_RIGID_API int docking_rigid_ligand_props(
     const char* path, std::size_t count, const char* const* names, double* rows
 ) {
     if (!path || !count || !names || !rows) return fail("Missing ligand atom rows");

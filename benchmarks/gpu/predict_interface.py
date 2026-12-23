@@ -4,8 +4,8 @@ from pathlib import Path
 import argparse
 import numpy as np
 import torch
-from fixed_dock.gpu.interface import Interface, rigid_step, predict
-from fixed_dock.gpu.portfolio import merge
+from docking.gpu.interface import Interface, rigid_step, predict
+from docking.gpu.portfolio import merge
 from .check_verifier import scale, save, historical
 from .check_panel import HERE, read
 

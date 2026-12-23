@@ -29,7 +29,7 @@ def rank(native, physical, early_count):
 def read_table(source):
     records = csv.reader(source, delimiter='\t')
     if tuple(next(records, ())) != COLUMNS:
-        raise ValueError('Expected a score table from fixed-dock-screen-physical')
+        raise ValueError('Expected a score table from docking-screen-physical')
     keys = set()
     rows, native, physical = [], [], []
     for number, row in enumerate(records, 2):

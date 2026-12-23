@@ -11,7 +11,7 @@ from rdkit import Chem
 from scipy.spatial.distance import cdist
 
 from benchmarks.run import read_ccd
-from fixed_dock.site import site_box
+from docking.site import site_box
 
 here = Path(__file__).parent
 root = Path("build/tide")

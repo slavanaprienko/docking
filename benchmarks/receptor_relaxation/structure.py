@@ -309,9 +309,9 @@ def write_cif(stream, selection, atoms, histidines=None, *, for_openmm=False):
                            f"{site.occupancy:.8g}", "1", gemmi.cif.quote(residue.author_chain) if residue.author_chain else "?",
                            str(residue.author_number), residue.insertion or "?"])
     if histidines:
-        block.set_pair("_fixed_dock_prep.schema", "histidine-v1")
-        block.set_pair("_fixed_dock_prep.pH", "7.0")
-        table = block.init_loop("_fixed_dock_histidine.", ("model", "label_asym_id", "label_seq_id",
+        block.set_pair("_docking_prep.schema", "histidine-v1")
+        block.set_pair("_docking_prep.pH", "7.0")
+        table = block.init_loop("_docking_histidine.", ("model", "label_asym_id", "label_seq_id",
                                                           "pdbx_PDB_ins_code", "state"))
         for seq, variant in sorted(histidines.items()):
             table.add_row(["1", selection.fragment_ids[seq], str(seq), selection.residues[seq].insertion or "?", variant])

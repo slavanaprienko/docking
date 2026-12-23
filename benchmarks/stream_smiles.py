@@ -97,7 +97,7 @@ def screen(args):
         raise ValueError(f'Receptor file is unavailable {args.receptor}')
     with ExitStack() as stack:
         source = sys.stdin if args.library == Path('-') else stack.enter_context(args.library.open())
-        scratch = Path(stack.enter_context(TemporaryDirectory(prefix='fixed-dock-stream-')))
+        scratch = Path(stack.enter_context(TemporaryDirectory(prefix='docking-stream-')))
         ids = UniqueIDs(scratch, stack)
         cache = (ReadCache(args.read_cache,scratch,stack,embedding_iterations=args.embedding_iterations)
                  if args.read_cache is not None else None)
@@ -121,7 +121,7 @@ def main():
     parser.add_argument('--read-cache', type=Path, help='reuse verified geometry without persisting new entries')
     parser.add_argument('--workers', type=positive, default=2, help='ligand preparation workers')
     parser.add_argument('--docking-workers', type=positive, default=2)
-    parser.add_argument('--scorer', type=Path, default=Path.home()/'.local/bin/fixed-dock-screen-physical')
+    parser.add_argument('--scorer', type=Path, default=Path.home()/'.local/bin/docking-screen-physical')
     add_embedding_argument(parser)
     args = parser.parse_args()
     try:

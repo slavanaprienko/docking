@@ -1,4 +1,4 @@
-"""Fixed ligand ensemble with optional Fixed Dock ranking for an unlabeled pool.
+"""Fixed ligand ensemble with optional Docking ranking for an unlabeled pool.
 
 Fit with measured active/inactive SMILES, then predict the complete candidate
 pool in one call. Ensemble percentiles depend on the pool under consideration.
@@ -217,7 +217,7 @@ def _rank_library(args):
     model = fit_ensemble([smiles for _, smiles, _, _ in training], labels)
     scores = model.predict(smiles, energies)
     ranking_scores = getattr(scores, args.rank_by)
-    neutral = [hashlib.sha256(f"fixed-dock-ligand-ensemble-v1:{identifier}".encode()).digest()
+    neutral = [hashlib.sha256(f"docking-ligand-ensemble-v1:{identifier}".encode()).digest()
                for identifier in ids]
     ranks = sorted(range(len(ids)), key=lambda i: (-ranking_scores[i], neutral[i], ids[i]))
     with NamedTemporaryFile("w", dir=args.out.parent, newline="", encoding="utf-8") as stream:

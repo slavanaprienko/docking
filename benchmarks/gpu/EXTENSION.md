@@ -7,8 +7,8 @@ The first-pose gain on the pilot did not carry over. On the additional
 
 | Aligned, physically valid first poses | Cross / 157 | Redock / 69 |
 |---|---:|---:|
-| Fixed Dock 0.9 unassisted | 58 | 39 |
-| Fixed Dock 0.9 assisted | 64 | 40 |
+| Docking 0.9 unassisted | 58 | 39 |
+| Docking 0.9 assisted | 64 | 40 |
 | Hybrid unassisted | 55 | 42 |
 | Hybrid assisted | 63 | 42 |
 | GNINA relaxed | 53 | 49 |
@@ -50,7 +50,7 @@ contact model. The [overlap audit](extension_overlap.csv) gives all eight
 flags. The original models, search settings and adjusted 0.9 inputs were
 unchanged. One unavailable redock counts as a miss.
 
-The cases were held out from the GPU pilot. Earlier Fixed Dock versions
+The cases were held out from the GPU pilot. Earlier Docking versions
 used the benchmark. The exclusions do not cover sequence relatives,
 similar scaffolds, the 0.9 input pipeline or external models. The 157
 cross-docks represent only seven dependency groups, with 54, 40 and 28

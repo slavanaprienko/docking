@@ -137,7 +137,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 def download(url, stream):
     deadline = time.monotonic() + ATTEMPT_SECONDS
-    request = Request(url, headers={"User-Agent": "fixed-dock-development-fetch/1",
+    request = Request(url, headers={"User-Agent": "docking-development-fetch/1",
                                     "Accept-Encoding": "identity"})
     with build_opener(NoRedirect()).open(request, timeout=TIMEOUT) as response:
         declared = response.headers.get("Content-Length")

@@ -5,8 +5,8 @@ import csv
 import json
 import sys
 import numpy as np
-from fixed_dock.gpu.contact_gate import adjust, evidence, fit, shortlist
-from fixed_dock.gpu.portfolio import merge
+from docking.gpu.contact_gate import adjust, evidence, fit, shortlist
+from docking.gpu.portfolio import merge
 from .check_panel import HERE, read, difference
 from .selector import split
 

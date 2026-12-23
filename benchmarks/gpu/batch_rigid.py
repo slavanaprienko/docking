@@ -6,8 +6,8 @@ from time import perf_counter
 from types import SimpleNamespace
 import numpy as np
 import torch
-from fixed_dock.gpu.grid_energy import build
-from fixed_dock.gpu.batch_rigid import place, sample
+from docking.gpu.grid_energy import build
+from docking.gpu.batch_rigid import place, sample
 
 
 def run(folder, output, device, *, starts=256, steps=48, batch=64, flexible=False):

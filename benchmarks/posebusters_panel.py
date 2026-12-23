@@ -29,7 +29,7 @@ MANIFEST = HERE / "datasets" / "posebusters-v2-subpanel.json"
 IDS = HERE / "datasets" / "posebusters-v2-ids.txt"
 CACHE = PROJECT / "build-benchmark" / "posebusters-v2-candidates"
 ALLOWED_TAXA = {"9606": "human", "9913": "bovine"}
-SALT = "fixed-dock-posebusters-v2-human-bovine-1"
+SALT = "docking-posebusters-v2-human-bovine-1"
 BINS = ((14, 21), (22, 28), (29, 36))
 N_PER_BIN = 5
 DATASET_SOURCE = "https://doi.org/10.1039/D3SC04185A"
@@ -255,12 +255,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--register", action="store_true")
     parser.add_argument("--engine", choices=("fixed", "vina"))
-    parser.add_argument("--fixed", type=Path, default=PROJECT / "build/fixed-dock")
+    parser.add_argument("--fixed", type=Path, default=PROJECT / "build/docking")
     parser.add_argument("--vina", type=Path, default=PROJECT / "build-benchmark/vina")
     parser.add_argument("--output", type=Path, default=PROJECT / "build-benchmark" / "posebusters-v2-subpanel")
     parser.add_argument("--modes", type=int, default=9)
     parser.add_argument("--fixed-arg", action="append", default=[],
-                        help="Pass an argument to Fixed Dock. Repeat for each option and value.")
+                        help="Pass an argument to Docking. Repeat for each option and value.")
     args = parser.parse_args()
     if args.register:
         register()

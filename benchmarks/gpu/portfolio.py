@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 import numpy as np
-from fixed_dock.gpu.portfolio import merge
+from docking.gpu.portfolio import merge
 
 
 def replay(plan, original, repaired):

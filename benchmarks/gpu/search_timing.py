@@ -6,11 +6,11 @@ import sys
 import json
 import numpy as np
 from benchmarks.run import read_ccd
-from fixed_dock.inputs import heavy_graph
-from fixed_dock.refine import physics
-from fixed_dock.refine.rigid import _native
-from fixed_dock.gpu.search import search, PocketGrid
-from fixed_dock.gpu.conformers import conformers
+from docking.inputs import heavy_graph
+from docking.refine import physics
+from docking.refine.rigid import _native
+from docking.gpu.search import search, PocketGrid
+from docking.gpu.conformers import conformers
 
 
 def measure(folder, k, c):

@@ -58,7 +58,7 @@ int main(int argc, char** argv) {
             std::cout << '\n';
         }
     } catch (const std::exception& error) {
-        std::cerr << "fixed-dock-pose-terms: " << error.what() << '\n';
+        std::cerr << "docking-pose-terms: " << error.what() << '\n';
         return 1;
     }
 }

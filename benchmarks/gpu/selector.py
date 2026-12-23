@@ -5,7 +5,7 @@ import csv
 import json
 from pathlib import Path
 import numpy as np
-from fixed_dock.gpu.selector import evidence, fit, promote
+from docking.gpu.selector import evidence, fit, promote
 from .check_panel import HERE, difference, read
 
 

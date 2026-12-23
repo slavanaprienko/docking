@@ -1,12 +1,12 @@
 # Optional receptor relaxation
 
-Prepare a selected standard protein receptor for Fixed Dock from a PDB or mmCIF file and a known pocket center. The tool preserves the input coordinate frame and records the source-to-output chain and residue mapping. It is an optional research workflow. The native CLI and defaults require no OpenMM installation.
+Prepare a selected standard protein receptor for Docking from a PDB or mmCIF file and a known pocket center. The tool preserves the input coordinate frame and records the source-to-output chain and residue mapping. It is an optional research workflow. The native CLI and defaults require no OpenMM installation.
 
 Install the optional packages in a separate environment. The workflow was developed with Python 3.12, Gemmi 0.7, OpenMM 8.6.1 and PDBFixer 1.12.0.
 
 ```sh
-conda create -n fixed-dock-receptor -c conda-forge python=3.12 numpy gemmi openmm pdbfixer
-conda activate fixed-dock-receptor
+conda create -n docking-receptor -c conda-forge python=3.12 numpy gemmi openmm pdbfixer
+conda activate docking-receptor
 ```
 
 Run from the project root. `--chain` uses the input **author chain ID** and can be repeated. Supply the center in Å in the input coordinate frame. The destination must be a new directory.
@@ -22,7 +22,7 @@ The same command accepts PDB inputs. A deposited ligand can be excluded from a h
 Outputs are `original.cif`, `repaired.cif`, `minimized.cif` when accepted, and `quality.json`. Use the same center when docking each variant. The output CIFs have all selected protein fragments, so omit the native `--chain` filter unless intentionally docking only one output fragment. The mapping in `quality.json` connects every output label chain and sequence number to its original author residue and chosen alternate. Use `--no-minimization` to stop at hydrogen and side-chain repair.
 
 ```sh
-build/fixed-dock --receptor receptor-preparation/minimized.cif \
+build/docking --receptor receptor-preparation/minimized.cif \
     --ligand component.cif --center 10 20 30 --size 20 20 20 --threads 1 --seed 1 \
     --out-dir docking
 ```
@@ -48,7 +48,7 @@ Check `build/brd4-ready/quality.json`. In the local CPU run the observed atoms n
 ```sh
 for variant in original repaired minimized
 do
-  build/fixed-dock --receptor "build/brd4-ready/$variant.cif" \
+  build/docking --receptor "build/brd4-ready/$variant.cif" \
     --ligand benchmarks/components/JQ1.cif \
     --center 28.751 15.826 -2.335 --size 20 20 20 \
     --threads 1 --seed 1 --pose-ranker benchmarks/weights/pose-pool.fdpose \

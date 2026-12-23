@@ -4,7 +4,7 @@
 
 #include "rigid_api.hpp"
 
-FD_RIGID_API int fixed_dock_rigid_cover(unsigned n, unsigned atoms, unsigned arms, const float* coordinates,
+FD_RIGID_API int docking_rigid_cover(unsigned n, unsigned atoms, unsigned arms, const float* coordinates,
                         const float* evidence, const float* preference, unsigned* out) noexcept {
     if (n < 24 || n > 376 || !atoms || atoms > 2048 || !arms || arms > 8 ||
         !coordinates || !evidence || !preference || !out) return 1;

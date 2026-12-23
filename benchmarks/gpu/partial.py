@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from fixed_dock.gpu.portfolio import merge
+from docking.gpu.portfolio import merge
 from .check_panel import HERE, difference, read
 
 

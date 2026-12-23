@@ -1,8 +1,8 @@
 from benchmarks.run import CASES, read_ccd, complex_inputs, place
-from fixed_dock.inputs import heavy_graph
-from fixed_dock.refine import physics
-from fixed_dock.refine.rigid import _native
-from fixed_dock.gpu.search import search, Torsions
+from docking.inputs import heavy_graph
+from docking.refine import physics
+from docking.refine.rigid import _native
+from docking.gpu.search import search, Torsions
 from rdkit.Chem import rdMolAlign
 import time
 import torch

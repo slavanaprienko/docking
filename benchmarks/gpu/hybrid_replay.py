@@ -1,4 +1,4 @@
-"""Combine saved H100 search slates and Fixed Dock 0.9 poses in one frame."""
+"""Combine saved H100 search slates and Docking 0.9 poses in one frame."""
 
 from argparse import ArgumentParser
 from hashlib import sha256
@@ -7,12 +7,12 @@ import json
 import numpy as np
 import torch
 from benchmarks.run import read_ccd
-from fixed_dock.inputs import heavy_graph
-from fixed_dock.gpu.portfolio import consensus
-from fixed_dock.gpu.ranking import Ranker
-from fixed_dock.gpu.relax import relax
-from fixed_dock.refine import physics
-from fixed_dock.refine.rigid import _native
+from docking.inputs import heavy_graph
+from docking.gpu.portfolio import consensus
+from docking.gpu.ranking import Ranker
+from docking.gpu.relax import relax
+from docking.refine import physics
+from docking.refine.rigid import _native
 
 
 def combine(inputs, case, gpu, cpu, ranker, weights, contrast=None):

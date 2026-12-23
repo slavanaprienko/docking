@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BEN = ROOT / "benchmarks/components/BEN.cif"
 TRYPSIN = ROOT / "benchmarks/structures/3PTB.cif"
 POSE_RANKER = ROOT / "benchmarks/weights/pose-pool.fdpose"
-NATIVE = Path(os.environ.get("FIXED_DOCK_TEST_BINARY", ROOT / "build/fixed-dock"))
+NATIVE = Path(os.environ.get("DOCKING_TEST_BINARY", ROOT / "build/docking"))
 BOND_TABLE = """@<TRIPOS>MOLECULE
 ethyne
 4 3 0 0 0
@@ -38,7 +38,7 @@ NO_CHARGES
 
 class IsotopeInputTests(unittest.TestCase):
     def test_unsupported_labels_are_not_silently_erased(self):
-        from fixed_dock.inputs import Record, prepare_record
+        from docking.inputs import Record, prepare_record
 
         with TemporaryDirectory() as tmp:
             for text in ("[13CH3]CO", "[3H]CC"):
@@ -49,7 +49,7 @@ class IsotopeInputTests(unittest.TestCase):
             self.assertEqual(list(Path(tmp).iterdir()), [])
 
     def test_deuterium_round_trip_in_prepared_input(self):
-        from fixed_dock.inputs import Record, prepare_record
+        from docking.inputs import Record, prepare_record
         from benchmarks.run import read_ccd
 
         with TemporaryDirectory() as tmp:
@@ -59,7 +59,7 @@ class IsotopeInputTests(unittest.TestCase):
             self.assertEqual(labels, [(1, 2)])
 
 
-@unittest.skipUnless(NATIVE.is_file(), "Build fixed-dock or set FIXED_DOCK_TEST_BINARY.")
+@unittest.skipUnless(NATIVE.is_file(), "Build docking or set DOCKING_TEST_BINARY.")
 class MixedInputTests(unittest.TestCase):
     def setUp(self):
         temporary = TemporaryDirectory()
@@ -69,7 +69,7 @@ class MixedInputTests(unittest.TestCase):
     def invoke(self, receptor, *args, code=0, site=("--center", "-1.7591", "14.4610", "16.9158")):
         destination = self.directory / "out"
         proc = subprocess.run(
-            [sys.executable, "-B", "-m", "fixed_dock", "--native", str(NATIVE.resolve()),
+            [sys.executable, "-B", "-m", "docking.native", "--native", str(NATIVE.resolve()),
              "--receptor", str(receptor), "--chain", "A", *site, "--out-dir", str(destination),
              "--threads", "1", *map(str, args)],
             cwd=ROOT, text=True, capture_output=True, check=False,
@@ -178,7 +178,7 @@ class MixedInputTests(unittest.TestCase):
         self.assertEqual((report["starts"], report["box_restart"], report["basin_restart"]), (768, 256, 128))
         pose_file = out / "poses/ligand-1-poses.cif"
         poses = gemmi.cif.read_file(str(pose_file)).sole_block()
-        energies = [float(x) for x in poses.find_values("_fixed_dock_pose.score")]
+        energies = [float(x) for x in poses.find_values("_docking_pose.score")]
         self.assertEqual(len(energies), 9)
         with (out / "scores.tsv").open() as stream:
             rows = list(csv.DictReader(stream, delimiter="\t"))

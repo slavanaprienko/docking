@@ -7,13 +7,13 @@ import time
 import numpy as np
 from pathlib import Path
 from benchmarks.run import read_ccd
-from fixed_dock.inputs import heavy_graph
-from fixed_dock.refine import physics
-from fixed_dock.refine.rigid import _native
-from fixed_dock.gpu.search import search
-from fixed_dock.gpu.ranking import Ranker, tournament, features
-from fixed_dock.gpu.conformers import conformers
-from fixed_dock.gpu.relax import relax
+from docking.inputs import heavy_graph
+from docking.refine import physics
+from docking.refine.rigid import _native
+from docking.gpu.search import search
+from docking.gpu.ranking import Ranker, tournament, features
+from docking.gpu.conformers import conformers
+from docking.gpu.relax import relax
 
 
 def run(c, fast, d, r):

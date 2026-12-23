@@ -20,10 +20,10 @@ Run the examples from the source root with Python 3.12. Each example writes to n
 Follow [installation](installation.md) for the main dependencies. Enable the additional archive executable for the co-crystal examples.
 
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DFIXED_DOCK_BUILD_POSE_ARCHIVE=ON
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DDOCKING_BUILD_POSE_ARCHIVE=ON
 cmake --build build --parallel
 . build/.venv/bin/activate
-python -m fixed_dock --receptor benchmarks/structures/3MXF.cif --chain A \
+python -m docking.native --receptor benchmarks/structures/3MXF.cif --chain A \
   --cocrystal-instance B --ligand benchmarks/components/JQ1.cif \
   --pose-ranker benchmarks/weights/pose-pool.fdpose --keep-prepared \
   --threads 1 --out-dir build/brd4
@@ -40,13 +40,13 @@ This workflow uses an earlier ligand in a measured binding position. With only a
 For a worked example, assemble a pocket from two human carbonic anhydrase II complexes. The target receptor is 3HS4, the protein chain is A and the bound ligand instance that defines the center is D. Each `--template` supplies a structure, a protein chain, a ligand instance and the ligand’s chemical dictionary.
 
 ```sh
-python -m fixed_dock.history prepare \
+python -m docking.history prepare \
   --receptor benchmarks/structures/3HS4.cif --chain A --cocrystal-instance D \
   --template benchmarks/structures/3HS4.cif A D benchmarks/components/AZM.cif \
   --template benchmarks/astex/structures/1OQ5.cif A C benchmarks/astex/components/CEL.cif \
   --calibrate --threads 2 --out-dir build/ca-template
 
-./docking cpu --pocket build/ca-template \
+./bin/docking cpu --pocket build/ca-template \
   --smiles 'CCC(=O)Nc1nnc(S(N)(=O)=O)s1' --threads 2 --out-dir build/ca-single
 ```
 
@@ -77,7 +77,7 @@ A positive margin means the observed pose scored higher than a redock. These che
 Run the same library with the same receptor, chain, center, box and seed, omitting all templates. The following control uses the same default 20 Å box and seed 1.
 
 ```sh
-./docking cpu \
+./bin/docking cpu \
   --receptor benchmarks/structures/3HS4.cif --chain A --cocrystal-instance D \
   --smiles 'CCC(=O)Nc1nnc(S(N)(=O)=O)s1' --threads 2 --out-dir build/ca-control
 ```
@@ -88,7 +88,7 @@ For your own study, measure first-pose accuracy and shortlist coverage on withhe
 
 ```sh
 python examples/pocket_demo.py --precision --threads 2 --out-dir build/ca-precision
-python -m fixed_dock.interactions --ensemble build/ca-precision/ensemble --out-dir build/ca-precision-contacts
+python -m docking.interactions --ensemble build/ca-precision/ensemble --out-dir build/ca-precision-contacts
 ```
 
 This invokes calibration for each structure, docks nine molecules in each receptor, combines the two ranked lists and reports contacts for 81 selected poses. Read the [receptor comparison](#compare-receptor-states) before interpreting the consensus. The [guided workflow](#prepare-a-reusable-pocket) below can also start native searches from shared cores.
@@ -106,12 +106,12 @@ The script prepares two receptors, docks the same library on each and writes the
 To run one receptor at a time, give each co-crystal's file, protein chain, ligand instance and matching ligand dictionary after `--template`.
 
 ```sh
-python -m fixed_dock.history prepare \
+python -m docking.history prepare \
   --receptor benchmarks/structures/3HS4.cif --chain A --cocrystal-instance D \
   --template benchmarks/structures/3HS4.cif A D benchmarks/components/AZM.cif \
   --template benchmarks/astex/structures/1OQ5.cif A C benchmarks/astex/components/CEL.cif \
   --out-dir build/ca-pocket
-python -m fixed_dock.history dock --pocket build/ca-pocket \
+python -m docking.history dock --pocket build/ca-pocket \
   --ligand examples/ligands.smi --smiles 'CCC(=O)Nc1nnc(S(N)(=O)=O)s1' \
   --guided --contact-prior --save-archives --out-dir build/ca-query
 ```
@@ -119,7 +119,7 @@ python -m fixed_dock.history dock --pocket build/ca-pocket \
 To use earlier contacts without adding new starting poses, run the same queries with the prepared pocket and omit `--guided`. On [624 human PoseX cross-docks](../benchmarks/results/external07/README.md#when-earlier-co-crystals-are-available) this recovered 288 valid first poses, compared with 270 using the earlier ligand overlays alone and 285 with both contacts and guided starts. The three-hit difference is small. The common input set includes cases with no appropriate earlier ligand.
 
 ```sh
-python -m fixed_dock.history dock --pocket build/ca-pocket \
+python -m docking.history dock --pocket build/ca-pocket \
   --ligand examples/ligands.smi --smiles 'CCC(=O)Nc1nnc(S(N)(=O)=O)s1' \
   --contact-prior --save-archives --out-dir build/ca-prior
 ```
@@ -140,7 +140,7 @@ Only supply structures and binders available before the intended prediction. The
 The example already ran the consensus method. Use the two saved runs to compare another allocation of the nine available slots.
 
 ```sh
-python -m fixed_dock.ensemble \
+python -m docking.ensemble \
   --run build/ca-demo/run-3HS4 --run build/ca-demo/run-1OQ5 \
   --method roundrobin --modes 9 --out-dir build/ca-roundrobin
 ```
@@ -162,7 +162,7 @@ The pins record the tested macOS ARM64 environment. Wheel availability depends o
 ## Try alternative ligand states
 
 ```sh
-build/analysis-env/bin/python -m fixed_dock.ligand_states \
+build/analysis-env/bin/python -m docking.ligand_states \
   --ligand examples/ligands.smi --smiles 'NCC(=O)O' --smiles 'c1ncc[nH]1' \
   --method obabel dimorphite --ph 7 --obabel build/analysis-env/bin/obabel \
   --out-dir build/ligand-states
@@ -180,7 +180,7 @@ This example writes a histidine overlay for the BRD4 receptor with [PROPKA](http
 build/analysis-env/bin/python benchmarks/prepare_receptor.py \
   benchmarks/structures/3MXF.cif --chain A --pH 7 --out build/brd4-his.cif \
   > build/brd4-his.json
-python -m fixed_dock --receptor build/brd4-his.cif --chain A --cocrystal-instance B \
+python -m docking.native --receptor build/brd4-his.cif --chain A --cocrystal-instance B \
   --ligand build/ligand-states/states.cif --threads 1 \
   --pose-ranker benchmarks/weights/pose-pool.fdpose --keep-prepared \
   --out-dir build/brd4-states
@@ -191,9 +191,9 @@ Read `brd4-his.json` for the selected rings and the pH assumption. This command 
 ## Read residue contacts
 
 ```sh
-python -m fixed_dock.interactions --run build/brd4 --index 1 \
+python -m docking.interactions --run build/brd4 --index 1 \
   --modes 3 --out-dir build/brd4-distances
-build/analysis-env/bin/python -m fixed_dock.interactions \
+build/analysis-env/bin/python -m docking.interactions \
   --run build/brd4-states --index 1 2 --modes 2 --plip --prolif \
   --pdb2pqr build/analysis-env/bin/pdb2pqr --ph 7 --out-dir build/brd4-contacts
 ```
@@ -205,17 +205,17 @@ Indices refer to the one-based rows in `scores.tsv`. Check `summary.json` before
 For the [two-receptor example](#prepare-a-reusable-pocket), inspect the first three ensemble ranks for all nine ligands. Then use both optional profilers on the first two ligands.
 
 ```sh
-python -m fixed_dock.interactions --ensemble build/ca-demo/ensemble \
+python -m docking.interactions --ensemble build/ca-demo/ensemble \
   --modes 3 --out-dir build/ca-distances
 
-build/analysis-env/bin/python -m fixed_dock.interactions \
+build/analysis-env/bin/python -m docking.interactions \
   --ensemble build/ca-demo/ensemble --index 1 2 --modes 3 --plip --prolif \
   --pdb2pqr build/analysis-env/bin/pdb2pqr --ph 7 --out-dir build/ca-contacts
 ```
 
 Use `rank` to locate a pose in the combined list. Use `source` and `source_model` to find its receptor and model in the original run. A residue number can refer to different sites in two structures. The report keeps frequencies separate by ligand, source and method. For instance, a contact seen in both poses from one source counts as 2/2 even if another source contributed seven poses.
 
-The reader checks the receptor copies, TSV, SDF and heavy-atom names against `ensemble.json`. If an older ensemble lacks checksums or atom names, rerun `python -m fixed_dock.ensemble` on its saved runs and choose a new output directory. Keep the original files intact. [Contact verification on six BRD4 states](../benchmarks/results/preparation/README.md#can-contacts-be-traced-back-to-the-original-receptor).
+The reader checks the receptor copies, TSV, SDF and heavy-atom names against `ensemble.json`. If an older ensemble lacks checksums or atom names, rerun `python -m docking.ensemble` on its saved runs and choose a new output directory. Keep the original files intact. [Contact verification on six BRD4 states](../benchmarks/results/preparation/README.md#can-contacts-be-traced-back-to-the-original-receptor).
 
 ## Try local relaxation
 

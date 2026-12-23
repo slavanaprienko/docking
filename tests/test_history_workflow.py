@@ -14,10 +14,10 @@ import numpy as np
 from rdkit import Chem
 
 from benchmarks.run import place
-from fixed_dock.interactions import load_rows, poses
-from fixed_dock.inputs import PROTONATION_TAG
-from fixed_dock.residue_contacts import CHANNELS, ContactReceptor, _ligand_roles, contacts
-from fixed_dock.templates import alignment, deposited_ligand, load_contacts, load_pocket
+from docking.interactions import load_rows, poses
+from docking.inputs import PROTONATION_TAG
+from docking.residue_contacts import CHANNELS, ContactReceptor, _ligand_roles, contacts
+from docking.templates import alignment, deposited_ligand, load_contacts, load_pocket
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,8 +25,8 @@ STRUCTURE = ROOT / "benchmarks/structures/3HS4.cif"
 LIGAND = ROOT / "benchmarks/components/AZM.cif"
 SECOND = ROOT / "benchmarks/astex/structures/1OQ5.cif"
 SECOND_CCD = ROOT / "benchmarks/astex/components/CEL.cif"
-ENGINE = Path(os.environ.get("FIXED_DOCK_TEST_BINARY", ROOT / "build/fixed-dock"))
-ARCHIVE = Path(os.environ.get("FIXED_DOCK_ARCHIVE_BINARY", ENGINE.with_name("fixed-dock-pose-archive")))
+ENGINE = Path(os.environ.get("DOCKING_TEST_BINARY", ROOT / "build/docking"))
+ARCHIVE = Path(os.environ.get("DOCKING_ARCHIVE_BINARY", ENGINE.with_name("docking-pose-archive")))
 
 
 class TestHistoryWorkflow(TestCase):
@@ -37,7 +37,7 @@ class TestHistoryWorkflow(TestCase):
         self.pocket = self.work / "pocket"
 
     def cli(self, *values, status=0):
-        command = [sys.executable, "-m", "fixed_dock.history", *map(str, values)]
+        command = [sys.executable, "-m", "docking.history", *map(str, values)]
         run = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(run.returncode, status, run.stderr + run.stdout)
         return run
@@ -62,9 +62,9 @@ class TestHistoryWorkflow(TestCase):
     def test_histidine_annotations_change_only_polar_roles(self):
         source = gemmi.cif.read(str(STRUCTURE))
         block = source.sole_block()
-        block.set_pair("_fixed_dock_prep.schema", "histidine-v1")
-        block.set_pair("_fixed_dock_prep.pH", "7")
-        table = block.init_loop("_fixed_dock_histidine.",
+        block.set_pair("_docking_prep.schema", "histidine-v1")
+        block.set_pair("_docking_prep.pH", "7")
+        table = block.init_loop("_docking_histidine.",
                                 ["model", "label_asym_id", "label_seq_id", "pdbx_PDB_ins_code", "state"])
         table.add_row(["1", "A", "4", "?", "HID"])
         table.add_row(["1", "A", "10", "?", "HIE"])
@@ -80,7 +80,7 @@ class TestHistoryWorkflow(TestCase):
             ring = (base.residue_index == index) & base.roles[:, 5] & base.roles[:, 0]
             np.testing.assert_array_equal(adjusted.roles[ring, :3].sum(axis=0), expected)
 
-    @skipUnless(ARCHIVE.is_file(), "Build fixed-dock-pose-archive")
+    @skipUnless(ARCHIVE.is_file(), "Build docking-pose-archive")
     def test_contacts_use_effective_protonation_per_ligand(self):
         self.prepare()
         tagged = gemmi.cif.read(str(LIGAND))
@@ -142,7 +142,7 @@ class TestHistoryWorkflow(TestCase):
         with self.assertRaisesRegex(ValueError, "Modified template contacts"):
             load_contacts(self.pocket, profile, receptor)
 
-    @skipUnless(ARCHIVE.is_file(), "Build fixed-dock-pose-archive")
+    @skipUnless(ARCHIVE.is_file(), "Build docking-pose-archive")
     def test_guided_contacts_and_missing_core_fallback(self):
         self.prepare()
         run = self.work / "guided"
@@ -185,7 +185,7 @@ class TestHistoryWorkflow(TestCase):
         rejected = self.cli(*cmd, "--bound", bound, "--out-dir", self.work / "bad", status=2)
         self.assertIn("does not occupy", rejected.stderr)
 
-    @skipUnless(ARCHIVE.is_file(), "Build fixed-dock-pose-archive")
+    @skipUnless(ARCHIVE.is_file(), "Build docking-pose-archive")
     def test_query_exclusion_rankings_and_pose_exports(self):
         self.prepare()
         run = self.work / "run"

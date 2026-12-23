@@ -1,4 +1,4 @@
-"""Reconstruct the external Fixed Dock and Vina comparisons from released data."""
+"""Reconstruct the external Docking and Vina comparisons from released data."""
 
 import csv
 import json

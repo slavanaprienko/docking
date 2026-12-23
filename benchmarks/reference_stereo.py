@@ -251,7 +251,7 @@ def main():
     parser.add_argument("--auth-seq-id", help="Author residue number for a ligand instance")
     parser.add_argument("--ins-code", default="", help="Insertion code for the ligand instance")
     parser.add_argument("--query", type=Path, help="Prepared docking ligand CCD if different")
-    parser.add_argument("--poses", type=Path, help="Optional ranked Fixed Dock pose mmCIF")
+    parser.add_argument("--poses", type=Path, help="Optional ranked Docking pose mmCIF")
     args = parser.parse_args()
     try:
         result = inspect(**vars(args))

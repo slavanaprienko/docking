@@ -12,8 +12,8 @@ NAMES = ("network", "single", "ranked", "tree", "contacts", "mixed")
 def export(root, poses, features):
     import torch
     import lightgbm as lgb
-    from fixed_dock.gpu.ranking import Ranker
-    from fixed_dock.gpu.contrast import describe, blend
+    from docking.gpu.ranking import Ranker
+    from docking.gpu.contrast import describe, blend
 
     torch.set_num_threads(2)
     weights = HERE.parent / "weights"

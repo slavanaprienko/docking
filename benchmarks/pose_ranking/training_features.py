@@ -198,7 +198,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path, help="Root containing structures/ and components/")
     parser.add_argument("output", type=Path, help="Directory for historical training tables")
-    parser.add_argument("--binary", required=True, type=Path, help="Built fixed-dock-pose-archive")
+    parser.add_argument("--binary", required=True, type=Path, help="Built docking-pose-archive")
     parser.add_argument("--label-python", type=Path, help="Python with the historical RDKit label runtime")
     parser.add_argument("--case", action="append", help="Select a registered PDB_CCD case, repeatable")
     args = parser.parse_args()

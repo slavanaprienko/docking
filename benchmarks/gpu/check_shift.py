@@ -7,7 +7,7 @@ import json
 import numpy as np
 from .check_panel import HERE, read, difference
 from .check_verifier import scale
-from fixed_dock.gpu.portfolio import merge
+from docking.gpu.portfolio import merge
 
 
 def historical(weights, contest):
@@ -39,7 +39,7 @@ def historical(weights, contest):
 
 def extension(weights, poses, features, pockets):
     import torch
-    from fixed_dock.gpu.shift import Shift, score
+    from docking.gpu.shift import Shift, score
 
     torch.set_num_threads(2)
     models = []

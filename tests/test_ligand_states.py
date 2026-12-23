@@ -18,12 +18,12 @@ from rdkit import Chem
 from rdkit.Chem import AllChem
 
 from benchmarks.run import read_ccd_block
-from fixed_dock import ligand_states as states
-from fixed_dock.inputs import PROTONATION_TAG, Record, prepare_record, supplied_protonation
+from docking import ligand_states as states
+from docking.inputs import PROTONATION_TAG, Record, prepare_record, supplied_protonation
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGINE = Path(os.environ.get("FIXED_DOCK_TEST_BINARY", ROOT / "build/fixed-dock"))
+ENGINE = Path(os.environ.get("DOCKING_TEST_BINARY", ROOT / "build/docking"))
 RECEPTOR = ROOT / "benchmarks/structures/3HS4.cif"
 
 
@@ -80,7 +80,7 @@ class StateTests(TestCase):
             "[CH2:13][C:19](=[O:7])[O:17][C:31]([CH3:4])([CH3:5])[CH3:6]"
         )
         state = states.matched(parent, proposal, "dimorphite")
-        self.assertEqual(json.loads(state.GetProp("_fixed_dock_recovered")), [16, 26, 30])
+        self.assertEqual(json.loads(state.GetProp("_docking_recovered")), [16, 26, 30])
         self.assertEqual(Chem.GetFormalCharge(state), 0)
         self.assertEqual(Chem.GetFormalCharge(parent), 1)
         self.assertEqual(states.skeleton(state), states.skeleton(parent))
@@ -261,7 +261,7 @@ class StateTests(TestCase):
         inferred = run("--ligand-batch", str(library), "--ligand-protonation", "infer")
         self.assertEqual(inferred[0], inferred[1])
         out = self.work / "poses"
-        subprocess.run([sys.executable, "-B", "-m", "fixed_dock", "--native", str(ENGINE.resolve()),
+        subprocess.run([sys.executable, "-B", "-m", "docking.native", "--native", str(ENGINE.resolve()),
                         *common, "--ligand", str(library), "--out-dir", str(out)],
                        text=True, capture_output=True, check=True, cwd=ROOT)
         with (out / "scores.tsv").open() as stream:

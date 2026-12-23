@@ -18,7 +18,7 @@ def _settings(package, kind, manifest):
     training = "choice_fit.py" if kind == "choice" else "rigid_rows.py"
     recipe = ("__init__.py", "__main__.py", "inputs.py", "sampling.py", training)
     source = {f"recipe/{name}": inputs.digest(here / name) for name in recipe}
-    for name in ("benchmarks.run", "fixed_dock.inputs", "benchmarks.pose_ranking.dataset"):
+    for name in ("benchmarks.run", "docking.inputs", "benchmarks.pose_ranking.dataset"):
         module = import_module(name)
         source[name] = inputs.digest(Path(module.__file__))
     if kind == "choice":
@@ -152,7 +152,7 @@ def main():
     rigid.add_argument("--library", type=Path)
     for sub in (choice, rigid):
         sub.add_argument("--output", type=Path, required=True)
-        sub.add_argument("--refine-package", default="fixed_dock.refine")
+        sub.add_argument("--refine-package", default="docking.refine")
     args = parser.parse_args()
     manifest = inputs.digest(args.manifest)
     rows = inputs.fold_rows(args.manifest, args.fold, getattr(args, "case", ()))

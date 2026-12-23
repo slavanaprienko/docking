@@ -40,10 +40,10 @@ def distinct_order(order, ids, atoms, by_model, limit):
 def rerank(source, logits, limit):
     document = gemmi.cif.read_file(str(source))
     block = document.sole_block()
-    poses = block.get_mmcif_category("_fixed_dock_pose.", raw=True)
+    poses = block.get_mmcif_category("_docking_pose.", raw=True)
     ids = poses.get("model_id", [])
     if not ids or ids != [str(i) for i in range(1, len(ids) + 1)]:
-        raise ValueError("Expected consecutive Fixed Dock model IDs")
+        raise ValueError("Expected consecutive Docking model IDs")
     if (not isinstance(logits, list) or len(logits) != len(ids)
             or any(type(logit) not in (int, float) or not math.isfinite(logit) for logit in logits)):
         raise ValueError("The ranker must return one finite mean logit per model")
@@ -65,7 +65,7 @@ def rerank(source, logits, limit):
     reranked.update(model_id=new_ids, native_rank=[ranks[i] for i in order],
                     ranker_logit=[repr(logits[i]) for i in order],
                     ranking_score=[repr(combined[i]) for i in order])
-    block.set_mmcif_category("_fixed_dock_pose.", reranked, raw=True)
+    block.set_mmcif_category("_docking_pose.", reranked, raw=True)
 
     atom_order = [row for i in order for row in by_model[ids[i]]]
     atoms = {name: [column[i] for i in atom_order] for name, column in atoms.items()}
@@ -101,7 +101,7 @@ def write_result(document, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--fixed-dock", default="fixed-dock", help="Fixed Dock executable with box restarts")
+    parser.add_argument("--docking", default="docking", help="Docking executable with box restarts")
     parser.add_argument("--vina", help="Also generate poses with this AutoDock Vina executable")
     parser.add_argument("--ranker", required=True, help="Local two-view ranker with the --stream JSON protocol")
     parser.add_argument("--receptor", required=True, type=Path)
@@ -125,10 +125,10 @@ def main():
             parser.error("--out must differ from the receptor and ligand inputs")
 
     try:
-        with TemporaryDirectory(prefix="fixed-dock-accuracy-") as directory:
+        with TemporaryDirectory(prefix="docking-accuracy-") as directory:
             directory = Path(directory)
             candidates = directory / "candidates.cif"
-            command = [args.fixed_dock, "--receptor", str(receptor), "--ligand", str(ligand),
+            command = [args.docking, "--receptor", str(receptor), "--ligand", str(ligand),
                        "--center", *args.center, "--size", *args.size, "--seed", str(args.seed),
                        "--modes", str(CANDIDATE_LIMIT), "--out", str(candidates), *SEARCH]
             for option, value in (("--chain", args.chain), ("--threads", args.threads),

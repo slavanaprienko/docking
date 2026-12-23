@@ -425,10 +425,10 @@ void score_contact(const double* p, const double* l, const Atom& protein, const 
 
 }  // namespace
 
-FD_RIGID_API std::size_t fixed_dock_physics_feature_count() noexcept { return feature_count; }
+FD_RIGID_API std::size_t docking_physics_feature_count() noexcept { return feature_count; }
 
 // Output contains k zero-initialized rows of feature_count values.
-FD_RIGID_API int fixed_dock_physics_compute(const double* protein, std::size_t n, const double* ligand,
+FD_RIGID_API int docking_physics_compute(const double* protein, std::size_t n, const double* ligand,
                                             std::size_t k, std::size_t m, const std::uint8_t* p_types,
                                             const std::uint8_t* l_types, const std::uint32_t* residue_ids,
                                             std::size_t residue_count, double* output) noexcept {

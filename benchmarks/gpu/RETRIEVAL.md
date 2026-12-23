@@ -66,8 +66,8 @@ intervals without multiple-comparison correction.
 Run `python -m benchmarks.gpu.check_retrieval` to check the [assay
 counts](retrieval.csv) against the archived baseline and repeat the
 paired comparisons. The private matrices and validation labels are
-required to regenerate rankings. Use `fixed_dock.gpu.landmarks.fit`
+required to regenerate rankings. Use `docking.gpu.landmarks.fit`
 with training counts, labels and scaffold IDs. Its prediction columns
 are Tanimoto ridge, cosine ridge and nearest active. The function
-`fixed_dock.gpu.fusion.combine` accepts two permutations of library
+`docking.gpu.fusion.combine` accepts two permutations of library
 indices, unique compound IDs and the validity mask.

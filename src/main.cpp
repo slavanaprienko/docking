@@ -26,15 +26,15 @@ namespace {
 namespace fs = std::filesystem;
 using dock::Vec;
 
-constexpr std::string_view help = "fixed-dock " FIXED_DOCK_VERSION R"(
+constexpr std::string_view help = "docking " DOCKING_VERSION R"(
 Dock small molecules into a rigid protein using PDB mmCIF and CCD CIF.
 
 Usage:
-  fixed-dock --receptor protein.cif --ligand component.cif \
+  docking --receptor protein.cif --ligand component.cif \
       --center X Y Z --size X Y Z --out poses.cif
-  fixed-dock --receptor protein.cif --ligand-batch library.cif \
+  docking --receptor protein.cif --ligand-batch library.cif \
       --center X Y Z --size X Y Z --scores-out scores.tsv
-  fixed-dock --receptor protein.cif --ligand-list - \
+  docking --receptor protein.cif --ligand-list - \
       --center X Y Z --size X Y Z --scores-out -
 
 Batch inputs repeat --ligand or stream CCD data blocks with --ligand-batch.
@@ -381,7 +381,7 @@ public:
         fs::create_directories(directory_);
 
         // Reserve the destination so two streams cannot claim it simultaneously.
-        work_ = directory_ / ".fixed-dock";
+        work_ = directory_ / ".docking";
 #ifdef _WIN32
         if (!fs::create_directory(work_)) {
             throw std::runtime_error("cannot reserve pose output directory " + directory_.string());
@@ -575,7 +575,7 @@ int main(int argc, char** argv) {
         return 0;
     }
     if (argc == 2 && std::string_view(argv[1]) == "--version") {
-        std::cout << "fixed-dock " FIXED_DOCK_VERSION "\n";
+        std::cout << "docking " DOCKING_VERSION "\n";
         return 0;
     }
     try {
@@ -736,7 +736,7 @@ int main(int argc, char** argv) {
                         << " search seconds " << run.seconds << " output " << batch_outputs[i].string() << '\n';
                 }
                 if (!run.poses) {
-                    std::cerr << "fixed-dock: no pose fit inside the box for ligand " << ligand.id
+                    std::cerr << "docking: no pose fit inside the box for ligand " << ligand.id
                               << " (input " << processed + i + 1 << ")\n";
                     failed = true;
                 }
@@ -790,7 +790,7 @@ int main(int argc, char** argv) {
         }
         return failed ? 1 : 0;
     } catch (const std::exception& error) {
-        std::cerr << "fixed-dock: " << error.what() << '\n';
+        std::cerr << "docking: " << error.what() << '\n';
         return 1;
     }
 }

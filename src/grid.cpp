@@ -3,12 +3,12 @@
 #include "parallel_refine.hpp"
 
 #if defined(__APPLE__) && defined(__aarch64__) && defined(__clang__) && !defined(__FAST_MATH__)
-#define FIXED_DOCK_CONTIGUOUS_ROWS 1
+#define DOCKING_CONTIGUOUS_ROWS 1
 #else
-#define FIXED_DOCK_CONTIGUOUS_ROWS 0
+#define DOCKING_CONTIGUOUS_ROWS 0
 #endif
 
-#if FIXED_DOCK_CONTIGUOUS_ROWS
+#if DOCKING_CONTIGUOUS_ROWS
 #include <arm_neon.h>
 #endif
 
@@ -16,8 +16,8 @@
 #include <stdexcept>
 #include <string_view>
 
-#ifndef FIXED_DOCK_GRID_ABI
-#define FIXED_DOCK_GRID_ABI __DATE__ " " __TIME__
+#ifndef DOCKING_GRID_ABI
+#define DOCKING_GRID_ABI __DATE__ " " __TIME__
 #endif
 
 namespace dock {
@@ -71,7 +71,7 @@ Limits range(float coordinate, float step, int count) {
     };
 }
 
-#if FIXED_DOCK_CONTIGUOUS_ROWS
+#if DOCKING_CONTIGUOUS_ROWS
 constexpr unsigned row_chunk = 32;
 
 struct RowCells {
@@ -137,7 +137,7 @@ void accumulate_row(const RowCells& row, float* map, float* strongest, unsigned 
 #if defined(__APPLE__) && defined(__aarch64__) && defined(__clang__) && \
     defined(__apple_build_version__) && __apple_build_version__ == 21000101 && \
     defined(NDEBUG) && !defined(__FAST_MATH__)
-#define FIXED_DOCK_INTERLEAVED_FILL
+#define DOCKING_INTERLEAVED_FILL
 #include "interleaved_grid.inc"
 #endif
 
@@ -190,7 +190,7 @@ Grid::Grid(std::span<const Atom> receptor, std::span<const Ligand> ligands, Box 
 
 bool Grid::permits_incremental_archive_maps([[maybe_unused]] unsigned types,
                                            [[maybe_unused]] unsigned threads) const {
-#if defined(FIXED_DOCK_INTERLEAVED_FILL)
+#if defined(DOCKING_INTERLEAVED_FILL)
     // Restrict sharing to the fill whose independent type lanes use identical
     // arithmetic for every supported pack width. Never mix fill algorithms.
     const auto [nx, ny, nz] = dimensions_;
@@ -235,7 +235,7 @@ std::size_t Grid::prepare_types(const std::array<bool, type_count>& needed, unsi
     }
     std::vector<std::byte> cache_key;
     if (!cache_.empty()) {
-        constexpr std::string_view build = "FDGRID2:" FIXED_DOCK_GRID_ABI;
+        constexpr std::string_view build = "FDGRID2:" DOCKING_GRID_ABI;
         const auto bytes = std::as_bytes(std::span(build));
         cache_key.assign(bytes.begin(), bytes.end());
         for (const auto n : dimensions_) grid_cache::append(cache_key, static_cast<std::uint32_t>(n));
@@ -296,7 +296,7 @@ std::size_t Grid::prepare_types(const std::array<bool, type_count>& needed, unsi
     if (weights_) {
         fill_weighted_grid(types, threads);
     } else
-#if defined(FIXED_DOCK_INTERLEAVED_FILL)
+#if defined(DOCKING_INTERLEAVED_FILL)
     if (!fill_interleaved(types, sites_, receptor_types, dimensions_, spacing_, maps, bond_maps, threads))
 #endif
     {
@@ -342,7 +342,7 @@ std::size_t Grid::prepare_types(const std::array<bool, type_count>& needed, unsi
                             const float yyzz = dy * dy + zz;
                             if (yyzz >= squared_cutoff) continue;
                             const auto offset = static_cast<std::size_t>(y) * nx;
-#if FIXED_DOCK_CONTIGUOUS_ROWS
+#if DOCKING_CONTIGUOUS_ROWS
                             if constexpr (contiguous) {
                                 for (int base_x = x0; base_x <= x1; base_x += row_chunk) {
                                     int first_x = base_x;
@@ -425,7 +425,7 @@ std::size_t Grid::prepare_types(const std::array<bool, type_count>& needed, unsi
                 }
             });
         };
-#if FIXED_DOCK_CONTIGUOUS_ROWS
+#if DOCKING_CONTIGUOUS_ROWS
         if (map_count >= 8) fill_grid.operator()<true>();
         else
 #endif

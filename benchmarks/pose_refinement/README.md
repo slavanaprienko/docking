@@ -30,8 +30,8 @@ Keep the two RDKit versions separate.
 
 ```sh
 cmake -S . -B build/replay -DCMAKE_BUILD_TYPE=Release \
-  -DFIXED_DOCK_BUILD_POSE_ARCHIVE=ON -DFIXED_DOCK_BUILD_POSE_REFINER=ON
-cmake --build build/replay --target fixed-dock-pose-archive fixed-dock-rigid
+  -DDOCKING_BUILD_POSE_ARCHIVE=ON -DDOCKING_BUILD_POSE_REFINER=ON
+cmake --build build/replay --target docking-pose-archive docking-rigid
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 ```
 
@@ -47,7 +47,7 @@ pool directory. Existing verified cases are reused.
 ```sh
 python benchmarks/pose_ranking/fetch.py DATA_SOURCE --case 10GS_VWW
 python -m benchmarks.pose_refinement prepare --fold 0 --case 10GS_VWW \
-  --source DATA_SOURCE --data-root POOLS --binary build/replay/fixed-dock-pose-archive
+  --source DATA_SOURCE --data-root POOLS --binary build/replay/docking-pose-archive
 ```
 
 A supplied pool directory contains a subdirectory per registered case ID. Each
@@ -59,7 +59,7 @@ Use its original first 24 native baseline modes, in their recorded order.
 | `receptor.cif`, `ligand.cif` | Prepared receptor and ideal ligand CCD used to search |
 | `poses.npz` | `poses_A` float32 (pose, heavy atom, 3), `native_energy` float32 (pose,), `baseline_indices` integer (mode,), and `ccd_names` Unicode (heavy atom,) |
 | `coordinates.npz` | `references_A` floating (reference, heavy atom, 3), scalar integer `primary_reference`, and the same `ccd_names`; use the registered primary reference in the receptor frame |
-| `receipt.json` | Schema `fixed-dock/pose-refinement-case/v1`, case ID, manifest SHA-256, source structure/CCD digests from the manifest, and SHA-256 of the four inputs |
+| `receipt.json` | Schema `docking/pose-refinement-case/v1`, case ID, manifest SHA-256, source structure/CCD digests from the manifest, and SHA-256 of the four inputs |
 
 All coordinates are in Å and every pose, CCD, and reference uses the same
 heavy-atom order. Use ordinary NumPy archives without object arrays or pickle.
@@ -89,7 +89,7 @@ python -m benchmarks.pose_refinement choice --fold 0 --data-root POOLS \
 
 python -m benchmarks.pose_refinement rigid --fold 0 --data-root POOLS \
   --mode full --labels RMSD --output RIGID_FITS \
-  --library build/replay/libfixed-dock-rigid.dylib
+  --library build/replay/libdocking-rigid.dylib
 ```
 
 On Linux the library suffix is `.so`; the original MLX rigid training
@@ -105,8 +105,8 @@ Repeat the fits for folds 0 through 4 before exporting the five-member portable
 models. Direct the exporters to fresh directories.
 
 ```sh
-python -m fixed_dock.refine.choice.export_models CHOICE_FITS CHOICE_PORTABLE
-python -m fixed_dock.refine.rigid.export_models RIGID_FITS RIGID_PORTABLE
+python -m docking.refine.choice.export_models CHOICE_FITS CHOICE_PORTABLE
+python -m docking.refine.rigid.export_models RIGID_FITS RIGID_PORTABLE
 ```
 
 ## Sampling and optimization

@@ -191,7 +191,7 @@ def main():
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--download-only", action="store_true")
     parser.add_argument("--engine", choices=("fixed", "vina"), default="fixed")
-    parser.add_argument("--fixed", type=Path, default=PROJECT / "build/fixed-dock")
+    parser.add_argument("--fixed", type=Path, default=PROJECT / "build/docking")
     parser.add_argument("--vina", type=Path, default=PROJECT / "build-benchmark/vina")
     parser.add_argument("--seeds", nargs="+", type=int, default=[1])
     parser.add_argument("--case", nargs="+", metavar="PDB")

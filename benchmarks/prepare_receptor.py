@@ -1,4 +1,4 @@
-"""Annotate protein-only histidine states for the Fixed Dock receptor reader."""
+"""Annotate protein-only histidine states for the Docking receptor reader."""
 
 import argparse
 from collections import defaultdict
@@ -23,8 +23,8 @@ HISTIDINES = {'HIS', 'HID', 'HIE', 'HIP', 'HSD', 'HSE', 'HSP'}
 METALS = {'MG', 'MN', 'ZN', 'CA', 'FE', 'CU', 'CO', 'NI', 'NA', 'K'}
 HIS_COORDINATORS = {'MN', 'ZN', 'FE', 'CU', 'CO', 'NI'}
 RING = ('CG', 'ND1', 'CD2', 'CE1', 'NE2')
-TAG = '_fixed_dock_histidine.'
-SCHEMA = '_fixed_dock_prep.'
+TAG = '_docking_histidine.'
+SCHEMA = '_docking_prep.'
 FIELDS = ('group_PDB', 'type_symbol', 'label_atom_id', 'label_comp_id', 'label_asym_id',
           'label_entity_id', 'label_seq_id', 'label_alt_id', 'Cartn_x', 'Cartn_y', 'Cartn_z',
           'occupancy', 'pdbx_PDB_model_num', 'auth_asym_id', '?pdbx_PDB_ins_code')
@@ -230,7 +230,7 @@ def state_inventory(atoms, values, pH):
 def write_overlay(document, source, output, rows, model, pH, policy):
     block = document.sole_block()
     if block.find_mmcif_category(TAG) or block.find_value(SCHEMA + 'schema'):
-        raise ValueError('source already contains a Fixed Dock histidine annotation')
+        raise ValueError('source already contains a Docking histidine annotation')
     block.set_pair(SCHEMA + 'schema', 'histidine-v1')
     block.set_pair(SCHEMA + 'pH', str(pH))
     block.set_pair(SCHEMA + 'policy', policy)

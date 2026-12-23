@@ -17,7 +17,7 @@ Gains and losses are paired against the local control. For full Rosette the incr
 Use the [Independent Pocket protocol](../README.md) on all 463 cases with the same independent query conformer, processed protein and site ligand for each case. Use Python 3.12, the repository requirements, and a Release build with the native refiner enabled. The following command runs one prediction. Use the supplied starting SDF and the heavy-atom site in the receptor frame.
 
 ```sh
-./docking cpu --receptor receptor.pdb --site site.sdf --ligand start.sdf \
+./bin/docking cpu --receptor receptor.pdb --site site.sdf --ligand start.sdf \
   --seed 17 --threads 1 --rosette --search-budget full --out-dir results
 ```
 

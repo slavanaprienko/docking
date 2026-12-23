@@ -152,7 +152,7 @@ def screen(args):
         raise ValueError(f'Receptor file is unavailable {args.receptor}')
     with ExitStack() as stack:
         f = stack.enter_context(args.library.open()) if args.library != Path('-') else sys.stdin
-        scratch = Path(stack.enter_context(TemporaryDirectory(prefix='fixed-dock-smiles-')))
+        scratch = Path(stack.enter_context(TemporaryDirectory(prefix='docking-smiles-')))
         cache = PreparationCache(args.cache, stack, embedding_iterations=args.embedding_iterations)
         score_cache = PhysicalScoreCache(args.cache, stack, args, cache) if args.cache_scores else None
         pool = preparation_pool(args, BATCH_SIZE, stack)
@@ -181,7 +181,7 @@ def main():
     parser.add_argument('--cache-scores', action='store_true', help='also reuse scores for the exact receptor and settings')
     parser.add_argument('--workers', type=positive, default=2, help='ligand preparation workers')
     parser.add_argument('--docking-workers', type=positive, default=2)
-    parser.add_argument('--scorer', type=Path, default=Path.home()/'.local/bin/fixed-dock-screen-physical')
+    parser.add_argument('--scorer', type=Path, default=Path.home()/'.local/bin/docking-screen-physical')
     add_embedding_argument(parser)
     args = parser.parse_args()
     try:

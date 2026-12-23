@@ -81,7 +81,7 @@ class NativeScoreCache:
         return self.body_key(memoryview(raw)[len(header):])
 
     def body_key(self, body):
-        # The generated block name is the output row label. Fixed Dock's
+        # The generated block name is the output row label. Docking's
         # chemistry, placement schedule and objective depend on the body.
         digest = sha256(self.prefix)
         digest.update(body)

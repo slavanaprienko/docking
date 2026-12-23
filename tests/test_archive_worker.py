@@ -10,7 +10,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "benchmarks"
-ARCHIVE = Path(os.environ.get("FIXED_DOCK_ARCHIVE_BINARY", ROOT / "build/fixed-dock-pose-archive"))
+ARCHIVE = Path(os.environ.get("DOCKING_ARCHIVE_BINARY", ROOT / "build/docking-pose-archive"))
 STARTUP = (
     "--receptor", DATA / "structures/3MXF.cif", "--chain", "A",
     "--center", "28", "16", "2", "--size", "16", "16", "16",

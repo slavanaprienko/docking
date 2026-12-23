@@ -39,8 +39,8 @@ also passing physical checks. The published table omits self-8UCC_WFQ.
 
 | Method | Cross, 86 | Redock, 31 |
 |---|---:|---:|
-| Fixed Dock 0.9 unassisted | 34 / 33 | 14 / 14 |
-| Fixed Dock 0.9 assisted | 40 / 38 | 18 / 18 |
+| Docking 0.9 unassisted | 34 / 33 | 14 / 14 |
+| Docking 0.9 assisted | 40 / 38 | 18 / 18 |
 | GPU grid filtering | 39 / 36 | 17 / 16 |
 | GPU early Contest | 44 / 38 | 21 / 18 |
 | GNINA | 47 / 44 | 19 / 17 |
@@ -128,7 +128,7 @@ pairs had identical energies, poses, scores and ranked indices. This
 compares two CPU configurations of the experimental PyTorch backend.
 It provides no estimate of GPU or whole-library throughput.
 
-For library screening, create one `fixed_dock.gpu.search.PocketGrid()`
+For library screening, create one `docking.gpu.search.PocketGrid()`
 per worker and pass it as `cache` to `dock` along with `workers=4`.
 The cache retains only one pocket. Receptor properties, metal roles,
 grid center, spacing, radius, precision and device must match for reuse.

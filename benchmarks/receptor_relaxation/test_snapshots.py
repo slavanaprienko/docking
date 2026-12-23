@@ -153,7 +153,7 @@ class SnapshotTests(unittest.TestCase):
             self.assertEqual(set(sites["auth_asym_id"]), {"B"})
             self.assertEqual(set(sites["auth_seq_id"]), {"17", "18"})
             self.assertEqual(float(sites["Cartn_x"][0]), 50.15)
-            self.assertEqual(block.get_mmcif_category("_fixed_dock_histidine.")["state"], ["HIE"])
+            self.assertEqual(block.get_mmcif_category("_docking_histidine.")["state"], ["HIE"])
         self.assertEqual(report["sampling"]["status"], "accepted")
         self.assertEqual(report["outputs"]["frame_2ps"], "frame-2ps.cif")
         self.assertEqual(report["sampling"]["added_residues"], {"HOH": 1})

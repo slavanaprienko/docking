@@ -188,7 +188,7 @@ void encode(const Atom& a, const Grid& grid, const std::vector<unsigned>& neighb
 }
 } // namespace
 
-FD_RIGID_API int fixed_dock_contest_relief(const double* receptor, const std::uint8_t* flags, std::size_t protein_atoms,
+FD_RIGID_API int docking_contest_relief(const double* receptor, const std::uint8_t* flags, std::size_t protein_atoms,
                                    const double* ligand, std::size_t poses, std::size_t ligand_atoms,
                                    const std::int32_t* bonds, std::size_t bond_count, float* scalar, float* vector) {
     if (!receptor || !flags || !ligand || !bonds || !scalar || !vector || !poses || !ligand_atoms) return 2;

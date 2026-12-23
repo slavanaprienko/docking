@@ -340,7 +340,7 @@ def preparation_pool(args, count, stack, *, multiprocessing_context=None):
 
 
 def native_command(args, center, *, screening=False, grid_cache=None, include_maps=True):
-    command = [args.fixed_dock, '--receptor', str(args.receptor), '--center', *map(str, center),
+    command = [args.docking, '--receptor', str(args.receptor), '--center', *map(str, center),
                '--size', *map(str, args.size), '--threads', str(args.threads)]
     if args.chain:
         command.extend(('--chain', args.chain))
@@ -488,7 +488,7 @@ def write_shortlist_poses(args, command, directory, entries):
         row['heavy_atoms'] = sum(element.upper() not in {'H', 'D'} for element in atom_types)
         path = staging / f'ligand-{ordinal}-poses.cif'
         if path.is_file():
-            scores = gemmi.cif.read_file(str(path)).sole_block().find_values('_fixed_dock_pose.score')
+            scores = gemmi.cif.read_file(str(path)).sole_block().find_values('_docking_pose.score')
             row.update(status='docked', score=float(scores[0]), poses=len(scores))
             publish_pose(args, row, component, path)
         else:
@@ -752,7 +752,7 @@ def add_rescore(screened, refined):
 
 def dock_cascade(args, started, ranked, smiles, source_hash, center, limit):
     embedding_iterations = getattr(args, 'embedding_iterations', None)
-    with TemporaryDirectory(prefix='fixed-dock-shortlist-') as work, ExitStack() as stack:
+    with TemporaryDirectory(prefix='docking-shortlist-') as work, ExitStack() as stack:
         directory = Path(work)
         pool = preparation_pool(args, len(ranked), stack)
         grid_cache = getattr(args, 'grid_cache', None) or directory / 'maps'
@@ -835,7 +835,7 @@ def dock(args):
     embed_only = getattr(args, 'embed_only', False)
     embedding_iterations = getattr(args, 'embedding_iterations', None)
     prepare_ligand = partial(prepare, embed_only=embed_only, embedding_iterations=embedding_iterations)
-    with TemporaryDirectory(prefix='fixed-dock-shortlist-') as work, ExitStack() as stack:
+    with TemporaryDirectory(prefix='docking-shortlist-') as work, ExitStack() as stack:
         directory = Path(work)
         pose_output = PoseOutput(args, command, directory) if args.pose_dir is not None else None
         pool = preparation_pool(args, len(ranked), stack)
@@ -924,7 +924,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--shortlist', type=Path, required=True)
     add_source_argument(parser)
-    parser.add_argument('--fixed-dock', default='fixed-dock')
+    parser.add_argument('--docking', default='docking')
     parser.add_argument('--receptor', type=Path)
     parser.add_argument('--chain', help='Receptor label_asym_id')
     site = parser.add_mutually_exclusive_group(required=True)
@@ -932,7 +932,7 @@ def main():
     site.add_argument('--site-residues', nargs='+', metavar='LABEL_SEQ_ID')
     site.add_argument('--cocrystal-instance', metavar='LIGAND_LABEL_ASYM_ID')
     site.add_argument('--predicted-pockets', type=Path, help='P2Rank predictions CSV')
-    site.add_argument('--site-manifest', type=Path, help='Prepared site.json from fixed-dock-site')
+    site.add_argument('--site-manifest', type=Path, help='Prepared site.json from docking-site')
     parser.add_argument('--pocket-rank', type=positive, default=1)
     parser.add_argument('--size', nargs=3, type=float, default=(20, 20, 20))
     parser.add_argument('--threads', type=positive, default=4)

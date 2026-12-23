@@ -5,7 +5,7 @@ Follow [installation](../docs/installation.md) and run from the source root with
 ## Trim CPU
 
 ```sh
-./docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
+./bin/docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
   --cocrystal-instance C --ligand examples/ligands.smi \
   --threads 4 --out-dir build/example-trim
 ```
@@ -17,12 +17,12 @@ The six SMILES in `ligands.smi` include benzamidine, the observed ligand in the 
 On a system with CUDA-enabled PyTorch:
 
 ```sh
-./docking gpu --receptor benchmarks/structures/3PTB.cif --chain A \
+./bin/docking gpu --receptor benchmarks/structures/3PTB.cif --chain A \
   --cocrystal-instance C --ligand examples/ligands.smi \
   --out-dir build/example-mooring
 ```
 
-Mooring uses the deposited ligand's shape to help rank query poses. The benzamidine query demonstrates output handling, with the deposited query geometry already supplied as the site prior. Check `scores.tsv` and `run.json`, then inspect the ranked SDF files. For new ligands, provide an earlier bound ligand as the site. See the [GPU input guide](../fixed_dock/gpu/README.md).
+Mooring uses the deposited ligand's shape to help rank query poses. The benzamidine query demonstrates output handling, with the deposited query geometry already supplied as the site prior. Check `scores.tsv` and `run.json`, then inspect the ranked SDF files. For new ligands, provide an earlier bound ligand as the site. See the [GPU input guide](../docking/gpu/README.md).
 
 ## Earlier co-crystals and receptor states
 

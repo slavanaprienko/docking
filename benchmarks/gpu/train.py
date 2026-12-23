@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 from torch.nn import functional as F
-from fixed_dock.gpu.contest import Contest
+from docking.gpu.contest import Contest
 
 
 device = "cuda"
@@ -99,7 +99,7 @@ def fit(
     random.seed(seed)
     torch.manual_seed(seed)
     if architecture == "spatial":
-        from fixed_dock.gpu.spatial import SpatialContest
+        from docking.gpu.spatial import SpatialContest
 
         model = SpatialContest(width=width).to(device)
     elif architecture == "contest":

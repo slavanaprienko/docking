@@ -19,10 +19,10 @@
 namespace {
 
 constexpr std::string_view usage =
-    "usage: fixed-dock-pose-archive --receptor FILE --ligand FILE --center X Y Z --size X Y Z "
+    "usage: docking-pose-archive --receptor FILE --ligand FILE --center X Y Z --size X Y Z "
     "[--chain ID] [--search-budget full|half|quarter] [--seed N] [--threads N] [--pose-ranker FDPOSE1 | --training] "
     "[--historical-guide FDHMAP1 --historical-output FDHIST1 [--historical-arms both|free|release]]\n"
-    "       fixed-dock-pose-archive --worker --receptor FILE --center X Y Z --size X Y Z "
+    "       docking-pose-archive --worker --receptor FILE --center X Y Z --size X Y Z "
     "[--chain ID] [--search-budget full|half|quarter] [--threads N] --pose-ranker FDPOSE1";
 constexpr unsigned mode_limit = 24;
 constexpr std::uint32_t ranked_flag = 1, training_flag = 2;

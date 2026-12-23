@@ -2,7 +2,7 @@
 
 import argparse
 import numpy as np
-from fixed_dock.gpu.screen import rank_library
+from docking.gpu.screen import rank_library
 
 
 def main():

@@ -13,12 +13,12 @@ import gemmi
 import numpy as np
 from rdkit import Chem
 
-from fixed_dock.ensemble import combine, select
-from fixed_dock.interactions import load_rows, poses
-from fixed_dock.templates import digest
+from docking.ensemble import combine, select
+from docking.interactions import load_rows, poses
+from docking.templates import digest
 
 ROOT = Path(__file__).resolve().parents[1]
-ENGINE = Path(os.environ.get("FIXED_DOCK_TEST_BINARY", ROOT / "build/fixed-dock"))
+ENGINE = Path(os.environ.get("DOCKING_TEST_BINARY", ROOT / "build/docking"))
 
 
 class EnsembleTest(TestCase):
@@ -38,7 +38,7 @@ class EnsembleTest(TestCase):
         with self.assertRaisesRegex(ValueError, "finite"):
             select([[], group([float("inf")])], 1, "consensus")
 
-    @skipUnless(ENGINE.is_file(), "Build fixed-dock to run the source-frame check")
+    @skipUnless(ENGINE.is_file(), "Build docking to run the source-frame check")
     def test_source_receptors_and_coordinates(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -46,14 +46,14 @@ class EnsembleTest(TestCase):
             targets = [("benchmarks/structures/3HS4.cif", "D"),
                        ("benchmarks/astex/structures/1OQ5.cif", "C")]
             for path, (receptor, chain) in zip(paths, targets, strict=True):
-                cmd = [sys.executable, "-m", "fixed_dock", "--native", str(ENGINE), "--receptor",
+                cmd = [sys.executable, "-m", "docking.native", "--native", str(ENGINE), "--receptor",
                        receptor, "--chain", "A", "--cocrystal-instance", chain, "--keep-prepared",
                        "--ligand", "benchmarks/components/AZM.cif", "--out-dir", str(path),
                        "--modes", "3", "--starts", "12", "--threads", "1"]
                 result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
             out = root / "selected"
-            cmd = [sys.executable, "-m", "fixed_dock.ensemble", "--run", str(paths[0]),
+            cmd = [sys.executable, "-m", "docking.ensemble", "--run", str(paths[0]),
                    "--run", str(paths[1]), "--out-dir", str(out), "--modes", "6"]
             result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
@@ -69,8 +69,8 @@ class EnsembleTest(TestCase):
                 self.assertEqual(digest(out / row["receptor"]), digest(source / "prepared/receptor.cif"))
                 record, = load_rows(source, [])
                 self.assertEqual(row["pose_sha256"], digest(source / record["pose_file"]))
-                self.assertEqual(mol.GetProp("fixed_dock_receptor"), row["receptor"])
-                self.assertEqual(mol.GetProp("fixed_dock_rank"), str(rank))
+                self.assertEqual(mol.GetProp("docking_receptor"), row["receptor"])
+                self.assertEqual(mol.GetProp("docking_rank"), str(rank))
                 library = gemmi.cif.read_file(str(source / "prepared/library.cif"))
                 original = dict(poses(source, record, library, 3))[int(row["source_model"])]
                 np.testing.assert_allclose(mol.GetConformer().GetPositions(),

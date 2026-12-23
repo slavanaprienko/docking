@@ -16,19 +16,19 @@ import numpy as np
 from rdkit import Chem
 from rdkit.Chem import AllChem
 
-from fixed_dock import ligand_states as cli
-from fixed_dock._ring_states import enumerate_ring
+from docking import ligand_states as cli
+from docking._ring_states import enumerate_ring
 from benchmarks.run import read_ccd_block
 
 ROOT = Path(__file__).resolve().parents[1]
-LEGACY_ROOT = os.environ.get("FIXED_DOCK_LEGACY_ROOT")
+LEGACY_ROOT = os.environ.get("DOCKING_LEGACY_ROOT")
 SMILES = "Cc1[nH]c(C[C@H](F)Cl)nc1"
 
 
 def _run(work, module, output, args):
     env = dict(os.environ, TMPDIR=str(work), OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1",
                VECLIB_MAXIMUM_THREADS="1")
-    return subprocess.run([sys.executable, "-B", "-m", "fixed_dock.ligand_states", *args,
+    return subprocess.run([sys.executable, "-B", "-m", "docking.ligand_states", *args,
                            "--out-dir", str(output)], cwd=module, env=env, check=True,
                           capture_output=True, text=True)
 
@@ -93,7 +93,7 @@ class RingTests(unittest.TestCase):
                 self.assertEqual(path.read_bytes(), (repeated / path.name).read_bytes())
 
     def test_only_new_unspecified_terminal_carbonyl_marker_is_ignored(self):
-        from fixed_dock._ring_states import _enumerator_stereo, _stereo
+        from docking._ring_states import _enumerator_stereo, _stereo
 
         for smiles, equal in (("CC(=O)C", True), ("O=CN", True), ("CC=CC", False),
                               ("CN=CC", False), ("F/C=C/F", False)):
@@ -136,7 +136,7 @@ class RingTests(unittest.TestCase):
         # A checkout of the prior release is optional. On a clean checkout
         # compare two executions and check the provider and molecular identity.
         baseline = Path(LEGACY_ROOT).resolve() if LEGACY_ROOT else ROOT
-        self.assertTrue((baseline / "fixed_dock/ligand_states.py").is_file())
+        self.assertTrue((baseline / "docking/ligand_states.py").is_file())
         methods = [["obabel"]] if shutil.which("obabel") else []
         if importlib.util.find_spec("dimorphite_dl") is not None:
             methods.append(["dimorphite"])

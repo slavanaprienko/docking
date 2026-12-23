@@ -24,7 +24,7 @@ from scipy.spatial.distance import cdist
 from calibrate_pocket import ligand_model, ligand_model_from_block
 from pocket_campaign import DEFAULT_REQUIREMENTS, assay_checks, assay_metrics, digest, validate_recipe
 
-FORMAT = "fixed-dock-ligand-only-six-kernel-v1"
+FORMAT = "docking-ligand-only-six-kernel-v1"
 BATCH = 512
 FINGERPRINTS = (
     fg.GetMorganGenerator(radius=2, fpSize=2048),

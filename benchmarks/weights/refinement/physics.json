@@ -1,5 +1,5 @@
 {
-  "format": "fixed-dock-physics-v1",
+  "format": "docking-physics-v1",
   "width": 890,
   "feature_sha256": "b1c46b882ac127e79fefc3205076646b352fd46197a911e3cb20cad1f71715be",
   "retained_complexes": 275,

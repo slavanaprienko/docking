@@ -37,7 +37,7 @@ class PocketScreenTest(unittest.TestCase):
         test = [Path(self.controls[key]["path"]).read_text() for key in ("5", "6")]
         test[0] = test[0].replace("\nloop_", "\n_chem_comp.name\n;comment\ndata_in_text\n;\nloop_", 1)
         self.library.write_text("# prepared ligands\n" + "\n".join(test))
-        self.native = self.root / "fixed-dock"
+        self.native = self.root / "docking"
         self.native.write_text("native")
         self.prepare()
 

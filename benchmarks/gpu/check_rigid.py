@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 from scipy.ndimage import map_coordinates
 import torch
-from fixed_dock.gpu.grid_energy import build
+from docking.gpu.grid_energy import build
 
 
 def check(bank, results, *, flexible=False):

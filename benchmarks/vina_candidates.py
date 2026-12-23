@@ -1,4 +1,4 @@
-"""Prepare AutoDock Vina poses for the Fixed Dock accuracy workflow."""
+"""Prepare AutoDock Vina poses for the Docking accuracy workflow."""
 
 import math
 import subprocess
@@ -82,15 +82,15 @@ def merge_vina(fixed, vina, ligand):
 
     document = gemmi.cif.read_file(str(fixed))
     block = document.sole_block()
-    poses = block.get_mmcif_category("_fixed_dock_pose.", raw=True)
+    poses = block.get_mmcif_category("_docking_pose.", raw=True)
     atoms = block.get_mmcif_category("_atom_site.", raw=True)
     template = [i for i, model in enumerate(atoms["pdbx_PDB_model_num"]) if model == "1"]
     names = [gemmi.cif.as_string(atoms["label_atom_id"][i]) for i in template]
     if not names or len(names) != len(set(names)) or set(names) != {
             atom.GetProp("ccd_name") for atom in full.GetAtoms()}:
-        raise ValueError("Fixed Dock and Vina atom identities differ")
+        raise ValueError("Docking and Vina atom identities differ")
     poses["native_rank"] = poses["model_id"].copy()
-    poses["engine"] = ["fixed-dock"] * len(poses["model_id"])
+    poses["engine"] = ["docking"] * len(poses["model_id"])
     for rank, (pose, score) in enumerate(zip(models, energies, strict=True), 1):
         model_id = str(len(poses["model_id"]) + 1)
         for field, value in (("model_id", model_id), ("score", score),
@@ -104,6 +104,6 @@ def merge_vina(fixed, vina, ligand):
                 row[f"Cartn_{axis}"] = f"{value:.4f}"
             for field, value in row.items():
                 atoms[field].append(value)
-    block.set_mmcif_category("_fixed_dock_pose.", poses, raw=True)
+    block.set_mmcif_category("_docking_pose.", poses, raw=True)
     block.set_mmcif_category("_atom_site.", atoms, raw=True)
     return document

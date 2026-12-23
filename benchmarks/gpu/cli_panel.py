@@ -14,8 +14,8 @@ from rdkit import Chem
 import torch
 
 from benchmarks.run import read_ccd
-from fixed_dock.__main__ import main
-from fixed_dock.inputs import heavy_graph
+from docking.native import main
+from docking.inputs import heavy_graph
 
 
 def run(folder, case, device, diverse):
@@ -32,7 +32,7 @@ def run(folder, case, device, diverse):
         out = Path(tmp) / "out"
         previous = sys.argv
         sys.argv = [
-            "fixed_dock",
+            "docking",
             "--device",
             device,
             "--receptor",

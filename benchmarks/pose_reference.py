@@ -77,7 +77,7 @@ def main():
     parser.add_argument("--auth-seq-id", help="Residue number when the label contains multiple instances")
     parser.add_argument("--ins-code", default="", help="Residue insertion code for --auth-seq-id")
     parser.add_argument("--query", type=Path, help="Original docking ligand input when different from --component")
-    parser.add_argument("--poses", type=Path, required=True, help="Ranked Fixed Dock mmCIF poses in the deposited frame")
+    parser.add_argument("--poses", type=Path, required=True, help="Ranked Docking mmCIF poses in the deposited frame")
     args = parser.parse_args()
     if args.ins_code and args.auth_seq_id is None:
         parser.error("--ins-code requires --auth-seq-id")

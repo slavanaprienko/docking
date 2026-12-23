@@ -49,5 +49,5 @@ Added and lost counts are relative to equal contact weighting.
 `python -m benchmarks.gpu.strain_order LIBRARY BANK RIGID FLEX STRAIN OUT`
 uses the private ranking archive, prepared bank, two results directories,
 and per-assay arrays with ids and delta from
-`fixed_dock.gpu.strain.strain_delta`. The prediction manifest SHA-256 was
+`docking.gpu.strain.strain_delta`. The prediction manifest SHA-256 was
 `94a1ae2511ccfb94e69d056ff034e3f91ef5c0e87efd1433525a15d14f254423`.

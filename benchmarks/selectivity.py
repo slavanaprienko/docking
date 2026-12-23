@@ -10,7 +10,7 @@ import sys
 import numpy as np
 
 METHODS = ("raw", "percentile_margin", "mean_margin", "median_margin")
-TIE_NAMESPACE = "fixed-dock-selectivity-v06"
+TIE_NAMESPACE = "docking-selectivity-v06"
 
 
 def _validate_names(names, label):

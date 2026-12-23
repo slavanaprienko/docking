@@ -4,14 +4,14 @@
 
 | Interface | Inputs and output |
 | --- | --- |
-| `./docking cpu` | Trim CPU docking supports PDB and mmCIF receptors, SMILES, SDF, MOL, MOL2 and CCD ligands. Writes original, selected and adjusted poses in mmCIF and SDF. |
-| `./docking gpu` | [Mooring](../fixed_dock/gpu/README.md) uses a positioned site ligand and flexible CUDA search. Writes ranked multi-record SDF files, `scores.tsv` and `run.json`. Requires native refiner and CUDA PyTorch. |
-| `python -m fixed_dock.refine` | Legacy interface to CPU Trim. |
-| `python -m fixed_dock` | Native search and research-mode interface. Writes indexed pose mmCIFs, scores, run metadata and native diagnostics. |
-| `fixed-dock --ligand query.cif --out poses.cif` | Runs a single CCD ligand against a receptor mmCIF. For this native command, include `--receptor`, `--center`, and `--size`. |
-| `fixed-dock --ligand-batch library.cif --scores-out scores.tsv` | Streams a multi-block CCD library through shared maps. A dash reads stdin or writes stdout. |
-| `fixed-dock --ligand-list paths.txt --scores-out -` | Reads a prepared CCD path per line. Use input `-` for a persistent process and a blank line to flush a request. Add `--out-dir` to save poses with the score stream. |
-| `fixed-dock --grid-cache maps --prepare-maps` | Prepares atom-type maps for the supplied receptor box and exits. Ordinary docking can populate and reuse maps as needed. |
+| `./bin/docking cpu` | Trim CPU docking supports PDB and mmCIF receptors, SMILES, SDF, MOL, MOL2 and CCD ligands. Writes original, selected and adjusted poses in mmCIF and SDF. |
+| `./bin/docking gpu` | [Mooring](../docking/gpu/README.md) uses a positioned site ligand and flexible CUDA search. Writes ranked multi-record SDF files, `scores.tsv` and `run.json`. Requires native refiner and CUDA PyTorch. |
+| `python -m docking.refine` | Legacy interface to CPU Trim. |
+| `python -m docking.native` | Native search and research-mode interface. Writes indexed pose mmCIFs, scores, run metadata and native diagnostics. |
+| `docking --ligand query.cif --out poses.cif` | Runs a single CCD ligand against a receptor mmCIF. For this native command, include `--receptor`, `--center`, and `--size`. |
+| `docking --ligand-batch library.cif --scores-out scores.tsv` | Streams a multi-block CCD library through shared maps. A dash reads stdin or writes stdout. |
+| `docking --ligand-list paths.txt --scores-out -` | Reads a prepared CCD path per line. Use input `-` for a persistent process and a blank line to flush a request. Add `--out-dir` to save poses with the score stream. |
+| `docking --grid-cache maps --prepare-maps` | Prepares atom-type maps for the supplied receptor box and exits. Ordinary docking can populate and reuse maps as needed. |
 
 The Python frontend generates conformers from SMILES and 2D MOL/SDF. For usable 3D MOL, SDF, or MOL2 it preserves supplied heavy-atom coordinates, adds explicit hydrogens as needed, and checks stereochemistry. `--regenerate-3d` embeds a fresh conformer for structural inputs. CCD files retain their atom names and ideal coordinates by default. Use SDF or CCD with explicit bond orders for ligand coordinates originating in a PDB file.
 
@@ -24,7 +24,7 @@ When a prior bound ligand marks the site, add `--rosette` to compare the chemica
 `--search-budget full` keeps the standard search. `half` and `quarter` reduce starts, restarts and conformers. Rebuild the archive exporter before using these modes. For a multi-ligand library, `--pipeline --threads 2` lets one worker search while the other ranks the previous ligand. Higher thread counts split between the stages. The option has no effect with one thread or one prepared ligand.
 
 ```sh
-./docking cpu --receptor protein.pdb --site bound.sdf --ligand library.sdf \
+./bin/docking cpu --receptor protein.pdb --site bound.sdf --ligand library.sdf \
   --rosette --search-budget half --pipeline --threads 2 --out-dir build/trim-half
 ```
 
@@ -36,7 +36,7 @@ The frontend reserves a new output directory. `scores.tsv` preserves original li
 
 ### Refine a shortlist
 
-Run [the worked example](workflows.md#trim-cpu-docking) after enabling the refiner in CMake. Use the same receptor, pocket and molecule options as in the example. Run `./docking cpu --help` for the complete list. The refiner always retains its prepared inputs and pose files.
+Run [the worked example](workflows.md#trim-cpu-docking) after enabling the refiner in CMake. Use the same receptor, pocket and molecule options as in the example. Run `./bin/docking cpu --help` for the complete list. The refiner always retains its prepared inputs and pose files.
 
 | Option | Meaning |
 | --- | --- |
@@ -55,7 +55,7 @@ For successful rows in `scores.tsv`, open `baseline_pose_file` for the original 
 
 ### Mooring GPU
 
-Run `./docking gpu --help` for the available options. See [the GPU guide](../fixed_dock/gpu/README.md) for a worked example.
+Run `./bin/docking gpu --help` for the available options. See [the GPU guide](../docking/gpu/README.md) for a worked example.
 
 | Option | Meaning |
 | --- | --- |
@@ -75,15 +75,15 @@ Both CPU and GPU runs accept `--ligand` and `--smiles` repeatedly. Mooring's hig
 
 Use `--pose-ranker benchmarks/weights/pose-pool.fdpose` in the Python frontend or the native CLI to select placements from the entire refined pool. This option enables the thorough preset unless you select `--iterative`. Do not supply individual search budgets with a preset. The reported score is the native energy of the returned placement. The pose order can differ from energy order.
 
-Use `--ligand-protonation auto` to honor the `_fixed_dock_ligand.protonation supplied` tag on individual CCD records and infer roles on the rest. Use `supplied` to rely on each formal charge and its explicit bonded hydrogens or `infer` to force the default rules. See [state preparation and diagnostics](preparation.md).
+Use `--ligand-protonation auto` to honor the `_docking_ligand.protonation supplied` tag on individual CCD records and infer roles on the rest. Use `supplied` to rely on each formal charge and its explicit bonded hydrogens or `infer` to force the default rules. See [state preparation and diagnostics](preparation.md).
 
 | Command | Inputs and outputs |
 | --- | --- |
-| `python -m fixed_dock.history prepare` | Align earlier co-crystals or import positioned binders. Add `--calibrate` to generate redocks for `refine --pocket`. Write `pocket.json`, receptor, ligand files and residue contacts. |
-| `python -m fixed_dock.history dock` | Screen against a prepared pocket. Add `--guided` for shared-core starts and `--contact-prior` for the mapped contact profile. Inspect `ranking.jsonl`, `scores.tsv` and pose files. |
-| `python -m fixed_dock.ensemble` | Align runs from several prepared pockets and trace each retained pose to its receptor. |
-| `python -m fixed_dock.ligand_states` | Enumerate supplied or pH-dependent states with parent identities and a record of failures. |
-| `python -m fixed_dock.interactions` | Inspect contacts with `--run DIR` or [`--ensemble DIR`](preparation.md#trace-an-interaction-to-the-receptor-that-generated-the-pose). Add `--plip` or `--prolif` for interaction types. |
+| `python -m docking.history prepare` | Align earlier co-crystals or import positioned binders. Add `--calibrate` to generate redocks for `refine --pocket`. Write `pocket.json`, receptor, ligand files and residue contacts. |
+| `python -m docking.history dock` | Screen against a prepared pocket. Add `--guided` for shared-core starts and `--contact-prior` for the mapped contact profile. Inspect `ranking.jsonl`, `scores.tsv` and pose files. |
+| `python -m docking.ensemble` | Align runs from several prepared pockets and trace each retained pose to its receptor. |
+| `python -m docking.ligand_states` | Enumerate supplied or pH-dependent states with parent identities and a record of failures. |
+| `python -m docking.interactions` | Inspect contacts with `--run DIR` or [`--ensemble DIR`](preparation.md#trace-an-interaction-to-the-receptor-that-generated-the-pose). Add `--plip` or `--prolif` for interaction types. |
 | `python benchmarks/receptor_relaxation/prepare.py` | Prepare a standard receptor with PDBFixer and restrained OpenMM minimization. Read `quality.json` before using a variant. |
 | `python examples/pocket_demo.py` | Exercise a two-structure workflow with the included examples. |
 | `python benchmarks/pose_ranking/fetch.py` | Retrieve or verify the registered development inputs. See [training and archives](../benchmarks/pose_ranking/README.md). |
@@ -95,8 +95,8 @@ Use `--ligand-protonation auto` to honor the `_fixed_dock_ligand.protonation sup
 | `predict_site.py` | Build a protein-only receptor and run P2Rank. Output `site.json` and pocket predictions. |
 | `prepare_receptor.py` | Annotate histidine states from an mmCIF structure and a specified pH. Output another mmCIF. |
 | `prepare_placement_guide.py` | Prepare an optional related-ligand guide from a co-crystal. |
-| `fixed-dock --help` | List native search budgets, seeds, restart policies, grid settings, fitted weights, and output formats. |
-| `fixed-dock-pose-terms` and `fit_pose_weights.py` | Export native interaction features and fit experimental coefficient profiles. |
+| `docking --help` | List native search budgets, seeds, restart policies, grid settings, fitted weights, and output formats. |
+| `docking-pose-terms` and `fit_pose_weights.py` | Export native interaction features and fit experimental coefficient profiles. |
 | `calibrate_pocket.py` | Fit a one-receptor score against experimental poses and native decoys. |
 | `pocket_evidence.py` and `pocket_campaign.py catalog/review` | Collect public data and inventory pocket structures, contacts, ions, and water. |
 | `pocket_campaign.py prepare/screen` | Fit and qualify a frozen one- or multi-receptor recipe, then apply it to a prepared library. |
@@ -128,7 +128,7 @@ The original [local development notes](../benchmarks/local-workflows.md) describ
 | `pose_reference.py` | Compare predicted poses to complete deposited ligand copies in the receptor frame. |
 | `reference_stereo.py` | Check the input ligand and optional poses for tetrahedral geometry that disagrees with a deposited ligand. |
 | `pose_checks.py` | Apply the recorded PoseBusters checks to a benchmark report. |
-| `pose_selector.py --receptor protein.cif --ligand query.cif --poses poses.cif` | [Rank up to nine poses](../benchmarks/results/transfer/README.md#reproduce-the-coefficient-fit) from the CASF thorough profile using a frozen model. Build `fixed-dock-pose-terms` first. |
+| `pose_selector.py --receptor protein.cif --ligand query.cif --poses poses.cif` | [Rank up to nine poses](../benchmarks/results/transfer/README.md#reproduce-the-coefficient-fit) from the CASF thorough profile using a frozen model. Build `docking-pose-terms` first. |
 | `pose_diagnostics.py` | Diagnose ranking, geometry, and native energy contributions in a pose set. |
 | `run.py`, `astex.py`, and `posebusters_panel.py` | Run bundled known-pocket docking panels and compute pose recovery. |
 | `second_baseline.py` | Use separately installed smina or rDock under the comparison harness. |

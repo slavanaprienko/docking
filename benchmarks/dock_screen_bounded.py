@@ -101,9 +101,9 @@ class DockScores:
 
 
 def recipe(args, center):
-    executable = which(args.fixed_dock)
+    executable = which(args.docking)
     if not executable:
-        raise ValueError(f"cannot find native engine {args.fixed_dock}")
+        raise ValueError(f"cannot find native engine {args.docking}")
     def digest(path):
         with Path(path).open("rb") as stream:
             return file_digest(stream, "sha256").hexdigest()
@@ -160,7 +160,7 @@ def run(args):
             sha256(("calibration-v1|" + ties[i]).encode()).digest(), ties[i]))
     command = dock_shortlist.native_command(args, center)
     unit = 100_000_000
-    with TemporaryDirectory(prefix="fixed-dock-bounded-") as work, ExitStack() as stack:
+    with TemporaryDirectory(prefix="docking-bounded-") as work, ExitStack() as stack:
         iterations = getattr(args, "embedding_iterations", None)
         cache = (dock_shortlist.PreparationCache(args.prep_cache, stack, embedding_iterations=iterations)
                  if args.prep_cache else None)
@@ -234,7 +234,7 @@ def main():
     site.add_argument("--predicted-pockets", type=Path)
     parser.add_argument("--pocket-rank", type=dock_shortlist.positive, default=1)
     parser.add_argument("--size", nargs=3, type=float, default=(20, 20, 20))
-    parser.add_argument("--fixed-dock", default="fixed-dock")
+    parser.add_argument("--docking", default="docking")
     parser.add_argument("--threads", type=dock_shortlist.positive, default=4)
     parser.add_argument("--workers", type=dock_shortlist.positive, default=4)
     dock_shortlist.add_embedding_argument(parser)

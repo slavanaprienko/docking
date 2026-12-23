@@ -1,11 +1,11 @@
 install(FILES docs/native-package.md
-        DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/doc/fixed-dock"
+        DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/doc/docking"
         RENAME README.md)
 install(FILES benchmarks/structures/3PTB.cif benchmarks/components/BEN.cif
-        DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/fixed-dock/examples")
+        DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/docking/examples")
 install(FILES benchmarks/weights/pb-pairwise.fdweights benchmarks/weights/casf-two-range.fdweights
               benchmarks/weights/pose-pool.fdpose
-        DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/fixed-dock/weights")
+        DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/docking/weights")
 
 set(CPACK_GENERATOR TGZ)
 set(CPACK_PACKAGE_NAME docking)

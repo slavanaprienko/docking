@@ -176,7 +176,7 @@ def load_ligand(spec, base):
 def read_poses(path, names):
     block = gemmi.cif.read_file(str(path)).sole_block()
     data = {}
-    for model, score in rows(block, "_fixed_dock_pose.", ("model_id", "score")):
+    for model, score in rows(block, "_docking_pose.", ("model_id", "score")):
         data[int(model)] = (float(score), {})
     for model, name, *xyz in rows(block, "_atom_site.", ("pdbx_PDB_model_num", "label_atom_id", *XYZ)):
         data[int(model)][1][name] = tuple(map(float, xyz))
@@ -283,7 +283,7 @@ def measure_compound(args, pocket, base, ligand, path, weights):
 
 def native_first_score(path):
     block = gemmi.cif.read_file(str(path)).sole_block()
-    return float(next(rows(block, "_fixed_dock_pose.", ("score",)))[0])
+    return float(next(rows(block, "_docking_pose.", ("score",)))[0])
 
 
 def write_training_guide(path, names, pose, mode):

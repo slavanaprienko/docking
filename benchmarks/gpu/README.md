@@ -119,9 +119,9 @@ features. Use the benchmark Python dependencies and a compatible PyTorch
 installation. On Linux, from the repository root, run
 
 ```sh
-cmake -S . -B build-gpu -DCMAKE_BUILD_TYPE=Release -DFIXED_DOCK_BUILD_POSE_REFINER=ON
-cmake --build build-gpu --target fixed-dock-rigid --parallel 6
-export FIXED_DOCK_RIGID_LIBRARY="$PWD/build-gpu/libfixed-dock-rigid.so"
+cmake -S . -B build-gpu -DCMAKE_BUILD_TYPE=Release -DDOCKING_BUILD_POSE_REFINER=ON
+cmake --build build-gpu --target docking-rigid --parallel 6
+export DOCKING_RIGID_LIBRARY="$PWD/build-gpu/libdocking-rigid.so"
 python -m benchmarks.gpu.live benchmarks/weights/contest --device cuda
 ```
 
@@ -131,7 +131,7 @@ allocates them in pairs across the input and additional ETKDGv3 shapes.
 MMFF optimization runs when the parameters are available. Embedding and
 atom feature extraction run on CPU. Search and the neural ensemble use
 the requested device. The optional `return_all=True` argument to
-`fixed_dock.gpu.search.search` keeps the best step of each search start
+`docking.gpu.search.search` keeps the best step of each search start
 before diversity filtering for diagnosing failures.
 
 The live test uses each deposited ligand to specify its pocket center

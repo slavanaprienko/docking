@@ -8,13 +8,13 @@ import torch
 import numpy as np
 from argparse import ArgumentParser
 from benchmarks.run import read_ccd
-from fixed_dock.inputs import heavy_graph
-from fixed_dock.refine import physics
-from fixed_dock.refine.rigid import _native
-from fixed_dock.gpu.search import search
-from fixed_dock.gpu.conformers import conformers
-from fixed_dock.gpu.ranking import Ranker, features, diverse
-from fixed_dock.gpu.relax import relax
+from docking.inputs import heavy_graph
+from docking.refine import physics
+from docking.refine.rigid import _native
+from docking.gpu.search import search
+from docking.gpu.conformers import conformers
+from docking.gpu.ranking import Ranker, features, diverse
+from docking.gpu.relax import relax
 
 
 def run(k, c, d, o, weights, ranker, device):

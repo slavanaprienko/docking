@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import numpy as np
 from .check_panel import HERE, read, difference
-from fixed_dock.gpu.receptors import anchors, align, rerank
+from docking.gpu.receptors import anchors, align, rerank
 
 
 def predict(cases, meta, inputs, archive):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rerank refined Fixed Dock poses with aligned, scaffold-excluded co-crystals."""
+"""Rerank refined Docking poses with aligned, scaffold-excluded co-crystals."""
 
 import argparse
 import ctypes
@@ -170,9 +170,9 @@ class Pool:
 
 def pose_pool(path, code, graph):
     block = gemmi.cif.read_file(str(path)).sole_block()
-    scores = list(rows(block, '_fixed_dock_pose.', ('model_id', 'score', 'packing_score')))
+    scores = list(rows(block, '_docking_pose.', ('model_id', 'score', 'packing_score')))
     if not scores:
-        raise ValueError('expected pose scores and signed packing from Fixed Dock candidate export')
+        raise ValueError('expected pose scores and signed packing from Docking candidate export')
     ids = np.array([int(row[0]) for row in scores])
     energy = np.array([row[1:] for row in scores], dtype=np.float32).astype(float)
     if not np.array_equal(ids, np.arange(1, len(ids) + 1)) or not np.isfinite(energy).all():
@@ -321,7 +321,7 @@ def main():
     for command in (single, stream):
         command.add_argument('--prepared', required=True, type=Path)
         command.add_argument('--limit', type=positive, default=9)
-        command.add_argument('--matcher', default=os.environ.get('FIXED_DOCK_TEMPLATE_MATCHER'),
+        command.add_argument('--matcher', default=os.environ.get('DOCKING_TEMPLATE_MATCHER'),
                              help='optional native matcher shared library')
     args = parser.parse_args()
     try:
@@ -349,7 +349,7 @@ def main():
                 response = dict(id=request_id, error=str(error))
             print(json.dumps(response, separators=(',', ':'), allow_nan=False), flush=True)
     except (KeyError, ValueError, RuntimeError, OSError, TypeError) as error:
-        parser.exit(1, f'fixed-dock-rank-template: {error}\n')
+        parser.exit(1, f'docking-rank-template: {error}\n')
 
 
 if __name__ == '__main__':

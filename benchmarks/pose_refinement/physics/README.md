@@ -20,7 +20,7 @@ cp -R benchmarks/weights/refinement/choice benchmarks/weights/refinement/rigid b
 python -m benchmarks.pose_refinement.physics.refit --ridge 0.8 --out build/stronger-penalty/physics.json
 ```
 
-Pass `--model-dir build/stronger-penalty` to `python -m fixed_dock.refine`. Changing the penalty creates an experimental model. Evaluate it on separate controls before using it.
+Pass `--model-dir build/stronger-penalty` to `python -m docking.refine`. Changing the penalty creates an experimental model. Evaluate it on separate controls before using it.
 
 ## What entered the fit
 
@@ -32,7 +32,7 @@ The search generated 311,968 poses for the retained complexes. Sampling kept 11,
 
 ## Loss and sufficient statistics
 
-Scale the [feature vector](../../../fixed_dock/refine/physics/README.md) by the square root of 25 divided by the heavy-atom count for ligand examples. Fit the weighted mean squared residual of the score difference from the target margin. Average over eligible pairs within each complex. Weight a complex by the inverse square root of the number of retained complexes for its protein and normalize each loss separately.
+Scale the [feature vector](../../../docking/refine/physics/README.md) by the square root of 25 divided by the heavy-atom count for ligand examples. Fit the weighted mean squared residual of the score difference from the target margin. Average over eligible pairs within each complex. Weight a complex by the inverse square root of the number of retained complexes for its protein and normalize each loss separately.
 
 | Training contrast | Target margin | Relative weight | Complexes |
 | --- | ---: | ---: | ---: |

@@ -27,5 +27,5 @@
       "source_sha256": "6b832154a4468869256b8e6fcaea7544acd85210be7c1d712dfc333883ba2bde"
     }
   ],
-  "format": "fixed-dock-choice-v1"
+  "format": "docking-choice-v1"
 }

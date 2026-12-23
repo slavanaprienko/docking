@@ -2,11 +2,11 @@
 
 For the current CPU and GPU comparison, see [PoseX-CD Human 463 — Independent Pocket](independent/README.md). The studies below use earlier workflows and scoring rules.
 
-For Fixed Dock 0.9, start with the [paired human PoseX study](results/precision09/README.md), the [aligned external comparison](results/precision09/aligned/README.md) and the [geometry model fit](pose_refinement/physics/README.md). To apply the model to your own pocket, follow the [calibration example](../docs/preparation.md#calibrate-a-pocket-for-precision-ranking).
+For Docking 0.9, start with the [paired human PoseX study](results/precision09/README.md), the [aligned external comparison](results/precision09/aligned/README.md) and the [geometry model fit](pose_refinement/physics/README.md). To apply the model to your own pocket, follow the [calibration example](../docs/preparation.md#calibrate-a-pocket-for-precision-ranking).
 
 Start with the [project quick start](../README.md#install-and-run) and the [research snapshot](results/README.md). The snapshot includes selected protocols and measured outputs. Paths beginning with `build-` identify historical run archives. These directories are absent from the public package. The small native harness and its deposited inputs are available in a clean checkout.
 
-The development panel contains five public RCSB PDB complexes. The separate holdout contains four structures selected from the Astex Diverse Set before running Fixed Dock on them. The structures and ligand definitions come directly from RCSB in mmCIF and CCD CIF format. The Astex panel uses the deposited coordinates and CCD ligand geometries with the protocol below. The original Astex publication used its own preparation protocol. [Astex Diverse Set paper](https://doi.org/10.1021/jm061277y), [PoseBench Astex manifest](https://huggingface.co/datasets/BioinfoMachineLearning/astex_diverse_set/blob/main/test.csv).
+The development panel contains five public RCSB PDB complexes. The separate holdout contains four structures selected from the Astex Diverse Set before running Docking on them. The structures and ligand definitions come directly from RCSB in mmCIF and CCD CIF format. The Astex panel uses the deposited coordinates and CCD ligand geometries with the protocol below. The original Astex publication used its own preparation protocol. [Astex Diverse Set paper](https://doi.org/10.1021/jm061277y), [PoseBench Astex manifest](https://huggingface.co/datasets/BioinfoMachineLearning/astex_diverse_set/blob/main/test.csv).
 
 | Panel | PDB entry | Target | CCD ligand | Ligand label asym ID |
 | --- | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ build/.venv/bin/python benchmarks/run.py --engine fixed --panel holdout --thread
 shasum -a 256 -c benchmarks/SHA256SUMS
 ```
 
-For a saved Fixed Dock mmCIF run, `pose_reference.py` reports in-frame RMSDs to each complete deposited alternative of a specified ligand instance. Supply the deposition with `--structure`, the official CCD file with `--component`, the instance with `--label-asym-id`, and the saved output with `--poses`. Use `--query` if the docking input has independently prepared atom names. The local `fixed-dock-pose-rmsd` command uses this evaluator. Example and validation (`build-assembly-orbit-search/README.md`).
+For a saved Docking mmCIF run, `pose_reference.py` reports in-frame RMSDs to each complete deposited alternative of a specified ligand instance. Supply the deposition with `--structure`, the official CCD file with `--component`, the instance with `--label-asym-id`, and the saved output with `--poses`. Use `--query` if the docking input has independently prepared atom names. The local `docking-pose-rmsd` command uses this evaluator. Example and validation (`build-assembly-orbit-search/README.md`).
 
 The [reference geometry check](../docs/command-reference.md#evaluate-poses-and-benchmarks) runs separately from RMSD scoring. Use it before redocking to identify tetrahedral centers where the input and deposition disagree, or after redocking to check the predicted models too.
 
@@ -66,7 +66,7 @@ Both engines use the registered single receptor chain, a 20 Å cube around the d
 
 ```sh
 build-benchmark/venv/bin/python benchmarks/posebusters_panel.py --engine fixed \
-  --fixed build-experiments/checkpoint-0.2.0/fixed-dock
+  --fixed build-experiments/checkpoint-0.2.0/docking
 build-benchmark/venv/bin/python benchmarks/posebusters_panel.py --engine vina
 ```
 
@@ -85,13 +85,13 @@ Astex first-pose recovery gained 14 runs and lost four. The three seeds share ea
 
 On the seed-1 cases completed by both engines, the split search and archived Vina 1.2.7 gave first-pose hits of 38 and 40 on 76 Astex complexes, and 11 and nine on the 15-case PoseBusters subpanel. The known-pocket comparison uses each engine’s usual receptor preparation. Protein-predicted apo performance requires a separate benchmark. The earlier fixed-budget human replay (`build-box-restart-release-next/fixed-budget/README.md`) tested supplied and predicted boxes.
 
-From the project directory, build `build/fixed-dock` and use a Python environment with Gemmi and RDKit for the searches. The last command also requires PoseBusters and runs the UFF energy check by default. Repeat the search commands without the four `--fixed-arg` arguments and with fresh output directories for the conventional 96-start baseline.
+From the project directory, build `build/docking` and use a Python environment with Gemmi and RDKit for the searches. The last command also requires PoseBusters and runs the UFF energy check by default. Repeat the search commands without the four `--fixed-arg` arguments and with fresh output directories for the conventional 96-start baseline.
 
 ```sh
-python benchmarks/astex.py --fixed build/fixed-dock --threads 4 --seeds 1 2 3 \
+python benchmarks/astex.py --fixed build/docking --threads 4 --seeds 1 2 3 \
   --fixed-arg=--starts --fixed-arg=72 --fixed-arg=--box-restart --fixed-arg=24 \
   --output build-accuracy/astex-split
-python benchmarks/posebusters_panel.py --engine fixed --fixed build/fixed-dock \
+python benchmarks/posebusters_panel.py --engine fixed --fixed build/docking \
   --fixed-arg=--starts --fixed-arg=72 --fixed-arg=--box-restart --fixed-arg=24 \
   --output build-accuracy/posebusters-split
 python benchmarks/pose_checks.py --report build-accuracy/astex-split/results.json \
@@ -104,10 +104,10 @@ python benchmarks/pose_checks.py --report build-accuracy/posebusters-split/fixed
 
 `dock_accuracy.py` searches a supplied pocket using 512 native starts and up to 160 box-center restarts, with 48 conformers, 192 orientations and up to 96 optimization steps. It hands up to 64 distinct modes to the local two-view pose ranker. For each mode it subtracts half the natural logarithm of its one-based native rank from its mean neural logit. The output records the original native score and rank, mean logit and combined ranking score for each selected model.
 
-Run this command with a Python environment containing Gemmi, a local Fixed Dock build with `--box-restart`, and a two-view ranker that accepts one JSON request on `--stream` and returns `mean_logits` in native model order. The archived ranker in the example requires a verified human receptor. Its local model and runtime dependencies are described in the ranker documentation (`build-neural-pose-throughput-next/README.md`).
+Run this command with a Python environment containing Gemmi, a local Docking build with `--box-restart`, and a two-view ranker that accepts one JSON request on `--stream` and returns `mean_logits` in native model order. The archived ranker in the example requires a verified human receptor. Its local model and runtime dependencies are described in the ranker documentation (`build-neural-pose-throughput-next/README.md`).
 
 ```sh
-python benchmarks/dock_accuracy.py --fixed-dock build/fixed-dock \
+python benchmarks/dock_accuracy.py --docking build/docking \
   --ranker ./build-neural-pose-throughput-next/rank.sh \
   --receptor receptor.cif --chain A --ligand query.cif \
   --center X Y Z --size 20 20 20 --threads 4 --out poses.cif
@@ -123,13 +123,13 @@ These local comparisons used seed 1 and symmetry-aware heavy-atom RMSD below 2 �
 
 The deep pool had a sub-2 Å pose on 37/41, 15/15 and 14/15 cases, respectively. Archived Vina reached 11/15 first-pose hits on the separate human panel. On 21 apo complexes, the reranker took first-pose recovery from 2/21 to 1/21 at supplied centers and tied it at 2/21 at protein-predicted centers. One complex had no predicted site and counted as a miss. The apo ranker used the original deposits after verification that the selected chain had the same heavy-atom identities and coordinates as in the stripped search inputs.
 
-## Combining Fixed Dock and Vina
+## Combining Docking and Vina
 
 Add `--vina build-benchmark/vina` to the accuracy-first command to search with both engines. The Vina path uses Meeko for PDBQT preparation and searches at exhaustiveness 8 for up to nine poses. The ranker applies the same logit and rank formula to both pools, using each pose’s rank in its own engine. It removes modes within 1.5 Å ordered heavy-atom RMSD of a higher-ranked mode. Each output model records its engine, native rank, native score and reranking score. Vina heavy-atom coordinates come directly from its output, and RDKit places the CCD hydrogens.
 
-The local replay paired the deep Fixed Dock candidates with archived Vina 1.2.7 searches at the same pocket centers. The three columns in the middle report first-pose hits after the same frozen neural ranker and rank penalty. The final column also requires the combined winner to pass every physical check in the PoseBusters redock profile.
+The local replay paired the deep Docking candidates with archived Vina 1.2.7 searches at the same pocket centers. The three columns in the middle report first-pose hits after the same frozen neural ranker and rank penalty. The final column also requires the combined winner to pass every physical check in the PoseBusters redock profile.
 
-| Human panel | Cases | Fixed Dock | Vina | Combined | Combined and physically valid |
+| Human panel | Cases | Docking | Vina | Combined | Combined and physically valid |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Astex matched subset | 40 | 21 | 26 | 26 | 25 |
 | PoseBusters v2 subpanel | 15 | 12 | 9 | 13 | 13 |
@@ -141,17 +141,17 @@ The predicted-site panel had one additional complex with no predicted pocket. On
 
 ## Fitted native scoring
 
-The native executable accepts `--score-weights FILE`. Its weighted objective scores coarse placements, guides refinement and orders the output poses. Fixed Dock combines the coefficients into one interaction map per ligand atom type. The native C++ command performs the entire search and ranking.
+The native executable accepts `--score-weights FILE`. Its weighted objective scores coarse placements, guides refinement and orders the output poses. Docking combines the coefficients into one interaction map per ligand atom type. The native C++ command performs the entire search and ranking.
 
 The receptor model separates dispersion, hydrophobic contacts, steric overlap, opposing and like charges, metal coordination, and directional hydrogen bonds. It adds a separate backbone hydrogen-bond term and apolar contacts to aromatic side-chain carbons. Contact density estimates burial, and the strongest compatible polar, ionic or metal interaction offsets the burial penalty. The ligand model can fit nonbonded and torsional costs and a softer repulsion between atoms separated by three bonds. The two-range profile adds short- and long-range attraction and a hydrophobic contact plateau as candidate features. Its fit retained the long-range term and set the short-range and plateau weights to zero. The examples use a rigid protein and implicit solvent.
 
 ```sh
-build/fixed-dock --receptor receptor.cif --chain A --ligand query.cif \
+build/docking --receptor receptor.cif --chain A --ligand query.cif \
   --center X Y Z --size 20 20 20 --starts 72 --box-restart 24 \
   --score-weights benchmarks/weights/casf-two-range.fdweights --out poses.cif
 ```
 
-The pairwise fit used 4,916 Fixed Dock decoys from 47 CASF complexes spanning ten human accessions. The input included 2,070 additional poses from a development-only search with the first fitted score. The objective compared near-native poses below 2 Å to decoys at or above 2.5 Å, with equal weight per receptor accession and regularization toward the original coefficients. Of the 47 complexes, 46 contributed 33,863 pairs. The test accession lists available in the local structures and manifests had zero overlap with the development accessions.
+The pairwise fit used 4,916 Docking decoys from 47 CASF complexes spanning ten human accessions. The input included 2,070 additional poses from a development-only search with the first fitted score. The objective compared near-native poses below 2 Å to decoys at or above 2.5 Å, with equal weight per receptor accession and regularization toward the original coefficients. Of the 47 complexes, 46 contributed 33,863 pairs. The test accession lists available in the local structures and manifests had zero overlap with the development accessions.
 
 | First pose below 2 Å | Original score | Fitted strain | Fitted two-range | Archived Vina |
 | --- | ---: | ---: | ---: | ---: |
@@ -163,9 +163,9 @@ The pairwise fit used 4,916 Fixed Dock decoys from 47 CASF complexes spanning te
 
 The strain profile increased physically valid Astex first-pose hits from 114 to 125 across the three seeds. The two-range profile passed the physical checks on every first pose in both 15-complex subpanels. Its top-nine recovery on the predicted apo panel was 3/21, versus 4/21 for the original score. The apo validation kept the missing site in the denominator. Model development used feedback from earlier runs on these retrospective panels. The coefficient files are experimental, and the normal invocation uses the original scoring rules.
 
-On 74 matched Astex cases, each engine’s receptor score also ranked the same frozen pose pools. On the Fixed Dock pool the fitted receptor score and Vina scored 39 and 41 first hits. On the Vina pool they scored 45 and 42. Each scorer used its normal receptor preparation. This fixed-pose diagnostic measures intermolecular ranking. The table above measures the whole docking pipeline, with each engine generating and ranking its own poses.
+On 74 matched Astex cases, each engine’s receptor score also ranked the same frozen pose pools. On the Docking pool the fitted receptor score and Vina scored 39 and 41 first hits. On the Vina pool they scored 45 and 42. Each scorer used its normal receptor preparation. This fixed-pose diagnostic measures intermolecular ranking. The table above measures the whole docking pipeline, with each engine generating and ranking its own poses.
 
-Build `fixed-dock-pose-terms` to export native receptor energies, coefficient features and box membership from row-ordered heavy-atom coordinates. The exporter computes nonbonded repulsion, 1–4 repulsion and torsion penalties from coordinates. For docked poses, the pocket fitter recovers the optimizer's torsion penalty from the saved score when the torsion weight is positive. This accounts for alternate ring conformers with different ideal torsions. `fit_pose_weights.py` reads per-case feature arrays, RMSDs, accessions and residual internal offsets and writes a named coefficient file. The global training tables and test reports are in `build-physics-fit`.
+Build `docking-pose-terms` to export native receptor energies, coefficient features and box membership from row-ordered heavy-atom coordinates. The exporter computes nonbonded repulsion, 1–4 repulsion and torsion penalties from coordinates. For docked poses, the pocket fitter recovers the optimizer's torsion penalty from the saved score when the torsion weight is positive. This accounts for alternate ring conformers with different ideal torsions. `fit_pose_weights.py` reads per-case feature arrays, RMSDs, accessions and residual internal offsets and writes a named coefficient file. The global training tables and test reports are in `build-physics-fit`.
 
 ## Fit a known pocket
 
@@ -176,16 +176,16 @@ Build `fixed-dock-pose-terms` to export native receptor energies, coefficient fe
 - An optional `compound_decoys` array of CCD paths within each ligand entry. Supply matched compounds from the same screening task. Relative file paths are resolved from the manifest directory.
 
 ```sh
-cmake --build build --target fixed-dock fixed-dock-pose-terms
+cmake --build build --target docking docking-pose-terms
 python benchmarks/calibrate_pocket.py --manifest pocket.json \
-  --binary build/fixed-dock --pose-terms build/fixed-dock-pose-terms \
+  --binary build/docking --pose-terms build/docking-pose-terms \
   --prior benchmarks/weights/casf-two-range.fdweights \
   --output build/pocket-fit --seed-training-poses --holdout ligand-C
 ```
 
 The command docks the calibration ligands, fits bounded weights around the supplied prior, then docks again to mine new decoys. It compares crystal poses and recovered poses below 2 Å RMSD with docked decoys at or above 2.5 Å. The optional compound comparisons score each decoy over its own poses. When `--seed-training-poses` is enabled, a separate training run estimates each known pose's ligand torsions and refines from that geometry. `--seed-training-poses rigid` fits sampled conformers to the known coordinates. Each held-out ligand and its compound decoys enter only the evaluation runs. Those runs use a separate seed and start from the supplied ideal ligand geometries.
 
-The output contains `pocket.fdweights`, the docking poses and `report.json`. The report includes fresh first-pose and best-of-nine RMSD, the score margin of the experimental pose against the strongest pose decoy, and the fraction of pose decoys it beats. When present, the compound comparisons report the native first-pose scores separately. Use `--score-weights build/pocket-fit/pocket.fdweights` for subsequent docking in that pocket. The resulting command runs native Fixed Dock throughout.
+The output contains `pocket.fdweights`, the docking poses and `report.json`. The report includes fresh first-pose and best-of-nine RMSD, the score margin of the experimental pose against the strongest pose decoy, and the fraction of pose decoys it beats. When present, the compound comparisons report the native first-pose scores separately. Use `--score-weights build/pocket-fit/pocket.fdweights` for subsequent docking in that pocket. The resulting command runs native Docking throughout.
 
 ### Local calibration results
 
@@ -203,7 +203,7 @@ FABP4 calibration used the 2NNQ receptor, the anionic T4B crystal ligand and 16 
 
 The same stronger regularization produced AUROC changes of 0.750 to 0.758 on ABL1, 0.865 to 0.862 on HDAC8 and 0.633 to 0.596 on HSP90α. These comparisons use one co-crystal ligand and 16 matched decoys per pocket, excluding the calibration compounds from the screen. FABP4 score tables (`build-pocket-reference-fit/fabp4/bridge-screen-summary.json`) · Three additional human targets (`build-pocket-reference-fit/dudez-transfer/results.json`)
 
-Some CCD records flag single bonds between aromatic rings as aromatic. Fixed Dock now checks graph connectivity before excluding such bonds from the torsion model. T4B gained four rotatable bonds. Starting from its measured torsions, one refinement step reached 0.24 Å RMSD, versus 4.00 Å before the correction. With no pose supplied, the global model's first pose improved from 5.62 Å to 1.79 Å at the same seed and search budget. The broader Astex replay with the same global weights increased first-pose recovery from 128/255 to 130/255 and top-nine recovery from 186/255 to 190/255. Only 36 output files changed. Among those, the number of physically valid first-pose hits rose from 16 to 17, and one fewer first pose passed all physical checks. Astex replay (`build-pocket-reference-fit/astex-bridge/results.json`) · Physical checks on changed cases (`build-pocket-reference-fit/astex-changed-physical.json`)
+Some CCD records flag single bonds between aromatic rings as aromatic. Docking now checks graph connectivity before excluding such bonds from the torsion model. T4B gained four rotatable bonds. Starting from its measured torsions, one refinement step reached 0.24 Å RMSD, versus 4.00 Å before the correction. With no pose supplied, the global model's first pose improved from 5.62 Å to 1.79 Å at the same seed and search budget. The broader Astex replay with the same global weights increased first-pose recovery from 128/255 to 130/255 and top-nine recovery from 186/255 to 190/255. Only 36 output files changed. Among those, the number of physically valid first-pose hits rose from 16 to 17, and one fewer first pose passed all physical checks. Astex replay (`build-pocket-reference-fit/astex-bridge/results.json`) · Physical checks on changed cases (`build-pocket-reference-fit/astex-changed-physical.json`)
 
 ## Prepare and qualify a target
 
@@ -224,15 +224,15 @@ python benchmarks/pocket_campaign.py review --catalog build/fabp4-catalog.json \
 
 The catalog aligns pocket Cα atoms, groups similar local heavy-atom geometries, and inventories waters, metals, side-chain alternatives, histidines and candidate bound components. Structural grouping keeps ligand-bearing and ligand-free pockets in separate groups. The contact review measures recurring residue and atom contacts across complete co-crystal instances and counts support by distinct ligand connectivity. Optional BindingDB results preserve their own assay provenance and report overlap with ChEMBL. Review the evidence when registering receptor states and calibration cases. The qualification manifest identifies the states to compare and fixes all data partitions before docking. [BindingDB web services](https://w.bindingdb.org/rwd/bind/BindingDBRESTfulAPI.jsp)
 
-- `states` entries specify `id`, `receptor` and the protein `chain`. The first state defines the frame for `center` and `size`. Each optional `pH` runs the existing Fixed Dock histidine preparation. Waters and cofactor identities appear in the inventory. Native scoring retains its supported metal assignments.
+- `states` entries specify `id`, `receptor` and the protein `chain`. The first state defines the frame for `center` and `size`. Each optional `pH` runs the existing Docking histidine preparation. Waters and cofactor identities appear in the inventory. Native scoring retains its supported metal assignments.
 - `ligands` entries specify `id`, `ligand` and a `split` of `train`, `tune` or `test`. Give either the `state` and coordinate `references`, or an `observation` containing `structure`, protein `chain`, ligand `component` and `ligand_chain`. Optional `auth_seq_id` and `ins_code` select a particular ligand instance. Supply optional `compound_decoys` for training and `required_contacts` as residue-and-contact-kind pairs.
 - `controls` entries specify `id`, `ligand`, `split` of `tune` or `test`, and `label` of `active`, `inactive` or `decoy`. The loader checks compound connectivity across partitions and holds active scaffolds together.
 - `learn_hotspots: true` adds candidate native score maps centered on ligand atoms making training-supported polar, ionic or metal contacts. The profile records the position, width, strength and supporting crystal ligands of each site.
 
 ```sh
-cmake --build build --target fixed-dock fixed-dock-pose-terms
+cmake --build build --target docking docking-pose-terms
 python benchmarks/pocket_campaign.py prepare --manifest pocket.json \
-  --binary build/fixed-dock --pose-terms build/fixed-dock-pose-terms \
+  --binary build/docking --pose-terms build/docking-pose-terms \
   --prior benchmarks/weights/casf-two-range.fdweights \
   --output build/pocket
 python benchmarks/pocket_campaign.py screen --bundle build/pocket \
@@ -255,7 +255,7 @@ The panel command runs the same qualification protocol on each registered target
 
 ```sh
 python benchmarks/pocket_campaign_panel.py --panel panel.json \
-  --binary build/fixed-dock --pose-terms build/fixed-dock-pose-terms \
+  --binary build/docking --pose-terms build/docking-pose-terms \
   --prior benchmarks/weights/casf-two-range.fdweights --output build/target-panel
 ```
 
@@ -282,20 +282,20 @@ The primary receptor's raw global scores gave a mean AUROC of 0.717 across the e
 
 #### Vina comparison
 
-All 84 cases used the same ligands, reference poses and seeds. AutoDock Vina 1.2.7 used the primary receptor, the same primary box, exhaustiveness 8 and Meeko input preparation. Meeko omitted between one and eight residues on four targets. The prepared Fixed Dock arms could use additional receptor states. The comparison used RMSD below 2 Å for both engines.
+All 84 cases used the same ligands, reference poses and seeds. AutoDock Vina 1.2.7 used the primary receptor, the same primary box, exhaustiveness 8 and Meeko input preparation. Meeko omitted between one and eight residues on four targets. The prepared Docking arms could use additional receptor states. The comparison used RMSD below 2 Å for both engines.
 
 | Search | First pose | Top nine |
 | --- | ---: | ---: |
 | Vina | 13/84 | 34/84 |
-| Fixed Dock global weights, primary receptor | 16/84 | 28/84 |
-| Fixed Dock prepared pocket | 18/84 | 33/84 |
-| Fixed Dock prepared pocket with a shared-core guide when available | 23/84 | 36/84 |
-| Fixed Dock deeper prepared search | 23/84 | 39/84 |
-| Fixed Dock deeper prepared search with a shared-core guide when available | 28/84 | 41/84 |
+| Docking global weights, primary receptor | 16/84 | 28/84 |
+| Docking prepared pocket | 18/84 | 33/84 |
+| Docking prepared pocket with a shared-core guide when available | 23/84 | 36/84 |
+| Docking deeper prepared search | 23/84 | 39/84 |
+| Docking deeper prepared search with a shared-core guide when available | 28/84 | 41/84 |
 
 Vina recovered more top-nine poses for HSP90α, PARP1, ESR1 and PPARγ than the standard prepared search. The deeper search used 512 refinements per state and generated near-native poses in 54 cases among all returned modes. It ranked 39 of those in the top nine. At the same refinement budget, the guided deeper search passed 24 runs under the joint contact, clash and pose criteria. Its first pose was within 2 Å on both seeds for 12 of the 42 ligands, versus six for Vina. These results measure pose accuracy on this scaffold split. Per-case comparison (`build-pocket-uniform/vina-comparison.json`) · Deeper guided search (`build-pocket-uniform/deep-guide/results.json`)
 
-On 793 shared held-out DUDE-Z compounds, prepared Fixed Dock averaged 0.786 AUROC across five targets versus 0.764 for published DOCK 3.7 scores. DOCK led on HSP90α, 0.862 versus 0.503. On 478 shared held-out LIT-PCBA compounds across three targets, mean AUROC was 0.603 for prepared Fixed Dock, 0.666 for published AutoDock-GPU and 0.655 for its GNINA rescore. Fixed Dock's raw primary receptor scores averaged 0.690 there. The external scores come from each published workflow's own receptor and ligand preparation. Matched compounds and scores (`build-pocket-uniform/assay-external-comparison.json`) · DOCK scores and methods (`build-dudez-dock-matched-next/README.md`) · AutoDock-GPU and GNINA scores and methods (`build-litpcba-cocrystal-next/README.md#published-scores-on-the-same-compound-ids`)
+On 793 shared held-out DUDE-Z compounds, prepared Docking averaged 0.786 AUROC across five targets versus 0.764 for published DOCK 3.7 scores. DOCK led on HSP90α, 0.862 versus 0.503. On 478 shared held-out LIT-PCBA compounds across three targets, mean AUROC was 0.603 for prepared Docking, 0.666 for published AutoDock-GPU and 0.655 for its GNINA rescore. Docking's raw primary receptor scores averaged 0.690 there. The external scores come from each published workflow's own receptor and ligand preparation. Matched compounds and scores (`build-pocket-uniform/assay-external-comparison.json`) · DOCK scores and methods (`build-dudez-dock-matched-next/README.md`) · AutoDock-GPU and GNINA scores and methods (`build-litpcba-cocrystal-next/README.md#published-scores-on-the-same-compound-ids`)
 
 The optional `--guide-score W` requires an `FDGUIDE1` guide and accepts a weight from 0 through 3. It adds a distance-based shared-core preference after geometry refinement, then applies the usual pose diversity filter. With weight 1 and training co-crystal guides available for 11 of the 42 held-out ligands, it raised the joint first-pose pass count from 15 to 19 in a retrospective replay that also used the guide for initial placement. Guide replay and mappings (`build-pocket-uniform/native-analog/results.json`)
 
@@ -405,7 +405,7 @@ A frozen recurrence reranker promoted poses supported by nearby candidate geomet
 
 Fresh searches with the current native source on the first seed pair reproduced the 4PPS improvement. Top-nine recovery was **12/28 versus 11/28** for native energy, and rank-one recovery was **7/28** for both. Sixteen queries retained a near-native pose before merging the two receptor lists. In a separate replay of the same recurrence weights on 100 archived BACE1 lists, first-pose recovery improved from **14 to 15**, and top-nine recovery tied at **24**. The BACE1 archive used historical receptor pairs and a shared diversity filter across both lanes. Current native search (`build-lane-calibration-next/archive-current-results.json`) · Term attribution (`build-lane-calibration-next/archive-terms.json`) · Human BACE1 transfer (`build-bace-lane-replay-next/summary.tsv`)
 
-In the matched two-receptor comparison, Vina 1.2.7 recovered **9/28** first poses and **14/28** top-nine hits versus **7/28** and **12/28** for current Fixed Dock with recurrence. Every geometric hit passed the joint physical checks. On the 26 queries with all four Vina searches complete, top-nine recovery was **14/26 versus 11/26**. The engines used their respective ligand and receptor preparations. Matched comparison and physical results (`build-lane-calibration-next/vina-comparison.md`)
+In the matched two-receptor comparison, Vina 1.2.7 recovered **9/28** first poses and **14/28** top-nine hits versus **7/28** and **12/28** for current Docking with recurrence. Every geometric hit passed the joint physical checks. On the 26 queries with all four Vina searches complete, top-nine recovery was **14/26 versus 11/26**. The engines used their respective ligand and receptor preparations. Matched comparison and physical results (`build-lane-calibration-next/vina-comparison.md`)
 
 ### Deeper search and pocket coverage
 
@@ -419,7 +419,7 @@ An energy-weighted correction for pose agreement across independent searches add
 
 A penalty for blocking routes from polar groups to bulk water tied native energy at rank one and in the top nine on every held-out case across the later holo, human CASF, and predicted-site apo panels. A separate enclosed-volume term added one physically valid CASF top-nine hit, **32/47 versus 31/47**, and lost the only physically valid predicted-apo first pose. The terms were fitted on 15 earlier holo cases with the archived candidate pools fixed. Frozen solvent study and physical checks (`build-solvent-connectivity-next/README.md`)
 
-On 24 newly registered human accessions, Fixed Dock and Vina each reached **4/24** first-pose and **6/24** geometric top-nine hits at the first protein-only predicted site after supplemental Vina preparation retries. Under the joint physical checks, top-nine recovery was **4/24** for Fixed Dock and **6/24** for Vina. Retrospective follow-ups split each engine's search budget across the same three predicted sites and reached **7/24** for Fixed Dock and **9/24** for Vina. Physically valid first-pose recovery was **5/24** and **4/24**, respectively. Blind benchmark and pocket search (`build-dated-human-pose-next/README.md`)
+On 24 newly registered human accessions, Docking and Vina each reached **4/24** first-pose and **6/24** geometric top-nine hits at the first protein-only predicted site after supplemental Vina preparation retries. Under the joint physical checks, top-nine recovery was **4/24** for Docking and **6/24** for Vina. Retrospective follow-ups split each engine's search budget across the same three predicted sites and reached **7/24** for Docking and **9/24** for Vina. Physically valid first-pose recovery was **5/24** and **4/24**, respectively. Blind benchmark and pocket search (`build-dated-human-pose-next/README.md`)
 
 On 15 other structures covering eight human accessions, the first predicted site recovered **5/15** physically valid top-nine poses and the first three sites recovered **6/15**. Ligand-conditioned box choice tied at six. The fixed-sphere control recovered seven on the local slice and five versus seven for ordinal sites on the earlier dated cohort. All local arms returned zero valid first poses. Pocket selection and diversity controls (`build-pocket-coverage-holdout-next/README.md`)
 
@@ -427,7 +427,7 @@ A constrained rigid correction repaired the same clashing 9I5J pose in both date
 
 Across newly captured two-seed pools on the 24 dated and 15 local structures, symmetry-aware raw basin occupancy tied energy at physically valid first and top-nine recovery. Sparse energy-weighted consensus added one dated top-nine hit, **8/24 versus 7/24**. The raw pools contained physically valid sub-2 Å poses on **13/24** dated and **8/15** local structures. On historical CASF, occupancy recovered **30/47** physically valid top-nine hits versus **29/47** for energy. The geometric gain lay within the seed-shuffled results. Raw occupancy, seed controls and missed-pose audit (`build-pose-basin-occupancy-next/README.md`)
 
-Accepting any complete deposited copy of the same ligand in a retrospective sensitivity raised valid top-nine recovery from **7/24 to 9/24** for the two-seed Fixed Dock search and from **9/24 to 10/24** for the earlier multi-site Vina search. On the separate local cases the Fixed Dock count rose from **6/15 to 8/15**. Additional-copy sensitivity and receipts (`build-pose-basin-occupancy-next/copies-results.json`)
+Accepting any complete deposited copy of the same ligand in a retrospective sensitivity raised valid top-nine recovery from **7/24 to 9/24** for the two-seed Docking search and from **9/24 to 10/24** for the earlier multi-site Vina search. On the separate local cases the Docking count rose from **6/15 to 8/15**. Additional-copy sensitivity and receipts (`build-pose-basin-occupancy-next/copies-results.json`)
 
 At the same 384-start budget, shifting the second lane toward a near-boundary first-lane pose added one physically valid dated top-nine hit, **8/24 versus 7/24**, and tied the local **6/15**. Widening the second lane from 20 Å to 26 Å increased enclosure from **23/39 to 29/39** and reduced physically valid raw recovery from **21/39 to 16/39**. In a separate diagnostic using the experimental pose as a known start, native refinement recovered a physically valid pose on **38/39** structures, including **17/18** baseline raw misses. Pocket continuation and crystal-start diagnostic (`build-pocket-continuation-next/README.md`)
 

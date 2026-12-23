@@ -48,7 +48,7 @@ class Structure:
             if site[12] == model:
                 groups[site[4], site[14], site[15]].append(site)
         annotations = {}
-        for m, label, seq, ins, state in rows(block, "_fixed_dock_histidine.",
+        for m, label, seq, ins, state in rows(block, "_docking_histidine.",
                                              ("model", "label_asym_id", "label_seq_id", "pdbx_PDB_ins_code", "state")):
             if m == model and (not chain or chain == label):
                 annotations[label, seq, ins] = state

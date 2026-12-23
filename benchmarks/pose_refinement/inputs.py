@@ -11,8 +11,8 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 FILES = ("receptor.cif", "ligand.cif", "coordinates.npz", "poses.npz")
-SCHEMA = "fixed-dock/pose-refinement-case/v1"
-LABEL_SCHEMA = "fixed-dock/pose-refinement-rmsd/v1"
+SCHEMA = "docking/pose-refinement-case/v1"
+LABEL_SCHEMA = "docking/pose-refinement-rmsd/v1"
 MAX_POSES = 1152
 MAX_HEAVY = 256
 
@@ -160,7 +160,7 @@ def prepare_case(row, source, binary, output, manifest_sha):
 
 def graph(case):
     from benchmarks.run import read_ccd
-    from fixed_dock.inputs import heavy_graph
+    from docking.inputs import heavy_graph
 
     molecule = heavy_graph(read_ccd(case.ligand)[0])
     if tuple(a.GetProp("ccd_name") for a in molecule.GetAtoms()) != case.names:

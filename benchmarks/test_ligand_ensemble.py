@@ -97,7 +97,7 @@ class LigandEnsembleCLITests(unittest.TestCase):
         self.run_cli()
         rows = self.read_output()
         expected = sorted(("z", "a"), key=lambda key: hashlib.sha256(
-            f"fixed-dock-ligand-ensemble-v1:{key}".encode()).digest())
+            f"docking-ligand-ensemble-v1:{key}".encode()).digest())
         self.assertEqual([row["id"] for row in rows], expected)
         self.assertEqual([row["rank"] for row in rows], ["1", "2"])
         self.assertTrue(all(row["ligand_score"] == row["ligand_native_score"] for row in rows))

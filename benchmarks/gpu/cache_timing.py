@@ -1,17 +1,17 @@
 """Measure a second ligand on a shared pocket using the pilot input directory."""
 
 from benchmarks.run import read_ccd
-from fixed_dock.refine import physics
-from fixed_dock.inputs import heavy_graph
-from fixed_dock.gpu.ranking import Ranker
-from fixed_dock.gpu.conformers import conformers
-from fixed_dock.gpu.dock import dock
+from docking.refine import physics
+from docking.inputs import heavy_graph
+from docking.gpu.ranking import Ranker
+from docking.gpu.conformers import conformers
+from docking.gpu.dock import dock
 from time import perf_counter
 import numpy as np
 import torch
 import sys
-from fixed_dock.refine.rigid import _native
-from fixed_dock.gpu.search import PocketGrid
+from docking.refine.rigid import _native
+from docking.gpu.search import PocketGrid
 from pathlib import Path
 from collections import defaultdict
 import json

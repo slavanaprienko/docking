@@ -36,7 +36,7 @@ class SelectorTests(unittest.TestCase):
     def test_scored_poses_rejects_mismatched_model_ids(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "poses.cif"
-            path.write_text("data_test\nloop_\n_fixed_dock_pose.model_id\n_fixed_dock_pose.score\n"
+            path.write_text("data_test\nloop_\n_docking_pose.model_id\n_docking_pose.score\n"
                             "1 -3\n2 -2\nloop_\n_atom_site.pdbx_PDB_model_num\n1\n3\n")
             with self.assertRaisesRegex(ValueError, "one native score per positive model ID"):
                 scored_poses(path, None)

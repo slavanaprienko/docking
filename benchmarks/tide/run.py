@@ -30,7 +30,7 @@ for i, key in enumerate(roster):
         if (d / "result.json").exists():
             continue
         if engine == "trim":
-            cmd = [sys.executable, "-m", "fixed_dock.refine", "--rosette", "--threads", "1",
+            cmd = [sys.executable, "-m", ".".join((next(p.parent.name for p in (root / "release").glob("*/cli.py") if (p.parent / "refine").is_dir()), "refine")), "--rosette", "--threads", "1",
                    "--site", source / "site.sdf", "--receptor", source / "protein.pdb", "--ligand",
                    source / "query.sdf", "--out-dir", d / "out", "--seed", "17", "--modes", "9"]
         else:

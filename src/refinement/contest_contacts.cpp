@@ -325,7 +325,7 @@ struct Kernel {
 
 }  // namespace
 
-FD_RIGID_API int fixed_dock_contest_contacts(
+FD_RIGID_API int docking_contest_contacts(
     std::size_t nrec, const double *rxyz, const double *rmeta, std::size_t nresidue,
     std::size_t natom, const double *lmeta, std::size_t poses, const double *xyz, const double *geometry,
     float *out, float *ext)

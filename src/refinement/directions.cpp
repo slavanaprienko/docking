@@ -124,7 +124,7 @@ void encode(const Atom& a, const std::vector<Atom>& receptor, double max_radius,
 }
 }
 
-FD_RIGID_API int fixed_dock_rigid_directions(const double* rec, std::size_t m, const double* lig,
+FD_RIGID_API int docking_rigid_directions(const double* rec, std::size_t m, const double* lig,
                                  std::size_t count, float* scalar, float* vector) {
     if (!rec || !lig || !scalar || !vector || !m || !count) return 2;
     try {

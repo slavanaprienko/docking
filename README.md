@@ -53,14 +53,14 @@ PoseX is a development benchmark for known pockets. [Read the protocol and check
 | If you have… | Use | How it works |
 |---|---|---|
 | A CPU and a known site or search box | [Trim](docs/workflows.md#trim-cpu-docking) | Searches candidate poses, ranks them using local chemistry and geometry, then adjusts their position and orientation. |
-| An NVIDIA GPU and a bound molecule in the receptor’s coordinate frame | [Mooring](fixed_dock/gpu/README.md) | Searches 1,024 placements, scores the candidates with three neural networks and compares the best candidates with the occupied site. |
+| An NVIDIA GPU and a bound molecule in the receptor’s coordinate frame | [Mooring](docking/gpu/README.md) | Searches 1,024 placements, scores the candidates with three neural networks and compares the best candidates with the occupied site. |
 
 ## Install and run
 
 From the source directory, use Python 3.12, a C++20 compiler, CMake 3.20 or newer and the Gemmi C++ headers. [Installation and troubleshooting](docs/installation.md) covers prerequisites and build options.
 
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DFIXED_DOCK_BUILD_POSE_REFINER=ON
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DDOCKING_BUILD_POSE_REFINER=ON
 cmake --build build --parallel
 python3.12 -m venv build/.venv
 . build/.venv/bin/activate
@@ -70,7 +70,7 @@ python -m pip install -r benchmarks/requirements.txt
 The example docks six molecules into trypsin. The structure contains benzamidine at instance C. Benzamidine also appears in the input library, so treat this as an installation check.
 
 ```sh
-./docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
+./bin/docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
   --cocrystal-instance C --ligand examples/ligands.smi \
   --rosette --pipeline --threads 2 --out-dir build/trim-example
 ```
@@ -80,7 +80,7 @@ The example docks six molecules into trypsin. The structure contains benzamidine
 [Install CUDA-enabled PyTorch](docs/installation.md#set-up-cuda-for-mooring) in the same environment, then run the GPU example.
 
 ```sh
-./docking gpu --receptor benchmarks/structures/3PTB.cif --chain A \
+./bin/docking gpu --receptor benchmarks/structures/3PTB.cif --chain A \
   --cocrystal-instance C --ligand examples/ligands.smi \
   --lodestar --out-dir build/mooring-example
 ```
@@ -94,7 +94,7 @@ Open `scores.tsv` in the output directory to check each molecule’s status. Loa
 Use a receptor PDB or mmCIF and a positioned site ligand from the same structure. A SMILES string describes chemistry but does not locate the pocket. Use `--site` for the bound molecule and `--ligand` for the new molecules.
 
 ```sh
-./docking cpu --receptor protein.pdb --site bound.sdf \
+./bin/docking cpu --receptor protein.pdb --site bound.sdf \
   --ligand library.smi --rosette --search-budget half --pipeline --threads 2 \
   --out-dir build/library
 ```
@@ -104,5 +104,3 @@ Use a receptor PDB or mmCIF and a positioned site ligand from the same structure
 ## Research and support
 
 AI coding agents created this software autonomously. **This is an unmaintained research artifact. The author provides no support or maintenance.**
-
-The Python package, native executables and [Codex](.agents/skills/fixed-dock/SKILL.md) and [Claude Code](.claude/skills/fixed-dock/SKILL.md) skills retain their original identifiers for compatibility. See the [historical results](benchmarks/results/README.md) and [release notes](docs/release-notes.md).

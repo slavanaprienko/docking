@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 from scipy.linalg import solve
 
-from fixed_dock.refine.physics import NAMES
-from fixed_dock.refine.precision import coefficients
+from docking.refine.physics import NAMES
+from docking.refine.precision import coefficients
 
 
 HERE = Path(__file__).resolve().parent
@@ -67,7 +67,7 @@ def main():
         np.testing.assert_allclose(fitted, reference, atol=1.e-10, rtol=1.e-8)
         print(f"Maximum coefficient difference from 0.9 {np.max(np.abs(fitted - reference)):.3g}")
     if args.out:
-        spec = dict(format="fixed-dock-physics-v1", width=len(NAMES),
+        spec = dict(format="docking-physics-v1", width=len(NAMES),
                     feature_sha256=sha256(json.dumps(NAMES).encode("ascii")).hexdigest(),
                     retained_complexes=n, proteins=proteins, normal_sha256=NORMAL_SHA,
                     ridge=args.ridge, coefficients=fitted.tolist())

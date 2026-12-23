@@ -5,7 +5,7 @@ from pathlib import Path
 from time import perf_counter
 import numpy as np
 import torch
-from fixed_dock.gpu.ranking import Ranker
+from docking.gpu.ranking import Ranker
 from .check_panel import HERE, read
 
 

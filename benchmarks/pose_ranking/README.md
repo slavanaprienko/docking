@@ -4,11 +4,11 @@ The optional model ranks alternative placements of **one molecule in one pocket*
 
 ## What the engine does
 
-1. Fixed Dock generates and refines poses using its native search. The archive keeps each distinct, in-box heavy-atom geometry in first-occurrence order.
+1. Docking generates and refines poses using its native search. The archive keeps each distinct, in-box heavy-atom geometry in first-occurrence order.
 2. The native model combines three small tree ensembles. A classifier scores near-native geometry, a ranking model compares placements within a search, and a third model measures support from nearby placements. The underlying features include energy, chemically typed contacts, their distribution within this search and the spatial agreement between poses.
 3. The selector votes among high-scoring candidates and picks diverse representatives. Each output pose is an actual search result. Its native energy travels with it. The first output can therefore have a higher energy than another mode.
 
-The [model file](../weights/pose-pool.fdpose) is a bounded text representation of the trees. Fixed Dock evaluates it in C++. Prediction requires neither LightGBM nor a separate docking program. Keep the regular energy order as a control when comparing new pockets.
+The [model file](../weights/pose-pool.fdpose) is a bounded text representation of the trees. Docking evaluates it in C++. Prediction requires neither LightGBM nor a separate docking program. Keep the regular energy order as a control when comparing new pockets.
 
 ## Training population
 
@@ -21,8 +21,8 @@ The distributed model uses the full development set. Evaluating that file on the
 Run from the project root. Follow [installation](../../docs/installation.md) for the C++ headers and the main Python 3.12 environment. For the historical fit use NumPy 1.26.4 and RDKit 2023.09.5 for preparation. Compute labels in a separate process with RDKit 2026.09.3. LightGBM 4.6.0 is needed only to train. On macOS its OpenMP runtime may require `brew install libomp`.
 
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DFIXED_DOCK_BUILD_POSE_ARCHIVE=ON
-cmake --build build --target fixed-dock-pose-archive --parallel
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DDOCKING_BUILD_POSE_ARCHIVE=ON
+cmake --build build --target docking-pose-archive --parallel
 . build/.venv/bin/activate
 python -m pip install lightgbm==4.6.0
 python3.12 -m venv build/label-env
@@ -35,7 +35,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 ```sh
 python benchmarks/pose_ranking/fetch.py build/pose-data --case 10GS_VWW
 python benchmarks/pose_ranking/training_features.py build/pose-data build/one-case \
-  --case 10GS_VWW --binary build/fixed-dock-pose-archive \
+  --case 10GS_VWW --binary build/docking-pose-archive \
   --label-python build/label-env/bin/python
 ```
 
@@ -47,7 +47,7 @@ This case produced 1,146 distinct poses in the recorded Apple M2 build. Check th
 python benchmarks/pose_ranking/fetch.py build/pose-data
 python benchmarks/pose_ranking/fetch.py build/pose-data --check-only
 python benchmarks/pose_ranking/training_features.py build/pose-data build/training-tables \
-  --binary build/fixed-dock-pose-archive --label-python build/label-env/bin/python
+  --binary build/docking-pose-archive --label-python build/label-env/bin/python
 python benchmarks/pose_ranking/train.py benchmarks/pose_ranking/development.json \
   build/training-tables --input-fingerprints
 python benchmarks/pose_ranking/train.py benchmarks/pose_ranking/development.json \
@@ -77,7 +77,7 @@ from pathlib import Path
 from benchmarks.pose_ranking.archive import predict
 
 pool = predict(
-    Path("build/fixed-dock-pose-archive"),
+    Path("build/docking-pose-archive"),
     Path("benchmarks/structures/3MXF.cif"),
     Path("benchmarks/components/JQ1.cif"),
     (28.751, 15.826, -2.335), (20, 20, 20), chain="A",

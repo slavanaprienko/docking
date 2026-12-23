@@ -7,7 +7,7 @@ import sys
 import time
 import numpy as np
 import torch
-from fixed_dock.gpu.interface import Interface
+from docking.gpu.interface import Interface
 from .train import load, inputs, loss
 
 

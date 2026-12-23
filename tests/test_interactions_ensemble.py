@@ -15,9 +15,9 @@ from rdkit import Chem
 
 from benchmarks.ligand_preparation import write_ccd
 from benchmarks.run import ATOM_FIELDS, place
-from fixed_dock import ensemble, interactions
-from fixed_dock.ensemble_contacts import CCD_NAMES
-from fixed_dock.templates import digest
+from docking import ensemble, interactions
+from docking.ensemble_contacts import CCD_NAMES
+from docking.templates import digest
 
 
 def read_tsv(path):
@@ -160,9 +160,9 @@ class EnsembleContactsTest(TestCase):
     def test_semantically_invalid_unselected_pose_is_rejected(self):
         sdf = self.ensemble / "ensemble.sdf"
         original = sdf.read_bytes()
-        for prop, value, message in (("fixed_dock_label_chain", "BB", "does not match the TSV"),
+        for prop, value, message in (("docking_label_chain", "BB", "does not match the TSV"),
                                      (CCD_NAMES, '["O2", "C1"]', "atom identities"),
-                                     ("fixed_dock_rank", "2", "does not match the TSV")):
+                                     ("docking_rank", "2", "does not match the TSV")):
             with self.subTest(property=prop):
                 sdf.write_bytes(original)
                 poses = list(Chem.SDMolSupplier(str(sdf), removeHs=False))

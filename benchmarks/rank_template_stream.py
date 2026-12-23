@@ -131,8 +131,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prepared', type=Path, required=True)
     parser.add_argument('--receptor', type=Path, required=True, help='the same receptor used to prepare the templates')
-    parser.add_argument('--engine', default=os.environ.get('FIXED_DOCK_TEMPLATE_PIPE', 'fixed-dock-template-pipe'))
-    parser.add_argument('--matcher', default=os.environ.get('FIXED_DOCK_TEMPLATE_MATCHER'))
+    parser.add_argument('--engine', default=os.environ.get('DOCKING_TEMPLATE_PIPE', 'docking-template-pipe'))
+    parser.add_argument('--matcher', default=os.environ.get('DOCKING_TEMPLATE_MATCHER'))
     parser.add_argument('--size', nargs=3, type=float, default=[20, 20, 20])
     parser.add_argument('--spacing', type=float, default=0.375)
     parser.add_argument('--starts', type=positive, default=48)
@@ -155,7 +155,7 @@ def main():
         matcher = Matcher(args.matcher)
         native = Native(args, prepared)
     except (KeyError, ValueError, OSError, RuntimeError, TypeError) as error:
-        parser.exit(1, f'fixed-dock-rank-template-stream: {error}\n')
+        parser.exit(1, f'docking-rank-template-stream: {error}\n')
 
     maximum = BATCH_LIMIT if args.starts <= 512 else 1
     try:

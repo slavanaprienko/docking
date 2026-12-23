@@ -14,8 +14,8 @@ from rdkit.Chem import AllChem
 
 from benchmarks.ligand_preparation import write_ccd
 from benchmarks.run import ATOM_FIELDS
-from fixed_dock import ligand_states, receptor, templates
-from fixed_dock.residue_contacts import ContactReceptor
+from docking import ligand_states, receptor, templates
+from docking.residue_contacts import ContactReceptor
 
 
 def site(atom, *, element="C", residue="ALA", chain="A", seq="1", entity="1",

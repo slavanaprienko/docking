@@ -81,7 +81,7 @@ def compare(row, executable):
         raise ValueError(f"{entry}: pose RMSD mismatch")
     block = gemmi.cif.read_file(str(path)).sole_block()
     by_rank = {int(model): float(energy) for model, energy in
-               rows(block, "_fixed_dock_pose.", ("model_id", "score"))}
+               rows(block, "_docking_pose.", ("model_id", "score"))}
     saved_energy = [by_rank[rank] for rank in range(1, len(poses) + 1)]
     terms = native_scores(executable, command, [*heavy_poses, crystal])
     for energy, term in zip(saved_energy, terms):

@@ -61,9 +61,9 @@ def history(base, root, *, raw=False, spatial=None, extra=False):
 def extension(root, poses, features, *, spatial=None, extra=False):
     import torch
     import lightgbm as lgb
-    from fixed_dock.gpu.portfolio import merge
-    from fixed_dock.gpu.ranking import Ranker
-    from fixed_dock.gpu.contrast import blend, describe
+    from docking.gpu.portfolio import merge
+    from docking.gpu.ranking import Ranker
+    from docking.gpu.contrast import blend, describe
 
     torch.set_num_threads(2)
     weights = HERE.parent / "weights"

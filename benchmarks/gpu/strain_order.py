@@ -3,8 +3,8 @@
 from pathlib import Path
 import sys
 import numpy as np
-from fixed_dock.gpu.screen_residual import residual, reorder
-from fixed_dock.gpu.strain import flexible_weight
+from docking.gpu.screen_residual import residual, reorder
+from docking.gpu.strain import flexible_weight
 
 
 def rank(library, bank, rigid, flex, strain):

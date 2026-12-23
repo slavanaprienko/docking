@@ -2,7 +2,7 @@
 
 import numpy as np
 from rdkit import Chem
-from fixed_dock.gpu.torsions import _fragment_tree
+from docking.gpu.torsions import _fragment_tree
 
 
 def topology(molecules, xyz, mask, radii):

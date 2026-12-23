@@ -66,7 +66,7 @@ def evaluate(entry, folder, binary, output, profiles, modes):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--binary", type=Path, default=PROJECT / "build/fixed-dock")
+    parser.add_argument("--binary", type=Path, default=PROJECT / "build/docking")
     parser.add_argument("--second-data", type=Path, help="Include second panel from this input directory")
     parser.add_argument("--profiles", nargs="+", choices=tuple(PROFILES), default=DEFAULT_PROFILES)
     parser.add_argument("--modes", type=int, choices=(9, 36), default=9)

@@ -6,12 +6,12 @@ import numpy as np
 import torch
 from rdkit.Chem import rdMolAlign
 from benchmarks.run import CASES, HOLDOUT_CASES, read_ccd, place, complex_inputs
-from fixed_dock.inputs import heavy_graph
-from fixed_dock.refine import physics
-from fixed_dock.refine.rigid import _native
-from fixed_dock.gpu.dock import dock
-from fixed_dock.gpu.conformers import conformers
-from fixed_dock.gpu.ranking import Ranker
+from docking.inputs import heavy_graph
+from docking.refine import physics
+from docking.refine.rigid import _native
+from docking.gpu.dock import dock
+from docking.gpu.conformers import conformers
+from docking.gpu.ranking import Ranker
 
 
 def run(

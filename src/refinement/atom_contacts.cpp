@@ -260,7 +260,7 @@ struct Kernel {
 
 // rmeta packs 29 doubles per receptor site, ending in the residue class and
 // 12-bit receptor type mask. Geometry is an outward axis and a ring normal.
-FD_RIGID_API int fixed_dock_choice_contacts(
+FD_RIGID_API int docking_choice_contacts(
     std::size_t nrec, const double* rxyz, const double* rmeta,
     std::size_t natom, const double* lmeta, std::size_t poses, const double* xyz,
     const double* geometry, float* result, unsigned threads) noexcept {
@@ -297,7 +297,7 @@ FD_RIGID_API int fixed_dock_choice_contacts(
 // Intramolecular descriptors and the contribution of protein aromatic rings
 // to individual ligand atoms. Skip distant pairs before evaluating exponentials.
 // Geometry comes from the same bond and ring definitions as the NumPy reader.
-FD_RIGID_API int fixed_dock_choice_context(
+FD_RIGID_API int docking_choice_context(
     std::size_t atoms, const double* ligand, const std::uint8_t* local,
     std::size_t poses, const double* xyz, std::size_t ring_count, const double* rings,
     float* target, unsigned threads) noexcept {

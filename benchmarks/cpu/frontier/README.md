@@ -129,6 +129,8 @@ We extended the same conditioning method to the 831 occupied-pocket cases with f
 
 The original Quay and Ballast control raw top-nine counts come from the earlier matched native search oracle. The first-pose control uses Spinnaker. The broader conditioning rule adds nine valid first poses over the high-flexibility-only adaptive workflow across the full roster. [Weft predictions](weft-moderate-results.csv) · [Matched control](weft-moderate-control-results.csv) · [Weft shortlist oracle](weft-moderate-oracle.csv).
 
+Loom explores compatible simultaneous scaffold mappings on disconnected rigid parts of a flexible ligand. It uses the same six-map embedding budget as Weft and the same native search budget. In the 210 eligible high-flexibility cases it recovered 32 Astex, two PoseX, six Wierbowski and one Tide valid first poses, compared with Weft's 41, four, two and two, respectively. It yields complementary Wierbowski conformations at the cost of reduced aggregate recovery and increased conformer generation time. [Per-case Loom results](loom-results.csv).
+
 ## Wider atom-context learning
 
 Spinnaker learns to select from the 24 candidates retained by Quay before the final nine-pose shortlist. Training uses 22,012 external cross-docks and validation uses 7,547 cross-docks disjoint from the fixed Quay teacher's protein accessions. The site head recovered 4,043 geometric first poses out of 7,547 validation cases, compared with 3,740 from the teacher and an oracle of 5,656.

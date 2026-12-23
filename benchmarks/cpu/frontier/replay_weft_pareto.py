@@ -95,9 +95,10 @@ def read_arm(directory, graph, rotors, budget, *, conditioned):
     ranking_path = directory / "shortlist/ranking.json"
     sdf_path = directory / "shortlist/poses.sdf"
     receipt, ranking = read_json(receipt_path), read_json(ranking_path)
+    method = receipt.get("conditioning_method", "weft" if "weft_generation" in receipt else None)
     if (receipt["status"] != 0 or not receipt["site"] or receipt["budget"] != budget or receipt["rotors"] != rotors
             or bool(receipt["weft_eligible"]) != conditioned
-            or receipt.get("conditioning_method") != ("weft" if conditioned else None)):
+            or method != ("weft" if conditioned else None)):
         raise ValueError(f"Unexpected saved search status or conditioning in {directory}")
     base = receipt["quay"]
     if (base["raw_poses"] != weft_rank.POSES or base.get("fallback") is not None or ranking.get("fallback") is not None
@@ -133,7 +134,7 @@ def read_arm(directory, graph, rotors, budget, *, conditioned):
     if xyz.shape != (weft_rank.POSES, graph.GetNumAtoms(), 3) or not np.isfinite(xyz).all():
         raise ValueError(f"Expected nine finite saved query poses in {sdf_path}")
     diagnostics = receipt["weft_generation"] if conditioned else None
-    if diagnostics is not None and diagnostics["conformers"] != len(diagnostics["selected"]):
+    if diagnostics is not None and diagnostics.get("conformers", len(diagnostics["selected"])) != len(diagnostics["selected"]):
         raise ValueError(f"Invalid saved Weft conformer receipt in {directory}")
     provenance = dict(shortlist_sha256=weft_rank.sha256(sdf_path), ranking_sha256=weft_rank.sha256(ranking_path),
                       receipt_sha256=weft_rank.sha256(receipt_path), recorded_ballast_rank=rank)

@@ -229,7 +229,15 @@ def summarize(output, roster):
         groups[row["panel"]].append(json.loads(path.read_text()) if path.is_file() else {"status": 1})
     result = {}
     for panel, rows in groups.items():
-        summary = dict(cases=len(rows), failed=sum(bool(row["status"]) for row in rows), stages={})
+        candidates = [candidate for row in rows for candidate in row.get("physical_candidates", [])]
+        completed = [candidate for candidate in candidates if "error" not in candidate]
+        near = sum(positive(candidate) for candidate in completed)
+        joint = sum(candidate.get("joint") is True for candidate in completed)
+        summary = dict(cases=len(rows), failed=sum(bool(row["status"]) for row in rows), stages={},
+                       candidate_checks=dict(attempted=len(candidates), evaluated=len(completed),
+                                             errors=len(candidates) - len(completed), geometric_hits=near,
+                                             joint_hits=joint, joint_fraction_of_evaluated=joint / len(completed) if completed else None,
+                                             joint_fraction_of_geometric_hits=joint / near if near else None))
         for name in STAGES:
             stages = [row.get("stages", {}).get(name, {}) for row in rows]
             hits = sum(bool(stage.get("hit")) for stage in stages)
@@ -258,11 +266,10 @@ def main():
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--extra-per-stage", type=int, default=0, help="Optional bounded extra geometric checks on ordinary panels")
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--summary-only", action="store_true", help="Summarize completed receipts without loading evaluation dependencies")
     args = parser.parse_args()
     if not 1 <= args.workers <= 256 or args.extra_per_stage < 0 or args.limit < 0:
         parser.error("Invalid worker or candidate budget")
-    oracle = oracle_module()
-    versions = config_check(oracle)
     defaults = dict(raw_root="raw-pools", allowed_root="allowed", answers_root="answers", receptors_root="inputs",
                     geometry_root="raw-archive-oracle", output="raw-joint-oracle")
     for attribute, dirname in defaults.items():
@@ -281,6 +288,13 @@ def main():
         rows = rows[:args.limit]
     if not rows:
         raise ValueError("No selected raw archive cases")
+    covered = [row for row in roster if row["panel"] in panels or
+               (args.output / row["panel"] / row["key"] / "joint-coverage.json").is_file()]
+    if args.summary_only:
+        print(json.dumps(summarize(args.output, covered), indent=2))
+        return
+    oracle = oracle_module()
+    versions = config_check(oracle)
     args.output.mkdir(parents=True, exist_ok=True)
     manifest = dict(version=1, versions=versions, configuration_sha256=CONFIG_SHA, extra_per_stage=args.extra_per_stage,
                     **{attribute: str(getattr(args, attribute)) for attribute in defaults if attribute != "output"})
@@ -288,6 +302,13 @@ def main():
     if config.is_file() and json.loads(config.read_text()) != manifest:
         raise ValueError("Existing joint diagnostic belongs to a different input root or candidate budget")
     oracle.write_json(config, manifest)
+    if "posex" in panels:
+        alignment = dict(reference07=str(args.reference07.resolve()), posex_frozen=str(args.posex_frozen.resolve()),
+                         posex_archive=str(args.posex_archive.resolve()) if args.posex_archive else "pinned default")
+        posex_config = args.output / "posex-configuration.json"
+        if posex_config.is_file() and json.loads(posex_config.read_text()) != alignment:
+            raise ValueError("Existing joint diagnostic uses different PoseX alignment inputs")
+        oracle.write_json(posex_config, alignment)
     print("Frozen raw physical witness cases", len(rows), "workers", args.workers, flush=True)
     with ProcessPoolExecutor(args.workers) as pool:
         for result in pool.map(run, [(row, args) for row in rows], chunksize=1):

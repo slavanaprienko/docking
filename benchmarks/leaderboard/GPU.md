@@ -27,19 +27,19 @@ A different bound molecule defines the site. The pinned verifier aligns the pock
 
 ## Wierbowski extension
 
-Roster and results pending.
+Frozen 178-case roster; results pending.
 
 ## PoseX human extension
 
-Roster and results pending.
+Frozen 162-case roster; results pending.
 
 ## PoseX nonhuman extension
 
-Roster and results pending.
+Frozen 301-case roster; results pending.
 
 ## Tide extension
 
-Roster and results pending.
+Frozen 37-case roster; results pending.
 
 ## AlignDockBench published geometric comparison
 

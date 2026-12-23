@@ -1,6 +1,6 @@
 # Docking
 
-Docking predicts small-molecule poses in known protein pockets. Use [Trim on a CPU](docs/workflows.md#trim-cpu-docking) or [Mooring on an NVIDIA GPU](docking/gpu/README.md). Both accept protein and ligand files and a positioned molecule that marks the site. Trim also accepts a search box.
+Docking predicts small-molecule poses in known protein pockets. Use [Trim on a CPU](docking/refine/README.md) or [Mooring on an NVIDIA GPU](docking/gpu/README.md). Both accept protein and ligand files and a positioned molecule that marks the site. Trim also accepts a search box.
 
 On AlignDockBench, Trim recovered **292 of 369 first poses within 2 Å (79.1%)** in 5.38 seconds per ligand on one CPU thread. The published FMA-PO+ result is 287/369 (77.8%) in 27.96 seconds using GPU and CPU. Trim also recovered 273 physically valid poses (74.0%). See the [comparison and protocol](#aligndockbench).
 
@@ -8,9 +8,11 @@ On Astex Non-native, Trim recovered **378 physically valid first poses out of 1,
 
 Across the five other CPU benchmarks, Trim recovered 846 valid first poses, up from 772 in Docking 0.13. In a separate 60-case single-core timing study, the mean runtime rose from 2.27 to 3.28 seconds.
 
-[Installation](docs/installation.md) · [Download Docking 0.14.0](https://github.com/slavanaprienko/docking/releases/tag/v0.14.0) · [Workflows](docs/workflows.md) · [Release notes](docs/release-notes.md)
+[Installation](docs/installation.md) · [Download Docking 0.14.0](https://github.com/slavanaprienko/docking/releases/tag/v0.14.0) · [Workflows](docs/workflows.md) · [Benchmark leaderboards](benchmarks/leaderboard/README.md) · [Release notes](docs/release-notes.md)
 
 ## CPU benchmarks
+
+The [CPU leaderboard](benchmarks/leaderboard/CPU.md) collects per-cohort and overall scores. The [benchmark registry](benchmarks/leaderboard/COHORTS.md) lists the frozen rosters, pocket information and per-case records, including the expanded cohorts.
 
 These retrospective benchmarks give each engine a known pocket. A valid first pose must have symmetry-aware heavy-atom RMSD ≤2 Å and pass all 20 PoseBusters checks. The scores are from predictions before separate relaxation. Failures and timeouts count as misses.
 

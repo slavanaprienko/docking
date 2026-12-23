@@ -14,10 +14,10 @@ Each registered cohort has its own case and group roster. An included case contr
 | Wierbowski generalization subset | 178 | 27 (pocket) | independent 178 | known-pocket-pb044 | joint-top1 |
 | Tide 2026 | 33 | 33 (target) | independent 33 | known-pocket-pb044 | joint-top1 |
 | AlignDockBench | 369 | 61 (template group) | occupied 369 | aligndock-template-guided | aligndock-joint-top1 |
-| Wierbowski extension | Pending | — | — | known-pocket-pb044 | joint-top1 |
-| PoseX human extension | Pending | — | — | known-pocket-pb044 | joint-top1 |
-| PoseX nonhuman extension | Pending | — | — | known-pocket-pb044 | joint-top1 |
-| Tide extension | Pending | — | — | known-pocket-pb044 | joint-top1 |
+| Wierbowski extension | 178 | 84 (pocket) | independent 178 | known-pocket-pb044 | joint-top1 |
+| PoseX human extension | 162 | 7 (PoseX receptor group) | independent 162 | known-pocket-pb044 | joint-top1 |
+| PoseX nonhuman extension | 301 | 39 (PoseX receptor group) | independent 301 | known-pocket-pb044 | joint-top1 |
+| Tide extension | 37 | 18 (UniProt accession) | independent 37 | known-pocket-pb044 | joint-top1 |
 
 ## Astex Non-native
 
@@ -71,7 +71,7 @@ Outcome sources — [aligndock-v013.csv](evidence/aligndock-v013.csv), [aligndoc
 
 Additional frozen cross-docking pairs beyond the original 178-case subset.
 
-Roster and group sources — `benchmarks/cpu/extension/wierbowski/roster.csv` (pending).
+Roster and group sources — [roster.csv](../cpu/extension/wierbowski/roster.csv).
 
 Outcome sources pending.
 
@@ -79,7 +79,7 @@ Outcome sources pending.
 
 Additional frozen human cross-docking cases, separate from the original 463.
 
-Roster and group sources — `benchmarks/cpu/extension/posex/roster.csv` (pending).
+Roster and group sources — [roster.csv](../cpu/extension/posex/roster.csv).
 
 Outcome sources pending.
 
@@ -87,7 +87,7 @@ Outcome sources pending.
 
 Additional frozen nonhuman cross-docking cases with verified taxonomy.
 
-Roster and group sources — `benchmarks/cpu/extension/posex/roster.csv` (pending).
+Roster and group sources — [roster.csv](../cpu/extension/posex/roster.csv).
 
 Outcome sources pending.
 
@@ -95,6 +95,6 @@ Outcome sources pending.
 
 Additional temporally eligible cross-docking pairs, separate from Tide 2026.
 
-Roster and group sources — `benchmarks/cpu/extension/tide/roster.csv` (pending).
+Roster and group sources — [roster.csv](../cpu/extension/tide/roster.csv).
 
 Outcome sources pending.

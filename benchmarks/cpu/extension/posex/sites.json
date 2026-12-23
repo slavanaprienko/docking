@@ -1,0 +1,1388 @@
+{
+  "7FCX": {
+    "component": "6NA",
+    "chain": "A",
+    "residue": "200",
+    "contacts": 26,
+    "fit_rmsd": 0.042677464970468135,
+    "scope": "assembly",
+    "protein_sha256": "dca2f4b947a76740ed26d7da533bd2f551ec601a0512117aa01ca5a072465a80"
+  },
+  "7S98": {
+    "component": "N6M",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 39,
+    "fit_rmsd": 0.0020128842960162943,
+    "scope": "assembly",
+    "protein_sha256": "b66f22adeaf5222430b82e84e91e12f362c829555984d8449c6dac7b6e072232"
+  },
+  "8QDG": {
+    "component": "SDU",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 116,
+    "fit_rmsd": 0.0004907829469296963,
+    "scope": "assembly",
+    "protein_sha256": "8906b69762102cf4aa3e93ce52fc73aa23ac1032e9cf39149f171526e5b5d1b7"
+  },
+  "7FW1": {
+    "component": "K7C",
+    "chain": "A",
+    "residue": "203",
+    "contacts": 81,
+    "fit_rmsd": 0.010450712772544522,
+    "scope": "assembly",
+    "protein_sha256": "b16d33b1193a25fcdef10fb7466c15060e11c388cb213ac28dec70616a8181f1"
+  },
+  "9FQH": {
+    "component": "A1IEW",
+    "chain": "A",
+    "residue": "501",
+    "contacts": 96,
+    "fit_rmsd": 0.0004951416569834046,
+    "scope": "assembly",
+    "protein_sha256": "43c7c18eefb81a840d51b6a7a674c1094f26394eccb01da5d4f1bc7a2aec4ea5"
+  },
+  "7Q90": {
+    "component": "9IS",
+    "chain": "A",
+    "residue": "302",
+    "contacts": 55,
+    "fit_rmsd": 0.0005104102279174047,
+    "scope": "assembly",
+    "protein_sha256": "b49b2e9bb47ebb88afeb6ef0e0ac0c40596cb40cd45cdf8c04fdfa2686abd073"
+  },
+  "7RGX": {
+    "component": "57I",
+    "chain": "A",
+    "residue": "302",
+    "contacts": 51,
+    "fit_rmsd": 7.78425999396691e-15,
+    "scope": "assembly",
+    "protein_sha256": "ce6e707eb0897222843c4754e90be8f61dcd758d51bf9d60066c3f7a31a0bff4"
+  },
+  "7UR3": {
+    "component": "OJ3",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 104,
+    "fit_rmsd": 0.0004900660343377427,
+    "scope": "assembly",
+    "protein_sha256": "ba4fa91a81f6389bd224989bf8571b851aa8d0cfefbf00bd62c731956fffa924"
+  },
+  "8CNC": {
+    "component": "6D6",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 120,
+    "fit_rmsd": 7.351356652148135e-15,
+    "scope": "assembly",
+    "protein_sha256": "32b4a7e8395071252bfcdff0419768afed717e9973a4f8fea5eb5a66501083b4"
+  },
+  "7FVX": {
+    "component": "IUT",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 66,
+    "fit_rmsd": 0.0004917455844372705,
+    "scope": "assembly",
+    "protein_sha256": "73b192d14c2ef6e87868dc36810f923ae8d40d89483145cb1def4408e25aab20"
+  },
+  "8QTJ": {
+    "component": "WUI",
+    "chain": "A",
+    "residue": "504",
+    "contacts": 97,
+    "fit_rmsd": 0.0004933921400703972,
+    "scope": "assembly",
+    "protein_sha256": "fc35330273e7d9c01c8d063fa6a9328ad998858a3169868827b498877091b6ff"
+  },
+  "7FDU": {
+    "component": "X90",
+    "chain": "A",
+    "residue": "200",
+    "contacts": 71,
+    "fit_rmsd": 0.002270892970015001,
+    "scope": "assembly",
+    "protein_sha256": "2dba1333ecf7ed16529e1224c9cd55d5c9c95ce0105bbe8f8353a4d510128a8d"
+  },
+  "7S90": {
+    "component": "ADE",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 35,
+    "fit_rmsd": 0.000492107600440846,
+    "scope": "assembly",
+    "protein_sha256": "9615fe0ad8d472b2e62cc600d68ac180b85691ff4d3c0bf110c01b9cae4f7a6e"
+  },
+  "8QDI": {
+    "component": "QII",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 129,
+    "fit_rmsd": 0.0005061974452517618,
+    "scope": "assembly",
+    "protein_sha256": "5b2e7071f7b64e913ff1c98601d87c633d33874c5e8befdbba9d5ecff08c4773"
+  },
+  "7FVW": {
+    "component": "IQH",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 51,
+    "fit_rmsd": 0.0004858883309106256,
+    "scope": "assembly",
+    "protein_sha256": "2edc965f5ed95fbe7fc6673ffb59a28fb355f630b36b0f2a5b505b0363b859f5"
+  },
+  "7Q8Z": {
+    "component": "9IK",
+    "chain": "B",
+    "residue": "303",
+    "contacts": 60,
+    "fit_rmsd": 0.000498266087404844,
+    "scope": "assembly",
+    "protein_sha256": "ef83c003c1e8214851d701927543a1689e9def654a907f2c6020944982f96192"
+  },
+  "7RGZ": {
+    "component": "5A4",
+    "chain": "A",
+    "residue": "303",
+    "contacts": 54,
+    "fit_rmsd": 0.0005124723571784792,
+    "scope": "assembly",
+    "protein_sha256": "3f7d40572b85f10021a9693b01047eea2a1e85a6005f03f9b6083623eb2d646a"
+  },
+  "7EGO": {
+    "component": "J3R",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 62,
+    "fit_rmsd": 0.05443476257245453,
+    "scope": "assembly",
+    "protein_sha256": "edc1c3e164adc871cd910b0c5750cb8eb42379e5d937172851081bdeab14b8af"
+  },
+  "8QTK": {
+    "component": "WX9",
+    "chain": "A",
+    "residue": "504",
+    "contacts": 94,
+    "fit_rmsd": 0.0004992693370379357,
+    "scope": "assembly",
+    "protein_sha256": "fb6709d9aaa43d8513e93f23c1997cc03770bbc7dcd041cdac938af1bf28e9ba"
+  },
+  "7Q8Y": {
+    "component": "9IV",
+    "chain": "B",
+    "residue": "303",
+    "contacts": 63,
+    "fit_rmsd": 3.489210797781029e-14,
+    "scope": "assembly",
+    "protein_sha256": "dafa799b7c7d2bca346f90f6812c4145428e7407f959e6fe9b28b9b3aa0b3d0a"
+  },
+  "7FBF": {
+    "component": "OCA",
+    "chain": "A",
+    "residue": "200",
+    "contacts": 40,
+    "fit_rmsd": 0.039345927943358304,
+    "scope": "assembly",
+    "protein_sha256": "e5eba41bef1e31ca23f9ccc36197493af78f298e533f871e22109fd3fff2119e"
+  },
+  "7S9G": {
+    "component": "94M",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 63,
+    "fit_rmsd": 0.10985954348568011,
+    "scope": "assembly",
+    "protein_sha256": "ce23cab1ec9dd853966625545c9fd0a9d8b1468daab463b1016a497e6fc75f86"
+  },
+  "7FVY": {
+    "component": "IWI",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 46,
+    "fit_rmsd": 0.000491943187119404,
+    "scope": "assembly",
+    "protein_sha256": "7a9cc120fc93176aa14d71fffe5e3a57467bf34af464a56234a28a6c3766a04d"
+  },
+  "7RH0": {
+    "component": "5BI",
+    "chain": "A",
+    "residue": "303",
+    "contacts": 51,
+    "fit_rmsd": 0.0004991654686146193,
+    "scope": "assembly",
+    "protein_sha256": "8e366a56b70e0e6911ad2544be764c374b330f27911bde07ea43e63f406a80fd"
+  },
+  "8QTG": {
+    "component": "WUQ",
+    "chain": "A",
+    "residue": "501",
+    "contacts": 82,
+    "fit_rmsd": 1.5412801225823707e-14,
+    "scope": "assembly",
+    "protein_sha256": "84355137b373f68c04f8368746f1d0f7bdf87deb069d039513508ac0a1808cf6"
+  },
+  "7RH1": {
+    "component": "5EI",
+    "chain": "A",
+    "residue": "303",
+    "contacts": 52,
+    "fit_rmsd": 0.0005016571674979496,
+    "scope": "assembly",
+    "protein_sha256": "03efcba2c273ab39b79b7482b2531cecf8e56d0b3c9ad8cee7b666223132a32e"
+  },
+  "8SBT": {
+    "component": "ZUY",
+    "chain": "A",
+    "residue": "302",
+    "contacts": 64,
+    "fit_rmsd": 0.008400879039382527,
+    "scope": "assembly",
+    "protein_sha256": "24eee6869be39c05bdbcab09d1823f9fa46c1504d38754c273bf27b400e16a56"
+  },
+  "7FEU": {
+    "component": "4I6",
+    "chain": "A",
+    "residue": "200",
+    "contacts": 66,
+    "fit_rmsd": 0.027549064613870716,
+    "scope": "assembly",
+    "protein_sha256": "ad69f20cbfe744fad5961b23fc62d028db0edc09ec5d68747de86f5d0e4ef607"
+  },
+  "7FW3": {
+    "component": "KL3",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 66,
+    "fit_rmsd": 0.00048228069780538414,
+    "scope": "assembly",
+    "protein_sha256": "e9562f351a33a78e06d152247431b82b542846a811f009fc38d5bbf0646a5e25"
+  },
+  "7FDT": {
+    "component": "ELA",
+    "chain": "A",
+    "residue": "200",
+    "contacts": 77,
+    "fit_rmsd": 0.014993391738259794,
+    "scope": "assembly",
+    "protein_sha256": "4020cbfae5754283e6b123699082d665408873f4d0688042f275a8ef7d33debd"
+  },
+  "7FW7": {
+    "component": "KWX",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 59,
+    "fit_rmsd": 0.00048697659651421245,
+    "scope": "assembly",
+    "protein_sha256": "4384cb9d7038bff197c09e5f65e3b7c66cd90a86050cd5eeddd101eae538f2b8"
+  },
+  "7RGY": {
+    "component": "59O",
+    "chain": "A",
+    "residue": "303",
+    "contacts": 52,
+    "fit_rmsd": 0.0005003066216764468,
+    "scope": "assembly",
+    "protein_sha256": "484eb1531768408dd096fe48fc1b63042e269e5926fe087212156df9f5d44c20"
+  },
+  "7FEZ": {
+    "component": "4I1",
+    "chain": "A",
+    "residue": "200",
+    "contacts": 74,
+    "fit_rmsd": 0.04296384267432919,
+    "scope": "assembly",
+    "protein_sha256": "f96eee11d8df469941a69cdf455645a46ee88f1277a1257f125ed0b4eca69270"
+  },
+  "7FDX": {
+    "component": "2AN",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 54,
+    "fit_rmsd": 0.033170630644467236,
+    "scope": "assembly",
+    "protein_sha256": "6693e0bfee22a51dad9092e3e1215818a90c7936e28f12edb220fbd4e3059b4f"
+  },
+  "7FVU": {
+    "component": "GFS",
+    "chain": "A",
+    "residue": "203",
+    "contacts": 82,
+    "fit_rmsd": 4.002063515838215e-15,
+    "scope": "assembly",
+    "protein_sha256": "d0b2577961a54c2f1dd18f69872d5a16e12a52228044bc8103b06546b8c80e11"
+  },
+  "7XVV": {
+    "component": "ZMR",
+    "chain": "A",
+    "residue": "501",
+    "contacts": 81,
+    "fit_rmsd": 0.0009015338074722704,
+    "scope": "assembly",
+    "protein_sha256": "eebb999b112fcb1b10440e2a925ca2213d41f6d72931131cf88a528faf70140d"
+  },
+  "8WL9": {
+    "component": "RIP",
+    "chain": "A",
+    "residue": "401",
+    "contacts": 53,
+    "fit_rmsd": 8.574387269526045e-15,
+    "scope": "assembly",
+    "protein_sha256": "79514344ab447086aa5ada996945506d6e5efbcf06133b06fec0a2249f2236e1"
+  },
+  "7BKU": {
+    "component": "PHN",
+    "chain": "A",
+    "residue": "401",
+    "contacts": 35,
+    "fit_rmsd": 0.05733714404131957,
+    "scope": "assembly",
+    "protein_sha256": "9703c7825d2933394e276518ed2a7a863a8e962399b1f0b6da5f47d96f3b9174"
+  },
+  "8BSA": {
+    "component": "DAR",
+    "chain": "B",
+    "residue": "301",
+    "contacts": 59,
+    "fit_rmsd": 0.0004946991571853775,
+    "scope": "assembly",
+    "protein_sha256": "4248f4a6c44c9f793f5ef7b2dec830f426650035247972951e7f078ae0aac328"
+  },
+  "8R2E": {
+    "component": "XN8",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 101,
+    "fit_rmsd": 0.0004987857801706993,
+    "scope": "assembly",
+    "protein_sha256": "0f313f56d48a1e9ee102665fdd9b6543f7fe5c4b7f7da5170ec5e154f6c969e8"
+  },
+  "7H00": {
+    "component": "A1ALQ",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 81,
+    "fit_rmsd": 0.014194373947533196,
+    "scope": "assembly",
+    "protein_sha256": "2b792361351c0d2990e9c29f8965dfde17ec670809369e4e9c78e67f8bb2cf15"
+  },
+  "7ZGZ": {
+    "component": "XYP",
+    "chain": "X",
+    "residue": "901",
+    "contacts": 52,
+    "fit_rmsd": 0.0005007775778185804,
+    "scope": "assembly",
+    "protein_sha256": "2a40921daa7bdf0b7e710583c77ecfc5a3f9326c8b61bf465ae9afafbbfd1306"
+  },
+  "8ULE": {
+    "component": "5N6",
+    "chain": "A",
+    "residue": "401",
+    "contacts": 74,
+    "fit_rmsd": 0.00838349372383697,
+    "scope": "assembly",
+    "protein_sha256": "f81c4b240a09c9b36203e8478a410e4a7a3d2b68f6859560026ae358b60a2c96"
+  },
+  "8J5H": {
+    "component": "TV0",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 65,
+    "fit_rmsd": 0.0014801245652578162,
+    "scope": "assembly",
+    "protein_sha256": "dd756905dd3f6bf070b197973982b8950250cbc928863449bc039c85dc8876a4"
+  },
+  "8FX0": {
+    "component": "YC9",
+    "chain": "B",
+    "residue": "301",
+    "contacts": 77,
+    "fit_rmsd": 8.382889687273037e-14,
+    "scope": "assembly",
+    "protein_sha256": "4a317d2706fca0303c56f6727e9cf74bd0702f9d9dfaa5e78e8f93f92cc0931f"
+  },
+  "8I6B": {
+    "component": "ODF",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 56,
+    "fit_rmsd": 0.0005122556124451125,
+    "scope": "assembly",
+    "protein_sha256": "8386dd974449bc512fcc0c9e61186ad392a07ae8f54fc29f68bd1dfa8ab51126"
+  },
+  "8TQN": {
+    "component": "MES",
+    "chain": "A",
+    "residue": "401",
+    "contacts": 35,
+    "fit_rmsd": 7.355256549326113e-15,
+    "scope": "assembly",
+    "protein_sha256": "a13dd0b1780756b239a222ed3732c33923d84a180035bd0a38de88079125a3cb"
+  },
+  "8QKA": {
+    "component": "VTK",
+    "chain": "A",
+    "residue": "303",
+    "contacts": 72,
+    "fit_rmsd": 0.0005005891311624846,
+    "scope": "assembly",
+    "protein_sha256": "f1d530333700d43d4ddeb32e61a089af2700f76679057896e03a82797137f50e"
+  },
+  "8GF1": {
+    "component": "UL6",
+    "chain": "A",
+    "residue": "601",
+    "contacts": 59,
+    "fit_rmsd": 0.0004980193020221522,
+    "scope": "assembly",
+    "protein_sha256": "bb32fd6e4e939d38c5559da4e6aaef6acaa65922e6014ab3a2cc816cc37b25e3"
+  },
+  "7VL1": {
+    "component": "GYP",
+    "chain": "A",
+    "residue": "801",
+    "contacts": 46,
+    "fit_rmsd": 0.0004991560295783353,
+    "scope": "assembly",
+    "protein_sha256": "2187e604e17687e7bdf40774ffa7bcec98497ca409bbba9ad7ff10fbc84944fe"
+  },
+  "8CCM": {
+    "component": "FAD",
+    "chain": "A",
+    "residue": "401",
+    "contacts": 168,
+    "fit_rmsd": 0.0010183528395583115,
+    "scope": "assembly",
+    "protein_sha256": "8430d70d9b0357676a72816be0f49579ea2c0412d636468fa2861643d28bff09"
+  },
+  "7T1H": {
+    "component": "E5B",
+    "chain": "A",
+    "residue": "401",
+    "contacts": 76,
+    "fit_rmsd": 0.0005117186519957215,
+    "scope": "assembly",
+    "protein_sha256": "a304c80c25688d6bc89e4f29e700a43798a664b71c922e548f924720f97d73cd"
+  },
+  "5SMG": {
+    "component": "LR9",
+    "chain": "D",
+    "residue": "606",
+    "contacts": 51,
+    "fit_rmsd": 0.0004985120398353907,
+    "scope": "assembly",
+    "protein_sha256": "5028af60e9b5e1157a7347b8dd3af8014aee98d2e9e4b9ecf610dcd9617394ed"
+  },
+  "9GR7": {
+    "component": "SFG",
+    "chain": "A",
+    "residue": "401",
+    "contacts": 104,
+    "fit_rmsd": 0.04314077541305229,
+    "scope": "assembly",
+    "protein_sha256": "c9cd7a5c4d428a17930500cb014751ea01e302c8c1218d7ca3a07689006b838b"
+  },
+  "9F94": {
+    "component": "A1IAY",
+    "chain": "A",
+    "residue": "303",
+    "contacts": 55,
+    "fit_rmsd": 0.008641024759044462,
+    "scope": "assembly",
+    "protein_sha256": "7080c478364a97915dcc7cb81f379eb365d3ef5d13a3ab53faae3cd0913090b3"
+  },
+  "7YY0": {
+    "component": "PNS",
+    "chain": "B",
+    "residue": "201",
+    "contacts": 62,
+    "fit_rmsd": 0.010373625305181574,
+    "scope": "assembly",
+    "protein_sha256": "ced4de564df5173566c72737228705ce6e778f065b347bbea442e70f42b1b85d"
+  },
+  "9FCD": {
+    "component": "SAH",
+    "chain": "A",
+    "residue": "901",
+    "contacts": 91,
+    "fit_rmsd": 4.756551339402052e-15,
+    "scope": "assembly",
+    "protein_sha256": "f7ce8967ec9776d336fc91907de37bb01af164731b133e0ddd976bfa4a79547e"
+  },
+  "8JV1": {
+    "component": "ABU",
+    "chain": "A",
+    "residue": "501",
+    "contacts": 58,
+    "fit_rmsd": 3.649262314570028e-15,
+    "scope": "assembly",
+    "protein_sha256": "3c404b78382fdcce8214a2a2379dda5b91e956c7e0361878d8d27744b322701e"
+  },
+  "8PZ4": {
+    "component": "PE5",
+    "chain": "A",
+    "residue": "1018",
+    "contacts": 69,
+    "fit_rmsd": 0.0033269131195823383,
+    "scope": "assembly",
+    "protein_sha256": "5e7b06f28873a2b4dabaf015b7fed3b16a19e415bac45a4840b61ac61cf2df4e"
+  },
+  "8RDT": {
+    "component": "A1HZ2",
+    "chain": "A",
+    "residue": "202",
+    "contacts": 70,
+    "fit_rmsd": 0.0004932624149394,
+    "scope": "assembly",
+    "protein_sha256": "464a99f8657cce192d5c8bf05f39b8f0b84abcc5ff192e1d94025e3db7f50a44"
+  },
+  "7H0B": {
+    "component": "A1AMD",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 84,
+    "fit_rmsd": 1.69738891925957e-14,
+    "scope": "assembly",
+    "protein_sha256": "c281e486650fffe1c8899d73bc20f5e4863e755c9196ab41aa71cf963f1773fe"
+  },
+  "7GBY": {
+    "component": "L5I",
+    "chain": "A",
+    "residue": "404",
+    "contacts": 67,
+    "fit_rmsd": 7.649826510346782e-15,
+    "scope": "assembly",
+    "protein_sha256": "aa8c0e788ee83cfdc1db39e02132fe464548698f7108515ccc19df7da9df2e7f"
+  },
+  "8CQH": {
+    "component": "SAH",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 110,
+    "fit_rmsd": 5.9316742012538846e-15,
+    "scope": "assembly",
+    "protein_sha256": "3952980e57307d25108e2c8a2be5c7bfba372d27666b5c510ae7b4232989a2ca"
+  },
+  "8U2R": {
+    "component": "WTA",
+    "chain": "A",
+    "residue": "802",
+    "contacts": 93,
+    "fit_rmsd": 0.0011769179242209179,
+    "scope": "assembly",
+    "protein_sha256": "6e2959b2f93e29bb7cf2e0674bdcebe1e649d75a5f9181f6349b8dae77ba29a9"
+  },
+  "8KD0": {
+    "component": "GAL",
+    "chain": "A",
+    "residue": "501",
+    "contacts": 72,
+    "fit_rmsd": 0.0005128893414137027,
+    "scope": "assembly",
+    "protein_sha256": "2871dcadbd95b984e19956eeee190e3fef40285cf772931c9ec1accccaf5297b"
+  },
+  "9BOM": {
+    "component": "BEN",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 55,
+    "fit_rmsd": 0.0005006972694102381,
+    "scope": "assembly",
+    "protein_sha256": "1ba8c8139248e0451a9c44f25062dfbdec74b54d2aaaf8790492b7b944bd1ae2"
+  },
+  "7LE0": {
+    "component": "XUY",
+    "chain": "A",
+    "residue": "104",
+    "contacts": 104,
+    "fit_rmsd": 0.0028874093384333665,
+    "scope": "assembly",
+    "protein_sha256": "a66bbdbce0fcc9e62f4412a49f998db7040636a48e84088d9f6b337a15d1d7ec"
+  },
+  "7NGM": {
+    "component": "UAK",
+    "chain": "A",
+    "residue": "401",
+    "contacts": 78,
+    "fit_rmsd": 0.0004959334272841934,
+    "scope": "assembly",
+    "protein_sha256": "5bf55d287f451f3d798e0fe23059457fc25b6ea6c570698c9d05cbaf850a0c31"
+  },
+  "7GNL": {
+    "component": "S1U",
+    "chain": "B",
+    "residue": "404",
+    "contacts": 91,
+    "fit_rmsd": 0.0004990669815304066,
+    "scope": "assembly",
+    "protein_sha256": "86b0da101567a636ac53cc74990b4e4df37ae89da87c5a76498f14df3e123907"
+  },
+  "7HOE": {
+    "component": "WKY",
+    "chain": "B",
+    "residue": "201",
+    "contacts": 48,
+    "fit_rmsd": 0.0004976394196050821,
+    "scope": "assembly",
+    "protein_sha256": "3bc9ea5159ba5c24e9b77027f53676265f238da1ddd7ef0d7bc064b19187dfd3"
+  },
+  "8OHU": {
+    "component": "SJ5",
+    "chain": "AAA",
+    "residue": "501",
+    "contacts": 74,
+    "fit_rmsd": 0.0004982402467864921,
+    "scope": "AAA->A",
+    "protein_sha256": "710c35a52959c661879f32a95510d34cc338253e77e3fe749507f606a22b8e66"
+  },
+  "7OF8": {
+    "component": "VCQ",
+    "chain": "A",
+    "residue": "701",
+    "contacts": 46,
+    "fit_rmsd": 0.0009645942107469255,
+    "scope": "assembly",
+    "protein_sha256": "c478be1a73753c2813beacc8414d61a7170ead71c9176ebbaa089b4a1bc0b0ad"
+  },
+  "8OYZ": {
+    "component": "WXC",
+    "chain": "B",
+    "residue": "201",
+    "contacts": 40,
+    "fit_rmsd": 0.0004885217907134138,
+    "scope": "assembly",
+    "protein_sha256": "443042d8ff1d9aa79859667dc92a3b63bd88254267f011ebb0b83e6ee41cf2c9"
+  },
+  "7FJT": {
+    "component": "SAM",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 105,
+    "fit_rmsd": 0.0120400392662345,
+    "scope": "assembly",
+    "protein_sha256": "e2a5547bcdf25bbc39f072f0fdc7a7f86a55deb8c17f86f6ea889646ebb74a85"
+  },
+  "7XVW": {
+    "component": "BCZ",
+    "chain": "A",
+    "residue": "501",
+    "contacts": 77,
+    "fit_rmsd": 0.0009016784523015583,
+    "scope": "assembly",
+    "protein_sha256": "362ca4b36129ca07682d73337746fbb069f9becc8a6a7ff0e8a0372ec459599d"
+  },
+  "8WLB": {
+    "component": "WEB",
+    "chain": "A",
+    "residue": "401",
+    "contacts": 62,
+    "fit_rmsd": 0.0005056922495541711,
+    "scope": "assembly",
+    "protein_sha256": "3bd31bc8d23dd736bb555d557fdf9fd35b533d4d9daff9fb01548095dac503da"
+  },
+  "7BKW": {
+    "component": "U1E",
+    "chain": "A",
+    "residue": "1101",
+    "contacts": 33,
+    "fit_rmsd": 0.06875309582342855,
+    "scope": "assembly",
+    "protein_sha256": "ab135da46d04d6da7add9f82b4afd528ec7afc46125cb91a6b350ff8efcc0311"
+  },
+  "8BSB": {
+    "component": "DLY",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 55,
+    "fit_rmsd": 0.002479348681121187,
+    "scope": "assembly",
+    "protein_sha256": "57feaeebe577a380e215751b5ccff990255f3be9cb7c83c8c549ce25433957f0"
+  },
+  "8R2B": {
+    "component": "XN0",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 103,
+    "fit_rmsd": 9.494945943462787e-15,
+    "scope": "assembly",
+    "protein_sha256": "77d355aa394bed393af51f0194c46884522e557bb803d46e6c45b39fb4a1ec93"
+  },
+  "7GZX": {
+    "component": "A1AK5",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 83,
+    "fit_rmsd": 0.01562038466900207,
+    "scope": "assembly",
+    "protein_sha256": "9d3d656dad89d024e1123fa3bdfe76a03dc8e7ac3af9b6786e45010a1e23cd9d"
+  },
+  "7ZB3": {
+    "component": "IVG",
+    "chain": "B",
+    "residue": "902",
+    "contacts": 73,
+    "fit_rmsd": 1.3398663226060242e-14,
+    "scope": "assembly",
+    "protein_sha256": "49231317a442e382f5d093fecd6dea7f92e86e12a0c507651e65ef67c4613ace"
+  },
+  "8UL7": {
+    "component": "SIA",
+    "chain": "A",
+    "residue": "416",
+    "contacts": 61,
+    "fit_rmsd": 3.482706676862493e-14,
+    "scope": "assembly",
+    "protein_sha256": "90a822b3f20fe0bb9bab59fbadf56dea63c1e6e96f7c77d33aee6d9591ed11d9"
+  },
+  "8J5E": {
+    "component": "TQR",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 63,
+    "fit_rmsd": 0.0040693002383615,
+    "scope": "assembly",
+    "protein_sha256": "5401e9cb1ae352946621ae1a345e11ed05b813b3a4dc1cd5d8dccd66756f7d86"
+  },
+  "8FX3": {
+    "component": "IMU",
+    "chain": "B",
+    "residue": "301",
+    "contacts": 85,
+    "fit_rmsd": 0.0005073514430946365,
+    "scope": "assembly",
+    "protein_sha256": "eec9c908e847a70de93f69085a643fe22c141acedad866e6684eaefcf1f6fcb2"
+  },
+  "8I61": {
+    "component": "BR8",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 58,
+    "fit_rmsd": 1.1562322524141507e-14,
+    "scope": "assembly",
+    "protein_sha256": "3c372bde6f2ffe8be8aac4338324abb268799b214aa43a2ab13e96a15b0f9951"
+  },
+  "8TRP": {
+    "component": "EPE",
+    "chain": "A",
+    "residue": "401",
+    "contacts": 46,
+    "fit_rmsd": 0.0004921230255637405,
+    "scope": "assembly",
+    "protein_sha256": "4de4e48a7a2273b549e7941e033532b09abf2167f539dfbc7c0a479a075959bd"
+  },
+  "8QK2": {
+    "component": "VTF",
+    "chain": "A",
+    "residue": "303",
+    "contacts": 87,
+    "fit_rmsd": 1.6006232812400785e-14,
+    "scope": "assembly",
+    "protein_sha256": "afad1c4372a557d0b862bdb77aa7b618a2d2b9c7c693c7b1be96929863685049"
+  },
+  "8GFF": {
+    "component": "ZHE",
+    "chain": "A",
+    "residue": "601",
+    "contacts": 60,
+    "fit_rmsd": 0.0005149053390087118,
+    "scope": "assembly",
+    "protein_sha256": "317296a68a08aa5685c30b5fa963a5a70167e566afc984429b99fbe1fdbd66a2"
+  },
+  "7VL7": {
+    "component": "7OU",
+    "chain": "A",
+    "residue": "801",
+    "contacts": 66,
+    "fit_rmsd": 0.0004964902057165339,
+    "scope": "assembly",
+    "protein_sha256": "0ced4ff69f3a50f2a195303e79cf6a551640ad7d36a37c769ce57fb8f7cfba39"
+  },
+  "8CCL": {
+    "component": "FAD",
+    "chain": "A",
+    "residue": "401",
+    "contacts": 170,
+    "fit_rmsd": 0.0031039341179604496,
+    "scope": "assembly",
+    "protein_sha256": "000ab3d0727d6c4cb1de959704ae81f857aa648546e735ade38ff42a0371a6d5"
+  },
+  "7T1G": {
+    "component": "E66",
+    "chain": "B",
+    "residue": "401",
+    "contacts": 94,
+    "fit_rmsd": 9.742922961203196e-15,
+    "scope": "assembly",
+    "protein_sha256": "f2d2366b1fdcc4ffe7bc216850d388cf16cdb2b254ce432cb2a51084572f6ea6"
+  },
+  "5SM7": {
+    "component": "LPU",
+    "chain": "D",
+    "residue": "606",
+    "contacts": 37,
+    "fit_rmsd": 7.777517645711954e-15,
+    "scope": "assembly",
+    "protein_sha256": "3ce258b95a288bf1465cc278af0e38af14ec059aecaa7e5aad941424018ddb0c"
+  },
+  "9GR6": {
+    "component": "SAH",
+    "chain": "A",
+    "residue": "401",
+    "contacts": 108,
+    "fit_rmsd": 0.027366081840333872,
+    "scope": "assembly",
+    "protein_sha256": "45feed41012bf3b6ce84246cd7a8646c6eac5159b3649f55c788b4793cb1386b"
+  },
+  "9F96": {
+    "component": "A1IAW",
+    "chain": "A",
+    "residue": "303",
+    "contacts": 73,
+    "fit_rmsd": 0.006817964751281792,
+    "scope": "assembly",
+    "protein_sha256": "19ca42fdb5fcf4261c10bbb198510d7830d5ac27c2d6e94d973d6565fe9c4e22"
+  },
+  "7YYB": {
+    "component": "QX4",
+    "chain": "B",
+    "residue": "201",
+    "contacts": 50,
+    "fit_rmsd": 0.0013310446692756319,
+    "scope": "assembly",
+    "protein_sha256": "f156307c2a13287e449de0bf8ffa088a03ee008fd31012fecbea28a58aa7d768"
+  },
+  "9FCL": {
+    "component": "SAM",
+    "chain": "A",
+    "residue": "901",
+    "contacts": 93,
+    "fit_rmsd": 0.000494983473453336,
+    "scope": "assembly",
+    "protein_sha256": "5945844634109f55fe56db4bb3ea6bbc091784533c684d23b7329ef38ac8903c"
+  },
+  "8JV3": {
+    "component": "BET",
+    "chain": "A",
+    "residue": "501",
+    "contacts": 61,
+    "fit_rmsd": 0.0009674253016442039,
+    "scope": "assembly",
+    "protein_sha256": "7feb067b8ffe2ee1918899bb76bb8105e2e9a8a77f4ba9c87b2249258d2da94b"
+  },
+  "8RQP": {
+    "component": "P6G",
+    "chain": "A",
+    "residue": "506",
+    "contacts": 74,
+    "fit_rmsd": 0.005703219974055728,
+    "scope": "assembly",
+    "protein_sha256": "f6128374f0e3ad809ea6e9bfe32fc618264beb7c24bd618eb2c284bf1cfdbe95"
+  },
+  "8AOP": {
+    "component": "MW6",
+    "chain": "B",
+    "residue": "202",
+    "contacts": 66,
+    "fit_rmsd": 0.0004872002660166861,
+    "scope": "assembly",
+    "protein_sha256": "be32490ab45bf4170edcf0c96c93b92abda3daf550a83ec71ab537c4fe57373c"
+  },
+  "7GC0": {
+    "component": "L4N",
+    "chain": "A",
+    "residue": "404",
+    "contacts": 65,
+    "fit_rmsd": 0.0005022777916389798,
+    "scope": "assembly",
+    "protein_sha256": "00bbeb6185c693b1a8b131ee205d3d7a2bf893c132bef3cd668a895461cdae8b"
+  },
+  "8QDJ": {
+    "component": "SFG",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 108,
+    "fit_rmsd": 0.00048541602020991606,
+    "scope": "assembly",
+    "protein_sha256": "0464a596bc262d4a08065020a87dea2b930a6d35921658c110111a15cbd322e9"
+  },
+  "8U2T": {
+    "component": "AMP",
+    "chain": "A",
+    "residue": "807",
+    "contacts": 85,
+    "fit_rmsd": 0.0026737198713643836,
+    "scope": "assembly",
+    "protein_sha256": "6f9856044dfa0a5495beabced6e7cded1ff25ae72637b9c6841b8361df670f10"
+  },
+  "8HQQ": {
+    "component": "BGC",
+    "chain": "A",
+    "residue": "501",
+    "contacts": 68,
+    "fit_rmsd": 1.2285100574524214e-14,
+    "scope": "assembly",
+    "protein_sha256": "65491ea2dadede4e193fde12eeee9aff28f4f783b30e166300058601a596ad6b"
+  },
+  "7WA2": {
+    "component": "RKX",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 52,
+    "fit_rmsd": 9.863272714503649e-15,
+    "scope": "assembly",
+    "protein_sha256": "7b2755c53ba877708ec31dc45d200d307fde0776b86ca435a5eb3bbbcb0cffad"
+  },
+  "7LE4": {
+    "component": "K2D",
+    "chain": "A",
+    "residue": "106",
+    "contacts": 107,
+    "fit_rmsd": 0.0029795894486260716,
+    "scope": "assembly",
+    "protein_sha256": "58d7e8b06ef46fa57cbba8a414d365e6a8ed0ae19d018681aa82968debe2302e"
+  },
+  "7NGU": {
+    "component": "UAZ",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 86,
+    "fit_rmsd": 0.0005096797518664843,
+    "scope": "assembly",
+    "protein_sha256": "e0d6db75cc16b387efe887652ba847f58247873d097e83239683b71a0ddbf77d"
+  },
+  "7B2U": {
+    "component": "SQ5",
+    "chain": "A",
+    "residue": "401",
+    "contacts": 77,
+    "fit_rmsd": 0.01648999384343457,
+    "scope": "assembly",
+    "protein_sha256": "3e0fa597ead4a4a6f28bd6221b5515793470fb9c74f6b4bc097259353063d96b"
+  },
+  "7HOC": {
+    "component": "K3J",
+    "chain": "B",
+    "residue": "201",
+    "contacts": 32,
+    "fit_rmsd": 7.020229985677251e-15,
+    "scope": "assembly",
+    "protein_sha256": "72a2304653bda74657bfb02cd940e14d30012c3bebd6f03e077faf3aee21f2c5"
+  },
+  "8OHV": {
+    "component": "VP5",
+    "chain": "AAA",
+    "residue": "601",
+    "contacts": 77,
+    "fit_rmsd": 0.0004998223582998841,
+    "scope": "AAA->A",
+    "protein_sha256": "7ce2a976a76f173cdb5bf6d1514d8ccdf33a92c6bc16711455104146ae145fd6"
+  },
+  "8A46": {
+    "component": "L5F",
+    "chain": "A",
+    "residue": "701",
+    "contacts": 95,
+    "fit_rmsd": 0.0004896324331617079,
+    "scope": "assembly",
+    "protein_sha256": "d8bfc641295e0d9d52bb16cffb272d5820039820e8a235b40de23f7be5de3ca4"
+  },
+  "8OYQ": {
+    "component": "W6T",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 38,
+    "fit_rmsd": 2.176888168006902e-14,
+    "scope": "assembly",
+    "protein_sha256": "2614f7d5dc7bc01c6f49333fdea49771f91b1bd402279453b0f8f2e95e647749"
+  },
+  "7V1B": {
+    "component": "SAH",
+    "chain": "A",
+    "residue": "303",
+    "contacts": 101,
+    "fit_rmsd": 0.013877672130081228,
+    "scope": "assembly",
+    "protein_sha256": "242636fa18d8a1008033df10261974d15b27f70d9aa29b0ddef781da8110792a"
+  },
+  "7XVU": {
+    "component": "G39",
+    "chain": "A",
+    "residue": "501",
+    "contacts": 69,
+    "fit_rmsd": 0.0006461085507484817,
+    "scope": "assembly",
+    "protein_sha256": "245aec8dd69ff71f48738444cc168f00a5fc9d0a714e25567f8bf481a26bc131"
+  },
+  "7H02": {
+    "component": "A1ALS",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 59,
+    "fit_rmsd": 0.0005045296989006846,
+    "scope": "assembly",
+    "protein_sha256": "dd91f605525e23042725604e6e0d74975fd9869f6fb16cb451e0952f8a46f8a1"
+  },
+  "8J5F": {
+    "component": "ADP",
+    "chain": "A",
+    "residue": "302",
+    "contacts": 65,
+    "fit_rmsd": 0.000503295802520451,
+    "scope": "assembly",
+    "protein_sha256": "97dd2106a89819a4e13bb09d6e3dcc7c6a44a78fad58a6d426ef26b9c47f46f7"
+  },
+  "8QK5": {
+    "component": "VN6",
+    "chain": "A",
+    "residue": "303",
+    "contacts": 97,
+    "fit_rmsd": 0.0004792538450756886,
+    "scope": "assembly",
+    "protein_sha256": "3d88d85919d06280279e3a041021846dbf3bba3d46947ea3be8a76d880bb9025"
+  },
+  "5SM8": {
+    "component": "WKA",
+    "chain": "D",
+    "residue": "606",
+    "contacts": 39,
+    "fit_rmsd": 0.0004913036341811506,
+    "scope": "assembly",
+    "protein_sha256": "445834144360c9e6111d228a46eb0e759a1f0179d6586e30154af2f71de83884"
+  },
+  "9F93": {
+    "component": "A1IAV",
+    "chain": "A",
+    "residue": "300",
+    "contacts": 46,
+    "fit_rmsd": 0.003221276183791057,
+    "scope": "assembly",
+    "protein_sha256": "1c6dd2207f97f6315cefc6d8243369b13dd679e6b554930ac7acad0f0af138c6"
+  },
+  "7YY5": {
+    "component": "I7L",
+    "chain": "C",
+    "residue": "201",
+    "contacts": 54,
+    "fit_rmsd": 0.011965676383847228,
+    "scope": "assembly",
+    "protein_sha256": "248bf458309d1ac7de826de2a57964127c6a6543910f1daf867047ff88996716"
+  },
+  "7PJK": {
+    "component": "7SE",
+    "chain": "A",
+    "residue": "202",
+    "contacts": 64,
+    "fit_rmsd": 1.6172863213831314e-14,
+    "scope": "assembly",
+    "protein_sha256": "6bcdeaf5ed9ebd22b56983f747774f924191e9e9f64713ef449308e3c08b9dac"
+  },
+  "7H0S": {
+    "component": "A1ANI",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 84,
+    "fit_rmsd": 0.0005034317790887584,
+    "scope": "assembly",
+    "protein_sha256": "73f297d15a1014b31768605b134edbe0f3dccdfeddf1888fbd2ad9288cc7af64"
+  },
+  "7LE2": {
+    "component": "K20",
+    "chain": "A",
+    "residue": "101",
+    "contacts": 109,
+    "fit_rmsd": 0.0018881012057244254,
+    "scope": "assembly",
+    "protein_sha256": "fb24c7f855b0018a0dd73954971e3c211f1764e6f8da550d8a6f47801a48e2ed"
+  },
+  "7NGG": {
+    "component": "U9W",
+    "chain": "C",
+    "residue": "301",
+    "contacts": 79,
+    "fit_rmsd": 9.097999331813308e-15,
+    "scope": "assembly",
+    "protein_sha256": "20378c565d72964e5841554933357c71a03280eb62bd202bb3a976ba8d93b1c5"
+  },
+  "8I6A": {
+    "component": "ORO",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 53,
+    "fit_rmsd": 0.011432044560808274,
+    "scope": "assembly",
+    "protein_sha256": "aff4006afe6cb4602683d0655ff2e1d6c823160da5ac9c460effdfe469cc8abb"
+  },
+  "8GF0": {
+    "component": "UM9",
+    "chain": "A",
+    "residue": "601",
+    "contacts": 60,
+    "fit_rmsd": 0.00049108073413186,
+    "scope": "assembly",
+    "protein_sha256": "e59299d0b0def6e80e7f19cef2fbf04011db61ba922682957aff28d31f2ba6a3"
+  },
+  "8RDS": {
+    "component": "A1HZ6",
+    "chain": "A",
+    "residue": "202",
+    "contacts": 70,
+    "fit_rmsd": 0.0005074862190381568,
+    "scope": "assembly",
+    "protein_sha256": "35294c74e55978b161f8d3e271a1d58b139ab08f99715e8c062b71457fe8910a"
+  },
+  "7GCJ": {
+    "component": "LJ0",
+    "chain": "A",
+    "residue": "404",
+    "contacts": 67,
+    "fit_rmsd": 0.0004991899212100602,
+    "scope": "assembly",
+    "protein_sha256": "69d46a014a0ac37097d6bc2e5a83ac5e4aa08d51a0eaacb0ddc43a40951b5a0c"
+  },
+  "7LE5": {
+    "component": "K2E",
+    "chain": "A",
+    "residue": "105",
+    "contacts": 112,
+    "fit_rmsd": 0.004749247577321458,
+    "scope": "assembly",
+    "protein_sha256": "ff3d5932510912ef87c807751960d68e94c782e30842252db7b408ea65967100"
+  },
+  "7NGX": {
+    "component": "UBQ",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 105,
+    "fit_rmsd": 0.0004907519896625616,
+    "scope": "assembly",
+    "protein_sha256": "ce29be373a8fb8c4d291565b6a503b6a1590450c3ce15157128c542386133a0c"
+  },
+  "7NEO": {
+    "component": "U9H",
+    "chain": "AAA",
+    "residue": "401",
+    "contacts": 73,
+    "fit_rmsd": 0.00048716250025521797,
+    "scope": "AAA->A",
+    "protein_sha256": "645c2dcefbed62ef885fc245ac5c8b253c11720b4d5758cf558dd34d6a4696da"
+  },
+  "7H01": {
+    "component": "A1ALR",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 83,
+    "fit_rmsd": 0.008905224172382526,
+    "scope": "assembly",
+    "protein_sha256": "9930c89dabb7c13e11d76d97abc3339f94e414465ed6bdc5a968375c05085cf7"
+  },
+  "8I65": {
+    "component": "5CU",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 59,
+    "fit_rmsd": 0.0004953857474196241,
+    "scope": "assembly",
+    "protein_sha256": "f68a045efae9da09255bdc46aa405baf16a39c324c079e895bb9dc39555d7336"
+  },
+  "9F95": {
+    "component": "A1IAU",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 58,
+    "fit_rmsd": 0.001704549969410884,
+    "scope": "assembly",
+    "protein_sha256": "a541c3a120373fbf10ed805565b21189a6eaed7f3625b290ce0c56cfbbd233d0"
+  },
+  "7H0Q": {
+    "component": "A1AMV",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 67,
+    "fit_rmsd": 0.01610867389467552,
+    "scope": "assembly",
+    "protein_sha256": "0f14fa73c969de062302c89e5314f3141219fed4b9f6b944a7b227d17e3370da"
+  },
+  "7PHZ": {
+    "component": "X77",
+    "chain": "B",
+    "residue": "401",
+    "contacts": 87,
+    "fit_rmsd": 0.021971024672914195,
+    "scope": "assembly",
+    "protein_sha256": "7622039fe000efdca4155e99a4b50315bbc16446a65f30edbc3af31ced5cefa2"
+  },
+  "8OGX": {
+    "component": "VGO",
+    "chain": "A",
+    "residue": "501",
+    "contacts": 77,
+    "fit_rmsd": 1.606756488728836e-14,
+    "scope": "assembly",
+    "protein_sha256": "61c1641ddfe8851be88886f0c7d8878dfa3a35474b580b76d7d204df2406f1fb"
+  },
+  "7V1C": {
+    "component": "SFG",
+    "chain": "A",
+    "residue": "404",
+    "contacts": 102,
+    "fit_rmsd": 0.002152781072434919,
+    "scope": "assembly",
+    "protein_sha256": "a3eec04f03208d59e3d1ed841ced9799aa0102791aaaaa65675d6dc9364ede4f"
+  },
+  "7GZZ": {
+    "component": "A1AK7",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 83,
+    "fit_rmsd": 0.013462797957865185,
+    "scope": "assembly",
+    "protein_sha256": "cf2e80386308d1dbc1f8c94e3ecbedfa72ac2954b0e9b6a61647bca13f7e4136"
+  },
+  "7GCE": {
+    "component": "LDX",
+    "chain": "A",
+    "residue": "404",
+    "contacts": 75,
+    "fit_rmsd": 0.00048249701624426095,
+    "scope": "assembly",
+    "protein_sha256": "fb4604c7e3929042c0550a02a4610a8b9438b78d67fcf948d1d623a9e3f103e7"
+  },
+  "7GLF": {
+    "component": "R8X",
+    "chain": "A",
+    "residue": "407",
+    "contacts": 73,
+    "fit_rmsd": 0.0004961372354065217,
+    "scope": "assembly",
+    "protein_sha256": "b245cfc3de4c85ec82db58d5f41e7d632f984b7a3970b0905452f388a08710d9"
+  },
+  "7GZV": {
+    "component": "A1AK3",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 89,
+    "fit_rmsd": 5.9804022338676615e-15,
+    "scope": "assembly",
+    "protein_sha256": "d2c20cffb453824860dbbbd7876d74b332660cd1c75500a32ade8530503c85d9"
+  },
+  "7LDZ": {
+    "component": "065",
+    "chain": "A",
+    "residue": "101",
+    "contacts": 104,
+    "fit_rmsd": 0.005565650529315936,
+    "scope": "assembly",
+    "protein_sha256": "67cc246b3a999d54255f723564931614670f180a1ac4c509becc13b982ffcb62"
+  },
+  "7NGY": {
+    "component": "UBN",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 89,
+    "fit_rmsd": 0.0005004519510790308,
+    "scope": "assembly",
+    "protein_sha256": "3830ecf81a8dd057e6f8c6adb6fdeeeae67439571cb3f91b0e5038af688741e8"
+  },
+  "7LDY": {
+    "component": "DJR",
+    "chain": "A",
+    "residue": "104",
+    "contacts": 101,
+    "fit_rmsd": 0.0035012625055313752,
+    "scope": "assembly",
+    "protein_sha256": "89347f81dd7eff15d93bda6624bf8c47828996634b5ccc0d3ab75e61aa5490fa"
+  },
+  "7GAW": {
+    "component": "KG9",
+    "chain": "A",
+    "residue": "406",
+    "contacts": 80,
+    "fit_rmsd": 0.0004997226316806352,
+    "scope": "assembly",
+    "protein_sha256": "bd55f3b7e634f3a4c1b9462629bce51d41e87815090bede06c2b20e86a5275c3"
+  },
+  "8OHT": {
+    "component": "VON",
+    "chain": "AAA",
+    "residue": "501",
+    "contacts": 76,
+    "fit_rmsd": 0.0004906705312558564,
+    "scope": "AAA->A",
+    "protein_sha256": "41acb6ca4fa07129b67180cf6251ec7728f57bd7ea5c55958ead506cf80450e1"
+  },
+  "7GZY": {
+    "component": "A1AK6",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 84,
+    "fit_rmsd": 0.02160110006615521,
+    "scope": "assembly",
+    "protein_sha256": "c8368aa24a6ae694118bb5ab1dada5e99303e41cfe35bacb324da129a1b648ac"
+  },
+  "8GEZ": {
+    "component": "ZMB",
+    "chain": "A",
+    "residue": "601",
+    "contacts": 51,
+    "fit_rmsd": 7.167226773186307e-15,
+    "scope": "assembly",
+    "protein_sha256": "cb6a6555c1ea2a9905eda76abafd08ef9ff16eaa87fb6f32d207f2527f362060"
+  },
+  "7LE6": {
+    "component": "A61",
+    "chain": "A",
+    "residue": "101",
+    "contacts": 112,
+    "fit_rmsd": 0.00305620676488412,
+    "scope": "assembly",
+    "protein_sha256": "06ad8a68b2b0c4d14167a5d1b0dcddf95e4a48c5c6848d7bed5739767c980a4f"
+  },
+  "7NGJ": {
+    "component": "UAT",
+    "chain": "A",
+    "residue": "301",
+    "contacts": 74,
+    "fit_rmsd": 0.0004993246353901406,
+    "scope": "assembly",
+    "protein_sha256": "ecf55aacf5b0c3e56cede885361bb14682a32e4cc9eb7c866762efc389d33488"
+  },
+  "7GLA": {
+    "component": "R7F",
+    "chain": "A",
+    "residue": "407",
+    "contacts": 75,
+    "fit_rmsd": 0.0005084631444999838,
+    "scope": "assembly",
+    "protein_sha256": "191332ac610204078d90f201b053d715ddb2c2a9db33f07b557123390135217c"
+  },
+  "7GZW": {
+    "component": "A1AK4",
+    "chain": "A",
+    "residue": "201",
+    "contacts": 92,
+    "fit_rmsd": 0.012410546480073859,
+    "scope": "assembly",
+    "protein_sha256": "ba30038b415296e2854ebf4c8920410e5504d7fb2a816780091802f0ac25013f"
+  },
+  "7GC1": {
+    "component": "L7F",
+    "chain": "A",
+    "residue": "404",
+    "contacts": 70,
+    "fit_rmsd": 0.0005094249301416047,
+    "scope": "assembly",
+    "protein_sha256": "62029b64e1944169dd6c1feb519b1c8f7af42e51d9546388b92d41d09570c155"
+  },
+  "7GL3": {
+    "component": "R4X",
+    "chain": "A",
+    "residue": "406",
+    "contacts": 74,
+    "fit_rmsd": 0.0004960751152184744,
+    "scope": "assembly",
+    "protein_sha256": "4dd2894225545d095dba9feed885ec283bff45f435f259ba06761ce55e1698f5"
+  }
+}

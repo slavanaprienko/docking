@@ -1,0 +1,11 @@
+{
+  "pair_sha256": "751146cdd7964f2d05cc94f8013bb6310431fd04b8f21d63e2535f5e0fdc5ee9",
+  "original_cases": 178,
+  "desired_cases": 178,
+  "eligible_cases": 2708,
+  "eligible_pockets": 84,
+  "training_endpoints": 10805,
+  "excluded_endpoints": 13239,
+  "candidate_sha256": "6a3126824257fd30c7024303b678224843be19aaa2a2d17ad1c73643a38adde4",
+  "exclusion_sha256": "33576a388e4fdb5a0a70966560179191cd8cea44059913bef010f8bbae1f0862"
+}

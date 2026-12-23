@@ -275,6 +275,8 @@ The paired-search model was fitted on 2,500 external ordinary and Weft search pa
 
 All cells use the joint valid top-1 endpoint after Fender. The first cohort replays the matched stored shortlists and the second uses fresh paired native search. [Moderate results](weft-paired-moderate-results.csv) · [High-flexibility results](weft-paired-highflex-results.csv).
 
+Knot adds 52 descriptors of cooperative ligand–receptor interactions, including capacity-aware hydrogen bonds, polar and hydrophobic contact networks, charge competition and local strain. The matched external ablation increased held-out geometric recovery from 115 to 118/222 before gating, and 115 to 117 after the calibration-selected gate. On the 210 high-flexibility benchmark cases it recovered 46 valid first poses, compared with 40 for the matched paired ranker without Knot and 49 for independently selected Weft poses. On the moderate-flexibility cohort the corresponding counts were 398, 397 and 428. [High-flexibility ablation](knot-highflex-results.csv) · [Moderate-flexibility ablation](knot-moderate-results.csv).
+
 ## Geometric coverage before candidate pruning
 
 We investigated the complete saved ordinary native archives using the pinned symmetry-aware RMSD implementation. Element-distance bounds safely reject far-away poses before exact mapping. These counts indicate whether any pose within each stage has RMSD ≤2 Å. They do not measure the 20 physical checks or predict achievable first-pose accuracy.
@@ -285,8 +287,9 @@ We investigated the complete saved ordinary native archives using the pinned sym
 | PoseBusters v2 | 308 | 260 | 272 | 283 | 286 (92.9%) |
 | Wierbowski | 178 | 78 | 88 | 102 | 134 (75.3%) |
 | Tide | 33 | 23 | 23 | 24 | 29 (87.9%) |
+| PoseX-CD | 463 | 278 | 292 | ≥307 | ≥372 (80.3%) |
 
-Every available archive in these four cohorts has an exact threshold-existence result. The largest pruning loss is in Astex, where 195 geometrically recoverable cases have no near-native candidate among the retained poses. [Per-case coverage](raw-archive-coverage.csv) · [Diagnostic implementation](score_raw_archive_oracle.py).
+The four non-PoseX cohorts have an exact threshold-existence result for every available archive. PoseX native nine and 24 are also exact. The larger PoseX stages report verified lower bounds after screening with a fixed protein transform and checking promising candidates with the official per-pose alignment. The largest proven pruning loss is in Astex, where 195 geometrically recoverable cases have no near-native candidate among the retained poses. [Per-case coverage](raw-archive-coverage.csv) · [Diagnostic implementation](score_raw_archive_oracle.py).
 
 ## Experiment environment
 

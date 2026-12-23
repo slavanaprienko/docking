@@ -1,10 +1,18 @@
 # Docking benchmarks
 
-For the current CPU and GPU comparison, see [PoseX-CD Human 463 — Independent Pocket](independent/README.md). The studies below use earlier workflows and scoring rules.
+The [benchmark leaderboards](leaderboard/README.md) are the central record of engine performance, regenerated from frozen rosters and per-case measurements.
 
-For Docking 0.9, start with the [paired human PoseX study](results/precision09/README.md), the [aligned external comparison](results/precision09/aligned/README.md) and the [geometry model fit](pose_refinement/physics/README.md). To apply the model to your own pocket, follow the [calibration example](../docs/preparation.md#calibrate-a-pocket-for-precision-ranking).
+- [CPU engines](leaderboard/CPU.md) — Trim, Vina, QuickVina, smina and both GNINA configurations.
+- [GPU engines](leaderboard/GPU.md) — Mooring and the GPU comparisons on PoseX.
+- [Cohorts and information protocols](leaderboard/COHORTS.md) — original and expanded datasets, reference alignment and measurement sources.
+- [Runtime measurements](leaderboard/TIMING.md) — hardware-specific timing and attempt coverage.
+- [Trim research](leaderboard/RESEARCH.md) — evaluated research configurations and candidate coverage.
 
-Start with the [project quick start](../README.md#install-and-run) and the [research snapshot](results/README.md). The snapshot includes selected protocols and measured outputs. Paths beginning with `build-` identify historical run archives. These directories are absent from the public package. The small native harness and its deposited inputs are available in a clean checkout.
+See [CPU protocols](cpu/README.md), [PoseX independent-pocket protocol](independent/README.md), [AlignDockBench](aligndock/README.md) and [Tide](tide/PROTOCOL.md) for reproducible preparation and evaluation procedures. The [CPU extension scripts](cpu/extension/) select new cases, run pinned comparators on isolated Linux cores and export the shared outcome schema.
+
+## Native development harness
+
+The small native harness and its deposited inputs are available in a clean checkout. Earlier studies and model-fit records remain in [research results](results/README.md).
 
 The development panel contains five public RCSB PDB complexes. The separate holdout contains four structures selected from the Astex Diverse Set before running Docking on them. The structures and ligand definitions come directly from RCSB in mmCIF and CCD CIF format. The Astex panel uses the deposited coordinates and CCD ligand geometries with the protocol below. The original Astex publication used its own preparation protocol. [Astex Diverse Set paper](https://doi.org/10.1021/jm061277y), [PoseBench Astex manifest](https://huggingface.co/datasets/BioinfoMachineLearning/astex_diverse_set/blob/main/test.csv).
 

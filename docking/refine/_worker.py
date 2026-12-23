@@ -42,7 +42,7 @@ class LibrarySearch:
     protocol. A failed or timed-out stream is never used for another request.
     """
 
-    def __init__(self, binary, receptor, center, size, *, chain, ranker, threads, seed, timeout, budget="full"):
+    def __init__(self, binary, receptor, center, size, *, chain, ranker, threads, seed, timeout, budget="full", pocket_triplets=False):
         self.args = binary, receptor, center, size
         self.kwargs = dict(chain=chain, ranker=ranker, threads=threads, seed=seed, timeout=timeout)
         self.box = archive._box(center, size)
@@ -54,6 +54,9 @@ class LibrarySearch:
         if budget != "full":
             self.command.extend(("--search-budget", budget))
             self.kwargs["budget"] = budget
+        if pocket_triplets:
+            self.command.append("--pocket-triplets")
+            self.kwargs["pocket_triplets"] = True
         self.seed = seed
         self.timeout = timeout
         self.process = None

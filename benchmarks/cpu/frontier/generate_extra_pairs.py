@@ -88,7 +88,7 @@ if __name__=='__main__':
         family=json.loads((path/'preparation.json').read_text())['accession'].split('-')[0]
         families[family].append(path.name)
     rows=[]
-    with ProcessPoolExecutor(2)as pool:
+    with ProcessPoolExecutor(int(os.environ.get("DOCKING_EXPERIMENT_WORKERS","2")))as pool:
         jobs=[pool.submit(align_pairs,(k,v))for k,v in families.items()if len(v)>1]
         for job in as_completed(jobs):
             family,pairs=job.result();rows.extend(pairs);print(family,len(pairs),len(rows),flush=True)

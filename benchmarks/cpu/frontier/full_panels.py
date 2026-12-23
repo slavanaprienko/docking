@@ -2,7 +2,7 @@
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 from tempfile import TemporaryDirectory
-import hashlib,json,shutil,sys,time
+import hashlib,json,shutil,sys,time,os
 import numpy as np
 from docking.refine import __main__ as cli
 
@@ -37,7 +37,8 @@ def run(row):
         args+=['--site',str(site),'--rosette','--site-search','1.6','--site-extra']
     else:
         center,size=json.loads((source/'box.json').read_text())
-        args+=['--center',*map(str,center),'--size',*map(str,size),'--meridian-model',str(root/'meridian.txt')]
+        args+=['--center',*map(str,center),'--size',*map(str,size)]
+        if panel!='astex':args+=['--meridian-model',str(root/'meridian.txt')]
     start=time.perf_counter();status=1
     try:
         with TemporaryDirectory() as tmp:
@@ -70,6 +71,6 @@ if __name__=='__main__':
         roster.extend(dict(panel='posex',key=key,site=1) for key in keys)
     roster.sort(key=lambda r:hashlib.sha256(('frontier-full-v1-'+r['panel']+r['key']).encode()).digest())
     print('attempts',len(roster),flush=True)
-    with ProcessPoolExecutor(3) as pool:
+    with ProcessPoolExecutor(int(os.environ.get("DOCKING_EXPERIMENT_WORKERS", "3"))) as pool:
         for row in pool.map(run,roster,chunksize=2):print(*row,flush=True)
     if 'posex' in panels:(posex_root/'finished').touch()

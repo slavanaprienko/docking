@@ -20,6 +20,8 @@ from train_sextant import aligned_marker, ligand_info, root, corpus, blocked
 
 output=root/'quay';output.mkdir(exist_ok=True)
 budget=os.environ.get('DOCKING_CROSSDOCK_BUDGET','full')
+collect_atoms=os.environ.get('DOCKING_CROSSDOCK_ATOMS')=='1'
+training_threads=int(os.environ.get('DOCKING_TRAIN_THREADS','3'))
 model_path=Path('benchmarks/weights/refinement').resolve();native_path=Path('build/libdocking-rigid.dylib').resolve()
 binary=Path('build/docking-pose-archive').resolve();ranker=Path('benchmarks/weights/pose-pool.fdpose').resolve()
 
@@ -85,9 +87,17 @@ def run(pair):
             for match in matches:
                 delta = changed - reference[np.asarray(match)]
                 shortlist_rmsd = np.minimum(shortlist_rmsd, np.sqrt(np.square(delta).sum(2).mean(1)))
+            extra={}
+            if collect_atoms:
+                from docking.refine.choice import _native
+                from docking.refine.choice._environment import AtomEnvironment
+                environment=AtomEnvironment.from_files(receptor,ligand)
+                local=_native.transform(_native.kernels(native),environment,changed,tuple(names),1)
+                extra=dict(atom_environment=local.astype(np.float16),edges=environment.ligand.edges,
+                           shortlist_energy=energy[selected].astype(np.float32))
             partial = dest.with_suffix('.tmp.npz')
             np.savez_compressed(partial,features=features,rmsd=rmsd.astype(np.float32),base=int(selecting[0]),family=family,
-                                shortlist=shortlist,short_box=short_box,shortlist_rmsd=shortlist_rmsd.astype(np.float32),budget=budget)
+                                shortlist=shortlist,short_box=short_box,shortlist_rmsd=shortlist_rmsd.astype(np.float32),budget=budget,**extra)
             partial.replace(dest)
             return pair,'ok',len(xyz),int(rmsd.min()<=2),int(rmsd[selecting[0]]<=2)
     except Exception as error:return pair,'failed',repr(error)
@@ -107,7 +117,7 @@ def train():
     a=lgb.Dataset(xt,yt,group=nt);b=lgb.Dataset(xv,yv,group=nv,reference=a)
     params=dict(objective='lambdarank',metric='ndcg',ndcg_eval_at=[1,5],label_gain=[0.,.12,.35,.65,1.],learning_rate=.045,
                 num_leaves=31,max_depth=8,min_data_in_leaf=100,feature_fraction=.8,bagging_fraction=.85,bagging_freq=1,
-                lambda_l2=3.,max_bin=63,num_threads=3,seed=17,verbosity=-1)
+                lambda_l2=3.,max_bin=63,num_threads=training_threads,seed=17,verbosity=-1)
     model=lgb.train(params,a,num_boost_round=300,valid_sets=[b],callbacks=[lgb.log_evaluation(30)])
     print('training and validation pairs',len(train),len(valid),'validation oracle',sum(r['rmsd'].min()<=2 for r in valid),
           'baseline',sum(r['rmsd'][int(r['base'])]<=2 for r in valid),flush=True)
@@ -159,6 +169,6 @@ if __name__=='__main__':
     # uses every aligned pair, including those without a near-native candidate.
     pairs.sort(key=lambda p:hashlib.sha256(('quay-v1-'+p).encode()).digest())
     n=int(sys.argv[1])if len(sys.argv)>1 else len(pairs)
-    with ProcessPoolExecutor(3) as pool:
+    with ProcessPoolExecutor(int(os.environ.get("DOCKING_CROSSDOCK_WORKERS","3"))) as pool:
         for r in pool.map(run,pairs[:n],chunksize=2):print(*r,flush=True)
     if n>=100:train()

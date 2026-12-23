@@ -33,6 +33,7 @@ struct Options {
     std::filesystem::path historical_guide, historical_output, site_field;
     float site_strength = 1.6f;
     bool site_extra = false;
+    bool pocket_triplets = false;
     std::string chain;
     std::optional<dock::Vec> center, size;
     std::uint64_t seed = 1;
@@ -76,6 +77,7 @@ Options parse(int argc, char** argv) {
         else if (name == "--site-field") options.site_field = value();
         else if (name == "--site-strength") options.site_strength = coordinate(value());
         else if (name == "--site-extra") options.site_extra = true;
+        else if (name == "--pocket-triplets") options.pocket_triplets = true;
         else if (name == "--historical-guide") options.historical_guide = value();
         else if (name == "--historical-output") options.historical_output = value();
         else if (name == "--historical-arms") {
@@ -344,6 +346,108 @@ public:
     }
 };
 
+// Derive candidate contact triangles directly from chemically typed minima
+// of the receptor's energy maps. No previous bound molecule is required.
+std::vector<dock::ContactTriplet> pocket_triplets(const dock::Grid& grid,
+        const dock::Ligand& ligand, std::span<const dock::Atom> receptor) {
+    using dock::ContactKind;
+    struct Anchor {
+        dock::ContactPoint point;
+        float score;
+    };
+    constexpr unsigned kinds = 5;
+    if (ligand.heavy_atoms.size() < 6 || ligand.heavy_atoms.size() > 96) return {};
+    std::array<std::vector<Anchor>, kinds> candidates;
+    std::array<unsigned, kinds> counts{};
+    std::array<bool, dock::type_count> visited{};
+    for (const auto index : ligand.heavy_atoms) {
+        const auto type = ligand.atoms[index].type;
+        const auto chem = dock::chemistry(type);
+        const std::array<bool, kinds> matches{chem.donor, chem.acceptor, chem.charge > 0,
+                                               chem.charge < 0, chem.hydrophobic};
+        for (unsigned kind = 0; kind < kinds; ++kind) counts[kind] += matches[kind];
+        if (visited[dock::type_index(type)]) continue;
+        visited[dock::type_index(type)] = true;
+        const auto anchors = grid.anchors(type);
+        for (unsigned k = 0; k < std::min<std::size_t>(8, anchors.size()); ++k) {
+            const auto point = anchors[k];
+            const auto energy = grid.sample(type, point).score;
+            for (unsigned kind = 0; kind < kinds; ++kind) {
+                if (!matches[kind]) continue;
+                dock::Vec direction{};
+                if (kind < 2) {
+                    float nearest = 3.8f;
+                    for (const auto& atom : receptor) {
+                        const auto other = dock::chemistry(atom.type);
+                        if (!(kind == 0 ? other.acceptor : other.donor)) continue;
+                        const auto delta = atom.position - point;
+                        const float distance = dock::length(delta);
+                        if (distance > 2.1f && distance < nearest) {
+                            nearest = distance;
+                            direction = delta * (1.f / distance);
+                        }
+                    }
+                }
+                candidates[kind].push_back({{static_cast<ContactKind>(kind), point, direction}, energy});
+            }
+        }
+    }
+    std::vector<Anchor> kept;
+    for (auto& group : candidates) {
+        std::stable_sort(group.begin(), group.end(), [](const auto& a, const auto& b) { return a.score < b.score; });
+        std::vector<Anchor> different;
+        for (const auto& anchor : group) {
+            if (std::ranges::any_of(different, [&](const auto& previous) {
+                    return dock::length(anchor.point.position - previous.point.position) < 1.4f;
+                })) continue;
+            different.push_back(anchor);
+            if (different.size() == 5) break;
+        }
+        kept.insert(kept.end(), different.begin(), different.end());
+    }
+    float extent = 0.f;
+    for (const auto i : ligand.heavy_atoms)
+        for (const auto j : ligand.heavy_atoms)
+            extent = std::max(extent, dock::length(ligand.atoms[i].position - ligand.atoms[j].position));
+    const float maximum = std::min(14.f, extent * 1.4f + 1.f);
+    struct Triangle { dock::ContactTriplet points; float score; };
+    std::vector<Triangle> options;
+    for (unsigned a = 0; a < kept.size(); ++a) for (unsigned b = a + 1; b < kept.size(); ++b)
+        for (unsigned c = b + 1; c < kept.size(); ++c) {
+            const dock::ContactTriplet points{kept[a].point, kept[b].point, kept[c].point};
+            std::array<unsigned, kinds> needed{};
+            for (const auto& p : points) ++needed[static_cast<unsigned>(p.kind)];
+            bool compatible = true;
+            for (unsigned k = 0; k < kinds; ++k) compatible &= needed[k] <= counts[k];
+            if (!compatible || (needed[4] == 3 && counts[0] + counts[1] + counts[2] + counts[3] > 0)) continue;
+            const auto ab = points[1].position - points[0].position;
+            const auto ac = points[2].position - points[0].position;
+            const auto bc = points[2].position - points[1].position;
+            const float longest = std::max({dock::length(ab), dock::length(ac), dock::length(bc)});
+            const float shortest = std::min({dock::length(ab), dock::length(ac), dock::length(bc)});
+            if (shortest < 2.f || longest > maximum) continue;
+            const float area = dock::length(dock::cross(ab, ac)) / (longest * longest);
+            if (area < .16f) continue;
+            const float score = kept[a].score + kept[b].score + kept[c].score - .6f * area;
+            options.push_back({points, score});
+        }
+    std::stable_sort(options.begin(), options.end(), [](const auto& a, const auto& b) { return a.score < b.score; });
+    std::vector<dock::ContactTriplet> result;
+    for (const auto& candidate : options) {
+        if (std::ranges::any_of(result, [&](const auto& previous) {
+                for (const auto& point : candidate.points) {
+                    if (!std::ranges::any_of(previous, [&](const auto& p) {
+                        return p.kind == point.kind && dock::length(p.position - point.position) < 1.6f;
+                    })) return false;
+                }
+                return true;
+            })) continue;
+        result.push_back(candidate.points);
+        if (result.size() == 24) break;
+    }
+    return result;
+}
+
 std::string build_archive(const Options& options, std::span<const dock::Atom> receptor,
                           const dock::Ligand& ligand, const dock::PoseRanker* ranker,
                           PocketGrid& grids) {
@@ -371,6 +475,8 @@ std::string build_archive(const Options& options, std::span<const dock::Atom> re
     search.modes = mode_limit;
     search.seed = options.seed;
     search.threads = options.threads;
+    auto triplets = options.pocket_triplets ? pocket_triplets(grid, ligand, receptor) : std::vector<dock::ContactTriplet>{};
+    search.contact_triplets = triplets;
     std::vector<dock::Result> pool;
     const bool guided = !options.site_field.empty();
     std::vector<dock::SiteMarker> marker;

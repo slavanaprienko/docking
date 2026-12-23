@@ -194,7 +194,7 @@ def _run(command, timeout):
 
 
 def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=None, training=False,
-            timeout=120, threads=1, budget="full", site_field=None, site_strength=1.6, site_extra=False):
+            timeout=120, threads=1, budget="full", site_field=None, site_strength=1.6, site_extra=False, pocket_triplets=False):
     """Run the native thorough exporter on prepared mmCIF and CCD inputs.
 
     Center and independent box widths are in angstroms. Ranker is an FDPOSE1
@@ -222,6 +222,8 @@ def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=
             command.append("--site-extra")
     elif site_extra:
         raise ValueError("Additional site search requires a marker")
+    if pocket_triplets:
+        command.append("--pocket-triplets")
     if workers != 1:
         command.extend(("--threads", str(workers)))
     mode = 0

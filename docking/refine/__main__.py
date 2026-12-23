@@ -65,6 +65,8 @@ def predict_one(args, binary, native, receptor, chain, center, path, row, out, s
             field.write_text("\n".join(" ".join(map(str, [*xyz, int(z)]))
                                        for xyz, z in zip(args.site_prior.points, args.site_prior.elements)) + "\n")
             site_options = dict(site_field=field, site_strength=args.site_search, site_extra=args.site_extra)
+        if args.pocket_triplets:
+            site_options["pocket_triplets"] = True
         pool = predict(binary, receptor, path, center, args.size, chain=chain or "", seed=args.seed,
                        ranker=args.pose_ranker, timeout=args.timeout, threads=args.threads, budget=args.search_budget,
                        **site_options)
@@ -82,9 +84,9 @@ def predict_one(args, binary, native, receptor, chain, center, path, row, out, s
             plan = plan_history(graph, templates, query_source_id=row["id"], pocket_center=center)
         if args.site_prior is not None:
             options.update(inlay=args.site_prior, elements=[a.GetAtomicNum() for a in graph.GetAtoms()])
-        if args.site_early or args.meridian_model is not None or args.sextant_model is not None:
+        if args.site_early or args.meridian_model is not None or args.sextant_model is not None or args.wide_rank:
             from .frontier import predict as rank_precision
-            options.update(site_early=args.site_early, meridian_model=args.meridian_model, sextant_model=args.sextant_model)
+            options.update(site_early=args.site_early, meridian_model=args.meridian_model, sextant_model=args.sextant_model, wide_rank=args.wide_rank)
         result = rank_precision(receptor, path, pool, args.model_dir, native,
                                 plan=plan, examples=examples, **options)
     else:
@@ -155,7 +157,7 @@ def run(args):
         if len(prepared) > 1 and args.site_search is None:
             session = LibrarySearch(binary, receptor, center, args.size, chain=chain or "",
                                     ranker=args.pose_ranker, threads=args.search_workers or args.threads, seed=args.seed,
-                                    timeout=args.timeout, budget=args.search_budget)
+                                    timeout=args.timeout, budget=args.search_budget, pocket_triplets=args.pocket_triplets)
         cache = reuse_receptor() if len(prepared) > 1 else nullcontext()
         with cache, session as worker, executor as queue:
             for path, row, search in pipeline(queue, worker, prepared):
@@ -199,6 +201,10 @@ def run(args):
             report.update(site_search=args.site_search, site_extra=args.site_extra)
         if args.arclight:
             report["arclight"] = True
+        if args.pocket_triplets:
+            report["pocket_triplets"] = True
+        if args.wide_rank:
+            report["wide_rank"] = True
         if args.pocket:
             report["pocket_sha256"] = digest(args.pocket / "pocket.json")
         (out / "run.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -245,6 +251,8 @@ def main(argv=None, *, prog=None):
     p.add_argument("--meridian-model", type=Path, help="Optional external-training nonlinear ranker")
     p.add_argument("--sextant-model", type=Path, help="Optional template-conditioned ranker")
     p.add_argument("--arclight", action="store_true", help="Generate additional independent ligand conformations")
+    p.add_argument("--pocket-triplets", action="store_true", help="Generate initial placements from receptor pharmacophore triangles")
+    p.add_argument("--wide-rank", action="store_true", help="Evaluate chemical and physical corrections before narrowing the native archive")
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--threads", type=int, default=1, help="Native search and refinement workers per ligand (1 to 256)")
     p.add_argument("--modes", type=int, default=9)
@@ -266,7 +274,7 @@ def main(argv=None, *, prog=None):
         p.error("--inlay and --rosette require precision and either --site or --cocrystal-instance")
     if args.site_search is not None and (not args.rosette or args.pipeline or not 0 < args.site_search <= 8):
         p.error("--site-search requires --rosette, no pipeline, and a strength in (0, 8]")
-    if (args.site_early or args.meridian_model is not None or args.sextant_model is not None) and (args.method != "precision" or args.pocket):
+    if (args.site_early or args.meridian_model is not None or args.sextant_model is not None or args.wide_rank) and (args.method != "precision" or args.pocket):
         p.error("Experimental ranking requires an ordinary precision workflow")
     if (args.site_early or args.sextant_model is not None) and not args.rosette:
         p.error("Site-aware ranking requires --rosette")

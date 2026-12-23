@@ -4,6 +4,8 @@ Dock small molecules into known protein pockets. **Trim** runs on CPUs and **Moo
 
 On the 1,112-case Astex Non-native benchmark, Trim recovered **343 physically valid first poses**, compared with 342 for GNINA default and 164 for AutoDock Vina. Trim averaged **2.88 seconds per ligand** on one CPU thread, 39× faster than GNINA default and 31× faster than Vina. On the 1,017 cases where all six engines completed successfully, the speed ratios were 37× and 25× respectively.
 
+On AlignDockBench, template-guided Trim recovered **266 of 369 poses within 2 Å (72.1%)** in 1.51 seconds per ligand on an Apple M2 CPU. Published FitDock and FMA-PO results are 45.5% and 69.4%, respectively. See the [full comparison](#aligndockbench).
+
 [Download Docking 0.13.0](https://github.com/slavanaprienko/docking/releases/tag/v0.13.0) · [Installation](docs/installation.md)
 
 ## CPU benchmarks
@@ -83,6 +85,24 @@ A temporal panel of 33 human protein targets. The receptor and site ligand come 
 | QuickVina 2 | 10/33 (30.3%) | 10 | 1 | 16.91 |
 
 These retrospective benchmarks measure known-pocket pose recovery. Rosette uses the heavy-atom positions and elements of the site molecule, while the box-based engines use its bounds. The apo and redocking configurations use box-only Trim. See the [complete evidence](benchmarks/cpu/README.md) for input preparation, exact training-entry overlap checks, successful-run timings and the archived outcome manifest.
+
+### AlignDockBench
+
+Template-guided cross-docking of 369 ligands from 61 template groups. Trim uses the template receptor and its bound ligand, with an independently generated query conformer. The geometric endpoint here is RMSD <2 Å, following the published benchmark. The joint endpoint also requires all 20 physical checks.
+
+| Method | Compute | Within 2 Å | Valid top-1 | Mean s/ligand |
+|---|---|---:|---:|---:|
+| FMA-PO+ | GPU + CPU | 287/369 (77.8%) | — | 27.96 |
+| **Trim + Rosette** | **1 CPU thread** | **266/369 (72.1%)** | **242/369 (65.6%)** | **1.51** |
+| FMA-PO | GPU + CPU | 256/369 (69.4%) | — | 3.66 |
+| FMA | GPU | 239/369 (64.8%) | — | 0.83 |
+| LSalign | CPU | 200/369 (54.2%) | — | 5.67 |
+| AutoDock Vina | 4 CPU cores | 174/369 (47.2%) | — | 72.98 |
+| FitDock | 1 CPU core | 168/369 (45.5%) | — | 19.71 |
+| rDock | 1 CPU core | 127/369 (34.4%) | — | 20.68 |
+| ROSHAMBO | GPU | 112/369 (30.4%) | — | 4.90 |
+
+Trim ran using the released Docking 0.13.0 package on an M2 Mac. Other methods' results are from [Bergues et al., Table 1](https://arxiv.org/html/2506.06305v2#S4), with their own input preparation and hardware. All geometric percentages use the full 369-case denominator. [Protocol, timing and per-case outcomes](benchmarks/aligndock/README.md).
 
 ## GPU benchmarks
 

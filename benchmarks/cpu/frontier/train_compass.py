@@ -18,43 +18,81 @@ CONTEXT = ROOT / "compass-context"
 EXPERTS = 4
 
 
-def prepare(request):
-    pair, corpus = request
+def prepare_query(query):
     try:
-        query, donor = pair.split("__")
+        ligand = ROOT / "quay-ligands" / f"{query}.cif"
+        return query, compass.ligand_context(str(ligand.resolve()))
+    except (ValueError, RuntimeError, KeyError, OSError) as error:
+        print("query context failed", query, str(error)[:300], flush=True)
+        return query, None
+
+
+def prepare_donor(request):
+    donor, corpus = request
+    try:
         with np.load(corpus / donor / "coordinates.npz") as data:
             points = data["references_A"][int(data["primary_reference"])]
             elements = np.array([gemmi.Element(element).atomic_number for element in data["ccd_elements"]])
         low, high = points.min(0), points.max(0)
         center, size = (low + high) / 2, np.maximum(20., high - low + 8.)
-        receptor, ligand = corpus / donor / "receptor.cif", ROOT / "quay-ligands" / f"{query}.cif"
-        site = compass.context(receptor, ligand, center, size, points, elements)
-        box = compass.context(receptor, ligand, center, size)
-        return site, box
+        receptor = corpus / donor / "receptor.cif"
+        pocket = compass.pocket_context(str(receptor.resolve()), tuple(map(float, center)), tuple(map(float, size)))
+        return donor, (pocket, points, elements)
     except (ValueError, RuntimeError, KeyError, OSError) as error:
-        print("context failed", pair, str(error)[:300], flush=True)
-        return None
+        print("pocket context failed", donor, str(error)[:300], flush=True)
+        return donor, None
 
 
 def generate(paths, corpus, workers):
     CONTEXT.mkdir(exist_ok=True)
+    pending = []
+    queries, donors = set(), set()
+    for path in paths:
+        dest = CONTEXT / path.name
+        if dest.exists():
+            continue
+        with np.load(path) as data:
+            pairs = data["pairs"].tolist()
+        pending.append((dest, pairs))
+        for pair in pairs:
+            query, donor = pair.split("__")
+            queries.add(query)
+            donors.add(donor)
+    if not pending:
+        return
+    print("precompute", len(queries), "distinct query chemistries and", len(donors), "distinct pockets", flush=True)
     with ProcessPoolExecutor(workers) as pool:
-        for i, path in enumerate(paths, 1):
-            dest = CONTEXT / path.name
-            if dest.exists():
+        query_features = {}
+        for i, (query, value) in enumerate(pool.map(prepare_query, sorted(queries), chunksize=8), 1):
+            query_features[query] = value
+            if i % 1000 == 0:
+                print("query contexts", i, "of", len(queries), flush=True)
+        donor_features = {}
+        for i, (donor, value) in enumerate(pool.map(prepare_donor, [(donor, corpus) for donor in sorted(donors)], chunksize=4), 1):
+            donor_features[donor] = value
+            if i % 500 == 0:
+                print("pocket contexts", i, "of", len(donors), flush=True)
+    for i, (dest, pairs) in enumerate(pending, 1):
+        rows = []
+        for pair in pairs:
+            query, donor = pair.split("__")
+            ligand, receptor = query_features[query], donor_features[donor]
+            if ligand is None or receptor is None:
+                rows.append(None)
                 continue
-            with np.load(path) as data:
-                pairs = data["pairs"].tolist()
-            rows = list(pool.map(prepare, [(pair, corpus) for pair in pairs], chunksize=4))
-            good = next(row for row in rows if row is not None)
-            mask = np.array([row is not None for row in rows])
-            site = np.stack([row[0] if row is not None else np.zeros_like(good[0]) for row in rows])
-            box = np.stack([row[1] if row is not None else np.zeros_like(good[1]) for row in rows])
-            partial = dest.with_suffix(".tmp.npz")
-            np.savez_compressed(partial, pairs=pairs, site=site, box=box, valid=mask)
-            partial.replace(dest)
-            if i % 5 == 0:
-                print("context shards", i, "of", len(paths), flush=True)
+            chemistry, n = ligand
+            pocket, points, elements = receptor
+            rows.append((np.r_[chemistry, pocket, compass.marker_context(points, elements, n)],
+                         np.r_[chemistry, pocket, compass.marker_context(None, None, n)]))
+        good = next(row for row in rows if row is not None)
+        mask = np.array([row is not None for row in rows])
+        site = np.stack([row[0] if row is not None else np.zeros_like(good[0]) for row in rows])
+        box = np.stack([row[1] if row is not None else np.zeros_like(good[1]) for row in rows])
+        partial = dest.with_suffix(".tmp.npz")
+        np.savez_compressed(partial, pairs=pairs, site=site, box=box, valid=mask)
+        partial.replace(dest)
+        if i % 5 == 0:
+            print("context shards", i, "of", len(pending), flush=True)
 
 
 def load_batch(path, validation):

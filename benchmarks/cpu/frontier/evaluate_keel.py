@@ -57,7 +57,7 @@ def run(request):
             for mode in ("control", "keel"):
                 start = time.perf_counter()
                 pool = predict(binary, receptor, ligand, row["center"], row["size"], seed=17, threads=1,
-                               ranker=RANKER, fragment_beam=mode == "keel", **options)
+                               ranker=RANKER, timeout=300, fragment_beam=mode == "keel", **options)
                 if tuple(pool["ccd_names"]) != names:
                     raise ValueError("Prepared ligand atom order changed")
                 ranked = frontier.predict(receptor, ligand, pool, MODELS, NATIVE, elements=elements,

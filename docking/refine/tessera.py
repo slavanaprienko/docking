@@ -11,21 +11,29 @@ from scipy import sparse
 WIDTH = 33 * 33 * 3 * 2 * 13
 
 
-def pair_features(binary, receptor, ligand, xyz, *, timeout=120):
+def pair_features(binary, receptor, ligand, xyz, *, timeout=120, native_energy=False):
+    """Return the residual basis, optionally with continuous native receptor energies."""
     xyz = np.asarray(xyz)
     poses, heavy, coordinates = xyz.shape
     if coordinates != 3 or not poses or not heavy or not np.isfinite(xyz).all():
         raise ValueError("Invalid Tessera input poses")
     payload = str(poses) + "\n" + "\n".join(" ".join(map(str, row)) for row in xyz.reshape(-1, 3)) + "\n"
-    result = subprocess.run([str(binary), str(receptor), str(ligand)], input=payload, text=True,
+    command = [str(binary), str(receptor), str(ligand)]
+    if native_energy:
+        command.append("--native-energy")
+    result = subprocess.run(command, input=payload, text=True,
                             capture_output=True, check=True, timeout=timeout)
     lines = result.stdout.splitlines()
-    if not lines or lines[0].split() != ["WIDTH", str(WIDTH), str(heavy)] or len(lines) != poses + 1:
+    expected = ["WIDTH", str(WIDTH), str(heavy)] + (["NATIVE1"] if native_energy else [])
+    if not lines or lines[0].split() != expected or len(lines) != poses + 1:
         raise ValueError("Native pair-feature dimensions changed")
     indptr = [0]
-    indices, values = [], []
+    indices, values, energies = [], [], []
     for line in lines[1:]:
-        count, *entries = line.split()
+        fields = line.split()
+        if native_energy:
+            energies.append(float(fields.pop(0)))
+        count, *entries = fields
         if int(count) != len(entries):
             raise ValueError("Native pair-feature record is truncated")
         for entry in entries:
@@ -37,6 +45,11 @@ def pair_features(binary, receptor, ligand, xyz, *, timeout=120):
                                 np.asarray(indptr, np.int32)), shape=(poses, WIDTH))
     if not np.isfinite(matrix.data).all() or np.max(matrix.indices, initial=0) >= WIDTH or np.min(matrix.indices, initial=0) < 0:
         raise ValueError("Invalid pair-field basis")
+    if native_energy:
+        energies = np.asarray(energies, dtype=np.float32)
+        if not np.isfinite(energies).all():
+            raise ValueError("Invalid native receptor energies")
+        return matrix, energies
     return matrix
 
 

@@ -1,9 +1,11 @@
 #include "pair_field.hpp"
+#include "native_interaction.hpp"
 
 #include <charconv>
 #include <iomanip>
 #include <iostream>
 #include <limits>
+#include <string_view>
 #include <unordered_map>
 
 namespace {
@@ -37,7 +39,7 @@ public:
     }
 
     template<class Contact>
-    void visit(dock::Vec point, const Contact& contact) const {
+    void visit(dock::Vec point, float minimum_squared, const Contact& contact) const {
         const auto location = cell(point);
         for (int z = -1; z <= 1; ++z) {
             for (int y = -1; y <= 1; ++y) {
@@ -47,9 +49,9 @@ public:
                     for (const auto* atom : bin->second) {
                         const auto delta = point - atom->position;
                         const float squared = delta.x * delta.x + (delta.y * delta.y + delta.z * delta.z);
-                        if (squared < dock::pair_field::minimum_distance * dock::pair_field::minimum_distance
+                        if (squared < minimum_squared
                             || squared >= dock::pair_field::cutoff * dock::pair_field::cutoff) continue;
-                        contact(*atom, delta, std::sqrt(squared));
+                        contact(*atom, delta, squared, std::sqrt(squared));
                     }
                 }
             }
@@ -64,9 +66,18 @@ private:
 
 int main(int argc, char** argv) {
     try {
-        if (argc != 3 && argc != 4)
-            throw std::runtime_error("usage: docking-pair-features RECEPTOR.cif LIGAND.cif [CHAIN]");
-        const auto receptor = dock::read_receptor(argv[1], argc == 4 ? argv[3] : "");
+        constexpr auto usage = "usage: docking-pair-features RECEPTOR.cif LIGAND.cif [CHAIN] [--native-energy]";
+        if (argc < 3 || argc > 5) throw std::runtime_error(usage);
+        bool native = false, chain_seen = false;
+        std::string chain;
+        for (int i = 3; i < argc; ++i) {
+            if (std::string_view(argv[i]) == "--native-energy" && !native) native = true;
+            else if (!chain_seen && std::string_view(argv[i]) != "--native-energy") {
+                chain = argv[i];
+                chain_seen = true;
+            } else throw std::runtime_error(usage);
+        }
+        const auto receptor = dock::read_receptor(argv[1], chain);
         const auto ligand = dock::read_ligand(argv[2]);
         if (ligand.heavy_atoms.empty()) throw std::runtime_error("ligand has no heavy atoms");
         const ReceptorBins bins(receptor);
@@ -79,6 +90,8 @@ int main(int argc, char** argv) {
             throw std::runtime_error("expected positive pose count on standard input");
 
         namespace field = dock::pair_field;
+        static_assert(field::cutoff == dock::native_interaction::cutoff);
+        constexpr float feature_minimum = field::minimum_distance * field::minimum_distance;
         std::array<std::array<bool, dock::type_count>, dock::type_count> complementary{};
         for (unsigned i = 0; i < dock::type_count; ++i) {
             for (unsigned j = 0; j < dock::type_count; ++j)
@@ -92,15 +105,33 @@ int main(int argc, char** argv) {
             sums[index] += value;
         };
 
-        std::cout << "WIDTH " << field::width << ' ' << ligand.heavy_atoms.size() << '\n' << std::setprecision(9);
+        std::cout << "WIDTH " << field::width << ' ' << ligand.heavy_atoms.size();
+        if (native) std::cout << " NATIVE1";
+        std::cout << '\n' << std::setprecision(9);
         for (std::size_t pose = 0; pose < count; ++pose) {
+            double native_energy = 0;
             for (const auto heavy : ligand.heavy_atoms) {
                 dock::Vec point;
                 if (!(std::cin >> point.x >> point.y >> point.z) || !std::isfinite(point.x)
                     || !std::isfinite(point.y) || !std::isfinite(point.z))
                     throw std::runtime_error("expected finite XYZ coordinates for every heavy atom");
                 const auto type = ligand.atoms[heavy].type;
-                bins.visit(point, [&](const dock::Atom& site, dock::Vec delta, float distance) {
+                float native_atom = 0, strongest = 0;
+                bins.visit(point, native ? 0.0f : feature_minimum,
+                           [&](const dock::Atom& site, dock::Vec delta, float squared, float distance) {
+                    // Continuous native interaction at the actual atom position,
+                    // including collisions below the residual basis and saturated
+                    // receptor-directed H bonding. Grid interpolation is omitted.
+                    if (native) {
+                        const auto pair = dock::native_interaction::interaction(type, site.type, distance);
+                        native_atom += pair.base;
+                        if (squared >= 3.8f && squared <= 17.0f && pair.hydrogen_bond != 0) {
+                            const auto bond = pair.hydrogen_bond * field::alignment(site.polar_axis, delta, distance);
+                            native_atom += .2f * bond;
+                            strongest = std::min(strongest, bond);
+                        }
+                    }
+                    if (squared < feature_minimum) return;
                     const auto basis = field::radial(distance);
                     const auto offset = field::index(type, site.type, site.role, 0, basis.first);
                     add(offset, basis.first_weight);
@@ -111,8 +142,10 @@ int main(int argc, char** argv) {
                         if (basis.next_weight != 0) add(offset + field::knot_count + 1, basis.next_weight * angular);
                     }
                 });
+                if (native) native_energy += native_atom + .8f * strongest;
             }
             std::ranges::sort(touched);
+            if (native) std::cout << native_energy << ' ';
             std::cout << touched.size();
             for (const auto index : touched) {
                 std::cout << ' ' << index << ':' << sums[index];

@@ -46,6 +46,7 @@ set(grid_cache_sources
     CMakeLists.txt
     src/structure.cpp
     src/grid.cpp
+    src/native_interaction.hpp
     src/grid_cache.hpp
     src/pair_field.hpp
     src/dock.hpp

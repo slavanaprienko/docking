@@ -140,9 +140,9 @@ def choose(path, atom_features, edges, short_box, marker_geometry=None, *, metad
     return best if adjusted[best] - adjusted[0] >= threshold else 0
 
 
-def coordinate_features(receptor, ligand, names, poses, elements, energy=None, atom_adjustment=None, displacement=None,
+def coordinate_contexts(receptor, ligand, names, poses, elements, energy=None, atom_adjustment=None, displacement=None,
                         *, native, marker=None, marker_elements=None, chain=None):
-    """Recompute the exact final-shortlist feature definitions for saved XYZ and metadata."""
+    """Share native atom and interaction features between Rigging and Ballast."""
     xyz = np.asarray(poses)
     metadata_available = all(value is not None for value in (energy, atom_adjustment, displacement))
     if not metadata_available:
@@ -157,12 +157,22 @@ def coordinate_features(receptor, ligand, names, poses, elements, energy=None, a
     physical = precision.physics.encode(receptor, ligand, names, xyz, native=native, chain=chain).matrix()
     short_box = quay.shortlist_features(xyz, elements, energy, physical, atom_adjustment, displacement)
     geometry = None
+    ballast_context = short_box if metadata_available else None
     if marker is not None:
         if marker_elements is None:
             raise ValueError("Site geometry requires marker elements")
         if metadata_available:
-            geometry = sextant.spatial_features(xyz, elements, marker, marker_elements, energy)[0][:, :MARKER_WIDTH]
+            ballast_context = quay.shortlist_features(xyz, elements, energy, physical, atom_adjustment, displacement,
+                                                       marker, marker_elements)
+            geometry = ballast_context[:, :MARKER_WIDTH]
         else:
             from . import flotilla
             geometry = flotilla.marker_features(xyz, elements, marker, marker_elements)
-    return atom, edges, short_box, geometry
+    return atom, edges, short_box, geometry, ballast_context
+
+
+def coordinate_features(receptor, ligand, names, poses, elements, energy=None, atom_adjustment=None, displacement=None,
+                        *, native, marker=None, marker_elements=None, chain=None):
+    """Recompute the exact final-shortlist feature definitions for saved XYZ and metadata."""
+    return coordinate_contexts(receptor, ligand, names, poses, elements, energy, atom_adjustment, displacement,
+                               native=native, marker=marker, marker_elements=marker_elements, chain=chain)[:4]

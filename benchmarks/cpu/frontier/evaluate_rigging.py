@@ -14,7 +14,7 @@ import torch
 
 from benchmarks.run import read_ccd_block
 from docking.inputs import heavy_graph
-from docking.refine import precision, rigging
+from docking.refine import ballast, precision, rigging
 from docking.refine.choice._site_inputs import Receptor
 from evaluate_flotilla import read_arms, read_shortlists, read_unions
 from synthesize import ROOT, NATIVE, placed, write_and_correct
@@ -36,11 +36,11 @@ def metadata(root, filename, panel, key, count):
 
 
 def choose(model, receptor, ligand, names, xyz, elements, native, marker, marker_elements,
-           saved, *, metadata_free):
+           saved, *, metadata_free, ballast_models=()):
     energy, adjustment, displacement = (None, None, None) if metadata_free else saved
-    atom, edges, box, geometry = rigging.coordinate_features(receptor, ligand, names, xyz, elements,
-                                                            energy, adjustment, displacement, native=native,
-                                                            marker=marker, marker_elements=marker_elements)
+    atom, edges, box, geometry, context = rigging.coordinate_contexts(receptor, ligand, names, xyz, elements,
+                                                                    energy, adjustment, displacement, native=native,
+                                                                    marker=marker, marker_elements=marker_elements)
     score, penalty, threshold = rigging.scores(model, atom, edges, box, geometry,
                                               metadata_available=not metadata_free)
     adjusted = score - penalty * np.log1p(np.arange(len(score)))
@@ -52,11 +52,17 @@ def choose(model, receptor, ligand, names, xyz, elements, native, marker, marker
         top = int(adjusted.argmax())
         if adjusted[top] - adjusted[0] < threshold:
             top = 0
-    return top, float(score[top]), penalty, threshold
+    ensembles = {}
+    if ballast_models:
+        rankings = [ballast.scores(checkpoint, atom, edges, context, site=marker is not None)
+                    for checkpoint in ballast_models]
+        ensembles["ballast"] = ballast.ensemble_choice(rankings)
+        ensembles["ensemble"] = ballast.ensemble_choice([*rankings, (score, penalty, threshold)])
+    return top, float(score[top]), penalty, threshold, ensembles
 
 
 def run(request):
-    row, arms, unions, model, native_path, root, output, metadata_free, single = request
+    row, arms, unions, model, ballast_models, native_path, root, output, metadata_free, single = request
     torch.set_num_threads(1)
     panel, key = row["panel"], row["key"]
     source = root / "allowed" / panel / key
@@ -83,13 +89,9 @@ def run(request):
                 rows["union"] = np.arange(len(xyz))
         native = precision.library(native_path)
         rec = Receptor.from_cif(receptor)
-        results, written = {}, {}
-        for label, ids in rows.items():
-            saved = None if metadata_free else metadata(*arms[label], panel, key, len(ids))
-            rank, score, penalty, threshold = choose(model, receptor, ligand, names, xyz[ids], elements, native,
-                                                      marker, marker_elements, saved, metadata_free=metadata_free)
-            index = int(ids[rank])
-            name = "rigging" if single else f"{label}-rigging"
+        results, written, ensemble_results = {}, {}, {}
+
+        def write(index, name):
             if index in written:
                 for suffix in ("", "-fender"):
                     (destination / f"{name}{suffix}.sdf").write_bytes(
@@ -97,9 +99,23 @@ def run(request):
             else:
                 write_and_correct(placed(molecules[index], xyz[index]), graph, rec, destination, name)
                 written[index] = name
+
+        for label, ids in rows.items():
+            saved = None if metadata_free else metadata(*arms[label], panel, key, len(ids))
+            rank, score, penalty, threshold, ensembles = choose(model, receptor, ligand, names, xyz[ids], elements, native,
+                                                                 marker, marker_elements, saved, metadata_free=metadata_free,
+                                                                 ballast_models=ballast_models)
+            name = "rigging" if single else f"{label}-rigging"
+            write(int(ids[rank]), name)
             results[label] = dict(rank=rank + 1, count=len(ids), score=score, penalty=penalty, threshold=threshold)
-        receipt.write_text(json.dumps(dict(status=0, selections=results, metadata_free=metadata_free,
-                                           seconds=time.perf_counter() - start)))
+            for method, selected in ensembles.items():
+                name = method if single else f"{label}-{method}"
+                write(int(ids[selected]), name)
+                ensemble_results.setdefault(label, {})[method] = selected + 1
+        result = dict(status=0, selections=results, metadata_free=metadata_free, seconds=time.perf_counter() - start)
+        if ballast_models:
+            result["ensemble_selections"] = ensemble_results
+        receipt.write_text(json.dumps(result))
         return panel, key, "ok", {label: detail["rank"] for label, detail in results.items()}
     except Exception as error:
         receipt.write_text(json.dumps(dict(status=1, error=repr(error))))
@@ -109,6 +125,7 @@ def run(request):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, required=True)
+    parser.add_argument("--ballast", type=Path, action="append", default=[], help="Two existing Ballast ensemble checkpoints")
     origin = parser.add_mutually_exclusive_group(required=True)
     origin.add_argument("--source", type=Path, help="Synthesis directory with shortlist/poses.sdf and ranking.json")
     origin.add_argument("--arm", action="append", metavar="LABEL=DIRECTORY[:FILE_STEM]")
@@ -132,6 +149,8 @@ def main():
         parser.error(str(error))
     if not 1 <= args.workers <= 256 or args.limit < 0:
         parser.error("Invalid worker or case limit")
+    if args.ballast and (args.metadata_free or len(args.ballast) != 2 or len({path.resolve() for path in args.ballast}) != 2):
+        parser.error("Provide two distinct Ballast checkpoints with exact shortlist metadata")
     roster = args.roster or (next(iter(arms.values()))[0] / "roster.json")
     if not roster.is_file() and args.roster is None:
         roster = args.root / "allowed/roster.json"
@@ -147,12 +166,15 @@ def main():
                          arms={label: [str(directory), filename] for label, (directory, filename) in arms.items()},
                          unions=unions, metadata_free=args.metadata_free, native=str(args.native.resolve()),
                          root=str(args.root.resolve()))
+    if args.ballast:
+        configuration["ballast_sha256"] = [hashlib.sha256(path.read_bytes()).hexdigest() for path in args.ballast]
     if manifest.exists() and json.loads(manifest.read_text()) != configuration:
         raise ValueError("Existing Rigging output was created with different inputs")
     manifest.write_text(json.dumps(configuration, indent=2))
     (args.output / "roster.json").write_text(json.dumps(rows))
     (args.output / "finished").unlink(missing_ok=True)
-    requests = [(row, arms, unions, args.model.resolve(), args.native.resolve(), args.root.resolve(),
+    models = tuple(path.resolve() for path in args.ballast)
+    requests = [(row, arms, unions, args.model.resolve(), models, args.native.resolve(), args.root.resolve(),
                  args.output.resolve(), args.metadata_free, single) for row in rows]
     with ProcessPoolExecutor(args.workers) as pool:
         for result in pool.map(run, requests, chunksize=2):

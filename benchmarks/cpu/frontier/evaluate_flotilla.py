@@ -37,6 +37,19 @@ def read_arms(arms):
     return parsed
 
 
+def read_unions(options, arms):
+    unions = {}
+    for option in options:
+        name, separator, members = option.partition("=")
+        labels = members.split(",")
+        if (not separator or not re.fullmatch(r"[A-Za-z0-9_-]+", name) or name in arms
+                or name == "union" or name in unions or len(labels) < 2
+                or len(set(labels)) != len(labels) or any(label not in arms for label in labels)):
+            raise ValueError("Use --union NAME=ARM,ARM with a unique name and at least two distinct existing arms")
+        unions[name] = labels
+    return unions
+
+
 def read_shortlists(arms, panel, key, graph):
     molecules, coordinates, rows = [], [], {}
     unique = {}
@@ -69,7 +82,7 @@ def read_shortlists(arms, panel, key, graph):
 
 
 def run(request):
-    row, arms, model, native_path, root, output = request
+    row, arms, unions, model, native_path, root, output = request
     torch.set_num_threads(1)
     panel, key = row["panel"], row["key"]
     source = root / "allowed" / panel / key
@@ -93,6 +106,8 @@ def run(request):
         values = flotilla.features(receptor, ligand, names, xyz, native=native, elements=elements,
                                    marker=marker, marker_elements=marker_elements)
         score = flotilla.predict(model, values)
+        for label, members in unions.items():
+            rows[label] = np.unique(np.concatenate([rows[member] for member in members]))
         rows["union"] = np.arange(len(xyz))
         rec = Receptor.from_cif(receptor)
         chosen, written = {}, {}
@@ -108,9 +123,10 @@ def run(request):
                 write_and_correct(placed(molecules[index], xyz[index]), graph, rec, destination, name)
                 written[index] = name
             chosen[label] = dict(rank=rank + 1, union_index=index, score=float(score[index]), count=len(ids))
-        winning_index = chosen["union"]["union_index"]
-        chosen["union"]["sources"] = {label: (np.flatnonzero(ids == winning_index) + 1).tolist()
-                                       for label, ids in rows.items() if label != "union" and winning_index in ids}
+        for name, members in {**unions, "union": list(arms)}.items():
+            winning_index = chosen[name]["union_index"]
+            chosen[name]["sources"] = {label: (np.flatnonzero(rows[label] == winning_index) + 1).tolist()
+                                        for label in members if winning_index in rows[label]}
         receipt.write_text(json.dumps(dict(status=0, selections=chosen, seconds=time.perf_counter() - start)))
         return panel, key, "ok", {label: info["rank"] for label, info in chosen.items()}
     except Exception as error:
@@ -122,6 +138,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--arm", action="append", required=True, metavar="LABEL=DIRECTORY[:FILE_STEM]")
+    parser.add_argument("--union", action="append", default=[], metavar="NAME=ARM,ARM")
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--native", type=Path, default=NATIVE)
     parser.add_argument("--output", type=Path, default=ROOT / "synthesis-flotilla")
@@ -132,6 +149,7 @@ def main():
     args = parser.parse_args()
     try:
         arms = read_arms(args.arm)
+        unions = read_unions(args.union, arms)
     except ValueError as error:
         parser.error(str(error))
     if not 1 <= args.workers <= 256 or args.limit < 0:
@@ -147,13 +165,14 @@ def main():
     manifest = args.output / "manifest.json"
     metadata = dict(model_sha256=hashlib.sha256(args.model.read_bytes()).hexdigest(),
                     arms={label: [str(directory), filename] for label, (directory, filename) in arms.items()},
+                    unions=unions,
                     root=str(args.root.resolve()), native=str(args.native.resolve()))
     if manifest.exists() and json.loads(manifest.read_text()) != metadata:
         raise ValueError("Existing Flotilla output was created with different inputs")
     manifest.write_text(json.dumps(metadata, indent=2))
     (args.output / "roster.json").write_text(json.dumps(rows))
     (args.output / "finished").unlink(missing_ok=True)
-    requests = [(row, arms, args.model.resolve(), args.native.resolve(), args.root.resolve(), args.output.resolve())
+    requests = [(row, arms, unions, args.model.resolve(), args.native.resolve(), args.root.resolve(), args.output.resolve())
                 for row in rows]
     with ProcessPoolExecutor(args.workers) as pool:
         for result in pool.map(run, requests, chunksize=2):

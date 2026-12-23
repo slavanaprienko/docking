@@ -283,7 +283,41 @@ Ligand ligand_from_block(gemmi::cif::Block& block, const std::string& source,
             }
         }
     }
-    return prepare_ligand(block.name, atoms, bonds, protonation);
+    auto ligand = prepare_ligand(block.name, atoms, bonds, protonation);
+    auto geometry = block.find("_docking_conformer.", {"id", "atom_id", "x", "y", "z"});
+    if (geometry.length()) {
+        if (geometry.length() > 8 * atoms.size())
+            throw std::runtime_error(source + " has too many alternate conformer coordinates");
+        std::map<unsigned, std::vector<Vec>> frames;
+        std::map<unsigned, std::vector<bool>> seen;
+        for (const auto& row : geometry) {
+            const int frame = gemmi::cif::as_int(row[0]);
+            const auto atom = by_name.find(row.str(1));
+            if (frame < 1 || frame > 8 || atom == by_name.end())
+                throw std::runtime_error(source + " has an invalid alternate conformer record");
+            const auto index = atom->second;
+            auto& points = frames[frame];
+            auto& found = seen[frame];
+            if (points.empty()) {
+                points.resize(atoms.size());
+                found.resize(atoms.size());
+            }
+            if (found[index]) throw std::runtime_error(source + " has repeated alternate conformer atom");
+            points[index] = position(row, 2);
+            found[index] = true;
+        }
+        for (const auto& [frame, points] : frames) {
+            if (std::ranges::find(seen.at(frame), false) != seen.at(frame).end())
+                throw std::runtime_error(source + " has an incomplete alternate conformer");
+            for (const auto& bond : bonds) {
+                const auto length = dock::length(points[bond.a] - points[bond.b]);
+                if (length < 0.5f || length > 3.f)
+                    throw std::runtime_error(source + " has invalid alternate conformer bond length");
+            }
+            ligand.alternate_geometries.push_back(points);
+        }
+    }
+    return ligand;
 }
 
 } // namespace

@@ -260,6 +260,11 @@ struct GridSample {
     Vec gradient;
 };
 
+struct SiteMarker {
+    Vec position;
+    unsigned element;
+};
+
 class Grid {
 public:
     Grid(std::span<const Atom> receptor, Box box, float spacing,
@@ -269,6 +274,7 @@ public:
          Box box, float spacing, unsigned threads);
     std::size_t prepare(std::span<const Ligand> ligands, unsigned threads);
     std::size_t prepare_all(unsigned threads);
+    void add_site_prior(std::span<const SiteMarker> marker, float strength, unsigned threads);
     bool permits_incremental_archive_maps(unsigned types, unsigned threads) const;
     GridSample sample(Type type, Vec position) const;
     std::vector<ScoreTerms> pose_terms(const Ligand& ligand, std::span<const Vec> heavy_coordinates) const;

@@ -1958,7 +1958,22 @@ HistoricalCandidates search_historical(const Grid& grid, const Ligand& ligand,
     const auto blocks = clash_blocks(ligand);
     HistoricalCandidates result;
     for (const auto& mapping : mappings) {
-        for (const auto& seed : historical_seeds(grid, ligand, shapes, mapping)) {
+        auto seeds = historical_seeds(grid, ligand, shapes, mapping);
+        // A complete mapping may supply an independently generated aligned
+        // conformer. Preserve its projected torsions as an additional seed,
+        // instead of fitting only the ordinary conformer ensemble rigidly.
+        if (mapping.targets.size() == ligand.heavy_atoms.size()) {
+            PlacementGuide guide;
+            guide.use_reference_torsions = true;
+            guide.correspondences.emplace_back();
+            for (const auto& target : mapping.targets) {
+                const auto p = target.reference;
+                guide.points.push_back({p.x, p.y, p.z});
+                guide.correspondences.front().push_back(target.atom);
+            }
+            add_reference_start(grid, ligand, alternates, guide, shapes, seeds);
+        }
+        for (const auto& seed : seeds) {
             ++result.starts;
             const auto& shape = shapes.at(seed.conformer);
             const auto& scale = geometry_scales.at(shape.geometry);

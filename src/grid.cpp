@@ -477,6 +477,90 @@ std::size_t Grid::prepare_types(const std::array<bool, type_count>& needed, unsi
     return requested;
 }
 
+// Build a smooth bounded attraction to the occupied site. Each voxel uses
+// only the strongest matching site atom, avoiding reward from double occupancy.
+void Grid::add_site_prior(std::span<const SiteMarker> marker, float strength, unsigned threads) {
+    if (marker.empty() || marker.size() > 4096 || !std::isfinite(strength)
+        || strength <= 0 || strength > 8 || !cache_.empty())
+        throw std::invalid_argument("invalid or cached site field");
+    const auto element = [](Type type) -> unsigned {
+        switch (type) {
+        case Type::hydrogen: return 1;
+        case Type::carbon: case Type::polar_carbon: return 6;
+        case Type::nitrogen: case Type::nitrogen_donor: case Type::nitrogen_acceptor:
+        case Type::nitrogen_both: case Type::positive_nitrogen: case Type::sulfonamide_nitrogen:
+        case Type::positive_aprotic_nitrogen: case Type::histidinium_nitrogen:
+        case Type::shared_aprotic_nitrogen: case Type::guanidinium_donor:
+        case Type::guanidinium_aprotic: case Type::negative_nitrogen:
+        case Type::negative_nitrogen_donor: return 7;
+        case Type::oxygen: case Type::oxygen_donor: case Type::oxygen_acceptor:
+        case Type::oxygen_both: case Type::negative_oxygen: case Type::carboxylate_oxygen:
+        case Type::sulfonate_oxygen: case Type::phosphate_oxygen: return 8;
+        case Type::sulfur: case Type::sulfur_acceptor: case Type::negative_sulfur: return 16;
+        case Type::phosphorus: return 15;
+        case Type::fluorine: return 9;
+        case Type::chlorine: return 17;
+        case Type::bromine: return 35;
+        case Type::iodine: return 53;
+        default: return 0;
+        }
+    };
+    for (const auto& atom : marker) {
+        if (atom.element < 2 || atom.element > 118 || !std::isfinite(atom.position.x)
+            || !std::isfinite(atom.position.y) || !std::isfinite(atom.position.z)
+            || !contains(atom.position))
+            throw std::invalid_argument("invalid site marker atom");
+    }
+    const auto [nx, ny, nz] = dimensions_;
+    const auto stride = static_cast<std::size_t>(nx) * ny;
+    parallel_for(type_count, threads, [&](unsigned index) {
+        auto& values = values_[index];
+        if (values.empty()) return;
+        const auto kind = static_cast<Type>(index);
+        const auto z = element(kind);
+        std::vector<float> prior(values.size(), 0.0f);
+        const auto family = [](unsigned e) {
+            if (e == 7 || e == 8 || e == 16 || e == 15) return 7u;
+            if (e == 9 || e == 17 || e == 35 || e == 53) return 9u;
+            return e;
+        };
+        constexpr float cutoff = 4.2f, width = 1.3f;
+        for (const auto& m : marker) {
+            const auto p = m.position - minimum_;
+            const float weight = z == m.element ? 1.f : family(z) == family(m.element) ? .72f : .40f;
+            const auto bounds = [](float x, float step, int n) {
+                return std::array<int, 2>{std::max(0, static_cast<int>(std::floor((x - cutoff) / step))),
+                    std::min(n-1, static_cast<int>(std::ceil((x + cutoff) / step)))};
+            };
+            const auto [x0,x1] = bounds(p.x, spacing_.x, nx);
+            const auto [y0,y1] = bounds(p.y, spacing_.y, ny);
+            const auto [z0,z1] = bounds(p.z, spacing_.z, nz);
+            for (int k=z0; k<=z1; ++k) for (int j=y0; j<=y1; ++j) for (int i=x0; i<=x1; ++i) {
+                const auto d = Vec{i*spacing_.x,j*spacing_.y,k*spacing_.z} - p;
+                const float distance = dot(d,d);
+                if (distance > cutoff*cutoff) continue;
+                const auto slot = static_cast<std::size_t>(k)*stride + static_cast<std::size_t>(j)*nx+i;
+                prior[slot] = std::max(prior[slot], weight * std::exp(-distance/(2*width*width)));
+            }
+        }
+        for (std::size_t i=0; i<values.size(); ++i) values[i] -= strength * prior[i];
+        // Merge marker locations into the chemically ranked set of seed points.
+        auto& anchors = anchors_[index];
+        std::vector<Vec> candidates = anchors;
+        for (const auto& m : marker) candidates.push_back(m.position);
+        std::stable_sort(candidates.begin(), candidates.end(), [&](Vec a, Vec b) {
+            return sample(kind,a).score < sample(kind,b).score;
+        });
+        anchors.clear();
+        for (const auto p : candidates) {
+            if (std::ranges::any_of(anchors, [&](Vec old) { return dot(old-p,old-p) < 1.7f*1.7f; }))
+                continue;
+            anchors.push_back(p);
+            if (anchors.size() == 48) break;
+        }
+    });
+}
+
 bool Grid::contains(Vec point, float tolerance) const {
     return point.x >= minimum_.x - tolerance && point.x <= maximum_.x + tolerance
         && point.y >= minimum_.y - tolerance && point.y <= maximum_.y + tolerance

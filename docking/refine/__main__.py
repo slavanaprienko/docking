@@ -47,6 +47,10 @@ def check_models(args):
         from .precision import coefficients
         coefficients(models)
         hashes["physics"] = digest(models / "physics.json")
+    for key in ("meridian_model", "sextant_model"):
+        path = getattr(args, key)
+        if path is not None:
+            hashes[key] = digest(path)
     return hashes
 
 
@@ -55,8 +59,15 @@ def predict_one(args, binary, native, receptor, chain, center, path, row, out, s
     graph = heavy_graph(read_ccd_block(block, path.name)[0])
     row["heavy_atoms"] = graph.GetNumAtoms()
     if search is None:
+        site_options = {}
+        if args.site_search is not None:
+            field = path.parent / "site-field.txt"
+            field.write_text("\n".join(" ".join(map(str, [*xyz, int(z)]))
+                                       for xyz, z in zip(args.site_prior.points, args.site_prior.elements)) + "\n")
+            site_options = dict(site_field=field, site_strength=args.site_search, site_extra=args.site_extra)
         pool = predict(binary, receptor, path, center, args.size, chain=chain or "", seed=args.seed,
-                       ranker=args.pose_ranker, timeout=args.timeout, threads=args.threads, budget=args.search_budget)
+                       ranker=args.pose_ranker, timeout=args.timeout, threads=args.threads, budget=args.search_budget,
+                       **site_options)
     else:
         pool = search(path)
     if tuple(pool["ccd_names"]) != tuple(a.GetProp("ccd_name") for a in graph.GetAtoms()):
@@ -71,6 +82,9 @@ def predict_one(args, binary, native, receptor, chain, center, path, row, out, s
             plan = plan_history(graph, templates, query_source_id=row["id"], pocket_center=center)
         if args.site_prior is not None:
             options.update(inlay=args.site_prior, elements=[a.GetAtomicNum() for a in graph.GetAtoms()])
+        if args.site_early or args.meridian_model is not None or args.sextant_model is not None:
+            from .frontier import predict as rank_precision
+            options.update(site_early=args.site_early, meridian_model=args.meridian_model, sextant_model=args.sextant_model)
         result = rank_precision(receptor, path, pool, args.model_dir, native,
                                 plan=plan, examples=examples, **options)
     else:
@@ -123,6 +137,11 @@ def run(args):
         rows, prepared, _ = prepare_library(args, work)
         if not rows:
             raise ValueError("No ligand records")
+        conformer_counts = {}
+        if args.arclight:
+            from .arclight import add_conformers
+            for path, row in prepared:
+                conformer_counts[row["index"]] = add_conformers(path, seed=args.seed % (2**31 - 1))
         out = work / "run"
         for part in ("poses", "before", "baseline"):
             (out / part).mkdir(parents=True)
@@ -133,7 +152,7 @@ def run(args):
         session = nullcontext()
         args.search_workers = (args.threads // 2 if args.pipeline and len(prepared) > 1 else 0)
         executor = ThreadPoolExecutor(max_workers=1) if args.search_workers else nullcontext()
-        if len(prepared) > 1:
+        if len(prepared) > 1 and args.site_search is None:
             session = LibrarySearch(binary, receptor, center, args.size, chain=chain or "",
                                     ranker=args.pose_ranker, threads=args.search_workers or args.threads, seed=args.seed,
                                     timeout=args.timeout, budget=args.search_budget)
@@ -150,6 +169,8 @@ def run(args):
                     row.update(status="docking_failed", error=str(exc), poses="", pose_file="",
                                input_native_score="", input_pose_file="", baseline_pose_file="", fallback="")
                     diagnostic = dict(error=str(exc))
+                if args.arclight:
+                    diagnostic["alternate_conformers"] = conformer_counts[row["index"]]
                 notes[row["index"]] = diagnostic
         with (out / "ranking.jsonl").open("w", encoding="utf-8") as f:
             for row in rows:
@@ -174,6 +195,10 @@ def run(args):
                              "Input energies belong to the unadjusted coordinates in before/.",
                              "Archive indices are zero-based. Ligand indices and ranks are one-based.",
                              "The adjusted poses have no recomputed energy or activity prediction."])
+        if args.site_search is not None:
+            report.update(site_search=args.site_search, site_extra=args.site_extra)
+        if args.arclight:
+            report["arclight"] = True
         if args.pocket:
             report["pocket_sha256"] = digest(args.pocket / "pocket.json")
         (out / "run.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -213,6 +238,13 @@ def main(argv=None, *, prog=None):
                          help="Rank poses by agreement with the reference molecule's atomic neighborhoods")
     scoring.add_argument("--inlay", action="store_true",
                    help="Use the reference ligand shape and elements to rank Trim poses")
+    p.add_argument("--site-search", type=float,
+                   help="Split native search between ordinary and site-guided starts with the chosen attraction strength")
+    p.add_argument("--site-extra", action="store_true", help="Retain the full ordinary budget and add a guided half search")
+    p.add_argument("--site-early", action="store_true", help="Select detailed candidates after scoring the independent marker")
+    p.add_argument("--meridian-model", type=Path, help="Optional external-training nonlinear ranker")
+    p.add_argument("--sextant-model", type=Path, help="Optional template-conditioned ranker")
+    p.add_argument("--arclight", action="store_true", help="Generate additional independent ligand conformations")
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--threads", type=int, default=1, help="Native search and refinement workers per ligand (1 to 256)")
     p.add_argument("--modes", type=int, default=9)
@@ -232,6 +264,14 @@ def main(argv=None, *, prog=None):
         p.error("--pocket requires precision and supplies the receptor, chain and box")
     if (args.inlay or args.rosette) and (args.method != "precision" or not (args.site or args.cocrystal_instance)):
         p.error("--inlay and --rosette require precision and either --site or --cocrystal-instance")
+    if args.site_search is not None and (not args.rosette or args.pipeline or not 0 < args.site_search <= 8):
+        p.error("--site-search requires --rosette, no pipeline, and a strength in (0, 8]")
+    if (args.site_early or args.meridian_model is not None or args.sextant_model is not None) and (args.method != "precision" or args.pocket):
+        p.error("Experimental ranking requires an ordinary precision workflow")
+    if (args.site_early or args.sextant_model is not None) and not args.rosette:
+        p.error("Site-aware ranking requires --rosette")
+    if args.site_extra and args.site_search is None:
+        p.error("--site-extra requires --site-search")
     if args.site:
         if args.size is not None:
             p.error("--site supplies the box center and size")

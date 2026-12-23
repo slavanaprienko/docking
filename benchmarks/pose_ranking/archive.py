@@ -94,7 +94,7 @@ def _valid_indices(indices, pose_count):
     return np.all(indices < pose_count) and len(np.unique(indices)) == len(indices)
 
 
-def decode(payload, *, expected_box=None, expected_seed=None, expected_mode=None):
+def decode(payload, *, expected_box=None, expected_seed=None, expected_mode=None, site_extra=False):
     """Decode checked FDARCH1 bytes into independent NumPy arrays."""
     if len(payload) < _HEADER.size + _U32.size:
         raise ValueError("truncated native pose archive header")
@@ -108,7 +108,7 @@ def decode(payload, *, expected_box=None, expected_seed=None, expected_mode=None
     if flags not in (0, _RANKED, _TRAINING):
         raise ValueError("invalid native pose archive mode")
     if not (
-        0 <= count <= raw <= _MAX_POOL and (raw == 0) == (count == 0)
+        0 <= count <= raw <= (_MAX_POOL * 3 // 2 if site_extra else _MAX_POOL) and (raw == 0) == (count == 0)
         and bool(baseline_count) == bool(count) and baseline_count <= min(count, _MAX_MODES) and heavy > 0
         and ranked_count == (min(count, _MAX_MODES) if flags == _RANKED else 0)
         and feature_count == (_FEATURES if flags == _TRAINING else 0)
@@ -193,7 +193,8 @@ def _run(command, timeout):
     return result.stdout
 
 
-def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=None, training=False, timeout=120, threads=1, budget="full"):
+def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=None, training=False,
+            timeout=120, threads=1, budget="full", site_field=None, site_strength=1.6, site_extra=False):
     """Run the native thorough exporter on prepared mmCIF and CCD inputs.
 
     Center and independent box widths are in angstroms. Ranker is an FDPOSE1
@@ -213,6 +214,14 @@ def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=
         raise ValueError("threads must be an integer from 1 to 256")
     if budget != "full":
         command.extend(("--search-budget", budget))
+    if site_field is not None:
+        if training or ranker is None or not np.isfinite(site_strength) or not 0 < site_strength <= 8:
+            raise ValueError("Site field requires ranked inference and strength in (0, 8]")
+        command.extend(("--site-field", os.fspath(site_field), "--site-strength", str(site_strength)))
+        if site_extra:
+            command.append("--site-extra")
+    elif site_extra:
+        raise ValueError("Additional site search requires a marker")
     if workers != 1:
         command.extend(("--threads", str(workers)))
     mode = 0
@@ -222,7 +231,11 @@ def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=
     elif training:
         command.append("--training")
         mode = _TRAINING
-    return decode(_run(command, timeout), expected_box=box, expected_seed=seed, expected_mode=mode)
+    result = decode(_run(command, timeout), expected_box=box, expected_seed=seed, expected_mode=mode,
+                    site_extra=site_extra)
+    if site_extra:
+        result["site_extra"] = True
+    return result
 
 
 def _guide(mappings):
@@ -337,7 +350,8 @@ def _decode_historical(payload, base, base_wire, expected_arms, max_starts):
 
 
 def predict_guided(binary, receptor, ligand, center, size, *, mappings, chain="", seed=1,
-                   ranker, arms="release", timeout=180):
+                   ranker, arms="release", timeout=180, budget="full",
+                   site_field=None, site_strength=1.6, site_extra=False):
     """Run the native archive exporter with optional historical scaffold arms.
 
     Each mapping is ``(num_starts, [(query_ccd_name, (x, y, z)), ...])``.
@@ -363,6 +377,18 @@ def predict_guided(binary, receptor, ligand, center, size, *, mappings, chain=""
     if not ranker_path:
         raise ValueError("guided search requires a ranker file")
     command, box, seed = _request(binary, receptor, ligand, center, size, chain, seed, timeout)
+    if budget not in ("full", "half", "quarter"):
+        raise ValueError("Unknown guided search budget")
+    if budget != "full":
+        command.extend(("--search-budget", budget))
+    if site_field is not None:
+        if not np.isfinite(site_strength) or not 0 < site_strength <= 8:
+            raise ValueError("Site strength must be in (0, 8]")
+        command.extend(("--site-field", os.fspath(site_field), "--site-strength", str(site_strength)))
+        if site_extra:
+            command.append("--site-extra")
+    elif site_extra:
+        raise ValueError("Additional site search requires a marker")
     guide, names, max_starts = _guide(mappings)
     with TemporaryDirectory(prefix="docking-historical-") as directory:
         input_path = Path(directory) / "mappings.txt"
@@ -371,7 +397,7 @@ def predict_guided(binary, receptor, ligand, center, size, *, mappings, chain=""
         command.extend(("--pose-ranker", ranker_path, "--historical-guide", os.fspath(input_path),
                         "--historical-output", os.fspath(output_path), "--historical-arms", arms))
         base_wire = _run(command, timeout)
-        base = decode(base_wire, expected_box=box, expected_seed=seed, expected_mode=_RANKED)
+        base = decode(base_wire, expected_box=box, expected_seed=seed, expected_mode=_RANKED, site_extra=site_extra)
         unknown = names - set(base["ccd_names"])
         if unknown:
             raise ValueError(f"historical mappings contain names absent from the base CCD archive: {', '.join(sorted(unknown))}")

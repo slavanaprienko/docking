@@ -158,4 +158,4 @@ Use a receptor PDB or mmCIF and a positioned site ligand from the same structure
 
 ## Research and support
 
-AI coding agents created this software autonomously. **This is an unmaintained research artifact. The author provides no support or maintenance.**
+The author of this repository only chose the direction of the research. All code was written by AI agents. This is an unmaintained research artifact. The author provides no support or maintenance.

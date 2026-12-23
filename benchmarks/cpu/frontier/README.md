@@ -253,6 +253,41 @@ Rigging learns four atom-level prototypes across the corresponding atoms of cand
 
 These are same-pool replays on saved Spinnaker shortlists. The external validation-selected checkpoint gives the higher three-model ensemble count. [First checkpoint](rigging-first-results.csv) · [Selected checkpoint](rigging-best-results.csv).
 
+## Fresh Weft and Rigging integration
+
+The complete 2,094-case evaluation uses Weft for occupied pockets with at least four rotatable bonds, Spinnaker for the other occupied pockets, and the existing broad ranking path for box-only cases. All 2,091 available cases completed fresh native search. Three unavailable Astex inputs count as misses. Rigging and Ballast select poses from the same shortlist, followed by Fender. The ensemble uses the frozen external validation-selected Rigging checkpoint.
+
+| Selector | Astex (1,112) | PoseX-CD (463) | PoseBusters (308) | Wierbowski (178) | Tide (33) | Total (2,094) |
+|---|---:|---:|---:|---:|---:|---:|
+| Ballast ensemble | 424 | 241 | 192 | 49 | 17 | 923 |
+| Rigging | 427 | 233 | 176 | 47 | 17 | 900 |
+| Three-model ensemble | 431 | 240 | 194 | 49 | 17 | **931** |
+| Released Trim 0.14 | 378 | 224 | 184 | 48 | 12 | 846 |
+
+These are fresh prepared-input research runs using the identical physical endpoint as the release. A matched cold-start CLI timing study remains separate. [Per-case measurements](rigging-weft-fresh-results.csv).
+
+The paired-search model was fitted on 2,500 external ordinary and Weft search pairs from disjoint training, calibration and test protein accessions. The validation-selected replacement gate improved geometric recovery from 116 to 119 out of 222 held-out cases. On benchmark poses, the paired selector did not exceed independent Weft and Ballast ranking.
+
+| Cohort | Cases | Ordinary + Ballast | Weft + Ballast | Paired selector | Paired gate |
+|---|---:|---:|---:|---:|---:|
+| Occupied moderate flexibility | 831 | 410 | 428 | 397 | 402 |
+| Occupied high flexibility | 210 | 16 | 49 | 40 | 30 |
+
+All cells use the joint valid top-1 endpoint after Fender. The first cohort replays the matched stored shortlists and the second uses fresh paired native search. [Moderate results](weft-paired-moderate-results.csv) · [High-flexibility results](weft-paired-highflex-results.csv).
+
+## Geometric coverage before candidate pruning
+
+We investigated the complete saved ordinary native archives using the pinned symmetry-aware RMSD implementation. Element-distance bounds safely reject far-away poses before exact mapping. These counts indicate whether any pose within each stage has RMSD ≤2 Å. They do not measure the 20 physical checks or predict achievable first-pose accuracy.
+
+| Panel | Available archives | Native 9 | Native 24 | Retained for learned scoring | Entire archive |
+|---|---:|---:|---:|---:|---:|
+| Astex Non-native | 1,109 | 514 | 601 | 740 | 935 (84.3%) |
+| PoseBusters v2 | 308 | 260 | 272 | 283 | 286 (92.9%) |
+| Wierbowski | 178 | 78 | 88 | 102 | 134 (75.3%) |
+| Tide | 33 | 23 | 23 | 24 | 29 (87.9%) |
+
+Every available archive in these four cohorts has an exact threshold-existence result. The largest pruning loss is in Astex, where 195 geometrically recoverable cases have no near-native candidate among the retained poses. [Per-case coverage](raw-archive-coverage.csv) · [Diagnostic implementation](score_raw_archive_oracle.py).
+
 ## Experiment environment
 
 Run from the checkout root. The training scripts use the extracted inputs, answers, and prior outputs under `build/frontier`, and the independent training corpus under `../sol_corpus/full`. The full score scripts require the pinned PoseBusters 0.4.4/RDKit 2024.09.1 evaluator. Python ranking experiments require LightGBM 4.6.0 in the development environment. The shape generator uses RDKit 2024.09.1. The candidate generation and model training environment uses the repository's standard RDKit version.

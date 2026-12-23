@@ -202,7 +202,7 @@ def case(index, row, args, module, cpu, env, hardware, manifest):
             if (previous["target"], previous["engine"], previous["configuration"]) != (key, engine, manifest["id"]):
                 raise ValueError("Existing engine receipt belongs to a different run")
             continue
-        data = dict(target=key, engine=engine, cpu=hardware["cpu_model"], logical_cpu=cpu,
+        data = dict(target=key, engine=engine, cpu=hardware["cpu_model"], cpu_model=hardware["cpu_model"], logical_cpu=cpu,
                     physical_core=topology(cpu), host=hardware["host"], shard=args.shard_index,
                     engine_order=order, configuration=manifest["id"], timeout_seconds=TIMEOUT)
         reason = error

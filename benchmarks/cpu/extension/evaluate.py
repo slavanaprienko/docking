@@ -87,6 +87,15 @@ def site_type(panel, row, source):
     return "independent"
 
 
+def case_panel(panel, row):
+    if panel == "PoseX-extension":
+        cohort = row.get("cohort", "").strip().lower()
+        if cohort not in ("human", "nonhuman"):
+            raise ValueError(f"Invalid PoseX extension cohort for {row['target']}")
+        return f"PoseX-extension-{cohort}"
+    return panel
+
+
 def export(rows, root, runs, methods, panel, batch, output):
     """Combine complete inference and isolated evaluator receipts."""
     outcomes = []
@@ -113,8 +122,12 @@ def export(rows, root, runs, methods, panel, batch, output):
                 raise ValueError(f"Inconsistent evaluator outcome for {key}/{engine}")
             kind = ("preparation_failure" if result.get("stage") == "preparation" else "engine_failure") if status else (
                 "evaluation_failure" if score.get("error") else "")
-            outcomes.append(dict(panel=panel, batch=batch, site=site_type(panel, row, root / "inputs" / key),
-                                 case=key, cpu=result.get("cpu", ""), engine=engine, status=status,
+            hardware = result.get("cpu_model", result.get("cpu"))
+            if not isinstance(hardware, str) or not hardware.strip() or hardware.strip().isdigit():
+                raise ValueError(f"Missing CPU hardware model for {key}/{engine}")
+            cohort = case_panel(panel, row)
+            outcomes.append(dict(panel=cohort, batch=batch, site=site_type(cohort, row, root / "inputs" / key),
+                                 case=key, cpu=hardware, engine=engine, status=status,
                                  seconds=result["seconds"], rmsd_angstrom=rmsd,
                                  within_2A=int(geometry), valid_top1=int(joint), evaluation_error=kind,
                                  **{flag: int(flags[flag]) if flag in flags and flags[flag] is not None else ""
@@ -141,17 +154,27 @@ def main():
     parser.add_argument("--panel", required=True)
     parser.add_argument("--batch", default="extension")
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--export-only", action="store_true", help="Export independently produced score.json receipts")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--export-only", action="store_true", help="Export independently produced score.json receipts")
+    mode.add_argument("--score-only", action="store_true", help="Write score receipts without exporting outcomes")
+    parser.add_argument("--lanes", type=int, default=1)
+    parser.add_argument("--lane", type=int, default=0)
     args = parser.parse_args()
     root = args.root.resolve()
     runs = (args.runs or root).resolve()
     roster = args.roster or root / "roster.csv"
     rows = read_roster(roster)
+    if not 0 <= args.lane < args.lanes:
+        parser.error("Score lane must be within the lane count")
+    if args.lanes > 1 and not args.score_only:
+        parser.error("Use --score-only for parallel evaluation lanes, then --export-only to combine them")
     if not args.export_only:
         if args.answers is None:
             parser.error("An isolated answers directory is required for physical evaluation")
         buster = make_buster()
-        for row in rows:
+        for index, row in enumerate(rows):
+            if index % args.lanes != args.lane:
+                continue
             key = row["target"]
             source = root / "inputs" / key
             for engine in args.methods:
@@ -162,6 +185,8 @@ def main():
                 result = score_one(source, directory, args.answers / key / "truth.sdf", runs / "pdbqt" / key, buster)
                 atomic_json(path, result)
                 print(key, engine, result.get("rmsd"), result["joint"], result.get("error", ""), flush=True)
+    if args.score_only:
+        return
     destination = args.output or runs / "outcomes.csv"
     count = export(rows, root, runs, args.methods, args.panel, args.batch, destination)
     print("exported", count, "CPU outcomes", destination)

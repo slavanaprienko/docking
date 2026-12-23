@@ -1,0 +1,23 @@
+{
+  "inventory_sha256": "a4837237c3c5bc11c174aec18088042f37dc397622e3e182e082dcd498264706",
+  "blocked": 13068,
+  "metadata_entries": 765,
+  "qualified_ligands": 412,
+  "candidates": 121,
+  "targets": 45,
+  "scaffolds": 100,
+  "cutoff": "2026-01-01",
+  "per_target": 8,
+  "per_scaffold": 3,
+  "entry_outcomes": {
+    "eligible": 381,
+    "no_qualified_ligand": 213,
+    "source_disagreement": 171
+  },
+  "pair_outcomes": {
+    "no_earlier_distinct_donor": 46,
+    "candidate": 121,
+    "scaffold_cap": 24,
+    "target_cap": 1
+  }
+}

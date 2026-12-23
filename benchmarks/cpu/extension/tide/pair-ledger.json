@@ -1,0 +1,1062 @@
+[
+  {
+    "entry": "9VDF",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9T1O",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "21KV",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9VON",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "10LW",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "10LX",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "31JF",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q4A",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q4B",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q4C",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q5R",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q5S",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "29MJ",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "30TX",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "30UA",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "10KA",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9WUQ",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q5X",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q5Y",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q5Z",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q62",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q64",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q66",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q6J",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q6K",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q6L",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Q6X",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9XYK",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9XYL",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9XZZ",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "35FP",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "35FR",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "35FS",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9Z6D",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9QHZ",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9QI4",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9N4A",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9LWY",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "7I9D",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "7I9I",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9RMO",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9VGT",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9QDZ",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9VLC",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9VLD",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9VLE",
+    "status": "no_earlier_distinct_donor"
+  },
+  {
+    "entry": "9RP6",
+    "donor": "9HMC",
+    "target": "O43924",
+    "status": "candidate"
+  },
+  {
+    "entry": "9TM5",
+    "donor": "6G3C",
+    "target": "O60674",
+    "status": "candidate"
+  },
+  {
+    "entry": "36UJ",
+    "donor": "9VDF",
+    "target": "O75874",
+    "status": "candidate"
+  },
+  {
+    "entry": "12YZ",
+    "donor": "9CSL",
+    "target": "O95749",
+    "status": "candidate"
+  },
+  {
+    "entry": "33QM",
+    "donor": "2WTJ",
+    "target": "O96017",
+    "status": "candidate"
+  },
+  {
+    "entry": "9Z5Z",
+    "donor": "9T1O",
+    "target": "P00439",
+    "status": "candidate"
+  },
+  {
+    "entry": "9NTP",
+    "donor": "9GL8",
+    "target": "P00533",
+    "status": "candidate"
+  },
+  {
+    "entry": "29TB",
+    "donor": "6OUJ",
+    "target": "P00918",
+    "status": "candidate"
+  },
+  {
+    "entry": "9Y3M",
+    "donor": "10LX",
+    "target": "P04181",
+    "status": "candidate"
+  },
+  {
+    "entry": "9S9L",
+    "donor": "9G6U",
+    "target": "P04637",
+    "status": "candidate"
+  },
+  {
+    "entry": "30GY",
+    "donor": "9RZP",
+    "target": "P06276",
+    "status": "candidate"
+  },
+  {
+    "entry": "9T6K",
+    "donor": "3ZZE",
+    "target": "P08581",
+    "status": "candidate"
+  },
+  {
+    "entry": "9HOO",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "candidate"
+  },
+  {
+    "entry": "9U7G",
+    "donor": "9UHI",
+    "target": "P11362",
+    "status": "candidate"
+  },
+  {
+    "entry": "9SS7",
+    "donor": "9QAP",
+    "target": "P12821",
+    "status": "candidate"
+  },
+  {
+    "entry": "22XV",
+    "donor": "9FB3",
+    "target": "P15121",
+    "status": "candidate"
+  },
+  {
+    "entry": "12YV",
+    "donor": "9PFL",
+    "target": "P15428",
+    "status": "candidate"
+  },
+  {
+    "entry": "9RAL",
+    "donor": "9HGW",
+    "target": "P16581",
+    "status": "candidate"
+  },
+  {
+    "entry": "9UG4",
+    "donor": "8ITX",
+    "target": "P17931",
+    "status": "candidate"
+  },
+  {
+    "entry": "32QO",
+    "donor": "9QBA",
+    "target": "P19474",
+    "status": "candidate"
+  },
+  {
+    "entry": "10OU",
+    "donor": "9U7S",
+    "target": "P21802",
+    "status": "candidate"
+  },
+  {
+    "entry": "13DZ",
+    "donor": "9C16",
+    "target": "P30043",
+    "status": "candidate"
+  },
+  {
+    "entry": "9YE1",
+    "donor": "9Q5S",
+    "target": "P30837",
+    "status": "candidate"
+  },
+  {
+    "entry": "9TMT",
+    "donor": "29MJ",
+    "target": "P31749",
+    "status": "candidate"
+  },
+  {
+    "entry": "9T3V",
+    "donor": "8S75",
+    "target": "P34913",
+    "status": "candidate"
+  },
+  {
+    "entry": "9UJ1",
+    "donor": "9JRP",
+    "target": "P42330",
+    "status": "candidate"
+  },
+  {
+    "entry": "9O69",
+    "donor": "9G6A",
+    "target": "P43235",
+    "status": "candidate"
+  },
+  {
+    "entry": "9Q6I",
+    "donor": "9Q5Z",
+    "target": "P48147",
+    "status": "candidate"
+  },
+  {
+    "entry": "12AK",
+    "donor": "9D8M",
+    "target": "P50120",
+    "status": "candidate"
+  },
+  {
+    "entry": "9N4C",
+    "donor": "8ZO0",
+    "target": "P61586",
+    "status": "candidate"
+  },
+  {
+    "entry": "9XJT",
+    "donor": "9LWY",
+    "target": "P61964",
+    "status": "candidate"
+  },
+  {
+    "entry": "9M4O",
+    "donor": "9BKN",
+    "target": "Q02127",
+    "status": "candidate"
+  },
+  {
+    "entry": "9Y5D",
+    "donor": "9RMO",
+    "target": "Q06187",
+    "status": "candidate"
+  },
+  {
+    "entry": "9WYI",
+    "donor": "9VGT",
+    "target": "Q06830",
+    "status": "candidate"
+  },
+  {
+    "entry": "9XZD",
+    "donor": "8QTG",
+    "target": "Q13191",
+    "status": "candidate"
+  },
+  {
+    "entry": "9JJS",
+    "donor": "9KFZ",
+    "target": "Q13526",
+    "status": "candidate"
+  },
+  {
+    "entry": "9S18",
+    "donor": "9QBU",
+    "target": "Q14191",
+    "status": "candidate"
+  },
+  {
+    "entry": "9YK2",
+    "donor": "9Q1N",
+    "target": "Q15562",
+    "status": "candidate"
+  },
+  {
+    "entry": "9S6M",
+    "donor": "9EW8",
+    "target": "Q16548",
+    "status": "candidate"
+  },
+  {
+    "entry": "8ZV7",
+    "donor": "7PWU",
+    "target": "Q460N3",
+    "status": "candidate"
+  },
+  {
+    "entry": "29HZ",
+    "donor": "9FRU",
+    "target": "Q8IXJ6",
+    "status": "candidate"
+  },
+  {
+    "entry": "32HB",
+    "donor": "9QYE",
+    "target": "Q8IXQ6",
+    "status": "candidate"
+  },
+  {
+    "entry": "9SUN",
+    "donor": "9ODR",
+    "target": "Q96SW2",
+    "status": "candidate"
+  },
+  {
+    "entry": "9M23",
+    "donor": "9I4H",
+    "target": "Q9NWT6",
+    "status": "candidate"
+  },
+  {
+    "entry": "9Y4Q",
+    "donor": "9YDG",
+    "target": "Q9Y4B6",
+    "status": "candidate"
+  },
+  {
+    "entry": "9GHR",
+    "donor": "9GL8",
+    "target": "P00533",
+    "status": "candidate"
+  },
+  {
+    "entry": "9Y53",
+    "donor": "10LX",
+    "target": "P04181",
+    "status": "candidate"
+  },
+  {
+    "entry": "9S9P",
+    "donor": "9G6U",
+    "target": "P04637",
+    "status": "candidate"
+  },
+  {
+    "entry": "9RZP",
+    "donor": "9QPU",
+    "target": "P06276",
+    "status": "candidate"
+  },
+  {
+    "entry": "9T0D",
+    "donor": "3ZZE",
+    "target": "P08581",
+    "status": "candidate"
+  },
+  {
+    "entry": "9HOV",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "candidate"
+  },
+  {
+    "entry": "9VLJ",
+    "donor": "9U7G",
+    "target": "P11362",
+    "status": "candidate"
+  },
+  {
+    "entry": "9SS8",
+    "donor": "9QAP",
+    "target": "P12821",
+    "status": "candidate"
+  },
+  {
+    "entry": "32QL",
+    "donor": "9QBA",
+    "target": "P19474",
+    "status": "candidate"
+  },
+  {
+    "entry": "10OO",
+    "donor": "9U7S",
+    "target": "P21802",
+    "status": "candidate"
+  },
+  {
+    "entry": "13EA",
+    "donor": "9C16",
+    "target": "P30043",
+    "status": "candidate"
+  },
+  {
+    "entry": "9TN1",
+    "donor": "29MJ",
+    "target": "P31749",
+    "status": "candidate"
+  },
+  {
+    "entry": "9T3W",
+    "donor": "8S75",
+    "target": "P34913",
+    "status": "candidate"
+  },
+  {
+    "entry": "35VQ",
+    "donor": "9PSX",
+    "target": "P50120",
+    "status": "candidate"
+  },
+  {
+    "entry": "9XJQ",
+    "donor": "9LWY",
+    "target": "P61964",
+    "status": "candidate"
+  },
+  {
+    "entry": "9M4M",
+    "donor": "9BKN",
+    "target": "Q02127",
+    "status": "candidate"
+  },
+  {
+    "entry": "9Y5A",
+    "donor": "9RMO",
+    "target": "Q06187",
+    "status": "candidate"
+  },
+  {
+    "entry": "9XZB",
+    "donor": "8QTG",
+    "target": "Q13191",
+    "status": "candidate"
+  },
+  {
+    "entry": "9T04",
+    "donor": "9KFZ",
+    "target": "Q13526",
+    "status": "candidate"
+  },
+  {
+    "entry": "9QBU",
+    "donor": "9RTI",
+    "target": "Q14191",
+    "status": "candidate"
+  },
+  {
+    "entry": "9OGI",
+    "donor": "9Q1N",
+    "target": "Q15562",
+    "status": "candidate"
+  },
+  {
+    "entry": "29HY",
+    "donor": "9FRU",
+    "target": "Q8IXJ6",
+    "status": "candidate"
+  },
+  {
+    "entry": "9YV2",
+    "donor": "9Y4Q",
+    "target": "Q9Y4B6",
+    "status": "candidate"
+  },
+  {
+    "entry": "9GHU",
+    "donor": "9GL8",
+    "target": "P00533",
+    "status": "candidate"
+  },
+  {
+    "entry": "9Y3K",
+    "donor": "10LX",
+    "target": "P04181",
+    "status": "candidate"
+  },
+  {
+    "entry": "9S9O",
+    "donor": "9G6U",
+    "target": "P04637",
+    "status": "candidate"
+  },
+  {
+    "entry": "30GX",
+    "donor": "9RZP",
+    "target": "P06276",
+    "status": "candidate"
+  },
+  {
+    "entry": "9T08",
+    "donor": "3ZZE",
+    "target": "P08581",
+    "status": "candidate"
+  },
+  {
+    "entry": "9HOQ",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "candidate"
+  },
+  {
+    "entry": "9WFK",
+    "donor": "9U7G",
+    "target": "P11362",
+    "status": "candidate"
+  },
+  {
+    "entry": "9SSB",
+    "donor": "9QAP",
+    "target": "P12821",
+    "status": "candidate"
+  },
+  {
+    "entry": "32QM",
+    "donor": "9QBA",
+    "target": "P19474",
+    "status": "candidate"
+  },
+  {
+    "entry": "10OQ",
+    "donor": "9U7S",
+    "target": "P21802",
+    "status": "candidate"
+  },
+  {
+    "entry": "13EB",
+    "donor": "9C16",
+    "target": "P30043",
+    "status": "candidate"
+  },
+  {
+    "entry": "9TMY",
+    "donor": "29MJ",
+    "target": "P31749",
+    "status": "candidate"
+  },
+  {
+    "entry": "9O3M",
+    "donor": "9D8M",
+    "target": "P50120",
+    "status": "candidate"
+  },
+  {
+    "entry": "9OS3",
+    "donor": "9BKN",
+    "target": "Q02127",
+    "status": "candidate"
+  },
+  {
+    "entry": "9Y5B",
+    "donor": "9RMO",
+    "target": "Q06187",
+    "status": "candidate"
+  },
+  {
+    "entry": "9XZC",
+    "donor": "8QTG",
+    "target": "Q13191",
+    "status": "candidate"
+  },
+  {
+    "entry": "9JJZ",
+    "donor": "9KFZ",
+    "target": "Q13526",
+    "status": "candidate"
+  },
+  {
+    "entry": "9QBV",
+    "donor": "9RTI",
+    "target": "Q14191",
+    "status": "candidate"
+  },
+  {
+    "entry": "9OGJ",
+    "donor": "9Q1N",
+    "target": "Q15562",
+    "status": "candidate"
+  },
+  {
+    "entry": "29IE",
+    "donor": "9FRU",
+    "target": "Q8IXJ6",
+    "status": "candidate"
+  },
+  {
+    "entry": "9ZLI",
+    "donor": "9Y4Q",
+    "target": "Q9Y4B6",
+    "status": "candidate"
+  },
+  {
+    "entry": "9WR8",
+    "donor": "9NTP",
+    "target": "P00533",
+    "status": "candidate"
+  },
+  {
+    "entry": "9SZZ",
+    "donor": "9S9L",
+    "target": "P04637",
+    "status": "candidate"
+  },
+  {
+    "entry": "9RZO",
+    "donor": "9QPU",
+    "target": "P06276",
+    "status": "candidate"
+  },
+  {
+    "entry": "9T0B",
+    "donor": "3ZZE",
+    "target": "P08581",
+    "status": "candidate"
+  },
+  {
+    "entry": "9HY0",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9WGT",
+    "donor": "9U7G",
+    "target": "P11362",
+    "status": "candidate"
+  },
+  {
+    "entry": "9SS9",
+    "donor": "9QAP",
+    "target": "P12821",
+    "status": "candidate"
+  },
+  {
+    "entry": "32QN",
+    "donor": "9QBA",
+    "target": "P19474",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9U7S",
+    "donor": "8W3D",
+    "target": "P21802",
+    "status": "candidate"
+  },
+  {
+    "entry": "9TN3",
+    "donor": "29MJ",
+    "target": "P31749",
+    "status": "candidate"
+  },
+  {
+    "entry": "9XZE",
+    "donor": "8QTG",
+    "target": "Q13191",
+    "status": "candidate"
+  },
+  {
+    "entry": "9V6P",
+    "donor": "9KFZ",
+    "target": "Q13526",
+    "status": "candidate"
+  },
+  {
+    "entry": "9S1B",
+    "donor": "9QBU",
+    "target": "Q14191",
+    "status": "candidate"
+  },
+  {
+    "entry": "9ZLG",
+    "donor": "9Y4Q",
+    "target": "Q9Y4B6",
+    "status": "candidate"
+  },
+  {
+    "entry": "9GHV",
+    "donor": "9GL8",
+    "target": "P00533",
+    "status": "candidate"
+  },
+  {
+    "entry": "9S9N",
+    "donor": "9G6U",
+    "target": "P04637",
+    "status": "candidate"
+  },
+  {
+    "entry": "9T3Q",
+    "donor": "3ZZE",
+    "target": "P08581",
+    "status": "candidate"
+  },
+  {
+    "entry": "9HP2",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9W1A",
+    "donor": "9U7G",
+    "target": "P11362",
+    "status": "candidate"
+  },
+  {
+    "entry": "32QR",
+    "donor": "9QBA",
+    "target": "P19474",
+    "status": "candidate"
+  },
+  {
+    "entry": "9W2L",
+    "donor": "10OU",
+    "target": "P21802",
+    "status": "candidate"
+  },
+  {
+    "entry": "29BL",
+    "donor": "9TMT",
+    "target": "P31749",
+    "status": "candidate"
+  },
+  {
+    "entry": "9ZBG",
+    "donor": "8QTG",
+    "target": "Q13191",
+    "status": "candidate"
+  },
+  {
+    "entry": "9V6G",
+    "donor": "9KFZ",
+    "target": "Q13526",
+    "status": "candidate"
+  },
+  {
+    "entry": "10AJ",
+    "donor": "9QBU",
+    "target": "Q14191",
+    "status": "candidate"
+  },
+  {
+    "entry": "9S9M",
+    "donor": "9G6U",
+    "target": "P04637",
+    "status": "candidate"
+  },
+  {
+    "entry": "9T2V",
+    "donor": "3ZZE",
+    "target": "P08581",
+    "status": "candidate"
+  },
+  {
+    "entry": "9HP5",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "44AD",
+    "donor": "9U7G",
+    "target": "P11362",
+    "status": "candidate"
+  },
+  {
+    "entry": "32QP",
+    "donor": "9QBA",
+    "target": "P19474",
+    "status": "candidate"
+  },
+  {
+    "entry": "9VLM",
+    "donor": "10OU",
+    "target": "P21802",
+    "status": "candidate"
+  },
+  {
+    "entry": "9INN",
+    "donor": "9KFZ",
+    "target": "Q13526",
+    "status": "candidate"
+  },
+  {
+    "entry": "9S9Q",
+    "donor": "9S9L",
+    "target": "P04637",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9T1Q",
+    "donor": "3ZZE",
+    "target": "P08581",
+    "status": "candidate"
+  },
+  {
+    "entry": "9HW1",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "44AH",
+    "donor": "9U7G",
+    "target": "P11362",
+    "status": "candidate"
+  },
+  {
+    "entry": "9V6W",
+    "donor": "9KFZ",
+    "target": "Q13526",
+    "status": "candidate"
+  },
+  {
+    "entry": "9HQY",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9INO",
+    "donor": "9KFZ",
+    "target": "Q13526",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HQS",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9INQ",
+    "donor": "9KFZ",
+    "target": "Q13526",
+    "status": "candidate"
+  },
+  {
+    "entry": "9HOE",
+    "donor": "9HDW",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9V6I",
+    "donor": "9KFZ",
+    "target": "Q13526",
+    "status": "target_cap"
+  },
+  {
+    "entry": "9HP4",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HOM",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HPR",
+    "donor": "9HDW",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HOG",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HVV",
+    "donor": "9HDW",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HQQ",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HQR",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HOL",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HOU",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HVS",
+    "donor": "9HDW",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HVT",
+    "donor": "9HDW",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HOB",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HP1",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  },
+  {
+    "entry": "9HOX",
+    "donor": "9HDU",
+    "target": "P11172",
+    "status": "scaffold_cap"
+  }
+]

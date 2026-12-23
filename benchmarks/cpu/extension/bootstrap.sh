@@ -141,7 +141,10 @@ if [[ $comparators_only = 0 ]]; then
     if [[ ! -d "$release/.git" ]]; then
         git clone --depth 1 --branch v0.14.0 https://github.com/slavanaprienko/docking.git "$release"
     fi
-    "$python" -m pip install -r "$release/benchmarks/requirements.txt" meeko==0.6.1
+    "$python" -m pip install -r "$release/benchmarks/requirements.txt"
+    # The historical Meeko release works in the benchmark's Python 3.12
+    # environment, although its package metadata predates that interpreter.
+    "$python" -m pip install --ignore-requires-python meeko==0.6.1
     if [[ ! -f "$prefix/gemmi/include/gemmi/cif.hpp" ]]; then
         git clone --depth 1 --branch v0.7.5 https://github.com/project-gemmi/gemmi.git "$prefix/gemmi"
     fi

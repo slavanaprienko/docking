@@ -6,7 +6,7 @@ Predict how a small molecule fits into a known protein pocket. **Trim** runs on 
 
 ## PoseX-CD Human 463 — Independent Pocket
 
-A different bound molecule (A) defined each pocket for the query (B). The query’s crystal coordinates were used only for evaluation. We scored each engine’s first pose as returned, without separate relaxation.
+A different bound molecule (A) defined each pocket for the query (B). The query’s crystal coordinates were used only for evaluation. Both tables score the first pose before relaxation.
 
 ### CPU docking
 
@@ -21,7 +21,7 @@ A different bound molecule (A) defined each pocket for the query (B). The query�
 | smina | 125/463 (27.0%) | 130/463 | — |
 | QuickVina 2 | 120/463 (25.9%) | 125/463 | — |
 
-**For libraries, try half budget.** It gave up five hits relative to full search and took 23% less time per ligand. The [matched CPU study](benchmarks/independent/trim/README.md) timed six seven-ligand libraries with two threads on an Apple M2. Rosette runs overlapped search and ranking. The Linux reference runs used different hardware and worker counts. The original Linux Trim control scored 160/463.
+**For libraries, try half budget.** It gave up five hits relative to full search and took 23% less time per ligand. The [matched CPU study](benchmarks/independent/trim/README.md) timed six seven-ligand libraries with two threads on an Apple M2. Rosette runs overlapped search and ranking. The Linux reference runs used different hardware and worker counts.
 
 ### GPU docking
 
@@ -38,15 +38,15 @@ A different bound molecule (A) defined each pocket for the query (B). The query�
 
 A **valid first pose** falls within 2 Å of a crystal pose after pocket alignment and passes all 20 physical checks. The distance-only column includes poses that failed a physical check. Failed runs count as misses in both columns.
 
-GPU batch times are average seconds between successful outputs on shared hardware. Worker counts and search settings varied. We did not time Mooring and Lodestar together.
+GPU batch times are average seconds between successful outputs on shared hardware. Worker counts and search settings varied. A dash means no comparable timing is available.
 
-Lodestar reranks Mooring’s candidates by matching chemical substructures with the site molecule. We developed it after reviewing results on this panel. It changed 43 first choices and added seven net hits. Its two-second matching limit can affect [repeatability](benchmarks/independent/README.md#ranking-replay).
+Lodestar matches chemical substructures to the site molecule and reranks Mooring’s poses. It added seven valid first poses. Its two-second matching limit can affect [repeatability](benchmarks/independent/README.md#ranking-replay).
 
-All engines started with the same receptor, query conformer and source of pocket information. They used that information differently. The Trim control and other box-based engines used the bounds of molecule A. Rosette also compared the chemical neighborhoods around individual atoms in A and B. SurfDock used A to crop a molecular surface. Mooring also compared candidate poses with A’s shape and protein contacts. The engines had different search budgets.
+Every engine received the same receptor and query conformer. Box-based engines used the bounds of A. Rosette compared atomic neighborhoods, SurfDock used A to crop the protein surface, and Mooring compared shapes and protein contacts. Search budgets varied.
 
 Mooring with Lodestar led GNINA by nine hits. The 95% interval for the difference spans −4.1 to +8.7 percentage points when resampling receptor groups.
 
-This is a retrospective development panel. It tests pose recovery at a known site. Blind docking and virtual screening require separate evaluations. [Read the protocol and check the results](benchmarks/independent/README.md).
+PoseX is a development benchmark for known pockets. [Read the protocol and check the results](benchmarks/independent/README.md).
 
 ## Choose an engine
 
@@ -105,4 +105,4 @@ Use a receptor PDB or mmCIF and a positioned site ligand from the same structure
 
 AI coding agents created this software autonomously. **This is an unmaintained research artifact. The author provides no support or maintenance.**
 
-The project was previously called Fixed Dock. The Python package, native executables and existing [Codex](.agents/skills/fixed-dock/SKILL.md) and [Claude Code](.claude/skills/fixed-dock/SKILL.md) skills retain their original identifiers for compatibility. See the [historical results](benchmarks/results/README.md) and [release notes](docs/release-notes.md).
+The Python package, native executables and [Codex](.agents/skills/fixed-dock/SKILL.md) and [Claude Code](.claude/skills/fixed-dock/SKILL.md) skills retain their original identifiers for compatibility. See the [historical results](benchmarks/results/README.md) and [release notes](docs/release-notes.md).

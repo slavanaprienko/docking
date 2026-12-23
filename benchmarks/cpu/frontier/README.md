@@ -103,6 +103,28 @@ Keel grows ligands through a receptor-conditioned fragment beam with the same na
 
 The top-nine endpoint uses the nine raw ranked poses, before Fender. The first-pose endpoint uses the corrected pose. [Per-case search results](search-results.csv). The two methods were evaluated on identical permitted inputs and the same receptor structures.
 
+Grapnel adds partial scaffold anchors using the coordinates and inferred connectivity of the site marker. On the 210 occupied high-flexibility cases, the Ballast and Fender control recovered 16 valid first poses, and adding Grapnel also recovered 16. This sampling strategy is retained for research.
+
+## Wider atom-context learning
+
+Spinnaker learns to select from the 24 candidates retained by Quay before the final nine-pose shortlist. Training uses 22,012 external cross-docks and validation uses 7,547 cross-docks disjoint from the fixed Quay teacher's protein accessions. The site head recovered 4,043 geometric first poses out of 7,547 validation cases, compared with 3,740 from the teacher and an oracle of 5,656.
+
+| Benchmark | Quay + Spinnaker + Fender |
+|---|---:|
+| Astex Non-native | 401/1,112 |
+| PoseX-CD | 236/463 |
+| PoseBusters v2 | 189/308 |
+| Wierbowski | 52/178 |
+| Tide 2026 | 16/33 |
+
+The box-only path uses the existing wide ranker. This experiment recovers 894 valid first poses across 2,094 cases, compared with 899 in the earlier two-model ensemble.
+
+## Learnable native interaction fields
+
+Tessera fits a sparse differentiable residual potential to the native chemical interaction grid. The basis covers 33 ligand types, 33 receptor types, three residue roles, two radial and directional channels, and 13 distance knots from 2 to 6.8 Å. The model trained on sampled docking candidates from 22,012 external cross-docks. Its 8,084 held-out cross-docks contain 6,405 candidate sets with a pose within 2 Å. Native energy chooses a near-native pose in 1,234 sets. The learned residual chooses one in 3,438 sets at the selected strength of 1.5. These numbers measure selection on sampled training-style candidate pools.
+
+Compass conditions a mixture of four interaction fields on ligand chemistry and pocket geometry. Each query's mixture compiles into a single native-grid residual. The best checkpoint selects 3,614 geometric recoveries using a permitted reference marker and 3,609 using box-only context, out of the same 8,084 external validation sets. Actual end-to-end tests use the same prepared inputs and physical checks as the ordinary Trim configuration.
+
 ## Experiment environment
 
 Run from the checkout root. The training scripts use the extracted inputs, answers, and prior outputs under `build/frontier`, and the independent training corpus under `../sol_corpus/full`. The full score scripts require the pinned PoseBusters 0.4.4/RDKit 2024.09.1 evaluator. Python ranking experiments require LightGBM 4.6.0 in the development environment. The shape generator uses RDKit 2024.09.1. The candidate generation and model training environment uses the repository's standard RDKit version.

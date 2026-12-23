@@ -201,6 +201,18 @@ Breakwater adds local energy supervision to the decoy-ranking loss. It uses 11,7
 
 Local physical supervision improves the learned field's actual search relative to the initial Tessera model. The ordinary search remains the stronger configuration. [Per-case results](breakwater-results.csv).
 
+The Compass and Breakwater shortlists contribute 37,638 additional raw predictions. Verifying them with the same physical endpoint raises the observed four-search candidate ceiling. Adding the eligible Weft shortlists further increases that ceiling.
+
+| Benchmark | Ordinary top-nine | Four field/search pools | Four pools and eligible Weft |
+|---|---:|---:|---:|
+| Astex Non-native | 575 | 643 | 682 |
+| PoseX-CD | 284 | 299 | 299 |
+| PoseBusters v2 | 249 | 256 | 256 |
+| Wierbowski | 77 | 92 | 94 |
+| Tide 2026 | 22 | 25 | 25 |
+
+These are oracle counts. The expanded pool supplies new viable poses, with selection from that pool remaining the principal accuracy problem. [Per-pose Compass and Breakwater verification](newfield-oracle.csv).
+
 Flotilla describes a pose using 586 rank-independent atom environment and optional marker geometry features. It uses 71,367 candidate lists from the external training corpus, containing 1,085,688 poses. The accession-held-out validation comprises 18,853 lists, with 52,514 used for fitting. The selected 120-tree checkpoint recovers 7,790 geometric first poses from 15,631 site-aware lists compared with 7,579 from their original ranking. With the marker withheld, it recovers 7,332 out of 18,853, compared with 9,004 from the original ranking. A further calibration and test split of external held-out accessions found that preserving Ballast's incumbent gave the higher accuracy. The field combination experiment therefore reports the unguarded Flotilla choices explicitly.
 
 | Flotilla candidate pool | Astex | PoseX-CD | PoseBusters | Wierbowski | Tide | Total |

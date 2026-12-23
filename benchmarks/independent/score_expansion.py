@@ -32,7 +32,7 @@ def main(argv=None):
     plan = json.loads((a.RUN / "plan.json").read_text())
     candidates = {row["key"]: row for row in json.loads(args.candidates.read_text())}
     with (args.root / "roster.csv").open() as stream:
-        keys = [row["target"] for row in csv.DictReader(stream) if row["status"] == "included"]
+        keys = [row["target"] for row in csv.DictReader(stream)]
     if len(set(keys)) != len(keys) or not set(keys) <= candidates.keys():
         raise ValueError("Prepared roster does not match the frozen candidates")
     runs = args.runs or args.root
@@ -53,11 +53,13 @@ def main(argv=None):
                 target = directory / "score.json"
                 if target.exists():
                     continue
-                if json.loads(result.read_text())["status"] != 0:
-                    out = dict(rmsd=None, geometry=False, joint=False, error="engine")
+                inference = json.loads(result.read_text())
+                if inference["status"] != 0:
+                    out = dict(rmsd=None, geometry=False, joint=False,
+                               error="preparation" if inference.get("stage") == "preparation" else "engine")
                 else:
                     try:
-                        mol = first_pose(source, directory, pdbqt=runs / "pdbqt" / key)
+                        mol = first_pose(source, directory, pdbqt=runs / "pdbqt" / key, posex=True)
                         with tempfile.TemporaryDirectory() as temp:
                             tmp = Path(temp)
                             files = a.load_ref(archive, dict(members=dict(reference_protein=members["reference_protein"],

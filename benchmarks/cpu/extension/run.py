@@ -1,6 +1,7 @@
 """Run the matched six-engine CPU protocol on sealed prepared inputs."""
 
 import argparse
+from contextlib import redirect_stderr, redirect_stdout
 import csv
 import hashlib
 import json
@@ -104,19 +105,48 @@ def box(source):
     return center, size
 
 
-def prepare_pdbqt(source, destination, obabel, env, inputs):
+def posex_receptor_pdbqt(path):
+    """The original PoseX Meeko preparation and its protein-only altloc fallback."""
+    from meeko import MoleculePreparation, PDBQTWriterLegacy, Polymer, ResidueChemTemplates
+
+    def prepare(pdb):
+        polymer = Polymer.from_pdb_string(pdb, chem_templates=ResidueChemTemplates.create_from_defaults(),
+                                          mk_prep=MoleculePreparation(), allow_bad_res=True)
+        rigid, _ = PDBQTWriterLegacy.write_from_polymer(polymer)
+        if not rigid.strip():
+            raise ValueError("Meeko produced an empty receptor")
+        return rigid
+    original = path.read_text()
+    try:
+        return prepare(original), "meeko"
+    except Exception as error:
+        print("Standard Meeko receptor preparation failed:", repr(error))
+    # Exact fallback used in the original PoseX classic_prep.py: ATOM records
+    # only, lexicographically first alternate identity per residue, blanked altloc.
+    lines = [line for line in original.splitlines() if line.startswith("ATOM  ")]
+    alternate = {}
+    for line in lines:
+        if line[16] != " ":
+            key = line[21:27]
+            alternate[key] = min(alternate.get(key, line[16]), line[16])
+    fallback = "\n".join(line[:16] + " " + line[17:] for line in lines
+                         if line[16] == " " or line[16] == alternate[line[21:27]]) + "\n"
+    return prepare(fallback), "meeko_atom_altloc"
+
+
+def prepare_pdbqt(source, destination, obabel, env, inputs, preparation="standard"):
     """Perform shared external format conversion once, outside engine timing."""
     destination.mkdir(parents=True, exist_ok=True)
     receipt = destination / "preparation.json"
     if receipt.is_file():
         data = json.loads(receipt.read_text())
-        if data["inputs"] != inputs:
+        if data["inputs"] != inputs or data.get("preparation", "standard") != preparation:
             raise ValueError("Cached PDBQT belongs to different input geometry")
         if data["status"] == 0 and any(digest(destination / name) != sha for name, sha in data["outputs"].items()):
             raise ValueError("Cached PDBQT contents changed")
         return data
     start = time.monotonic()
-    data = dict(status=0, inputs=inputs)
+    data = dict(status=0, inputs=inputs, preparation=preparation)
     try:
         from rdkit import Chem
         from meeko import MoleculePreparation, PDBQTWriterLegacy
@@ -127,8 +157,15 @@ def prepare_pdbqt(source, destination, obabel, env, inputs):
         with TemporaryDirectory(dir=destination) as directory:
             directory = Path(directory)
             with (destination / "conversion.log").open("w") as log:
-                subprocess.run([obabel, source / "protein.pdb", "-O", directory / "protein.pdbqt", "-xr", "-p", "7.4"],
-                               check=True, timeout=60, env=env, stdout=log, stderr=subprocess.STDOUT)
+                if preparation == "posex":
+                    with redirect_stdout(log), redirect_stderr(log):
+                        receptor, method = posex_receptor_pdbqt(source / "protein.pdb")
+                    (directory / "protein.pdbqt").write_text(receptor)
+                    data["receptor_preparation"] = method
+                else:
+                    subprocess.run([obabel, source / "protein.pdb", "-O", directory / "protein.pdbqt", "-xr", "-p", "7.4"],
+                                   check=True, timeout=60, env=env, stdout=log, stderr=subprocess.STDOUT)
+                    data["receptor_preparation"] = "openbabel"
             setup, = MoleculePreparation().prepare(Chem.AddHs(molecule, addCoords=True))
             text, ok, message = PDBQTWriterLegacy.write_string(setup, add_index_map=True)
             if not ok:
@@ -137,7 +174,7 @@ def prepare_pdbqt(source, destination, obabel, env, inputs):
             query.write_text(text)
             index_map(query, molecule.GetNumAtoms())
             if (directory / "protein.pdbqt").stat().st_size == 0:
-                raise ValueError("Open Babel produced no receptor atoms")
+                raise ValueError("Receptor preparation produced no atoms")
             data["outputs"] = {}
             for name in ("protein.pdbqt", "query.pdbqt"):
                 (directory / name).replace(destination / name)
@@ -190,7 +227,7 @@ def case(index, row, args, module, cpu, env, hardware, manifest):
     format_receipt = None
     if error is None and {"vina", "qvina2"} & set(args.methods):
         format_receipt = prepare_pdbqt(source, pdbqt, args.obabel, env,
-                                       {name: inputs[name] for name in ("protein.pdb", "query.sdf")})
+                                       {name: inputs[name] for name in ("protein.pdb", "query.sdf")}, args.preparation)
     rotation = index % len(args.methods)
     methods = args.methods[rotation:] + args.methods[:rotation]
     for order, engine in enumerate(methods):
@@ -233,6 +270,8 @@ def case(index, row, args, module, cpu, env, hardware, manifest):
                 data["error"] = failure
         if format_receipt is not None and engine in ("vina", "qvina2"):
             data["format_preparation_seconds"] = format_receipt["seconds"]
+            data["preparation"] = args.preparation
+            data["receptor_preparation"] = format_receipt.get("receptor_preparation", "openbabel" if args.preparation == "standard" else None)
         atomic_json(receipt, data)
         print(key, engine, data["status"], data["seconds"], cpu, flush=True)
 
@@ -256,6 +295,8 @@ def main():
     parser.add_argument("--tools", type=Path, required=True)
     parser.add_argument("--release", type=Path, required=True)
     parser.add_argument("--obabel", default="obabel")
+    parser.add_argument("--preparation", choices=("standard", "posex"), default="standard",
+                        help="Use the original PoseX Meeko receptor protocol instead of the standard Open Babel conversion")
     parser.add_argument("--methods", nargs="+", choices=METHODS, default=list(METHODS))
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--cpus", help="Comma separated logical CPU numbers/ranges, one per lane")
@@ -302,6 +343,10 @@ def main():
                   seed=17, threads=1, release_commit=RELEASE, bootstrap_sha256=digest(boot) if boot.is_file() else None,
                   binaries={name: digest(path) for name, path in binaries.items()}, inputs=inputs,
                   shards=args.shards, shard_index=args.shard_index, hardware=hardware)
+    # Keep historical standard manifests resume-compatible. A PoseX run
+    # has an explicit separate configuration and cannot reuse Open Babel outputs.
+    if args.preparation == "posex":
+        config["preparation"] = "posex"
     manifest = dict(config, id=hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest())
     # Normalize tuple-valued CPU topology for reliable JSON resume equality.
     manifest = json.loads(json.dumps(manifest))

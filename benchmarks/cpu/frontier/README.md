@@ -129,6 +129,8 @@ Applying the two Ballast checkpoints to the Spinnaker shortlist produces the fol
 
 [Per-case ensemble results](spinnaker-ensemble-results.csv). These variants share stored native search pools. The equal-weight ensemble is the strongest single configuration in this replay study.
 
+A fresh Linux native-search replay of the equal-weight ensemble recovered 380 Astex, 238 PoseX, 192 PoseBusters, 53 Wierbowski and 18 Tide first poses, for 881 valid recoveries on the full 2,094-case roster. This is 35 more than the 0.14 release and five more than the matched fresh ordinary Quay and Ballast ensemble search. [Per-case fresh results](spinnaker-fresh-results.csv). The prepared-input experimental runner includes the learned selection and Fender correction. Its concurrent wall times do not establish a matched complete-CLI speed comparison.
+
 ## Learnable native interaction fields
 
 Tessera fits a sparse differentiable residual potential to the native chemical interaction grid. The basis covers 33 ligand types, 33 receptor types, three residue roles, two radial and directional channels, and 13 distance knots from 2 to 6.8 Å. The model trained on sampled docking candidates from 22,012 external cross-docks. Its 8,084 held-out cross-docks contain 6,405 candidate sets with a pose within 2 Å. Native energy chooses a near-native pose in 1,234 sets. The learned residual chooses one in 3,438 sets at the selected strength of 1.5. These numbers measure selection on sampled training-style candidate pools.

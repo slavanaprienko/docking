@@ -3,15 +3,17 @@
 from pathlib import Path
 import numpy as np
 
-from . import precision as P, meridian, sextant, quay, draft
+from . import precision as P, meridian, sextant, quay, draft, shoal
 
 
 def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, modes=9,
             threads=1, plan=None, examples=None, inlay=None, elements=None,
             site_early=False, meridian_model=None, sextant_model=None, wide_rank=False,
-            quay_model=None, draft_model=None):
+            quay_model=None, draft_model=None, shoal_model=None, shoal_threshold=0.):
     if plan is not None:
         raise ValueError("Frontier ranking currently requires an ordinary independent pocket")
+    if shoal_model is not None and (quay_model is None or wide_rank or draft_model is not None):
+        raise ValueError("Shoal requires the ordinary site-guided Quay candidate set")
     model_dir = Path(model_dir).resolve()
     x,e,ev,pr,names,base,ranked = P.validate(pool)
     if min(len(base),len(ranked)) < 24:
@@ -64,8 +66,9 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
         prediction = sextant.scores(sextant_model, x[ids], elements, inlay.points, inlay.elements, e[ids], features)
         correction += 1.6 * P._scaled(prediction, .2)
     if quay_model is not None:
-        prediction = quay.scores(quay_model, x[ids], elements, inlay.points, inlay.elements, e[ids], features,
-                                 ev[ids], pr[ids], atom, linear_adjustment, prior[ids])
+        quay_features = quay.features(x[ids], elements, inlay.points, inlay.elements, e[ids], features,
+                                     ev[ids], pr[ids], atom, linear_adjustment, prior[ids])
+        prediction = quay.load(str(Path(quay_model).resolve())).predict(quay_features, num_threads=1)
         correction += 1.6 * P._scaled(prediction, .2)
     if wide_rank or draft_model is not None:
         mass, preference = ev[ids] + correction, pr[ids] + correction
@@ -74,6 +77,10 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
                                     preference[covered][None])[0]]]
     else:
         order = ids[P.cover(native,x[ids],(ev[ids]+correction)[None],(pr[ids]+correction)[None])[0]]
+    if shoal_model is not None:
+        selected = ids[shoal.choose(shoal_model, x[ids], quay_features, prediction,
+                                    np.searchsorted(ids, order), threshold=shoal_threshold)]
+        order = np.r_[selected, order[order != selected]][:24]
     moved, details = P._shift(receptor,ligand,names,x,order,order,model_dir,library_path,chain)
     picked = order[:modes].astype(np.intp)
     info=dict(fallback=None,pool_size=len(x),original_order=ranked.tolist(),order=order.tolist(),
@@ -83,5 +90,5 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
               displacement_A=details["rmsd"][:modes].tolist(),
               site_early=site_early,meridian=meridian_model is not None,
               sextant=sextant_model is not None, wide_rank=wide_rank, quay=quay_model is not None,
-              draft=draft_model is not None)
+              draft=draft_model is not None, shoal=shoal_model is not None)
     return P.Refined(picked,x[picked].astype(float),moved[:modes],e[picked].copy(),info)

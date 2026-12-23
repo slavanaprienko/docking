@@ -78,6 +78,8 @@ def run(request):
         ranked = frontier.predict(receptor, ligand, pool, MODELS, NATIVE, inlay=prior,
                                    elements=elements, quay_model=models["quay"] if prior is not None else None,
                                    draft_model=models["draft"] if prior is not None else None,
+                                   shoal_model=models["shoal"] if prior is not None else None,
+                                   shoal_threshold=models["shoal_threshold"],
                                    wide_rank=prior is None, threads=1)
         ranking_seconds = time.perf_counter() - start
         shortlist = destination / "shortlist"
@@ -127,6 +129,7 @@ if __name__ == "__main__":
     parser.add_argument("--quay", type=Path, required=True)
     parser.add_argument("--ballast", type=Path)
     parser.add_argument("--draft", type=Path)
+    parser.add_argument("--shoal", type=Path)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--suffix", default="-expanded")
@@ -136,7 +139,14 @@ if __name__ == "__main__":
     rows.sort(key=lambda row: hashlib.sha256(("synthesis-17" + row["panel"] + row["key"]).encode()).digest())
     if args.limit:
         rows = rows[:args.limit]
-    models = dict(quay=args.quay, ballast=args.ballast, draft=args.draft)
+    threshold = 0.
+    if args.shoal is not None:
+        receipt = json.loads(args.shoal.with_suffix(".json").read_text())
+        if hashlib.sha256(args.quay.read_bytes()).hexdigest() != receipt["teacher_sha256"]:
+            parser.error("Shoal was trained with a different Quay model")
+        threshold = receipt["threshold"]
+    models = dict(quay=args.quay, ballast=args.ballast, draft=args.draft,
+                  shoal=args.shoal, shoal_threshold=threshold)
     output = ROOT / f"synthesis{args.suffix}"
     output.mkdir(exist_ok=True)
     (output / "roster.json").write_text(json.dumps(rows))

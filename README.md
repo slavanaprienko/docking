@@ -46,7 +46,7 @@ A different bound molecule defines the site for each query. Trim completed all 4
 | smina | 125/463 (27.0%) | 130 | 2 |
 | QuickVina 2 | 120/463 (25.9%) | 125 | 26 |
 
-Mean CPU time per ligand on one thread was **4.97 s for Trim**, 67.18 s for GNINA fast and 105.43 s for GNINA default, measured across all 463 attempts. [Independent Pocket protocol](benchmarks/independent/README.md).
+Mean wall time per ligand on one CPU thread was **4.97 s for Trim**, 67.18 s for GNINA fast and 105.43 s for GNINA default, measured across all 463 attempts. [Independent Pocket protocol](benchmarks/independent/README.md).
 
 ### PoseBusters v2
 

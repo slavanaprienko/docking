@@ -3,6 +3,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -16,7 +17,7 @@ sys.path.insert(0, str(Path("../reference07").resolve()))
 import align07 as evaluator
 
 
-def score(directory):
+def score(directory, shard=0, shards=1):
     plan = json.loads((evaluator.RUN / "plan.json").read_text())
     versions = dict(rdkit=evaluator.rdBase.rdkitVersion, numpy=evaluator.np.__version__,
                     pandas=evaluator.pd.__version__, posebusters=evaluator.version("posebusters"))
@@ -28,7 +29,8 @@ def score(directory):
             raise ValueError("Pinned PoseX evaluator mismatch")
         while True:
             folders = [path.parent for path in (directory / "posex").glob("*/result.json")
-                       if not (path.parent / "scores.json").exists()]
+                       if not (path.parent / "scores.json").exists()
+                       and int(hashlib.sha256(path.parent.name.encode()).hexdigest()[:8], 16) % shards == shard]
             if not folders and (directory / "finished").exists():
                 break
             for folder in folders:
@@ -71,5 +73,9 @@ def score(directory):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
+    parser.add_argument("--shard", type=int, default=0)
+    parser.add_argument("--shards", type=int, default=1)
     args = parser.parse_args()
-    score(args.directory)
+    if not 0 <= args.shard < args.shards:
+        parser.error("Shard index must be less than the number of shards")
+    score(args.directory, args.shard, args.shards)

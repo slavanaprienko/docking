@@ -2,7 +2,7 @@
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import csv,json,sys,time
+import csv,json,os,sys,time
 import numpy as np
 import pandas as pd
 from rdkit import Chem
@@ -44,7 +44,7 @@ def run(folder):
     out.write_text(json.dumps(saved));print(panel,key,flush=True)
 
 if __name__=='__main__':
-    with ProcessPoolExecutor(1)as pool:
+    with ProcessPoolExecutor(int(os.environ.get("DOCKING_EVAL_WORKERS", "1")))as pool:
         while True:
             dirs=[p.parent for p in experiment.glob('*/*/result.json')if not (p.parent/'scores.json').exists()and list(p.parent.glob('*.sdf')) and (not panels or p.parent.parent.name in panels)]
             if dirs:

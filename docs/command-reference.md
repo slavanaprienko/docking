@@ -17,6 +17,21 @@ The Python frontend generates conformers from SMILES and 2D MOL/SDF. For usable 
 
 Trim supports `--center X Y Z`, `--site-residues`, `--cocrystal-instance`, `--predicted-pockets`, `--site-manifest`, `--site` or a prepared `--pocket` to define the site. Mooring requires `--site` or `--cocrystal-instance`. Add `--lodestar` for shared-scaffold reranking. A site file contains known coordinates in SDF, MOL or PDB format. Native `--chain` takes an mmCIF label ID. The frontend maps a PDB author chain to its converted label chain. Coordinates and widths use Å. `--keep-prepared` exports the converted receptor and ligand batch for reuse.
 
+### Trim CPU options
+
+When a prior bound ligand marks the site, add `--rosette` to compare the chemical neighborhoods around atoms in the query and reference. The simpler `--inlay` score uses shape and element identity. Choose one with `--site` or `--cocrystal-instance` and the default precision method. Without either flag Trim only uses the site to locate the search. Supply an independent bound ligand for evaluation.
+
+`--search-budget full` keeps the standard search. `half` and `quarter` reduce starts, restarts and conformers. Rebuild the archive exporter before using these modes. For a multi-ligand library, `--pipeline --threads 2` lets one worker search while the other ranks the previous ligand. Higher thread counts split between the stages. The option has no effect with one thread or one prepared ligand.
+
+```sh
+./docking cpu --receptor protein.pdb --site bound.sdf --ligand library.sdf \
+  --rosette --search-budget half --pipeline --threads 2 --out-dir build/trim-half
+```
+
+See the [matched CPU comparison](../benchmarks/independent/trim/README.md) for accuracy, speed and limitations.
+
+### Outputs
+
 The frontend reserves a new output directory. `scores.tsv` preserves original ligand IDs and identifies rejected preparations and missing poses. A partial run returns status 1 and retains successful results. Invocation or input setup errors return status 2. The native TSV and log retain the engine's original output. The native and Mooring frontends accept `--scores-only` for libraries where pose files would be large.
 
 ### Refine a shortlist

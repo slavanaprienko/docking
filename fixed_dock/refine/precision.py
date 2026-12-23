@@ -107,7 +107,7 @@ def _shift(receptor, ligand, names, xyz, selected, cold, model_dir, library_path
 
 
 def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, modes=9,
-            threads=1, plan=None, examples=None):
+            threads=1, plan=None, examples=None, inlay=None, elements=None):
     """Rank a prepared native pose archive using the 0.9 accuracy workflow.
 
     `plan` is an optional HistoryPlan for this query. The examples mapping
@@ -149,6 +149,8 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
     coef = coefficients(model_dir)
     size = np.sqrt(25. / len(names))
     correction = delta[a] + .45 * _scaled((g[a] * size) @ coef)
+    if inlay is not None:
+        correction += inlay.adjustment(xyz[cold], elements)
     steps = np.stack([np.zeros(len(a)), correction])
     indices = cover(native, xyz[cold], evidence[cold][None, :] + steps,
                     preference[cold][None, :] + steps)

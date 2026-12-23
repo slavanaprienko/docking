@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import nullcontext
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import json
 import math
@@ -22,7 +23,7 @@ from fixed_dock.receptor import pocket_center
 from fixed_dock.templates import digest
 
 from ._prepared import reuse_receptor
-from ._worker import LibrarySearch
+from ._worker import LibrarySearch, pipeline
 from .choice._trees import load_forests
 from .output import save
 from .prediction import refine
@@ -55,12 +56,12 @@ def predict_one(args, binary, native, receptor, chain, center, path, row, out, s
     row["heavy_atoms"] = graph.GetNumAtoms()
     if search is None:
         pool = predict(binary, receptor, path, center, args.size, chain=chain or "", seed=args.seed,
-                       ranker=args.pose_ranker, timeout=args.timeout, threads=args.threads)
+                       ranker=args.pose_ranker, timeout=args.timeout, threads=args.threads, budget=args.search_budget)
     else:
         pool = search(path)
     if tuple(pool["ccd_names"]) != tuple(a.GetProp("ccd_name") for a in graph.GetAtoms()):
         raise ValueError("Archive heavy-atom order does not match prepared CCD")
-    options = dict(chain=chain, modes=args.modes, threads=args.threads)
+    options = dict(chain=chain, modes=args.modes, threads=args.threads - args.search_workers)
     if args.method == "precision":
         from .precision import predict as rank_precision
         plan, examples = None, None
@@ -68,6 +69,8 @@ def predict_one(args, binary, native, receptor, chain, center, path, row, out, s
             from benchmarks.pose_ranking.history import plan_history
             templates, examples = pocket
             plan = plan_history(graph, templates, query_source_id=row["id"], pocket_center=center)
+        if args.site_prior is not None:
+            options.update(inlay=args.site_prior, elements=[a.GetAtomicNum() for a in graph.GetAtoms()])
         result = rank_precision(receptor, path, pool, args.model_dir, native,
                                 plan=plan, examples=examples, **options)
     else:
@@ -109,6 +112,14 @@ def run(args):
                       pocket_center(receptor, chain, args.center, args.cocrystal_instance, args.site_residues))
         if not all(math.isfinite(x) for x in (*center, *args.size)) or min(args.size) <= 0:
             raise ValueError("Use a finite center and positive box widths")
+        args.site_prior = None
+        if args.inlay or args.rosette:
+            from .inlay import Inlay
+            from .rosette import Rosette
+            from fixed_dock.site import site_coordinates, cocrystal_coordinates
+            atoms = (site_coordinates(args.site, with_elements=True) if args.site else
+                     cocrystal_coordinates(receptor, args.cocrystal_instance, with_elements=True))
+            args.site_prior = (Rosette if args.rosette else Inlay)(*atoms)
         rows, prepared, _ = prepare_library(args, work)
         if not rows:
             raise ValueError("No ligand records")
@@ -120,13 +131,15 @@ def run(args):
             row.update(input_native_score="", input_pose_file="", baseline_pose_file="", fallback="")
         notes = {}
         session = nullcontext()
+        args.search_workers = (args.threads // 2 if args.pipeline and len(prepared) > 1 else 0)
+        executor = ThreadPoolExecutor(max_workers=1) if args.search_workers else nullcontext()
         if len(prepared) > 1:
             session = LibrarySearch(binary, receptor, center, args.size, chain=chain or "",
-                                    ranker=args.pose_ranker, threads=args.threads, seed=args.seed,
-                                    timeout=args.timeout)
+                                    ranker=args.pose_ranker, threads=args.search_workers or args.threads, seed=args.seed,
+                                    timeout=args.timeout, budget=args.search_budget)
         cache = reuse_receptor() if len(prepared) > 1 else nullcontext()
-        with cache, session as search:
-            for path, row in prepared:
+        with cache, session as worker, executor as queue:
+            for path, row, search in pipeline(queue, worker, prepared):
                 try:
                     diagnostic = predict_one(args, binary, native, receptor, chain, center, path, row, out, search, pocket)
                 except (ValueError, RuntimeError, KeyError, IndexError, FloatingPointError,
@@ -147,7 +160,10 @@ def run(args):
             table = csv.DictWriter(f, fieldnames=rows[0], delimiter="\t")
             table.writeheader()
             table.writerows(rows)
-        report = dict(method=args.method, center=list(center), label_chain=chain, size=args.size, seed=args.seed, threads=args.threads,
+        report = dict(method=args.method, pipeline_workers=args.search_workers,
+                      search_budget=args.search_budget, inlay=args.inlay, rosette=args.rosette,
+                      center=list(center), label_chain=chain, size=args.size,
+                      seed=args.seed, threads=args.threads,
                       requested=len(rows), modes=args.modes, docked=sum(r["status"] == "docked" for r in rows),
                       fallbacks=sum(bool(r["fallback"]) for r in rows), models=checks,
                       receptor_sha256=digest(receptor), library_sha256=digest(out / "prepared/library.cif"),
@@ -188,6 +204,15 @@ def main(argv=None, *, prog=None):
     p.add_argument("--size", type=float, nargs=3, help="Box widths in Å (default 20 20 20)")
     p.add_argument("--method", choices=("precision", "both", "choice", "rigid"), default="precision",
                    help="Use precision (default), the 0.8 pair of stages (both), or one 0.8 stage")
+    p.add_argument("--pipeline", action="store_true",
+                   help="Overlap search and ranking in a library with at least two threads")
+    p.add_argument("--search-budget", choices=("full", "half", "quarter"), default="full",
+                   help="Scale the number of search starts, restarts and initial conformers")
+    scoring = p.add_mutually_exclusive_group()
+    scoring.add_argument("--rosette", action="store_true",
+                         help="Rank poses by agreement with the reference molecule's atomic neighborhoods")
+    scoring.add_argument("--inlay", action="store_true",
+                   help="Use the reference ligand shape and elements to rank Trim poses")
     p.add_argument("--seed", type=int, default=1)
     p.add_argument("--threads", type=int, default=1, help="Native search and refinement workers per ligand (1 to 256)")
     p.add_argument("--modes", type=int, default=9)
@@ -205,6 +230,8 @@ def main(argv=None, *, prog=None):
         p.error("Supply a receptor, site manifest or prepared pocket and at least one ligand file or SMILES")
     if args.pocket and (args.chain or args.receptor or args.size or args.method != "precision"):
         p.error("--pocket requires precision and supplies the receptor, chain and box")
+    if (args.inlay or args.rosette) and (args.method != "precision" or not (args.site or args.cocrystal_instance)):
+        p.error("--inlay and --rosette require precision and either --site or --cocrystal-instance")
     if args.site:
         if args.size is not None:
             p.error("--site supplies the box center and size")

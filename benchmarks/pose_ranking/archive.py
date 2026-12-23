@@ -193,13 +193,15 @@ def _run(command, timeout):
     return result.stdout
 
 
-def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=None, training=False, timeout=120, threads=1):
+def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=None, training=False, timeout=120, threads=1, budget="full"):
     """Run the native thorough exporter on prepared mmCIF and CCD inputs.
 
     Center and independent box widths are in angstroms. Ranker is an FDPOSE1
     file. Training requests the inference-compatible feature matrix without
     applying a learned ranker. One worker by default.
     """
+    if budget != "full" and (budget not in ("half", "quarter") or training):
+        raise ValueError("Use full, half or quarter search, and full search for training")
     if ranker is not None and training:
         raise ValueError("ranker and training are mutually exclusive")
     command, box, seed = _request(binary, receptor, ligand, center, size, chain, seed, timeout)
@@ -209,6 +211,8 @@ def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=
         raise ValueError("threads must be an integer from 1 to 256") from error
     if isinstance(threads, bool) or not 1 <= workers <= 256:
         raise ValueError("threads must be an integer from 1 to 256")
+    if budget != "full":
+        command.extend(("--search-budget", budget))
     if workers != 1:
         command.extend(("--threads", str(workers)))
     mode = 0

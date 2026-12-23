@@ -13,6 +13,7 @@ import numpy as np
 from fixed_dock.receptor import METALS, position, receptor_records
 
 from ..rigid import _native
+from .._prepared import prepared
 from .basis import _library, compute
 
 
@@ -158,6 +159,13 @@ def _ligand_spec(path: str | Path, names: tuple[str, ...], *, native) -> _Ligand
     return _LigandSpec(template, roles, tuple(bonds))
 
 
+@lru_cache(maxsize=4)
+def _protein_reader(library):
+    def read(path, chain):
+        return _protein_rows(path, native=library, chain=chain)
+    return read
+
+
 def _protein_rows(path: str | Path, *, native, chain=None):
     records, _ = receptor_records(path, chain)
     records = [(residue, site) for residue, site in records if site[1].upper() not in _HYDROGEN]
@@ -219,5 +227,5 @@ def encode(receptor_path: str | Path, ligand_ccd_path: str | Path, names, xyz, *
     library = _library(native)
     spec = _ligand_spec(ligand_ccd_path, names, native=library)
     ligand = spec.rows(xyz)
-    protein, p_types, residues, atom_info = _protein_rows(receptor_path, native=library, chain=chain)
+    protein, p_types, residues, atom_info = prepared(_protein_reader(library), receptor_path, chain)
     return Encoded(protein, ligand, p_types, spec.roles, residues, atom_info, names, spec, library)

@@ -42,7 +42,7 @@ class LibrarySearch:
     protocol. A failed or timed-out stream is never used for another request.
     """
 
-    def __init__(self, binary, receptor, center, size, *, chain, ranker, threads, seed, timeout):
+    def __init__(self, binary, receptor, center, size, *, chain, ranker, threads, seed, timeout, budget="full"):
         self.args = binary, receptor, center, size
         self.kwargs = dict(chain=chain, ranker=ranker, threads=threads, seed=seed, timeout=timeout)
         self.box = archive._box(center, size)
@@ -51,6 +51,9 @@ class LibrarySearch:
             "--center", *map(str, self.box[:3]), "--size", *map(str, self.box[3:]),
             "--threads", str(threads), "--pose-ranker", os.fspath(ranker),
         ]
+        if budget != "full":
+            self.command.extend(("--search-budget", budget))
+            self.kwargs["budget"] = budget
         self.seed = seed
         self.timeout = timeout
         self.process = None
@@ -121,3 +124,23 @@ class LibrarySearch:
         if result is None:
             return self._single(path)
         return result
+
+
+def pipeline(executor, search, records):
+    """Run the next ligand's native search while Python ranks this ligand.
+
+    Keep a single search worker and at most two outstanding requests. Resolve
+    each future inside the caller's per-ligand error handler, in input order.
+    """
+    if executor is None:
+        for path, row in records:
+            yield path, row, search
+        return
+    pending = None
+    for path, row in records:
+        future = executor.submit(search, path)
+        if pending is not None:
+            yield pending
+        pending = (path, row, lambda _, job=future: job.result())
+    if pending is not None:
+        yield pending

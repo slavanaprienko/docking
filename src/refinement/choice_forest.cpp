@@ -40,7 +40,27 @@ void predict(const Forest& forest, const double* value, const float* x,
         std::array<double, width> sums{};
         for (int t = 0; t < trees; ++t) {
             const Tree& tree = forest[t];
-            for (std::size_t j = 0; j < count; ++j) {
+            // Interleave independent walks so a dependent lookup for one
+            // atom can overlap the comparisons for the others. Finished
+            // walks keep their negative leaf index until the last level.
+            constexpr std::size_t lanes = 8;
+            std::size_t j = 0;
+            for (; j + lanes <= count; j += lanes) {
+                std::array<int, lanes> node{};
+                for (int level = 0; level < depth; ++level) {
+                    for (std::size_t a = 0; a < lanes; ++a) {
+                        const auto& n = tree[std::max(node[a], 0)];
+                        const float* row = x + (i + j + a) * columns;
+                        int next = n.child[row[n.feature] > n.threshold];
+                        node[a] = node[a] < 0 ? node[a] : next;
+                    }
+                }
+                for (std::size_t a = 0; a < lanes; ++a) {
+                    double y = value[t * leaves - 1 - node[a]];
+                    sums[j + a] = t == 0 ? y : sums[j + a] + y;
+                }
+            }
+            for (; j < count; ++j) {
                 const float* row = x + (i + j) * columns;
                 int k = 0;
                 do {

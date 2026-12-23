@@ -20,10 +20,10 @@ namespace {
 
 constexpr std::string_view usage =
     "usage: fixed-dock-pose-archive --receptor FILE --ligand FILE --center X Y Z --size X Y Z "
-    "[--chain ID] [--seed N] [--threads N] [--pose-ranker FDPOSE1 | --training] "
+    "[--chain ID] [--search-budget full|half|quarter] [--seed N] [--threads N] [--pose-ranker FDPOSE1 | --training] "
     "[--historical-guide FDHMAP1 --historical-output FDHIST1 [--historical-arms both|free|release]]\n"
     "       fixed-dock-pose-archive --worker --receptor FILE --center X Y Z --size X Y Z "
-    "[--chain ID] [--threads N] --pose-ranker FDPOSE1";
+    "[--chain ID] [--search-budget full|half|quarter] [--threads N] --pose-ranker FDPOSE1";
 constexpr unsigned mode_limit = 24;
 constexpr std::uint32_t ranked_flag = 1, training_flag = 2;
 static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559);
@@ -35,6 +35,7 @@ struct Options {
     std::optional<dock::Vec> center, size;
     std::uint64_t seed = 1;
     unsigned threads = 1;
+    unsigned divisor = 1;
     bool training = false;
     bool worker = false;
     dock::HistoricalArms historical_arms = dock::HistoricalArms::both;
@@ -63,6 +64,12 @@ Options parse(int argc, char** argv) {
         else if (name == "--ligand") options.ligand = value();
         else if (name == "--center") options.center = vector();
         else if (name == "--size") options.size = vector();
+        else if (name == "--search-budget") {
+            const std::string_view budget(value());
+            if (budget == "half") options.divisor = 2;
+            else if (budget == "quarter") options.divisor = 4;
+            else if (budget != "full") throw std::runtime_error("Unknown search budget");
+        }
         else if (name == "--chain") options.chain = value();
         else if (name == "--historical-guide") options.historical_guide = value();
         else if (name == "--historical-output") options.historical_output = value();
@@ -346,6 +353,10 @@ std::string build_archive(const Options& options, std::span<const dock::Atom> re
     const auto& grid = grids.prepare(ligand);
     dock::SearchOptions search;
     search.thorough();
+    search.starts /= options.divisor;
+    search.box_restart /= options.divisor;
+    search.basin_restart /= options.divisor;
+    search.conformers /= options.divisor;
     search.modes = mode_limit;
     search.seed = options.seed;
     search.threads = options.threads;

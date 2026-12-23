@@ -80,7 +80,7 @@ def run(request):
                     (destination / f"{label}{suffix}.sdf").write_bytes(
                         (destination / f"{written[identity]}{suffix}.sdf").read_bytes())
             else:
-                write_and_correct(placed(graph, xyz), graph, rec, destination, label)
+                write_and_correct(placed(graph, np.asarray(xyz, dtype=np.float64)), graph, rec, destination, label)
                 written[identity] = label
         result = dict(status=0, rotors=rotors, budget=budget, union_count=len(pool.xyz), diagnostics=diagnostics,
                       selections=selected, indices={name: dict(arm=weft_rank.ARMS[pool.origins[selected[name]]],

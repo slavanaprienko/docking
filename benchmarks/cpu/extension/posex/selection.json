@@ -1,0 +1,25 @@
+{
+  "registration_sha256": "c3207d97f49675620a345cae58c67b7899eb5126ce1cae65dffdcd0a0a512f6d",
+  "current_roster_sha256": "2685763f4d53ba30a26a0b246a6937cd5c1f99f8d95a89c1086d5fad069164ff",
+  "training_ids": 10920,
+  "benchmark_ids": 2681,
+  "eligible": {
+    "human": 162,
+    "nonhuman": 342
+  },
+  "primary": {
+    "human": 162,
+    "nonhuman": 301
+  },
+  "exclusions": {
+    "human": 162,
+    "original_human_exclusion": 94,
+    "existing_case": 463,
+    "nonhuman": 342,
+    "benchmark_endpoint": 61,
+    "training_endpoint": 140,
+    "original_nonhuman_exclusion": 32,
+    "unverified_taxonomy": 12,
+    "no_shared_accession": 6
+  }
+}

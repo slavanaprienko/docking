@@ -1,0 +1,960 @@
+[
+  {
+    "target": "9RP6_A1JIC",
+    "accession": "O43924",
+    "donor": "9HMC",
+    "query": "9RP6",
+    "status": "included",
+    "shared_ca": 92,
+    "fit_A": 0.6102,
+    "centroid_gap_A": 1.1925
+  },
+  {
+    "target": "9TM5_35R",
+    "accession": "O60674",
+    "donor": "6G3C",
+    "query": "9TM5",
+    "status": "insufficient shared CA"
+  },
+  {
+    "target": "36UJ_A1DLL",
+    "accession": "O75874",
+    "donor": "9VDF",
+    "query": "36UJ",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "12YZ_GRG",
+    "accession": "O95749",
+    "donor": "9CSL",
+    "query": "12YZ",
+    "status": "included",
+    "shared_ca": 41,
+    "fit_A": 1.5955,
+    "centroid_gap_A": 4.6764
+  },
+  {
+    "target": "33QM_A1KOL",
+    "accession": "O96017",
+    "donor": "2WTJ",
+    "query": "33QM",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9Z5Z_A1C05",
+    "accession": "P00439",
+    "donor": "9T1O",
+    "query": "9Z5Z",
+    "status": "included",
+    "shared_ca": 50,
+    "fit_A": 0.2251,
+    "centroid_gap_A": 3.2277
+  },
+  {
+    "target": "9NTP_A1B6E",
+    "accession": "P00533",
+    "donor": "9GL8",
+    "query": "9NTP",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "29TB_A1J4K",
+    "accession": "P00918",
+    "donor": "6OUJ",
+    "query": "29TB",
+    "status": "incomplete ligand"
+  },
+  {
+    "target": "9Y3M_A1CR8",
+    "accession": "P04181",
+    "donor": "10LX",
+    "query": "9Y3M",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9S9L_A1JMS",
+    "accession": "P04637",
+    "donor": "9G6U",
+    "query": "9S9L",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "30GY_A1J6E",
+    "accession": "P06276",
+    "donor": "9RZP",
+    "query": "30GY",
+    "status": "included",
+    "shared_ca": 55,
+    "fit_A": 0.1578,
+    "centroid_gap_A": 3.1118
+  },
+  {
+    "target": "9T6K_A1JT6",
+    "accession": "P08581",
+    "donor": "3ZZE",
+    "query": "9T6K",
+    "status": "Explicit valence for atom # 9 N, 4, is greater than permitted"
+  },
+  {
+    "target": "9HOO_U5P",
+    "accession": "P11172",
+    "donor": "9HDU",
+    "query": "9HOO",
+    "status": "included",
+    "shared_ca": 53,
+    "fit_A": 0.0886,
+    "centroid_gap_A": 0.7254
+  },
+  {
+    "target": "9U7G_A1EOH",
+    "accession": "P11362",
+    "donor": "9UHI",
+    "query": "9U7G",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9SS7_A1JPY",
+    "accession": "P12821",
+    "donor": "9QAP",
+    "query": "9SS7",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "22XV_A1E4W",
+    "accession": "P15121",
+    "donor": "9FB3",
+    "query": "22XV",
+    "status": "site separation"
+  },
+  {
+    "target": "12YV_A1DEI",
+    "accession": "P15428",
+    "donor": "9PFL",
+    "query": "12YV",
+    "status": "included",
+    "shared_ca": 58,
+    "fit_A": 0.1649,
+    "centroid_gap_A": 0.0902
+  },
+  {
+    "target": "9RAL_A1JDV",
+    "accession": "P16581",
+    "donor": "9HGW",
+    "query": "9RAL",
+    "status": "included",
+    "shared_ca": 38,
+    "fit_A": 0.2419,
+    "centroid_gap_A": 0.9027
+  },
+  {
+    "target": "9UG4_A1L84",
+    "accession": "P17931",
+    "donor": "8ITX",
+    "query": "9UG4",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "32QO_A1KEG",
+    "accession": "P19474",
+    "donor": "9QBA",
+    "query": "32QO",
+    "status": "insufficient shared CA"
+  },
+  {
+    "target": "10OU_A1C67",
+    "accession": "P21802",
+    "donor": "9U7S",
+    "query": "10OU",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "13DZ_A1DFI",
+    "accession": "P30043",
+    "donor": "9C16",
+    "query": "13DZ",
+    "status": "included",
+    "shared_ca": 40,
+    "fit_A": 0.0931,
+    "centroid_gap_A": 3.1668
+  },
+  {
+    "target": "9YE1_A1CVR",
+    "accession": "P30837",
+    "donor": "9Q5S",
+    "query": "9YE1",
+    "status": "included",
+    "shared_ca": 46,
+    "fit_A": 0.1559,
+    "centroid_gap_A": 0.9112
+  },
+  {
+    "target": "9TMT_A1JWV",
+    "accession": "P31749",
+    "donor": "29MJ",
+    "query": "9TMT",
+    "status": "protein fit"
+  },
+  {
+    "target": "9T3V_A1JTG",
+    "accession": "P34913",
+    "donor": "8S75",
+    "query": "9T3V",
+    "status": "CCD graph disagreement"
+  },
+  {
+    "target": "9UJ1_A1EPD",
+    "accession": "P42330",
+    "donor": "9JRP",
+    "query": "9UJ1",
+    "status": "protein fit"
+  },
+  {
+    "target": "9O69_4WI",
+    "accession": "P43235",
+    "donor": "9G6A",
+    "query": "9O69",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9Q6I_A1CQX",
+    "accession": "P48147",
+    "donor": "9Q5Z",
+    "query": "9Q6I",
+    "status": "incomplete ligand"
+  },
+  {
+    "target": "12AK_A1CKY",
+    "accession": "P50120",
+    "donor": "9D8M",
+    "query": "12AK",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9N4C_GSP",
+    "accession": "P61586",
+    "donor": "8ZO0",
+    "query": "9N4C",
+    "status": "included",
+    "shared_ca": 55,
+    "fit_A": 1.2449,
+    "centroid_gap_A": 0.3703
+  },
+  {
+    "target": "9XJT_P7M",
+    "accession": "P61964",
+    "donor": "9LWY",
+    "query": "9XJT",
+    "status": "site separation"
+  },
+  {
+    "target": "9M4O_A1BIJ",
+    "accession": "Q02127",
+    "donor": "9BKN",
+    "query": "9M4O",
+    "status": "included",
+    "shared_ca": 64,
+    "fit_A": 0.2307,
+    "centroid_gap_A": 3.4583
+  },
+  {
+    "target": "9Y5D_A1CSM",
+    "accession": "Q06187",
+    "donor": "9RMO",
+    "query": "9Y5D",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9WYI_4N4",
+    "accession": "Q06830",
+    "donor": "9VGT",
+    "query": "9WYI",
+    "status": "insufficient shared CA"
+  },
+  {
+    "target": "9XZD_XLH",
+    "accession": "Q13191",
+    "donor": "8QTG",
+    "query": "9XZD",
+    "status": "CCD graph disagreement"
+  },
+  {
+    "target": "9JJS_A1D9T",
+    "accession": "Q13526",
+    "donor": "9KFZ",
+    "query": "9JJS",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9S18_FLC",
+    "accession": "Q14191",
+    "donor": "9QBU",
+    "query": "9S18",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9YK2_A1CXJ",
+    "accession": "Q15562",
+    "donor": "9Q1N",
+    "query": "9YK2",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9S6M_A1JL2",
+    "accession": "Q16548",
+    "donor": "9EW8",
+    "query": "9S6M",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "8ZV7_XBA",
+    "accession": "Q460N3",
+    "donor": "7PWU",
+    "query": "8ZV7",
+    "status": "CCD graph disagreement"
+  },
+  {
+    "target": "29HZ_A1J2N",
+    "accession": "Q8IXJ6",
+    "donor": "9FRU",
+    "query": "29HZ",
+    "status": "site separation"
+  },
+  {
+    "target": "32HB_MES",
+    "accession": "Q8IXQ6",
+    "donor": "9QYE",
+    "query": "32HB",
+    "status": "CCD graph disagreement"
+  },
+  {
+    "target": "9SUN_A1JP8",
+    "accession": "Q96SW2",
+    "donor": "9ODR",
+    "query": "9SUN",
+    "status": "included",
+    "shared_ca": 31,
+    "fit_A": 0.4663,
+    "centroid_gap_A": 1.4246
+  },
+  {
+    "target": "9M23_A1L8D",
+    "accession": "Q9NWT6",
+    "donor": "9I4H",
+    "query": "9M23",
+    "status": "included",
+    "shared_ca": 52,
+    "fit_A": 0.418,
+    "centroid_gap_A": 2.035
+  },
+  {
+    "target": "9Y4Q_A1CR9",
+    "accession": "Q9Y4B6",
+    "donor": "9YDG",
+    "query": "9Y4Q",
+    "status": "included",
+    "shared_ca": 74,
+    "fit_A": 0.1969,
+    "centroid_gap_A": 1.3205
+  },
+  {
+    "target": "9GHR_A1ILN",
+    "accession": "P00533",
+    "donor": "9GL8",
+    "query": "9GHR",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9Y53_A1CSF",
+    "accession": "P04181",
+    "donor": "10LX",
+    "query": "9Y53",
+    "status": "included",
+    "shared_ca": 53,
+    "fit_A": 0.3105,
+    "centroid_gap_A": 0.292
+  },
+  {
+    "target": "9S9P_A1JMR",
+    "accession": "P04637",
+    "donor": "9G6U",
+    "query": "9S9P",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9RZP_A1JJ9",
+    "accession": "P06276",
+    "donor": "9QPU",
+    "query": "9RZP",
+    "status": "included",
+    "shared_ca": 54,
+    "fit_A": 0.1194,
+    "centroid_gap_A": 1.8958
+  },
+  {
+    "target": "9T0D_A1JSR",
+    "accession": "P08581",
+    "donor": "3ZZE",
+    "query": "9T0D",
+    "status": "Explicit valence for atom # 9 N, 4, is greater than permitted"
+  },
+  {
+    "target": "9HOV_U5P",
+    "accession": "P11172",
+    "donor": "9HDU",
+    "query": "9HOV",
+    "status": "included",
+    "shared_ca": 53,
+    "fit_A": 0.1059,
+    "centroid_gap_A": 0.7622
+  },
+  {
+    "target": "9VLJ_A1ESP",
+    "accession": "P11362",
+    "donor": "9U7G",
+    "query": "9VLJ",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9SS8_A1JPY",
+    "accession": "P12821",
+    "donor": "9QAP",
+    "query": "9SS8",
+    "status": "insufficient shared CA"
+  },
+  {
+    "target": "32QL_A1KED",
+    "accession": "P19474",
+    "donor": "9QBA",
+    "query": "32QL",
+    "status": "included",
+    "shared_ca": 49,
+    "fit_A": 0.7474,
+    "centroid_gap_A": 0.2121
+  },
+  {
+    "target": "10OO_A1C65",
+    "accession": "P21802",
+    "donor": "9U7S",
+    "query": "10OO",
+    "status": "included",
+    "shared_ca": 57,
+    "fit_A": 1.181,
+    "centroid_gap_A": 1.3333
+  },
+  {
+    "target": "13EA_A1DFJ",
+    "accession": "P30043",
+    "donor": "9C16",
+    "query": "13EA",
+    "status": "included",
+    "shared_ca": 40,
+    "fit_A": 0.1035,
+    "centroid_gap_A": 0.1254
+  },
+  {
+    "target": "9TN1_A1JWY",
+    "accession": "P31749",
+    "donor": "29MJ",
+    "query": "9TN1",
+    "status": "protein fit"
+  },
+  {
+    "target": "9T3W_A1JTF",
+    "accession": "P34913",
+    "donor": "8S75",
+    "query": "9T3W",
+    "status": "CCD graph disagreement"
+  },
+  {
+    "target": "35VQ_ZFJ",
+    "accession": "P50120",
+    "donor": "9PSX",
+    "query": "35VQ",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9XJQ_A1E0I",
+    "accession": "P61964",
+    "donor": "9LWY",
+    "query": "9XJQ",
+    "status": "site separation"
+  },
+  {
+    "target": "9M4M_A1L8J",
+    "accession": "Q02127",
+    "donor": "9BKN",
+    "query": "9M4M",
+    "status": "included",
+    "shared_ca": 64,
+    "fit_A": 0.7079,
+    "centroid_gap_A": 1.2286
+  },
+  {
+    "target": "9Y5A_A1CSK",
+    "accession": "Q06187",
+    "donor": "9RMO",
+    "query": "9Y5A",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9XZB_XM3",
+    "accession": "Q13191",
+    "donor": "8QTG",
+    "query": "9XZB",
+    "status": "CCD graph disagreement"
+  },
+  {
+    "target": "9T04_FLC",
+    "accession": "Q13526",
+    "donor": "9KFZ",
+    "query": "9T04",
+    "status": "site separation"
+  },
+  {
+    "target": "9QBU_A1I5L",
+    "accession": "Q14191",
+    "donor": "9RTI",
+    "query": "9QBU",
+    "status": "CCD graph disagreement"
+  },
+  {
+    "target": "9OGI_A1CA7",
+    "accession": "Q15562",
+    "donor": "9Q1N",
+    "query": "9OGI",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "29HY_A1J2M",
+    "accession": "Q8IXJ6",
+    "donor": "9FRU",
+    "query": "29HY",
+    "status": "site separation"
+  },
+  {
+    "target": "9YV2_A1CZA",
+    "accession": "Q9Y4B6",
+    "donor": "9Y4Q",
+    "query": "9YV2",
+    "status": "included",
+    "shared_ca": 67,
+    "fit_A": 0.1628,
+    "centroid_gap_A": 1.2313
+  },
+  {
+    "target": "9GHU_A1ILK",
+    "accession": "P00533",
+    "donor": "9GL8",
+    "query": "9GHU",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9Y3K_RW2",
+    "accession": "P04181",
+    "donor": "10LX",
+    "query": "9Y3K",
+    "status": "included",
+    "shared_ca": 53,
+    "fit_A": 0.2248,
+    "centroid_gap_A": 0.218
+  },
+  {
+    "target": "9S9O_A1JMR",
+    "accession": "P04637",
+    "donor": "9G6U",
+    "query": "9S9O",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "30GX_A1J6C",
+    "accession": "P06276",
+    "donor": "9RZP",
+    "query": "30GX",
+    "status": "CCD graph disagreement"
+  },
+  {
+    "target": "9T08_A1JSO",
+    "accession": "P08581",
+    "donor": "3ZZE",
+    "query": "9T08",
+    "status": "Explicit valence for atom # 9 N, 4, is greater than permitted"
+  },
+  {
+    "target": "9HOQ_U5P",
+    "accession": "P11172",
+    "donor": "9HDU",
+    "query": "9HOQ",
+    "status": "included",
+    "shared_ca": 53,
+    "fit_A": 0.0862,
+    "centroid_gap_A": 0.7275
+  },
+  {
+    "target": "9WFK_A1MBJ",
+    "accession": "P11362",
+    "donor": "9U7G",
+    "query": "9WFK",
+    "status": "included",
+    "shared_ca": 47,
+    "fit_A": 0.2353,
+    "centroid_gap_A": 2.484
+  },
+  {
+    "target": "9SSB_ZED",
+    "accession": "P12821",
+    "donor": "9QAP",
+    "query": "9SSB",
+    "status": "insufficient shared CA"
+  },
+  {
+    "target": "32QM_A1KEE",
+    "accession": "P19474",
+    "donor": "9QBA",
+    "query": "32QM",
+    "status": "included",
+    "shared_ca": 49,
+    "fit_A": 0.717,
+    "centroid_gap_A": 0.4035
+  },
+  {
+    "target": "10OQ_A1C66",
+    "accession": "P21802",
+    "donor": "9U7S",
+    "query": "10OQ",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "13EB_A1DFK",
+    "accession": "P30043",
+    "donor": "9C16",
+    "query": "13EB",
+    "status": "included",
+    "shared_ca": 40,
+    "fit_A": 0.1434,
+    "centroid_gap_A": 2.2667
+  },
+  {
+    "target": "9TMY_A1JW0",
+    "accession": "P31749",
+    "donor": "29MJ",
+    "query": "9TMY",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9O3M_7V7",
+    "accession": "P50120",
+    "donor": "9D8M",
+    "query": "9O3M",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9OS3_A1C4U",
+    "accession": "Q02127",
+    "donor": "9BKN",
+    "query": "9OS3",
+    "status": "included",
+    "shared_ca": 55,
+    "fit_A": 0.729,
+    "centroid_gap_A": 1.0803
+  },
+  {
+    "target": "9Y5B_A1CSL",
+    "accession": "Q06187",
+    "donor": "9RMO",
+    "query": "9Y5B",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9XZC_XM9",
+    "accession": "Q13191",
+    "donor": "8QTG",
+    "query": "9XZC",
+    "status": "CCD graph disagreement"
+  },
+  {
+    "target": "9JJZ_A1ECA",
+    "accession": "Q13526",
+    "donor": "9KFZ",
+    "query": "9JJZ",
+    "status": "CCD graph disagreement"
+  },
+  {
+    "target": "9QBV_A1I5F",
+    "accession": "Q14191",
+    "donor": "9RTI",
+    "query": "9QBV",
+    "status": "CCD graph disagreement"
+  },
+  {
+    "target": "9OGJ_A1CA6",
+    "accession": "Q15562",
+    "donor": "9Q1N",
+    "query": "9OGJ",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "29IE_A1J2O",
+    "accession": "Q8IXJ6",
+    "donor": "9FRU",
+    "query": "29IE",
+    "status": "site separation"
+  },
+  {
+    "target": "9ZLI_A1C24",
+    "accession": "Q9Y4B6",
+    "donor": "9Y4Q",
+    "query": "9ZLI",
+    "status": "included",
+    "shared_ca": 65,
+    "fit_A": 0.3482,
+    "centroid_gap_A": 1.2299
+  },
+  {
+    "target": "9WR8_A1BYK",
+    "accession": "P00533",
+    "donor": "9NTP",
+    "query": "9WR8",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9SZZ_A1JQW",
+    "accession": "P04637",
+    "donor": "9S9L",
+    "query": "9SZZ",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9RZO_A1JKA",
+    "accession": "P06276",
+    "donor": "9QPU",
+    "query": "9RZO",
+    "status": "included",
+    "shared_ca": 54,
+    "fit_A": 0.1213,
+    "centroid_gap_A": 1.9532
+  },
+  {
+    "target": "9T0B_A1JSO",
+    "accession": "P08581",
+    "donor": "3ZZE",
+    "query": "9T0B",
+    "status": "Explicit valence for atom # 9 N, 4, is greater than permitted"
+  },
+  {
+    "target": "9WGT_A1MBK",
+    "accession": "P11362",
+    "donor": "9U7G",
+    "query": "9WGT",
+    "status": "included",
+    "shared_ca": 47,
+    "fit_A": 0.2502,
+    "centroid_gap_A": 2.4024
+  },
+  {
+    "target": "9SS9_MCO",
+    "accession": "P12821",
+    "donor": "9QAP",
+    "query": "9SS9",
+    "status": "insufficient shared CA"
+  },
+  {
+    "target": "9U7S_A1EOJ",
+    "accession": "P21802",
+    "donor": "8W3D",
+    "query": "9U7S",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9TN3_A1JWY",
+    "accession": "P31749",
+    "donor": "29MJ",
+    "query": "9TN3",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9XZE_XLU",
+    "accession": "Q13191",
+    "donor": "8QTG",
+    "query": "9XZE",
+    "status": "CCD graph disagreement"
+  },
+  {
+    "target": "9V6P_A1ERF",
+    "accession": "Q13526",
+    "donor": "9KFZ",
+    "query": "9V6P",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9S1B_A1JKU",
+    "accession": "Q14191",
+    "donor": "9QBU",
+    "query": "9S1B",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9ZLG_A1C24",
+    "accession": "Q9Y4B6",
+    "donor": "9Y4Q",
+    "query": "9ZLG",
+    "status": "included",
+    "shared_ca": 66,
+    "fit_A": 0.3549,
+    "centroid_gap_A": 1.216
+  },
+  {
+    "target": "9GHV_A1ILI",
+    "accession": "P00533",
+    "donor": "9GL8",
+    "query": "9GHV",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9S9N_A1JMP",
+    "accession": "P04637",
+    "donor": "9G6U",
+    "query": "9S9N",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9T3Q_A1JS8",
+    "accession": "P08581",
+    "donor": "3ZZE",
+    "query": "9T3Q",
+    "status": "Explicit valence for atom # 9 N, 4, is greater than permitted"
+  },
+  {
+    "target": "9W1A_A1EUM",
+    "accession": "P11362",
+    "donor": "9U7G",
+    "query": "9W1A",
+    "status": "included",
+    "shared_ca": 50,
+    "fit_A": 0.6861,
+    "centroid_gap_A": 0.8251
+  },
+  {
+    "target": "32QR_BMV",
+    "accession": "P19474",
+    "donor": "9QBA",
+    "query": "32QR",
+    "status": "included",
+    "shared_ca": 49,
+    "fit_A": 0.7165,
+    "centroid_gap_A": 1.8005
+  },
+  {
+    "target": "9W2L_A1EVI",
+    "accession": "P21802",
+    "donor": "10OU",
+    "query": "9W2L",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "29BL_A1J1Y",
+    "accession": "P31749",
+    "donor": "9TMT",
+    "query": "29BL",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9ZBG_A1C1D",
+    "accession": "Q13191",
+    "donor": "8QTG",
+    "query": "9ZBG",
+    "status": "CCD graph disagreement"
+  },
+  {
+    "target": "9V6G_A1ERC",
+    "accession": "Q13526",
+    "donor": "9KFZ",
+    "query": "9V6G",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "10AJ_A1C4J",
+    "accession": "Q14191",
+    "donor": "9QBU",
+    "query": "10AJ",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9S9M_A1JMO",
+    "accession": "P04637",
+    "donor": "9G6U",
+    "query": "9S9M",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9T2V_A1JS8",
+    "accession": "P08581",
+    "donor": "3ZZE",
+    "query": "9T2V",
+    "status": "Explicit valence for atom # 9 N, 4, is greater than permitted"
+  },
+  {
+    "target": "44AD_A1MIS",
+    "accession": "P11362",
+    "donor": "9U7G",
+    "query": "44AD",
+    "status": "included",
+    "shared_ca": 48,
+    "fit_A": 0.6335,
+    "centroid_gap_A": 1.8275
+  },
+  {
+    "target": "32QP_A1KEH",
+    "accession": "P19474",
+    "donor": "9QBA",
+    "query": "32QP",
+    "status": "included",
+    "shared_ca": 48,
+    "fit_A": 0.7126,
+    "centroid_gap_A": 2.1053
+  },
+  {
+    "target": "9VLM_A1ESP",
+    "accession": "P21802",
+    "donor": "10OU",
+    "query": "9VLM",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9INN_A1D9T",
+    "accession": "Q13526",
+    "donor": "9KFZ",
+    "query": "9INN",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9T1Q_A1JSR",
+    "accession": "P08581",
+    "donor": "3ZZE",
+    "query": "9T1Q",
+    "status": "Explicit valence for atom # 9 N, 4, is greater than permitted"
+  },
+  {
+    "target": "44AH_A1MIT",
+    "accession": "P11362",
+    "donor": "9U7G",
+    "query": "44AH",
+    "status": "included",
+    "shared_ca": 48,
+    "fit_A": 0.78,
+    "centroid_gap_A": 1.767
+  },
+  {
+    "target": "9V6W_A1ERK",
+    "accession": "Q13526",
+    "donor": "9KFZ",
+    "query": "9V6W",
+    "status": "covalently connected ligand"
+  },
+  {
+    "target": "9INQ_A1D9W",
+    "accession": "Q13526",
+    "donor": "9KFZ",
+    "query": "9INQ",
+    "status": "covalently connected ligand"
+  }
+]

@@ -131,6 +131,8 @@ The original Quay and Ballast control raw top-nine counts come from the earlier 
 
 Loom explores compatible simultaneous scaffold mappings on disconnected rigid parts of a flexible ligand. It uses the same six-map embedding budget as Weft and the same native search budget. In the 210 eligible high-flexibility cases it recovered 32 Astex, two PoseX, six Wierbowski and one Tide valid first poses, compared with Weft's 41, four, two and two, respectively. It yields complementary Wierbowski conformations at the cost of reduced aggregate recovery and increased conformer generation time. [Per-case Loom results](loom-results.csv).
 
+The nine-pose lists from Weft and Loom contain a valid pose in 91/163 eligible Astex cases when combined. The individual coverage counts are 74 and 72. Loom contributes 17 Astex recoveries unavailable in the Weft shortlist, as well as two additional recoverable Wierbowski cases. [Loom per-pose oracle](loom-oracle.csv).
+
 ## Wider atom-context learning
 
 Spinnaker learns to select from the 24 candidates retained by Quay before the final nine-pose shortlist. Training uses 22,012 external cross-docks and validation uses 7,547 cross-docks disjoint from the fixed Quay teacher's protein accessions. The site head recovered 4,043 geometric first poses out of 7,547 validation cases, compared with 3,740 from the teacher and an oracle of 5,656.

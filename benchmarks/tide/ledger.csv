@@ -1,0 +1,49 @@
+target,status,shared_ca,fit_A,centroid_gap_A
+O43570,included,59,0.1336,1.09
+O60674,insufficient shared CA,,,
+O60885,included,40,0.5018,1.3521
+O95848,site separation,,,
+O96013,site separation,,,
+O96028,included,35,0.7607,2.4278
+P00533,protein fit,,,
+P00918,incomplete ligand 8ROW,,,
+P02766,included,22,0.2642,5.7443
+P03372,protein fit,,,
+P17706,included,40,0.293,1.5363
+P17931,included,36,0.1774,1.2392
+P19784,included,46,0.2111,3.2144
+P21589,included,80,0.6793,4.2631
+P22607,incomplete ligand 12WW,,,
+P22736,site separation,,,
+P24941,included,50,0.5595,1.9658
+P25440,incomplete ligand 24KK,,,
+P34913,included,64,0.5086,4.0829
+P36897,included,61,0.505,0.6085
+P37231,insufficient shared CA,,,
+P40261,included,48,0.3199,4.7796
+P49841,included,56,0.5913,1.0689
+P53355,included,52,1.0391,2.4266
+P68400,included,49,0.7437,1.9081
+Q02127,included,47,0.3699,3.4666
+Q06830,insufficient shared CA,,,
+Q07889,included,39,0.2775,0.7305
+Q08499,included,59,0.2857,2.2693
+Q13153,protein fit,,,
+Q13546,included,57,0.8132,4.1195
+Q13572,included,53,0.286,0.2399
+Q14145,included,69,0.201,2.5298
+Q16769,included,32,0.5174,2.8293
+Q16790,insufficient shared CA,,,
+Q86WV6,included,31,0.1665,1.1456
+Q86X55,included,68,0.2884,1.9336
+Q8IXJ6,site separation,,,
+Q8N1Q1,included,52,0.1941,0.9027
+Q92918,included,58,0.2698,1.1686
+Q99640,included,53,0.3725,0.3325
+Q99685,included,76,1.6171,3.9061
+Q9GZT9,included,52,0.3724,3.2845
+Q9NWT6,included,56,0.2319,1.7072
+Q9NWZ3,included,69,0.5853,2.2953
+Q9NZ08,included,42,0.0895,0.9392
+Q9UDY8,included,58,0.7553,1.587
+Q9UM07,site separation,,,

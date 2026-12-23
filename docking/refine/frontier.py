@@ -3,17 +3,19 @@
 from pathlib import Path
 import numpy as np
 
-from . import precision as P, meridian, sextant, quay, draft, shoal
+from . import precision as P, meridian, sextant, quay, draft, shoal, spinnaker
 
 
 def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, modes=9,
             threads=1, plan=None, examples=None, inlay=None, elements=None,
             site_early=False, meridian_model=None, sextant_model=None, wide_rank=False,
-            quay_model=None, draft_model=None, shoal_model=None, shoal_threshold=0.):
+            quay_model=None, draft_model=None, shoal_model=None, shoal_threshold=0., spinnaker_model=None):
     if plan is not None:
         raise ValueError("Frontier ranking currently requires an ordinary independent pocket")
     if shoal_model is not None and (quay_model is None or wide_rank or draft_model is not None):
         raise ValueError("Shoal requires the ordinary site-guided Quay candidate set")
+    if spinnaker_model is not None and (quay_model is None or wide_rank or draft_model is not None or shoal_model is not None):
+        raise ValueError("Spinnaker requires the ordinary site-guided Quay candidate set")
     model_dir = Path(model_dir).resolve()
     x,e,ev,pr,names,base,ranked = P.validate(pool)
     if min(len(base),len(ranked)) < 24:
@@ -81,6 +83,10 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
         selected = ids[shoal.choose(shoal_model, x[ids], quay_features, prediction,
                                     np.searchsorted(ids, order), threshold=shoal_threshold)]
         order = np.r_[selected, order[order != selected]][:24]
+    if spinnaker_model is not None:
+        selected = ids[spinnaker.choose(spinnaker_model, receptor, ligand, tuple(names), x[ids],
+                                        quay_features, prediction, np.searchsorted(ids, order), native, chain=chain)]
+        order = np.r_[selected, order[order != selected]][:24]
     moved, details = P._shift(receptor,ligand,names,x,order,order,model_dir,library_path,chain)
     picked = order[:modes].astype(np.intp)
     info=dict(fallback=None,pool_size=len(x),original_order=ranked.tolist(),order=order.tolist(),
@@ -90,5 +96,5 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
               displacement_A=details["rmsd"][:modes].tolist(),
               site_early=site_early,meridian=meridian_model is not None,
               sextant=sextant_model is not None, wide_rank=wide_rank, quay=quay_model is not None,
-              draft=draft_model is not None, shoal=shoal_model is not None)
+              draft=draft_model is not None, shoal=shoal_model is not None, spinnaker=spinnaker_model is not None)
     return P.Refined(picked,x[picked].astype(float),moved[:modes],e[picked].copy(),info)

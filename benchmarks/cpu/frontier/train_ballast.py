@@ -18,11 +18,12 @@ ROOT = Path("build/frontier")
 HEADS = ("shortlist", "short_box")
 
 
-def read_rows(limit):
+def read_rows(limit, dataset=None, poses=9):
     blocked = set(json.loads((ROOT / "train-excluded.json").read_text()))
     blocked.update((ROOT / "aligndock/exclude.txt").read_text().splitlines())
     train, valid = [], []
-    paths = sorted((ROOT / "quay").glob("*.npz")) + sorted((ROOT / "ballast-redocks").glob("*.npz"))
+    paths = (sorted(dataset.glob("*.npz")) if dataset is not None else
+             sorted((ROOT / "quay").glob("*.npz")) + sorted((ROOT / "ballast-redocks").glob("*.npz")))
     paths.sort(key=lambda path: hashlib.sha256(path.stem.encode()).digest())
     for path in paths:
         if path.name.endswith(".tmp.npz"):
@@ -36,7 +37,7 @@ def read_rows(limit):
             if "shortlist" in data:
                 row["shortlist"] = data["shortlist"]
         row["site_available"] = "shortlist" in row
-        if len(row["shortlist_rmsd"]) != 9 or not all(np.isfinite(row[name]).all()
+        if len(row["shortlist_rmsd"]) != poses or not all(np.isfinite(row[name]).all()
                                                       for name in ("atom_environment", *HEADS, "shortlist_rmsd")
                                                       if name in row):
             continue
@@ -85,7 +86,8 @@ def batches(rows, size, generator=None):
 def collate(rows, stats, device):
     count = len(rows)
     atoms = max(row["atom_environment"].shape[1] for row in rows)
-    features = torch.zeros(count, 9, atoms, len(stats["atom_mean"]))
+    poses = len(rows[0]["shortlist_rmsd"])
+    features = torch.zeros(count, poses, atoms, len(stats["atom_mean"]))
     links = torch.zeros(count, atoms, atoms)
     mask = torch.zeros(count, atoms, dtype=torch.bool)
     for i, row in enumerate(rows):
@@ -95,7 +97,7 @@ def collate(rows, stats, device):
         links[i, :n, :n] = torch.from_numpy(binnacle.adjacency(row["edges"], n))
         mask[i, :n] = True
     site_available = torch.tensor([row["site_available"] for row in rows], dtype=torch.bool)
-    site = torch.zeros(count, 9, len(stats["shortlist_mean"]))
+    site = torch.zeros(count, poses, len(stats["shortlist_mean"]))
     if site_available.any():
         available = torch.from_numpy(np.stack([row["shortlist"] for row in rows if row["site_available"]])).float()
         site[site_available] = ballast.normalize(available, stats["shortlist_mean"], stats["shortlist_scale"])
@@ -195,9 +197,12 @@ def fit(train, valid, args):
                             hidden=args.hidden, penalties={h: val[h]["penalty"] for h in HEADS},
                             thresholds={h: val[h]["threshold"] for h in HEADS}, **stats), temporary)
             temporary.replace(target)
-            target.with_suffix(".json").write_text(json.dumps(dict(
+            receipt = dict(
                 training=[row["pair"] for row in train], validation=[row["pair"] for row in valid],
-                results=val, baseline=int(baseline), oracle=int(oracle), epoch=epoch), indent=2))
+                results=val, baseline=int(baseline), oracle=int(oracle), epoch=epoch)
+            if args.dataset is not None and (args.dataset / "manifest.json").is_file():
+                receipt.update(json.loads((args.dataset / "manifest.json").read_text()))
+            target.with_suffix(".json").write_text(json.dumps(receipt, indent=2))
         if epoch - best_epoch >= args.patience:
             break
 
@@ -212,8 +217,10 @@ if __name__ == "__main__":
     parser.add_argument("--hidden", type=int, default=64)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--suffix", default="-expanded")
+    parser.add_argument("--dataset", type=Path)
+    parser.add_argument("--poses", type=int, default=9)
     args = parser.parse_args()
-    train, valid = read_rows(args.limit)
+    train, valid = read_rows(args.limit, args.dataset, args.poses)
     if len(train) < 50 or len(valid) < 20:
         raise ValueError("Insufficient disjoint cross-docking families")
     fit(train, valid, args)

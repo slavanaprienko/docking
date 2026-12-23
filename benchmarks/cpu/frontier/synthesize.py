@@ -80,6 +80,7 @@ def run(request):
                                    draft_model=models["draft"] if prior is not None else None,
                                    shoal_model=models["shoal"] if prior is not None else None,
                                    shoal_threshold=models["shoal_threshold"],
+                                   spinnaker_model=models["spinnaker"] if prior is not None else None,
                                    wide_rank=prior is None, threads=1)
         ranking_seconds = time.perf_counter() - start
         shortlist = destination / "shortlist"
@@ -130,6 +131,7 @@ if __name__ == "__main__":
     parser.add_argument("--ballast", type=Path)
     parser.add_argument("--draft", type=Path)
     parser.add_argument("--shoal", type=Path)
+    parser.add_argument("--spinnaker", type=Path)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--suffix", default="-expanded")
@@ -145,8 +147,12 @@ if __name__ == "__main__":
         if hashlib.sha256(args.quay.read_bytes()).hexdigest() != receipt["teacher_sha256"]:
             parser.error("Shoal was trained with a different Quay model")
         threshold = receipt["threshold"]
+    if args.spinnaker is not None:
+        receipt = json.loads(args.spinnaker.with_suffix(".json").read_text())
+        if hashlib.sha256(args.quay.read_bytes()).hexdigest() != receipt["teacher_sha256"]:
+            parser.error("Spinnaker was trained with a different Quay model")
     models = dict(quay=args.quay, ballast=args.ballast, draft=args.draft,
-                  shoal=args.shoal, shoal_threshold=threshold)
+                  shoal=args.shoal, shoal_threshold=threshold, spinnaker=args.spinnaker)
     output = ROOT / f"synthesis{args.suffix}"
     output.mkdir(exist_ok=True)
     (output / "roster.json").write_text(json.dumps(rows))

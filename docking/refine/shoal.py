@@ -50,6 +50,15 @@ def candidate_features(xyz, features, teacher, order):
     return candidates, np.ascontiguousarray(values[candidates], dtype=np.float32)
 
 
+def decision_features(values, scores, control, best):
+    """Compare the proposed replacement with the incumbent pose."""
+    previous, proposed = values[control], values[best]
+    relative = precision._scaled(scores, .2)
+    confidence = (scores[control], scores[best], scores[best] - scores[control],
+                  relative[control], relative[best], scores.std(), np.log1p(len(scores)))
+    return np.asarray(np.r_[previous, proposed, proposed - previous, confidence], dtype=np.float32)
+
+
 def choose(path, xyz, features, teacher, order, *, threshold):
     candidates, values = candidate_features(xyz, features, teacher, order)
     scores = quay.load(str(path)).predict(values, num_threads=1)

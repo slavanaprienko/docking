@@ -11,7 +11,7 @@ The [Rosette CPU comparison](trim/README.md) uses the same case list and evaluat
 3. Use that same site for every query against this receptor. No site component had the same component code as its query. Each engine receives the supplied cross-docking receptor and an independent starting conformer of the query. The experimental query coordinates stay outside pose generation and ranking.
 4. Freeze the first output before evaluation. Score the pose exactly as returned. Never select another pose based on the result.
 
-This design controls which structure defines the site. It lets each workflow use that information in its own way. In particular, the box-based engines receive fewer details about the bound molecule. It does not isolate search quality, model capacity or compute efficiency.
+Every engine has the same source of pocket information, the separately bound molecule in the receptor structure. Trim uses its positions and elements directly. Conventional box-based workflows use the search bounds computed from the same positions. The evaluation compares complete docking workflows using the structural information available for that pocket. A controlled box-only experiment would measure search and scoring with the numerical pocket inputs held identical.
 
 ## How engines use the site
 

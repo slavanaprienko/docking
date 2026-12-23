@@ -21,7 +21,7 @@ python benchmarks/cpu/report.py
 | Tide 2026 | 33 | 2025 structure and its site molecule | Rosette full |
 | PoseX-CD Human | 463 | Different bound molecule in receptor frame | Existing Rosette results |
 
-Box-based comparators receive the same box and query conformer. For occupied cases Rosette also accesses the positioned heavy atoms and elements of the site marker. It does not require validated bond types for the marker. The receptor-bound marker may be chemically identical or related to the query in Astex. We retain every eligible pair and do not filter on ligand similarity.
+Every workflow has the same receptor, query chemistry, starting conformer and source of pocket information. When a receptor contains a site molecule, Rosette uses its heavy-atom positions and elements, and box-based engines use the bounds computed from those positions. The engine-specific input forms follow their supported docking interfaces. The receptor-bound marker may be chemically identical or related to the query in Astex. We retain every eligible original Astex pair regardless of ligand similarity. The observed query pose is reserved for evaluation.
 
 ### Astex Non-native
 

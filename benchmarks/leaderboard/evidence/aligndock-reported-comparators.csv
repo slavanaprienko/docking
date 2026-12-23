@@ -1,0 +1,9 @@
+cohort,engine,backend,compute,metric,cases,hits,seconds,source
+aligndock,FMA-PO+,GPU,GPU + CPU,rmsd_lt_2,369,287,27.96,Published comparison Table 1 via b813095:README.md
+aligndock,FMA-PO,GPU,GPU + CPU,rmsd_lt_2,369,256,3.66,Published comparison Table 1 via b813095:README.md
+aligndock,FMA,GPU,GPU,rmsd_lt_2,369,239,0.83,Published comparison Table 1 via b813095:README.md
+aligndock,LSalign,CPU,CPU,rmsd_lt_2,369,200,5.67,Published comparison Table 1 via b813095:README.md
+aligndock,AutoDock Vina,CPU,4 CPU cores,rmsd_lt_2,369,174,72.98,Published comparison Table 1 via b813095:README.md
+aligndock,FitDock,CPU,1 CPU core,rmsd_lt_2,369,168,19.71,Published comparison Table 1 via b813095:README.md
+aligndock,rDock,CPU,1 CPU core,rmsd_lt_2,369,127,20.68,Published comparison Table 1 via b813095:README.md
+aligndock,ROSHAMBO,GPU,GPU,rmsd_lt_2,369,112,4.90,Published comparison Table 1 via b813095:README.md

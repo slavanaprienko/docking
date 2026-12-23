@@ -1,0 +1,599 @@
+{
+  "version": 1,
+  "published_revision": "b813095",
+  "cohorts": [
+    {
+      "id": "astex",
+      "title": "Astex Non-native",
+      "expected_cases": 1112,
+      "expected_groups": 65,
+      "description": "Alternative receptor cross-docking, 877 occupied and 235 apo receptors.",
+      "protocol": "known-pocket-pb044",
+      "metric": "joint-top1",
+      "geometry_cutoff": "le",
+      "group_label": "native query complex",
+      "roster": {
+        "path": "benchmarks/cpu/astex.csv",
+        "case_columns": [
+          "query",
+          "receptor"
+        ],
+        "group_column": "query",
+        "site_column": "site",
+        "site_values": {
+          "1": "occupied",
+          "0": "apo"
+        }
+      },
+      "reference_cpu": "Trim 0.14"
+    },
+    {
+      "id": "posex",
+      "title": "PoseX-CD Human 463 \u2014 Independent Pocket",
+      "expected_cases": 463,
+      "expected_groups": 38,
+      "description": "A different bound molecule defines the site; the pinned verifier aligns the pocket proteins.",
+      "protocol": "known-pocket-pb044",
+      "metric": "joint-top1",
+      "geometry_cutoff": "le",
+      "group_label": "PoseX receptor group",
+      "roster": {
+        "path": "benchmarks/cpu/cohorts.csv",
+        "filter": {
+          "panel": "PoseX-CD"
+        },
+        "case_column": "target",
+        "site": "independent",
+        "group_lookup": {
+          "path": "benchmarks/independent/outcomes.csv",
+          "filter": {
+            "engine": "Trim"
+          },
+          "case_column": "case",
+          "group_column": "group"
+        }
+      },
+      "reference_cpu": "Trim 0.14",
+      "reference_gpu": "Mooring + Lodestar"
+    },
+    {
+      "id": "posebusters",
+      "title": "PoseBusters v2",
+      "expected_cases": 308,
+      "description": "Crystal-receptor redocking, supplied independent ligand conformers and a crystal-centered box.",
+      "protocol": "known-pocket-pb044",
+      "metric": "joint-top1",
+      "geometry_cutoff": "le",
+      "roster": {
+        "path": "benchmarks/cpu/cohorts.csv",
+        "filter": {
+          "panel": "PoseBusters-v2"
+        },
+        "case_column": "target",
+        "site": "crystal-centered"
+      },
+      "reference_cpu": "Trim 0.14"
+    },
+    {
+      "id": "wierbowski",
+      "title": "Wierbowski generalization subset",
+      "expected_cases": 178,
+      "expected_groups": 27,
+      "description": "Published GNINA 1.0 generalization subset with separately bound site ligand.",
+      "protocol": "known-pocket-pb044",
+      "metric": "joint-top1",
+      "geometry_cutoff": "le",
+      "group_label": "pocket",
+      "roster": {
+        "path": "benchmarks/cpu/subset.csv",
+        "case_column": "target",
+        "group_column": "pocket",
+        "site": "independent"
+      },
+      "reference_cpu": "Trim 0.14"
+    },
+    {
+      "id": "tide",
+      "title": "Tide 2026",
+      "expected_cases": 33,
+      "expected_groups": 33,
+      "description": "One pair per human target with a 2025 receptor and a different 2026 reference structure.",
+      "protocol": "known-pocket-pb044",
+      "metric": "joint-top1",
+      "geometry_cutoff": "le",
+      "group_label": "target",
+      "roster": {
+        "path": "benchmarks/cpu/cohorts.csv",
+        "filter": {
+          "panel": "Tide-2026"
+        },
+        "case_column": "target",
+        "group_column": "target",
+        "site": "independent"
+      },
+      "reference_cpu": "Trim 0.14"
+    },
+    {
+      "id": "aligndock",
+      "title": "AlignDockBench",
+      "expected_cases": 369,
+      "expected_groups": 61,
+      "description": "Template-guided cross-docking; the published geometric cutoff is RMSD <2 \u00c5. Local joint success additionally requires the pinned physical RMSD and all 20 checks.",
+      "protocol": "aligndock-template-guided",
+      "metric": "aligndock-joint-top1",
+      "geometry_cutoff": "lt",
+      "group_label": "template group",
+      "roster": {
+        "path": "benchmarks/leaderboard/evidence/aligndock-v014.csv",
+        "case_column": "case",
+        "group_column": "template_group",
+        "site": "occupied"
+      },
+      "reference_cpu": "Trim 0.14"
+    },
+    {
+      "id": "wierbowski-extension",
+      "title": "Wierbowski extension",
+      "optional": true,
+      "description": "Additional frozen cross-docking pairs; separate from the original 178-case subset.",
+      "protocol": "known-pocket-pb044",
+      "metric": "joint-top1",
+      "geometry_cutoff": "le",
+      "group_label": "pocket",
+      "roster": {
+        "path": "benchmarks/cpu/extension/wierbowski/roster.csv",
+        "case_column": "target",
+        "group_column": "pocket",
+        "site": "independent"
+      },
+      "reference_cpu": "Trim 0.14",
+      "disjoint_from": [
+        "wierbowski"
+      ]
+    },
+    {
+      "id": "posex-extension-human",
+      "title": "PoseX human extension",
+      "optional": true,
+      "description": "Additional frozen human cross-docking cases, separate from the original 463.",
+      "protocol": "known-pocket-pb044",
+      "metric": "joint-top1",
+      "geometry_cutoff": "le",
+      "group_label": "PoseX receptor group",
+      "roster": {
+        "path": "benchmarks/cpu/extension/posex/roster.csv",
+        "filter": {
+          "cohort": "human"
+        },
+        "case_column": "target",
+        "group_column": "group",
+        "site": "independent",
+        "allow_empty": true
+      },
+      "reference_cpu": "Trim 0.14",
+      "reference_gpu": "Mooring + Lodestar",
+      "disjoint_from": [
+        "posex"
+      ]
+    },
+    {
+      "id": "posex-extension-nonhuman",
+      "title": "PoseX nonhuman extension",
+      "optional": true,
+      "description": "Additional frozen nonhuman cross-docking cases with verified taxonomy.",
+      "protocol": "known-pocket-pb044",
+      "metric": "joint-top1",
+      "geometry_cutoff": "le",
+      "group_label": "PoseX receptor group",
+      "roster": {
+        "path": "benchmarks/cpu/extension/posex/roster.csv",
+        "filter": {
+          "cohort": "nonhuman"
+        },
+        "case_column": "target",
+        "group_column": "group",
+        "site": "independent",
+        "allow_empty": true
+      },
+      "reference_cpu": "Trim 0.14",
+      "reference_gpu": "Mooring + Lodestar",
+      "disjoint_from": [
+        "posex",
+        "posex-extension-human"
+      ]
+    },
+    {
+      "id": "tide-extension",
+      "title": "Tide extension",
+      "optional": true,
+      "description": "Additional temporally eligible cross-docking pairs, separate from Tide 2026.",
+      "protocol": "known-pocket-pb044",
+      "metric": "joint-top1",
+      "geometry_cutoff": "le",
+      "group_label": "UniProt accession",
+      "roster": {
+        "path": "benchmarks/cpu/extension/tide/roster.csv",
+        "case_column": "target",
+        "group_column": "group",
+        "site": "independent"
+      },
+      "reference_cpu": "Trim 0.14",
+      "disjoint_from": [
+        "tide"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cpu-published-comparators",
+      "path": "benchmarks/cpu/outcomes.csv",
+      "format": "cpu",
+      "backend": "CPU",
+      "cohort_column": "panel",
+      "cohort_map": {
+        "Astex": "astex",
+        "PoseX-CD": "posex",
+        "PoseBusters-v2": "posebusters",
+        "Wierbowski": "wierbowski",
+        "Tide-2026": "tide"
+      },
+      "engine_column": "engine",
+      "engine_map": {
+        "trim": "Trim 0.13",
+        "ensemble": "GNINA default",
+        "gnina": "GNINA fast",
+        "vina": "AutoDock Vina",
+        "qvina2": "QuickVina 2",
+        "smina": "smina"
+      },
+      "timing": "cpu-comparator-invocation",
+      "hardware_column": "cpu",
+      "expected": {
+        "astex": [
+          "Trim 0.13",
+          "GNINA default",
+          "GNINA fast",
+          "AutoDock Vina",
+          "QuickVina 2",
+          "smina"
+        ],
+        "posex": [
+          "GNINA default",
+          "GNINA fast"
+        ],
+        "posebusters": [
+          "Trim 0.13",
+          "GNINA default",
+          "GNINA fast",
+          "AutoDock Vina",
+          "QuickVina 2",
+          "smina"
+        ],
+        "wierbowski": [
+          "Trim 0.13",
+          "GNINA default",
+          "GNINA fast",
+          "AutoDock Vina",
+          "QuickVina 2",
+          "smina"
+        ],
+        "tide": [
+          "Trim 0.13",
+          "GNINA default",
+          "GNINA fast",
+          "AutoDock Vina",
+          "QuickVina 2",
+          "smina"
+        ]
+      }
+    },
+    {
+      "id": "trim-v014",
+      "path": "benchmarks/cpu/v014/outcomes.csv",
+      "format": "v014",
+      "backend": "CPU",
+      "engine": "Trim 0.14",
+      "cohort_column": "benchmark",
+      "timing": "cpu-v014-invocation",
+      "hardware": "AMD EPYC 7713",
+      "expected": {
+        "astex": [
+          "Trim 0.14"
+        ],
+        "posex": [
+          "Trim 0.14"
+        ],
+        "posebusters": [
+          "Trim 0.14"
+        ],
+        "wierbowski": [
+          "Trim 0.14"
+        ],
+        "tide": [
+          "Trim 0.14"
+        ]
+      }
+    },
+    {
+      "id": "posex-independent",
+      "path": "benchmarks/independent/outcomes.csv",
+      "format": "flags",
+      "cohort": "posex",
+      "backend_column": "backend",
+      "engine_column": "engine",
+      "engine_map": {
+        "Trim": "Trim 0.11 (Linux)"
+      },
+      "expected": {
+        "posex": [
+          "Trim 0.11 (Linux)",
+          "AutoDock Vina",
+          "QuickVina 2",
+          "smina",
+          "Mooring",
+          "Mooring + Lodestar",
+          "SurfDock",
+          "GNINA",
+          "Uni-Dock",
+          "Vina-GPU 2.1",
+          "AutoDock-GPU",
+          "Uni-Dock 2"
+        ]
+      }
+    },
+    {
+      "id": "posex-rosette",
+      "path": "benchmarks/independent/trim/poses.csv",
+      "format": "flags",
+      "cohort": "posex",
+      "backend": "CPU",
+      "engine_column": "method",
+      "engine_map": {
+        "Trim": "Trim 0.11 (M2 replay)",
+        "Rosette": "Trim 0.13",
+        "Inlay": "Trim Inlay",
+        "Rosette half": "Trim Rosette half",
+        "Rosette quarter": "Trim Rosette quarter"
+      },
+      "expected": {
+        "posex": [
+          "Trim 0.11 (M2 replay)",
+          "Trim 0.13",
+          "Trim Inlay",
+          "Trim Rosette half",
+          "Trim Rosette quarter"
+        ]
+      }
+    },
+    {
+      "id": "aligndock-v013",
+      "path": "benchmarks/aligndock/outcomes.csv",
+      "format": "aligndock",
+      "cohort": "aligndock",
+      "backend": "CPU",
+      "engine": "Trim 0.13",
+      "timing": "aligndock-v013-invocation",
+      "hardware": "Apple M2",
+      "expected": {
+        "aligndock": [
+          "Trim 0.13"
+        ]
+      }
+    },
+    {
+      "id": "aligndock-v014",
+      "path": "benchmarks/leaderboard/evidence/aligndock-v014.csv",
+      "format": "aligndock",
+      "cohort": "aligndock",
+      "backend": "CPU",
+      "engine": "Trim 0.14",
+      "timing": "cpu-v014-invocation",
+      "hardware": "AMD EPYC 7713",
+      "expected": {
+        "aligndock": [
+          "Trim 0.14"
+        ]
+      }
+    },
+    {
+      "id": "wierbowski-extension-cpu",
+      "path": "benchmarks/cpu/extension/wierbowski/outcomes.csv",
+      "optional": true,
+      "format": "cpu",
+      "cohort_column": "panel",
+      "cohort_map": {
+        "Wierbowski-extension": "wierbowski-extension"
+      },
+      "backend": "CPU",
+      "engine_column": "engine",
+      "engine_map": {
+        "trim": "Trim 0.14",
+        "trim014": "Trim 0.14",
+        "ensemble": "GNINA default",
+        "gnina": "GNINA fast",
+        "vina": "AutoDock Vina",
+        "qvina2": "QuickVina 2",
+        "smina": "smina"
+      },
+      "timing": "extension-invocation",
+      "hardware_column": "cpu",
+      "expected": {
+        "wierbowski-extension": [
+          "Trim 0.14",
+          "GNINA default",
+          "GNINA fast",
+          "AutoDock Vina",
+          "QuickVina 2",
+          "smina"
+        ]
+      }
+    },
+    {
+      "id": "posex-extension-cpu",
+      "path": "benchmarks/cpu/extension/posex/outcomes.csv",
+      "optional": true,
+      "format": "cpu",
+      "cohort_column": "panel",
+      "cohort_map": {
+        "PoseX-extension-human": "posex-extension-human",
+        "PoseX-extension-nonhuman": "posex-extension-nonhuman"
+      },
+      "backend": "CPU",
+      "engine_column": "engine",
+      "engine_map": {
+        "trim": "Trim 0.14",
+        "trim014": "Trim 0.14",
+        "ensemble": "GNINA default",
+        "gnina": "GNINA fast",
+        "vina": "AutoDock Vina",
+        "qvina2": "QuickVina 2",
+        "smina": "smina"
+      },
+      "timing": "extension-invocation",
+      "hardware_column": "cpu",
+      "expected": {
+        "posex-extension-human": [
+          "Trim 0.14",
+          "GNINA default",
+          "GNINA fast",
+          "AutoDock Vina",
+          "QuickVina 2",
+          "smina"
+        ],
+        "posex-extension-nonhuman": [
+          "Trim 0.14",
+          "GNINA default",
+          "GNINA fast",
+          "AutoDock Vina",
+          "QuickVina 2",
+          "smina"
+        ]
+      }
+    },
+    {
+      "id": "tide-extension-cpu",
+      "path": "benchmarks/cpu/extension/tide/outcomes.csv",
+      "optional": true,
+      "format": "cpu",
+      "cohort_column": "panel",
+      "cohort_map": {
+        "Tide-extension": "tide-extension"
+      },
+      "backend": "CPU",
+      "engine_column": "engine",
+      "engine_map": {
+        "trim": "Trim 0.14",
+        "trim014": "Trim 0.14",
+        "ensemble": "GNINA default",
+        "gnina": "GNINA fast",
+        "vina": "AutoDock Vina",
+        "qvina2": "QuickVina 2",
+        "smina": "smina"
+      },
+      "timing": "extension-invocation",
+      "hardware_column": "cpu",
+      "expected": {
+        "tide-extension": [
+          "Trim 0.14",
+          "GNINA default",
+          "GNINA fast",
+          "AutoDock Vina",
+          "QuickVina 2",
+          "smina"
+        ]
+      }
+    },
+    {
+      "id": "posex-extension-gpu",
+      "path": "benchmarks/cpu/extension/posex/gpu-outcomes.csv",
+      "optional": true,
+      "format": "flags",
+      "cohort_column": "panel",
+      "cohort_map": {
+        "PoseX-extension-human": "posex-extension-human",
+        "PoseX-extension-nonhuman": "posex-extension-nonhuman"
+      },
+      "backend": "GPU",
+      "engine_column": "engine",
+      "timing": "extension-invocation",
+      "hardware_column": "hardware"
+    },
+    {
+      "id": "wierbowski-extension-gpu",
+      "path": "benchmarks/cpu/extension/wierbowski/gpu-outcomes.csv",
+      "optional": true,
+      "format": "flags",
+      "cohort_column": "panel",
+      "cohort_map": {
+        "Wierbowski-extension": "wierbowski-extension"
+      },
+      "backend": "GPU",
+      "engine_column": "engine",
+      "timing": "extension-invocation",
+      "hardware_column": "hardware"
+    },
+    {
+      "id": "tide-extension-gpu",
+      "path": "benchmarks/cpu/extension/tide/gpu-outcomes.csv",
+      "optional": true,
+      "format": "flags",
+      "cohort_column": "panel",
+      "cohort_map": {
+        "Tide-extension": "tide-extension"
+      },
+      "backend": "GPU",
+      "engine_column": "engine",
+      "timing": "extension-invocation",
+      "hardware_column": "hardware"
+    }
+  ],
+  "engine_backends": {
+    "Mooring": "GPU",
+    "Mooring + Lodestar": "GPU",
+    "GNINA": "GPU",
+    "SurfDock": "GPU",
+    "Uni-Dock": "GPU",
+    "Vina-GPU 2.1": "GPU",
+    "AutoDock-GPU": "GPU",
+    "Uni-Dock 2": "GPU"
+  },
+  "pools": [
+    {
+      "title": "Five published known-pocket CPU cohorts",
+      "backend": "CPU",
+      "cohorts": [
+        "astex",
+        "posex",
+        "posebusters",
+        "wierbowski",
+        "tide"
+      ],
+      "protocol": "known-pocket-pb044",
+      "metric": "joint-top1"
+    }
+  ],
+  "reported_accuracy": "benchmarks/leaderboard/evidence/aligndock-reported-comparators.csv",
+  "reported_timing": "benchmarks/leaderboard/evidence/posex-gpu-batch-timing.csv",
+  "paired_timing": "benchmarks/cpu/v014/paired-timing.csv",
+  "library_timing": "benchmarks/independent/trim/timing.csv",
+  "research": [
+    {
+      "path": "benchmarks/cpu/frontier/rigging-weft-fresh-results.csv",
+      "revision": "b1de9b3",
+      "title": "Fresh Weft, Spinnaker and Rigging integration",
+      "cohorts": [
+        "astex",
+        "posex",
+        "posebusters",
+        "wierbowski",
+        "tide"
+      ],
+      "engine_map": {
+        "accurate-fender": "Ballast ensemble",
+        "rigging-fender": "Rigging",
+        "ensemble-fender": "Three-model ensemble"
+      },
+      "reference": "Trim 0.14"
+    }
+  ]
+}

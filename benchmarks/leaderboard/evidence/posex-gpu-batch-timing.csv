@@ -1,0 +1,9 @@
+cohort,engine,backend,hardware,timing,seconds,source
+posex,Mooring + Lodestar,GPU,NVIDIA H100 shared host,batch seconds per successful output,,b813095:README.md
+posex,Mooring,GPU,NVIDIA H100 shared host,batch seconds per successful output,2.81,b813095:README.md
+posex,GNINA,GPU,NVIDIA H100 shared host,batch seconds per successful output,8.55,b813095:README.md
+posex,Uni-Dock,GPU,NVIDIA H100 shared host,batch seconds per successful output,3.22,b813095:README.md
+posex,Vina-GPU 2.1,GPU,NVIDIA H100 shared host,batch seconds per successful output,3.99,b813095:README.md
+posex,AutoDock-GPU,GPU,NVIDIA H100 shared host,batch seconds per successful output,2.65,b813095:README.md
+posex,Uni-Dock 2,GPU,NVIDIA H100 shared host,batch seconds per successful output,2.94,b813095:README.md
+posex,SurfDock,GPU,NVIDIA H100 shared host,batch seconds per successful output,3.02,b813095:README.md

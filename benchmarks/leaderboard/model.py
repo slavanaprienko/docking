@@ -1,0 +1,371 @@
+"""Normalize published and extension outcomes to a frozen case roster."""
+
+from __future__ import annotations
+
+import csv
+import json
+import math
+import random
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+REGISTRY = Path("benchmarks/leaderboard/registry.json")
+FLAGS = (
+    "mol_pred_loaded", "mol_true_loaded", "mol_cond_loaded", "sanitization",
+    "molecular_formula", "molecular_bonds", "tetrahedral_chirality",
+    "double_bond_stereochemistry", "bond_lengths", "bond_angles",
+    "internal_steric_clash", "aromatic_ring_flatness", "double_bond_flatness",
+    "internal_energy", "minimum_distance_to_protein",
+    "minimum_distance_to_organic_cofactors", "minimum_distance_to_inorganic_cofactors",
+    "volume_overlap_with_protein", "volume_overlap_with_organic_cofactors",
+    "volume_overlap_with_inorganic_cofactors",
+)
+
+
+@dataclass(frozen=True)
+class Case:
+    id: str
+    group: str | None
+    site: str
+
+
+@dataclass(frozen=True)
+class Outcome:
+    near: bool
+    valid: bool
+    failure: str | None
+    seconds: float | None
+    hardware: str | None
+    timing: str | None
+    source: str
+
+
+@dataclass
+class Cohort:
+    spec: dict
+    cases: dict[str, Case]
+    available: bool
+
+    @property
+    def id(self):
+        return self.spec["id"]
+
+    @property
+    def grouped(self):
+        return bool(self.cases) and all(case.group is not None for case in self.cases.values())
+
+
+@dataclass(frozen=True)
+class Summary:
+    engine: str
+    backend: str
+    cases: int
+    near: int
+    valid: int
+    preparation: int
+    docking: int
+    evaluation: int
+    missing: int
+    macro: float | None
+
+    @property
+    def complete(self):
+        return self.missing == 0
+
+
+def read_rows(root, relative_path):
+    with (root / relative_path).open(newline="", encoding="utf-8") as handle:
+        rows = csv.DictReader(handle)
+        if not rows.fieldnames or len(set(rows.fieldnames)) != len(rows.fieldnames):
+            raise ValueError(f"Invalid CSV header in {relative_path}")
+        for line, row in enumerate(rows, 2):
+            if None in row or any(value is None for value in row.values()):
+                raise ValueError(f"Malformed CSV row {relative_path}:{line}")
+            yield row
+
+
+def selected(root, spec):
+    for row in read_rows(root, spec["path"]):
+        if all(row[key] == value for key, value in spec.get("filter", {}).items()):
+            yield row
+
+
+def load_cohort(root, spec):
+    roster = spec["roster"]
+    if not (root / roster["path"]).exists() and spec.get("optional"):
+        return Cohort(spec, {}, False)
+    lookup = {}
+    if "group_lookup" in roster:
+        group_spec = roster["group_lookup"]
+        for row in selected(root, group_spec):
+            case = row[group_spec["case_column"]]
+            if case in lookup:
+                raise ValueError(f"Duplicate group lookup {spec['id']}:{case}")
+            lookup[case] = row[group_spec["group_column"]]
+    cases = {}
+    for row in selected(root, roster):
+        if "case_columns" in roster:
+            case = "_".join(row[column] for column in roster["case_columns"])
+        else:
+            case = row[roster["case_column"]]
+        if not case or case in cases:
+            raise ValueError(f"Duplicate or empty roster case {spec['id']}:{case}")
+        group = row[roster["group_column"]] if "group_column" in roster else lookup.get(case)
+        site = row[roster["site_column"]] if "site_column" in roster else roster["site"]
+        site = roster.get("site_values", {}).get(site, site)
+        cases[case] = Case(case, group or None, site)
+    if not cases and roster.get("allow_empty"):
+        return Cohort(spec, {}, False)
+    if not cases:
+        raise ValueError(f"Empty roster {spec['id']}")
+    if "expected_cases" in spec and len(cases) != spec["expected_cases"]:
+        raise ValueError(f"Frozen roster changed for {spec['id']}: {len(cases)} cases")
+    if "expected_groups" in spec:
+        groups = {case.group for case in cases.values()}
+        if None in groups or len(groups) != spec["expected_groups"]:
+            raise ValueError(f"Frozen group roster changed for {spec['id']}")
+    return Cohort(spec, cases, True)
+
+
+def number(value):
+    if value in (None, ""):
+        return None
+    result = float(value)
+    if not math.isfinite(result) or result < 0:
+        raise ValueError(f"Expected a finite nonnegative number, got {value!r}")
+    return result
+
+
+def bit(value):
+    if value not in ("0", "1"):
+        raise ValueError(f"Expected binary flag, got {value!r}")
+    return value == "1"
+
+
+def physical_checks(row):
+    """Blank flags (e.g. a geometric miss) cannot count toward a joint hit."""
+    flags = [row[flag] for flag in FLAGS]
+    checked = [bit(value) if value else False for value in flags]
+    return all(checked)
+
+
+def normalize(row, source, cohort):
+    format_name = source["format"]
+    rmsd = number(row.get("rmsd_angstrom"))
+    seconds = number(row.get("seconds"))
+    near = rmsd is not None and (rmsd < 2 if cohort.spec["geometry_cutoff"] == "lt" else rmsd <= 2)
+    failure = None
+    if format_name in {"cpu", "v014", "aligndock"} and row["status"] != "0":
+        failure = "preparation" if row.get("evaluation_error") == "preparation_failure" else "docking"
+    elif format_name == "cpu" and row.get("evaluation_error"):
+        failure = "evaluation"
+    elif format_name == "v014" and row["evaluation_status"] != "ok":
+        failure = "evaluation"
+    elif format_name == "flags" and row.get("failure"):
+        if row["failure"] not in {"preparation", "docking", "evaluation"}:
+            raise ValueError(f"Unknown failure type {row['failure']}")
+        failure = row["failure"]
+    elif rmsd is None:
+        failure = "evaluation"
+
+    if format_name == "v014":
+        valid = bit(row["valid_top1"])
+        if near != bit(row["within_2_angstrom"]) or valid and not near:
+            raise ValueError("Inconsistent v0.14 geometric/joint success flags")
+    elif format_name == "aligndock":
+        physical = number(row.get("physical_rmsd_angstrom"))
+        valid = rmsd is not None and rmsd <= 2 and physical is not None and physical <= 2 and physical_checks(row)
+    elif format_name in {"cpu", "flags"}:
+        checks = physical_checks(row)
+        valid = near and checks
+        if format_name == "cpu":
+            if near != bit(row["within_2A"]) or valid != bit(row["valid_top1"]):
+                raise ValueError("Inconsistent geometric/joint success flags")
+    else:
+        raise ValueError(f"Unknown outcome format {format_name}")
+    if failure:
+        if valid or near:
+            raise ValueError("Failed outcome marked as successful")
+        valid = near = False
+    hardware = source.get("hardware")
+    if "hardware_column" in source:
+        hardware = row.get(source["hardware_column"]) or None
+    return Outcome(near, valid, failure, seconds, hardware, source.get("timing"), source["id"])
+
+
+class Leaderboard:
+    def __init__(self, root=ROOT, registry=REGISTRY):
+        self.root = Path(root)
+        self.registry = json.loads((self.root / registry).read_text())
+        if self.registry["version"] != 1:
+            raise ValueError("Unsupported registry version")
+        self.cohorts = {}
+        for spec in self.registry["cohorts"]:
+            cohort = load_cohort(self.root, spec)
+            if cohort.id in self.cohorts:
+                raise ValueError(f"Duplicate cohort {cohort.id}")
+            self.cohorts[cohort.id] = cohort
+        for cohort in self.cohorts.values():
+            for other_id in cohort.spec.get("disjoint_from", []):
+                overlap = cohort.cases.keys() & self.cohorts[other_id].cases.keys()
+                if overlap:
+                    raise ValueError(f"Extension roster {cohort.id} overlaps {other_id}: {sorted(overlap)[:5]}")
+        self.outcomes = defaultdict(dict)
+        for source in self.registry["sources"]:
+            self.load_source(source)
+        for pool in self.registry.get("pools", []):
+            self.validate_pool(pool)
+
+    def load_source(self, source):
+        path = source["path"]
+        if not (self.root / path).exists() and source.get("optional"):
+            return
+        for cohort_id, engines in source.get("expected", {}).items():
+            if not self.cohorts[cohort_id].available:
+                continue
+            for engine in engines:
+                backend = source.get("backend", self.registry.get("engine_backends", {}).get(engine, "CPU"))
+                self.outcomes[(cohort_id, backend, engine)]
+        for row in read_rows(self.root, path):
+            cohort_id = source.get("cohort")
+            if "cohort_column" in source:
+                raw = row[source["cohort_column"]]
+                cohort_id = source.get("cohort_map", {}).get(raw, raw)
+            cohort = self.cohorts[cohort_id]
+            engine = source.get("engine")
+            if "engine_column" in source:
+                raw = row[source["engine_column"]]
+                engine = source.get("engine_map", {}).get(raw, raw)
+            backend = source.get("backend")
+            if "backend_column" in source:
+                backend = row[source["backend_column"]]
+            if not engine or backend not in {"CPU", "GPU"}:
+                raise ValueError(f"Invalid engine/backend in {path}")
+            case = row["case"]
+            if case not in cohort.cases:
+                raise ValueError(f"Outcome not in frozen roster {cohort_id}:{case} ({path})")
+            record = cohort.cases[case]
+            for column in ("group", "template_group", "pocket"):
+                if row.get(column) and record.group is not None and row[column] != record.group:
+                    raise ValueError(f"Outcome group differs from roster {cohort_id}:{case}")
+            if row.get("site") and row["site"] != record.site:
+                raise ValueError(f"Outcome site differs from roster {cohort_id}:{case}")
+            if cohort_id == "astex" and "occupied" in row:
+                if bit(row["occupied"]) != (record.site == "occupied"):
+                    raise ValueError(f"Outcome occupancy differs from roster {cohort_id}:{case}")
+            outcomes = self.outcomes[(cohort_id, backend, engine)]
+            if case in outcomes:
+                raise ValueError(f"Duplicate outcome {cohort_id}:{engine}:{case} ({path})")
+            try:
+                outcomes[case] = normalize(row, source, cohort)
+            except (ValueError, KeyError) as error:
+                raise ValueError(f"Invalid outcome {cohort_id}:{engine}:{case} ({path}): {error}") from error
+
+    def summary(self, cohort_id, backend, engine, site=None):
+        cohort = self.cohorts[cohort_id]
+        outcomes = self.outcomes[(cohort_id, backend, engine)]
+        cases = [case for case in cohort.cases.values() if site is None or case.site == site]
+        observed = [outcomes[case.id] for case in cases if case.id in outcomes]
+        hits = sum(outcome.valid for outcome in observed)
+        macro = None
+        if cases and all(case.group is not None for case in cases):
+            groups = defaultdict(list)
+            for case in cases:
+                groups[case.group].append(int(case.id in outcomes and outcomes[case.id].valid))
+            macro = sum(sum(values) / len(values) for values in groups.values()) / len(groups)
+        return Summary(engine, backend, len(cases), sum(outcome.near for outcome in observed), hits,
+                       sum(outcome.failure == "preparation" for outcome in observed),
+                       sum(outcome.failure == "docking" for outcome in observed),
+                       sum(outcome.failure == "evaluation" for outcome in observed), len(cases) - len(observed), macro)
+
+    def summaries(self, cohort_id, backend, site=None):
+        rows = [self.summary(c, b, e, site) for c, b, e in self.outcomes if (c, b) == (cohort_id, backend)]
+        return sorted(rows, key=lambda row: (-row.valid, row.engine.casefold()))
+
+    def validate_pool(self, pool):
+        ids = pool["cohorts"]
+        if len(ids) != len(set(ids)) or not ids:
+            raise ValueError("Pool must contain distinct cohorts")
+        for cohort_id in ids:
+            cohort = self.cohorts[cohort_id]
+            if any(cohort.spec[key] != pool[key] for key in ("protocol", "metric")):
+                raise ValueError(f"Incompatible endpoint or protocol in pool {pool['title']}: {cohort_id}")
+
+    def pooled(self, pool):
+        self.validate_pool(pool)
+        backend = pool["backend"]
+        candidates = [self.summaries(cohort, backend) for cohort in pool["cohorts"]]
+        complete = [{row.engine: row for row in rows if row.complete} for rows in candidates]
+        engines = set.intersection(*(set(rows) for rows in complete))
+        results = []
+        for engine in engines:
+            rows = [cohort[engine] for cohort in complete]
+            results.append(Summary(engine, backend, sum(r.cases for r in rows), sum(r.near for r in rows),
+                                   sum(r.valid for r in rows), sum(r.preparation for r in rows), sum(r.docking for r in rows),
+                                   sum(r.evaluation for r in rows), 0, None))
+        return sorted(results, key=lambda row: (-row.valid, row.engine.casefold()))
+
+    def paired_interval(self, cohort_id, backend, engine, reference, replicates=10000):
+        """Paired cluster bootstrap of the percentage-point difference in micro accuracy."""
+        cohort = self.cohorts[cohort_id]
+        left = self.outcomes.get((cohort_id, backend, engine), {})
+        right = self.outcomes.get((cohort_id, backend, reference), {})
+        if not cohort.grouped or len(left) != len(cohort.cases) or len(right) != len(cohort.cases):
+            return None
+        counts = Counter()
+        delta = Counter()
+        for case in cohort.cases.values():
+            counts[case.group] += 1
+            delta[case.group] += int(left[case.id].valid) - int(right[case.id].valid)
+        return cluster_interval(counts, delta, replicates=replicates)
+
+
+def cluster_interval(counts, delta, *, replicates=10000, seed=17):
+    groups = sorted(counts)
+    if len(groups) < 2 or replicates < 2:
+        return None
+    sizes = [counts[group] for group in groups]
+    differences = [delta[group] for group in groups]
+    rng = random.Random(seed)
+    indices = range(len(groups))
+    draws = []
+    for _ in range(replicates):
+        sample = rng.choices(indices, k=len(groups))
+        draws.append(100 * sum(differences[i] for i in sample) / sum(sizes[i] for i in sample))
+    draws.sort()
+    estimate = 100 * sum(differences) / sum(sizes)
+    return estimate, draws[int(.025 * (replicates - 1))], draws[int(.975 * (replicates - 1))]
+
+
+def research_summaries(board, spec):
+    """Read experimental receipt flags separately from released outcomes."""
+    outcomes = defaultdict(dict)
+    cohorts = spec["cohorts"]
+    for row in read_rows(board.root, spec["path"]):
+        cohort_id = row["panel"]
+        case_id = row["case"]
+        if cohort_id not in cohorts or case_id not in board.cohorts[cohort_id].cases:
+            raise ValueError(f"Research result outside frozen roster {cohort_id}:{case_id}")
+        engine = spec["engine_map"][row["variant"]]
+        key = (engine, cohort_id)
+        if case_id in outcomes[key]:
+            raise ValueError(f"Duplicate research result {key}:{case_id}")
+        rmsd = number(row["rmsd"])
+        near = bit(row["geometry"])
+        valid = bit(row["joint"])
+        if near != (rmsd is not None and rmsd <= 2) or valid and not near:
+            raise ValueError(f"Inconsistent research flags {key}:{case_id}")
+        outcomes[key][case_id] = (near, valid)
+    results = {}
+    for engine in spec["engine_map"].values():
+        summaries = []
+        for cohort_id in cohorts:
+            cases = board.cohorts[cohort_id].cases
+            recorded = outcomes[engine, cohort_id]
+            summaries.append(Summary(engine, "CPU", len(cases), sum(row[0] for row in recorded.values()),
+                                     sum(row[1] for row in recorded.values()), 0, 0, 0,
+                                     len(cases) - len(recorded), None))
+        results[engine] = summaries
+    return results

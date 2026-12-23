@@ -3,7 +3,7 @@ from concurrent.futures import ProcessPoolExecutor
 from collections import defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import hashlib,json,sys
+import hashlib,json,sys,os
 
 import gemmi
 import lightgbm as lgb
@@ -19,6 +19,7 @@ from docking.refine import precision as P, rosette, quay
 from train_sextant import aligned_marker, ligand_info, root, corpus, blocked
 
 output=root/'quay';output.mkdir(exist_ok=True)
+budget=os.environ.get('DOCKING_CROSSDOCK_BUDGET','full')
 model_path=Path('benchmarks/weights/refinement').resolve();native_path=Path('build/libdocking-rigid.dylib').resolve()
 binary=Path('build/docking-pose-archive').resolve();ranker=Path('benchmarks/weights/pose-pool.fdpose').resolve()
 
@@ -49,7 +50,7 @@ def run(pair):
         with TemporaryDirectory() as tmp:
             directory=Path(tmp);ligand=write_ccd(mol,directory,1)
             field=directory/'marker.txt';field.write_text('\n'.join(' '.join(map(str,[*xyz,int(z)]))for xyz,z in zip(marker,marker_elements))+'\n')
-            pool=predict(binary,receptor,ligand,center,size,seed=17,ranker=ranker,site_field=field,site_strength=1.6,site_extra=True)
+            pool=predict(binary,receptor,ligand,center,size,seed=17,ranker=ranker,site_field=field,site_strength=1.6,site_extra=True,budget=budget)
             x,e,ev,pr,names,base,ranked=P.validate(pool)
             expected=[f"{a.GetSymbol().upper()}{i+1}" for i,a in enumerate(original.GetAtoms())]
             assert tuple(names)==tuple(expected)
@@ -86,7 +87,7 @@ def run(pair):
                 shortlist_rmsd = np.minimum(shortlist_rmsd, np.sqrt(np.square(delta).sum(2).mean(1)))
             partial = dest.with_suffix('.tmp.npz')
             np.savez_compressed(partial,features=features,rmsd=rmsd.astype(np.float32),base=int(selecting[0]),family=family,
-                                shortlist=shortlist,short_box=short_box,shortlist_rmsd=shortlist_rmsd.astype(np.float32))
+                                shortlist=shortlist,short_box=short_box,shortlist_rmsd=shortlist_rmsd.astype(np.float32),budget=budget)
             partial.replace(dest)
             return pair,'ok',len(xyz),int(rmsd.min()<=2),int(rmsd[selecting[0]]<=2)
     except Exception as error:return pair,'failed',repr(error)
@@ -149,7 +150,11 @@ def train():
         (root/f'quay-{feature}.json').write_text(json.dumps(dict(penalty=penalty,rounds=rounds,validation_cases=len(vr),baseline=int(baseline),learned=hits,oracle=int(oracle)),indent=2))
 
 if __name__=='__main__':
-    manifest=json.loads((root/'sextant-training.json').read_text());pairs=manifest['train_pairs']+manifest['validation_pairs']
+    additional=os.environ.get('DOCKING_CROSSDOCK_PAIR_MANIFEST')
+    if additional:
+        pairs=json.loads(Path(additional).read_text())
+    else:
+        manifest=json.loads((root/'sextant-training.json').read_text());pairs=manifest['train_pairs']+manifest['validation_pairs']
     # Sample only for a first runtime test if a limit is given. The full run
     # uses every aligned pair, including those without a near-native candidate.
     pairs.sort(key=lambda p:hashlib.sha256(('quay-v1-'+p).encode()).digest())

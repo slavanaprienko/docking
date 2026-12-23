@@ -2,7 +2,7 @@
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import json,sys
+import json,sys,os
 
 import numpy as np
 from rdkit import Chem
@@ -14,9 +14,10 @@ import gemmi
 
 root=Path('build/frontier');native_path=Path('build/libdocking-rigid.dylib').resolve()
 mode=sys.argv[1] if len(sys.argv)>1 else 'current'
+suffix=sys.argv[2] if len(sys.argv)>2 else ''
 
 def run(row):
-    panel,key=row['panel'],row['key'];source=root/'inputs'/panel/key;released=root/'released'/panel/key;out=root/f'rerank-saved-{mode}'/panel/key
+    panel,key=row['panel'],row['key'];source=root/'inputs'/panel/key;released=root/'released'/panel/key;out=root/f'rerank-saved-{mode}{suffix}'/panel/key
     out.mkdir(parents=True,exist_ok=True);dest=out/'selection.json'
     if dest.exists():return panel,key,'cached'
     if not (released/'poses.sdf').exists():
@@ -34,27 +35,38 @@ def run(row):
             assert len(energy)==len(xyz)
             native=P.library(native_path)
             finals=P.physics.encode(receptor,ccd,names,xyz,native=native).matrix()
-            starting=P.physics.encode(receptor,ccd,names,initial,native=native).matrix()
             if row['site']:
                 marker,marker_elements=site_coordinates(source/'site.sdf',with_elements=True)
-                s1=sextant.scores(root/'sextant.txt',xyz,elements,marker,marker_elements,energy,finals)
-                s0=sextant.scores(root/'sextant.txt',initial,elements,marker,marker_elements,energy,starting)
             else:
                 marker=marker_elements=None
-                s1=meridian.scores(root/'meridian.txt',finals,energy,len(elements))
-                s0=meridian.scores(root/'meridian.txt',starting,energy,len(elements))
             rank_cost=np.log1p(np.arange(len(xyz)))
             choices={}
-            if mode=='quay':
-                feature='shortlist' if row['site']else 'short_box';name='quay-'+feature
-                config=json.loads((root/(name+'.json')).read_text());f=quay.shortlist_features(xyz,elements,energy,finals,
-                        np.asarray(rank['atom_adjustment']),np.asarray(rank['displacement_A']),marker,marker_elements)
-                scores=quay.load(str((root/(name+'.txt')).resolve())).predict(f,num_threads=1)
-                choices['quay']=int(np.argmax(scores-config['penalty']*rank_cost))+1
-            for label,scores in [('final',s1),('initial',s0),('consensus',.5*(P._scaled(s1)+P._scaled(s0)))]:
-                value=P._scaled(scores,.2)
-                for penalty in (0.,.3,.6,1.0):
-                    choices[f'{label}-{penalty}']=int(np.argmax(value-penalty*rank_cost))+1
+            if mode=='current':
+                starting=P.physics.encode(receptor,ccd,names,initial,native=native).matrix()
+                if row['site']:
+                    s1=sextant.scores(root/'sextant.txt',xyz,elements,marker,marker_elements,energy,finals)
+                    s0=sextant.scores(root/'sextant.txt',initial,elements,marker,marker_elements,energy,starting)
+                else:
+                    s1=meridian.scores(root/'meridian.txt',finals,energy,len(elements))
+                    s0=meridian.scores(root/'meridian.txt',starting,energy,len(elements))
+                for label,scores in [('final',s1),('initial',s0),('consensus',.5*(P._scaled(s1)+P._scaled(s0)))]:
+                    value=P._scaled(scores,.2)
+                    for penalty in (0.,.3,.6,1.0):
+                        choices[f'{label}-{penalty}']=int(np.argmax(value-penalty*rank_cost))+1
+            elif mode in ('quay','mainsail'):
+                feature='shortlist' if row['site']else 'short_box';name='quay-'+feature+suffix
+                f=quay.shortlist_features(xyz,elements,energy,finals,
+                        np.asarray(rank.get('atom_adjustment',np.zeros(len(xyz)))),np.asarray(rank.get('displacement_A',np.zeros(len(xyz)))),marker,marker_elements)
+                if mode=='quay':
+                    config=json.loads((root/(name+'.json')).read_text())
+                    scores=quay.load(str((root/(name+'.txt')).resolve())).predict(f,num_threads=1)
+                    penalty=config['penalty']
+                else:
+                    import torch
+                    from docking.refine import mainsail
+                    torch.set_num_threads(1)
+                    scores,penalty=mainsail.scores(root/f'mainsail-{feature}{suffix}.pt',f)
+                choices[mode]=int(np.argmax(scores-penalty*rank_cost))+1
             dest.write_text(json.dumps(dict(status=0,choices=choices)))
             return panel,key,'ok'
     except Exception as error:
@@ -63,5 +75,5 @@ def run(row):
 
 if __name__=='__main__':
     rows=[r for r in json.loads((root/'roster.json').read_text())if r['panel']=='astex']
-    with ProcessPoolExecutor(2) as pool:
+    with ProcessPoolExecutor(int(os.environ.get("DOCKING_EXPERIMENT_WORKERS", "2"))) as pool:
         for r in pool.map(run,rows,chunksize=3):print(*r,flush=True)

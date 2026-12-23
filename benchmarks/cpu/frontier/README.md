@@ -4,7 +4,7 @@ Local research configuration following Docking 0.13.0. This directory preserves 
 
 ## Candidate selection
 
-[Astex shortlist diagnostic](ASTEX_ORACLE.md) establishes the attainable ceiling for ranking the existing nine-pose lists.
+[Astex shortlist diagnostic](ASTEX_ORACLE.md) and [coverage across the four CPU benchmarks](RANKING_CEILINGS.md) establish the attainable ceiling for ranking the existing nine-pose lists.
 
 Meridian learns a nonlinear ranking from the native 890-dimensional interaction basis and energy. Its training archive excludes the PDB endpoints of the benchmark panels. Sextant constructs pairs of distinct ligands from the same non-benchmark protein accession, aligns their local protein structures and learns how much template overlap and chemical interaction scores should influence the pose ranking. Quay extends this approach by generating new cross-docking candidate pools against the alternative experimental receptor and training on the resulting candidate scores and interaction features.
 

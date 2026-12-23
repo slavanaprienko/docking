@@ -1,0 +1,5 @@
+panel,cases,saved_poses,valid_top1,valid_top3,valid_top5,valid_top9,geometric_top9
+astex,1112,9981,343,460,498,540,548
+posebusters,308,2772,183,231,238,249,266
+wierbowski,178,1602,35,53,61,70,72
+tide,33,297,11,20,20,23,23

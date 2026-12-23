@@ -3,7 +3,7 @@ from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
-import hashlib,json,sys
+import hashlib,json,sys,os
 
 import gemmi
 import lightgbm as lgb
@@ -12,7 +12,7 @@ from scipy.spatial.distance import cdist
 from docking.refine import sextant, rosette
 
 root=Path('build/frontier')
-corpus=Path('../sol_corpus/full')
+corpus=Path(os.environ.get('DOCKING_CROSSDOCK_CORPUS','../sol_corpus/full'))
 output=root/'sextant'
 output.mkdir(exist_ok=True)
 blocked=set(json.loads((root/'train-excluded.json').read_text()))
@@ -39,9 +39,10 @@ def pocket_chains(key):
     for atom,res,chain,seq,icode,x,y,z in table:
         if atom!='CA':continue
         xyz=np.array([float(x),float(y),float(z)])
-        if np.min(np.linalg.norm(marker-xyz,axis=1))<14:
-            chains[chain][seq,icode,res]=xyz
+        local=np.min(np.linalg.norm(marker-xyz,axis=1))<14
+        chains[chain][seq,icode,res]=(xyz,local)
     return list(chains.values())
+
 
 def fit(source,target):
     center1,center2=source.mean(0),target.mean(0)
@@ -49,33 +50,58 @@ def fit(source,target):
     rot=u@np.diag([1.,1.,np.linalg.det(u@v)])@v
     return rot,center2-center1@rot
 
+
+def matching_atoms(a,b,sequence=False):
+    if not sequence:
+        keys=sorted(a.keys() & b.keys())
+        local=[k for k in keys if a[k][1] and b[k][1]]
+        return [(b[k][0],a[k][0])for k in local]
+    aa,bb=list(a),list(b)
+    def letters(keys):
+        return ''.join(gemmi.find_tabulated_residue(k[2]).one_letter_code.strip() or 'X' for k in keys)
+    sa,sb=letters(aa),letters(bb)
+    if not sa or not sb:return []
+    aligned=gemmi.align_string_sequences(list(sa),list(sb),[])
+    g1,g2=aligned.add_gaps(sa,1),aligned.add_gaps(sb,2)
+    if len(g1)!=len(g2):return []
+    i=j=0; result=[]
+    for c,d in zip(g1,g2):
+        if c!='-' and d!='-' and c==d and a[aa[i]][1] and b[bb[j]][1]:
+            result.append((b[bb[j]][0],a[aa[i]][0]))
+        i+=c!='-';j+=d!='-'
+    return result
+
+
 def aligned_marker(query,donor):
     qxyz,_=ligand_info(query)
     dxyz,dz=ligand_info(donor)
     best=None
-    for a in pocket_chains(query):
-        for b in pocket_chains(donor):
-            keys=sorted(a.keys() & b.keys())
-            if len(keys)<12:continue
-            target,source=np.stack([a[k] for k in keys]),np.stack([b[k] for k in keys])
-            keep=np.ones(len(keys),bool)
-            for _ in range(3):
-                if keep.sum()<12:break
-                r,t=fit(source[keep],target[keep])
-                errors=np.linalg.norm(source@r+t-target,axis=1)
-                keep=errors<2.
-            if keep.sum()<12:continue
-            rmse=np.sqrt(np.mean(errors[keep]**2))
-            if rmse>1.5:continue
-            marker=dxyz@r+t
-            # Both ligands must occupy the same training pocket. This is a
-            # training-pair selection step using external crystal structures.
-            distance=cdist(qxyz,marker)
-            overlap=.5*((distance.min(0)<3).mean()+(distance.min(1)<3).mean())
-            if overlap<.30:continue
-            score=keep.sum()*overlap/(1+rmse)
-            if best is None or score>best[0]:best=score,marker,dz
+    for sequence in (False, True):
+        for a in pocket_chains(query):
+            for b in pocket_chains(donor):
+                pairs=matching_atoms(a,b,sequence)
+                if len(pairs)<12:continue
+                source,target=np.asarray(pairs).transpose(1,0,2)
+                keep=np.ones(len(pairs),bool)
+                for _ in range(3):
+                    if keep.sum()<12:break
+                    r,t=fit(source[keep],target[keep])
+                    errors=np.linalg.norm(source@r+t-target,axis=1)
+                    keep=errors<2.
+                if keep.sum()<12:continue
+                rmse=np.sqrt(np.mean(errors[keep]**2))
+                if rmse>1.5:continue
+                marker=dxyz@r+t
+                # Both ligands must occupy the same training pocket. This is a
+                # training-pair selection step using external crystal structures.
+                distance=cdist(qxyz,marker)
+                overlap=.5*((distance.min(0)<3).mean()+(distance.min(1)<3).mean())
+                if overlap<.30:continue
+                score=keep.sum()*overlap/(1+rmse)
+                if best is None or score>best[0]:best=score,marker,dz
+        if best is not None:break
     return None if best is None else (best[1],best[2])
+
 
 def features_for_group(item):
     family,keys=item

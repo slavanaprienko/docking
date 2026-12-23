@@ -52,6 +52,35 @@ def read_unions(options, arms):
     return unions
 
 
+def read_gate(path, model):
+    receipt = json.loads(path.read_text())
+    if (receipt.get("version") != 1 or receipt.get("scale_floor") != flotilla.GATE_SCALE_FLOOR
+            or receipt.get("model_sha256") != hashlib.sha256(model.read_bytes()).hexdigest()):
+        raise ValueError("Flotilla gate does not match the ranking model and score schema")
+    rules = receipt["rules"]
+    for mode in ("site", "box"):
+        rule = rules[mode]
+        threshold = rule["threshold"]
+        if (rule["metric"] not in ("absolute", "standardized")
+                or threshold is not None and (type(threshold) not in (int, float)
+                                               or not np.isfinite(threshold) or threshold < 0)):
+            raise ValueError(f"Invalid Flotilla gate threshold for {mode}")
+    return rules
+
+
+def read_incumbent(arms, label, panel, key, ids):
+    root, filename = arms[label]
+    receipt = json.loads((root / panel / key / "result.json").read_text())
+    if receipt.get("status") != 0:
+        raise ValueError("Incumbent search did not finish successfully")
+    arm = receipt[filename]
+    rank = arm.get("selections", {}).get("ballast", arm.get("chosen"))
+    if (type(rank) is not int or not 1 <= rank <= len(ids)
+            or "chosen" in arm and arm["chosen"] != rank):
+        raise ValueError("Incumbent receipt does not identify a valid Ballast shortlist index")
+    return int(ids[rank - 1]), rank
+
+
 def read_shortlists(arms, panel, key, graph):
     molecules, coordinates, rows = [], [], {}
     unique = {}
@@ -84,7 +113,7 @@ def read_shortlists(arms, panel, key, graph):
 
 
 def run(request):
-    row, arms, unions, model, native_path, root, output = request
+    row, arms, unions, gate, incumbent_arm, model, native_path, root, output = request
     panel, key = row["panel"], row["key"]
     source = root / "allowed" / panel / key
     destination = output / panel / key
@@ -103,6 +132,8 @@ def run(request):
             with np.load(source / "marker.npz") as data:
                 marker, marker_elements = data["points"], data["elements"]
         molecules, xyz, rows = read_shortlists(arms, panel, key, graph)
+        if gate is not None:
+            incumbent, incumbent_rank = read_incumbent(arms, incumbent_arm, panel, key, rows[incumbent_arm])
         native = precision.library(native_path)
         values = flotilla.features(receptor, ligand, names, xyz, native=native, elements=elements,
                                    marker=marker, marker_elements=marker_elements)
@@ -118,10 +149,8 @@ def run(request):
         rows["union"] = np.arange(len(xyz))
         rec = Receptor.from_cif(receptor)
         chosen, written = {}, {}
-        for label, ids in rows.items():
-            rank = flotilla.choose(values[ids], score[ids], xyz[ids])
-            index = int(ids[rank])
-            name = label + "-flotilla"
+
+        def write(index, name):
             if index in written:
                 for suffix in ("", "-fender"):
                     (destination / f"{name}{suffix}.sdf").write_bytes(
@@ -129,12 +158,35 @@ def run(request):
             else:
                 write_and_correct(placed(molecules[index], xyz[index]), graph, rec, destination, name)
                 written[index] = name
+
+        for label, ids in rows.items():
+            rank = flotilla.choose(values[ids], score[ids], xyz[ids])
+            index = int(ids[rank])
+            write(index, label + "-flotilla")
             chosen[label] = dict(rank=rank + 1, union_index=index, score=float(score[index]), count=len(ids))
         for name, members in {**unions, "union": list(arms)}.items():
             winning_index = chosen[name]["union_index"]
             chosen[name]["sources"] = {label: (np.flatnonzero(rows[label] == winning_index) + 1).tolist()
                                         for label in members if winning_index in rows[label]}
-        receipt.write_text(json.dumps(dict(status=0, selections=chosen, seconds=time.perf_counter() - start)))
+        result = dict(status=0, selections=chosen)
+        if gate is not None:
+            mode = "site" if row["site"] else "box"
+            rule = gate[mode]
+            gated = {}
+            for label, ids in rows.items():
+                candidate = chosen[label]["union_index"]
+                margins = flotilla.gate_margins(score, incumbent, candidate, ids)
+                replace = candidate != incumbent and flotilla.gate_accepts(rule, margins)
+                index = candidate if replace else incumbent
+                write(index, label + "-flotilla-gated")
+                rank = np.flatnonzero(ids == index)
+                gated[label] = dict(union_index=index, rank=int(rank[0]) + 1 if len(rank) else None,
+                                    candidate_index=candidate, replaced=replace, margins=margins,
+                                    score=float(score[index]))
+            result.update(incumbent=dict(arm=incumbent_arm, rank=incumbent_rank, union_index=incumbent,
+                                         score=float(score[incumbent])), gate_rule=rule, gated=gated)
+        result["seconds"] = time.perf_counter() - start
+        receipt.write_text(json.dumps(result))
         return panel, key, "ok", {label: info["rank"] for label, info in chosen.items()}
     except Exception as error:
         receipt.write_text(json.dumps(dict(status=1, error=repr(error))))
@@ -146,6 +198,8 @@ def main():
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--arm", action="append", required=True, metavar="LABEL=DIRECTORY[:FILE_STEM]")
     parser.add_argument("--union", action="append", default=[], metavar="NAME=ARM,ARM")
+    parser.add_argument("--gate", type=Path, help="Use a calibrated external-family confidence gate")
+    parser.add_argument("--incumbent-arm", default="control", help="Arm whose Ballast choice is the incumbent")
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--native", type=Path, default=NATIVE)
     parser.add_argument("--output", type=Path, default=ROOT / "synthesis-flotilla")
@@ -157,7 +211,10 @@ def main():
     try:
         arms = read_arms(args.arm)
         unions = read_unions(args.union, arms)
-    except ValueError as error:
+        gate = read_gate(args.gate, args.model) if args.gate is not None else None
+        if gate is not None and args.incumbent_arm not in arms:
+            raise ValueError("Incumbent arm must be among the supplied search arms")
+    except (ValueError, KeyError, OSError) as error:
         parser.error(str(error))
     if not 1 <= args.workers <= 256 or args.limit < 0:
         parser.error("Invalid worker or case limit")
@@ -174,12 +231,15 @@ def main():
                     arms={label: [str(directory), filename] for label, (directory, filename) in arms.items()},
                     unions=unions,
                     root=str(args.root.resolve()), native=str(args.native.resolve()))
+    if gate is not None:
+        metadata.update(gate_sha256=hashlib.sha256(args.gate.read_bytes()).hexdigest(), incumbent_arm=args.incumbent_arm)
     if manifest.exists() and json.loads(manifest.read_text()) != metadata:
         raise ValueError("Existing Flotilla output was created with different inputs")
     manifest.write_text(json.dumps(metadata, indent=2))
     (args.output / "roster.json").write_text(json.dumps(rows))
     (args.output / "finished").unlink(missing_ok=True)
-    requests = [(row, arms, unions, args.model.resolve(), args.native.resolve(), args.root.resolve(), args.output.resolve())
+    requests = [(row, arms, unions, gate, args.incumbent_arm, args.model.resolve(), args.native.resolve(),
+                 args.root.resolve(), args.output.resolve())
                 for row in rows]
     with ProcessPoolExecutor(args.workers) as pool:
         for result in pool.map(run, requests, chunksize=2):

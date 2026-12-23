@@ -25,6 +25,7 @@ FEATURE_NAMES = (
 )
 WIDTH = len(FEATURE_NAMES)
 MARKER_START = WIDTH - MARKER_WIDTH - 1
+GATE_SCALE_FLOOR = .2
 
 
 def summarize(atom_environment, marker_geometry=None):
@@ -127,3 +128,21 @@ def choose(values, scores, poses=None):
         return int(candidates[0])
     return int(min(candidates, key=lambda i: (values[i].tobytes(),
                                               b"" if poses is None else poses[i].tobytes())))
+
+
+def gate_margins(scores, incumbent, candidate, pool=None):
+    """Compare two candidates on the same absolute and pool-scaled score axes."""
+    scores = np.asarray(scores, dtype=np.float64)
+    if pool is None:
+        values = scores
+    else:
+        # The incumbent can be outside an individual search arm. Include it
+        # once in that arm's pool so the scaling describes both alternatives.
+        values = scores[np.unique(np.r_[pool, incumbent])]
+    absolute = float(scores[candidate] - scores[incumbent])
+    return {"absolute": absolute, "standardized": absolute / max(GATE_SCALE_FLOOR, float(values.std()))}
+
+
+def gate_accepts(rule, margins):
+    threshold = rule["threshold"]
+    return threshold is not None and margins["absolute"] > 0. and margins[rule["metric"]] >= threshold

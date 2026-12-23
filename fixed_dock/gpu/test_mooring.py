@@ -107,3 +107,16 @@ class MooringTest(unittest.TestCase):
             self.assertAlmostEqual(ranked[0].GetDoubleProp("pose_score"), 1.4)
             self.assertAlmostEqual(ranked[0].GetDoubleProp("site_overlap"), 0.9)
             self.assertEqual(json.loads((out / "run.json").read_text())["starts"], 1024)
+
+    def test_lodestar_shared_scaffold(self):
+        from .lodestar import rerank
+
+        points, elements = cocrystal_coordinates(RECEPTOR, "C", with_elements=True)
+        self.assertEqual(sorted(elements), [6] * 7 + [7] * 2)
+        mol = Chem.MolFromSmiles("CCCCCCCC")
+        xyz = np.array([[i * 1.5, 0., 0.] for i in range(8)])
+        poses = np.stack([xyz + 10., xyz])
+        old = np.array([0.2, 0.1])
+        updated = rerank(mol, poses, old, xyz, [6] * 8)
+        self.assertGreater(updated[1], updated[0])
+        np.testing.assert_array_equal(rerank(mol, poses, old, xyz[:5], [6] * 5), old)

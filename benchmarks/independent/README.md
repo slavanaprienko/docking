@@ -37,6 +37,10 @@ All engines ran on the same Linux host with an NVIDIA H100 and a CPU quota of 22
 
 The [published PoseX scorer](https://github.com/CataAI/PoseX/blob/3d563881f9744e480e26799bbd9ebf88be1ff435/scripts/calculate_benchmark_result.py) also reports group averages. Those percentages answer a different question. The [public SurfDock converter](https://github.com/CataAI/PoseX/blob/3d563881f9744e480e26799bbd9ebf88be1ff435/scripts/convert_to_model_input.py) provides query crystal coordinates for surface preparation. The independent-site result is a local run under changed conditions. It does not reproduce or invalidate the published score.
 
+## Ranking replay
+
+The table records the original run. On a local replay of Lodestar using the same saved Mooring candidate poses, scores and ordering agreed on 458 of 463 cases. Five cases had no scaffold correction in the original log. A separate recheck applied corrections in those five cases and changed the first choice for one of them. The same result occurred with the original scoring function. The two-second RDKit scaffold search can return different results under different loads. We did not replace any original predictions with replay outputs.
+
 ## Limits
 
 This is a development panel, reused throughout the project. We have not established training independence across every model. The score depends on receptor preparation, ligand chemistry, the site selector and sampling budget. It does not establish generalization to new protein families, affinity prediction or the ability to prioritize actives. For a prospective claim, freeze the engines and test on a separate, previously unused panel.

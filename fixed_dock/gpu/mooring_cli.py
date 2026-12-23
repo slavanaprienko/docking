@@ -36,10 +36,13 @@ def run(args):
         work = Path(temp)
         receptor, chain = receptor_input(args.receptor, work, args.chain)
         site = (
-            site_coordinates(args.site, heavy_only=False)
+            site_coordinates(args.site, heavy_only=args.lodestar, with_elements=args.lodestar)
             if args.site
-            else cocrystal_coordinates(receptor, args.cocrystal_instance)
+            else cocrystal_coordinates(receptor, args.cocrystal_instance, with_elements=args.lodestar)
         )
+        elements = None
+        if args.lodestar:
+            site, elements = site
         rows, prepared, tagged = prepare_library(args, work)
         if tagged and args.ligand_protonation == "auto":
             raise ValueError(
@@ -49,6 +52,7 @@ def run(args):
             receptor,
             site,
             chain=chain,
+            site_elements=elements,
             device="cuda" if args.device == "cuda" else "cpu",
         )
         out.mkdir(parents=True)
@@ -86,6 +90,7 @@ def run(args):
             writer.writerows(rows)
         report = dict(
             mode="mooring",
+            lodestar=args.lodestar,
             device=args.device,
             receptor=str(args.receptor),
             label_chain=chain,
@@ -96,7 +101,9 @@ def run(args):
             requested=len(rows),
             docked=sum(row["status"] == "docked" for row in rows),
             ligand_protonation=args.ligand_protonation,
-            score_definition="Within-ligand Contest z-score + 6 * centered site overlap; higher is better",
+            score_definition="Within-ligand Contest z-score + 6 * centered site overlap"
+            + (" + Lodestar scaffold correction" if args.lodestar else "")
+            + " (higher is better)",
             starts=mooring.STARTS,
             steps=mooring.STEPS,
             keep=mooring.KEEP,
@@ -147,6 +154,7 @@ def main(argv=None, *, prog=None):
     parser.add_argument(
         "--ligand-protonation", choices=("auto", "infer"), default="infer"
     )
+    parser.add_argument("--lodestar", action="store_true", help="Rerank by shared scaffold with the site molecule")
     parser.add_argument("--regenerate-3d", action="store_true")
     parser.add_argument(
         "--out-dir", type=Path, required=True, help="New output directory"

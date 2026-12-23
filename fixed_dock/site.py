@@ -10,7 +10,7 @@ from fixed_dock.inputs import open_input, suffix
 from fixed_dock.receptor import nonpolymer_heavy_sites, position, selected_sites
 
 
-def site_coordinates(path, *, heavy_only=True):
+def site_coordinates(path, *, heavy_only=True, with_elements=False):
     """Load a single SDF/MOL molecule or PDB model in receptor coordinates."""
     path = Path(path)
     kind = suffix(path)
@@ -29,15 +29,19 @@ def site_coordinates(path, *, heavy_only=True):
         if len(structure) != 1:
             raise ValueError("The site PDB must contain a single model")
         structure.remove_alternative_conformations()
-        coordinates = [(atom.pos.x, atom.pos.y, atom.pos.z)
+        atoms = [atom
                        for chain in structure[0] for residue in chain for atom in residue
                        if atom.element.atomic_number > 1 and atom.occ > 0]
-        return _points(coordinates)
+        points = _points([(a.pos.x, a.pos.y, a.pos.z) for a in atoms])
+        return (points, [a.element.atomic_number for a in atoms]) if with_elements else points
     else:
         raise ValueError("Use a positioned SDF, MOL or PDB file for --site")
     if mol is None or mol.GetNumConformers() != 1 or not mol.GetConformer().Is3D():
         raise ValueError("The site file must contain a readable molecule with 3D coordinates")
     positions = mol.GetConformer().GetPositions()
+    if with_elements:
+        atoms = [a for a in mol.GetAtoms() if a.GetAtomicNum() > 1]
+        return _points([positions[a.GetIdx()] for a in atoms]), [a.GetAtomicNum() for a in atoms]
     if not heavy_only:
         return _points(positions)
     return _points([positions[atom.GetIdx()] for atom in mol.GetAtoms() if atom.GetAtomicNum() > 1])
@@ -50,7 +54,7 @@ def _points(coordinates):
     return points
 
 
-def cocrystal_coordinates(receptor, instance):
+def cocrystal_coordinates(receptor, instance, *, with_elements=False):
     """Select a deposited ligand's occupied heavy-atom sites."""
     block = gemmi.cif.read_file(str(receptor)).sole_block()
     label, separator, number = instance.partition(":")
@@ -63,7 +67,11 @@ def cocrystal_coordinates(receptor, instance):
         sites = [s for s in nonpolymer_heavy_sites(block) if s[4] == label]
     if len({(s[3], s[4], s[6], s[14], s[15]) for s in sites}) != 1:
         raise ValueError("The co-crystal selection must identify exactly one ligand residue")
-    return _points([position(s) for s in selected_sites(sites)])
+    selected = list(selected_sites(sites))
+    points = _points([position(s) for s in selected])
+    if with_elements:
+        return points, [gemmi.Element(s[1]).atomic_number for s in selected]
+    return points
 
 
 def site_box(path):

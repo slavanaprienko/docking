@@ -55,7 +55,7 @@ class MooringResult(Docked):
 class Mooring:
     """Prepare a receptor and load the Contest ensemble once for a ligand library."""
 
-    def __init__(self, receptor, site, *, chain=None, device="cuda"):
+    def __init__(self, receptor, site, *, chain=None, device="cuda", site_elements=None):
         if device not in ("cuda", "cpu"):
             raise ValueError("Use cuda or cpu for the PyTorch device")
         if device == "cuda" and not torch.cuda.is_available():
@@ -63,6 +63,7 @@ class Mooring:
                 "CUDA is unavailable. Check the GPU and PyTorch installation."
             )
         self.site = _points(site)
+        self.site_elements = site_elements
         self.device = device
         self.lib = _native.library()
         self.protein = physics._protein_rows(receptor, native=self.lib, chain=chain)
@@ -108,6 +109,10 @@ class Mooring:
         scores = (direct - direct.mean()) / max(direct.std(), 1e-6) + 6 * (
             prior - prior.mean()
         )
+        if self.site_elements is not None:
+            from .lodestar import rerank
+
+            scores = rerank(mol, result.poses, scores, self.site, self.site_elements)
         if not np.isfinite(scores).all() or not np.isfinite(result.poses).all():
             raise ValueError("Mooring returned nonfinite poses or scores")
         order = np.argsort(-scores, kind="stable")

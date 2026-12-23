@@ -4,7 +4,7 @@ Predict how a small molecule fits into a known protein pocket. **Trim** runs on 
 
 ## PoseX-CD Human 463 — Independent Pocket
 
-A different bound molecule defined each pocket. The query’s crystal coordinates were used only for evaluation. We scored each engine’s first pose as returned, without separate relaxation.
+A different bound molecule (A) defined each pocket for the query (B). The query’s crystal coordinates were used only for evaluation. We scored each engine’s first pose as returned, without separate relaxation.
 
 ### CPU docking
 
@@ -32,9 +32,11 @@ A **valid first pose** falls within 2 Å of a crystal pose after pocket alignmen
 
 Batch times are average seconds between successful outputs on shared hardware. Worker counts and search settings varied. We did not time Mooring and Lodestar together.
 
-Lodestar reranks Mooring’s candidates by matching chemical substructures with the site molecule. We developed it after reviewing results on this panel. It changed 43 first choices and added seven net hits.
+Lodestar reranks Mooring’s candidates by matching chemical substructures with the site molecule. We developed it after reviewing results on this panel. It changed 43 first choices and added seven net hits. Its two-second matching limit can affect [repeatability](benchmarks/independent/README.md#ranking-replay).
 
 All engines started with the same receptor, query conformer and source of pocket information. They used that information differently. Trim and the other box-based engines used the bounds of molecule A. SurfDock used A to crop a molecular surface. Mooring also compared candidate poses with A’s shape and protein contacts. The engines had different search budgets.
+
+Mooring with Lodestar led GNINA by nine hits. The 95% interval for the difference spans −4.1 to +8.7 percentage points when resampling receptor groups.
 
 This is a retrospective development panel. It tests pose recovery at a known site. Blind docking and virtual screening require separate evaluations. [Read the protocol and check the results](benchmarks/independent/README.md).
 
@@ -72,8 +74,10 @@ The example docks six molecules into trypsin. The structure contains benzamidine
 ```sh
 ./docking gpu --receptor benchmarks/structures/3PTB.cif --chain A \
   --cocrystal-instance C --ligand examples/ligands.smi \
-  --out-dir build/mooring-example
+  --lodestar --out-dir build/mooring-example
 ```
+
+Omit `--lodestar` to run Mooring alone.
 
 Open `scores.tsv` in the output directory to check each molecule’s status. Load a ranked SDF from `poses/` alongside the receptor to inspect its binding geometry. Keep a separate output directory for each run. Scores order candidates within a workflow and do not measure binding affinity.
 

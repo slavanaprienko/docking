@@ -9,7 +9,7 @@ git clone https://github.com/slavanaprienko/docking.git
 cd docking
 ```
 
-For a published 0.10.0 download, see the [historical release notes](release-notes.md#fixed-dock-0100) and [matching Apple Silicon binaries](#use-the-prebuilt-apple-silicon-binaries).
+Apple Silicon users can [install the matching native binaries](#use-the-prebuilt-apple-silicon-binaries) instead of compiling them.
 
 ## Build the native engine
 
@@ -72,6 +72,7 @@ python -m unittest discover -s benchmarks/pose_ranking -p 'test_*.py'
 python -m unittest discover -s tests -p 'test_*.py'
 python -m unittest discover -s fixed_dock/refine -t . -p 'test_*.py'
 python -m benchmarks.pose_refinement.physics.refit
+python benchmarks/independent/check.py
 python benchmarks/results/precision09/check.py
 python benchmarks/results/precision09/intervals.py
 python benchmarks/results/precision09/aligned/check.py check
@@ -97,21 +98,19 @@ The source release is a Git snapshot. Public release assets omit workstation art
 
 ## Use the prebuilt Apple Silicon binaries
 
-These instructions apply only to the published 0.10.0 Fixed Dock release. Use archives from the same release. The current checkout has a different GPU workflow.
+The [macOS arm64 download](https://github.com/slavanaprienko/docking/releases/download/v0.11.0/docking-native-0.11.0-Darwin-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
 
-The [macOS arm64 download](https://github.com/slavanaprienko/docking/releases/download/v0.10.0/fixed-dock-0.10.0-macos-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
-
-For the CPU precision workflow, download both archives and `SHA256SUMS` from the [0.10.0 release](https://github.com/slavanaprienko/docking/releases/tag/v0.10.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
+For Trim, download both archives and `SHA256SUMS` from the [0.11.0 release](https://github.com/slavanaprienko/docking/releases/tag/v0.11.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-tar -xzf fixed-dock-0.10.0-source.tar.gz
-tar -xzf fixed-dock-0.10.0-macos-arm64.tar.gz
-cd fixed-dock-0.10.0-source
+tar -xzf docking-0.11.0-source.tar.gz
+tar -xzf docking-native-0.11.0-Darwin-arm64.tar.gz
+cd docking-0.11.0-source
 mkdir -p build
-cp ../fixed-dock-0.10.0-macos-arm64/bin/fixed-dock* build/
-cp ../fixed-dock-0.10.0-macos-arm64/lib/libfixed-dock-*.dylib build/
+cp ../docking-native-0.11.0-Darwin-arm64/bin/fixed-dock* build/
+cp ../docking-native-0.11.0-Darwin-arm64/lib/libfixed-dock-*.dylib build/
 build/fixed-dock --version
 ```
 
-Continue with the [Python installation for 0.10.0](https://github.com/slavanaprienko/docking/blob/v0.10.0/docs/installation.md#install-the-python-tools) and run its [six-ligand example](https://github.com/slavanaprienko/docking/blob/v0.10.0/README.md). The source archive supplies the Python commands and trained models. The macOS package is a local build without Apple notarization. If system policy blocks it, [compile from source](#build-the-native-engine).
+Continue with [Python setup](#install-the-python-tools) and [run Trim](../README.md#install-and-run). The source archive supplies Python commands and trained models. The macOS package is a local build without Apple notarization. If system policy blocks it, [compile from source](#build-the-native-engine).

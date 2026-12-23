@@ -13,6 +13,12 @@ Follow the [installation guide](../../docs/installation.md#set-up-cuda-for-moori
 
 The deposited benzamidine coordinates define the site. Its own SMILES is included in the six-ligand example, making this a demonstration of input and output handling. For a prospective docking, use a different ligand already observed in the pocket to define its shape. If only a pocket center is known, use [Trim CPU](../../docs/workflows.md#trim-cpu-docking).
 
+## Rerank with Lodestar
+
+Add `--lodestar` to either GPU example to reproduce the ranking mode in the first GPU row. Lodestar uses the heavy atoms of a previously bound ligand to infer connectivity and match its scaffold to the query. It scores how well matching atoms overlap in the receptor frame. It never moves the candidate poses. The mode is recorded in `run.json`.
+
+A match needs at least eight atoms and 35% coverage of the two molecules combined, counting the matched atoms in both. The search skips ambiguous matches with more than 32 mappings per molecule. If no match qualifies or the two-second search times out, the Mooring scores stand. Timing and RDKit version can affect matching. Use a reference molecule whose binding mode is relevant to the query.
+
 ## Use your own structures
 
 Supply a receptor PDB or mmCIF and a single positioned site ligand in SDF, MOL or PDB format. The site coordinates must be in the receptor's frame, in Å. Mooring uses them to define the pocket center and to calculate overlap with the occupied region and its contacts. An unpositioned SMILES or a newly embedded conformer cannot define the site's location and orientation. For a known ligand in a deposited receptor, use `--cocrystal-instance` with its mmCIF label chain or its author chain and residue (for example `A:123`) instead of the site file. SDF and MOL site files retain all supplied atom positions, including explicit hydrogens. PDB and co-crystal selections use occupied heavy-atom sites.

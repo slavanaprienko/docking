@@ -1,6 +1,8 @@
 # Docking
 
-Docking predicts small-molecule poses in known protein pockets. Use [Trim on a CPU](docking/refine/README.md) or [Mooring on an NVIDIA GPU](docking/gpu/README.md). Both accept protein and ligand files and a positioned molecule that marks the site. Trim also accepts a search box.
+[Trim on a CPU](docking/refine/README.md) and [Mooring on an NVIDIA GPU](docking/gpu/README.md) predict how small molecules bind in a known protein pocket.
+
+**We compare docking engines as products.** In our CPU benchmarks, every workflow starts with the same receptor, query conformer and pocket definition. If a different molecule marks the pocket, its structure is available to every workflow. Some use it to set the search box. Trim also uses its shape and chemistry to generate and rank poses. **How each product uses the available data is part of what we measure.** [Input rules and commands](#how-the-cpu-engines-use-the-pocket)
 
 Trim 0.15 recovered **1,321 of 2,772 physically valid first poses (47.7%)**, up from 1,185 with Trim 0.14. The largest increase came on PoseX-CD, where the number of recoveries rose from 487 to 546 out of 926 cases.
 
@@ -41,9 +43,17 @@ On the EPYC 9965, the 0.15 prepared-search, ranking and correction stages averag
 
 [Hardware-specific and common-success timings](benchmarks/leaderboard/TIMING.md) · [Cohorts and input preparation](https://github.com/slavanaprienko/docking-benchmarks/blob/main/datasets/README.md) · [Per-case accuracy and failure records](benchmarks/leaderboard/COHORTS.md).
 
-### Independent-pocket protocol
+### How the CPU engines use the pocket
 
-For occupied pockets, the workflows share the same receptor, independently prepared query ligand and source site molecule deposited with the receptor structure. Trim uses the heavy-atom positions and elements of that site molecule to guide search and ranking. Vina, QuickVina, smina and GNINA use its bounds to define their search box. The query's experimental pose is reserved for scoring. The apo and redocking panels specify a shared numerical box. Each workflow uses the information through its supported interfaces.
+Consider a protein crystallized with molecule A. The task is to predict how molecule B binds to that structure. The deposited coordinates of A are available before docking. B’s experimental pose stays with the evaluator.
+
+| Starting evidence | Trim | Vina, QuickVina 2, smina and GNINA runs |
+|---|---|---|
+| A different molecule marks the pocket | Its bounds define the search box. Its atom positions and elements also guide sampling and ranking. | The same molecule defines the box center and dimensions supplied to the program. |
+| Astex apo | A 24 Å cube centered on matched pocket residues | Same box |
+| PoseBusters redocking | A 24 Å cube centered on the experimental ligand’s centroid | Same box |
+
+For occupied pockets, each box spans the molecule’s heavy atoms plus 4 Å on each side, with a minimum width of 20 Å per axis. Trim accepts `--site site.sdf`. Add `--box-only` to keep the same bounds and disable all further use of the reference molecule. See the [CPU protocol](benchmarks/cpu/README.md), [box definitions](https://github.com/slavanaprienko/docking-benchmarks/blob/main/docs/protocol.md#information-available-at-inference) and [comparator commands](https://github.com/slavanaprienko/docking-benchmarks/blob/main/docking_benchmarks/cpu/launch.py).
 
 Trim combines physics-inspired native search with marker-conditioned conformer sampling (Weft), a learned chemical and geometric score (Quay), contextual shortlist ranking (Spinnaker, Ballast and Rigging) and bounded local correction (Fender). [Trim implementation](docking/refine/README.md) · [CPU benchmarking methods](benchmarks/cpu/README.md) · [PoseX alignment and information protocol](benchmarks/independent/README.md).
 

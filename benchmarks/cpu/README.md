@@ -11,6 +11,12 @@ Trim 0.15 recovered 931/2,094 valid first poses on the original panels and 390/6
 
 The [independent project](https://github.com/slavanaprienko/docking-benchmarks) contains the shared rosters, input generation and comparator records. The CPU engines start from the same query conformer and source pocket for each case. In occupied sites, Trim can use the marker's heavy-atom positions and elements. Box-based programs receive bounds derived from that molecule. See the [pocket definitions](https://github.com/slavanaprienko/docking-benchmarks/blob/main/docs/protocol.md).
 
+## What the comparison measures
+
+A **workflow comparison** starts with the evidence a user has. In an occupied pocket, the deposited molecule defines the same bounds for every CPU search. Trim can also use the arrangement of its atoms. This is a feature of the workflow. A **box-only comparison** instead passes every program just the pocket center and dimensions alongside the prepared receptor and query. Use the latter to isolate performance when no reference molecule is available.
+
+The [model record](../../docs/models.md) lists the training corpora and links to the structure exclusions. The scorer uses the experimental query poses after docking. We used benchmark results to compare designs, so these panels have served as development benchmarks.
+
 For the 0.15 model, timing covers the measured stages on prepared inputs. The 0.14 timing study measured full engine invocations. See the [timing table](../leaderboard/TIMING.md) before comparing speeds.
 
 Run `python3 -m benchmarks.leaderboard --check` to verify the engine results in this checkout. To regenerate comparisons with other programs, follow the [two-repository instructions](../leaderboard/README.md#reproduce-both-views).

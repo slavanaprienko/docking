@@ -1,17 +1,35 @@
 # Installation
 
-The source checkout includes both engines, trained weights, examples and benchmark results. Trim runs on a CPU with a C++ build and five direct Python dependencies. Mooring requires an NVIDIA GPU and CUDA-enabled PyTorch.
+Each CPU download includes the Docking source, fitted weights, examples, benchmark tables and four native binaries. To see the comparison without installing chemistry packages, run `./bin/docking profiles` from a checkout or unpacked download using Python 3.11 or later. Use Python 3.12 for docking.
 
-Clone the repository and work from its root.
+## Use a prebuilt CPU package
+
+Choose one package and download [SHA256SUMS](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/SHA256SUMS).
+
+| Platform | Complete download | Requirements |
+|---|---|---|
+| Linux x86-64 | [docking-0.16.0-Linux-x86_64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-Linux-x86_64.tar.gz) | Tested on Ubuntu 24.04. The binaries reference symbols up to GLIBC_2.35 and GLIBCXX_3.4.32. |
+| macOS on Apple Silicon | [docking-0.16.0-Darwin-arm64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-Darwin-arm64.tar.gz) | macOS 14 or later. Apple has not notarized this build. |
+
+In the download directory, verify the file that matches your machine and unpack it.
 
 ```sh
-git clone https://github.com/slavanaprienko/docking.git
-cd docking
+package="docking-0.16.0-$(uname -s)-$(uname -m)"
+grep -F "  $package.tar.gz" SHA256SUMS | shasum -a 256 -c - &&
+  tar -xzf "$package.tar.gz" &&
+  cd "$package"
 ```
 
-Build the native artifacts from the same version as the Python source. Apple Silicon users can also use the [prebuilt binaries](#use-the-prebuilt-apple-silicon-binaries).
+On Linux, `sha256sum -c -` also works in place of `shasum -a 256 -c -`. Continue with [Python setup](#install-the-python-tools). If your system lacks a required library or blocks a downloaded binary, use the source build.
 
 ## Build the native engine
+
+For a source build, unpack the [0.16.0 source](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-source.tar.gz) or clone the release.
+
+```sh
+git clone --branch v0.16.0 --depth 1 https://github.com/slavanaprienko/docking.git
+cd docking
+```
 
 Install a C++20 compiler, CMake 3.20 or newer, and the Gemmi C++ headers. On macOS with Homebrew, run `brew install cmake gemmi`. If CMake needs help finding the headers, pass `-DGEMMI_INCLUDE_DIR=/path/to/include`, where the directory contains `gemmi/cif.hpp`.
 
@@ -36,6 +54,10 @@ Use Python 3.12 from the source directory. The CPU requirements install Gemmi, N
 python3.12 -m venv build/.venv
 build/.venv/bin/python -m pip install -r benchmarks/requirements-cpu.txt
 . build/.venv/bin/activate
+python -m pip check
+./bin/docking --version
+build/docking --version
+./bin/docking profiles
 ./bin/docking cpu --help
 ```
 
@@ -112,25 +134,16 @@ cmake --build build-distribution --parallel
 cpack --config build-distribution/CPackConfig.cmake -B build-distribution/dist
 ```
 
-The source release is a Git snapshot. Public release assets omit workstation artifacts, local caches, and external dataset downloads. Downloaded archive checksums can be verified with `shasum -a 256 -c SHA256SUMS`.
+## Build a combined CPU archive
 
-## Use the prebuilt Apple Silicon binaries
-
-Use the Docking 0.16.0 source and native archives together.
-
-The [macOS arm64 download](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-native-0.16.0-Darwin-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
-
-For Trim, download both archives and `SHA256SUMS` from the [0.16.0 release](https://github.com/slavanaprienko/docking/releases/tag/v0.16.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
+The [release](https://github.com/slavanaprienko/docking/releases/tag/v0.16.0) also provides small native-only downloads for the [standalone C++ examples](native-package.md). For a full Trim download, the packaging tool combines the corresponding native archive and a Git snapshot. It checks the platform headers and version, compares the three packaged native models and installs only the four required binaries under `build/`. Run these commands at the release tag after building the native archive.
 
 ```sh
-shasum -a 256 -c SHA256SUMS
-tar -xzf docking-0.16.0-source.tar.gz
-tar -xzf docking-native-0.16.0-Darwin-arm64.tar.gz
-cd docking-0.16.0-source
-mkdir -p build
-cp ../docking-native-0.16.0-Darwin-arm64/bin/docking* build/
-cp ../docking-native-0.16.0-Darwin-arm64/lib/libdocking-*.dylib build/
-build/docking --version
+dist=build-distribution/dist
+git archive --format=tar.gz --prefix=docking-0.16.0-source/ \
+  -o "$dist/docking-0.16.0-source.tar.gz" v0.16.0
+python3 cmake/bundle.py "$dist/docking-0.16.0-source.tar.gz" \
+  "$dist/docking-native-0.16.0-$(uname -s)-$(uname -m).tar.gz" "$dist"
 ```
 
-Continue with [Python setup](#install-the-python-tools) and [run Trim](../README.md#install-and-run). The source archive supplies Python commands and trained models. The macOS package is a local build without Apple notarization. If system policy blocks it, [compile from source](#build-the-native-engine).
+Use the native download for the same platform and release version. Rebuilding with host-specific compiler options can change run time and individual predictions.

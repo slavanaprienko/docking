@@ -2,112 +2,63 @@
 
 Docking predicts small-molecule poses in known protein pockets. Use [Trim on a CPU](docking/refine/README.md) or [Mooring on an NVIDIA GPU](docking/gpu/README.md). Both accept protein and ligand files and a positioned molecule that marks the site. Trim also accepts a search box.
 
-On AlignDockBench, Trim recovered **292 of 369 first poses within 2 Å (79.1%)** in 5.38 seconds per ligand on one CPU thread. The published FMA-PO+ result is 287/369 (77.8%) in 27.96 seconds using GPU and CPU. Trim also recovered 273 physically valid poses (74.0%). See the [comparison and protocol](#aligndockbench).
-
-On Astex Non-native, Trim recovered **378 physically valid first poses out of 1,112**, compared with 342 for GNINA default and 164 for AutoDock Vina. Trim averaged **4.94 seconds per ligand** on one CPU thread. The earlier comparison measured 113.65 seconds for GNINA and 88.48 for Vina. On PoseX Independent Pocket, Trim recovered 224/463 valid first poses, compared with 200 for GNINA.
-
-Across the five other CPU benchmarks, Trim recovered 846 valid first poses, up from 772 in Docking 0.13. In a separate 60-case single-core timing study, the mean runtime rose from 2.27 to 3.28 seconds.
+Trim 0.14 recovered **1,185 physically valid first poses across 2,772 CPU benchmark cases**, compared with 1,047 for GNINA default and 638 for AutoDock Vina. The expanded PoseX-CD comparison is especially strong. Trim recovered **487/926 (52.6%)**, versus 383/926 (41.4%) for GNINA default. On the 463 newly added PoseX cases, mean docking time was 3.85 seconds for Trim and 97.55 seconds for GNINA default, with one CPU thread per invocation.
 
 [Installation](docs/installation.md) · [Download Docking 0.14.0](https://github.com/slavanaprienko/docking/releases/tag/v0.14.0) · [Workflows](docs/workflows.md) · [Benchmark leaderboards](benchmarks/leaderboard/README.md) · [Release notes](docs/release-notes.md)
 
 ## CPU benchmarks
 
-The [CPU leaderboard](benchmarks/leaderboard/CPU.md) collects per-cohort and overall scores. The [expanded CPU leaderboard](benchmarks/leaderboard/EXPANDED_CPU.md) covers 2,772 frozen cases, including 678 additional cross-docks. The [benchmark registry](benchmarks/leaderboard/COHORTS.md) lists the rosters, pocket information and per-case records.
+A valid first pose has symmetry-aware heavy-atom RMSD ≤2 Å and passes all 20 PoseBusters physical checks. The tables count all failures and timeouts as misses, and measure predictions before separate relaxation.
 
-These retrospective benchmarks give each engine a known pocket. A valid first pose must have symmetry-aware heavy-atom RMSD ≤2 Å and pass all 20 PoseBusters checks. The scores are from predictions before separate relaxation. Failures and timeouts count as misses.
+| CPU engine | Astex (1,112) | PoseX-CD (926) | PoseBusters (308) | Wierbowski (356) | Tide (70) | Total (2,772) |
+|---|---:|---:|---:|---:|---:|---:|
+| **Trim 0.14** | **378** | **487** | 184 | **105** | **31** | **1,185 (42.7%)** |
+| GNINA default | 342 | 383 | **195** | 96 | **31** | 1,047 (37.8%) |
+| GNINA fast | 296 | 353 | 193 | 89 | 30 | 961 (34.7%) |
+| smina | 184 | 235 | 149 | 57 | 27 | 652 (23.5%) |
+| AutoDock Vina | 164 | 247 | 151 | 52 | 24 | 638 (23.0%) |
+| QuickVina 2 | 176 | 240 | 146 | 52 | 24 | 638 (23.0%) |
 
-For an occupied pocket, every workflow starts from the same receptor, independently prepared query ligand and deposited site molecule belonging to the receptor structure. Trim uses the heavy-atom positions and elements of that site molecule to guide docking. Vina, QuickVina, smina and GNINA use its bounds to define their search box. The query's experimental pose is reserved for scoring. This comparison measures how effectively each docking workflow uses the same available structural information. For the apo and redocking panels, every workflow receives the same defined search box. [Pocket definition and engine inputs](benchmarks/independent/README.md).
+PoseX-CD contains 625 human and 301 nonhuman cross-docks. See the [expanded CPU leaderboard](benchmarks/leaderboard/EXPANDED_CPU.md) for both species cohorts, per-target results, group-weighted accuracy and paired confidence intervals. On the added cases, Trim recovered 263/463 PoseX poses, 57/178 Wierbowski poses and 19/37 Tide poses.
 
-Trim adds a second search using only the site marker’s atom positions and elements as the guide. Quay ranks the combined candidate pool using a model trained on 2,807 external cross-docks. Fender corrects severe contacts and strain within local bounds in both site-guided and box-only runs. On PoseBusters, box-only Trim ranks a wider set of candidates.
+### CPU runtime
 
-The 0.14 results cover 2,094 fresh invocations of the packaged engine on an AMD EPYC 7713 host, one pinned logical CPU per invocation and up to 16 concurrent invocations. The timing study runs both releases on the same core in alternating order. [Methods, paired timings and per-case results](benchmarks/cpu/v014/README.md).
+The 678 added cross-docks were run using the same CPU allocation for every engine in each case. The table reports mean wall seconds per attempted invocation, including startup, internal preparation and output. External format conversion and evaluation are outside the clock. Each engine runs on one pinned logical CPU. The PoseX cases are distributed across AMD EPYC hosts. Wierbowski and Tide use EPYC 9965.
 
-Comparator results come from earlier runs on AMD EPYC hosts. Times include startup, input preparation, search and output. Shared external conversion and evaluation occur outside the timed invocation. Each invocation had a 300-second limit. Hardware and worker counts vary across the two studies. [Comparator methods and original results](benchmarks/cpu/README.md).
-
-### Astex Non-native
-
-Cross-docking into 1,112 alternative receptor structures across 65 targets. Trim uses the deposited site molecule for 877 occupied receptors and a box defined by aligned native pocket residues for 235 apo receptors.
-
-| CPU engine | Occupied (877) | Apo (235) | All 1,112 | Failed runs | s/ligand |
-|---|---:|---:|---:|---:|---:|
-| **Trim 0.14** | **334/877 (38.1%)** | 44/235 (18.7%) | **378/1,112 (34.0%)** | 3 | **4.94** |
-| GNINA default | 294/877 (33.5%) | 48/235 (20.4%) | 342/1,112 (30.8%) | 3 | 113.65 |
-| GNINA fast | 260/877 (29.6%) | 36/235 (15.3%) | 296/1,112 (26.6%) | 3 | 76.16 |
-| smina | 171/877 (19.5%) | 13/235 (5.5%) | 184/1,112 (16.5%) | 49 | 90.21 |
-| QuickVina 2 | 164/877 (18.7%) | 12/235 (5.1%) | 176/1,112 (15.8%) | 10 | 47.78 |
-| AutoDock Vina | 151/877 (17.2%) | 13/235 (5.5%) | 164/1,112 (14.7%) | 91 | 88.48 |
-
-### PoseX-CD Human 463 — Independent Pocket
-
-A different bound molecule defines the site for each query. Trim completed all 463 runs.
-
-| CPU engine | Valid top-1 | Within 2 Å | Failed runs |
+| CPU engine | PoseX added (463) | Wierbowski added (178) | Tide added (37) |
 |---|---:|---:|---:|
-| **Trim 0.14** | **224/463 (48.4%)** | 226 | 0 |
-| GNINA default | 200/463 (43.2%) | 212 | 7 |
-| GNINA fast | 192/463 (41.5%) | 201 | 0 |
-| AutoDock Vina | 128/463 (27.6%) | 133 | 0 |
-| smina | 125/463 (27.0%) | 130 | 2 |
-| QuickVina 2 | 120/463 (25.9%) | 125 | 26 |
+| **Trim 0.14** | **3.85** | **3.68** | **2.94** |
+| GNINA default | 97.55 | 81.05 | 67.45 |
+| GNINA fast | 67.97 | 60.01 | 48.48 |
+| smina | 77.85 | 73.00 | 57.47 |
+| AutoDock Vina | 82.74 | 90.33 | 76.18 |
+| QuickVina 2 | 38.99 | 34.12 | 29.24 |
 
-Mean wall time per ligand on one CPU thread was **4.97 s for Trim**, 67.18 s for GNINA fast and 105.43 s for GNINA default, measured across all 463 attempts. [Independent Pocket protocol](benchmarks/independent/README.md).
+[Hardware-specific and common-success timings](benchmarks/leaderboard/TIMING.md) · [Frozen cohorts and input preparation](benchmarks/cpu/extension/README.md) · [Per-case accuracy and failure records](benchmarks/leaderboard/COHORTS.md).
 
-### PoseBusters v2
+### Independent-pocket protocol
 
-Redocking 308 crystal complexes using supplied query starting conformers and a crystal-centered search box. Trim uses the box-only workflow with wider candidate ranking and Fender.
+For occupied pockets, the workflows share the same receptor, independently prepared query ligand and source site molecule deposited with the receptor structure. Trim uses the heavy-atom positions and elements of that site molecule to guide search and ranking. Vina, QuickVina, smina and GNINA use its bounds to define their search box. The query's experimental pose is reserved for scoring. The apo and redocking panels specify a shared numerical box. Each workflow uses the information through its supported interfaces.
 
-| CPU engine | Valid top-1 | Within 2 Å | Failed runs | s/ligand |
-|---|---:|---:|---:|---:|
-| GNINA default | 195/308 (63.3%) | 201 | 14 | 113.83 |
-| GNINA fast | 193/308 (62.7%) | 198 | 14 | 80.13 |
-| **Trim 0.14** | **184/308 (59.7%)** | 198 | 0 | **5.38** |
-| AutoDock Vina | 151/308 (49.0%) | 153 | 33 | 94.18 |
-| smina | 149/308 (48.4%) | 150 | 24 | 86.28 |
-| QuickVina 2 | 146/308 (47.4%) | 148 | 15 | 49.06 |
-
-### Wierbowski cross-docking
-
-The 178-case generalization subset published by GNINA 1.0. The separately bound site ligand defines the pocket.
-
-| CPU engine | Valid top-1 | Within 2 Å | Failed runs | s/ligand |
-|---|---:|---:|---:|---:|
-| **Trim 0.14** | **48/178 (27.0%)** | 48 | 0 | **5.25** |
-| GNINA default | 44/178 (24.7%) | 45 | 7 | 77.15 |
-| GNINA fast | 42/178 (23.6%) | 43 | 7 | 58.75 |
-| smina | 31/178 (17.4%) | 31 | 14 | 67.29 |
-| QuickVina 2 | 24/178 (13.5%) | 30 | 7 | 25.88 |
-| AutoDock Vina | 24/178 (13.5%) | 29 | 17 | 74.99 |
-
-### Tide 2026
-
-A temporal panel of 33 human protein targets. The receptor and site ligand come from a structure released in 2025, and the query reference comes from a different structure released in 2026. [Selection and alignment protocol](benchmarks/tide/PROTOCOL.md).
-
-| CPU engine | Valid top-1 | Within 2 Å | Failed runs | s/ligand |
-|---|---:|---:|---:|---:|
-| **Trim 0.14** | **12/33 (36.4%)** | 13 | 0 | **5.02** |
-| GNINA fast | 12/33 (36.4%) | 12 | 0 | 27.55 |
-| AutoDock Vina | 12/33 (36.4%) | 12 | 0 | 39.56 |
-| GNINA default | 12/33 (36.4%) | 12 | 0 | 40.99 |
-| smina | 11/33 (33.3%) | 11 | 0 | 33.42 |
-| QuickVina 2 | 10/33 (30.3%) | 10 | 1 | 16.91 |
+Trim's native search combines a physics-inspired score with learned chemical and geometric ranking. Quay learns from external cross-docking poses, and Fender performs bounded local correction of severe contacts and strain. [Trim implementation](docking/refine/README.md) · [CPU benchmarking methods](benchmarks/cpu/README.md) · [PoseX alignment and information protocol](benchmarks/independent/README.md).
 
 ### AlignDockBench
 
-Template-guided cross-docking of 369 ligands from 61 template groups. Trim uses the template receptor, its bound ligand and an independently generated query conformer. The benchmark's geometric endpoint is RMSD <2 Å. Trim also recovers 273/369 physically valid first poses (74.0%), passing all 20 checks in PoseBusters.
+In the 369-case template-guided cross-docking benchmark, Trim 0.14 recovered 292 first poses within 2 Å and 273 physically valid first poses. The published FMA-PO+ result is 287 geometric recoveries with GPU and CPU acceleration.
 
-| Method | Compute | Within 2 Å | Mean s/ligand |
-|---|---|---:|---:|
-| **Trim 0.14** | **1 CPU thread** | **292/369 (79.1%)** | **5.38** |
-| FMA-PO+ | GPU + CPU | 287/369 (77.8%) | 27.96 |
-| FMA-PO | GPU + CPU | 256/369 (69.4%) | 3.66 |
-| FMA | GPU | 239/369 (64.8%) | 0.83 |
-| LSalign | CPU | 200/369 (54.2%) | 5.67 |
-| AutoDock Vina | 4 CPU cores | 174/369 (47.2%) | 72.98 |
-| FitDock | 1 CPU core | 168/369 (45.5%) | 19.71 |
-| rDock | 1 CPU core | 127/369 (34.4%) | 20.68 |
-| ROSHAMBO | GPU | 112/369 (30.4%) | 4.90 |
+| Method | Within 2 Å | Valid top-1 | Mean s/ligand | Compute |
+|---|---:|---:|---:|---|
+| **Trim 0.14** | **292/369 (79.1%)** | **273/369 (74.0%)** | **5.38** | 1 CPU thread |
+| FMA-PO+ | 287/369 (77.8%) | — | 27.96 | GPU + CPU |
+| FMA-PO | 256/369 (69.4%) | — | 3.66 | GPU + CPU |
+| AutoDock Vina | 174/369 (47.2%) | — | 72.98 | 4 CPU cores |
+| FitDock | 168/369 (45.5%) | — | 19.71 | 1 CPU core |
 
-Trim ran on an AMD EPYC 7713. The other results are from [Bergues et al., Table 1](https://arxiv.org/html/2506.06305v2#S4), with the authors' preparation and hardware. All geometric percentages use the full 369-case panel. [Protocol, timing and per-case outcomes](benchmarks/aligndock/README.md).
+Other methods' numbers are from [Bergues et al., Table 1](https://arxiv.org/html/2506.06305v2#S4), with their own preparation and compute. [Full comparison and per-case evidence](benchmarks/leaderboard/CPU.md#aligndockbench).
+
+### Research results
+
+The current Weft–Rigging research configuration has recovered **1,321/2,772 valid first poses (47.7%)** across the same expanded benchmarks. On the 926 PoseX cross-docks, it reaches 546/926 (59.0%). These fresh research measurements use the fixed endpoint and are tracked separately from the packaged 0.14 release. [Research comparison and paired results](benchmarks/leaderboard/RESEARCH.md).
 
 ## GPU benchmarks
 

@@ -17,6 +17,7 @@ from .study import (Case, COLD_COMMIT, COLUMNS, LEGACY_COMMIT, RESULTS, digest, 
                     outcome, read, require, verify_inputs)
 
 VERSIONS = dict(inference=COLD_COMMIT, previous=LEGACY_COMMIT,
+                cli="d2f06e9ab12ec507532a206479ab487d3b372898",
                 runner="a5fb20e72230f464d471989f53424a4131e10120")
 LOCATION = RESULTS.parent / "nine"
 FIELDS = (*COLUMNS, "cpu", "order", "count")

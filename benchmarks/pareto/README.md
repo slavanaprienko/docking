@@ -69,7 +69,7 @@ The first three clocks include startup, preparation inside the command and outpu
 
 ### Linux binaries
 
-The main table and profile selector use source builds compiled for the host processor with CMake `Release` and `DOCKING_NATIVE=ON`. The [Linux check](LINUX.md) repeats all four presets with the x86-64 binaries from the release, built with `DOCKING_NATIVE=OFF`. The binary hashes in the [Linux manifest](linux/manifest.json) identify the archive exporter and refinement library. We keep these runs separate from the 35 configurations used for the main comparison. To measure how much the predictions moved, the exporter compares the two first poses with PoseBusters 0.4.4 `robust_rmsd` and RDKit 2024.09.1 in the same receptor frame. It uses heavy atoms, accounts for symmetry and leaves alignment off. The experimental ligand plays no part in this comparison.
+The main table and profile selector use source builds compiled for the host processor with CMake `Release` and `DOCKING_NATIVE=ON`. The [Linux check](LINUX.md) repeats four settings with the x86-64 binaries from the release, built with `DOCKING_NATIVE=OFF`. The comparison uses `--profile scout --search-budget sixteenth` for Scout and the shipping defaults for Sprint, Cruise and Deep. The binary hashes in the [Linux manifest](linux/manifest.json) identify the archive exporter and refinement library. We keep these runs separate from the 35 configurations used for the main comparison. To measure how much the predictions moved, the exporter compares the two first poses with PoseBusters 0.4.4 `robust_rmsd` and RDKit 2024.09.1 in the same receptor frame. It uses heavy atoms, accounts for symmetry and leaves alignment off. The experimental ligand plays no part in this comparison.
 
 ### What the verifier checks
 
@@ -77,7 +77,9 @@ The [numerical records for the 7713](results/) and [records for the 9575F](nine/
 
 Each `pose` field is a SHA-256 digest of the first molecular block with the title normalized and the score fields excluded. One identical block within one case needs one evaluation. The exporter verifies all files against the command receipts before creating the public records. It checks the first record against the complete list in the nine-output study. Scores of alternative rankers are computed after the timing interval.
 
-One PoseX-SD query, `7QD0_ECH`, produced an empty candidate set in six configurations using the 1/16 budget. All six attempts count as failures. The Linux package reproduced this failure with Scout, the only preset at that budget. The release adds a specific diagnostic, more detailed profile help and additional software and preparation metadata in `run.json`. The search, ranking and exit status are unchanged.
+One PoseX-SD query, `7QD0_ECH`, produced an empty candidate set in six configurations using the 1/16 budget. All six attempts count as failures. The Linux package reproduced this failure with Scout at the same 1/16 budget. All four shipping defaults returned a pose for that query in the main run. The release adds a specific diagnostic, more detailed profile help and additional software and preparation metadata in `run.json`. The search, ranking and exit status are unchanged.
+
+The four defaults come from the 24 settings measured on the primary panel. They lie on its observed time–accuracy frontier. The 1/8 Scout budget recovered 117 more valid first poses than 1/16 for 0.11 extra seconds per command. The earlier library, Linux build and single-pose checks keep their original budgets. Every measurement used an explicit budget.
 
 The codes `s`, `q`, `n` and `w` identify Sprint, Scout, Cruise and Deep. The number is a divisor of the full native search budget. For example, `n16` runs Cruise with `--search-budget sixteenth`. The `-box` suffix disables further use of the marker. `v015` invokes the separate 0.15.0 checkout. The warm tables also replay alternative choices on the same archive or shortlist. These choices have no standalone runtime.
 
@@ -144,7 +146,7 @@ python -m benchmarks.pareto.consensus "$R/cold" "$R/consensus.csv"
 
 After prediction, transfer the finished results to the scoring environment. Use the independent project’s pinned evaluator for `SCORE`. The same alignment, corrected SDF reader, cutoff and physical checks apply across engines.
 
-We also ran the [aromatic bond check](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/results/GEOMETRY.md) on the four Trim presets. The [script](symmetry.py) checks that recalculating the original RMSD on each saved first pose agrees with the recorded value within 10⁻⁸ Å. It then changes aromatic bond perception for the RMSD calculation. Both recovery counts use the original physical checks. This analysis has no effect on pose selection or the primary score.
+We also ran the [aromatic bond check](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/results/GEOMETRY.md) on the same four settings as the Linux check. The [script](symmetry.py) checks that recalculating the original RMSD on each saved first pose agrees with the recorded value within 10⁻⁸ Å. It then changes aromatic bond perception for the RMSD calculation. Both recovery counts use the original physical checks. This analysis has no effect on pose selection or the primary score.
 
 ```bash
 SCORE="$B/build/tools/evaluator/bin/python"

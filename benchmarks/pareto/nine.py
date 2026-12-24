@@ -24,6 +24,9 @@ from .study import COLD, read, require
 # Complete the public profile × budget grid and retain the registered controls.
 GRID = tuple(f"{kind}{divisor}" for kind in run.PATHS for divisor in run.BUDGET)
 METHODS = (*GRID, *(code for code in COLD if code.endswith("-box")), "v015")
+# Four settings selected for the Linux binary and aromatic checks before the
+# measurement campaign. Keep this immutable when changing the shipping presets.
+CHECK_SETTINGS = ("s32", "q16", "n4", "w1")
 ALL = (*PANELS, *EXTRA)
 FIELDS = ["panel", "case", "logical_cpu"]
 

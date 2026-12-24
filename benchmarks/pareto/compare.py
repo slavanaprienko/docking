@@ -1,6 +1,6 @@
 """Read the separate independent comparison by case and CPU assignment."""
 from .analysis import describe, difference, flexibility, frontier, frontier_frequency, macro, partitions, ready
-from .nine import ALL, METHODS
+from .nine import ALL, CHECK_SETTINGS, METHODS
 from .report import effect_table, family_table, fmt, joint, page, route_table, table
 from .study import FAMILIES, title
 
@@ -51,7 +51,8 @@ def completed_calls(values, common):
     shared = [k for k in common if all(rows[k].pose and not rows[k].error for rows in values.values())]
     if not shared:
         return "No case had a recorded prediction without errors for every configuration."
-    presets = {NAMES[c] for c in ("s32", "q16", "n4", "w1", "v015")}
+    from .presets import PRESETS
+    presets = {NAMES[c] for c in (*PRESETS, "v015")}
     cells = []
     for name, rows in values.items():
         if name in NAMES.values() and name not in presets:
@@ -153,13 +154,12 @@ def linux_results(study, tuned, linux, repeats=10000):
     """Treat the second build as a portability check, outside profile selection."""
     from statistics import median
 
-    from .presets import PRESETS
     from .report import percent
     main = list(study.cases)
     rows = []
     shifts = []
     changes = []
-    for code in PRESETS:
+    for code in CHECK_SETTINGS:
         a, b = tuned.trim[code], linux.trim[code]
         base, packaged = (describe(s[k] for k in main) for s in (a, b))
         identical = sum(bool(a[k].pose) and a[k].pose == b[k].pose for k in main)
@@ -171,14 +171,16 @@ def linux_results(study, tuned, linux, repeats=10000):
         shifts.append([title(code), len(distances), f"{median(distances):.3f}",
                        *(f"{n:,} ({percent(n, len(distances))})" for n in counts)])
     extras = []
-    for k in PRESETS:
+    for k in CHECK_SETTINGS:
         rows_for_code = []
         for panel in ("astex-reverse", "redocking", "astex-sites"):
             cases = [key for key in tuned.cases if key[0] == panel]
             rows_for_code.extend(joint(s.trim[k], cases) for s in (tuned, linux))
         extras.append([title(k), *rows_for_code])
     return page("Linux download and source builds", [
-        "We tested the four preset budgets twice on the same EPYC 9575F host. The main run used a "
+        "We tested four settings twice on the same EPYC 9575F host. The Scout test used an explicit "
+        "1/16 budget. The release defaults to 1/8 for Scout. Sprint, Cruise and Deep used their "
+        "release defaults. The main run used a "
         "Release build tuned for the host CPU. The second used the exact x86-64 executables and library "
         "from the [Linux release](https://github.com/slavanaprienko/docking/releases/tag/v0.16.0). "
         "The two runs used the same Python environment, model files, input structures, search settings, "
@@ -207,8 +209,8 @@ def linux_results(study, tuned, linux, repeats=10000):
         "The intervals resample receptor groups as in [the component study](COMPONENTS.md#uncertainty). "
         "The profile selector uses the main run only.",
         "## Linux download by benchmark",
-        family_table(study.cases, {k: measures(linux.trim[k], main) for k in PRESETS},
-                     {k: title(k) for k in PRESETS}),
+        family_table(study.cases, {k: measures(linux.trim[k], main) for k in CHECK_SETTINGS},
+                     {k: title(k) for k in CHECK_SETTINGS}),
         "## Companion studies and alternate sites",
         table(["Profile", "Reverse Astex tuned", "Download (488)", "PoseX-SD tuned", "Download (352)",
                "Alternate sites tuned", "Download (16)"], extras),
@@ -263,13 +265,22 @@ def comparisons(study, nine, externals, alternate, repeats=10000):
         same = sum(bool(single[k].pose) and single[k].pose == many[k].pose for k in cases)
         a, b, g, lost = difference(single, many, cases)
         pairing.append([title(code), same, a, b, g, lost])
-    x = {code: main[NAMES[code]] for code in ("s32", "q16", "q4", "n16", "n4", "n1", "w1", "v015")}
+    x = {code: main[NAMES[code]] for code in ("s32", "q16", "q8", "q4", "n16", "n4", "n1", "w1", "v015")}
+    same = sum(bool(x["v015"][k].pose) and x["v015"][k].pose == x["w1"][k].pose for k in cases)
+    speedup = 1 - stats[NAMES["w1"]]["mean"] / stats[NAMES["v015"]]["mean"]
+    marked = {k: v for k, v in cases.items() if v.occupied}
+    guidance = [(title(c[:-4]), main[NAMES[c]], main[NAMES[c[:-4]]]) for c in METHODS if c.endswith("-box")]
     comparisons = [
         ("Vina → Sprint 1/32", main["AutoDock Vina"], x["s32"]),
         ("GNINA fast → Scout 1/16", main["GNINA fast"], x["q16"]),
+        ("Scout 1/16 → Scout 1/8", x["q16"], x["q8"]),
+        ("GNINA default → Scout 1/8", main["GNINA default"], x["q8"]),
+        ("Sprint 1/32 → Sprint 1/4", x["s32"], main[NAMES["s4"]]),
         ("GNINA default → Cruise 1/16", main["GNINA default"], x["n16"]),
         ("GNINA default → Cruise 1/4", main["GNINA default"], x["n4"]),
         ("GNINA default → Deep full", main["GNINA default"], x["w1"]),
+        ("GNINA default → Deep full box only", main["GNINA default"], main[NAMES["w1-box"]]),
+        ("Deep 1/2 → Deep full", main[NAMES["w2"]], x["w1"]),
         ("Trim 0.15 → Deep full", x["v015"], x["w1"]),
         ("Scout 1/4 → Cruise 1/4", x["q4"], x["n4"]),
         ("Cruise 1/16 → Cruise 1/4", x["n16"], x["n4"]),
@@ -299,6 +310,9 @@ def comparisons(study, nine, externals, alternate, repeats=10000):
         "the results. Input conversion outside the command and verification are separate. Bold names are on "
         "the observed frontier for mean time and valid hits across this entire table.",
         ranking(main, stats, leading),
+        f"Deep and Trim 0.15 produced the same first pose in {same:,} of {len(cases):,} cases. "
+        "We compared the full first molecular block, excluding the title and score fields. "
+        f"Deep used {speedup:.1%} less time on average across the {len(common):,} common timed calls.",
         "## Valid first poses by benchmark",
         family_table(cases, main, methods),
         "## Original and added cases",
@@ -307,10 +321,17 @@ def comparisons(study, nine, externals, alternate, repeats=10000):
         "Each direction runs from the first named configuration to the second. The intervals resample "
         "registered groups within each family. See [uncertainty](COMPONENTS.md#uncertainty) for details.",
         effect_table(cases, comparisons, repeats),
+        "## Pocket marker",
+        f"The {len(marked):,} occupied cross-docks have a molecule that marks the pocket. In the "
+        "first run its coordinates set the box. In the second the same coordinates and element "
+        "types can also guide search and ranking. Each pair uses the same box, profile, budget and "
+        "starting query. The Scout control used the explicit 1/16 budget.",
+        effect_table(marked, guidance, repeats),
         "## Does aromatic bond assignment change the comparison?",
         "Equivalent atoms in aromatic rings can receive different single and double bond assignments "
         "in a structure file. We rescored the same first poses after recognizing aromatic rings. "
         "Coordinates, protein alignment, reference selection and all 20 physical checks stay fixed. "
+        "We used the four settings from the Linux build check and all five external runs. "
         "Paired counts poses with two RMSD measurements. A flip crosses the 2 Å cutoff, even if a "
         "physical check still fails. Both recovery columns use all 2,772 cases.",
         symmetry_table(main, {**nine.alternatives, **{NAMES[k]: v for k, v in alternate.items()}}),

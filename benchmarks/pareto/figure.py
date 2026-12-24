@@ -24,7 +24,7 @@ def place(name, x, y, occupied):
                        (gap, gap/2), (-gap-width, gap/2)]:
             a, b = x+dx, y+dy
             c, d = a+width, b+height
-            if a < 64 or b < 56 or c > 838 or d > 384:
+            if a < 64 or b < 56 or c > 850 or d > 384:
                 continue
             if any(a < r and c > l and b < bottom and d > top for l, top, r, bottom in occupied):
                 continue
@@ -104,7 +104,7 @@ def render(text):
         slot = place(names[key], a, b, avoid)
         if slot:
             tx, ty, ex, ey = slot
-            if abs(ex-a)+abs(ey-b) > 22:
+            if abs(ey-b) > 1 or abs(ex-a) > 22:
                 line(a, b, ex, ey, "#8b99a1")
             word(tx, ty+5, names[key], TEAL if key in presets else BLUE, weight=700)
     for key in sorted(points, key=lambda k: (k in names, k)):

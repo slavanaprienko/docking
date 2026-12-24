@@ -13,7 +13,7 @@ class Profile:
 
 PROFILES = {
     "sprint": Profile("thirtysecond", False, None, archive_only=True),
-    "scout": Profile("sixteenth", False, None),
+    "scout": Profile("eighth", False, None),
     "cruise": Profile("quarter", True, None),
     "deep": Profile("full", True, 4),
 }

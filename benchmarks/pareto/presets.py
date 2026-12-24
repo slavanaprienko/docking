@@ -10,7 +10,7 @@ from .run import recipe
 from .study import ROOT
 from .view import snapshot, tables
 
-PRESETS = ("s32", "q16", "n4", "w1")
+PRESETS = ("s32", "q8", "n4", "w1")
 
 
 def rows_for(grid, *, presets=False, best=False, limit=None):

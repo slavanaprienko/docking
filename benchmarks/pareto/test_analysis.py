@@ -101,6 +101,8 @@ class StatisticsTests(unittest.TestCase):
         main, families = readme_tables(rows)
         for block in (main, families):
             self.assertEqual(len(block.splitlines()), 12)
+            self.assertIn("Trim Scout 1/8", block)
+            self.assertNotIn("Trim Scout 1/16", block)
             self.assertIn("Trim Cruise 1/4", block)
             self.assertNotIn("Trim Cruise 1/16", block)
             self.assertIn("GNINA fast", block)
@@ -208,11 +210,12 @@ class StatisticsTests(unittest.TestCase):
 
     def test_package_score_split_requires_whole_rosters(self):
         from .nine import METHODS
-        from .nine_audit import PRESETS, panel_scores
+        from .nine import CHECK_SETTINGS
+        from .nine_audit import panel_scores
 
         with TemporaryDirectory() as d:
             path = Path(d) / "scores.csv"
-            labels = (*METHODS, *("reference-" + key for key in PRESETS))
+            labels = (*METHODS, *("reference-" + key for key in CHECK_SETTINGS))
             data = ["case,engine", *(case + "," + k for case in ("a", "b") for k in labels)]
             path.write_text("\n".join(data) + "\n")
             a, b = (panel_scores(path, paired=True, packaged=flag) for flag in (False, True))
@@ -228,20 +231,21 @@ class StatisticsTests(unittest.TestCase):
     def test_validate_linux_build_and_clock(self):
         from copy import deepcopy
         from types import SimpleNamespace
-        from .nine_audit import LINUX_BINARIES, PRESETS, verify_linux
+        from .nine import CHECK_SETTINGS
+        from .nine_audit import LINUX_BINARIES, verify_linux
 
         result = Outcome(True, True, 1., "pose", "", 1.2, "1" * 20)
         metadata = dict(versions={}, inputs={}, flags=[], measurements=dict(
             started="2026-01-01T01:00:00+00:00", finished="2026-01-01T01:10:00+00:00",
             cpu="machine", treatments=["example"]))
         metadata["models"] = {k+s: dict(models={"version": 1}, versions={}, **LINUX_BINARIES)
-                              for k in PRESETS for s in ("-bounds", "-site")}
+                              for k in CHECK_SETTINGS for s in ("-bounds", "-site")}
         a = SimpleNamespace(cases=["q"], retained={"q"}, lanes={"q": 7}, meta=metadata,
-                            trim={k: {"q": result} for k in PRESETS})
+                            trim={k: {"q": result} for k in CHECK_SETTINGS})
         b = deepcopy(a)
-        b.agreement = {k: {"q": (result.pose, 0.)} for k in PRESETS}
+        b.agreement = {k: {"q": (result.pose, 0.)} for k in CHECK_SETTINGS}
         b.meta["measurements"].update(started="2026-01-01T01:10:01+00:00",
-                                     finished="2026-01-01T01:17:00+00:00", treatments=list(PRESETS))
+                                     finished="2026-01-01T01:17:00+00:00", treatments=list(CHECK_SETTINGS))
         verify_linux(a, b)
         for change in ("time", "model", "binary", "assignment", "evaluation", "displacement", "missing", "identity"):
             c = deepcopy(b)

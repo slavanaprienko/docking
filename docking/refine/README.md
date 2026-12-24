@@ -5,11 +5,11 @@ Trim predicts poses for one ligand or a library in a known pocket. It runs on a 
 | Profile | Native budget | How it chooses a pose |
 |---|---:|---|
 | `sprint` | 1/32 | Use the native ranking and adjust for the shape and elements of a positioned site molecule when available |
-| `scout` | 1/16 | Rescore with protein–ligand interaction features, tree models and a learned coordinate shift |
+| `scout` | 1/8 | Rescore with protein–ligand interaction features, tree models and a learned coordinate shift |
 | `cruise` | 1/4 | Add a neural shortlist and a three-model vote |
 | `deep` (default) | Full | Add conformers guided by the site molecule for flexible queries |
 
-The fraction controls the initial search effort. It does not scale the time spent preparing inputs or ranking poses. [Compare all measured budgets](../../benchmarks/pareto/PROFILES.md) · [See the contribution of each ranking step](../../benchmarks/pareto/COMPONENTS.md).
+The fraction controls the initial search effort. It does not scale the time spent preparing inputs or ranking poses. [Compare all measured budgets](../../benchmarks/pareto/COMPARISON.md) · [See the contribution of each ranking step](../../benchmarks/pareto/COMPONENTS.md).
 
 Run `./bin/docking profiles` to see measured accuracy and time for the presets. Use `./bin/docking profiles --frontier` to compare the best tradeoffs across all 24 search and ranking combinations. The [command reference](../../docs/command-reference.md#compare-cpu-profiles) explains how to filter by mean time.
 

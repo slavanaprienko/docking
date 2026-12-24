@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="456" viewBox="0 0 864 456" role="img" aria-labelledby="title desc">
+<title id="title">CPU time and valid first-pose recovery</title>
+<desc id="desc">Accuracy on 2,772 cases. Mean time on 2,766 shared calls. Left is faster and higher is more accurate. The line connects the frontier of the 24 Trim settings. The adjacent tables give numerical results.</desc>
+<rect width="864" height="456" rx="12" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="15">
+<text x="21.00" y="30.00" text-anchor="start" font-weight="700" fill="#172e3c">Valid first poses</text>
+<line x1="297.00" y1="25.00" x2="333.00" y2="25.00" stroke="#00776c"/>
+<circle cx="315" cy="25" r="5" fill="#00776c"/>
+<text x="341.00" y="30.00" text-anchor="start" font-weight="700" fill="#00776c">Trim 0.16</text>
+<circle cx="467" cy="25" r="5" fill="white" stroke="#616b7b" stroke-width="2"/>
+<text x="481.00" y="30.00" text-anchor="start" font-weight="400" fill="#616b7b">Box controls</text>
+<rect x="625" y="20" width="10" height="10" rx="1" fill="#3858ab"/>
+<text x="644.00" y="30.00" text-anchor="start" font-weight="400" fill="#3858ab">Comparison runs</text>
+<line x1="62.00" y1="386.00" x2="840.00" y2="386.00" stroke="#e2e7ea"/>
+<text x="51.00" y="391.00" text-anchor="end" font-weight="400" fill="#616b7b">10%</text>
+<line x1="62.00" y1="345.38" x2="840.00" y2="345.38" stroke="#e2e7ea"/>
+<text x="51.00" y="350.38" text-anchor="end" font-weight="400" fill="#616b7b">15%</text>
+<line x1="62.00" y1="304.75" x2="840.00" y2="304.75" stroke="#e2e7ea"/>
+<text x="51.00" y="309.75" text-anchor="end" font-weight="400" fill="#616b7b">20%</text>
+<line x1="62.00" y1="264.12" x2="840.00" y2="264.12" stroke="#e2e7ea"/>
+<text x="51.00" y="269.12" text-anchor="end" font-weight="400" fill="#616b7b">25%</text>
+<line x1="62.00" y1="223.50" x2="840.00" y2="223.50" stroke="#e2e7ea"/>
+<text x="51.00" y="228.50" text-anchor="end" font-weight="400" fill="#616b7b">30%</text>
+<line x1="62.00" y1="182.88" x2="840.00" y2="182.88" stroke="#e2e7ea"/>
+<text x="51.00" y="187.88" text-anchor="end" font-weight="400" fill="#616b7b">35%</text>
+<line x1="62.00" y1="142.25" x2="840.00" y2="142.25" stroke="#e2e7ea"/>
+<text x="51.00" y="147.25" text-anchor="end" font-weight="400" fill="#616b7b">40%</text>
+<line x1="62.00" y1="101.62" x2="840.00" y2="101.62" stroke="#e2e7ea"/>
+<text x="51.00" y="106.62" text-anchor="end" font-weight="400" fill="#616b7b">45%</text>
+<line x1="62.00" y1="61.00" x2="840.00" y2="61.00" stroke="#e2e7ea"/>
+<text x="51.00" y="66.00" text-anchor="end" font-weight="400" fill="#616b7b">50%</text>
+<line x1="154.36" y1="386.00" x2="154.36" y2="392.00" stroke="#616b7b"/>
+<text x="154.36" y="411.00" text-anchor="middle" font-weight="400" fill="#616b7b">1</text>
+<line x1="263.81" y1="386.00" x2="263.81" y2="392.00" stroke="#616b7b"/>
+<text x="263.81" y="411.00" text-anchor="middle" font-weight="400" fill="#616b7b">2</text>
+<line x1="327.84" y1="386.00" x2="327.84" y2="392.00" stroke="#616b7b"/>
+<text x="327.84" y="411.00" text-anchor="middle" font-weight="400" fill="#616b7b">3</text>
+<line x1="408.50" y1="386.00" x2="408.50" y2="392.00" stroke="#616b7b"/>
+<text x="408.50" y="411.00" text-anchor="middle" font-weight="400" fill="#616b7b">5</text>
+<line x1="517.95" y1="386.00" x2="517.95" y2="392.00" stroke="#616b7b"/>
+<text x="517.95" y="411.00" text-anchor="middle" font-weight="400" fill="#616b7b">10</text>
+<line x1="627.41" y1="386.00" x2="627.41" y2="392.00" stroke="#616b7b"/>
+<text x="627.41" y="411.00" text-anchor="middle" font-weight="400" fill="#616b7b">20</text>
+<line x1="691.43" y1="386.00" x2="691.43" y2="392.00" stroke="#616b7b"/>
+<text x="691.43" y="411.00" text-anchor="middle" font-weight="400" fill="#616b7b">30</text>
+<line x1="772.09" y1="386.00" x2="772.09" y2="392.00" stroke="#616b7b"/>
+<text x="772.09" y="411.00" text-anchor="middle" font-weight="400" fill="#616b7b">50</text>
+<line x1="62.00" y1="386.00" x2="840.00" y2="386.00" stroke="#616b7b"/>
+<text x="451.00" y="441.00" text-anchor="middle" font-weight="700" fill="#172e3c">Mean seconds per command (log scale)</text>
+<polyline points="123.62,243.61 126.68,208.14 135.27,175.02 151.76,163.88 180.39,159.78 182.84,152.16 189.12,124.31 205.07,112.29 230.16,105.26 283.79,93.83 299.28,84.16 327.82,81.22" stroke="#00776c" stroke-width="2" fill="none"/>
+<line x1="205.07" y1="112.29" x2="193.07" y2="106.29" stroke="#8b99a1"/>
+<text x="164.67" y="101.29" text-anchor="middle" font-weight="700" fill="#00776c">Cruise</text>
+<line x1="123.62" y1="243.61" x2="123.62" y2="288.61" stroke="#8b99a1"/>
+<text x="123.62" y="303.61" text-anchor="middle" font-weight="700" fill="#00776c">Sprint</text>
+<line x1="182.84" y1="152.16" x2="170.84" y2="146.16" stroke="#8b99a1"/>
+<text x="146.84" y="141.16" text-anchor="middle" font-weight="700" fill="#00776c">Scout</text>
+<text x="359.42" y="86.22" text-anchor="middle" font-weight="700" fill="#00776c">Deep</text>
+<line x1="781.83" y1="272.33" x2="781.83" y2="260.33" stroke="#8b99a1"/>
+<text x="781.83" y="255.33" text-anchor="middle" font-weight="700" fill="#3858ab">AutoDock Vina</text>
+<text x="709.45" y="160.67" text-anchor="middle" font-weight="700" fill="#3858ab">GNINA default</text>
+<text x="580.97" y="283.49" text-anchor="middle" font-weight="700" fill="#3858ab">QuickVina 2</text>
+<text x="780.94" y="186.17" text-anchor="middle" font-weight="700" fill="#3858ab">GNINA fast</text>
+<text x="469.70" y="86.22" text-anchor="middle" font-weight="700" fill="#3858ab">Trim 0.15</text>
+<line x1="749.22" y1="269.40" x2="749.22" y2="281.40" stroke="#8b99a1"/>
+<text x="749.22" y="296.40" text-anchor="middle" font-weight="700" fill="#3858ab">smina</text>
+<g class="measurement"><title>Trim Cruise 1/16 · 1,029/2,772 · 1.138 s</title>
+<circle cx="174.76" cy="165.64" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Cruise 1/16 · box · 805/2,772 · 1.065 s</title>
+<circle cx="164.25" cy="231.30" r="5" fill="white" stroke="#616b7b" stroke-width="2"/>
+</g>
+<g class="measurement"><title>Trim Cruise 1/2 · 1,235/2,772 · 1.616 s</title>
+<circle cx="230.16" cy="105.26" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Cruise 1/32 · 904/2,772 · 1.078 s</title>
+<circle cx="166.21" cy="202.28" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Cruise 1/4 · box · 917/2,772 · 1.277 s</title>
+<circle cx="192.99" cy="198.47" r="5" fill="white" stroke="#616b7b" stroke-width="2"/>
+</g>
+<g class="measurement"><title>Trim Cruise 1/8 · 1,170/2,772 · 1.246 s</title>
+<circle cx="189.12" cy="124.31" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Cruise full · 1,234/2,772 · 2.113 s</title>
+<circle cx="272.49" cy="105.55" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Deep 1/16 · 1,112/2,772 · 2.028 s</title>
+<circle cx="266.04" cy="141.31" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Deep 1/2 · 1,307/2,772 · 2.504 s</title>
+<circle cx="299.28" cy="84.16" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Deep 1/32 · 952/2,772 · 1.969 s</title>
+<circle cx="261.32" cy="188.21" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Deep 1/4 · 1,274/2,772 · 2.270 s</title>
+<circle cx="283.79" cy="93.83" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Deep 1/8 · 1,226/2,772 · 2.137 s</title>
+<circle cx="274.26" cy="107.90" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Deep full · box · 998/2,772 · 2.142 s</title>
+<circle cx="274.63" cy="174.73" r="5" fill="white" stroke="#616b7b" stroke-width="2"/>
+</g>
+<g class="measurement"><title>Trim Scout 1/16 · 958/2,772 · 1.089 s</title>
+<circle cx="167.87" cy="186.45" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Scout 1/16 · box · 677/2,772 · 1.031 s</title>
+<circle cx="159.23" cy="268.81" r="5" fill="white" stroke="#616b7b" stroke-width="2"/>
+</g>
+<g class="measurement"><title>Trim Scout 1/2 · 1,150/2,772 · 1.566 s</title>
+<circle cx="225.18" cy="130.17" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Scout 1/32 · 829/2,772 · 1.022 s</title>
+<circle cx="157.79" cy="224.26" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Scout 1/4 · 1,145/2,772 · 1.327 s</title>
+<circle cx="199.05" cy="131.64" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Scout full · 1,192/2,772 · 2.063 s</title>
+<circle cx="268.71" cy="117.86" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Sprint 1/16 · 884/2,772 · 0.839 s</title>
+<circle cx="126.68" cy="208.14" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Sprint 1/2 · 1,049/2,772 · 1.179 s</title>
+<circle cx="180.39" cy="159.78" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Sprint 1/32 · box · 425/2,772 · 0.805 s</title>
+<circle cx="120.17" cy="342.68" r="5" fill="white" stroke="#616b7b" stroke-width="2"/>
+</g>
+<g class="measurement"><title>Trim Sprint 1/4 · 1,035/2,772 · 0.984 s</title>
+<circle cx="151.76" cy="163.88" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Sprint 1/8 · 997/2,772 · 0.886 s</title>
+<circle cx="135.27" cy="175.02" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Sprint full · 1,112/2,772 · 1.618 s</title>
+<circle cx="230.37" cy="141.31" r="4" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>AutoDock Vina · 665/2,772 · 53.179 s</title>
+<rect x="776.33" y="266.83" width="11" height="11" rx="1" fill="#3858ab" stroke="white"/>
+</g>
+<g class="measurement"><title>GNINA default · 1,063/2,772 · 52.783 s</title>
+<rect x="775.15" y="150.17" width="11" height="11" rx="1" fill="#3858ab" stroke="white"/>
+</g>
+<g class="measurement"><title>GNINA fast · 976/2,772 · 36.625 s</title>
+<rect x="717.44" y="175.67" width="11" height="11" rx="1" fill="#3858ab" stroke="white"/>
+</g>
+<g class="measurement"><title>QuickVina 2 · 644/2,772 · 22.128 s</title>
+<rect x="637.87" y="272.99" width="11" height="11" rx="1" fill="#3858ab" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim 0.15 · 1,317/2,772 · 5.246 s</title>
+<rect x="410.60" y="75.72" width="11" height="11" rx="1" fill="#3858ab" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Cruise 1/4 · 1,211/2,772 · 1.379 s</title>
+<circle cx="205.07" cy="112.29" r="6" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Deep full · 1,317/2,772 · 3.000 s</title>
+<circle cx="327.82" cy="81.22" r="6" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Scout 1/8 · 1,075/2,772 · 1.198 s</title>
+<circle cx="182.84" cy="152.16" r="6" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>Trim Sprint 1/32 · 763/2,772 · 0.823 s</title>
+<circle cx="123.62" cy="243.61" r="6" fill="#00776c" stroke="white"/>
+</g>
+<g class="measurement"><title>smina · 675/2,772 · 43.256 s</title>
+<rect x="743.72" y="263.90" width="11" height="11" rx="1" fill="#3858ab" stroke="white"/>
+</g>
+</g>
+</svg>

@@ -29,7 +29,7 @@ By default the selector uses all 2,772 cases. The `--panel` option restricts **b
 | PoseX-CD, original and added cases | `--panel posex-combined` | 926 |
 | Primary and companion studies | `--panel all` | 3,612 |
 
-Run `./bin/docking profiles --help` for every panel. The selector uses the host-tuned build times. See [Linux package results](../benchmarks/pareto/LINUX.md) for the four portable presets. `--all` includes the five box controls, the previous release and the other CPU engines. Only this view uses all 35 rows to identify the frontier.
+Run `./bin/docking profiles --help` for every panel. The selector uses the host-tuned build times. See [Linux package results](../benchmarks/pareto/LINUX.md) for the portable builds. That check used Scout at 1/16 and the other three profiles at their defaults. `--all` includes the five box controls, the previous release and the other CPU engines. Only this view uses all 35 rows to identify the frontier.
 
 ## Dock ligands
 

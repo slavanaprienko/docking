@@ -70,9 +70,9 @@ def main():
         return
     linux = Nine(LINUX, packaged=True)
     verify_linux(nine, linux)
-    from .presets import PRESETS
+    from .nine import CHECK_SETTINGS
     from .symmetry import read_distances
-    alternate = read_distances(nine.symmetry, nine.trim, study.cases, PRESETS)
+    alternate = read_distances(nine.symmetry, nine.trim, study.cases, CHECK_SETTINGS)
     docs = {"PROFILES.md": profiles(study), "COMPONENTS.md": components(study),
             "LINUX.md": linux_results(study, nine, linux)}
     if baselines:

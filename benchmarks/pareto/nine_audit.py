@@ -11,8 +11,7 @@ from tempfile import TemporaryDirectory
 
 from .companion import EXTRA
 from .export import load, pose_digest, read_scores, scores, table, verify_run
-from .nine import ALL, CLOCK_SHA, FIELDS as LANE_FIELDS, METHODS, first_pose
-from .presets import PRESETS
+from .nine import ALL, CHECK_SETTINGS, CLOCK_SHA, FIELDS as LANE_FIELDS, METHODS, first_pose
 from .run import molecule, order
 from .stage import sha
 from .study import (Case, COLD_COMMIT, COLUMNS, LEGACY_COMMIT, RESULTS, digest, finite, independent_roster,
@@ -151,7 +150,7 @@ def verify_linux(tuned, packaged):
             "Linux comparison used different inputs or timing settings")
     require(datetime.fromisoformat(left["finished"]) <= datetime.fromisoformat(right["started"]),
             "Linux measurements overlap")
-    profiles = {c + suffix for c in PRESETS for suffix in ("-site", "-bounds")}
+    profiles = {c + suffix for c in CHECK_SETTINGS for suffix in ("-site", "-bounds")}
     require(set(packaged.meta["models"]) == profiles, "Incomplete Linux model inventory")
     for name in sorted(profiles):
         a, b = (s.meta["models"][name] for s in (tuned, packaged))
@@ -159,7 +158,7 @@ def verify_linux(tuned, packaged):
                 f"Packaged run changed software or models for {name}")
         require(all(b[k] == digest for k, digest in LINUX_BINARIES.items()),
                 f"Unrecognized Linux binary for {name}")
-    for code in PRESETS:
+    for code in CHECK_SETTINGS:
         for key, old in tuned.trim[code].items():
             new = packaged.trim[code][key]
             before, distance = packaged.agreement[code][key]
@@ -178,7 +177,7 @@ def panel_scores(path, paired, packaged):
         return rows
     # The scorer prefixes calls from the second run after confirming the same inputs.
     # Check the complete combined roster before splitting the two sets of receipts.
-    expected = set(METHODS) | {"reference-" + name for name in PRESETS}
+    expected = set(METHODS) | {"reference-" + name for name in CHECK_SETTINGS}
     sizes = Counter(name for _, name in rows)
     require(set(sizes) == expected and len(set(sizes.values())) == 1 and
             len({key for key, _ in rows}) == sizes[METHODS[0]], "Incomplete paired score file")
@@ -194,7 +193,7 @@ def export(base, source, scored, destination, *, paired=False, tuned_source=None
         require(version("posebusters") == "0.4.4" and rdkit.__version__ == "2024.09.1",
                 "Use the scoring environment to compare the two builds")
     spec = load(source / "study.json")
-    methods = PRESETS if packaged else METHODS
+    methods = CHECK_SETTINGS if packaged else METHODS
     validate_spec(spec, methods)
     spec["finished"] = (source / "finished").read_text().strip()
     require(datetime.fromisoformat(spec["finished"]) > datetime.fromisoformat(spec["started"]), "Clock error")
@@ -265,7 +264,7 @@ def export(base, source, scored, destination, *, paired=False, tuned_source=None
 
 class Study:
     def __init__(self, folder=LOCATION, *, packaged=False):
-        methods = PRESETS if packaged else METHODS
+        methods = CHECK_SETTINGS if packaged else METHODS
         self.meta = load(folder / "manifest.json")
         validate_spec(self.meta["measurements"], methods)
         require(self.meta["versions"] == VERSIONS, "Unrecognized comparison source version")
@@ -374,7 +373,7 @@ def main():
     tuned = Study(args.output)
     if args.symmetry:
         from .symmetry import read_distances
-        read_distances(tuned.symmetry, tuned.trim, {k: v for k, v in tuned.cases.items() if k[0] not in EXTRA}, PRESETS)
+        read_distances(tuned.symmetry, tuned.trim, {k: v for k, v in tuned.cases.items() if k[0] not in EXTRA}, CHECK_SETTINGS)
     if paired:
         export(args.benchmark, args.linux, args.scores, package, paired=True, tuned_source=args.measurements)
         verify_linux(tuned, Study(package, packaged=True))

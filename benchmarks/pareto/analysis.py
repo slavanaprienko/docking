@@ -1,5 +1,6 @@
 """Paired accuracy differences, empirical speed frontiers and descriptive uncertainty."""
 from collections import defaultdict
+from math import ceil
 from random import Random
 from statistics import fmean, median
 
@@ -39,7 +40,7 @@ def describe(rows):
     stats = dict(n=len(values), hits=sum(r.hit for r in values), geometric=sum(r.near for r in values),
                  errors=sum(bool(r.error) for r in values), timed=len(times))
     if times:
-        stats.update(mean=fmean(times), median=median(times), p95=percentile(times, .95))
+        stats.update(mean=fmean(times), median=median(times), p95=sorted(times)[ceil(.95*len(times))-1])
     return stats
 
 

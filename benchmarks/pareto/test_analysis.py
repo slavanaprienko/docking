@@ -19,6 +19,12 @@ class StatisticsTests(unittest.TestCase):
                       less=(2., 3), worst=(4., 1), fastest=(.2, 1))
         self.assertEqual(frontier(points), {"quick", "equal", "best", "fastest"})
 
+    def test_nearest_rank_tail_matches_the_independent_timing_protocol(self):
+        from .analysis import describe
+        cut = [Outcome(False, False, i, "", "") for i in range(20, 0, -1)]
+        self.assertEqual(describe(cut)["p95"], 19)
+        self.assertEqual(describe(cut[:16])["p95"], 20)
+
     def test_clock_intersection_keeps_misses_in_accuracy(self):
         from .compare import league
 

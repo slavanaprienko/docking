@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 
 from .companion import EXTRA
 from .export import load, pose_digest, read_scores, scores, table, verify_run
-from .nine import ALL, CLOCK_SHA, METHODS, first_pose
+from .nine import ALL, CLOCK_SHA, FIELDS as LANE_FIELDS, METHODS, first_pose
 from .run import order
 from .stage import sha
 from .study import (Case, COLD_COMMIT, COLUMNS, LEGACY_COMMIT, RESULTS, digest, independent_roster,
@@ -19,6 +19,8 @@ from .study import (Case, COLD_COMMIT, COLUMNS, LEGACY_COMMIT, RESULTS, digest, 
 VERSIONS = dict(inference=COLD_COMMIT, previous=LEGACY_COMMIT,
                 cli="d2f06e9ab12ec507532a206479ab487d3b372898",
                 runner="a5fb20e72230f464d471989f53424a4131e10120")
+# Sorted SHA-256 manifest from restoring the two Astex marker sets before timing.
+EXTRA_MARKERS = "bf1a7ec069348b48aad0e21b4f082bdf9b40a962d57440f438d6157d18d5991d"
 LOCATION = RESULTS.parent / "nine"
 FIELDS = (*COLUMNS, "cpu", "order", "count")
 
@@ -71,7 +73,35 @@ def selection(base, roster):
     return {key for key, status in tags.items() if status == "keep"}
 
 
+def verify_pair(study, nine):
+    """Check the two runs used the same cases, site definitions and evaluator."""
+    expected = {(panel, key): labels for (panel, key), labels in nine.cases.items() if panel not in EXTRA}
+    actual = {key: (case.site, case.group) for key, case in study.cases.items()}
+    require(expected == actual, "Different primary panel records")
+    require(study.spec["flags"] == nine.meta["flags"], "Different physical checks")
+    timed = nine.meta["measurements"]
+    for name in ("warm", "cold", "batch"):
+        earlier = study.spec["measurements"][name]
+        require(earlier["site_sha256"] == timed["site_sha256"], "Different pocket markers")
+        require(all(earlier["panel_sha256"][p] == timed["panel_sha256"][p] for p in ALL if p not in EXTRA),
+                "Different primary inputs")
+    for panel, digest_value in study.spec["inputs"].items():
+        require(nine.meta["inputs"][panel] == digest_value, "Mismatched registered inputs")
+
+
+def lane_digest(assignments):
+    """Reconstruct the exact CSV handed to the timing process."""
+    from io import StringIO
+    stream = StringIO()
+    writer = csv.writer(stream, lineterminator="\n")
+    writer.writerow(LANE_FIELDS)
+    for key, cpu in sorted(assignments.items()):
+        writer.writerow([*key, cpu])
+    return sha256(stream.getvalue().encode()).hexdigest()
+
+
 def validate_spec(spec):
+    require(spec["extra_sha256"] == EXTRA_MARKERS, "Different companion markers")
     require(spec["timer_sha256"] == CLOCK_SHA and spec["timeout_seconds"] == 300, "Unexpected clock")
     require(spec["workers"] == 32 and "EPYC 9575F" in spec["cpu"], "Unexpected shared processor")
     require(spec["modes"] == 9 and spec["cold"] and tuple(spec["treatments"]) == METHODS
@@ -172,6 +202,8 @@ class Study:
         require(len(self.retained) == 3599 and
                 sum(k[0] not in EXTRA for k in self.retained) == 2759, "Wrong sensitivity sample")
         require(len(self.cases) == 3628 and len(set(self.lanes.values())) == 32, "Wrong coverage")
+        require(lane_digest(self.lanes) == self.meta["measurements"]["lanes_sha256"],
+                "Stored CPUs differ from the original assignment")
         self.trim = {n: {} for n in METHODS}
         self.counts = defaultdict(Counter)
         schedules = {}
@@ -190,7 +222,8 @@ class Study:
             require(item.seconds is not None and 0 <= count <= 9 and
                     (count > 0) == bool(item.pose) == (item.error != "engine_failure"), "Missing command")
             if item.pose:
-                require(len(item.pose) == 64, "Invalid pose digest")
+                require(len(item.pose) == 64 and all(c in "0123456789abcdef" for c in item.pose),
+                        "Invalid pose digest")
                 combo = item.near, item.hit, item.error
                 require(poses.setdefault((key, item.pose), combo) == combo, "Different score for one pose")
             self.trim[name][key] = item

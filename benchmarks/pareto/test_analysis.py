@@ -114,12 +114,27 @@ class StatisticsTests(unittest.TestCase):
         extra = [("astex-reverse", "r"), ("redocking", "t")]
         full = regular + extra + [("astex-sites", "b")]
         nine = SimpleNamespace(cases=full, retained=set(regular[1:] + extra))
-        slices = grouped(SimpleNamespace(cases=regular), nine)
+        cases = {k: Case(k[0], "apo" if k[0] == "astex" else "crystal-centered", k[1]) for k in regular}
+        slices = grouped(SimpleNamespace(cases=cases), nine)
         self.assertEqual(slices["all"], regular + extra)
         self.assertEqual(slices["all-unique"], regular[1:] + extra)
         self.assertEqual(slices["unique"], regular[1:])
         self.assertEqual(slices["all-redocking"], [regular[2], extra[1]])
         self.assertEqual(slices["all-cross"], regular[:2] + extra[:1])
+
+    def test_weft_eligibility_uses_the_input_and_keeps_timeouts(self):
+        from types import SimpleNamespace
+        from .analysis import flexibility
+        cases = {0: Case("astex", "occupied", "x"), 1: Case("posex", "independent", "y"),
+                 2: Case("astex", "apo", "z")}
+        warm = {code: {0: {"rotors": "4", "conditioning_fallback": "1"}, 1: {"rotors": "0"}}
+                for code in ("w1", "w4")}
+        cold = {code: {0: {"rotors": ""}, 1: {"rotors": "0"}} for code in ("w1", "w4")}
+        study = SimpleNamespace(cases=cases, cold_calls=cold, warm_calls=warm)
+        self.assertEqual(flexibility(study), {"flexible": [0], "less-flexible": [1]})
+        cold["w4"][0]["rotors"] = "3"
+        with self.assertRaises(ValueError):
+            flexibility(study)
 
     def test_frontier_resamples_same_groups_for_cost_and_hits(self):
         from .analysis import frontier_frequency
@@ -188,6 +203,16 @@ class StatisticsTests(unittest.TestCase):
 
 
 class NineModeTests(unittest.TestCase):
+    def test_lane_digest_uses_reconstructed_assignment(self):
+        from hashlib import sha256
+        from .nine_audit import lane_digest
+
+        rows = {("b", "x"): 10, ("a", "1,2"): 59}
+        src = b'panel,case,logical_cpu\na,"1,2",59\nb,x,10\n'
+        self.assertEqual(lane_digest(rows), sha256(src).hexdigest())
+        rows["a", "1,2"] = 10
+        self.assertNotEqual(lane_digest(rows), sha256(src).hexdigest())
+
     def test_reads_only_first_even_when_second_is_different(self):
         sdf = "first\n  RDKit\n\natom\nM  END\n$$$$\n"
         count, text = first_pose(sdf + sdf.replace("first", "second"))

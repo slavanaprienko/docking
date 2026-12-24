@@ -1,7 +1,7 @@
 """Rebuild the public accuracy, speed and component tables from numerical records."""
 from statistics import fmean, median
 
-from .analysis import (batch_points, describe, difference, frontier, intervals, macro, partitions,
+from .analysis import (batch_points, describe, difference, flexibility, frontier, intervals, macro, partitions,
                        points)
 from .consensus import PAIRS
 from .study import COLD, FAMILIES, WARM, title
@@ -168,6 +168,24 @@ def timing_parts(s):
                  detail)
 
 
+def route_table(study, measurements):
+    """Compare the Deep and Cruise paths with a common native search budget."""
+    groups = flexibility(study)
+    groups["apo"] = [k for k, c in study.cases.items() if c.site == "apo"]
+    groups["redocking"] = [k for k, c in study.cases.items() if c.site == "crystal-centered"]
+    labels = {"flexible": "Marker, ≥4 rotatable bonds", "less-flexible": "Marker, 0–3 rotatable bonds",
+              "apo": "Astex apo", "redocking": "PoseBusters"}
+    lines = []
+    for name, keys in groups.items():
+        for budget in ("1", "4"):
+            cruise, deep = measurements["n" + budget], measurements["w" + budget]
+            a, b, gain, loss = difference(cruise, deep, keys)
+            times = [fmt(fmean(m[k].seconds for k in keys)) for m in (cruise, deep)]
+            lines.append([labels[name], "Full" if budget == "1" else "1/4", f"{len(keys):,}",
+                          a, b, gain, loss, *times])
+    return table(["Cases", "Budget", "N", "Cruise", "Deep", "Gained", "Lost", "Cruise s", "Deep s"], lines)
+
+
 def components(s, repeats=10000):
     c, w = s.cold, s.warm
     marked = {k: case for k, case in s.cases.items() if case.occupied}
@@ -231,6 +249,12 @@ def components(s, repeats=10000):
         "Cruise adds Spinnaker for occupied cases and a final vote over up to nine candidates. Deep "
         "also uses Weft for eligible flexible queries. A successful Weft call replaces the Spinnaker "
         "step for that query. The Cruise-to-Deep comparison measures that routing choice.",
+        "## When Deep changes the answer",
+        "These one-output commands compare Cruise and Deep at the same native budget. We used the query’s "
+        "rotatable bond count recorded before conformer generation. All eligible queries stay in the first "
+        "group, even on a timeout. The last two columns show mean command time per query. Gained and lost "
+        "count changes from Cruise to Deep.",
+        route_table(s, c),
         "## Pocket marker",
         "For each of the 2,229 occupied cross-docks, both calls use exactly the same box. Only the "
         "second call uses the pocket marker’s atomic positions and elements after the box is defined.",

@@ -6,7 +6,7 @@ from .analysis import batch_points, frontier
 from .compare import COUNTS, comparison_csv, comparisons, grouped, league, ranking
 from .companion import EXTRA
 from .ledger import Study
-from .nine_audit import Study as Nine
+from .nine_audit import Study as Nine, verify_pair
 from .report import components, full_table, joint, profiles, table
 from .stage import PANELS
 from .study import COLD, LIBRARY, RESULTS, ROOT, WARM, title
@@ -64,6 +64,7 @@ def main():
 
     study = Study(RESULTS)
     nine = Nine()
+    verify_pair(study, nine)
     baselines = nine.comparators(args.baselines) if args.baselines else None
     if args.table:
         print(format_table(study, nine, baselines, args.table, args.panel))

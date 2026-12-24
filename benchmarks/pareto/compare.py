@@ -1,7 +1,7 @@
 """Read the separate independent comparison by case and CPU assignment."""
-from .analysis import describe, difference, frontier, frontier_frequency, macro, partitions, ready
+from .analysis import describe, difference, flexibility, frontier, frontier_frequency, macro, partitions, ready
 from .nine import METHODS
-from .report import effect_table, family_table, fmt, joint, page, table
+from .report import effect_table, family_table, fmt, joint, page, route_table, table
 from .study import title
 
 NAMES = {code: title(code) if code == "v015" else "Trim " + title(code) for code in METHODS}
@@ -76,6 +76,8 @@ def frontier_table(cases, results, common, leading, repeats):
 
 
 COUNTS = {
+    "flexible": "Marker, at least four rotatable bonds",
+    "less-flexible": "Marker, zero to three rotatable bonds",
     "unique": "Main, one per current input",
     "all": "All ten panels",
     "all-unique": "All panels, one per current input",
@@ -94,6 +96,7 @@ def grouped(study, nine):
     all_cases = [k for k in nine.cases if k[0] != "astex-sites"]
     redocks = {"posebusters", "redocking"}
     return {
+        **flexibility(study),
         "unique": [k for k in study.cases if k in nine.retained],
         "all": all_cases,
         "all-unique": [k for k in all_cases if k in nine.retained],
@@ -190,6 +193,11 @@ def comparisons(study, nine, externals, repeats=10000):
         "Each direction runs from the first named configuration to the second. The intervals resample "
         "registered groups within each family. See [uncertainty](COMPONENTS.md#uncertainty) for details.",
         effect_table(cases, comparisons, repeats),
+        "## When the site molecule guides conformer generation",
+        "Cruise and Deep here use equal native search budgets. Only the first group qualifies for Weft. "
+        "The grouping uses the starting query and keeps every case, including any conformer fallback. "
+        "The table counts hits that Deep gained or lost relative to Cruise. Mean times cover every Trim command.",
+        route_table(study, nine.trim),
         "## Speed on completed cases",
         completed_calls(main, common),
         "## How stable is the speed–accuracy frontier?",

@@ -69,6 +69,25 @@ def partitions(cases):
         yield label, [k for k, c in cases.items() if c.family == family]
 
 
+def flexibility(study):
+    """Separate marked cases using the query's rotatable bond count before search.
+
+    A conformer-generation timeout must remain in the eligible set. Case assignment
+    never looks at whether a pose was written or at any evaluation result.
+    """
+    groups = {"flexible": [], "less-flexible": []}
+    for key, case in study.cases.items():
+        if not case.occupied:
+            continue
+        counts = {int(count) for source in (study.warm_calls, study.cold_calls)
+                  for name in ("w1", "w4")
+                  if (count := source[name][key]["rotors"]) not in ("", None)}
+        require(len(counts) == 1 and min(counts) >= 0,
+                f"Missing or inconsistent query flexibility for {key}")
+        groups["flexible" if counts.pop() >= 4 else "less-flexible"].append(key)
+    return groups
+
+
 def intervals(cases, contrasts, *, repeats=10000, seed=17):
     """Cluster bootstrap, stratified by family. Every method uses the same draws.
 

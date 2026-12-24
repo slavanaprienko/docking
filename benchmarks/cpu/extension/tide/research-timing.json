@@ -1,0 +1,31 @@
+{
+  "groups": {
+    "tide": {
+      "requested": 37,
+      "successful": 37,
+      "successful_timing": {
+        "adapter_preparation_seconds": {
+          "mean": 0.03595475736703422,
+          "median": 0.03024365846067667,
+          "total": 1.330326022580266
+        },
+        "research_stage_sum_seconds": {
+          "mean": 4.083599754357459,
+          "median": 3.4742173310369253,
+          "total": 151.09319091122597
+        },
+        "end_to_end_seconds": {
+          "mean": 4.119554511724493,
+          "median": 3.5147922849282622,
+          "total": 152.42351693380624
+        },
+        "prepared_wall_seconds": {
+          "mean": 4.261481000311874,
+          "median": 3.512617629021406,
+          "total": 157.67479701153934
+        }
+      }
+    }
+  },
+  "timing_scope": "Sum of independently measured preparation and prepared research stages"
+}

@@ -1,0 +1,57 @@
+{
+  "groups": {
+    "posex-human": {
+      "requested": 162,
+      "successful": 162,
+      "successful_timing": {
+        "adapter_preparation_seconds": {
+          "mean": 0.059109476297219965,
+          "median": 0.04184443084523082,
+          "total": 9.575735160149634
+        },
+        "research_stage_sum_seconds": {
+          "mean": 2.8966119094165386,
+          "median": 2.3537147524766624,
+          "total": 469.25112932547927
+        },
+        "end_to_end_seconds": {
+          "mean": 2.9557213857137588,
+          "median": 2.4274921123869717,
+          "total": 478.8268644856289
+        },
+        "prepared_wall_seconds": {
+          "mean": 3.1487461675395383,
+          "median": 2.5082732122391462,
+          "total": 510.0968791414052
+        }
+      }
+    },
+    "posex-nonhuman": {
+      "requested": 301,
+      "successful": 301,
+      "successful_timing": {
+        "adapter_preparation_seconds": {
+          "mean": 0.03980546251273531,
+          "median": 0.031747713685035706,
+          "total": 11.98144421633333
+        },
+        "research_stage_sum_seconds": {
+          "mean": 3.479043122281961,
+          "median": 2.8285338040441275,
+          "total": 1047.1919798068702
+        },
+        "end_to_end_seconds": {
+          "mean": 3.518848584794696,
+          "median": 2.9128516782075167,
+          "total": 1059.1734240232036
+        },
+        "prepared_wall_seconds": {
+          "mean": 3.841734078078472,
+          "median": 3.24074702616781,
+          "total": 1156.36195750162
+        }
+      }
+    }
+  },
+  "timing_scope": "Sum of independently measured preparation and prepared research stages"
+}

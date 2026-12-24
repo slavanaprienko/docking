@@ -1,0 +1,31 @@
+{
+  "groups": {
+    "wierbowski": {
+      "requested": 178,
+      "successful": 177,
+      "successful_timing": {
+        "adapter_preparation_seconds": {
+          "mean": 0.05845707986440699,
+          "median": 0.03668099455535412,
+          "total": 10.346903136000037
+        },
+        "research_stage_sum_seconds": {
+          "mean": 4.49575815151977,
+          "median": 3.8686944488435984,
+          "total": 795.7491928189993
+        },
+        "end_to_end_seconds": {
+          "mean": 4.554215231384177,
+          "median": 3.9941000221297145,
+          "total": 806.0960959549993
+        },
+        "prepared_wall_seconds": {
+          "mean": 4.907095944924585,
+          "median": 4.185486817732453,
+          "total": 868.5559822516516
+        }
+      }
+    }
+  },
+  "timing_scope": "Sum of independently measured preparation and prepared research stages"
+}

@@ -1,0 +1,217 @@
+{
+  "flags": [
+    "mol_pred_loaded",
+    "mol_true_loaded",
+    "mol_cond_loaded",
+    "sanitization",
+    "molecular_formula",
+    "molecular_bonds",
+    "tetrahedral_chirality",
+    "double_bond_stereochemistry",
+    "bond_lengths",
+    "bond_angles",
+    "internal_steric_clash",
+    "aromatic_ring_flatness",
+    "double_bond_flatness",
+    "internal_energy",
+    "minimum_distance_to_protein",
+    "minimum_distance_to_organic_cofactors",
+    "minimum_distance_to_inorganic_cofactors",
+    "volume_overlap_with_protein",
+    "volume_overlap_with_organic_cofactors",
+    "volume_overlap_with_inorganic_cofactors"
+  ],
+  "inputs": {
+    "astex": "dece0e98777ea255b6aebe7e6186196f6c4ff99aa2e661ec32fee440ae4b5604",
+    "astex-reverse": "b8884906fde1eb1a58101a4130b779d668a0298a0b1d2a733259ffe61ba4fcb9",
+    "astex-sites": "a18325435fac4e9528fa898641697501bf85443fdfaeef0664ee2495e883a9bd",
+    "posebusters": "3e0f5bc2ab8bee58a379de300c6c320e4a54937b4b12988afb49461c77781fbf",
+    "posex": "cd722120f94a5fc095700afd66b2fe0342d58d3c0af8fd1d03e979386c1f0c55",
+    "posex-added": "56bdde599d9bb23991b7918dfaec41a4782a1aeca195325781fb00ddf7b8be79",
+    "redocking": "960c49dddfe4f2ee2d2104b5355c2886589c83bc58b4c79096b6a97e76a69403",
+    "tide": "12f961b8ed295eb4fd5f0316e65ee121e393e6ea57da6e2f3e0951e1195d4f06",
+    "tide-added": "e8f67f31f59a27f0659aecc8327635aab3b2aba45d85364bb1a4465fdfc581e1",
+    "wierbowski": "a9a6a49c1fc5f09aebcc2edbcb041d69ad812a7926de28f10adb67453f7b193d",
+    "wierbowski-added": "4adec0b697dc201b1c110d85ecec798dbf9e80db9be4564fee2c0b0466323e9a"
+  },
+  "measurements": {
+    "cases": 3628,
+    "cold": true,
+    "cpu": "AMD EPYC 9575F 64-Core Processor",
+    "extra_sha256": "bf1a7ec069348b48aad0e21b4f082bdf9b40a962d57440f438d6157d18d5991d",
+    "finished": "2026-12-24T12:56:08.740+00:00",
+    "lanes_sha256": "6fb84499d9853694a771fb9b45928186076a73dbda051b220a11fc4fcff54134",
+    "modes": 9,
+    "panel_sha256": {
+      "astex": "83171112a000ca7915fb3d13f8eb85ae278cfac54734206b449af72e209cd6b1",
+      "astex-reverse": "aafb92a580c43787382499aa579ea3811c3add5457bbd2b71028207375bafbb3",
+      "astex-sites": "6415f869a7ecf868dfdae20ff37ccb2932a9c5a81758fff755041999f5ae78a8",
+      "posebusters": "176d81f561ec5de6d3f8dad68f5d8379fd5104aebab578b056ec3a867a05c20f",
+      "posex": "d9202e212898391e1c608f725d98e1b6d25be820882862c65ab080f42dc40d14",
+      "posex-added": "d10ea9c2415dfc2923c05d3a4bb3f1de47da46f48d18724c0b321a63de6b5979",
+      "redocking": "4f9ebf0640df40cf453fd49610367bdc93245a3a0683de7aeee0f77d3e10061c",
+      "tide": "a2780268e99727ee457bba818eb28c082953d3ba8e82d2fb830ae1afb29254f7",
+      "tide-added": "5fe6730fca46644f55878f34f3142eb28246049bb933d3775b6c097e65915829",
+      "wierbowski": "819db286d56c36cf4d21a2722710463e337b58b83e54ae462e51e7dfa6c8210b",
+      "wierbowski-added": "0458dbb0dd6a1bf7bc81a348f8097a992ece1c142bdae521def46bb072566cad"
+    },
+    "per_panel": 0,
+    "python": "3.12.16",
+    "remap": null,
+    "shadow": [],
+    "site_sha256": "a50ff4b2b905d684683ec915dd2348eeb5f876ffa64ee14a71c1a3420b8311cb",
+    "started": "2026-12-24T12:43:12.618+00:00",
+    "timeout_seconds": 300,
+    "timer_sha256": "3f2ef0e82885bea615c2dc1140a69590a49b7b3230d19434e2500a4607db783b",
+    "treatments": [
+      "s32",
+      "q16",
+      "n4",
+      "w1"
+    ],
+    "workers": 32
+  },
+  "models": {
+    "n4-bounds": {
+      "archive_binary_sha256": "1aaacc58db307b8a0901eb75168f78fd9664b8e1f6b4653d124c2590212d2e4c",
+      "models": {
+        "ballast-expanded": "e2ed82904d02a57cbae2214e9a4553fde0397e3ccfbb3dbad2d3c6ecdccede57",
+        "ballast-secondary": "a775b2c4bcd09028aa7b95b3154c191b9536b5ada51bb5901bfd2f859d380d6e",
+        "choice_manifest": "bf0894ff64fbd79abfc9763dbcee14a4febfd36b98fbf4a2433a62e7397a0b57",
+        "physics": "da898b182c7009673c3f9eb7dfe4866f7225743e6e2a135f3b21e127774edaf9",
+        "pose_ranker": "6ece142c14639e08f1d0bebc46d3774ef8d784d24504edfbb87c33863c3c9616",
+        "rigging": "ca77f24dd02951531dfc9a3927b75fd54f39bca2c51eabbdc3d444264eccce40",
+        "rigid_manifest": "d70e59d7ed1071c798cc7a813a4749a2a25819e09020001c83e3c9b5024ebb98"
+      },
+      "refinement_library_sha256": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
+      "versions": {
+        "gemmi": "0.7.5",
+        "numpy": "1.26.4",
+        "rdkit": "2023.09.5"
+      }
+    },
+    "n4-site": {
+      "archive_binary_sha256": "1aaacc58db307b8a0901eb75168f78fd9664b8e1f6b4653d124c2590212d2e4c",
+      "models": {
+        "ballast-expanded": "e2ed82904d02a57cbae2214e9a4553fde0397e3ccfbb3dbad2d3c6ecdccede57",
+        "ballast-secondary": "a775b2c4bcd09028aa7b95b3154c191b9536b5ada51bb5901bfd2f859d380d6e",
+        "ballast-spinnaker": "206687b7275a3ae787057d91eb670852b0c1e8546822e05ce6c8e20b80ca3f1c",
+        "choice_manifest": "bf0894ff64fbd79abfc9763dbcee14a4febfd36b98fbf4a2433a62e7397a0b57",
+        "physics": "da898b182c7009673c3f9eb7dfe4866f7225743e6e2a135f3b21e127774edaf9",
+        "pose_ranker": "6ece142c14639e08f1d0bebc46d3774ef8d784d24504edfbb87c33863c3c9616",
+        "quay": "109cb94d5de1c04d88b45e0e8b21fa50b8fed761e7e5187c09dd1d6c830ceed3",
+        "rigging": "ca77f24dd02951531dfc9a3927b75fd54f39bca2c51eabbdc3d444264eccce40",
+        "rigid_manifest": "d70e59d7ed1071c798cc7a813a4749a2a25819e09020001c83e3c9b5024ebb98"
+      },
+      "refinement_library_sha256": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
+      "versions": {
+        "gemmi": "0.7.5",
+        "numpy": "1.26.4",
+        "rdkit": "2023.09.5"
+      }
+    },
+    "q16-bounds": {
+      "archive_binary_sha256": "1aaacc58db307b8a0901eb75168f78fd9664b8e1f6b4653d124c2590212d2e4c",
+      "models": {
+        "choice_manifest": "bf0894ff64fbd79abfc9763dbcee14a4febfd36b98fbf4a2433a62e7397a0b57",
+        "physics": "da898b182c7009673c3f9eb7dfe4866f7225743e6e2a135f3b21e127774edaf9",
+        "pose_ranker": "6ece142c14639e08f1d0bebc46d3774ef8d784d24504edfbb87c33863c3c9616",
+        "rigid_manifest": "d70e59d7ed1071c798cc7a813a4749a2a25819e09020001c83e3c9b5024ebb98"
+      },
+      "refinement_library_sha256": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
+      "versions": {
+        "gemmi": "0.7.5",
+        "numpy": "1.26.4",
+        "rdkit": "2023.09.5"
+      }
+    },
+    "q16-site": {
+      "archive_binary_sha256": "1aaacc58db307b8a0901eb75168f78fd9664b8e1f6b4653d124c2590212d2e4c",
+      "models": {
+        "choice_manifest": "bf0894ff64fbd79abfc9763dbcee14a4febfd36b98fbf4a2433a62e7397a0b57",
+        "physics": "da898b182c7009673c3f9eb7dfe4866f7225743e6e2a135f3b21e127774edaf9",
+        "pose_ranker": "6ece142c14639e08f1d0bebc46d3774ef8d784d24504edfbb87c33863c3c9616",
+        "quay": "109cb94d5de1c04d88b45e0e8b21fa50b8fed761e7e5187c09dd1d6c830ceed3",
+        "rigid_manifest": "d70e59d7ed1071c798cc7a813a4749a2a25819e09020001c83e3c9b5024ebb98"
+      },
+      "refinement_library_sha256": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
+      "versions": {
+        "gemmi": "0.7.5",
+        "numpy": "1.26.4",
+        "rdkit": "2023.09.5"
+      }
+    },
+    "s32-bounds": {
+      "archive_binary_sha256": "1aaacc58db307b8a0901eb75168f78fd9664b8e1f6b4653d124c2590212d2e4c",
+      "models": {
+        "pose_ranker": "6ece142c14639e08f1d0bebc46d3774ef8d784d24504edfbb87c33863c3c9616"
+      },
+      "refinement_library_sha256": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
+      "versions": {
+        "gemmi": "0.7.5",
+        "numpy": "1.26.4",
+        "rdkit": "2023.09.5"
+      }
+    },
+    "s32-site": {
+      "archive_binary_sha256": "1aaacc58db307b8a0901eb75168f78fd9664b8e1f6b4653d124c2590212d2e4c",
+      "models": {
+        "pose_ranker": "6ece142c14639e08f1d0bebc46d3774ef8d784d24504edfbb87c33863c3c9616"
+      },
+      "refinement_library_sha256": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
+      "versions": {
+        "gemmi": "0.7.5",
+        "numpy": "1.26.4",
+        "rdkit": "2023.09.5"
+      }
+    },
+    "w1-bounds": {
+      "archive_binary_sha256": "1aaacc58db307b8a0901eb75168f78fd9664b8e1f6b4653d124c2590212d2e4c",
+      "models": {
+        "ballast-expanded": "e2ed82904d02a57cbae2214e9a4553fde0397e3ccfbb3dbad2d3c6ecdccede57",
+        "ballast-secondary": "a775b2c4bcd09028aa7b95b3154c191b9536b5ada51bb5901bfd2f859d380d6e",
+        "choice_manifest": "bf0894ff64fbd79abfc9763dbcee14a4febfd36b98fbf4a2433a62e7397a0b57",
+        "physics": "da898b182c7009673c3f9eb7dfe4866f7225743e6e2a135f3b21e127774edaf9",
+        "pose_ranker": "6ece142c14639e08f1d0bebc46d3774ef8d784d24504edfbb87c33863c3c9616",
+        "rigging": "ca77f24dd02951531dfc9a3927b75fd54f39bca2c51eabbdc3d444264eccce40",
+        "rigid_manifest": "d70e59d7ed1071c798cc7a813a4749a2a25819e09020001c83e3c9b5024ebb98"
+      },
+      "refinement_library_sha256": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
+      "versions": {
+        "gemmi": "0.7.5",
+        "numpy": "1.26.4",
+        "rdkit": "2023.09.5"
+      }
+    },
+    "w1-site": {
+      "archive_binary_sha256": "1aaacc58db307b8a0901eb75168f78fd9664b8e1f6b4653d124c2590212d2e4c",
+      "models": {
+        "ballast-expanded": "e2ed82904d02a57cbae2214e9a4553fde0397e3ccfbb3dbad2d3c6ecdccede57",
+        "ballast-secondary": "a775b2c4bcd09028aa7b95b3154c191b9536b5ada51bb5901bfd2f859d380d6e",
+        "ballast-spinnaker": "206687b7275a3ae787057d91eb670852b0c1e8546822e05ce6c8e20b80ca3f1c",
+        "choice_manifest": "bf0894ff64fbd79abfc9763dbcee14a4febfd36b98fbf4a2433a62e7397a0b57",
+        "physics": "da898b182c7009673c3f9eb7dfe4866f7225743e6e2a135f3b21e127774edaf9",
+        "pose_ranker": "6ece142c14639e08f1d0bebc46d3774ef8d784d24504edfbb87c33863c3c9616",
+        "quay": "109cb94d5de1c04d88b45e0e8b21fa50b8fed761e7e5187c09dd1d6c830ceed3",
+        "rigging": "ca77f24dd02951531dfc9a3927b75fd54f39bca2c51eabbdc3d444264eccce40",
+        "rigid_manifest": "d70e59d7ed1071c798cc7a813a4749a2a25819e09020001c83e3c9b5024ebb98"
+      },
+      "refinement_library_sha256": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
+      "versions": {
+        "gemmi": "0.7.5",
+        "numpy": "1.26.4",
+        "rdkit": "2023.09.5"
+      }
+    }
+  },
+  "sha256": {
+    "cases.csv": "51daf1c7f07ae168fb5573e75ca85c971f50e229f42a0333d18e6be4b76abb18",
+    "outcomes.csv.gz": "4b639b6b216b1cce314a4b0fa810eedea7688af3cd32d710d19d1d99be224bc7"
+  },
+  "versions": {
+    "cli": "d2f06e9ab12ec507532a206479ab487d3b372898",
+    "inference": "3bc91b3a52c9dca87a05e852fb5a17b678a68730",
+    "previous": "475479a2ad21fb6236a8b6c1a3589dcf790f8305",
+    "runner": "a5fb20e72230f464d471989f53424a4131e10120"
+  }
+}

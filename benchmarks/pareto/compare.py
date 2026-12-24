@@ -151,9 +151,13 @@ def comparison_csv(study, nine, externals):
 
 def linux_results(study, tuned, linux, repeats=10000):
     """Treat the second build as a portability check, outside profile selection."""
+    from statistics import median
+
     from .presets import PRESETS
+    from .report import percent
     main = list(study.cases)
     rows = []
+    shifts = []
     changes = []
     for code in PRESETS:
         a, b = tuned.trim[code], linux.trim[code]
@@ -162,6 +166,10 @@ def linux_results(study, tuned, linux, repeats=10000):
         rows.append([title(code), joint(a, main), joint(b, main), packaged["errors"], f"{identical:,}",
                      fmt(base["mean"]), fmt(packaged["mean"]), fmt(packaged["p95"])])
         changes.append((title(code), a, b))
+        distances = [linux.agreement[code][k][1] for k in main if a[k].pose and b[k].pose]
+        counts = [sum(d <= limit for d in distances) for limit in (.5, 1., 2.)]
+        shifts.append([title(code), len(distances), f"{median(distances):.3f}",
+                       *(f"{n:,} ({percent(n, len(distances))})" for n in counts)])
     extras = []
     for k in PRESETS:
         rows_for_code = []
@@ -185,6 +193,15 @@ def linux_results(study, tuned, linux, repeats=10000):
         "The [multi-engine comparison](COMPARISON.md) restricts timing to cases where every product "
         "launched. A different compiler, CPU or load can change runtime and poses. These rows measure "
         "the two builds as delivered, including any variation between repeated calls.",
+        "## How closely do the two builds agree?",
+        "We compared the two first poses directly in the receptor frame. The distance is the "
+        "symmetry-aware heavy-atom RMSD between the predictions, with no alignment of one ligand "
+        "onto the other. This measures reproducibility. Two predictions can agree and both miss the "
+        "experimental pose.",
+        table(["Profile", "Pairs", "Median Å", "Within 0.5 Å", "Within 1 Å", "Within 2 Å"], shifts),
+        "Use the same binaries, input structures and seed when comparing individual poses. "
+        "The [measurement records](linux/outcomes.csv.gz) give the distance for each pair in "
+        "`between_builds_angstrom` and identify the matching source-build pose in `tuned_pose`.",
         "## Paired change from tuned to download",
         effect_table(study.cases, changes, repeats),
         "The intervals resample receptor groups as in [the component study](COMPONENTS.md#uncertainty). "

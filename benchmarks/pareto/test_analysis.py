@@ -208,12 +208,19 @@ class StatisticsTests(unittest.TestCase):
         a = SimpleNamespace(cases=["q"], retained={"q"}, lanes={"q": 7}, meta=metadata,
                             trim={k: {"q": result} for k in PRESETS})
         b = deepcopy(a)
+        b.agreement = {k: {"q": (result.pose, 0.)} for k in PRESETS}
         b.meta["measurements"].update(started="2026-01-01T01:10:01+00:00",
                                      finished="2026-01-01T01:17:00+00:00", treatments=list(PRESETS))
         verify_linux(a, b)
-        for change in ("time", "model", "binary", "assignment", "evaluation"):
+        for change in ("time", "model", "binary", "assignment", "evaluation", "displacement", "missing", "identity"):
             c = deepcopy(b)
-            if change == "time":
+            if change == "displacement":
+                c.agreement["w1"]["q"] = ("pose", 0.01)
+            elif change == "missing":
+                c.agreement["n4"]["q"] = ("pose", None)
+            elif change == "identity":
+                c.agreement["s32"]["q"] = ("swapped", 0.)
+            elif change == "time":
                 c.meta["measurements"]["started"] = "2026-01-01T01:00:01+00:00"
             elif change == "model":
                 c.meta["models"]["w1-site"]["models"] = {}

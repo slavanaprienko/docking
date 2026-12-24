@@ -12,9 +12,9 @@ from .companion import EXTRA
 from .export import load, pose_digest, read_scores, scores, table, verify_run
 from .nine import ALL, CLOCK_SHA, FIELDS as LANE_FIELDS, METHODS, first_pose
 from .presets import PRESETS
-from .run import order
+from .run import molecule, order
 from .stage import sha
-from .study import (Case, COLD_COMMIT, COLUMNS, LEGACY_COMMIT, RESULTS, digest, independent_roster,
+from .study import (Case, COLD_COMMIT, COLUMNS, LEGACY_COMMIT, RESULTS, digest, finite, independent_roster,
                     outcome, read, require, verify_inputs)
 
 VERSIONS = dict(inference=COLD_COMMIT, previous=LEGACY_COMMIT,
@@ -30,6 +30,21 @@ LINUX_BINARIES = {
     "refinement_library_sha256": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
 }
 FIELDS = (*COLUMNS, "cpu", "order", "count")
+BUILD_FIELDS = (*FIELDS, "tuned_pose", "between_builds_angstrom")
+
+
+def compare_poses(tuned, portable):
+    """Measure movement in the receptor frame without using the crystal ligand."""
+    from rdkit import Chem
+    from posebusters.modules.rmsd import robust_rmsd
+
+    tuned_pose = sha256(molecule(tuned.read_text()).encode()).hexdigest() if tuned.exists() else ""
+    if not tuned_pose or not portable.exists():
+        return tuned_pose, None
+    a, b = (Chem.MolFromMolFile(str(p), sanitize=False, removeHs=False) for p in (tuned, portable))
+    require(a is not None and b is not None and a.GetNumAtoms() == b.GetNumAtoms(),
+            "Cannot read a pair of first poses")
+    return tuned_pose, finite(robust_rmsd(a, b, heavy_only=True, kabsch=False))
 
 
 def extra_registry(base, regular):
@@ -146,7 +161,11 @@ def verify_linux(tuned, packaged):
     for code in PRESETS:
         for key, old in tuned.trim[code].items():
             new = packaged.trim[code][key]
+            before, distance = packaged.agreement[code][key]
+            require(old.pose == before and (distance is not None) == bool(old.pose and new.pose),
+                    "Unpaired first poses in the Linux comparison")
             if old.pose and old.pose == new.pose:
+                require(distance <= 1e-8, "Different coordinates for identical molecular blocks")
                 require((old.rmsd, old.checks, old.error) == (new.rmsd, new.checks, new.error),
                         f"Different evaluation of the same first pose at {key}/{code}")
 
@@ -166,7 +185,13 @@ def panel_scores(path, paired, packaged):
             if name.startswith("reference-") == packaged}
 
 
-def export(base, source, scored, destination, *, paired=False, packaged=False):
+def export(base, source, scored, destination, *, paired=False, tuned_source=None):
+    packaged = tuned_source is not None
+    if packaged:
+        from importlib.metadata import version
+        import rdkit
+        require(version("posebusters") == "0.4.4" and rdkit.__version__ == "2024.09.1",
+                "Use the scoring environment to compare the two builds")
     spec = load(source / "study.json")
     methods = PRESETS if packaged else METHODS
     validate_spec(spec, methods)
@@ -191,7 +216,7 @@ def export(base, source, scored, destination, *, paired=False, packaged=False):
             writer.writerow(["panel", "case", "site", "group", "logical_cpu", "retained"])
             for key, case in sorted(cases.items()):
                 writer.writerow([*key, case.site, case.group, lanes[key], int(key in retained)])
-        with table(out / "outcomes.csv.gz", FIELDS) as writer:
+        with table(out / "outcomes.csv.gz", BUILD_FIELDS if packaged else FIELDS) as writer:
             for panel in ALL:
                 raw = panel_scores(scored / (panel + ".csv"), paired, packaged)
                 folder = source / "receipts" / panel
@@ -222,6 +247,10 @@ def export(base, source, scored, destination, *, paired=False, packaged=False):
                             data.append(verify_run(call["run"], name, case.occupied, signatures, modes=9))
                             signature = call["files"][name]
                         value = scores(score, panel, key, name, pose_digest(first, signature), FLAGS)
+                        if packaged:
+                            path = tuned_source / "predictions" / panel / name / (key + ".sdf")
+                            before, distance = compare_poses(path, first)
+                            value.update(tuned_pose=before, between_builds_angstrom=distance)
                         writer.writerow(dict(value, cpu=call["cpu"], order=i, count=call["poses"]))
                     require(all(x == data[0] for x in data), f"Input change for {panel}/{key}")
                 require(not raw, "Unknown measurement")
@@ -258,10 +287,11 @@ class Study:
                 "Stored CPUs differ from the original assignment")
         self.trim = {n: {} for n in methods}
         self.counts = defaultdict(Counter)
+        self.agreement = defaultdict(dict)
         schedules = {}
         poses = {}
         for row in read(folder / "outcomes.csv.gz"):
-            require(tuple(row) == FIELDS, "Unknown measurement layout")
+            require(tuple(row) == (BUILD_FIELDS if packaged else FIELDS), "Unknown measurement layout")
             key, name = (row["panel"], row["case"]), row["method"]
             require(name in self.trim and key not in self.trim[name], "Duplicate or unknown treatment")
             require(int(row["cpu"]) == self.lanes[key], "CPU lane differs from assignment")
@@ -278,6 +308,9 @@ class Study:
                         "Invalid pose digest")
                 combo = item.near, item.hit, item.error
                 require(poses.setdefault((key, item.pose), combo) == combo, "Different score for one pose")
+            if packaged:
+                distance = row["between_builds_angstrom"]
+                self.agreement[name][key] = row["tuned_pose"], finite(distance) if distance else None
             self.trim[name][key] = item
             self.counts[name][count] += 1
         require(all(records.keys() == self.cases.keys() for records in self.trim.values()), "Missing cases")
@@ -328,7 +361,7 @@ def main():
     export(args.benchmark, args.measurements, args.scores, args.output, paired=paired)
     tuned = Study(args.output)
     if paired:
-        export(args.benchmark, args.linux, args.scores, package, paired=True, packaged=True)
+        export(args.benchmark, args.linux, args.scores, package, paired=True, tuned_source=args.measurements)
         verify_linux(tuned, Study(package, packaged=True))
 
 

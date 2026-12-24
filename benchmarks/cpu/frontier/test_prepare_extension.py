@@ -9,7 +9,7 @@ import numpy as np
 from rdkit import Chem
 from rdkit.Chem import AllChem
 
-from benchmarks.cpu.frontier.evaluate_pareto import Settings, run, save_pool
+from benchmarks.cpu.frontier.evaluate_pareto import Settings, run, save_pool, condition_query
 from benchmarks.cpu.frontier.export_extension import convert
 from benchmarks.cpu.frontier.prepare_extension import prepare_one, read_roster
 from benchmarks.cpu.extension.evaluate import first_pose
@@ -94,6 +94,23 @@ class ExtensionAdapterTests(unittest.TestCase):
         self.assertEqual(Chem.MolToSmiles(scored), "CCO")
         failed = json.loads((output / "runs/case2/research-trim/result.json").read_text())
         self.assertEqual((failed["status"], failed["stage"], failed["seconds"]), (125, "preparation", None))
+
+    def test_conditioning_isolation_and_timeout(self):
+        a, _ = self.preparation()
+        allowed = self.research / "allowed" / a["panel"] / a["key"]
+        ligand = allowed / "ligand.cif"
+        with np.load(allowed / "marker.npz") as marker:
+            points, elements = marker["points"], marker["elements"]
+        original = ligand.read_bytes()
+        for method in ("weft", "loom"):
+            direct, bounded = self.directory / f"{method}-direct.cif", self.directory / f"{method}-bounded.cif"
+            expected = condition_query(method, ligand, direct, points, elements)
+            actual = condition_query(method, ligand, bounded, points, elements, 30)
+            self.assertEqual(actual, expected)
+            self.assertEqual(bounded.read_bytes(), direct.read_bytes())
+            self.assertIsNone(condition_query(method, ligand, bounded, points, elements, 0.001))
+            self.assertFalse(bounded.exists())
+            self.assertEqual(ligand.read_bytes(), original)
 
     def test_existing_raw_pool_cannot_change(self):
         root = self.directory / "raw"

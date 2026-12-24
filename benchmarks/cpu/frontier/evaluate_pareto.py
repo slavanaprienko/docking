@@ -10,6 +10,9 @@ import json
 from pathlib import Path
 import platform
 import shutil
+import subprocess
+import sys
+import math
 from tempfile import TemporaryDirectory
 import time
 
@@ -50,6 +53,7 @@ class Settings:
     ranker: Path = RANKER
     models: Path = MODELS
     raw_root: Path | None = None
+    conditioning_timeout: float | None = None
 
 
 def case_order(row):
@@ -315,6 +319,26 @@ def selector_profile(arm, label, method, common_seconds):
                 ready_wall_seconds=details["ready_wall_seconds"])
 
 
+def condition_query(method, ligand, destination, marker, elements, timeout=None):
+    """Generate conditioned frames, with an optional isolated wall-time bound."""
+    if timeout is None:
+        generator = loom if method == "loom" else weft
+        return generator.add_conformers(ligand, destination, marker, elements, seed=17)
+    marker_path = destination.with_suffix(".npz")
+    receipt = destination.with_suffix(".json")
+    np.savez(marker_path, points=marker, elements=elements)
+    try:
+        subprocess.run(
+            [sys.executable, "-m", "benchmarks.cpu.frontier.condition_query", method,
+             str(ligand), str(destination), str(marker_path), str(receipt)],
+            check=True, timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        destination.unlink(missing_ok=True)
+        return None
+    return json.loads(receipt.read_text())
+
+
 def run(request):
     row, settings = request
     torch.set_num_threads(1)
@@ -368,11 +392,17 @@ def run(request):
             if conditioned:
                 generation_start = time.perf_counter()
                 search_ligand = directory / "conditioned.cif"
-                generator = loom if settings.loom else weft
-                generation = generator.add_conformers(ligand, search_ligand, marker, marker_elements, seed=17)
+                generation = condition_query(result["conditioning_method"], ligand, search_ligand,
+                                             marker, marker_elements, settings.conditioning_timeout)
                 generation_seconds = time.perf_counter() - generation_start
-                result[result["conditioning_method"] + "_generation"] = dict(
-                    generation, conformers=len(generation["selected"]))
+                if generation is None:
+                    result["conditioning_fallback"] = dict(reason="timeout", timeout_seconds=settings.conditioning_timeout,
+                                                           method=result["conditioning_method"])
+                    search_ligand = ligand
+                    conditioned = False
+                else:
+                    result[result["conditioning_method"] + "_generation"] = dict(
+                        generation, conformers=len(generation["selected"]))
             result["generation_seconds"] = generation_seconds
             native_start = time.perf_counter()
             pool = predict(settings.binary, receptor, search_ligand, row["center"], row["size"], **options)
@@ -486,6 +516,8 @@ def main():
     conditioning = parser.add_mutually_exclusive_group()
     conditioning.add_argument("--weft", action="store_true", help="Condition occupied queries within the RDKit rotor range")
     conditioning.add_argument("--loom", action="store_true", help="Condition occupied queries on compatible distant scaffold islands")
+    parser.add_argument("--conditioning-timeout", type=float,
+                        help="Bound optional Weft/Loom generation in seconds; fall back to the original CCD")
     parser.add_argument("--weft-min-rotors", type=int, default=9)
     parser.add_argument("--weft-max-rotors", type=int)
     parser.add_argument("--only-weft-eligible", action="store_true",
@@ -508,11 +540,14 @@ def main():
         parser.error("Invalid worker count, case limit or Ballast checkpoints")
     if args.weft_min_rotors < 0 or (args.weft_max_rotors is not None and args.weft_max_rotors < args.weft_min_rotors):
         parser.error("Weft rotor range must be nonnegative and ordered")
+    if args.conditioning_timeout is not None and (not math.isfinite(args.conditioning_timeout)
+                                                   or args.conditioning_timeout <= 0):
+        parser.error("Conditioning timeout must be finite and positive")
     if args.braid and not args.sieve:
         parser.error("Braid requires its frozen Sieve checkpoint")
     if args.sieve and args.spinnaker:
         parser.error("Sieve and Spinnaker use different candidate sets")
-    if (args.sieve or args.braid or args.save_raw or args.raw_root) and args.output is None:
+    if (args.sieve or args.braid or args.save_raw or args.raw_root or args.conditioning_timeout is not None) and args.output is None:
         parser.error("Choose an explicit output for new candidate or archive experiments")
     roster = args.roster or args.root / "tessera-boxes.json"
     rows = json.loads(roster.read_text())
@@ -546,7 +581,8 @@ def main():
                         output.resolve(), args.budget, args.weft, args.weft_min_rotors, args.weft_max_rotors, args.loom,
                         args.rigging.resolve() if args.rigging else None,
                         args.sieve.resolve() if args.sieve else None, args.braid.resolve() if args.braid else None,
-                        args.ranker.resolve(), args.models.resolve(), raw_root.resolve() if raw_root else None)
+                        args.ranker.resolve(), args.models.resolve(), raw_root.resolve() if raw_root else None,
+                        args.conditioning_timeout)
     workers = 1 if args.timing_sample else args.workers
     paths = (args.binary, args.native, args.ranker, args.quay, *models,
              *((args.spinnaker,) if args.spinnaker else ()), *((args.rigging,) if args.rigging else ()))
@@ -559,6 +595,8 @@ def main():
                          timing_sample=args.timing_sample, root=str(settings.root),
                          roster_sha256=hashlib.sha256(roster.read_bytes()).hexdigest(),
                          input_sha256={str(path.resolve()): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths})
+    if args.conditioning_timeout is not None:
+        configuration["conditioning_timeout"] = args.conditioning_timeout
     if args.loom:
         configuration["loom"] = True
     if args.rigging:

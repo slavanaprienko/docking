@@ -4,7 +4,7 @@ from statistics import fmean, median
 from .analysis import (batch_points, describe, difference, frontier, intervals, macro, partitions,
                        points)
 from .consensus import PAIRS
-from .study import COLD, FAMILIES, LIBRARY, WARM, title
+from .study import COLD, FAMILIES, WARM, title
 
 CANDIDATES = tuple(c for c in COLD if not c.endswith("-box") and c != "v015")
 LINKS = "[Protocol](README.md) · [Profiles](PROFILES.md) · [Components](COMPONENTS.md) · [Comparisons](COMPARISON.md)"
@@ -213,10 +213,10 @@ def components(s, repeats=10000):
     for name, choices in s.consensus.items():
         selected = {key: c[code][key] for key, (code, _) in choices.items()}
         costs = [seconds for _, seconds in choices.values()]
-        _, _, g, l = difference(c["w1"], selected, selected)
+        _, _, gained, lost = difference(c["w1"], selected, selected)
         decisions.append([name.title(), f"{title(PAIRS[name][0])} + {title(PAIRS[name][1])}",
                           sum(label == "w1" for label, _ in choices.values()), joint(selected),
-                          g, l, fmt(fmean(costs))])
+                          gained, lost, fmt(fmean(costs))])
 
     return page("What changes Trim’s first pose?", [
         MEASURE,

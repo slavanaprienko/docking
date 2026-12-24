@@ -44,6 +44,30 @@ def ranking(values, metrics, best):
                   "P95 s"], lines)
 
 
+def completed_calls(values, common):
+    """Use one fixed subset without command or evaluation errors in any configuration."""
+    from statistics import median
+
+    shared = [k for k in common if all(rows[k].pose and not rows[k].error for rows in values.values())]
+    if not shared:
+        return "No case had a recorded prediction without errors for every configuration."
+    presets = {NAMES[c] for c in ("s32", "q16", "n4", "w1", "v015")}
+    cells = []
+    for name, rows in values.items():
+        if name in NAMES.values() and name not in presets:
+            continue
+        times = describe(ready(rows, shared))
+        ratios = [median(values[ref][k].seconds / rows[k].seconds for k in shared)
+                  for ref in ("GNINA default", "AutoDock Vina")]
+        cells.append([name, fmt(times["mean"]), fmt(times["median"]), fmt(times["p95"]),
+                      *(f"{v:.2f}×" for v in ratios)])
+    return (f"All {len(values)} configurations returned predictions without command or evaluation errors on "
+            f"the same {len(shared):,} cases. This timing check drops timeouts and other errors. "
+            "Incorrect poses still count. The two right columns show the median of per-case time ratios. "
+            "A value above 1 means the row took less time than the named reference.\n\n" +
+            table(["CPU engine", "Mean s", "Median s", "P95 s", "GNINA default / row", "Vina / row"], cells))
+
+
 def frontier_table(cases, results, common, leading, repeats):
     frequency = frontier_frequency(cases, results, common, repeats=repeats)
     return table(["Configuration", "Observed frontier", "On frontier in resamples"], [
@@ -124,7 +148,7 @@ def comparisons(study, nine, externals, repeats=10000):
         same = sum(bool(single[k].pose) and single[k].pose == many[k].pose for k in cases)
         a, b, g, lost = difference(single, many, cases)
         pairing.append([title(code), same, a, b, g, lost])
-    x = {code: main[NAMES[code]] for code in ("s32", "q16", "n16", "n4", "w1", "v015")}
+    x = {code: main[NAMES[code]] for code in ("s32", "q16", "q4", "n16", "n4", "n1", "w1", "v015")}
     comparisons = [
         ("Vina → Sprint 1/32", main["AutoDock Vina"], x["s32"]),
         ("GNINA fast → Scout 1/16", main["GNINA fast"], x["q16"]),
@@ -132,6 +156,10 @@ def comparisons(study, nine, externals, repeats=10000):
         ("GNINA default → Cruise 1/4", main["GNINA default"], x["n4"]),
         ("GNINA default → Deep full", main["GNINA default"], x["w1"]),
         ("Trim 0.15 → Deep full", x["v015"], x["w1"]),
+        ("Scout 1/4 → Cruise 1/4", x["q4"], x["n4"]),
+        ("Cruise 1/16 → Cruise 1/4", x["n16"], x["n4"]),
+        ("Cruise 1/4 → Deep full", x["n4"], x["w1"]),
+        ("Cruise full → Deep full", x["n1"], x["w1"]),
     ]
     sections = [
         "These CPU commands ran on one AMD EPYC 9575F host. All programs for a given case used "
@@ -162,6 +190,8 @@ def comparisons(study, nine, externals, repeats=10000):
         "Each direction runs from the first named configuration to the second. The intervals resample "
         "registered groups within each family. See [uncertainty](COMPONENTS.md#uncertainty) for details.",
         effect_table(cases, comparisons, repeats),
+        "## Speed on completed cases",
+        completed_calls(main, common),
         "## How stable is the speed–accuracy frontier?",
         f"We resampled whole receptor groups {repeats:,} times within datasets and recomputed both "
         "accuracy and mean time for each sample. Every configuration saw the same draws. We kept "

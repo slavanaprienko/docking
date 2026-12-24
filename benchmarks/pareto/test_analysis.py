@@ -40,6 +40,21 @@ class StatisticsTests(unittest.TestCase):
         self.assertEqual(sum(row.hit for row in values[name].values()), 1)
         self.assertEqual(leaders, {name})
 
+    def test_completed_timing_drops_errors_for_all_methods(self):
+        from .compare import completed_calls
+        def predicted(t, err=""):
+            return Outcome(False, False, t, "miss" if not err else "", err)
+        results = {
+            "Trim Cruise 1/4": {i: predicted(t) for i, t in enumerate([1., 2., 100., 9.])},
+            "GNINA default": {0: predicted(8.), 1: predicted(8.), 2: predicted(300., "timeout"),
+                              3: predicted(5.)},
+            "AutoDock Vina": {i: predicted(1.) for i in range(4)},
+        }
+        text = completed_calls(results, [0, 1, 2])
+        self.assertIn("same 2 cases", text)
+        self.assertIn("Trim Cruise 1/4 | 1.500 | 1.500 | 2.000 | 6.00× | 0.75×", text)
+        self.assertIn("No case", completed_calls(results, [2]))
+
     def test_viewer_requires_all_engines_and_escapes_labels(self):
         import csv
         import io

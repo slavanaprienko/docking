@@ -3,7 +3,7 @@ import argparse
 import math
 
 from .analysis import frontier
-from .compare import NAMES, label
+from .compare import NAMES, VIEWS, label
 from .nine import GRID
 from .report import fmt, percent, table
 from .run import recipe
@@ -30,9 +30,9 @@ def rows_for(grid, *, presets=False, best=False, limit=None):
     return sorted(codes, key=lambda c: (choices[c]["mean"], -choices[c]["hits"], c))
 
 
-def summary(text, *, best=False, limit=None):
-    """Summarize the same primary panel for every selectable configuration."""
-    grid = {r["name"]: r for r in tables(text)[label("main")]}
+def summary(text, *, best=False, limit=None, panel="main"):
+    """Use one published subset for every configuration in the comparison."""
+    grid = {r["name"]: r for r in tables(text)[label(panel)]}
     codes = rows_for(grid, presets=not best and limit is None, best=best, limit=limit)
     first = grid[NAMES[codes[0]]]
     heading = "Trim presets"
@@ -46,6 +46,8 @@ def summary(text, *, best=False, limit=None):
         profile, budget, _ = recipe(code)
         rows.append([profile, budget, f'{row["hits"]:,}', percent(row["hits"], row["n"]),
                      fmt(row["mean"]), fmt(row["p95"])])
+    if panel != "main":
+        heading += " · " + label(panel)
     lines = [heading,
              f'{first["n"]:,} cases, {first["timed"]:,} common timed calls per method. '
              "Host-tuned builds. One EPYC 9575F thread per case. Nine poses requested.",
@@ -56,12 +58,16 @@ def summary(text, *, best=False, limit=None):
         lines.append("The limit filters published averages. Individual calls can take longer.")
     elif not best:
         lines.append("Deep is the default. Use --frontier for speed and accuracy tradeoffs or --all to include other engines.")
+    if first["n"] < 100:
+        lines.append("Fewer than 100 cases. A few predictions can change the ordering.")
     return "\n\n".join(lines)
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="docking profiles",
-                                description="Compare CPU profiles using published measurements on 2,772 cases.")
+                                description="Compare CPU profiles using published measurements.")
+    p.add_argument("--panel", choices=VIEWS, default="main", metavar="NAME",
+                   help="Use a subset for both recovery and timing. Options include " + ", ".join(VIEWS))
     group = p.add_mutually_exclusive_group()
     group.add_argument("--all", action="store_true", help="Include all 35 configurations and comparison engines")
     group.add_argument("--frontier", action="store_true",
@@ -71,7 +77,8 @@ def main(argv=None):
     args = p.parse_args(argv)
     try:
         text = (ROOT / "comparison.csv").read_text(encoding="utf-8")
-        answer = snapshot(text, "main") if args.all else summary(text, best=args.frontier, limit=args.max_mean)
+        answer = (snapshot(text, args.panel) if args.all
+                  else summary(text, best=args.frontier, limit=args.max_mean, panel=args.panel))
     except (OSError, ValueError, KeyError) as error:
         p.error(str(error))
     print(answer)

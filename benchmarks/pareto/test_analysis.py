@@ -129,6 +129,28 @@ class StatisticsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rows_for(candidates, limit=cap)
 
+    def test_profile_selector_matches_the_requested_subset_only(self):
+        from .compare import NAMES, label
+        from .presets import summary
+        from .view import CONTROLS, snapshot
+
+        # Give a different winner to each subset and remove one launch in both.
+        text = "subset,engine,cases,valid_top1,valid_percent,within_2A,errors,common_timed,mean_s,median_s,p95_s,frontier\n"
+        for subset, top in (("main", "w1"), ("apo", "q16")):
+            for method in sorted(set(NAMES.values()) | CONTROLS):
+                best = int(method == NAMES[top])
+                k = 2 + best
+                text += f"{label(subset)},{method},4,{k},{25*k:.4f},3,1,3,1,1,1,{best}\n"
+        self.assertIn("--profile deep --search-budget full", summary(text, limit=2))
+        selected = summary(text, limit=2, panel="apo")
+        self.assertIn("--profile scout --search-budget sixteenth", selected)
+        self.assertIn("Astex apo", selected)
+        self.assertIn("4 cases, 3 common timed calls", selected)
+        self.assertIn("Fewer than 100", selected)
+        self.assertNotIn("deep", summary(text, best=True, panel="apo"))
+        self.assertIn("Astex apo · Nine requested poses", snapshot(text, "apo"))
+        self.assertIn("**Trim Scout 1/16**", snapshot(text, "apo"))
+
     def test_case_audit_preserves_failures_and_rmsd_boundary(self):
         from types import SimpleNamespace
         from .case import show

@@ -44,7 +44,8 @@ def snapshot(text, panel):
     key = label(panel)
     group = tables(text)[key]
     total, timed = group[0]["n"], group[0]["timed"]
-    title = (f"Nine requested poses, {total:,} cases, "
+    prefix = "" if panel == "main" else key + " · "
+    title = (f"{prefix}Nine requested poses, {total:,} cases, "
              f"{timed:,} common timed calls per method")
     rows = [[f'**{q["name"]}**' if q["best"] else q["name"],
              f'{q["hits"]:,} ({percent(q["hits"], total)})', q["near"], q["errors"],

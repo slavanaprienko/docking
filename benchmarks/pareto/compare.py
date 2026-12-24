@@ -1,8 +1,8 @@
 """Read the separate independent comparison by case and CPU assignment."""
 from .analysis import describe, difference, flexibility, frontier, frontier_frequency, macro, partitions, ready
-from .nine import METHODS
+from .nine import ALL, METHODS
 from .report import effect_table, family_table, fmt, joint, page, route_table, table
-from .study import title
+from .study import FAMILIES, title
 
 NAMES = {code: title(code) if code == "v015" else "Trim " + title(code) for code in METHODS}
 
@@ -75,6 +75,18 @@ def frontier_table(cases, results, common, leading, repeats):
         for name in results])
 
 
+PRIMARY = {
+    "main": "All cases",
+    "cross": "Cross-docking",
+    "occupied": "Occupied cross-docks",
+    "apo": "Astex apo",
+    "original": "Original",
+    "added": "Added",
+    "posex-added-human": "PoseX-CD human, added",
+    "posex-added-nonhuman": "PoseX-CD nonhuman, added",
+    **{name + "-combined": FAMILIES[name] for name in ("posex", "wierbowski", "tide")},
+}
+
 COUNTS = {
     "flexible": "Marker, at least four rotatable bonds",
     "less-flexible": "Marker, zero to three rotatable bonds",
@@ -86,10 +98,11 @@ COUNTS = {
 }
 
 
+VIEWS = {**PRIMARY, **COUNTS, **{panel: "Panel " + panel for panel in ALL}}
+
+
 def label(panel):
-    if panel == "main":
-        return "All cases"
-    return COUNTS.get(panel, "Panel " + panel)
+    return VIEWS[panel]
 
 
 def grouped(study, nine):

@@ -8,13 +8,28 @@ Run these commands from the source directory with Python 3.11 or later. They rea
 ./bin/docking --version
 ./bin/docking profiles
 ./bin/docking profiles --frontier
+./bin/docking profiles --frontier --panel occupied
 ./bin/docking profiles --max-mean 3
+./bin/docking profiles --max-mean 3 --panel flexible
 ./bin/docking profiles --all
 ```
 
 The default view shows the four presets. `--frontier` keeps a setting when none of the other 23 settings matches or improves both accuracy and mean runtime while improving at least one. `--max-mean 3` prints flags for the most accurate setting that averaged at most three seconds on the benchmark CPU. The command breaks ties in favor of the lower mean. Hardware and ligand size affect runtime. To limit search time on your machine, see `--timeout` below.
 
-The selection uses all 2,772 cases and never reads a query or its answer. It uses the host-tuned build times. See [Linux package results](../benchmarks/pareto/LINUX.md) for the four portable presets. `--all` includes the five box controls, the previous release and the other CPU engines. Only this view uses all 35 rows to identify the frontier.
+By default the selector uses all 2,772 cases. The `--panel` option restricts **both** accuracy and timing to a published subset. It reads aggregate statistics offline and never inspects your query.
+
+| Use case | Option | Cases |
+|---|---|---:|
+| Cross-docking | `--panel cross` | 2,464 |
+| A different molecule marks the pocket | `--panel occupied` | 2,229 |
+| Marked pocket, query with at least four rotatable bonds | `--panel flexible` | 1,500 |
+| Marked pocket, query with fewer than four rotatable bonds | `--panel less-flexible` | 729 |
+| Astex apo receptor | `--panel apo` | 235 |
+| PoseX-CD, original human cases | `--panel posex` | 463 |
+| PoseX-CD, original and added cases | `--panel posex-combined` | 926 |
+| Primary and companion studies | `--panel all` | 3,612 |
+
+Run `./bin/docking profiles --help` for every panel. The selector uses the host-tuned build times. See [Linux package results](../benchmarks/pareto/LINUX.md) for the four portable presets. `--all` includes the five box controls, the previous release and the other CPU engines. Only this view uses all 35 rows to identify the frontier.
 
 ## Dock ligands
 

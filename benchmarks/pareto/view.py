@@ -33,6 +33,43 @@ def tables(text):
     return {key: list(rows.values()) for key, rows in result.items()}
 
 
+def snapshot(text, panel):
+    """Show the full comparison from the bundled numbers without a second checkout."""
+    from .report import fmt, percent, table
+
+    key = "All cases" if panel == "main" else "Panel " + panel
+    group = tables(text)[key]
+    total, timed = group[0]["n"], group[0]["timed"]
+    title = (f"Nine requested poses, {total:,} cases, "
+             f"{timed:,} common timed calls per method")
+    rows = [[f'**{q["name"]}**' if q["best"] else q["name"],
+             f'{q["hits"]:,} ({percent(q["hits"], total)})', q["near"], q["errors"],
+             *(fmt(q[x]) for x in ("mean", "median", "p95"))] for q in group]
+    return title + "\n\n" + table(["CPU engine", "Valid first poses", "Within 2 Å", "Errors",
+                                      "Mean s", "Median s", "P95 s"], rows)
+
+
+def check_bundled(study, nine, text, page):
+    """Check counts against local receipts and the main table against the CSV."""
+    from .analysis import describe
+    from .compare import subsets
+    grid = tables(text)
+    sections = dict(subsets(study, nine))
+    require(grid.keys() == sections.keys(), "Missing or unknown subset")
+    for subset, keys in sections.items():
+        records = {r["name"]: r for r in grid[subset]}
+        for code, name in NAMES.items():
+            actual = describe(nine.trim[code][k] for k in keys)
+            row = records[name]
+            require((row["n"], row["near"], row["hits"], row["errors"]) ==
+                    (actual["n"], actual["geometric"], actual["hits"], actual["errors"]),
+                    f"Changed counts for {subset}/{name}")
+            if row["timed"] == row["n"]:
+                require(all(row[k] == actual[k] for k in ("mean", "median", "p95")),
+                        f"Changed times for {subset}/{name}")
+    require(snapshot(text, "main").split("\n\n", 1)[1] in page, "Published comparison table differs")
+
+
 def render(text):
     rows = tables(text)
     template = (ROOT / "viewer.html.in").read_text(encoding="utf-8")

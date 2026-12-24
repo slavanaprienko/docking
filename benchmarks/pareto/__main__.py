@@ -55,6 +55,11 @@ def main():
     if args.table and args.check:
         p.error("Use --check and --table separately")
 
+    if args.table == "nine" and args.baselines is None:
+        from .view import snapshot
+        print(snapshot((ROOT / "comparison.csv").read_text(encoding="utf-8"), args.panel))
+        return
+
     study = Study(RESULTS)
     nine = Nine()
     baselines = nine.comparators(args.baselines) if args.baselines else None
@@ -75,7 +80,12 @@ def main():
             path.write_text(content)
             print("Updated", name)
     if not baselines:
-        print("Use --baselines to include the independent CPU comparison.")
+        if args.check:
+            from .view import check_bundled
+            check_bundled(study, nine, (ROOT / "comparison.csv").read_text(encoding="utf-8"),
+                          (ROOT / "COMPARISON.md").read_text(encoding="utf-8"))
+            print("Verified local counts and summary table")
+        print("Use --baselines to verify all timings and competitor records.")
 
 
 if __name__ == "__main__":

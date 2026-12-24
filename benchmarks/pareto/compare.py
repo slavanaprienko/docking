@@ -51,27 +51,31 @@ def frontier_table(cases, results, common, leading, repeats):
         for name in results])
 
 
+def subsets(study, nine):
+    from .companion import EXTRA
+    from .stage import PANELS
+    yield from partitions(study.cases)
+    for p in (*PANELS, *EXTRA):
+        yield f"Panel {p}", [k for k in nine.cases if k[0] == p]
+
+
 def comparison_csv(study, nine, externals):
     """Expose the common clock and full accuracy denominator for each reported subset."""
     from csv import writer
     from io import StringIO
-    from .companion import EXTRA
-    from .stage import PANELS
 
     buffer = StringIO()
     output = writer(buffer, lineterminator="\n")
     output.writerow(["subset", "engine", "cases", "valid_top1", "valid_percent", "within_2A",
                      "errors", "common_timed", "mean_s", "median_s", "p95_s", "frontier"])
-    sections = list(partitions(study.cases))
-    sections.extend((f"Panel {p}", [k for k in nine.cases if k[0] == p]) for p in (*PANELS, *EXTRA))
-    for subset, keys in sections:
+    for subset, keys in subsets(study, nine):
         records, common, clocks, frontier = league(keys, nine.trim, externals)
         for engine, values in records.items():
             m = describe(values.values())
             clock = clocks[engine]
             output.writerow([subset, engine, m["n"], m["hits"], f'{100*m["hits"]/m["n"]:.4f}',
                              m["geometric"], m["errors"], len(common),
-                             *(f"{clock[k]:.6f}" for k in ("mean", "median", "p95")),
+                             *(repr(clock[k]) for k in ("mean", "median", "p95")),
                              int(engine in frontier)])
     return buffer.getvalue()
 

@@ -98,6 +98,18 @@ class ProfileTests(unittest.TestCase):
             with self.subTest(flag=flag), redirect_stderr(StringIO()), self.assertRaises(SystemExit):
                 self.parse("--profile", "scout", "--cocrystal-instance", "C", *flag)
 
+    def test_empty_search_reports_how_to_retry_without_changing_the_budget(self):
+        from .prediction import validate
+        pool = dict(poses_A=np.empty((0, 2, 3)), native_energy=np.empty(0), evidence=np.empty(0),
+                    preference=np.empty(0), ccd_names=np.array(["C1", "C2"]),
+                    baseline_indices=np.empty(0, dtype=int), ranked_indices=np.empty(0, dtype=int))
+        with self.assertRaisesRegex(ValueError, "no poses.*--seed.*--search-budget"):
+            validate(pool)
+        for replacement in (dict(ccd_names=np.array("C1")), dict(evidence=np.ones(1)),
+                            dict(poses_A=np.empty((1, 2, 3)))):
+            with self.assertRaisesRegex(ValueError, "Invalid ranked archive"):
+                validate(dict(pool, **replacement))
+
     def test_compact_tree_shapes(self):
         model = quay.load(WEIGHTS / accurate.QUAY, compact=True)
         self.assertEqual(model.feature.shape, (120, 30))

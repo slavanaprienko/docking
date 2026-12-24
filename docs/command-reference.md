@@ -48,6 +48,8 @@ Choose a [Trim profile](../docking/refine/README.md) to set the search budget an
 | `--search-budget LEVEL` | Override the profile’s starts, restarts and conformer budget with `full`, `half`, `quarter`, `eighth`, `sixteenth` or `thirtysecond`. The fraction scales native search effort. The ranker stays the same. |
 | `--pipeline` | Overlap search and ranking for a ligand library. The option requires more than one CPU thread to overlap work. |
 
+A small search can return fewer candidates than a ranker needs. Trim records a fallback to native ranking in `scores.tsv` when the pool is too small. If there are no poses, the ligand receives `docking_failed` and the command exits with a nonzero status. Other ligands keep their results. Retry a failed ligand in a new directory with a larger search budget or a different seed. The benchmarks count the original failure.
+
 Cruise and Deep score up to nine candidates even with `--modes 1`. Two Ballast checkpoints and Rigging vote with equal standardized weights and a selection threshold of 0.15. Deep can spend up to 60 seconds on Weft conformer generation for a marked pocket with at least four rotatable bonds in the query. On timeout it continues with the original query. All four profiles use Fender by default to repair severe contacts and internal strain.
 
 ```sh

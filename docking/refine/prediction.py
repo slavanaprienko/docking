@@ -68,6 +68,9 @@ def validate(pool):
             any(not n or n.strip() != n or not n.isprintable() for n in names) or
             any(x.shape != (len(xyz),) for x in (mass, pref, energy)) or
             any(x.dtype.kind != "f" or not np.isfinite(x).all() for x in (xyz, energy, mass, pref))):
+        if (names.ndim == 1 and names.size and xyz.shape == (0, names.size, 3)
+                and all(x.shape == (0,) for x in (mass, pref, energy, base, ranked))):
+            raise ValueError("Native search returned no poses. Try a different --seed or a larger --search-budget.")
         raise ValueError("Invalid ranked archive coordinates, atom names or scores")
     for order in (base, ranked):
         if (order.ndim != 1 or order.dtype.kind not in "iu" or

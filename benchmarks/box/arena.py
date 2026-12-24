@@ -29,9 +29,17 @@ from benchmarks.run import place, read_ccd_block
 from docking.inputs import heavy_graph, prepare_library, receptor_input
 from docking.refine import accurate, box, crosswind, fender, kestrel, precision as P, sounder, sounder_tree
 from docking.refine._prepared import reuse_receptor
+from docking.refine import shearwater
 from .generate import BINARY, LIBRARY, WEIGHTS
 
 MODEL = WEIGHTS / "refinement"
+MOVEMENT = {
+    "slip": {},
+    "drive": dict(strength=1.5, support=0.0),
+    "turn": dict(learned=1.0, support=0.65, stiffness=5.0),
+    "helm": dict(learned=1.0, support=0.0, stiffness=5.0),
+    "swell": dict(learned=1.0, strength=1.3, support=0.65, stiffness=5.0),
+}
 METHODS = (
     "release",
     "wide",
@@ -49,6 +57,7 @@ METHODS = (
     "taper",
     "lanyard",
     "posterior",
+    *MOVEMENT,
 )
 RDLogger.DisableLog("rdApp.*")
 
@@ -222,7 +231,7 @@ def load_models(trees, graphs):
     )
 
 
-def evaluate(problem, pool, archive, models, native, methods, fusion=None, coefficients=None):
+def evaluate(problem, pool, archive, models, native, methods, fusion=None, coefficients=None, helm=()):
     rec, chain, lig, els = problem.receptor, problem.chain, problem.ligand, problem.elements
     if archive is None:
         fallback = accurate.predict(
@@ -236,7 +245,7 @@ def evaluate(problem, pool, archive, models, native, methods, fusion=None, coeff
         tree = fusion.scores
     for expanded, width, keys in (
         (False, 9, ("release", "keep9")),
-        (False, 24, ("wide", "keep", "wing", "flock", "argmax", "taper", "lanyard", "posterior")),
+        (False, 24, ("wide", "keep", "wing", "flock", "argmax", "taper", "lanyard", "posterior", *MOVEMENT)),
         (True, 9, ("blend9",)),
         (True, 24, ("tree", "graph", "blend", "trust", "bayes")),
     ):
@@ -250,8 +259,12 @@ def evaluate(problem, pool, archive, models, native, methods, fusion=None, coeff
         if requested - {"release", "wide", "tree", "argmax", "taper"}:
             graph = box.graph_votes(models, rec, lig, problem.names, archive, ranked, native, chain)
         scores = tree[ranked.indices]
-        calibration = None
-        if requested & {"lanyard", "posterior"}:
+        calibration = movement = None
+        if requested & MOVEMENT.keys():
+            movement = shearwater.prepare(
+                native, rec, lig, problem.graph, ranked.input_xyz, MODEL, chain, problem.center, helm
+            )
+        if requested & {"lanyard", "posterior", *MOVEMENT}:
             forest = [t.predict(archive.matrix[ranked.indices]) for t in models.forests]
             calibration = box.lanyard(neural, forest, graph, coefficients)
         for name in sorted(requested):
@@ -265,7 +278,7 @@ def evaluate(problem, pool, archive, models, native, methods, fusion=None, coeff
             elif name == "graph":
                 best = np.mean(graph, axis=0).argmax()
             else:
-                if name in ("lanyard", "posterior"):
+                if name in ("lanyard", "posterior", *MOVEMENT):
                     votes = calibration
                 elif name in ("wing", "flock"):
                     votes = box.wing(neural, graph)
@@ -276,7 +289,13 @@ def evaluate(problem, pool, archive, models, native, methods, fusion=None, coeff
                     source = None if fusion is None else fusion.source[ranked.indices]
                     votes = crosswind.agreement(distance, votes, source=source)
                 best = votes.argmax()
-            result[name] = box.choose(ranked, int(best), 9, method=name)
+            candidate = ranked
+            if name in MOVEMENT:
+                scale = sum(coefficients[:-1])
+                candidate = shearwater.correct(
+                    native, movement, ranked, calibration / scale, **MOVEMENT[name]
+                )
+            result[name] = box.choose(candidate, int(best), 9, method=name)
     return result
 
 
@@ -302,14 +321,17 @@ def infer(row, *, args):
                     fusion = crosswind.unite(native, ((pool, archive), alternate_pool), models)
                     pool, archive = fusion.pool, fusion.archive
                     extra["sources"] = fusion.source[fusion.archive.ordinary].tolist()
-            ranked = evaluate(prep, pool, archive, models, native, args.methods, fusion, args.coefficients)
+            ranked = evaluate(
+                prep, pool, archive, models, native, args.methods, fusion, args.coefficients, args.helm
+            )
             corrected, results = {}, {}
             for name in args.methods:
                 result = ranked[name]
                 path = dest / name / (key + ".sdf")
                 # Repeated decisions share the exact physical correction.
                 ids = tuple(map(int, result.indices[: args.modes]))
-                if ids not in corrected:
+                key_pose = (ids, result.xyz[: args.modes].tobytes())
+                if key_pose not in corrected:
                     cut = replace(
                         result,
                         indices=result.indices[: args.modes],
@@ -318,10 +340,10 @@ def infer(row, *, args):
                         input_energy=result.input_energy[: args.modes],
                     )
                     final = fender.refine_result(prep.receptor, prep.graph, cut, prep.chain)
-                    corrected[ids] = "".join(
+                    corrected[key_pose] = "".join(
                         Chem.MolToMolBlock(place(prep.graph, points)) + "$$$$\n" for points in final.xyz
                     )
-                path.write_text(corrected[ids])
+                path.write_text(corrected[key_pose])
                 results[name] = dict(sha256=sha(path), selected=ids)
         record = dict(
             panel=panel,
@@ -342,12 +364,16 @@ def run(args):
     if args.other_cache is not None and (
         args.search != "ordinary"
         or args.cache == args.other_cache
-        or set(args.methods) - {"blend", "bayes", "trust", "tree", "graph", "lanyard", "posterior"}
+        or set(args.methods) - {"blend", "bayes", "trust", "tree", "graph", "lanyard", "posterior", *MOVEMENT}
     ):
         raise ValueError("Use separate caches and joint scoring methods for paired searches")
-    if set(args.methods) & {"lanyard", "posterior"}:
+    if set(args.methods) & {"lanyard", "posterior", *MOVEMENT}:
         if not args.coefficients or len(args.coefficients) != 2 + len(args.graphs) + len(args.trees):
             raise ValueError("Supply the fitted model weights in ensemble order")
+        if sum(args.coefficients[:-1]) <= 0 or not np.isfinite(args.coefficients).all():
+            raise ValueError("Calibration must use finite weights with positive overall influence")
+    if any(MOVEMENT[k].get("learned") for k in set(args.methods) & MOVEMENT.keys()) and not args.helm:
+        raise ValueError("Provide a trained Helm model for learned corrections")
     if not args.trees and set(args.methods) & {
         "keep9",
         "keep",
@@ -364,12 +390,14 @@ def run(args):
     rows = problems(args.inputs, args.panels, args.limit)
     args.trees = tuple((str(p), sha(p)) for p in args.trees)
     args.graphs = tuple((str(p), sha(p)) for p in args.graphs)
+    args.helm = tuple((str(p), sha(p)) for p in args.helm)
     args.output.mkdir(parents=True, exist_ok=False)
     for panel in args.panels:
         for method in args.methods:
             (args.output / panel / method).mkdir(exist_ok=True, parents=True)
     config = dict(
         coefficients=args.coefficients,
+        helm=[k[1] for k in args.helm],
         trees=[k[1] for k in args.trees],
         graphs=[k[1] for k in args.graphs],
         budget=args.budget,
@@ -408,6 +436,7 @@ if __name__ == "__main__":
     p.add_argument("--coefficients", type=float, nargs="+")
     p.add_argument("--trees", type=Path, action="append", default=[])
     p.add_argument("--graphs", type=Path, action="append", default=[])
+    p.add_argument("--helm", type=Path, action="append", default=[])
     p.add_argument("--search", choices=["ordinary", "kestrel", "shapes", "contacts"], default="ordinary")
     p.add_argument("--budget", choices=BUDGETS, default="full")
     p.add_argument("--seed", type=int, default=17)

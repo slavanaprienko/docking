@@ -74,12 +74,31 @@ def check_bundled(study, nine, text, page):
     require(snapshot(text, "main").split("\n\n", 1)[1] in page, "Published comparison table differs")
 
 
+def flags():
+    """Use the production profile names and measurement arguments for copyable flags."""
+    from .nine import GRID
+    from .presets import PRESETS
+    from .run import recipe
+
+    result = {}
+    for code, name in NAMES.items():
+        if code == "v015":
+            continue
+        profile, budget, box = recipe(code)
+        command = f"--profile {profile} --search-budget {budget} --threads 1 --modes 9 --seed 17"
+        result[name] = dict(flags=command + (" --box-only" if box else ""),
+                            ordinary=code in GRID, preset=code in PRESETS)
+    return result
+
+
 def render(text):
     rows = tables(text)
     template = (ROOT / "viewer.html.in").read_text(encoding="utf-8")
-    require(template.count("/*DATA*/") == 1, "Missing data slot")
+    require(template.count("/*DATA*/") == template.count("/*OPTIONS*/") == 1, "Missing data slot")
     # Only JSON-encoded data enters the script. Labels are written with textContent.
-    return template.replace("/*DATA*/", json.dumps(rows, separators=(",", ":")).replace("<", "\\u003c"))
+    def encoded(obj):
+        return json.dumps(obj, separators=(",", ":")).replace("<", "\\u003c")
+    return template.replace("/*OPTIONS*/", encoded(flags())).replace("/*DATA*/", encoded(rows))
 
 
 def main():

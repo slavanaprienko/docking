@@ -37,6 +37,8 @@ circle{fill:var(--mark);stroke:white;stroke-width:1.25;cursor:pointer}
 circle.selected{stroke:#17293c;stroke-width:2.5}
 #detail{font-size:14px;font-weight:560;min-height:22px;text-align:center;color:var(--ink)}
 .note{font-size:13px}
+#option{display:block;text-align:center;overflow-wrap:anywhere;min-height:1.5em;background:#f1f6f7;color:#214257;font:13px/1.55 ui-monospace,monospace;border-radius:5px;padding:7px 10px;margin:9px auto;user-select:all}
+label:has(:disabled){color:var(--muted);opacity:.7}
 .outer{overflow:auto;background:white;border-radius:9px;border:1px solid var(--rule)}
 table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;text-align:right}
 th,td{padding:10px 13px;border-bottom:1px solid #e7edf0}
@@ -67,6 +69,7 @@ tbody tr:last-child>*{border:0}
 <nav aria-label="Filters">
   <span id="summary" aria-live="polite"></span>
   <div><label><input type="checkbox" id="frontier"> Frontier only</label>
+  <label><input type="checkbox" id="trimOnly"> Trim 0.16 settings only</label>
   <label><input type="checkbox" id="boxes" checked> Include box controls</label></div>
 </nav>
 <section class="panel">
@@ -75,7 +78,8 @@ tbody tr:last-child>*{border:0}
   </div>
   <svg id="plot" role="img" aria-label="Scatter plot. Faster to the left and higher accuracy at the top. Exact values in the table."></svg>
   <div id="detail"></div>
-  <p class="note">Seconds per command on a logarithmic scale. Higher points recover more poses. Select a point or focus a table row for details.</p>
+  <code id="option" tabindex="0" aria-label="Selected run flags or comparison source"></code>
+  <p class="note">Seconds per command on a logarithmic scale. Higher points recover more poses. Select a point or focus a table row for details. Append the flags to a Trim CPU command with your receptor, ligand, site and output options. Use <code>--box-only</code> only with <code>--site</code> or <code>--cocrystal-instance</code>.</p>
 </section>
 <div class="outer" role="region" aria-label="Sortable results" tabindex="0">
   <table aria-label="CPU results">
@@ -87,7 +91,7 @@ tbody tr:last-child>*{border:0}
 <p>Each command requests up to nine poses. Only the first counts. A hit requires a symmetry-aware heavy-atom RMSD of 2 Å or less and all 20 PoseBusters checks on that pose before any separate relaxation. All failures count as misses.</p>
 <p>Every workflow starts with the same receptor, query conformer and pocket definition. A different bound molecule can mark the site. All workflows use the resulting box. Trim can also use the molecule’s shape and elements. Box controls keep the bounds and discard the marker. Fractions scale the native search budget. Bold names mark the four Trim profiles at their default budgets.</p>
 <p>Each case used one pinned logical CPU on the same AMD EPYC 9575F host for all engines. Timings cover startup, internal preparation, search, ranking and output. They use the cases with recorded calls for every configuration. P95 is the nearest-rank 95th percentile. External conversion and independent evaluation are separate.</p>
-<p>The frontier includes configurations for which no other measured configuration is at least as fast and accurate and strictly better on one measure. The flag uses all configurations in the selected dataset, even when a filter hides some. Small differences can reflect sampling variation.</p>
+<p>The frontier includes configurations for which no other measured configuration is at least as fast and accurate and strictly better on one measure. The full view uses all 35 rows to set this flag, even when box controls are hidden. Select <b>Trim 0.16 settings only</b> to rescale the axes and recompute the frontier among the 24 current settings. Small differences can reflect sampling variation.</p>
 <p>The main suite has 2,772 cases. Reverse Astex and PoseX-SD are separate studies. The 16 alternative markers repeat existing Astex cases. Two secondary counts exclude eight cases with retired entries and five repeated inputs. The main totals keep every case. Subsets can overlap.</p>
 <p><a href="https://github.com/slavanaprienko/docking/tree/v0.16.0/benchmarks/pareto">Protocol, CSV and paired intervals</a> · <a href="https://github.com/slavanaprienko/docking-benchmarks">Independent benchmark data</a></p>
 </section>
@@ -104,7 +108,13 @@ const panelNames={
   'Panel tide':'Tide, original','Panel tide-added':'Tide, added','Astex':'Astex Non-native','PoseBusters':'PoseBusters v2'
 }
 const aliases=new Set(['Panel astex','Panel posex','Panel posebusters'])
-const defaults=new Set(['Trim Sprint 1/32','Trim Scout 1/16','Trim Cruise 1/4','Trim Deep full'])
+const options=/*OPTIONS*/
+function domain(){
+  const rows=data[get('panel').value]
+  if(!get('trimOnly').checked)return rows
+  const selected=rows.filter(q=>options[q.name]?.ordinary)
+  return selected.map(q=>({...q,best:!selected.some(p=>p.mean<=q.mean && p.hits>=q.hits && (p.mean<q.mean || p.hits>q.hits))}))
+}
 let sort='rate', dir=-1, shown=[], active=null
 const percent=q=>q.rate.toFixed(1)+'%'
 const format=x=>x.toLocaleString('en-US')
@@ -137,6 +147,8 @@ function select(i){
   active=shown[i].name
   for(const el of document.querySelectorAll('[data-i]'))el.classList.toggle('selected',Number(el.dataset.i)===i)
   const q=shown[i]
+  get('option').textContent=options[q.name]?.flags ||
+    (q.reference?'See the independent benchmark for the exact '+q.name+' invocation.':'Uses the separate v0.15.0 checkout.')
   get('detail').textContent=q.name+'  ·  '+format(q.hits)+'/'+format(q.n)+' valid ('+percent(q)+')  ·  '+q.mean.toFixed(3)+' s mean'
 }
 function draw(){
@@ -144,7 +156,7 @@ function draw(){
   svg.replaceChildren()
   const w=svg.clientWidth,h=svg.clientHeight,L=49,R=w-25,T=14,B=h-34
   if(R<=L||!shown.length)return
-  const all=data[get('panel').value]
+  const all=domain()
   const logs=all.map(q=>Math.log10(q.mean))
   const lo=Math.min(...logs)-.07,hi=Math.max(...logs)+.07
   const ymax=Math.min(100,10*Math.ceil((Math.max(...all.map(q=>q.rate))+2)/10))
@@ -174,12 +186,16 @@ function draw(){
   mark('polyline',{points:winners.map(q=>x(q.mean)+','+y(q.rate)).join(' '),class:'route'})
   for(const [i,q] of shown.entries()){
     const dot=mark('circle',{cx:x(q.mean),cy:y(q.rate),r:q.best?6:4.5,class:color(q),'data-i':i})
+    const hint=document.createElementNS('http://www.w3.org/2000/svg','title')
+    hint.textContent=q.name+' · '+percent(q)+' · '+q.mean.toFixed(3)+' s'
+    dot.append(hint)
     dot.onpointerenter=dot.onclick=()=>select(i)
   }
   select(shown.findIndex(q=>q.name===active))
 }
 function render(){
-  const all=data[get('panel').value]
+  const all=domain()
+  get('boxes').disabled=get('trimOnly').checked
   shown=all.filter(q=>(!get('frontier').checked||q.best)&&(get('boxes').checked||!q.name.endsWith(' · box')))
   shown.sort((a,b)=>(sort==='name'?a.name.localeCompare(b.name):a[sort]-b[sort])*dir||b.rate-a.rate||a.mean-b.mean)
   get('summary').textContent=shown.length+' of '+all.length+' configurations  ·  '+format(all[0].n)+' cases  ·  '+format(all[0].timed)+' timed per configuration'
@@ -198,7 +214,8 @@ function render(){
     const title=node(tr,'th',null)
     title.scope='row'
     const name=node(title,'span',q.name,'engine')
-    if(defaults.has(q.name))name.style.fontWeight=700
+    if(options[q.name]?.preset)name.style.fontWeight=700
+    if(options[q.name])tr.title=options[q.name].flags
     if(q.best)node(name,'span','FRONTIER','flag')
     const hit=node(tr,'td',percent(q),'primary')
     node(node(hit,'span',null,'track'),'i',null).style.width=q.rate+'%'
@@ -206,10 +223,11 @@ function render(){
     for(const key of ['mean','median','p95'])node(tr,'td',q[key].toFixed(3))
   }
   get('detail').textContent=''
-  active=shown[0]?.name
+  get('option').textContent=shown.length?'':'No configurations match. Show the box controls or clear the frontier filter.'
+  if(!shown.some(q=>q.name===active))active=shown[0]?.name
   draw()
 }
-for(const id of ['panel','boxes','frontier'])get(id).onchange=render
+for(const id of ['panel','boxes','frontier','trimOnly'])get(id).onchange=render
 window.addEventListener('resize',draw)
 render()
 </script>

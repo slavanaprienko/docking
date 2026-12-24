@@ -96,6 +96,52 @@ def intervals(cases, contrasts, *, repeats=10000, seed=17):
     return [(percentile(sample, .025), percentile(sample, .975)) for sample in samples]
 
 
+def frontier_frequency(cases, results, common, *, repeats=10000, seed=17):
+    """Resample receptor groups and recompute *both* coordinates of each point.
+
+    Each family's original number of cases gives its weight for hits. Its number
+    of common timed cases gives its weight for the clock. A failed conversion
+    remains a miss even when it has no clock.
+    """
+    require(repeats > 0 and cases and results, "Empty frontier study")
+    timed = set(common)
+    require(timed <= cases.keys() and len(timed) == len(common), "Invalid clock subset")
+    methods = list(results)
+    groups = defaultdict(lambda: defaultdict(list))
+    for key, case in sorted(cases.items()):
+        groups[case.family][case.group].append(key)
+    strata = []
+    for _, grouped in sorted(groups.items()):
+        full = list(grouped.values())
+        clocks = [[k for k in g if k in timed] for g in full]
+        ns, nt = list(map(len, full)), list(map(len, clocks))
+        require(len(ns) >= 2 and sum(nt), "Insufficient independent groups or timing coverage")
+        columns = []
+        for key in methods:
+            scores = results[key]
+            hits = [sum(scores[k].hit for k in g) for g in full]
+            times = [sum(scores[k].seconds for k in g) for g in clocks]
+            columns.append((hits, times))
+        strata.append((ns, nt, sum(ns), sum(nt), columns))
+    rng = Random(seed)
+    kept = dict.fromkeys(methods, 0)
+    for _ in range(repeats):
+        hits = [0.] * len(methods)
+        times = [0.] * len(methods)
+        for ns, nt, count, timed_count, columns in strata:
+            draw = rng.choices(range(len(ns)), k=len(ns))
+            n = sum(map(nt.__getitem__, draw))
+            require(n > 0, "Resample has no timed observations in a family")
+            hit_scale = count / sum(map(ns.__getitem__, draw))
+            time_scale = timed_count / n
+            for i, (h, t) in enumerate(columns):
+                hits[i] += hit_scale * sum(map(h.__getitem__, draw))
+                times[i] += time_scale * sum(map(t.__getitem__, draw))
+        for name in frontier(dict(zip(methods, zip(times, hits)))):
+            kept[name] += 1
+    return {key: n / repeats for key, n in kept.items()}
+
+
 def macro(cases, outcomes):
     grouped = defaultdict(list)
     for k, case in cases.items():

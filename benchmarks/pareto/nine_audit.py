@@ -10,14 +10,14 @@ from tempfile import TemporaryDirectory
 
 from .companion import EXTRA
 from .export import load, pose_digest, read_scores, scores, table, verify_run
-from .nine import ALL, METHODS, first_pose
+from .nine import ALL, CLOCK_SHA, METHODS, first_pose
 from .run import order
 from .stage import sha
 from .study import (Case, COLD_COMMIT, COLUMNS, LEGACY_COMMIT, RESULTS, digest, independent_roster,
                     outcome, read, require, verify_inputs)
 
 VERSIONS = dict(inference=COLD_COMMIT, previous=LEGACY_COMMIT,
-                runner="916c06709fb2996ddae7142a32a9d6011eeec1e8")
+                runner="a5fb20e72230f464d471989f53424a4131e10120")
 LOCATION = RESULTS.parent / "nine"
 FIELDS = (*COLUMNS, "cpu", "order", "count")
 
@@ -60,6 +60,7 @@ def verify_extra(path, spec):
 
 
 def validate_spec(spec):
+    require(spec["timer_sha256"] == CLOCK_SHA and spec["timeout_seconds"] == 300, "Unexpected clock")
     require(spec["workers"] == 32 and "EPYC 9575F" in spec["cpu"], "Unexpected shared processor")
     require(spec["modes"] == 9 and spec["cold"] and tuple(spec["treatments"]) == METHODS
             and spec["cases"] == 3628 and spec["remap"] is None, "Incomplete or remapped comparison")

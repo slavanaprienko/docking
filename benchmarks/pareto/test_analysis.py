@@ -34,6 +34,59 @@ class StatisticsTests(unittest.TestCase):
         self.assertEqual(sum(row.hit for row in values[name].values()), 1)
         self.assertEqual(leaders, {name})
 
+    def test_viewer_requires_all_engines_and_escapes_labels(self):
+        import csv
+        import io
+        from .compare import NAMES
+        from .view import CONTROLS, render
+        out = io.StringIO()
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow("subset engine cases valid_top1 valid_percent within_2A errors "
+                        "common_timed mean_s median_s p95_s frontier".split())
+        for name in set(NAMES.values()) | CONTROLS:
+            writer.writerow(["All cases", name, 4, 2, "50.0000", 3, 0, 4, 1., 1., 1., 1])
+        rows = out.getvalue()
+        with_extra = rows + "\n".join(rows.splitlines()[1:]).replace("All cases", "</script>")
+        html = render(with_extra)
+        self.assertEqual(html.count("</script>"), 1)
+        self.assertNotIn("/*DATA*/", html)
+        for invalid in (rows + rows.splitlines()[-1], "\n".join(rows.splitlines()[:-1]),
+                        rows.replace("50.0000", "80.0000", 1)):
+            with self.assertRaises(ValueError):
+                render(invalid)
+
+    def test_complete_profile_grid_plus_controls(self):
+        from .nine import GRID, METHODS
+        from .run import recipe
+        from .study import COLD
+        self.assertEqual(len(METHODS), 30)
+        self.assertTrue(set(COLD) <= set(METHODS))
+        self.assertEqual(sum(k.endswith("-box") for k in METHODS), 5)
+        profiles = ("sprint", "scout", "cruise", "deep")
+        settings = ("thirtysecond", "sixteenth", "eighth", "quarter", "half", "full")
+        self.assertEqual({recipe(k) for k in GRID},
+                         {(p, b, False) for p in profiles for b in settings})
+
+    def test_frontier_resamples_same_groups_for_cost_and_hits(self):
+        from .analysis import frontier_frequency
+        cases = {i: Case("astex", "occupied", str(i // 2)) for i in range(4)}
+        def paired(times, flags):
+            return {i: Outcome(bool(flags[i]), bool(flags[i]), t, "", "")
+                    for i, t in enumerate(times)}
+        # The common roster excludes key 3, but its hit still breaks a tie on accuracy.
+        x = paired([1., 1., 1., None], [0, 0, 0, 0])
+        y = paired([1., 1., 1., 1000.], [0, 0, 0, 1])
+        z = paired([2., 2., 2., .01], [0, 0, 0, 0])
+        freq = frontier_frequency(cases, dict(a=x, b=y, c=z), [0, 1, 2], repeats=1000)
+        self.assertEqual((freq["b"], freq["c"]), (1., 0.))
+        self.assertAlmostEqual(freq["a"], .25, delta=.05)
+        # Both thresholds and relative clocks change if we resample the second group.
+        a = paired([1., 1., 3., 3.], [1]*4)
+        b = paired([2., 2., 2., 2.], [1]*4)
+        freq = frontier_frequency(cases, dict(a=a, b=b), list(cases), repeats=1000)
+        self.assertAlmostEqual(freq["a"], .75, delta=.05)
+        self.assertAlmostEqual(freq["b"], .75, delta=.05)
+
     def test_nonfinite_scores_and_times(self):
         row = dict(error="", rmsd_angstrom="2.0", checks="1"*20, within_2A="1", valid_top1="1",
                    seconds="0.4", pose="valid")

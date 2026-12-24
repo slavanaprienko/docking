@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Docking 0.16 · CPU comparison</title>
+<style>
+:root{color-scheme:light;--ink:#162a37;--muted:#465f70;--subtle:#718493;--rule:#d9e2e7;--bg:#f3f7f8;--front:#007464;--trim:#436a92;--other:#ad4d22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1216px;margin:auto;padding:34px 28px 70px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding-bottom:19px;border-bottom:1px solid var(--rule);align-items:end}
+h1{margin:0;font-size:clamp(26px,3.2vw,42px);letter-spacing:-.04em;line-height:1.15}
+h2{font-size:18px;margin:0}
+a{color:#164e74;text-underline-offset:3px}
+p{margin:8px 0;color:var(--muted)}
+.eyebrow{font-size:12px;letter-spacing:.095em;font-weight:720;color:var(--front);text-transform:uppercase;margin:0 0 6px}
+label,button,select{font-size:14px;color:inherit;font-family:inherit}
+button,select{cursor:pointer}
+select{display:block;max-width:100%;padding:8px 10px;background:white;border:1px solid #aabac4;border-radius:6px;font-weight:620}
+nav{margin:17px 0}
+nav div{display:flex;gap:17px;flex-wrap:wrap;align-items:center}
+label{display:flex;align-items:center;gap:8px;max-width:100%}
+input{accent-color:var(--front);margin:0;height:16px;width:16px}
+.panel{padding:18px 20px;background:white;border-radius:10px;border:1px solid var(--rule);margin:16px 0}
+.legend{display:inline-flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.legend span:before,.engine:before{content:"";display:inline-block;height:9px;width:9px;background:var(--mark);border-radius:50%;margin-right:7px}
+.best{--mark:var(--front)}
+.trim{--mark:var(--trim)}
+.other{--mark:var(--other)}
+svg{display:block;width:100%;height:260px;overflow:visible;margin:8px auto}
+.grid{stroke:#e0e7eb;stroke-width:1}
+.tick{fill:var(--muted);font:12px system-ui,sans-serif}
+.route{fill:none;stroke:#72b9ae;stroke-width:2;stroke-dasharray:4 4}
+circle{fill:var(--mark);stroke:white;stroke-width:1.25;cursor:pointer}
+circle.selected{stroke:#17293c;stroke-width:2.5}
+#detail{font-size:14px;font-weight:560;min-height:22px;text-align:center;color:var(--ink)}
+.note{font-size:13px}
+.outer{overflow:auto;background:white;border-radius:9px;border:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;text-align:right}
+th,td{padding:10px 13px;border-bottom:1px solid #e7edf0}
+th{font-weight:560}
+th:first-child{text-align:left}
+thead{background:#e9f0f3;color:#31495a}
+thead button{background:none;border:0;font-weight:650;padding:3px 0;white-space:nowrap}
+th[aria-sort=ascending] button:after{content:" ↑"}
+th[aria-sort=descending] button:after{content:" ↓"}
+td.primary{font-weight:700;min-width:9em}
+.track{display:block;background:#e9eff1;height:3px;margin-top:4px}
+.track i{display:block;height:100%;background:var(--mark)}
+tbody tr.selected,tbody tr:hover{background:#eef6f8}
+tbody tr:last-child>*{border:0}
+.engine{display:flex;align-items:center}
+.engine .flag{margin-left:9px;color:var(--front);font-size:11px;letter-spacing:.03em;font-weight:700}
+.help{max-width:100ch;margin-top:24px}
+.help p{font-size:14px;line-height:1.6}
+:focus-visible{outline:2px solid #1473a5;outline-offset:3px}
+@media(max-width:750px){main{padding:18px 12px}select{min-width:0;width:100%}label[for=panel]{width:100%}.panel{padding:15px 12px}table{font-size:13px}td,th{padding:9px 8px}svg{height:225px}#detail{min-height:42px}th:first-child{position:sticky;left:0;background:inherit}tr{background:white}thead tr{background:#e9f0f3}}
+@media print{body{background:white;font-size:11px}main{padding:0}nav div,.note{display:none}td,th{padding:4px}table{font-size:11px}svg{height:180px}tr{break-inside:avoid}}
+</style>
+<main>
+<header>
+  <div><p class="eyebrow">Docking 0.16 / CPU benchmarks</p><h1>First-pose accuracy and speed</h1></div>
+  <label for="panel">Dataset<select id="panel"></select></label>
+</header>
+<nav aria-label="Filters">
+  <span id="summary" aria-live="polite"></span>
+  <div><label><input type="checkbox" id="frontier"> Frontier only</label>
+  <label><input type="checkbox" id="boxes" checked> Include box controls</label></div>
+</nav>
+<section class="panel">
+  <div class="row"><h2>Valid first poses vs. mean time</h2>
+    <div class="legend"><span class="best">Frontier</span><span class="trim">Other Trim runs</span><span class="other">Other engines</span></div>
+  </div>
+  <svg id="plot" role="img" aria-label="Scatter plot. Faster to the left and higher accuracy at the top. Exact values in the table."></svg>
+  <div id="detail"></div>
+  <p class="note">Seconds per command on a logarithmic scale. Higher points recover more poses. Select a point or focus a table row for details.</p>
+</section>
+<div class="outer" role="region" aria-label="Sortable results" tabindex="0">
+  <table aria-label="CPU results">
+    <thead><tr id="head"></tr></thead><tbody id="rows"></tbody>
+  </table>
+</div>
+<section class="help">
+<h2>Reading the results</h2>
+<p>Each command requests up to nine poses. Only the first counts. A hit requires a symmetry-aware heavy-atom RMSD of 2 Å or less and all 20 PoseBusters checks on that pose before any separate relaxation. All failures count as misses.</p>
+<p>Every workflow starts with the same receptor, query conformer and pocket definition. A different bound molecule can mark the site. All workflows use the resulting box. Trim can also use the molecule’s shape and elements. Box controls keep the bounds and discard the marker. Fractions scale the native search budget. Bold names mark the four Trim profiles at their default budgets.</p>
+<p>Each case used one pinned logical CPU on the same AMD EPYC 9575F host for all engines. Timings cover startup, internal preparation, search, ranking and output. They use the cases with recorded calls for every configuration. External conversion and independent evaluation are separate.</p>
+<p>The frontier includes configurations for which no other measured configuration is at least as fast and accurate and strictly better on one measure. The flag uses all configurations in the selected dataset, even when a filter hides some. Small differences can reflect sampling variation.</p>
+<p>The main suite has 2,772 cases. Reverse Astex and PoseX-SD are separate studies. The 16 alternative markers repeat existing Astex cases. Subsets can overlap.</p>
+<p><a href="https://github.com/slavanaprienko/docking/tree/v0.16.0/benchmarks/pareto">Protocol, CSV and paired intervals</a> · <a href="https://github.com/slavanaprienko/docking-benchmarks">Independent benchmark data</a></p>
+</section>
+<noscript>This offline report needs JavaScript to sort the results. The comparison CSV is available from the protocol link.</noscript>
+</main>
+<script>
+"use strict"
+const data=/*DATA*/
+const get=id=>document.getElementById(id)
+const columns={name:'Configuration',rate:'Valid top-1',hits:'Hits',near:'Within 2 Å',errors:'Errors',mean:'Mean s',median:'Median s',p95:'P95 s'}
+const panelNames={
+  'Panel astex-reverse':'Reverse Astex','Panel redocking':'PoseX-SD redocking','Panel astex-sites':'Astex alternative markers',
+  'Panel posex-added':'PoseX-CD, added','Panel wierbowski':'Wierbowski, original','Panel wierbowski-added':'Wierbowski, added',
+  'Panel tide':'Tide, original','Panel tide-added':'Tide, added','Astex':'Astex Non-native','PoseBusters':'PoseBusters v2'
+}
+const aliases=new Set(['Panel astex','Panel posex','Panel posebusters'])
+const defaults=new Set(['Trim Sprint 1/32','Trim Scout 1/16','Trim Cruise 1/4','Trim Deep full'])
+let sort='rate', dir=-1, shown=[], active=null
+const percent=q=>q.rate.toFixed(1)+'%'
+const format=x=>x.toLocaleString('en-US')
+const color=q=>q.best?'best':q.reference?'other':'trim'
+function node(parent,tag,content,cls){
+  const el=document.createElement(tag)
+  if(content!==null)el.textContent=content
+  if(cls)el.className=cls
+  parent.append(el)
+  return el
+}
+for(const [id,rows] of Object.entries(data)){
+  if(aliases.has(id))continue
+  const option=node(get('panel'),'option',(panelNames[id]||id)+' ('+format(rows[0].n)+')')
+  option.value=id
+  for(const q of rows)q.rate=100*q.hits/q.n
+}
+for(const [key,label] of Object.entries(columns)){
+  const th=node(get('head'),'th',null)
+  th.scope='col'
+  const button=node(th,'button',label)
+  button.onclick=()=>{
+    dir=sort===key?-dir:(['hits','near','rate'].includes(key)?-1:1)
+    sort=key
+    render()
+  }
+}
+function select(i){
+  if(i<0||!shown[i])return
+  active=shown[i].name
+  for(const el of document.querySelectorAll('[data-i]'))el.classList.toggle('selected',Number(el.dataset.i)===i)
+  const q=shown[i]
+  get('detail').textContent=q.name+'  ·  '+format(q.hits)+'/'+format(q.n)+' valid ('+percent(q)+')  ·  '+q.mean.toFixed(3)+' s mean'
+}
+function draw(){
+  const svg=get('plot')
+  svg.replaceChildren()
+  const w=svg.clientWidth,h=svg.clientHeight,L=49,R=w-25,T=14,B=h-34
+  if(R<=L||!shown.length)return
+  const all=data[get('panel').value]
+  const logs=all.map(q=>Math.log10(q.mean))
+  const lo=Math.min(...logs)-.07,hi=Math.max(...logs)+.07
+  const ymax=Math.min(100,10*Math.ceil((Math.max(...all.map(q=>q.rate))+2)/10))
+  const ymin=Math.max(0,10*Math.floor((Math.min(...all.map(q=>q.rate))-2)/10))
+  function mark(tag,attrs,text){
+    const el=document.createElementNS('http://www.w3.org/2000/svg',tag)
+    for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+    if(text)el.textContent=text
+    svg.append(el)
+    return el
+  }
+  const x=t=>L+(R-L)*(Math.log10(t)-lo)/(hi-lo)
+  const y=p=>B-(B-T)*(p-ymin)/(ymax-ymin)
+  for(let p=ymin;p<=ymax;p+=(ymax-ymin>60?20:10)){
+    mark('line',{x1:L,x2:R,y1:y(p),y2:y(p),class:'grid'})
+    mark('text',{x:L-9,y:y(p)+4,'text-anchor':'end',class:'tick'},p+'%')
+  }
+  let last=-Infinity
+  for(let e=Math.floor(lo);e<=Math.ceil(hi);e++)for(const m of [1,2,5]){
+    const s=Number((10**e*m).toPrecision(3)),pos=x(s)
+    if(pos<L||pos>R||pos-last<(w<550?46:54))continue
+    mark('line',{x1:pos,x2:pos,y1:T,y2:B,class:'grid'})
+    mark('text',{x:pos,y:B+23,'text-anchor':'middle',class:'tick'},s+' s')
+    last=pos
+  }
+  const winners=shown.filter(q=>q.best).sort((a,b)=>a.mean-b.mean)
+  mark('polyline',{points:winners.map(q=>x(q.mean)+','+y(q.rate)).join(' '),class:'route'})
+  for(const [i,q] of shown.entries()){
+    const dot=mark('circle',{cx:x(q.mean),cy:y(q.rate),r:q.best?6:4.5,class:color(q),'data-i':i})
+    dot.onpointerenter=dot.onclick=()=>select(i)
+  }
+  select(shown.findIndex(q=>q.name===active))
+}
+function render(){
+  const all=data[get('panel').value]
+  shown=all.filter(q=>(!get('frontier').checked||q.best)&&(get('boxes').checked||!q.name.endsWith(' · box')))
+  shown.sort((a,b)=>(sort==='name'?a.name.localeCompare(b.name):a[sort]-b[sort])*dir||b.rate-a.rate||a.mean-b.mean)
+  get('summary').textContent=shown.length+' of '+all.length+' configurations  ·  '+format(all[0].n)+' cases  ·  '+format(all[0].timed)+' timed per configuration'
+  const tbody=get('rows')
+  tbody.replaceChildren()
+  for(const [i,key] of Object.keys(columns).entries()){
+    const th=get('head').children[i]
+    if(key===sort)th.setAttribute('aria-sort',dir>0?'ascending':'descending')
+    else th.removeAttribute('aria-sort')
+  }
+  for(const [i,q] of shown.entries()){
+    const tr=node(tbody,'tr',null,color(q))
+    tr.tabIndex=0
+    tr.dataset.i=i
+    tr.onfocus=tr.onclick=tr.onpointerenter=()=>select(i)
+    const title=node(tr,'th',null)
+    title.scope='row'
+    const name=node(title,'span',q.name,'engine')
+    if(defaults.has(q.name))name.style.fontWeight=700
+    if(q.best)node(name,'span','FRONTIER','flag')
+    const hit=node(tr,'td',percent(q),'primary')
+    node(node(hit,'span',null,'track'),'i',null).style.width=q.rate+'%'
+    for(const key of ['hits','near','errors'])node(tr,'td',format(q[key]))
+    for(const key of ['mean','median','p95'])node(tr,'td',q[key].toFixed(3))
+  }
+  get('detail').textContent=''
+  active=shown[0]?.name
+  draw()
+}
+for(const id of ['panel','boxes','frontier'])get(id).onchange=render
+window.addEventListener('resize',draw)
+render()
+</script>
+</html>

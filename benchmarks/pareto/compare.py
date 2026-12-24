@@ -1,5 +1,5 @@
 """Read the separate independent comparison by case and CPU assignment."""
-from .analysis import describe, difference, frontier, macro, partitions, ready
+from .analysis import describe, difference, frontier, frontier_frequency, macro, partitions, ready
 from .nine import METHODS
 from .report import effect_table, family_table, fmt, joint, page, table
 from .study import title
@@ -42,6 +42,13 @@ def ranking(values, metrics, best):
                       all_cases["errors"], fmt(d["mean"]), fmt(d["median"]), fmt(d["p95"])])
     return table(["CPU engine", "Valid first poses", "Within 2 Å", "Errors", "Mean s", "Median s",
                   "P95 s"], lines)
+
+
+def frontier_table(cases, results, common, leading, repeats):
+    frequency = frontier_frequency(cases, results, common, repeats=repeats)
+    return table(["Configuration", "Observed frontier", "On frontier in resamples"], [
+        [name, "Yes" if name in leading else "No", f"{100*frequency[name]:.1f}%"]
+        for name in results])
 
 
 def comparison_csv(study, nine, externals):
@@ -96,6 +103,7 @@ def comparisons(study, nine, externals, repeats=10000):
     sections = [
         "These CPU commands ran on one AMD EPYC 9575F host. All programs for a given case used "
         "the same pinned logical CPU, one thread, seed 17 and a request for up to nine poses. "
+        "One launcher enforces a 300-second command limit and records elapsed time for every program. "
         "The comparator jobs and Trim jobs ran in separate time windows. The worker had 32 logical "
         "CPUs on 16 physical cores.",
         "Each workflow starts from the same receptor, query and pocket source. For marked sites every "
@@ -121,6 +129,12 @@ def comparisons(study, nine, externals, repeats=10000):
         "Each direction runs from the first named configuration to the second. The intervals resample "
         "registered groups within each family. See [uncertainty](COMPONENTS.md#uncertainty) for details.",
         effect_table(cases, comparisons, repeats),
+        "## How stable is the speed–accuracy frontier?",
+        f"We resampled whole receptor groups {repeats:,} times within datasets and recomputed both "
+        "accuracy and mean time for each sample. Every configuration saw the same draws. We kept "
+        "each dataset’s original weight for accuracy and its share of the common calls for timing. "
+        "This measures sensitivity to case mix. Repeating the run on a different CPU may change the timings.",
+        frontier_table(cases, main, common, leading, repeats),
         "## Additional tests",
         "The 488 reversed Astex cross-docks change which ligand is being predicted. The 352 PoseX-SD "
         "cases are redocks. Neither changes the denominator above. The final column repeats 16 existing "

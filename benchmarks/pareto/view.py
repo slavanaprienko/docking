@@ -1,0 +1,58 @@
+"""Build an offline copy of the same-host CPU comparison from the published CSV."""
+import argparse
+import csv
+import io
+import json
+from pathlib import Path
+
+from .compare import NAMES
+from .study import ROOT, finite, require
+
+CONTROLS = {"GNINA default", "GNINA fast", "AutoDock Vina", "QuickVina 2", "smina"}
+
+
+def tables(text):
+    result = {}
+    for row in csv.DictReader(io.StringIO(text)):
+        name = row["engine"]
+        group = result.setdefault(row["subset"], {})
+        require(name not in group, f"Duplicate result for {name}")
+        n, common, hits, near, errors, best = (
+            int(row[key]) for key in ("cases", "common_timed", "valid_top1", "within_2A", "errors", "frontier"))
+        require(0 < common <= n and 0 <= hits <= near <= n and 0 <= errors <= n,
+                f"Invalid coverage or count for {name}")
+        require(row["valid_percent"] == f"{100*hits/n:.4f}", f"Inconsistent accuracy for {name}")
+        mean, med, p95 = (finite(row[key], positive=True) for key in ("mean_s", "median_s", "p95_s"))
+        require(p95 >= med and best in (0, 1), f"Invalid clock or frontier flag for {name}")
+        group[name] = dict(name=name, n=n, timed=common, hits=hits, near=near, errors=errors,
+                           mean=mean, median=med, p95=p95, best=best, reference=name in CONTROLS)
+    require("All cases" in result, "Missing main table")
+    for subset, group in result.items():
+        require(set(group) == set(NAMES.values()) | CONTROLS, f"Incomplete table for {subset}")
+        require(len({(r["n"], r["timed"]) for r in group.values()}) == 1, "Different denominators")
+    return {key: list(rows.values()) for key, rows in result.items()}
+
+
+def render(text):
+    rows = tables(text)
+    template = (ROOT / "viewer.html.in").read_text(encoding="utf-8")
+    require(template.count("/*DATA*/") == 1, "Missing data slot")
+    # Only JSON-encoded data enters the script. Labels are written with textContent.
+    return template.replace("/*DATA*/", json.dumps(rows, separators=(",", ":")).replace("<", "\\u003c"))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="Path to a new .html file")
+    args = parser.parse_args()
+    if args.output.suffix != ".html":
+        parser.error("Choose a file ending in .html")
+    html = render((ROOT / "comparison.csv").read_text(encoding="utf-8"))
+    args.output.parent.mkdir(exist_ok=True, parents=True)
+    with args.output.open("x", encoding="utf-8") as file:
+        file.write(html)
+    print(args.output)
+
+
+if __name__ == "__main__":
+    main()

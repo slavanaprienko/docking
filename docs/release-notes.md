@@ -1,5 +1,16 @@
 # Docking release notes
 
+
+## Docking 0.15.0
+
+Trim's new CPU configuration recovers 1,321 physically valid first poses across 2,772 cases (47.7%), compared with 1,185 (42.7%) for Trim 0.14 and 1,047 (37.8%) for GNINA default. The largest expanded cross-docking panel, PoseX-CD, rises from 487/926 to 546/926. All five benchmark families improve over 0.14.
+
+- Weft conditions independent flexible ligand conformers on the earlier site molecule. Spinnaker, two Ballast checkpoints and Rigging select poses with chemical and geometric context. Fender corrects severe contacts and internal strain.
+- The benchmark suite adds 463 PoseX cases, 178 Wierbowski cases and 37 Tide cases. The full comparison retains six established engine configurations and adds Trim 0.15.
+- [Datasets and protocols](../benchmarks/README.md), [benchmark leaderboards](../benchmarks/leaderboard/README.md) and [model documentation](models.md) provide separate entry points. Frozen rosters, model hashes, per-case receipts and comparison scripts are included.
+
+Accuracy comes from fresh searches using the release configuration on the prepared benchmark inputs. Full-invocation matched timing remains available for 0.14, with separate prepared-stage receipts for 0.15. See the [complete current CPU leaderboard](../benchmarks/leaderboard/RELEASE.md) and [paired changes](../benchmarks/leaderboard/RESEARCH.md).
+
 ## Docking 0.14.0
 
 Trim 0.14 recovers 846 physically valid first poses in five known-pocket benchmarks, 74 more than 0.13.0. The largest gains are on Astex Non-native (35 cases) and PoseX Independent Pocket (24 cases).

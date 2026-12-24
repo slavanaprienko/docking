@@ -465,8 +465,13 @@ def expansion_order(board, spec, cohorts):
     return sorted(spec["engines"], key=rank)
 
 
-def expanded_cpu(board):
+def expanded_cpu(board, *, release=None):
     spec = board.registry["expanded_cpu"]
+    if release:
+        research_spec = board.registry["research"][release["research_index"]]
+        research_spec = dict(research_spec, extension=dict(research_spec["extension"], identity=release["engine"]))
+        board = expanded_research_board(board, research_spec)
+        spec = dict(spec, engines=[release["engine"], *spec["engines"]], reference=release["engine"])
     backend = spec["backend"]
     families = spec["families"]
     original = [family["original"] for family in families]
@@ -498,6 +503,15 @@ def expanded_cpu(board):
         "accuracy uses 2,772 cases. PoseBusters lacks a complete protein-group assignment, so an all-family group-bootstrap "
         "interval is unavailable.",
     ]
+    if release:
+        sections[1] = (
+            f"{release['engine']} packages the measured Weft, Spinnaker, Ballast and Rigging configuration. "
+            "The accuracy receipts come from fresh searches on all available inputs using the prepared-input evaluation harness. "
+            "Three unavailable original Astex inputs and one extension preparation failure count as misses. "
+            "The earlier engine receipts are preserved. All rows use the frozen joint endpoint before separate relaxation. "
+            "[Model configuration and evidence](../../docs/models.md) · "
+            "[Original comparator campaign](EXPANDED_CPU.md) · [Ablation results](RESEARCH.md)."
+        )
     overall = []
     for engine in expansion_order(board, spec, all_cohorts):
         old = board.combined_summary(original, backend, engine)
@@ -550,7 +564,7 @@ def expanded_cpu(board):
                              interval_text(interval), summary.missing])
             sections.extend([f"### {subtotal['title']} group comparison", table(
                 ["Engine", "Valid top-1", "Geometric top-1", "Group macro", f"Δ vs {reference}, pp [95% CI]", "Missing"], rows)])
-    return document("Expanded CPU benchmark leaderboard", sections)
+    return document(f"{release['engine']} benchmark leaderboard" if release else "Expanded CPU benchmark leaderboard", sections)
 
 
 def generate(board):
@@ -558,4 +572,6 @@ def generate(board):
                  "COHORTS.md": cohorts(board), "TIMING.md": timing(board), "RESEARCH.md": research(board)}
     if "expanded_cpu" in board.registry:
         documents["EXPANDED_CPU.md"] = expanded_cpu(board)
+    if "current_cpu_release" in board.registry:
+        documents["RELEASE.md"] = expanded_cpu(board, release=board.registry["current_cpu_release"])
     return documents

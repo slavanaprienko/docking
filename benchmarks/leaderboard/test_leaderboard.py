@@ -137,6 +137,12 @@ class ExpandedEvidenceTest(unittest.TestCase):
             durations = [value.seconds for value in view.outcomes[(cohort, "CPU", identity)].values() if value.seconds is not None]
             self.assertAlmostEqual(sum(durations) / len(durations), mean_seconds)
 
+    def test_current_release_leaderboard(self):
+        board = Leaderboard()
+        report = generate(board)["RELEASE.md"]
+        self.assertIn("| Trim 0.15 | 931/2,094 (44.5%) | 390/678 (57.5%) | 1,321/2,772 (47.7%) |", report)
+        self.assertIn("| Trim 0.15 | 240/463 (51.8%) | 84/162 (51.9%) | 222/301 (73.8%) |", report)
+
     def test_no_partial_pooling_or_cross_version_merger(self):
         board = Leaderboard()
         ids = ["posex", "posex-extension-human", "posex-extension-nonhuman"]

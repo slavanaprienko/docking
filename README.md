@@ -2,9 +2,9 @@
 
 Docking predicts small-molecule poses in known protein pockets. Use [Trim on a CPU](docking/refine/README.md) or [Mooring on an NVIDIA GPU](docking/gpu/README.md). Both accept protein and ligand files and a positioned molecule that marks the site. Trim also accepts a search box.
 
-Trim 0.14 recovered **1,185 physically valid first poses across 2,772 CPU benchmark cases**, compared with 1,047 for GNINA default and 638 for AutoDock Vina. The expanded PoseX-CD comparison is especially strong. Trim recovered **487/926 (52.6%)**, versus 383/926 (41.4%) for GNINA default. On the 463 newly added PoseX cases, mean docking time was 3.85 seconds for Trim and 97.55 seconds for GNINA default, with one CPU thread per invocation.
+Trim 0.15 combines flexible conformer search with learned pose ranking. Across 2,772 CPU benchmark cases, its release configuration recovered **1,321 physically valid first poses (47.7%)**, compared with 1,047 (37.8%) for GNINA default and 638 (23.0%) for AutoDock Vina. On the expanded PoseX-CD panel, Trim recovered **546/926 (59.0%)**, versus 383/926 (41.4%) for GNINA default. This is a gain of 136 recoveries over Trim 0.14.
 
-[Installation](docs/installation.md) · [Download Docking 0.14.0](https://github.com/slavanaprienko/docking/releases/tag/v0.14.0) · [Workflows](docs/workflows.md) · [Benchmark leaderboards](benchmarks/leaderboard/README.md) · [Release notes](docs/release-notes.md)
+[Installation](docs/installation.md) · [Download Docking 0.15.0](https://github.com/slavanaprienko/docking/releases/tag/v0.15.0) · [Workflows](docs/workflows.md) · [Benchmarks and datasets](benchmarks/README.md) · [Results](benchmarks/leaderboard/RELEASE.md) · [Models](docs/models.md) · [Release notes](docs/release-notes.md)
 
 ## CPU benchmarks
 
@@ -12,18 +12,19 @@ A valid first pose has symmetry-aware heavy-atom RMSD ≤2 Å and passes all 20 
 
 | CPU engine | Astex (1,112) | PoseX-CD (926) | PoseBusters (308) | Wierbowski (356) | Tide (70) | Total (2,772) |
 |---|---:|---:|---:|---:|---:|---:|
-| **Trim 0.14** | **378** | **487** | 184 | **105** | **31** | **1,185 (42.7%)** |
-| GNINA default | 342 | 383 | **195** | 96 | **31** | 1,047 (37.8%) |
+| **Trim 0.15** | **431** | **546** | 194 | **112** | **38** | **1,321 (47.7%)** |
+| Trim 0.14 | 378 | 487 | 184 | 105 | 31 | 1,185 (42.7%) |
+| GNINA default | 342 | 383 | **195** | 96 | 31 | 1,047 (37.8%) |
 | GNINA fast | 296 | 353 | 193 | 89 | 30 | 961 (34.7%) |
 | smina | 184 | 235 | 149 | 57 | 27 | 652 (23.5%) |
 | AutoDock Vina | 164 | 247 | 151 | 52 | 24 | 638 (23.0%) |
 | QuickVina 2 | 176 | 240 | 146 | 52 | 24 | 638 (23.0%) |
 
-PoseX-CD contains 625 human and 301 nonhuman cross-docks. See the [expanded CPU leaderboard](benchmarks/leaderboard/EXPANDED_CPU.md) for both species cohorts, per-target results, group-weighted accuracy and paired confidence intervals. On the added cases, Trim recovered 263/463 PoseX poses, 57/178 Wierbowski poses and 19/37 Tide poses.
+The benchmark expansion adds 463 PoseX, 178 Wierbowski and 37 Tide cross-docks. PoseX now includes 625 human and 301 nonhuman cases. Trim 0.15 recovered 390/678 (57.5%) on the additions, up from 339/678 (50.0%) for 0.14. The new model’s accuracy comes from fresh prepared-input searches using the release configuration. See the [complete 0.15 leaderboard](benchmarks/leaderboard/RELEASE.md) for species, per-cohort accuracy, group-weighted results and paired confidence intervals.
 
 ### CPU runtime
 
-The 678 added cross-docks were run using the same CPU allocation for every engine in each case. The table reports mean wall seconds per attempted invocation, including startup, internal preparation and output. External format conversion and evaluation are outside the clock. Each engine runs on one pinned logical CPU. The PoseX cases are distributed across AMD EPYC hosts. Wierbowski and Tide use EPYC 9965.
+The matched 0.14 timing campaign on the 678 added cross-docks used the same CPU allocation for every engine in each case. The table reports mean wall seconds per attempted invocation, including startup, internal preparation and output. External format conversion and evaluation are outside the clock. Each engine runs on one pinned logical CPU. The PoseX cases are distributed across AMD EPYC hosts. Wierbowski and Tide use EPYC 9965.
 
 | CPU engine | PoseX added (463) | Wierbowski added (178) | Tide added (37) |
 |---|---:|---:|---:|
@@ -34,13 +35,15 @@ The 678 added cross-docks were run using the same CPU allocation for every engin
 | AutoDock Vina | 82.74 | 90.33 | 76.18 |
 | QuickVina 2 | 38.99 | 34.12 | 29.24 |
 
+On the EPYC 9965, the 0.15 prepared-search, ranking and correction stages averaged 2.90 s for the added human PoseX cases, 3.48 s for nonhuman PoseX, 4.50 s for Wierbowski and 4.08 s for Tide. These stage measurements and the complete invocation measurements above use different clock boundaries.
+
 [Hardware-specific and common-success timings](benchmarks/leaderboard/TIMING.md) · [Frozen cohorts and input preparation](benchmarks/cpu/extension/README.md) · [Per-case accuracy and failure records](benchmarks/leaderboard/COHORTS.md).
 
 ### Independent-pocket protocol
 
 For occupied pockets, the workflows share the same receptor, independently prepared query ligand and source site molecule deposited with the receptor structure. Trim uses the heavy-atom positions and elements of that site molecule to guide search and ranking. Vina, QuickVina, smina and GNINA use its bounds to define their search box. The query's experimental pose is reserved for scoring. The apo and redocking panels specify a shared numerical box. Each workflow uses the information through its supported interfaces.
 
-Trim's native search combines a physics-inspired score with learned chemical and geometric ranking. Quay learns from external cross-docking poses, and Fender performs bounded local correction of severe contacts and strain. [Trim implementation](docking/refine/README.md) · [CPU benchmarking methods](benchmarks/cpu/README.md) · [PoseX alignment and information protocol](benchmarks/independent/README.md).
+Trim combines physics-inspired native search with marker-conditioned conformer sampling (Weft), a learned chemical and geometric score (Quay), contextual shortlist ranking (Spinnaker, Ballast and Rigging) and bounded local correction (Fender). [Trim implementation](docking/refine/README.md) · [CPU benchmarking methods](benchmarks/cpu/README.md) · [PoseX alignment and information protocol](benchmarks/independent/README.md).
 
 ### AlignDockBench
 
@@ -56,9 +59,13 @@ In the 369-case template-guided cross-docking benchmark, Trim 0.14 recovered 292
 
 Other methods' numbers are from [Bergues et al., Table 1](https://arxiv.org/html/2506.06305v2#S4), with their own preparation and compute. [Full comparison and per-case evidence](benchmarks/leaderboard/CPU.md#aligndockbench).
 
-### Research results
+## Benchmarks, results and models
 
-The current Weft–Rigging research configuration has recovered **1,321/2,772 valid first poses (47.7%)** across the same expanded benchmarks. On the 926 PoseX cross-docks, it reaches 546/926 (59.0%). These fresh research measurements use the fixed endpoint and are tracked separately from the packaged 0.14 release. [Research comparison and paired results](benchmarks/leaderboard/RESEARCH.md).
+| Area | Contents |
+|---|---|
+| [Benchmark datasets and protocols](benchmarks/README.md) | Original and expanded rosters, selection and exclusions, independent-pocket inputs, preparation and verification |
+| [Benchmark results](benchmarks/leaderboard/README.md) | CPU and GPU leaderboards, per-case evidence, physical validity, runtime and paired comparisons |
+| [Models and released configuration](docs/models.md) | Architecture, learned checkpoints, sampling and ranking ablations, training and validation evidence |
 
 ## GPU benchmarks
 
@@ -92,6 +99,8 @@ python3.12 -m venv build/.venv
 . build/.venv/bin/activate
 python -m pip install -r benchmarks/requirements.txt
 ```
+
+For Trim’s CPU rankers, install PyTorch 2.8.0 using the [CPU installation instructions](docs/installation.md). For Mooring, use the CUDA-enabled PyTorch wheel.
 
 The example docks six molecules into trypsin. The structure contains benzamidine at instance C. Benzamidine also appears in the input library, so treat this as an installation check.
 

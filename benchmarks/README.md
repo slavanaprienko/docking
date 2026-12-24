@@ -1,15 +1,30 @@
 # Docking benchmarks
 
-The [benchmark leaderboards](leaderboard/README.md) are the central record of engine performance, regenerated from frozen rosters and per-case measurements.
+The benchmark suite contains 2,772 known-pocket CPU cases across five benchmark families, the 369-case AlignDockBench template-guided comparison and a 463-case GPU cross-docking panel. The CPU expansion adds 678 cases to the prior 2,094.
 
-- [CPU engines](leaderboard/CPU.md) — Trim, Vina, QuickVina, smina and both GNINA configurations.
-- [Expanded CPU comparison](leaderboard/EXPANDED_CPU.md) — 2,772 frozen cases with original and added cohort scores.
-- [GPU engines](leaderboard/GPU.md) — Mooring and the GPU comparisons on PoseX.
-- [Cohorts and information protocols](leaderboard/COHORTS.md) — original and expanded datasets, reference alignment and measurement sources.
-- [Runtime measurements](leaderboard/TIMING.md) — hardware-specific timing and attempt coverage.
-- [Trim research](leaderboard/RESEARCH.md) — evaluated research configurations and candidate coverage.
+| Benchmark family | Original | Added | Combined |
+|---|---:|---:|---:|
+| Astex Non-native | 1,112 | 0 | 1,112 |
+| PoseX-CD | 463 | 463 | 926 |
+| PoseBusters v2 | 308 | 0 | 308 |
+| Wierbowski | 178 | 178 | 356 |
+| Tide 2026 | 33 | 37 | 70 |
+| **Total** | **2,094** | **678** | **2,772** |
 
-See [CPU protocols](cpu/README.md), [PoseX independent-pocket protocol](independent/README.md), [AlignDockBench](aligndock/README.md) and [Tide](tide/PROTOCOL.md) for reproducible preparation and evaluation procedures. The [CPU extension scripts](cpu/extension/) select new cases, run pinned comparators on isolated Linux cores and export the shared outcome schema.
+## Datasets and protocols
+
+- [Expanded benchmark datasets](cpu/extension/README.md) — frozen rosters, selection, preparation, checksums and reproduction commands for newly added cases.
+- [Original CPU benchmarks](cpu/README.md) — source datasets and inference protocols.
+- [Cohort registry](leaderboard/COHORTS.md) — exact case counts, groups and data sources.
+- [PoseX independent-pocket protocol](independent/README.md), [AlignDockBench](aligndock/README.md), [Tide](tide/PROTOCOL.md) and [dataset downloads](datasets/README.md).
+
+## Benchmark results
+
+- [Trim 0.15 leaderboard](leaderboard/RELEASE.md) — all CPU engines across the complete expanded roster.
+- [Results index](leaderboard/README.md) — per-case evidence, CPU/GPU tables, matched timing, and prior measurements.
+- [Model architecture and evaluation](../docs/models.md) — released models, ablations and research results.
+
+Run `python -m benchmarks.leaderboard` to regenerate the tables from registered per-case outcomes. Verification uses symmetry-aware RMSD ≤2 Å and all 20 PoseBusters 0.4.4 checks on the first pose, before separate relaxation.
 
 ## Native development harness
 

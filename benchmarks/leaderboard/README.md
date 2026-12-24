@@ -2,8 +2,9 @@
 
 | Results | Scope |
 | --- | --- |
-| [CPU leaderboard](CPU.md) | Released Trim and CPU comparators, pooled published known-pocket cohorts and separate per-cohort results |
-| [Expanded CPU leaderboard](EXPANDED_CPU.md) | Frozen original plus added cohorts (2,772 cases) with complete-engine combined accuracy |
+| [Trim 0.15 leaderboard](RELEASE.md) | Latest release configuration across all 2,772 cases and CPU comparators |
+| [Original CPU leaderboard](CPU.md) | Historical results on the original cohorts and comparisons with AlignDockBench literature |
+| [Expanded comparator campaign](EXPANDED_CPU.md) | Trim 0.14 and comparator measurements on the expanded roster |
 | [GPU leaderboard](GPU.md) | Mooring, GNINA and other accelerator-backed comparators |
 | [Frozen cohorts](COHORTS.md) | Case rosters, pocket information, group assignments and outcome sources |
 | [Timing](TIMING.md) | Invocation time by study and hardware, paired version timings, library throughput and GPU batch throughput |
@@ -17,7 +18,7 @@ The known-pocket comparisons share the prepared receptor, independent query star
 
 ## Published evidence
 
-The released CPU tables use the evidence published with [v0.14.0](https://github.com/slavanaprienko/docking/tree/v0.14.0) at revision `b813095` for the main benchmark report.
+The current release table uses the fresh Weft–Rigging searches on the original and expanded rosters. See [the model inventory and configuration](../../docs/models.md). The previous CPU measurements use evidence published with [v0.14.0](https://github.com/slavanaprienko/docking/tree/v0.14.0) at revision `b813095` for the main benchmark report.
 
 - [Trim 0.14 outcomes, paired CPU timings and training manifest](../cpu/v014/README.md) for all 2,094 published known-pocket cases.
 - [Original CPU comparator outcomes](../cpu/outcomes.csv) and [protocol](../cpu/README.md). The published Trim 0.13 label refers to the original v0.12 computation released in 0.13. PoseX uses the corresponding full Rosette results from the [historical Trim study](../independent/trim/README.md). Apple M2 library timing is a separate measurement.

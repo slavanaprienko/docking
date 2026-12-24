@@ -719,5 +719,9 @@
         ]
       }
     ]
+  },
+  "current_cpu_release": {
+    "engine": "Trim 0.15",
+    "research_index": 0
   }
 }

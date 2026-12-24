@@ -1,8 +1,10 @@
 """Check budget routing, site controls and the lightweight tree evaluator."""
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from importlib.util import find_spec
 from io import StringIO
+import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -34,7 +36,7 @@ class ProfileTests(unittest.TestCase):
             box = self.parse("--profile", name, "--center", "1", "2", "3", "--search-budget", "half")
             self.assertEqual(box.search_budget, "half")
             self.assertFalse(box.rosette or box.condition)
-            self.assertTrue(box.wide_rank)
+            self.assertEqual(box.wide_rank, not config.archive_only)
         default = self.parse("--cocrystal-instance", "C")
         self.assertEqual((default.profile, default.search_budget, default.weft_min_rotors),
                          ("deep", "full", 4))
@@ -46,6 +48,44 @@ class ProfileTests(unittest.TestCase):
         self.assertFalse(args.rosette or args.condition)
         self.assertTrue(args.wide_rank)
         self.assertEqual(args.size, [20., 21., 22.])
+
+    @unittest.skipUnless((ROOT / "build/docking-pose-archive").is_file()
+                         and any((ROOT / "build").glob("libdocking-rigid.*")),
+                         "Build the CPU refinement targets first")
+    def test_first_pose_and_site_bounds(self):
+        with TemporaryDirectory() as temp:
+            def invoke(profile, modes, *extra):
+                out = Path(temp) / f"{profile}-{modes}-{len(extra)}"
+                args = ["cpu", "--receptor", str(ROOT / "benchmarks/structures/3PTB.cif"),
+                        "--chain", "A", "--cocrystal-instance", "C", "--smiles", "NC(=N)c1ccccc1",
+                        "--profile", profile, "--threads", "1", "--modes", str(modes),
+                        "--out-dir", str(out), *extra]
+                with redirect_stdout(StringIO()):
+                    self.assertEqual(main(args), 0)
+                run = json.loads((out / "run.json").read_text())
+                self.assertEqual(run["profile"], profile)
+                self.assertEqual(run["docked"], 1)
+                self.assertEqual(run["search_budget"], PROFILES[profile].budget)
+                self.assertEqual(run["ensemble"], PROFILES[profile].ensemble)
+                if run["ensemble"]:
+                    self.assertEqual(run["ensemble_runtime"], "tiller")
+                self.assertFalse({"torch", "lightgbm"} & run["versions"].keys())
+                poses = (out / "poses/ligand-1-poses.sdf").read_text().split("$$$$")
+                self.assertLessEqual(len(poses)-1, modes)
+                self.assertIn("M  END", poses[0])
+                return run, poses[0]
+
+            for profile in PROFILES:
+                with self.subTest(profile=profile):
+                    one, first = invoke(profile, 1)
+                    many, top = invoke(profile, 9)
+                    box, _ = invoke(profile, 1, "--box-only")
+                    self.assertEqual(first, top)
+                    self.assertTrue(one["rosette"] and many["rosette"])
+                    self.assertFalse(box["rosette"] or box["site_extra"] or box["quay"])
+                    self.assertEqual(box["wide_rank"], not PROFILES[profile].archive_only)
+                    self.assertEqual(box["center"], one["center"])
+                    self.assertEqual(box["size"], one["size"])
 
     def test_conflicts(self):
         for flag in (("--method", "choice"), ("--inlay",), ("--profile", "unknown")):

@@ -1,0 +1,5 @@
+# Training, original checkpoint readers and CPU inference parity tests.
+-r requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu ; sys_platform == "linux" and platform_machine == "x86_64"
+torch==2.16.0 ; sys_platform != "linux" or platform_machine != "x86_64"

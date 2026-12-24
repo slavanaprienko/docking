@@ -1,8 +1,5 @@
-# Shared Python 3.12 environment. Install requirements-cpu.txt for Trim.
+# Research and GPU dependencies. Install requirements-cpu.txt for Trim inference.
 # Install a compatible CUDA-enabled PyTorch build separately for Mooring.
-gemmi==0.7.5
-numpy==1.26.4
-rdkit==2023.9.5
-scipy==1.13.1
+-r requirements-cpu.txt
 scikit-learn==1.8.0
 lightgbm==4.6.0

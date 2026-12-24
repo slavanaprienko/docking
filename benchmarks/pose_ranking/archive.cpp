@@ -4,6 +4,7 @@
 #include "pair_field.hpp"
 #include "pose_ranker.hpp"
 
+#include <algorithm>
 #include <bit>
 #include <charconv>
 #include <concepts>
@@ -320,10 +321,14 @@ class PocketGrid {
     dock::Box box_;
     unsigned threads_;
     std::unique_ptr<dock::Grid> grid_;
+    std::unique_ptr<dock::Grid> guided_;
+    std::vector<dock::SiteMarker> marker_;
+    float strength_{};
     std::uint64_t resident_{};
     bool incremental_{};
 
     void reset() {
+        guided_.reset();
         grid_.reset();
         resident_ = 0;
         incremental_ = false;
@@ -344,6 +349,9 @@ public:
             return *grid_;
 
         if (share) {
+            // New atom types change the set of maps. A guided copy made
+            // before this point cannot be reused for the enlarged grid.
+            guided_.reset();
             try {
                 grid_->prepare(std::span(&ligand, 1), threads_);
                 resident_ |= needed;
@@ -361,6 +369,23 @@ public:
         resident_ = needed;
         grid_ = std::move(grid);
         return *grid_;
+    }
+
+    const dock::Grid& guided(std::span<const dock::SiteMarker> marker, float strength) {
+        const auto matches = [](const auto& a, const auto& b) {
+            return a.element == b.element && a.position.x == b.position.x &&
+                   a.position.y == b.position.y && a.position.z == b.position.z;
+        };
+        if (guided_ && strength == strength_ &&
+            std::equal(marker.begin(), marker.end(), marker_.begin(), marker_.end(), matches))
+            return *guided_;
+        guided_.reset();
+        auto copy = std::make_unique<dock::Grid>(*grid_);
+        copy->add_site_prior(marker, strength, threads_);
+        marker_.assign(marker.begin(), marker.end());
+        strength_ = strength;
+        guided_ = std::move(copy);
+        return *guided_;
     }
 };
 
@@ -538,9 +563,14 @@ std::string build_archive(const Options& options, std::span<const dock::Atom> re
         paired.reset();
     }
     if (guided) {
-        auto biased = grid;
-        if (!coefficients.empty()) biased.add_pair_field(coefficients, options.pair_strength, options.threads);
-        biased.add_site_prior(marker, options.site_strength, options.threads);
+        // Custom pair fields are per request. The ordinary site grid can
+        // be shared by every compatible query in a library.
+        if (!coefficients.empty()) {
+            paired.emplace(grid);
+            paired->add_pair_field(coefficients, options.pair_strength, options.threads);
+            paired->add_site_prior(marker, options.site_strength, options.threads);
+        }
+        const auto& biased = paired ? *paired : grids.guided(marker, options.site_strength);
         std::vector<dock::Result> extra;
         auto guided_search = search;
         std::vector<dock::ContactTriplet> guided_triplets;

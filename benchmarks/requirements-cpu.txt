@@ -1,5 +1,6 @@
-# Python 3.12 CPU Trim environment, with the CPU wheel on x86-64 Linux.
--r requirements.txt
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.16.0+cpu ; sys_platform == "linux" and platform_machine == "x86_64"
-torch==2.16.0 ; sys_platform != "linux" or platform_machine != "x86_64"
+# Python 3.12. All packaged Trim CPU profiles use this environment.
+gemmi==0.7.5
+numpy==1.26.4
+rdkit==2023.9.5
+scipy==1.13.1
+threadpoolctl==3.8.0

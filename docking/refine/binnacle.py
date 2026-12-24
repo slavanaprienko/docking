@@ -6,23 +6,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from .choice import _native
-from .choice._environment import AtomEnvironment
-
-
-def atom_features(receptor, ligand, names, poses, *, native, chain=None):
-    environment = AtomEnvironment.from_files(receptor, ligand, chain=chain)
-    features = _native.transform(_native.kernels(native), environment, np.asarray(poses), names, 1)
-    edges = environment.ligand.edges
-    if not np.isfinite(features).all() or np.max(np.abs(features)) >= 64000:
-        raise ValueError("Invalid local atom-environment features")
-    return features, edges
-
-
-def adjacency(edges, atoms):
-    links = np.zeros((atoms, atoms), dtype=np.float32)
-    links[edges[:, 0], edges[:, 1]] = links[edges[:, 1], edges[:, 0]] = 1
-    return links / np.maximum(links.sum(1, keepdims=True), 1)
+from .context import adjacency, atom_features
 
 
 class GraphBlock(nn.Module):

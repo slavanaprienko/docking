@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from .binnacle import adjacency
+from .context import adjacency, ensemble_choice
 
 
 class PoseHead(nn.Module):
@@ -101,14 +101,3 @@ def choose(path, atom_features, edges, features, *, site):
     adjusted = values - penalty * np.log1p(np.arange(len(values)))
     best = int(np.argmax(adjusted))
     return best if adjusted[best] - adjusted[0] >= threshold else 0
-
-
-def ensemble_choice(rankings, *, threshold=.15):
-    """Choose from equally weighted, standardized model scores and rank costs."""
-    from .precision import _scaled
-
-    adjusted = [_scaled(values - penalty * np.log1p(np.arange(len(values))), .2)
-                for values, penalty, _ in rankings]
-    average = np.mean(adjusted, axis=0)
-    best = int(np.argmax(average))
-    return best if average[best] - average[0] >= threshold else 0

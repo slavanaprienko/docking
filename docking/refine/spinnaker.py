@@ -2,7 +2,8 @@
 
 import numpy as np
 
-from . import ballast, binnacle, sextant, shoal
+from . import sextant, shoal
+from .context import atom_features
 
 
 def site_context(xyz, raw_features, teacher, order):
@@ -22,7 +23,14 @@ def box_context(raw_features, order):
                                                   raw_features[order, -8], np.zeros(len(order)))), dtype=np.float32)
 
 
-def choose(model, receptor, ligand, names, xyz, raw_features, teacher, order, native, *, chain=None):
-    atom, edges = binnacle.atom_features(receptor, ligand, names, xyz[order], native=native, chain=chain)
+def choose(model, receptor, ligand, names, xyz, raw_features, teacher, order, native, *, chain=None, portable=False):
+    atom, edges = atom_features(receptor, ligand, names, xyz[order], native=native, chain=chain)
     context = site_context(xyz, raw_features, teacher, order)
-    return int(order[ballast.choose(model, atom, edges, context, site=True)])
+    if portable:
+        from .tiller import ballast_scores as scores
+    else:
+        from .ballast import scores
+    values, penalty, threshold = scores(model, atom, edges, context, site=True)
+    adjusted = values - penalty * np.log1p(np.arange(len(values)))
+    best = int(np.argmax(adjusted))
+    return int(order[best if adjusted[best] - adjusted[0] >= threshold else 0])

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(docking VERSION 0.15.0 LANGUAGES CXX)
+project(docking VERSION 0.16.0 LANGUAGES CXX)
 
 find_package(Threads REQUIRED)
 find_path(GEMMI_INCLUDE_DIR gemmi/cif.hpp REQUIRED)

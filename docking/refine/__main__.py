@@ -40,6 +40,8 @@ WEIGHTS = ROOT / "benchmarks" / "weights"
 def check_models(args):
     models = args.model_dir.resolve(strict=True)
     hashes = {"pose_ranker": digest(args.pose_ranker)}
+    if args.archive_only:
+        return hashes
     if args.method != "rigid":
         load_forests(models / "choice")
         hashes["choice_manifest"] = digest(models / "choice" / "manifest.json")
@@ -52,7 +54,7 @@ def check_models(args):
         hashes["physics"] = digest(models / "physics.json")
         if args.accurate:
             from .accurate import check_models as check_accuracy_models
-            hashes.update(check_accuracy_models(models, args.rosette, ensemble=args.ensemble))
+            hashes.update(check_accuracy_models(models, args.rosette, ensemble=args.ensemble, portable=args.portable))
     return hashes
 
 
@@ -72,11 +74,14 @@ def predict_one(args, binary, native, receptor, chain, center, path, row, out, s
     if tuple(pool["ccd_names"]) != tuple(a.GetProp("ccd_name") for a in graph.GetAtoms()):
         raise ValueError("Archive heavy-atom order does not match prepared CCD")
     options = dict(chain=chain, modes=args.modes, threads=args.threads - args.search_workers)
-    if args.accurate:
+    if args.archive_only:
+        from .sprint import select
+        result = select(pool, graph, native, args.site_prior, args.modes)
+    elif args.accurate:
         from .accurate import predict as rank_accurate
         result = rank_accurate(receptor, path, graph, pool, args.model_dir, native,
                                prior=args.site_prior, conditioned=conditioning.get("weft_conditioned", False),
-                               ensemble=args.ensemble, **options)
+                               ensemble=args.ensemble, portable=args.portable, **options)
     elif args.method == "precision":
         from .precision import predict as rank_precision
         plan, examples = None, None
@@ -116,7 +121,7 @@ def run(args):
     binary = exporter(args.archive_binary)
     native = native_path(args.refinement_library, binary)
     lib = library(native)
-    if args.method == "precision":
+    if args.method == "precision" and not args.archive_only:
         from .physics.basis import _configure
         _configure(lib)
     checks = check_models(args)
@@ -135,18 +140,18 @@ def run(args):
                       pocket_center(receptor, chain, args.center, args.cocrystal_instance, args.site_residues))
         args.site_prior = None
         args.site_options = {}
-        if args.inlay or args.rosette:
-            from .inlay import Inlay
-            from .rosette import Rosette
-            from docking.site import site_coordinates, cocrystal_coordinates
+        if args.inlay or args.rosette or (args.box_only and args.cocrystal_instance):
+            from docking.site import site_coordinates, cocrystal_coordinates, point_box
             atoms = (site_coordinates(args.site, with_elements=True) if args.site else
                      cocrystal_coordinates(receptor, args.cocrystal_instance, with_elements=True))
-            args.site_prior = (Rosette if args.rosette else Inlay)(*atoms)
-            if args.rosette and args.cocrystal_instance:
-                low, high = atoms[0].min(0), atoms[0].max(0)
-                center = ((low + high) / 2).tolist()
+            if args.rosette or args.inlay:
+                from .inlay import Inlay
+                from .rosette import Rosette
+                args.site_prior = (Rosette if args.rosette else Inlay)(*atoms)
+            if args.cocrystal_instance and (args.rosette or args.box_only):
+                center, widths = point_box(atoms[0])
                 if not args.size_supplied:
-                    args.size = np.maximum(20, high - low + 8).tolist()
+                    args.size = widths
             if args.rosette:
                 field = work / "site-field.txt"
                 field.write_text("\n".join(" ".join(map(str, [*xyz, int(z)]))
@@ -175,7 +180,7 @@ def run(args):
                                     timeout=args.timeout, budget=args.search_budget, **args.site_options)
         # Scoring, voting and repair can reuse the same receptor even for one ligand.
         cache = reuse_receptor()
-        if args.ensemble:
+        if args.ensemble and not args.portable:
             import torch
             torch.set_num_threads(args.threads - args.search_workers)
         with cache, session as worker, executor as queue:
@@ -212,7 +217,7 @@ def run(args):
         report = dict(method=args.method, pipeline_workers=args.search_workers,
                       search_budget=args.search_budget, inlay=args.inlay, rosette=args.rosette,
                       site_search=args.site_options.get("site_strength"),
-                      site_extra=bool(args.site_options.get("site_extra")), quay=args.rosette,
+                      site_extra=bool(args.site_options.get("site_extra")), quay=args.rosette and not args.archive_only,
                       wide_rank=args.wide_rank, fender=args.fender,
                       profile=args.profile, accurate_profile=args.accurate, ensemble=args.ensemble,
                       center=list(center), label_chain=chain, size=args.size,
@@ -233,10 +238,12 @@ def run(args):
                           weft_min_rotors=args.weft_min_rotors if args.condition else None,
                           conditioning_timeout=WEFT_TIMEOUT if args.condition else None)
             if args.ensemble:
-                report["versions"]["torch"] = str(torch.__version__)
-            if args.rosette:
+                report["ensemble_runtime"] = "tiller" if args.portable else "torch"
+                if not args.portable:
+                    report["versions"]["torch"] = str(torch.__version__)
+            if args.rosette and not args.archive_only:
                 from .quay import QUAY_SHA
-                if args.ensemble or checks["quay"] != QUAY_SHA:
+                if (args.ensemble and not args.portable) or checks["quay"] != QUAY_SHA:
                     import lightgbm
                     report["versions"]["lightgbm"] = lightgbm.__version__
                     report["quay_runtime"] = "lightgbm"
@@ -326,11 +333,15 @@ def main(argv=None, *, prog=None):
     if args.accurate and not args.profile:
         args.profile = DEFAULT
     selected = PROFILES[args.profile] if args.profile else None
+    args.archive_only = selected is not None and selected.archive_only
+    if args.archive_only and args.wide_rank:
+        p.error("The sprint profile uses the native archive and cannot use --wide-rank")
     args.ensemble = selected is not None and selected.ensemble
+    args.portable = args.model_dir.resolve() == (WEIGHTS / "refinement").resolve()
     args.weft_min_rotors = selected.weft_min_rotors if selected else None
     args.condition = args.rosette and args.weft_min_rotors is not None
     args.search_budget = args.search_budget or (selected.budget if selected else "full")
-    if args.accurate and not args.rosette:
+    if args.accurate and not args.rosette and not args.archive_only:
         args.wide_rank = True
     if args.seed is None:
         args.seed = 17 if args.accurate else 1
@@ -353,7 +364,11 @@ def main(argv=None, *, prog=None):
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         p.error("Use a finite positive timeout")
     try:
-        return run(args)
+        # Keep the small dense layers on one CPU thread. Native search has its
+        # own worker budget and can run concurrently with library ranking.
+        from threadpoolctl import threadpool_limits
+        with threadpool_limits(limits=1, user_api="blas"):
+            return run(args)
     except (ValueError, TypeError, KeyError, OSError, RuntimeError, AttributeError, ImportError) as error:
         p.error(str(error))
 

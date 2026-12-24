@@ -76,6 +76,10 @@ def cocrystal_coordinates(receptor, instance, *, with_elements=False):
 
 def site_box(path):
     """Return the Precision box used for the independent site benchmark."""
-    points = site_coordinates(path)
+    return point_box(site_coordinates(path))
+
+
+def point_box(points):
+    """Enclose heavy atoms in at least 20 Å on each axis, with 4 Å padding."""
     low, high = points.min(axis=0), points.max(axis=0)
     return ((low + high) / 2).tolist(), np.maximum(20, high - low + 8).tolist()

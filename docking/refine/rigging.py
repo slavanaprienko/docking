@@ -8,12 +8,10 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from . import ballast, binnacle, precision, quay, sextant
+from . import ballast, binnacle
+from .context import ATOM_WIDTH, BOX_WIDTH, MARKER_WIDTH, common_features, coordinate_contexts
 
 
-ATOM_WIDTH = 160
-BOX_WIDTH = 2 * (1 + len(sextant._terms())) + 3
-MARKER_WIDTH = 15
 CONTEXT_WIDTH = BOX_WIDTH + MARKER_WIDTH + 2
 # Raw and standardized energy, original rank, atom adjustment and movement.
 METADATA_COLUMNS = (0, (BOX_WIDTH - 3) // 2, BOX_WIDTH - 3, BOX_WIDTH - 2, BOX_WIDTH - 1)
@@ -85,20 +83,6 @@ def normalize_context(box, marker, present, stats, metadata_available=None):
     return torch.cat((box, marker, flag.to(box.dtype), metadata.to(box.dtype)), dim=-1)
 
 
-def common_features(atom_features, short_box, marker_geometry=None):
-    atom = np.asarray(atom_features)
-    box = np.asarray(short_box, dtype=np.float32)
-    if (atom.ndim != 3 or not atom.shape[0] or not atom.shape[1] or atom.shape[2] != ATOM_WIDTH
-            or box.shape != (len(atom), BOX_WIDTH) or not np.isfinite(atom).all()
-            or not np.isfinite(box).all() or np.max(np.abs(atom)) >= 64000):
-        raise ValueError("Invalid Rigging atom or box context features")
-    geometry = (np.zeros((len(atom), MARKER_WIDTH), dtype=np.float32) if marker_geometry is None
-                else np.asarray(marker_geometry, dtype=np.float32))
-    if geometry.shape != (len(atom), MARKER_WIDTH) or not np.isfinite(geometry).all():
-        raise ValueError("Invalid Rigging marker context features")
-    return atom.astype(np.float16, copy=False), box, geometry
-
-
 @lru_cache(maxsize=3)
 def load(path):
     state = torch.load(path, map_location="cpu", weights_only=True)
@@ -138,37 +122,6 @@ def choose(path, atom_features, edges, short_box, marker_geometry=None, *, metad
     adjusted = score - penalty * np.log1p(np.arange(len(score)))
     best = int(np.argmax(adjusted))
     return best if adjusted[best] - adjusted[0] >= threshold else 0
-
-
-def coordinate_contexts(receptor, ligand, names, poses, elements, energy=None, atom_adjustment=None, displacement=None,
-                        *, native, marker=None, marker_elements=None, chain=None):
-    """Share native atom and interaction features between Rigging and Ballast."""
-    xyz = np.asarray(poses)
-    metadata_available = all(value is not None for value in (energy, atom_adjustment, displacement))
-    if not metadata_available:
-        if any(value is not None for value in (energy, atom_adjustment, displacement)):
-            raise ValueError("Supply all shortlist metadata or omit it entirely")
-        energy, atom_adjustment, displacement = (np.zeros(len(xyz)) for _ in range(3))
-    energy, atom_adjustment, displacement = map(np.asarray, (energy, atom_adjustment, displacement))
-    if any(value.shape != (len(xyz),) or not np.isfinite(value).all()
-           for value in (energy, atom_adjustment, displacement)):
-        raise ValueError("Saved shortlist metadata must contain original energy, adjustment and displacement per pose")
-    atom, edges = binnacle.atom_features(receptor, ligand, names, xyz, native=native, chain=chain)
-    physical = precision.physics.encode(receptor, ligand, names, xyz, native=native, chain=chain).matrix()
-    short_box = quay.shortlist_features(xyz, elements, energy, physical, atom_adjustment, displacement)
-    geometry = None
-    ballast_context = short_box if metadata_available else None
-    if marker is not None:
-        if marker_elements is None:
-            raise ValueError("Site geometry requires marker elements")
-        if metadata_available:
-            ballast_context = quay.shortlist_features(xyz, elements, energy, physical, atom_adjustment, displacement,
-                                                       marker, marker_elements)
-            geometry = ballast_context[:, :MARKER_WIDTH]
-        else:
-            from . import flotilla
-            geometry = flotilla.marker_features(xyz, elements, marker, marker_elements)
-    return atom, edges, short_box, geometry, ballast_context
 
 
 def coordinate_features(receptor, ligand, names, poses, elements, energy=None, atom_adjustment=None, displacement=None,

@@ -10,7 +10,7 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
             threads=1, plan=None, examples=None, inlay=None, elements=None,
             site_early=False, meridian_model=None, sextant_model=None, wide_rank=False,
             quay_model=None, draft_model=None, shoal_model=None, shoal_threshold=0., spinnaker_model=None,
-            sieve_model=None, braid_model=None, compact_quay=False):
+            sieve_model=None, braid_model=None, compact_quay=False, portable=False):
     if plan is not None:
         raise ValueError("Frontier ranking currently requires an ordinary independent pocket")
     if shoal_model is not None and (quay_model is None or wide_rank or draft_model is not None):
@@ -137,7 +137,8 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
     if spinnaker_model is not None:
         from . import spinnaker
         selected = ids[spinnaker.choose(spinnaker_model, receptor, ligand, tuple(names), x[ids],
-                                        quay_features, prediction, np.searchsorted(ids, order), native, chain=chain)]
+                                        quay_features, prediction, np.searchsorted(ids, order), native, chain=chain,
+                                        portable=portable)]
         order = np.r_[selected, order[order != selected]][:24]
     moved, details = P._shift(receptor,ligand,names,x,order,order,model_dir,library_path,chain)
     picked = order[:modes].astype(np.intp)

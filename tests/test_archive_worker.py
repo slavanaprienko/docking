@@ -77,6 +77,28 @@ class ArchiveWorkerTests(unittest.TestCase):
                 if status:
                     self.assertTrue(body)
 
+    def test_guided_grid_cache_matches_separate_requests(self):
+        ben = DATA / "components/BEN.cif"
+        azm = DATA / "components/AZM.cif"
+        with TemporaryDirectory() as tmp:
+            site = Path(tmp) / "site.txt"
+            flags = ("--search-budget", "sixteenth", "--site-field", site, "--site-extra")
+            worker = subprocess.Popen([ARCHIVE, *STARTUP, "--worker", *flags],
+                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+            with worker:
+                for query, element in ((ben, 6), (ben, 6), (azm, 6), (ben, 6), (ben, 8)):
+                    site.write_text(f"28 16 2 {element}\n27 14 4 7\n")
+                    one = self.invoke("--ligand", query, "--seed", "17", *flags)
+                    self.assertEqual(one.returncode, 0, one.stderr)
+                    worker.stdin.write(request(query, 17))
+                    worker.stdin.flush()
+                    status, length = RESPONSE.unpack(worker.stdout.read(RESPONSE.size))
+                    body = worker.stdout.read(length)
+                    self.assertEqual(status, 0, body[:100])
+                    self.assertEqual(body, one.stdout)
+                worker.stdin.close()
+                self.assertEqual(worker.wait(timeout=10), 0)
+
     def test_unrecoverable_frames_report_a_terminal_error(self):
         for payload in (b"\x03\x00", LENGTH.pack(9) + b"x", LENGTH.pack(2**32 - 1)):
             with self.subTest(payload=payload):

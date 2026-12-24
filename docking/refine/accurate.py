@@ -23,7 +23,7 @@ WEFT_TIMEOUT = 60.
 ENSEMBLE_THRESHOLD = .15
 
 
-def check_models(model_dir, site, *, ensemble=True):
+def check_models(model_dir, site, *, ensemble=True, portable=False):
     """Fail before search if a required model cannot be loaded."""
     from . import quay
 
@@ -31,21 +31,23 @@ def check_models(model_dir, site, *, ensemble=True):
     hashes = {}
     if site:
         # Load the LightGBM runtime before Torch, including on macOS.
-        quay.load(str((models / QUAY).resolve()), compact=not ensemble)
+        quay.load(str((models / QUAY).resolve()), compact=portable or not ensemble)
         hashes["quay"] = digest(models / QUAY)
     if not ensemble:
         return hashes
-    import torch
-    from . import ballast, rigging
-
-    torch.set_num_threads(1)
-    for name in (*((SPINNAKER,) if site else ()), *BALLOT):
+    if portable:
+        from . import tiller
+    else:
+        import torch
+        from . import ballast, rigging
+        torch.set_num_threads(1)
+    for name in (*((SPINNAKER,) if site else ()), *BALLOT, RIGGING):
         path = (models / name).resolve()
-        ballast.load(str(path))
+        if portable:
+            tiller.load(str(path))
+        else:
+            (rigging if name == RIGGING else ballast).load(str(path))
         hashes[path.stem] = digest(path)
-    path = (models / RIGGING).resolve()
-    rigging.load(str(path))
-    hashes[path.stem] = digest(path)
     return hashes
 
 
@@ -72,16 +74,21 @@ def search_site(path, search, prior, directory, *, minimum=WEFT_MIN_ROTORS):
 
 
 def ensemble_rankings(model_dir, receptor, ligand, names, ranked, elements, native, *, chain=None,
-                      marker=None, marker_elements=None):
+                      marker=None, marker_elements=None, portable=False):
     """Evaluate the three selector checkpoints using one interaction feature pass."""
-    from . import ballast, rigging
+    from .context import coordinate_contexts
+    if portable:
+        from .tiller import ballast_scores, rigging_scores
+    else:
+        from .ballast import scores as ballast_scores
+        from .rigging import scores as rigging_scores
 
-    atom, edges, box, geometry, context = rigging.coordinate_contexts(
+    atom, edges, box, geometry, context = coordinate_contexts(
         receptor, ligand, names, ranked.xyz, elements, ranked.input_energy,
         np.asarray(ranked.diagnostics["atom_adjustment"]), np.asarray(ranked.diagnostics["displacement_A"]),
         native=native, chain=chain, marker=marker, marker_elements=marker_elements)
-    rankings = [ballast.scores(model_dir / name, atom, edges, context, site=marker is not None) for name in BALLOT]
-    rankings.append(rigging.scores(model_dir / RIGGING, atom, edges, box, geometry, metadata_available=True))
+    rankings = [ballast_scores(model_dir / name, atom, edges, context, site=marker is not None) for name in BALLOT]
+    rankings.append(rigging_scores(model_dir / RIGGING, atom, edges, box, geometry))
     return rankings
 
 
@@ -103,7 +110,7 @@ def promote(ranked, chosen, modes):
 
 
 def predict(receptor, ligand, graph, pool, model_dir, library_path, *, chain=None, modes=9, threads=1,
-            prior=None, conditioned=False, ensemble=True):
+            prior=None, conditioned=False, ensemble=True, portable=False):
     """Select candidates before any Fender correction. The ensemble always sees nine modes."""
     from . import frontier, precision
 
@@ -114,17 +121,17 @@ def predict(receptor, ligand, graph, pool, model_dir, library_path, *, chain=Non
     use_spinnaker = ensemble and site and not conditioned
     ranked = frontier.predict(receptor, ligand, pool, model_dir, library_path, chain=chain,
                               modes=9 if ensemble else modes, threads=threads, inlay=prior, elements=elements, wide_rank=not site,
-                              quay_model=model_dir / QUAY if site else None, compact_quay=not ensemble,
+                              quay_model=model_dir / QUAY if site else None, compact_quay=portable or not ensemble, portable=portable,
                               spinnaker_model=model_dir / SPINNAKER if use_spinnaker else None)
     if not ensemble:
         return ranked
-    from . import ballast
+    from .context import ensemble_choice
 
     chosen = 0
     if len(ranked.xyz) > 1:
         rankings = ensemble_rankings(model_dir, receptor, ligand, names, ranked, elements,
                                      precision.library(library_path), chain=chain,
                                      marker=prior.points if site else None,
-                                     marker_elements=prior.elements if site else None)
-        chosen = ballast.ensemble_choice(rankings, threshold=ENSEMBLE_THRESHOLD)
+                                     marker_elements=prior.elements if site else None, portable=portable)
+        chosen = ensemble_choice(rankings, threshold=ENSEMBLE_THRESHOLD)
     return promote(ranked, chosen, modes)

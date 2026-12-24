@@ -6,8 +6,7 @@ from time import perf_counter
 class Trace:
     def __init__(self):
         from docking.refine import __main__ as cpu
-        from docking.refine import accurate, ballast, fender, frontier, rigging, spinnaker
-        from docking.refine import precision
+        from docking.refine import accurate, context, fender, frontier, precision, spinnaker, tiller
 
         self.reset()
         # Wrap these exact call sites only in the private worker process. The selected
@@ -16,8 +15,8 @@ class Trace:
             (cpu, "predict", "search"), (accurate, "condition_query", "conditioning"),
             (frontier, "predict", "shortlist"), (spinnaker, "choose", "spinnaker"),
             (precision, "_shift", "shift"), (accurate, "ensemble_rankings", "ensemble"),
-            (rigging, "coordinate_contexts", "contexts"), (ballast, "scores", "ballast"),
-            (rigging, "scores", "rigging"), (fender, "refine_result", "repair"),
+            (context, "coordinate_contexts", "contexts"), (tiller, "ballast_scores", "ballast"),
+            (tiller, "rigging_scores", "rigging"), (fender, "refine_result", "repair"),
             (cpu, "save", "export"),
         ):
             setattr(module, function, self.wrap(getattr(module, function), label))
@@ -45,7 +44,7 @@ class Trace:
         """Ablate votes while keeping the actual shortlist, coordinates and repairs."""
         from rdkit import Chem
         from benchmarks.run import place
-        from docking.refine import accurate, ballast, fender
+        from docking.refine import accurate, context, fender
 
         ranked = self.shortlist
         _, graph, selected, chain = self.repair
@@ -53,7 +52,7 @@ class Trace:
         choices = {"prefix": 0}
         for name, indices in (("secondary", [0]), ("expanded", [1]), ("rigging", [2]),
                               ("ballast", [0, 1]), ("all", [0, 1, 2])):
-            choices[name] = (ballast.ensemble_choice([votes[i] for i in indices],
+            choices[name] = (context.ensemble_choice([votes[i] for i in indices],
                                                     threshold=accurate.ENSEMBLE_THRESHOLD)
                              if votes is not None else 0)
         if ranked.indices[choices["all"]] != selected.indices[0]:

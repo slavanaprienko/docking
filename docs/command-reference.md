@@ -19,16 +19,26 @@ Trim supports `--center X Y Z`, `--site-residues`, `--cocrystal-instance`, `--pr
 
 ### Trim CPU options
 
-When a prior bound ligand marks the site, add `--rosette` to compare the chemical neighborhoods around atoms in the query and reference. The simpler `--inlay` score uses shape and element identity. Choose one with `--site` or `--cocrystal-instance` and the default precision method. Without either flag Trim only uses the site to locate the search. Supply an independent bound ligand for evaluation.
+The default Precision method has two workflows. A positioned molecule supplied with `--site` or `--cocrystal-instance` selects site-guided search, Rosette and Quay ranking, and Fender local refinement. With a search box, Trim uses box-only Precision and Fender. Supply an independent site marker for evaluation.
 
-`--search-budget full` keeps the standard search. `half` and `quarter` reduce starts, restarts and conformers. Rebuild the archive exporter before using these modes. For a multi-ligand library, `--pipeline --threads 2` lets one worker search while the other ranks the previous ligand. Higher thread counts split between the stages. The option has no effect with one thread or one prepared ligand.
+| Option | Meaning |
+| --- | --- |
+| `--rosette` | Explicitly select site-guided Trim, the default with `--site` or `--cocrystal-instance`. |
+| `--box-only` | Use box-only Precision with `--site` or `--cocrystal-instance`. |
+| `--wide-rank` | Use wider candidate ranking for box-only Precision, as in the 0.14 PoseBusters v2 benchmark. With `--site` or `--cocrystal-instance`, also pass `--box-only`. |
+| `--inlay` | Select the earlier shape-and-element site ranking without Quay or the additional guided search. |
+| `--no-fender` | Omit the final bounded local refinement. |
+| `--search-budget full\|half\|quarter` | Full search (default), or reduced starts, restarts and conformers. The 0.14 results use the full setting. |
+| `--pipeline` | Overlap search and ranking for a ligand library. The option requires more than one CPU thread to overlap work. |
+
+The site-guided full-search workflow uses a second guided search at half budget. Quay ranks candidates using learned scores trained on 2,807 external cross-docks. Fender repairs severe ligand–protein contacts and excessive internal strain when the proposed correction stays within its displacement bounds. It is enabled for Precision by default.
 
 ```sh
 ./bin/docking cpu --receptor protein.pdb --site bound.sdf --ligand library.sdf \
-  --rosette --search-budget half --pipeline --threads 2 --out-dir build/trim-half
+  --pipeline --threads 2 --out-dir build/trim-library
 ```
 
-See the [matched CPU comparison](../benchmarks/independent/trim/README.md) for accuracy, speed and limitations.
+See the [0.14 accuracy and paired timing comparison](../benchmarks/cpu/v014/README.md) for the measured configurations.
 
 ### Outputs
 
@@ -41,7 +51,8 @@ Run [the worked example](workflows.md#trim-cpu-docking) after enabling the refin
 | Option | Meaning |
 | --- | --- |
 | `--site PATH` | Derive the center and box from the heavy-atom coordinates of a positioned ligand. The position is the midpoint of the heavy-atom extrema. Each box width is the larger of 20 Å and the corresponding span plus 8 Å. Use `--site` without `--size`. |
-| `--method precision` | Default for Trim. Combine local atom scores with interaction geometry, then apply the bounded adjustment. |
+| `--cocrystal-instance ID` | Select the deposited ligand using its label chain or author chain and residue. Guided Trim uses the same midpoint and minimum box widths as `--site`, unless you supply an explicit `--size`. |
+| `--method precision` | Default for Trim. Select site-guided or box-only Precision based on the input and flags, including Fender local refinement. |
 | `--pocket DIR` | Use a [prepared pocket](preparation.md#calibrate-a-pocket-for-precision-ranking) with Trim. The directory supplies the receptor, chain, center and size. |
 | `--method both` | Use the 0.8 unassisted atom selection and adjustment. |
 | `--method choice` | Change the selection while keeping all coordinates fixed. |
@@ -51,7 +62,11 @@ Run [the worked example](workflows.md#trim-cpu-docking) after enabling the refin
 | `--timeout 180` | Limit each native search to 180 seconds. |
 | `--archive-binary`, `--refinement-library`, `--model-dir` | Override the archive exporter, compiled library or refinement weight directory. |
 
-For successful rows in `scores.tsv`, open `baseline_pose_file` for the original order, `input_pose_file` for the selected poses before adjustment and `pose_file` for the final poses. Each mmCIF has a companion SDF with candidate IDs, original energies and displacement in Å. The first selected pose's original energy is in `input_native_score`. The `score` column stays empty because the refiner does not recompute energy at the final coordinates. Check `fallback` for small pools that retained the original predictions. Inspect `run.json` for parameters and model hashes and `ranking.jsonl` for per-query diagnostics. When fewer than 24 modes are available, the refiner returns the original ranked poses and marks the fallback. See [model fitting](../benchmarks/pose_refinement/README.md) for the optional training recipe.
+For successful rows in `scores.tsv`, open `baseline_pose_file` for the original order, `input_pose_file` for the selected poses before adjustment and `pose_file` for the final poses. Each mmCIF has a companion SDF with candidate IDs, original energies and displacement in Å. The first selected pose's original energy is in `input_native_score`. The `score` column stays empty because the refiner does not recompute energy at the final coordinates. Check `fallback` for small pools that retained the original predictions. Inspect `ranking.jsonl` for per-query diagnostics and the Fender record for each returned pose. The `fender` entries identify accepted rigid and strain corrections (`rigid`, `strain`, `second_move`) or a repair error. `displacement_before_fender_A` records the previous movement and `displacement_A` records movement from the selected input pose after Fender.
+
+When fewer than 24 modes are available, Trim retains the original candidate order and marks the fallback. Fender can still adjust the retained poses when enabled. See [model fitting](../benchmarks/pose_refinement/README.md) for the optional training recipe.
+
+The `run.json` manifest records the workflow flags `site_extra`, `quay`, `wide_rank` and `fender`. The `site_search` field is 1.6 for the guided search and null for box-only runs. Guided runs also record the Quay model digest in `models.quay`, save the marker field in `prepared/site-field.txt`, and record its SHA-256 digest in `site_field_sha256`.
 
 ### Mooring GPU
 

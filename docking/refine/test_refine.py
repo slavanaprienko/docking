@@ -109,6 +109,9 @@ class WorkflowTests(unittest.TestCase):
             self.assertEqual(code, 1)
             report = json.loads((out / "run.json").read_text())
             self.assertEqual([report["docked"], report["requested"]], [2, 3])
+            self.assertTrue(report["rosette"] and report["quay"] and report["fender"] and report["site_extra"])
+            self.assertEqual(report["site_search"], 1.6)
+            self.assertEqual(report["site_field_sha256"], sha256((out / "prepared/site-field.txt").read_bytes()).hexdigest())
             with (out / "scores.tsv").open(newline="") as stream:
                 table = list(csv.DictReader(stream, delimiter="\t"))
             ranking = [json.loads(line) for line in (out / "ranking.jsonl").read_text().splitlines()]
@@ -120,6 +123,7 @@ class WorkflowTests(unittest.TestCase):
                 self.assertEqual(row["status"], info["status"])
                 if row["status"] != "docked":
                     continue
+                self.assertEqual(len(info["fender"]), 3)
                 self.assertEqual(row["score"], "")
                 self.assertAlmostEqual(float(row["input_native_score"]), info["original_energy"][0], places=5)
                 saved = {}
@@ -136,6 +140,21 @@ class WorkflowTests(unittest.TestCase):
                 movement = np.square(saved["selected"] - saved["adjusted"]).sum(-1).mean(-1)**.5
                 np.testing.assert_allclose(movement, info["displacement_A"], rtol=0., atol=2e-4)
                 self.assertLessEqual(max(movement), .8502)
+
+    def test_wide_box_and_optional_repair(self):
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp) / "wide"
+            code = self.run_cli(out, "--receptor", str(ROOT / "benchmarks/structures/3MXF.cif"),
+                                "--chain", "A", "--cocrystal-instance", "B", "--box-only",
+                                "--ligand", str(ROOT / "benchmarks/components/AZM.cif"),
+                                "--wide-rank", "--no-fender", "--search-budget", "quarter")
+            self.assertEqual(code, 0)
+            report = json.loads((out / "run.json").read_text())
+            self.assertFalse(report["rosette"] or report["quay"] or report["fender"] or report["site_extra"])
+            self.assertTrue(report["wide_rank"])
+            info = json.loads((out / "ranking.jsonl").read_text())
+            self.assertEqual(info["rescored_candidates"], info["pool_size"])
+            self.assertNotIn("fender", info)
 
     def test_manifest_and_all_preparation_failures(self):
         with TemporaryDirectory() as tmp:

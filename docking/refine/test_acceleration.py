@@ -149,6 +149,32 @@ class WorkerTests(unittest.TestCase):
             self.assertIsNone(worker.process)
 
     @unittest.skipUnless(ARCHIVE.is_file(), "Build the optional archive executable")
+    def test_guided_worker_matches_single_requests(self):
+        from docking.site import cocrystal_coordinates
+
+        rec = DATA / "structures/3MXF.cif"
+        points, elements = cocrystal_coordinates(rec, "B", with_elements=True)
+        low, high = points.min(0), points.max(0)
+        center, size = (low + high) / 2, np.maximum(20, high - low + 8)
+        with TemporaryDirectory() as tmp:
+            field = Path(tmp) / "site.txt"
+            field.write_text("\n".join(" ".join(map(str, [*xyz, int(z)]))
+                                       for xyz, z in zip(points, elements)) + "\n")
+            with LibrarySearch(ARCHIVE, rec, center, size, chain="A", threads=1,
+                               ranker=DATA / "weights/pose-pool.fdpose", seed=17,
+                               timeout=120., budget="quarter", site_field=field,
+                               site_extra=True) as worker:
+                for name in ("BEN", "AZM", "BEN"):
+                    path = DATA / "components" / (name + ".cif")
+                    expected = worker._single(path)
+                    with patch.object(worker, "_single", side_effect=AssertionError("unwanted fallback")):
+                        actual = worker(path)
+                    self.assertTrue(actual["site_extra"])
+                    self.assertEqual(actual.keys(), expected.keys())
+                    for key in actual:
+                        np.testing.assert_array_equal(actual[key], expected[key])
+
+    @unittest.skipUnless(ARCHIVE.is_file(), "Build the optional archive executable")
     def test_mixed_requests_and_error_recovery(self):
         with self.worker(120.) as worker:
             for name in ("BEN", "AZM", "BEN"):

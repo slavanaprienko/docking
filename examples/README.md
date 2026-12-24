@@ -10,7 +10,17 @@ Follow [installation](../docs/installation.md) and run from the source root with
   --threads 4 --out-dir build/example-trim
 ```
 
-The six SMILES in `ligands.smi` include benzamidine, the observed ligand in the trypsin structure. Open `build/example-trim/scores.tsv` and load the SDF poses with the included receptor. See [CPU outputs](../docs/command-reference.md#refine-a-shortlist).
+The six SMILES in `ligands.smi` include benzamidine, the observed ligand in the trypsin structure. This runs site-guided Trim, with Quay ranking and Fender local refinement. The co-crystal supplies the site positions and elements. The benzamidine query makes this an installation check. Open `build/example-trim/scores.tsv` and load the SDF poses with the included receptor. See [CPU outputs](../docs/command-reference.md#refine-a-shortlist).
+
+For a known box with no positioned site ligand, use the same receptor and supply the box coordinates.
+
+```sh
+./bin/docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
+  --center -1.7591 14.4610 16.9158 --size 20 20 20 \
+  --ligand examples/ligands.smi --threads 4 --out-dir build/example-trim-box
+```
+
+To reproduce the wider ranking used in the 0.14 PoseBusters v2 test, add `--wide-rank` and choose a fresh output directory. For a new ligand with an independently positioned site ligand, pass `--site earlier-binder.sdf`.
 
 ## Mooring GPU
 

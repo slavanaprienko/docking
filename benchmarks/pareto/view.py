@@ -53,6 +53,45 @@ def snapshot(text, panel):
                                       "Mean s", "Median s", "P95 s"], rows)
 
 
+def readme_tables(text):
+    """Render release highlights from the same numbers as the profile browser."""
+    from .presets import PRESETS
+    from .report import percent, table
+    from .study import FAMILIES
+
+    data = tables(text)
+    methods = CONTROLS | {NAMES[code] for code in (*PRESETS, "v015")}
+    choices = sorted((r for r in data[label("main")] if r["name"] in methods),
+                     key=lambda r: (-r["hits"], r["mean"], r["name"]))
+    best = max(r["hits"] for r in choices)
+    fastest = min(r["mean"] for r in choices)
+
+    def emphasize(value, highlight):
+        return f"**{value}**" if highlight else value
+
+    main = table(["CPU engine", f'Valid top-1 ({choices[0]["n"]:,})', "Within 2 Å", "Errors",
+                  "Mean s", "Median s", "P95 s"], [
+        [r["name"], emphasize(f'{r["hits"]:,} ({percent(r["hits"], r["n"])})', r["hits"] == best),
+         f'{r["near"]:,}', r["errors"], emphasize(f'{r["mean"]:.2f}', r["mean"] == fastest),
+         f'{r["median"]:.2f}', f'{r["p95"]:.2f}'] for r in choices])
+    labels = ["CPU engine"]
+    by_family = {r["name"]: [] for r in choices}
+    for family in FAMILIES.values():
+        subset = data[family]
+        labels.append(f'{family} ({subset[0]["n"]:,})')
+        counts = {r["name"]: r["hits"] for r in subset if r["name"] in methods}
+        maximum = max(counts.values())
+        for name in by_family:
+            by_family[name].append(emphasize(f"{counts[name]:,}", counts[name] == maximum))
+    return main, table(labels, [[k, *v] for k, v in by_family.items()])
+
+
+def check_readme(text, readme):
+    """Catch changes to either numerical table without rewriting the README."""
+    for block in readme_tables(text):
+        require(readme.count(block) == 1, "Update the README tables with --table summary")
+
+
 def check_bundled(study, nine, text, page):
     """Check counts against local receipts and the main table against the CSV."""
     from .analysis import describe

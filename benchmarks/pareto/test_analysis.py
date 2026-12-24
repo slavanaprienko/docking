@@ -77,6 +77,28 @@ class StatisticsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 render(invalid)
 
+    def test_readme_checks_both_tables_and_keeps_preset_budgets(self):
+        from .compare import NAMES
+        from .study import FAMILIES
+        from .view import CONTROLS, check_readme, readme_tables
+
+        head = "subset,engine,cases,valid_top1,valid_percent,within_2A,errors,common_timed,mean_s,median_s,p95_s,frontier\n"
+        rows = head + "".join(
+            f"{subset},{method},20,10,50.0000,13,1,19,1,1,1,1\n"
+            for subset in ("All cases", *FAMILIES.values()) for method in set(NAMES.values()) | CONTROLS)
+        main, families = readme_tables(rows)
+        for block in (main, families):
+            self.assertEqual(len(block.splitlines()), 12)
+            self.assertIn("Trim Cruise 1/4", block)
+            self.assertNotIn("Trim Cruise 1/16", block)
+            self.assertIn("GNINA fast", block)
+        self.assertIn("Valid top-1 (20)", main)
+        self.assertIn("10 (50.0%)", main)
+        check_readme(rows, "prose\n" + main + "\n\n" + families)
+        for changed in (main, families, main + families.replace("10", "11"), main + main + families):
+            with self.assertRaisesRegex(ValueError, "README tables"):
+                check_readme(rows, changed)
+
     def test_profile_budget_and_frontier(self):
         from .compare import NAMES
         from .nine import GRID

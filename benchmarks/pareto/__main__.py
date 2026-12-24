@@ -45,10 +45,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--baselines", type=Path, help="Pinned independent checkout for comparisons")
     p.add_argument("--check", action="store_true", help="Validate evidence and generated Markdown")
-    p.add_argument("--table", choices=("nine", "one", "warm", "batch"), help="Print one table and exit")
+    p.add_argument("--table", choices=("nine", "one", "warm", "batch", "summary"), help="Print one table and exit")
     p.add_argument("--panel", choices=("main", *PANELS, *EXTRA, *COUNTS), default="main")
     args = p.parse_args()
-    if args.panel != "main" and args.table in (None, "batch"):
+    if args.panel != "main" and args.table in (None, "batch", "summary"):
         p.error("Use --panel with --table nine, one or warm")
     if args.panel in (*EXTRA, *COUNTS) and args.table != "nine":
         p.error("Only the nine-output study includes the extra panels")
@@ -57,6 +57,10 @@ def main():
     if args.table and args.check:
         p.error("Use --check and --table separately")
 
+    if args.table == "summary":
+        from .view import readme_tables
+        print("\n\n".join(readme_tables((ROOT / "comparison.csv").read_text(encoding="utf-8"))))
+        return
     if args.table == "nine" and args.baselines is None:
         from .view import snapshot
         print(snapshot((ROOT / "comparison.csv").read_text(encoding="utf-8"), args.panel))
@@ -82,6 +86,11 @@ def main():
         else:
             path.write_text(content)
             print("Updated", name)
+    if args.check:
+        from .view import check_readme
+        check_readme((ROOT / "comparison.csv").read_text(encoding="utf-8"),
+                     (ROOT.parents[1] / "README.md").read_text(encoding="utf-8"))
+        print("Verified both CPU tables in README.md")
     if not baselines:
         if args.check:
             from .view import check_bundled

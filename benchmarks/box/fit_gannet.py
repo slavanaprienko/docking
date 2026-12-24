@@ -11,7 +11,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from docking.refine import fulmar, gannet, sounder, osprey
+from docking.refine import fulmar, gannet, sounder, osprey, tern
 from .graph_data import read_all, moments, batches
 from .learn import roster, WIDTH
 
@@ -72,7 +72,7 @@ class Network(nn.Module):
 
 
 def loss(output, label, error, mask, aux):
-    logits, quality = output
+    logits, quality = output[:2]
     near = torch.sigmoid((2.0 - label) / 0.16)
     target = 0.75 * near + 0.25 * torch.exp(-0.5 * (label / 2.0) ** 2)
     probability = target / target.sum(1, keepdim=True).clamp_min(1.0e-8)
@@ -90,9 +90,18 @@ def evaluate(model, data, batch, poses):
     model.eval()
     pred = np.full((len(data), poses), -1.0e9, np.float32)
     y = np.full_like(pred, np.inf)
-    for ids, inputs, (labels, _) in batches(data, poses, batch):
+    directional_errors = []
+    for ids, inputs, labels_and_errors in batches(data, poses, batch):
+        labels = labels_and_errors[0]
         n = labels.shape[1]
-        pred[ids, :n] = model(*map(torch.from_numpy, inputs))[0].numpy()
+        result = model(*map(torch.from_numpy, inputs))
+        pred[ids, :n] = result[0].numpy()
+        if len(result) > 2:
+            field = result[2].numpy()
+            target = labels_and_errors[2]
+            residual = np.square(target - field).sum(-1)
+            changed = np.sqrt(residual.sum(-1) / inputs[2].sum((2, 3)))
+            directional_errors.append((labels[labels <= 3.5] - changed[labels <= 3.5]).ravel())
         y[ids, :n] = labels
     row = np.arange(len(data))
     selected = y[row, pred.argmax(1)]
@@ -106,11 +115,20 @@ def evaluate(model, data, batch, poses):
         redock=int(hit[~cross].sum()),
         below1=int((selected <= 1.0).sum()),
         available=int((y.min(1) <= 2.0).sum()),
+        **(
+            dict(mean_raw_gain=float(np.concatenate(directional_errors).mean())) if directional_errors else {}
+        ),
     ), pred
 
 
 def export(model, out, example):
-    runtime = fulmar if not example.pose.shape[1] else (gannet if example.xyz is None else osprey)
+    runtime = (
+        tern
+        if example.displacement is not None
+        else fulmar
+        if not example.pose.shape[1]
+        else (gannet if example.xyz is None else osprey)
+    )
     values = {key: value.detach().cpu().numpy() for key, value in model.state_dict().items()}
     np.savez_compressed(out, **values, version=runtime.VERSION, schema=sounder.schema())
     digest = sha256(out.read_bytes()).hexdigest()
@@ -119,8 +137,12 @@ def export(model, out, example):
     ids, inputs, _ = next(batches([example], 24, 1))
     atom, _, _, pose, *coords = inputs
     with torch.inference_mode():
-        expected = model(*map(torch.from_numpy, inputs))[0].numpy()[0]
+        result = model(*map(torch.from_numpy, inputs))
+        expected = result[0].numpy()[0]
     actual = runtime.predict(weights, atom[0], example.edge, pose[0], *(x[0] for x in coords))
+    if runtime is tern:
+        moved = runtime.predict(weights, atom[0], example.edge, pose[0], coords[0][0], explain=True)[2]
+        np.testing.assert_allclose(moved, result[2].numpy()[0], atol=1.0e-5, rtol=1.0e-5)
     if not np.allclose(actual, expected, rtol=1.0e-5, atol=1.0e-5):
         raise ValueError(f"Portable {runtime.VERSION} differs by {np.max(abs(actual - expected))}")
     return digest
@@ -133,7 +155,8 @@ def fit(args):
     rng = np.random.default_rng(args.seed)
     groups, failed = roster(args.root, args.upto)
     args.output.mkdir(exist_ok=False, parents=True)
-    spatial = args.model == "osprey"
+    steering = args.model == "tern"
+    spatial = args.model in ("osprey", "tern")
     contact = args.model == "fulmar"
     if args.pairs is not None and not contact:
         raise ValueError("Only Fulmar uses matched placements")
@@ -146,13 +169,14 @@ def fit(args):
             args.keep,
             args.readers,
             positions=spatial,
+            vectors=steering,
             atom_only=contact,
             pairs=args.pairs,
         )
         for k in ("train", "valid")
     ]
     report = dict(
-        version=(fulmar if contact else osprey if spatial else gannet).VERSION,
+        version=(tern if steering else fulmar if contact else osprey if spatial else gannet).VERSION,
         augmented=sum(e.augmented for e in train),
         schema=sounder.schema(),
         torch=torch.__version__,
@@ -170,6 +194,10 @@ def fit(args):
         from .fulmar import Fulmar
 
         model = Fulmar(train, args.atom_dim, args.pose_dim)
+    elif steering:
+        from .tern import Tern, steering as motion_loss
+
+        model = Tern(train, args.atom_dim, args.pose_dim)
     elif spatial:
         from .osprey import Osprey
 
@@ -189,7 +217,12 @@ def fit(args):
         for _, inputs, targets in batches(train, args.poses, args.batch, rng=rng, variable=True):
             tensors = tuple(map(torch.from_numpy, inputs))
             result = model(*tensors)
-            objective = loss(result, *map(torch.from_numpy, targets), tensors[2], args.aux)
+            label, error = map(torch.from_numpy, targets[:2])
+            objective = loss(result, label, error, tensors[2], args.aux)
+            if steering:
+                objective = objective + args.motion * motion_loss(
+                    result[2], torch.from_numpy(targets[2]), label, tensors[2]
+                )
             optimizer.zero_grad(set_to_none=True)
             objective.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 3.0, error_if_nonfinite=True)
@@ -220,7 +253,8 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--pairs", type=Path)
-    p.add_argument("--model", choices=("gannet", "osprey", "fulmar"), default="gannet")
+    p.add_argument("--model", choices=("gannet", "osprey", "fulmar", "tern"), default="gannet")
+    p.add_argument("--motion", type=float, default=3.0)
     p.add_argument("--threads", type=int, default=12)
     p.add_argument("--readers", type=int, default=4)
     p.add_argument("--batch", type=int, default=48)

@@ -8,7 +8,7 @@ from io import BytesIO
 
 import numpy as np
 
-from . import accurate, fulmar, gannet, osprey, precision as P, sounder
+from . import accurate, fulmar, gannet, osprey, precision as P, sounder, tern
 from .context import atom_features, ensemble_choice
 
 
@@ -18,6 +18,8 @@ class Network:
     weights: dict
 
     def predict(self, environment, edges, features, xyz, *, explain=False):
+        if self.version == tern.VERSION:
+            return tern.predict(self.weights, environment, edges, features, xyz, explain=explain)
         if self.version == osprey.VERSION:
             return osprey.predict(self.weights, environment, edges, features, xyz, explain=explain)
         if self.version == fulmar.VERSION:
@@ -34,7 +36,7 @@ def network(path, expected):
         raise ValueError("Unexpected box network checksum")
     with np.load(BytesIO(data), allow_pickle=False) as package:
         version = str(package["version"])
-    for module in (gannet, osprey, fulmar):
+    for module in (gannet, osprey, fulmar, tern):
         if version == module.VERSION:
             return Network(version, module.load(path, expected))
     raise ValueError("Incompatible box network version")

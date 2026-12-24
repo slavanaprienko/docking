@@ -29,6 +29,7 @@ class Example:
     error: np.ndarray
     xyz: np.ndarray | None = None
     augmented: int = 0
+    displacement: np.ndarray | None = None
 
 
 @lru_cache(maxsize=2048)
@@ -41,20 +42,25 @@ def symmetries(corpus, query):
     return np.asarray(matches, dtype=np.intp)
 
 
-def matched_errors(x, reference, permutations):
+def matched_errors(x, reference, permutations, *, vectors=False):
     """Choose one chemically equivalent atom mapping per pose, never per atom."""
     best = np.full(len(x), np.inf)
     errors = np.empty(x.shape[:2], np.float32)
+    if vectors:
+        target = np.empty(x.shape, np.float32)
     for order in permutations:
-        squared = np.square(x - reference[order]).sum(2)
+        residual = reference[order] - x
+        squared = np.square(residual).sum(2)
         rms = squared.mean(1)
         changed = rms < best
+        if vectors:
+            target[changed] = residual[changed]
         errors[changed] = squared[changed]
         best = np.minimum(best, rms)
-    return np.sqrt(errors)
+    return (np.sqrt(errors), target) if vectors else np.sqrt(errors)
 
 
-def read(row, *, root, limit, signature, positions=False, pairs=None, atom_only=False):
+def read(row, *, root, limit, signature, positions=False, pairs=None, atom_only=False, vectors=False):
     key = row["pair"]
     with np.load(root / "decoys" / row["split"] / (key + ".npz")) as data:
         if (
@@ -66,7 +72,12 @@ def read(row, *, root, limit, signature, positions=False, pairs=None, atom_only=
         n = min(limit, len(data["atom"]))
         xyz = data["xyz"][:n]
         perm = symmetries(root / "corpus", key.split("__")[0])
-        error = matched_errors(xyz, data["reference"], perm)
+        if vectors:
+            if not positions or pairs is not None:
+                raise ValueError("Motion training requires unmodified sets of coordinates")
+            error, displacement = matched_errors(xyz, data["reference"], perm, vectors=True)
+        else:
+            error, displacement = matched_errors(xyz, data["reference"], perm), None
         labels = data["label"][:n]
         if n < 24 or not np.allclose(np.sqrt(np.square(error).mean(1)), labels, atol=1.0e-4):
             raise ValueError(f"Per-atom labels disagree with pose label for {key}")
@@ -117,10 +128,11 @@ def read(row, *, root, limit, signature, positions=False, pairs=None, atom_only=
         error,
         xyz.copy() if positions else None,
         augmented,
+        displacement,
     )
 
 
-def read_all(root, rows, limit, workers, *, positions=False, pairs=None, atom_only=False):
+def read_all(root, rows, limit, workers, *, positions=False, pairs=None, atom_only=False, vectors=False):
     load = partial(
         read,
         root=root,
@@ -129,6 +141,7 @@ def read_all(root, rows, limit, workers, *, positions=False, pairs=None, atom_on
         positions=positions,
         pairs=pairs,
         atom_only=atom_only,
+        vectors=vectors,
     )
     with ProcessPoolExecutor(workers) as pool:
         return list(pool.map(load, rows, chunksize=8))
@@ -175,6 +188,7 @@ def batches(examples, count, batch_size, *, rng=None, variable=False):
         error = np.zeros((b, n, m), np.float32)
         label = np.empty((b, n), np.float32)
         xyz = np.zeros((b, n, m, 3), np.float32) if cases[0].xyz is not None else None
+        target = np.zeros_like(xyz) if cases[0].displacement is not None else None
         for k, ex in enumerate(cases):
             j = ex.atom.shape[1]
             idx = np.arange(n)
@@ -198,5 +212,8 @@ def batches(examples, count, batch_size, *, rng=None, variable=False):
             error[k, :, :j] = ex.error[idx]
             if xyz is not None:
                 xyz[k, :, :j] = ex.xyz[idx]
+            if target is not None:
+                target[k, :, :j] = ex.displacement[idx]
         inputs = (atom, link, mask, pose)
-        yield np.array(ids), inputs if xyz is None else (*inputs, xyz), (label, error)
+        labels = (label, error) if target is None else (label, error, target)
+        yield np.array(ids), inputs if xyz is None else (*inputs, xyz), labels

@@ -10,7 +10,7 @@ import unittest
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-from docking.refine import box, fulmar, gannet, osprey, sounder
+from docking.refine import box, fulmar, gannet, osprey, sounder, tern
 from .augment import align, paired
 from .graph_data import Example, batches, matched_errors
 from .plan import plan
@@ -71,12 +71,13 @@ class Portable(unittest.TestCase):
         from .fit_gannet import Network
         from .osprey import Osprey
         from .fulmar import Fulmar
+        from .tern import Tern
 
         rng = np.random.default_rng(331)
         torch.manual_seed(17)
         n = 10
         with TemporaryDirectory() as tmp:
-            for cls, runtime in ((Network, gannet), (Osprey, osprey), (Fulmar, fulmar)):
+            for cls, runtime in ((Network, gannet), (Osprey, osprey), (Fulmar, fulmar), (Tern, tern)):
                 with self.subTest(model=runtime.VERSION):
                     examples = []
                     for atoms in (6, 11):
@@ -95,13 +96,14 @@ class Portable(unittest.TestCase):
                                 p,
                                 np.zeros(n),
                                 np.zeros((n, atoms)),
-                                xyz if cls is Osprey else None,
+                                xyz if cls in (Osprey, Tern) else None,
                             )
                         )
                     m = cls(examples, atom_dim=12, pose_dim=32).eval()
                     _, inputs, _ = next(batches(examples, n, 2))
                     with torch.no_grad():
-                        expected = m(*map(torch.from_numpy, inputs))[0].numpy()
+                        output = m(*map(torch.from_numpy, inputs))
+                        expected = output[0].numpy()
                     file = Path(tmp) / (runtime.VERSION + ".npz")
                     weights = {k: v.detach().cpu().numpy() for k, v in m.state_dict().items()}
                     np.savez_compressed(file, version=runtime.VERSION, schema=sounder.schema(), **weights)
@@ -122,3 +124,15 @@ class Portable(unittest.TestCase):
                                 xyz[order][:, :, (2, 0, 1)] + 5.0,
                             )
                             np.testing.assert_allclose(actual, expected[i, order], atol=1.0e-5, rtol=1.0e-5)
+                            if cls is Tern:
+                                _, _, moved = portable.predict(
+                                    example.atom[order],
+                                    example.edge,
+                                    example.pose[order],
+                                    xyz[order][:, :, (2, 0, 1)] + 5.0,
+                                    explain=True,
+                                )
+                                torch_field = output[2].numpy()[i, order, : xyz.shape[1]]
+                                np.testing.assert_allclose(
+                                    moved, torch_field[:, :, (2, 0, 1)], atol=1.0e-5, rtol=1.0e-5
+                                )

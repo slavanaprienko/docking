@@ -17,7 +17,7 @@ Run the examples from the checkout after [installation](installation.md). Use a 
 
 ## Trim CPU docking
 
-Trim uses the CPU to search a protein pocket and rank poses. If you have an independently positioned site ligand, supply it with `--site`. Trim uses Rosette's atom-environment score, an extra guided search, and the Quay learned ranker. Weft generates additional site-conditioned query conformers for ligands with at least four rotatable bonds. Spinnaker ranks the initial shortlist for the remaining occupied queries and the timeout fallback. Two Ballast models and Rigging jointly select the first pose, then Fender applies bounded local refinement. The [CPU benchmark results](../README.md#cpu-benchmarks) include Fender.
+Trim uses the CPU to search a protein pocket and rank poses. If you have an independently positioned site ligand, supply it with `--site`. Trim uses Rosette's atom-environment score, an extra guided search, and the Quay learned ranker. Weft generates additional site-conditioned query conformers for ligands with at least four rotatable bonds. Spinnaker ranks the initial shortlist for the remaining occupied queries and the timeout fallback. Two Ballast models and Rigging jointly select the first pose, then Fender applies bounded local refinement. The [CPU benchmark results](../README.md#cpu-results-at-release) include Fender.
 
 Install the native refiner and Python dependencies using the [installation guide](installation.md). This example uses deposited benzamidine to define the site in trypsin. Benzamidine also appears in the query library, so treat this as an installation check. The deposited ligand supplies the site positions and elements.
 

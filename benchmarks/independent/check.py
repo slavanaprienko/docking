@@ -67,25 +67,12 @@ def read_cases(path):
         or len({k[:4] for k in groups}) != 128
     ):
         raise ValueError("Panel changed")
-    if set(backend) != {
-        "Mooring",
-        "Mooring + Lodestar",
-        "Trim",
-        "SurfDock",
-        "GNINA",
-        "AutoDock Vina",
-        "QuickVina 2",
-        "smina",
-        "Uni-Dock",
-        "Vina-GPU 2.1",
-        "AutoDock-GPU",
-        "Uni-Dock 2",
-    }:
+    if set(backend) != {"Trim", "Mooring", "Mooring + Lodestar"}:
         raise ValueError("Engine roster changed")
     for m, rows in table.items():
         if rows.keys() != groups.keys():
             raise ValueError("Incomplete panel for " + m)
-    cpu = {"Trim", "AutoDock Vina", "QuickVina 2", "smina"}
+    cpu = {"Trim"}
     if {m for m, device in backend.items() if device == "CPU"} != cpu:
         raise ValueError("Incorrect engine backend")
     keys = sorted(groups)

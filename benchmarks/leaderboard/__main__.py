@@ -11,11 +11,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT, help="Repository root containing registered evidence")
     parser.add_argument("--registry", type=Path, default=REGISTRY, help="Registry path relative to the repository root")
-    parser.add_argument("--output", type=Path, help="Directory for generated Markdown (defaults to benchmarks/leaderboard)")
+    parser.add_argument("--baselines", type=Path, help="Local independent benchmark repository checkout (required for combined tables)")
+    parser.add_argument("--output", type=Path, help="Directory for generated Markdown (defaults to the registry directory)")
     parser.add_argument("--check", action="store_true", help="Validate evidence and check that generated files are current")
     args = parser.parse_args()
-    output = args.output or args.root / "benchmarks/leaderboard"
-    documents = generate(Leaderboard(args.root, args.registry))
+    output = args.output or (args.root / args.registry).parent
+    try:
+        documents = generate(Leaderboard(args.root, args.registry, baselines=args.baselines))
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
     if args.check:
         stale = [name for name, content in documents.items() if not (output / name).is_file() or (output / name).read_text() != content]
         if stale:

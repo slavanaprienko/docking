@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REGISTRY = Path("benchmarks/leaderboard/registry.json")
+REGISTRY = Path(__file__).resolve().parent.relative_to(ROOT) / "registry.json"
 FLAGS = (
     "mol_pred_loaded", "mol_true_loaded", "mol_cond_loaded", "sanitization",
     "molecular_formula", "molecular_bonds", "tetrahedral_chirality",
@@ -70,6 +70,7 @@ class Summary:
     evaluation: int
     missing: int
     macro: float | None
+    unavailable: int = 0
 
     @property
     def complete(self):
@@ -93,17 +94,14 @@ def selected(root, spec):
             yield row
 
 
-def load_cohort(root, spec):
-    roster = spec["roster"]
-    if not (root / roster["path"]).exists() and spec.get("optional"):
-        return Cohort(spec, {}, False)
+def read_roster_cases(root, roster, cohort_id):
     lookup = {}
     if "group_lookup" in roster:
         group_spec = roster["group_lookup"]
         for row in selected(root, group_spec):
             case = row[group_spec["case_column"]]
             if case in lookup:
-                raise ValueError(f"Duplicate group lookup {spec['id']}:{case}")
+                raise ValueError(f"Duplicate group lookup {cohort_id}:{case}")
             lookup[case] = row[group_spec["group_column"]]
     cases = {}
     for row in selected(root, roster):
@@ -112,11 +110,38 @@ def load_cohort(root, spec):
         else:
             case = row[roster["case_column"]]
         if not case or case in cases:
-            raise ValueError(f"Duplicate or empty roster case {spec['id']}:{case}")
-        group = row[roster["group_column"]] if "group_column" in roster else lookup.get(case)
+            raise ValueError(f"Duplicate or empty roster case {cohort_id}:{case}")
+        if "group_column" in roster:
+            group = row[roster["group_column"]]
+        elif "group_case_prefix" in roster:
+            group = case.split(roster["group_case_prefix"], 1)[0]
+        else:
+            group = lookup.get(case)
         site = row[roster["site_column"]] if "site_column" in roster else roster["site"]
         site = roster.get("site_values", {}).get(site, site)
         cases[case] = Case(case, group or None, site)
+    return cases
+
+
+def load_cohort(root, spec, baselines=None):
+    roster = spec["roster"]
+    external = roster.get("storage") == "baselines"
+    if external:
+        fallback = read_roster_cases(root, spec["fallback_roster"], spec["id"])
+        if baselines is None:
+            cases = fallback
+        else:
+            cases = read_roster_cases(baselines, roster, spec["id"])
+            if cases.keys() != fallback.keys():
+                raise ValueError(f"External frozen case identities differ from engine receipts: {spec['id']}")
+            for case in fallback.values():
+                other = cases[case.id]
+                if case.site != other.site or case.group is not None and case.group != other.group:
+                    raise ValueError(f"External frozen metadata differs from engine receipts: {spec['id']}:{case.id}")
+    else:
+        if not (root / roster["path"]).exists() and spec.get("optional"):
+            return Cohort(spec, {}, False)
+        cases = read_roster_cases(root, roster, spec["id"])
     if not cases and roster.get("allow_empty"):
         return Cohort(spec, {}, False)
     if not cases:
@@ -125,8 +150,11 @@ def load_cohort(root, spec):
         raise ValueError(f"Frozen roster changed for {spec['id']}: {len(cases)} cases")
     if "expected_groups" in spec:
         groups = {case.group for case in cases.values()}
-        if None in groups or len(groups) != spec["expected_groups"]:
-            raise ValueError(f"Frozen group roster changed for {spec['id']}")
+        # Engine-only receipts retain case/site identities and some group keys.
+        # The external roster supplies any remaining group assignments.
+        if not (external and baselines is None and None in groups):
+            if None in groups or len(groups) != spec["expected_groups"]:
+                raise ValueError(f"Frozen group roster changed for {spec['id']}")
     return Cohort(spec, cases, True)
 
 
@@ -197,14 +225,29 @@ def normalize(row, source, cohort):
 
 
 class Leaderboard:
-    def __init__(self, root=ROOT, registry=REGISTRY):
-        self.root = Path(root)
-        self.registry = json.loads((self.root / registry).read_text())
+    def __init__(self, root=ROOT, registry=REGISTRY, baselines=None):
+        self.root = Path(root).resolve()
+        registry_path = self.root / registry
+        if registry == REGISTRY and not registry_path.is_file():
+            raise ValueError("Engine leaderboard root must contain the engine registry")
+        self.registry = json.loads(registry_path.read_text())
         if self.registry["version"] != 1:
             raise ValueError("Unsupported registry version")
+        if registry == REGISTRY and self.registry.get("repository_kind") != "engine":
+            raise ValueError("Engine leaderboard root must contain the engine registry")
+        self.data_root = registry_path.parent.parent if self.registry.get("paths_relative_to") == "benchmark_directory" else self.root
+        self.baselines = Path(baselines).resolve() if baselines is not None else None
+        self.baseline_data_root = None
+        self.baseline_rows = 0
+        if self.baselines is not None:
+            self.validate_baselines()
+        elif "baseline_repository" in self.registry:
+            external = set(self.registry["baseline_repository"]["cpu_engines"])
+            expanded = self.registry["expanded_cpu"]
+            expanded["engines"] = [engine for engine in expanded["engines"] if engine not in external]
         self.cohorts = {}
         for spec in self.registry["cohorts"]:
-            cohort = load_cohort(self.root, spec)
+            cohort = load_cohort(self.data_root, spec, self.baseline_data_root)
             if cohort.id in self.cohorts:
                 raise ValueError(f"Duplicate cohort {cohort.id}")
             self.cohorts[cohort.id] = cohort
@@ -216,22 +259,62 @@ class Leaderboard:
         self.outcomes = defaultdict(dict)
         for source in self.registry["sources"]:
             self.load_source(source)
+        if self.baselines is not None and self.baseline_rows != self.registry["baseline_repository"]["expected_rows"]:
+            raise ValueError(f"External outcome row inventory changed: {self.baseline_rows}")
         for pool in self.registry.get("pools", []):
             self.validate_pool(pool)
         if "expanded_cpu" in self.registry:
             self.validate_expansion(self.registry["expanded_cpu"])
 
+    def validate_baselines(self):
+        config = self.registry.get("baseline_repository")
+        if not config:
+            raise ValueError("The engine registry does not declare an external baseline repository")
+        if self.baselines == self.root:
+            raise ValueError("--baselines must point to the independent repository, not the engine checkout")
+        data = self.baselines / config["data_directory"]
+        path = data / config["registry"]
+        if data.resolve() == self.data_root.resolve() or not path.is_file():
+            raise ValueError("--baselines does not point to the independent benchmark repository")
+        metadata = json.loads(path.read_text())
+        expansion = metadata.get("expanded_cpu", {})
+        if (metadata.get("version") != 1 or "research" in metadata or "current_cpu_release" in metadata
+                or set(expansion.get("engines", [])) != set(config["cpu_engines"])
+                or set(metadata.get("engine_backends", {})) != set(config["gpu_engines"])):
+            raise ValueError("Unexpected independent benchmark registry or engine inventory")
+        for key in ("expected_original_cases", "expected_added_cases"):
+            if expansion.get(key) != self.registry["expanded_cpu"][key]:
+                raise ValueError("External baseline roster denominator differs")
+        expected = {c["id"]: c for c in self.registry["cohorts"] if c["roster"].get("storage") == "baselines"}
+        actual = {c["id"]: c for c in metadata.get("cohorts", [])}
+        if expected.keys() != actual.keys():
+            raise ValueError("External baseline cohort inventory differs")
+        for cohort_id, spec in expected.items():
+            for field in ("expected_cases", "expected_groups", "metric", "protocol"):
+                if actual[cohort_id].get(field) != spec.get(field):
+                    raise ValueError(f"External baseline cohort definition differs: {cohort_id}:{field}")
+        self.baseline_data_root = data
+
+    def source_root(self, source):
+        return self.baseline_data_root if source.get("storage") == "baselines" else self.data_root
+
     def load_source(self, source):
         path = source["path"]
-        if not (self.root / path).exists() and source.get("optional"):
+        root = self.source_root(source)
+        if root is None:
             return
+        if not (root / path).exists() and source.get("optional"):
+            return
+        expected = {}
         for cohort_id, engines in source.get("expected", {}).items():
             if not self.cohorts[cohort_id].available:
                 continue
             for engine in engines:
                 backend = source.get("backend", self.registry.get("engine_backends", {}).get(engine, "CPU"))
-                self.outcomes[(cohort_id, backend, engine)]
-        for row in read_rows(self.root, path):
+                key = (cohort_id, backend, engine)
+                self.outcomes[key]
+                expected[key] = set()
+        for row in read_rows(root, path):
             cohort_id = source.get("cohort")
             if "cohort_column" in source:
                 raw = row[source["cohort_column"]]
@@ -248,6 +331,9 @@ class Leaderboard:
                 backend = row[source["backend_column"]]
             if not engine or backend not in {"CPU", "GPU"}:
                 raise ValueError(f"Invalid engine/backend in {path}")
+            entry = (cohort_id, backend, engine)
+            if "expected" in source and entry not in expected:
+                raise ValueError(f"Unregistered engine or backend in {source['id']}: {engine}")
             case = row["case"]
             if case not in cohort.cases:
                 raise ValueError(f"Outcome not in frozen roster {cohort_id}:{case} ({path})")
@@ -260,13 +346,20 @@ class Leaderboard:
             if cohort_id == "astex" and "occupied" in row:
                 if bit(row["occupied"]) != (record.site == "occupied"):
                     raise ValueError(f"Outcome occupancy differs from roster {cohort_id}:{case}")
-            outcomes = self.outcomes[(cohort_id, backend, engine)]
+            outcomes = self.outcomes[entry]
             if case in outcomes:
                 raise ValueError(f"Duplicate outcome {cohort_id}:{engine}:{case} ({path})")
             try:
                 outcomes[case] = normalize(row, source, cohort)
             except (ValueError, KeyError) as error:
                 raise ValueError(f"Invalid outcome {cohort_id}:{engine}:{case} ({path}): {error}") from error
+            if source.get("storage") == "baselines":
+                expected[entry].add(case)
+                self.baseline_rows += 1
+        if source.get("storage") == "baselines":
+            for (cohort_id, _, engine), cases in expected.items():
+                if cases != self.cohorts[cohort_id].cases.keys():
+                    raise ValueError(f"Incomplete external baseline receipts: {cohort_id}:{engine}")
 
     def summary(self, cohort_id, backend, engine, site=None):
         cohort = self.cohorts[cohort_id]
@@ -283,7 +376,8 @@ class Leaderboard:
         return Summary(engine, backend, len(cases), sum(outcome.near for outcome in observed), hits,
                        sum(outcome.failure == "preparation" for outcome in observed),
                        sum(outcome.failure == "docking" for outcome in observed),
-                       sum(outcome.failure == "evaluation" for outcome in observed), len(cases) - len(observed), macro)
+                       sum(outcome.failure == "evaluation" for outcome in observed), len(cases) - len(observed), macro,
+                       sum(outcome.failure == "unavailable" for outcome in observed))
 
     def summaries(self, cohort_id, backend, site=None):
         rows = [self.summary(c, b, e, site) for c, b, e in self.outcomes if (c, b) == (cohort_id, backend)]
@@ -309,7 +403,7 @@ class Leaderboard:
             rows = [cohort[engine] for cohort in complete]
             results.append(Summary(engine, backend, sum(r.cases for r in rows), sum(r.near for r in rows),
                                    sum(r.valid for r in rows), sum(r.preparation for r in rows), sum(r.docking for r in rows),
-                                   sum(r.evaluation for r in rows), 0, None))
+                                   sum(r.evaluation for r in rows), 0, None, sum(r.unavailable for r in rows)))
         return sorted(results, key=lambda row: (-row.valid, row.engine.casefold()))
 
     def validate_expansion(self, spec):
@@ -373,7 +467,7 @@ class Leaderboard:
             macro = sum(hits[group] / counts[group] for group in counts) / len(counts)
         return Summary(engine, backend, sum(r.cases for r in rows), sum(r.near for r in rows),
                        sum(r.valid for r in rows), sum(r.preparation for r in rows), sum(r.docking for r in rows),
-                       sum(r.evaluation for r in rows), sum(r.missing for r in rows), macro)
+                       sum(r.evaluation for r in rows), sum(r.missing for r in rows), macro, sum(r.unavailable for r in rows))
 
     def combined_paired_interval(self, cohort_ids, backend, engine, reference, replicates=10000):
         """Bootstrap shared group keys across original and added cases in one family."""
@@ -434,7 +528,7 @@ def read_research_outcomes(board, spec):
     """Read experimental receipt flags separately from released outcomes."""
     outcomes = defaultdict(dict)
     cohorts = spec["cohorts"]
-    for row in read_rows(board.root, spec["path"]):
+    for row in read_rows(board.data_root, spec["path"]):
         cohort_id = row["panel"]
         case_id = row["case"]
         if cohort_id not in cohorts or case_id not in board.cohorts[cohort_id].cases:
@@ -554,9 +648,9 @@ def expanded_research_board(board, spec, original_outcomes=None):
             if key in view.outcomes:
                 raise ValueError(f"Duplicate research extension source: {cohort_id}")
             view.outcomes[key] = {}
-        if not (board.root / source["path"]).exists():
+        if not (board.data_root / source["path"]).exists():
             continue
-        for row in read_rows(board.root, source["path"]):
+        for row in read_rows(board.data_root, source["path"]):
             if row["engine"] != extension["engine"] or row["batch"] != extension["batch"]:
                 raise ValueError(f"Unexpected research engine or batch in {source['path']}")
             panel = row[source["cohort_column"]]

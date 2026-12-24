@@ -159,7 +159,7 @@ def normalize_posex_prediction(args, panel, key, path):
     if not args.extension:
         return
     from rdkit import Chem
-    from benchmarks.cpu.extension.evaluate import posex_query_graph
+    from benchmarks.cpu.frontier.posex_mapping import posex_query_graph
 
     query_path = inputs_root(args, panel) / key / "query.sdf"
     mapped = posex_query_graph(query_path, path)

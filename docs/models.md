@@ -1,6 +1,6 @@
 # Docking models
 
-[Trim CPU engine](../docking/refine/README.md) · [Mooring GPU engine](../docking/gpu/README.md) · [Benchmark datasets](../benchmarks/README.md) · [Engine results](../benchmarks/leaderboard/README.md)
+[Trim CPU engine](../docking/refine/README.md) · [Mooring GPU engine](../docking/gpu/README.md) · [Benchmark datasets](https://github.com/slavanaprienko/docking-benchmarks/blob/main/datasets/README.md) · [Engine results](../benchmarks/leaderboard/README.md)
 
 ## Trim 0.15
 

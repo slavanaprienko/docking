@@ -12,7 +12,7 @@ from rdkit.Chem import AllChem
 from benchmarks.cpu.frontier.evaluate_pareto import Settings, run, save_pool, condition_query
 from benchmarks.cpu.frontier.export_extension import convert
 from benchmarks.cpu.frontier.prepare_extension import prepare_one, read_roster
-from benchmarks.cpu.extension.evaluate import first_pose
+from benchmarks.cpu.frontier.posex_mapping import posex_query_graph
 from docking.site import site_box, site_coordinates
 
 
@@ -90,7 +90,7 @@ class ExtensionAdapterTests(unittest.TestCase):
         self.assertEqual((receipt["seconds"], receipt["rank"], receipt["research_ranker"]), (1.2, 2, "braid"))
         self.assertEqual(receipt["research_profile"], "test-experiment")
         self.assertAlmostEqual(receipt["end_to_end_seconds"], 1.2 + a["preparation_seconds"])
-        scored = first_pose(self.source, output / "runs/case1/research-trim", posex=True)
+        scored = posex_query_graph(self.source / "query.sdf", output / "runs/case1/research-trim/out.sdf")
         self.assertEqual(Chem.MolToSmiles(scored), "CCO")
         failed = json.loads((output / "runs/case2/research-trim/result.json").read_text())
         self.assertEqual((failed["status"], failed["stage"], failed["seconds"]), (125, "preparation", None))

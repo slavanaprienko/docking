@@ -17,7 +17,10 @@ import subprocess
 import sys
 import time
 
-from prepare_replay import REPLAY_COUNTS, token
+if __package__:
+    from .prepare_replay import REPLAY_COUNTS, token
+else:
+    from prepare_replay import REPLAY_COUNTS, token
 
 
 TIMEOUT = 300

@@ -77,6 +77,7 @@ python -m unittest discover -s benchmarks/pose_ranking -p 'test_*.py'
 python -m unittest discover -s tests -p 'test_*.py'
 python -m unittest discover -s docking/refine -t . -p 'test_*.py'
 python -m benchmarks.pose_refinement.physics.refit
+python -m benchmarks.leaderboard --check
 python benchmarks/independent/check.py
 python benchmarks/results/precision09/check.py
 python benchmarks/results/precision09/intervals.py

@@ -4,6 +4,8 @@
 
 [Benchmark index](README.md) · [CPU leaderboard](CPU.md) · [GPU leaderboard](GPU.md)
 
+[Independent dataset index](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/datasets/README.md) · [Original rosters](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/datasets/original/README.md) · [Added rosters](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/datasets/added/README.md)
+
 Each registered cohort has its own case and group roster. An included case contributes one vote. Extension cohorts are listed separately to preserve the original denominators. The frozen roster is the authoritative population for every engine. Records outside it and duplicate engine-case outcomes are rejected.
 
 | Cohort | Cases | Groups | Pocket information | Protocol | Metric |
@@ -23,78 +25,78 @@ Each registered cohort has its own case and group roster. An included case contr
 
 Alternative receptor cross-docking, 877 occupied and 235 apo receptors.
 
-Roster and group sources — [astex.csv](../cpu/astex.csv).
+Roster and group sources — [Frozen case roster](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/datasets/original/astex.csv).
 
-Outcome sources — [outcomes.csv](../cpu/outcomes.csv), [outcomes.csv](../cpu/v014/outcomes.csv).
+Outcome sources — [Engine outcomes.csv](../cpu/outcomes.csv), [External cpu-original.csv](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/results/records/cpu-original.csv), [Engine outcomes.csv](../cpu/v014/outcomes.csv).
 
 ## PoseX-CD Human 463 — Independent Pocket
 
 A different bound molecule defines the site. The pinned verifier aligns the pocket proteins.
 
-Roster and group sources — [cohorts.csv](../cpu/cohorts.csv), [outcomes.csv](../independent/outcomes.csv).
+Roster and group sources — [Frozen case roster](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/datasets/original/cohorts.csv), [Group assignments](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/results/records/posex-independent.csv).
 
-Outcome sources — [outcomes.csv](../cpu/outcomes.csv), [outcomes.csv](../cpu/v014/outcomes.csv), [outcomes.csv](../independent/outcomes.csv), [poses.csv](../independent/trim/poses.csv).
+Outcome sources — [External cpu-original.csv](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/results/records/cpu-original.csv), [Engine outcomes.csv](../cpu/v014/outcomes.csv), [Engine outcomes.csv](../independent/outcomes.csv), [External posex-independent.csv](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/results/records/posex-independent.csv), [Engine poses.csv](../independent/trim/poses.csv).
 
 ## PoseBusters v2
 
 Crystal-receptor redocking, supplied independent ligand conformers and a crystal-centered box.
 
-Roster and group sources — [cohorts.csv](../cpu/cohorts.csv).
+Roster and group sources — [Frozen case roster](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/datasets/original/cohorts.csv).
 
-Outcome sources — [outcomes.csv](../cpu/outcomes.csv), [outcomes.csv](../cpu/v014/outcomes.csv).
+Outcome sources — [Engine outcomes.csv](../cpu/outcomes.csv), [External cpu-original.csv](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/results/records/cpu-original.csv), [Engine outcomes.csv](../cpu/v014/outcomes.csv).
 
 ## Wierbowski generalization subset
 
 Published GNINA 1.0 generalization subset with separately bound site ligand.
 
-Roster and group sources — [subset.csv](../cpu/subset.csv).
+Roster and group sources — [Frozen case roster](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/datasets/original/subset.csv).
 
-Outcome sources — [outcomes.csv](../cpu/outcomes.csv), [outcomes.csv](../cpu/v014/outcomes.csv).
+Outcome sources — [Engine outcomes.csv](../cpu/outcomes.csv), [External cpu-original.csv](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/results/records/cpu-original.csv), [Engine outcomes.csv](../cpu/v014/outcomes.csv).
 
 ## Tide 2026
 
 One pair per human target with a 2025 receptor and a different 2026 reference structure.
 
-Roster and group sources — [cohorts.csv](../cpu/cohorts.csv).
+Roster and group sources — [Frozen case roster](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/datasets/original/cohorts.csv).
 
-Outcome sources — [outcomes.csv](../cpu/outcomes.csv), [outcomes.csv](../cpu/v014/outcomes.csv).
+Outcome sources — [Engine outcomes.csv](../cpu/outcomes.csv), [External cpu-original.csv](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/results/records/cpu-original.csv), [Engine outcomes.csv](../cpu/v014/outcomes.csv).
 
 ## AlignDockBench
 
 Template-guided cross-docking; the published geometric cutoff is RMSD <2 Å. Local joint success additionally requires the pinned physical RMSD and all 20 checks.
 
-Roster and group sources — [aligndock-v014.csv](evidence/aligndock-v014.csv).
+Roster and group sources — [Frozen case roster](evidence/aligndock-v014.csv).
 
-Outcome sources — [aligndock-v013.csv](evidence/aligndock-v013.csv), [aligndock-v014.csv](evidence/aligndock-v014.csv).
+Outcome sources — [Engine aligndock-v013.csv](evidence/aligndock-v013.csv), [Engine aligndock-v014.csv](evidence/aligndock-v014.csv).
 
 ## Wierbowski extension
 
 Additional frozen cross-docking pairs beyond the original 178-case subset.
 
-Roster and group sources — [roster.csv](../cpu/extension/wierbowski/roster.csv).
+Roster and group sources — [Frozen case roster](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/datasets/added/wierbowski/roster.csv).
 
-Outcome sources — [outcomes.csv](../cpu/extension/wierbowski/outcomes.csv).
+Outcome sources — [Engine outcomes.csv](../cpu/extension/wierbowski/outcomes.csv), [External wierbowski-added.csv](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/results/records/wierbowski-added.csv).
 
 ## PoseX human extension
 
 Additional frozen human cross-docking cases, separate from the original 463.
 
-Roster and group sources — [roster.csv](../cpu/extension/posex/roster.csv).
+Roster and group sources — [Frozen case roster](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/datasets/added/posex/roster.csv).
 
-Outcome sources — [outcomes.csv](../cpu/extension/posex/outcomes.csv).
+Outcome sources — [Engine outcomes.csv](../cpu/extension/posex/outcomes.csv), [External posex-added.csv](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/results/records/posex-added.csv).
 
 ## PoseX nonhuman extension
 
 Additional frozen nonhuman cross-docking cases with verified taxonomy.
 
-Roster and group sources — [roster.csv](../cpu/extension/posex/roster.csv).
+Roster and group sources — [Frozen case roster](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/datasets/added/posex/roster.csv).
 
-Outcome sources — [outcomes.csv](../cpu/extension/posex/outcomes.csv).
+Outcome sources — [Engine outcomes.csv](../cpu/extension/posex/outcomes.csv), [External posex-added.csv](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/results/records/posex-added.csv).
 
 ## Tide extension
 
 Additional temporally eligible cross-docking pairs, separate from Tide 2026.
 
-Roster and group sources — [roster.csv](../cpu/extension/tide/roster.csv).
+Roster and group sources — [Frozen case roster](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/datasets/added/tide/roster.csv).
 
-Outcome sources — [outcomes.csv](../cpu/extension/tide/outcomes.csv).
+Outcome sources — [Engine outcomes.csv](../cpu/extension/tide/outcomes.csv), [External tide-added.csv](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/results/records/tide-added.csv).

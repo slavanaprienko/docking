@@ -13,7 +13,7 @@
       "geometry_cutoff": "le",
       "group_label": "native query complex",
       "roster": {
-        "path": "benchmarks/cpu/astex.csv",
+        "path": "datasets/original/astex.csv",
         "case_columns": [
           "query",
           "receptor"
@@ -23,9 +23,20 @@
         "site_values": {
           "1": "occupied",
           "0": "apo"
-        }
+        },
+        "storage": "baselines"
       },
-      "reference_cpu": "Trim 0.14"
+      "reference_cpu": "Trim 0.14",
+      "fallback_roster": {
+        "path": "cpu/outcomes.csv",
+        "filter": {
+          "panel": "Astex",
+          "engine": "trim"
+        },
+        "case_column": "case",
+        "site_column": "site",
+        "group_case_prefix": "_"
+      }
     },
     {
       "id": "posex",
@@ -38,23 +49,33 @@
       "geometry_cutoff": "le",
       "group_label": "PoseX receptor group",
       "roster": {
-        "path": "benchmarks/cpu/cohorts.csv",
+        "path": "datasets/original/cohorts.csv",
         "filter": {
           "panel": "PoseX-CD"
         },
         "case_column": "target",
         "site": "independent",
         "group_lookup": {
-          "path": "benchmarks/independent/outcomes.csv",
+          "path": "results/records/posex-independent.csv",
           "filter": {
-            "engine": "Trim"
+            "engine": "AutoDock Vina"
           },
           "case_column": "case",
           "group_column": "group"
-        }
+        },
+        "storage": "baselines"
       },
       "reference_cpu": "Trim 0.14",
-      "reference_gpu": "Mooring + Lodestar"
+      "reference_gpu": "Mooring + Lodestar",
+      "fallback_roster": {
+        "path": "independent/outcomes.csv",
+        "filter": {
+          "engine": "Trim"
+        },
+        "case_column": "case",
+        "group_column": "group",
+        "site": "independent"
+      }
     },
     {
       "id": "posebusters",
@@ -65,14 +86,24 @@
       "metric": "joint-top1",
       "geometry_cutoff": "le",
       "roster": {
-        "path": "benchmarks/cpu/cohorts.csv",
+        "path": "datasets/original/cohorts.csv",
         "filter": {
           "panel": "PoseBusters-v2"
         },
         "case_column": "target",
-        "site": "crystal-centered"
+        "site": "crystal-centered",
+        "storage": "baselines"
       },
-      "reference_cpu": "Trim 0.14"
+      "reference_cpu": "Trim 0.14",
+      "fallback_roster": {
+        "path": "cpu/outcomes.csv",
+        "filter": {
+          "panel": "PoseBusters-v2",
+          "engine": "trim"
+        },
+        "case_column": "case",
+        "site_column": "site"
+      }
     },
     {
       "id": "wierbowski",
@@ -85,12 +116,22 @@
       "geometry_cutoff": "le",
       "group_label": "pocket",
       "roster": {
-        "path": "benchmarks/cpu/subset.csv",
+        "path": "datasets/original/subset.csv",
         "case_column": "target",
         "group_column": "pocket",
-        "site": "independent"
+        "site": "independent",
+        "storage": "baselines"
       },
-      "reference_cpu": "Trim 0.14"
+      "reference_cpu": "Trim 0.14",
+      "fallback_roster": {
+        "path": "cpu/outcomes.csv",
+        "filter": {
+          "panel": "Wierbowski",
+          "engine": "trim"
+        },
+        "case_column": "case",
+        "site_column": "site"
+      }
     },
     {
       "id": "tide",
@@ -103,15 +144,26 @@
       "geometry_cutoff": "le",
       "group_label": "target",
       "roster": {
-        "path": "benchmarks/cpu/cohorts.csv",
+        "path": "datasets/original/cohorts.csv",
         "filter": {
           "panel": "Tide-2026"
         },
         "case_column": "target",
         "group_column": "target",
-        "site": "independent"
+        "site": "independent",
+        "storage": "baselines"
       },
-      "reference_cpu": "Trim 0.14"
+      "reference_cpu": "Trim 0.14",
+      "fallback_roster": {
+        "path": "cpu/outcomes.csv",
+        "filter": {
+          "panel": "Tide-2026",
+          "engine": "trim"
+        },
+        "case_column": "case",
+        "site_column": "site",
+        "group_column": "case"
+      }
     },
     {
       "id": "aligndock",
@@ -124,7 +176,7 @@
       "geometry_cutoff": "lt",
       "group_label": "template group",
       "roster": {
-        "path": "benchmarks/leaderboard/evidence/aligndock-v014.csv",
+        "path": "leaderboard/evidence/aligndock-v014.csv",
         "case_column": "case",
         "group_column": "template_group",
         "site": "occupied"
@@ -140,10 +192,11 @@
       "geometry_cutoff": "le",
       "group_label": "pocket",
       "roster": {
-        "path": "benchmarks/cpu/extension/wierbowski/roster.csv",
+        "path": "datasets/added/wierbowski/roster.csv",
         "case_column": "target",
         "group_column": "pocket",
-        "site": "independent"
+        "site": "independent",
+        "storage": "baselines"
       },
       "reference_cpu": "Trim 0.14",
       "disjoint_from": [
@@ -151,7 +204,16 @@
       ],
       "expected_cases": 178,
       "expected_groups": 84,
-      "optional": true
+      "optional": true,
+      "fallback_roster": {
+        "path": "cpu/extension/wierbowski/outcomes.csv",
+        "filter": {
+          "panel": "Wierbowski-extension",
+          "engine": "trim"
+        },
+        "case_column": "case",
+        "site_column": "site"
+      }
     },
     {
       "id": "posex-extension-human",
@@ -162,13 +224,14 @@
       "geometry_cutoff": "le",
       "group_label": "PoseX receptor group",
       "roster": {
-        "path": "benchmarks/cpu/extension/posex/roster.csv",
+        "path": "datasets/added/posex/roster.csv",
         "filter": {
           "cohort": "human"
         },
         "case_column": "target",
         "group_column": "group",
-        "site": "independent"
+        "site": "independent",
+        "storage": "baselines"
       },
       "reference_cpu": "Trim 0.14",
       "reference_gpu": "Mooring + Lodestar",
@@ -177,7 +240,16 @@
       ],
       "expected_cases": 162,
       "expected_groups": 7,
-      "optional": true
+      "optional": true,
+      "fallback_roster": {
+        "path": "cpu/extension/posex/outcomes.csv",
+        "filter": {
+          "panel": "PoseX-extension-human",
+          "engine": "trim"
+        },
+        "case_column": "case",
+        "site_column": "site"
+      }
     },
     {
       "id": "posex-extension-nonhuman",
@@ -188,13 +260,14 @@
       "geometry_cutoff": "le",
       "group_label": "PoseX receptor group",
       "roster": {
-        "path": "benchmarks/cpu/extension/posex/roster.csv",
+        "path": "datasets/added/posex/roster.csv",
         "filter": {
           "cohort": "nonhuman"
         },
         "case_column": "target",
         "group_column": "group",
-        "site": "independent"
+        "site": "independent",
+        "storage": "baselines"
       },
       "reference_cpu": "Trim 0.14",
       "reference_gpu": "Mooring + Lodestar",
@@ -204,7 +277,16 @@
       ],
       "expected_cases": 301,
       "expected_groups": 39,
-      "optional": true
+      "optional": true,
+      "fallback_roster": {
+        "path": "cpu/extension/posex/outcomes.csv",
+        "filter": {
+          "panel": "PoseX-extension-nonhuman",
+          "engine": "trim"
+        },
+        "case_column": "case",
+        "site_column": "site"
+      }
     },
     {
       "id": "tide-extension",
@@ -215,10 +297,11 @@
       "geometry_cutoff": "le",
       "group_label": "UniProt accession",
       "roster": {
-        "path": "benchmarks/cpu/extension/tide/roster.csv",
+        "path": "datasets/added/tide/roster.csv",
         "case_column": "target",
         "group_column": "group",
-        "site": "independent"
+        "site": "independent",
+        "storage": "baselines"
       },
       "reference_cpu": "Trim 0.14",
       "disjoint_from": [
@@ -226,13 +309,22 @@
       ],
       "expected_cases": 37,
       "expected_groups": 18,
-      "optional": true
+      "optional": true,
+      "fallback_roster": {
+        "path": "cpu/extension/tide/outcomes.csv",
+        "filter": {
+          "panel": "Tide-extension",
+          "engine": "trim"
+        },
+        "case_column": "case",
+        "site_column": "site"
+      }
     }
   ],
   "sources": [
     {
-      "id": "cpu-published-comparators",
-      "path": "benchmarks/cpu/outcomes.csv",
+      "id": "cpu-published-comparators-local",
+      "path": "cpu/outcomes.csv",
       "format": "cpu",
       "backend": "CPU",
       "cohort_column": "panel",
@@ -245,7 +337,41 @@
       },
       "engine_column": "engine",
       "engine_map": {
-        "trim": "Trim 0.13",
+        "trim": "Trim 0.13"
+      },
+      "timing": "cpu-comparator-invocation",
+      "hardware_column": "cpu",
+      "expected": {
+        "astex": [
+          "Trim 0.13"
+        ],
+        "posebusters": [
+          "Trim 0.13"
+        ],
+        "wierbowski": [
+          "Trim 0.13"
+        ],
+        "tide": [
+          "Trim 0.13"
+        ]
+      },
+      "storage": "engine"
+    },
+    {
+      "id": "cpu-published-comparators-external",
+      "path": "results/records/cpu-original.csv",
+      "format": "cpu",
+      "backend": "CPU",
+      "cohort_column": "panel",
+      "cohort_map": {
+        "Astex": "astex",
+        "PoseX-CD": "posex",
+        "PoseBusters-v2": "posebusters",
+        "Wierbowski": "wierbowski",
+        "Tide-2026": "tide"
+      },
+      "engine_column": "engine",
+      "engine_map": {
         "ensemble": "GNINA default",
         "gnina": "GNINA fast",
         "vina": "AutoDock Vina",
@@ -256,7 +382,6 @@
       "hardware_column": "cpu",
       "expected": {
         "astex": [
-          "Trim 0.13",
           "GNINA default",
           "GNINA fast",
           "AutoDock Vina",
@@ -268,7 +393,6 @@
           "GNINA fast"
         ],
         "posebusters": [
-          "Trim 0.13",
           "GNINA default",
           "GNINA fast",
           "AutoDock Vina",
@@ -276,7 +400,6 @@
           "smina"
         ],
         "wierbowski": [
-          "Trim 0.13",
           "GNINA default",
           "GNINA fast",
           "AutoDock Vina",
@@ -284,18 +407,18 @@
           "smina"
         ],
         "tide": [
-          "Trim 0.13",
           "GNINA default",
           "GNINA fast",
           "AutoDock Vina",
           "QuickVina 2",
           "smina"
         ]
-      }
+      },
+      "storage": "baselines"
     },
     {
       "id": "trim-v014",
-      "path": "benchmarks/cpu/v014/outcomes.csv",
+      "path": "cpu/v014/outcomes.csv",
       "format": "v014",
       "backend": "CPU",
       "engine": "Trim 0.14",
@@ -321,8 +444,8 @@
       }
     },
     {
-      "id": "posex-independent",
-      "path": "benchmarks/independent/outcomes.csv",
+      "id": "posex-independent-local",
+      "path": "independent/outcomes.csv",
       "format": "flags",
       "cohort": "posex",
       "backend_column": "backend",
@@ -333,11 +456,25 @@
       "expected": {
         "posex": [
           "Trim 0.11 (Linux)",
+          "Mooring",
+          "Mooring + Lodestar"
+        ]
+      },
+      "storage": "engine"
+    },
+    {
+      "id": "posex-independent-external",
+      "path": "results/records/posex-independent.csv",
+      "format": "flags",
+      "cohort": "posex",
+      "backend_column": "backend",
+      "engine_column": "engine",
+      "engine_map": {},
+      "expected": {
+        "posex": [
           "AutoDock Vina",
           "QuickVina 2",
           "smina",
-          "Mooring",
-          "Mooring + Lodestar",
           "SurfDock",
           "GNINA",
           "Uni-Dock",
@@ -345,11 +482,12 @@
           "AutoDock-GPU",
           "Uni-Dock 2"
         ]
-      }
+      },
+      "storage": "baselines"
     },
     {
       "id": "posex-rosette",
-      "path": "benchmarks/independent/trim/poses.csv",
+      "path": "independent/trim/poses.csv",
       "format": "flags",
       "cohort": "posex",
       "backend": "CPU",
@@ -373,7 +511,7 @@
     },
     {
       "id": "aligndock-v013",
-      "path": "benchmarks/leaderboard/evidence/aligndock-v013.csv",
+      "path": "leaderboard/evidence/aligndock-v013.csv",
       "format": "aligndock",
       "cohort": "aligndock",
       "backend": "CPU",
@@ -388,7 +526,7 @@
     },
     {
       "id": "aligndock-v014",
-      "path": "benchmarks/leaderboard/evidence/aligndock-v014.csv",
+      "path": "leaderboard/evidence/aligndock-v014.csv",
       "format": "aligndock",
       "cohort": "aligndock",
       "backend": "CPU",
@@ -402,8 +540,8 @@
       }
     },
     {
-      "id": "wierbowski-extension-cpu",
-      "path": "benchmarks/cpu/extension/wierbowski/outcomes.csv",
+      "id": "wierbowski-extension-cpu-local",
+      "path": "cpu/extension/wierbowski/outcomes.csv",
       "optional": true,
       "format": "cpu",
       "cohort_column": "panel",
@@ -414,7 +552,29 @@
       "engine_column": "engine",
       "engine_map": {
         "trim": "Trim 0.14",
-        "trim014": "Trim 0.14",
+        "trim014": "Trim 0.14"
+      },
+      "timing": "extension-invocation",
+      "hardware_column": "cpu",
+      "expected": {
+        "wierbowski-extension": [
+          "Trim 0.14"
+        ]
+      },
+      "storage": "engine"
+    },
+    {
+      "id": "wierbowski-extension-cpu-external",
+      "path": "results/records/wierbowski-added.csv",
+      "optional": true,
+      "format": "cpu",
+      "cohort_column": "panel",
+      "cohort_map": {
+        "Wierbowski-extension": "wierbowski-extension"
+      },
+      "backend": "CPU",
+      "engine_column": "engine",
+      "engine_map": {
         "ensemble": "GNINA default",
         "gnina": "GNINA fast",
         "vina": "AutoDock Vina",
@@ -425,18 +585,18 @@
       "hardware_column": "cpu",
       "expected": {
         "wierbowski-extension": [
-          "Trim 0.14",
           "GNINA default",
           "GNINA fast",
           "AutoDock Vina",
           "QuickVina 2",
           "smina"
         ]
-      }
+      },
+      "storage": "baselines"
     },
     {
-      "id": "posex-extension-cpu",
-      "path": "benchmarks/cpu/extension/posex/outcomes.csv",
+      "id": "posex-extension-cpu-local",
+      "path": "cpu/extension/posex/outcomes.csv",
       "optional": true,
       "format": "cpu",
       "cohort_column": "panel",
@@ -448,7 +608,33 @@
       "engine_column": "engine",
       "engine_map": {
         "trim": "Trim 0.14",
-        "trim014": "Trim 0.14",
+        "trim014": "Trim 0.14"
+      },
+      "timing": "extension-invocation",
+      "hardware_column": "cpu",
+      "expected": {
+        "posex-extension-human": [
+          "Trim 0.14"
+        ],
+        "posex-extension-nonhuman": [
+          "Trim 0.14"
+        ]
+      },
+      "storage": "engine"
+    },
+    {
+      "id": "posex-extension-cpu-external",
+      "path": "results/records/posex-added.csv",
+      "optional": true,
+      "format": "cpu",
+      "cohort_column": "panel",
+      "cohort_map": {
+        "PoseX-extension-human": "posex-extension-human",
+        "PoseX-extension-nonhuman": "posex-extension-nonhuman"
+      },
+      "backend": "CPU",
+      "engine_column": "engine",
+      "engine_map": {
         "ensemble": "GNINA default",
         "gnina": "GNINA fast",
         "vina": "AutoDock Vina",
@@ -459,7 +645,6 @@
       "hardware_column": "cpu",
       "expected": {
         "posex-extension-human": [
-          "Trim 0.14",
           "GNINA default",
           "GNINA fast",
           "AutoDock Vina",
@@ -467,18 +652,18 @@
           "smina"
         ],
         "posex-extension-nonhuman": [
-          "Trim 0.14",
           "GNINA default",
           "GNINA fast",
           "AutoDock Vina",
           "QuickVina 2",
           "smina"
         ]
-      }
+      },
+      "storage": "baselines"
     },
     {
-      "id": "tide-extension-cpu",
-      "path": "benchmarks/cpu/extension/tide/outcomes.csv",
+      "id": "tide-extension-cpu-local",
+      "path": "cpu/extension/tide/outcomes.csv",
       "optional": true,
       "format": "cpu",
       "cohort_column": "panel",
@@ -489,7 +674,29 @@
       "engine_column": "engine",
       "engine_map": {
         "trim": "Trim 0.14",
-        "trim014": "Trim 0.14",
+        "trim014": "Trim 0.14"
+      },
+      "timing": "extension-invocation",
+      "hardware_column": "cpu",
+      "expected": {
+        "tide-extension": [
+          "Trim 0.14"
+        ]
+      },
+      "storage": "engine"
+    },
+    {
+      "id": "tide-extension-cpu-external",
+      "path": "results/records/tide-added.csv",
+      "optional": true,
+      "format": "cpu",
+      "cohort_column": "panel",
+      "cohort_map": {
+        "Tide-extension": "tide-extension"
+      },
+      "backend": "CPU",
+      "engine_column": "engine",
+      "engine_map": {
         "ensemble": "GNINA default",
         "gnina": "GNINA fast",
         "vina": "AutoDock Vina",
@@ -500,18 +707,18 @@
       "hardware_column": "cpu",
       "expected": {
         "tide-extension": [
-          "Trim 0.14",
           "GNINA default",
           "GNINA fast",
           "AutoDock Vina",
           "QuickVina 2",
           "smina"
         ]
-      }
+      },
+      "storage": "baselines"
     },
     {
       "id": "posex-extension-gpu",
-      "path": "benchmarks/cpu/extension/posex/gpu-outcomes.csv",
+      "path": "cpu/extension/posex/gpu-outcomes.csv",
       "optional": true,
       "format": "flags",
       "cohort_column": "panel",
@@ -526,7 +733,7 @@
     },
     {
       "id": "wierbowski-extension-gpu",
-      "path": "benchmarks/cpu/extension/wierbowski/gpu-outcomes.csv",
+      "path": "cpu/extension/wierbowski/gpu-outcomes.csv",
       "optional": true,
       "format": "flags",
       "cohort_column": "panel",
@@ -540,7 +747,7 @@
     },
     {
       "id": "tide-extension-gpu",
-      "path": "benchmarks/cpu/extension/tide/gpu-outcomes.csv",
+      "path": "cpu/extension/tide/gpu-outcomes.csv",
       "optional": true,
       "format": "flags",
       "cohort_column": "panel",
@@ -578,13 +785,13 @@
       "metric": "joint-top1"
     }
   ],
-  "reported_accuracy": "benchmarks/leaderboard/evidence/aligndock-reported-comparators.csv",
-  "reported_timing": "benchmarks/leaderboard/evidence/posex-gpu-batch-timing.csv",
-  "paired_timing": "benchmarks/cpu/v014/paired-timing.csv",
-  "library_timing": "benchmarks/independent/trim/timing.csv",
+  "reported_accuracy": "leaderboard/evidence/aligndock-reported-comparators.csv",
+  "reported_timing": "leaderboard/evidence/posex-gpu-batch-timing.csv",
+  "paired_timing": "cpu/v014/paired-timing.csv",
+  "library_timing": "independent/trim/timing.csv",
   "research": [
     {
-      "path": "benchmarks/cpu/frontier/rigging-weft-fresh-results.csv",
+      "path": "cpu/frontier/rigging-weft-fresh-results.csv",
       "revision": "b1de9b3",
       "title": "Fresh Weft, Spinnaker and Rigging integration",
       "cohorts": [
@@ -613,12 +820,12 @@
         "engine": "research-trim",
         "batch": "research-weft-rigging-ensemble",
         "revision": "1a6bf4c",
-        "manifest": "benchmarks/cpu/extension/research-manifest.json",
+        "manifest": "cpu/extension/research-manifest.json",
         "sources": [
           {
             "id": "posex-research-extension",
-            "path": "benchmarks/cpu/extension/posex/research-outcomes.csv",
-            "timing_receipt": "benchmarks/cpu/extension/posex/research-timing.json",
+            "path": "cpu/extension/posex/research-outcomes.csv",
+            "timing_receipt": "cpu/extension/posex/research-timing.json",
             "format": "cpu",
             "cohort_column": "panel",
             "cohort_map": {
@@ -630,8 +837,8 @@
           },
           {
             "id": "wierbowski-research-extension",
-            "path": "benchmarks/cpu/extension/wierbowski/research-outcomes.csv",
-            "timing_receipt": "benchmarks/cpu/extension/wierbowski/research-timing.json",
+            "path": "cpu/extension/wierbowski/research-outcomes.csv",
+            "timing_receipt": "cpu/extension/wierbowski/research-timing.json",
             "format": "cpu",
             "cohort_column": "panel",
             "cohort_map": {
@@ -642,8 +849,8 @@
           },
           {
             "id": "tide-research-extension",
-            "path": "benchmarks/cpu/extension/tide/research-outcomes.csv",
-            "timing_receipt": "benchmarks/cpu/extension/tide/research-timing.json",
+            "path": "cpu/extension/tide/research-outcomes.csv",
+            "timing_receipt": "cpu/extension/tide/research-timing.json",
             "format": "cpu",
             "cohort_column": "panel",
             "cohort_map": {
@@ -723,5 +930,38 @@
   "current_cpu_release": {
     "engine": "Trim 0.15",
     "research_index": 0
+  },
+  "repository_kind": "engine",
+  "paths_relative_to": "benchmark_directory",
+  "baseline_repository": {
+    "url": "https://github.com/slavanaprienko/docking-benchmarks",
+    "data_directory": ".",
+    "registry": "results/registry.json",
+    "cpu_engines": [
+      "GNINA default",
+      "GNINA fast",
+      "AutoDock Vina",
+      "QuickVina 2",
+      "smina"
+    ],
+    "gpu_engines": [
+      "GNINA",
+      "Uni-Dock",
+      "Vina-GPU 2.1",
+      "AutoDock-GPU",
+      "Uni-Dock 2",
+      "SurfDock"
+    ],
+    "reported_timing": "results/records/posex-gpu-batch-timing.csv",
+    "expected_rows": 16638,
+    "links": {
+      "overview": "results/OVERVIEW.md",
+      "cohorts": "datasets/README.md",
+      "original_rosters": "datasets/original/README.md",
+      "added_rosters": "datasets/added/README.md",
+      "cpu_protocol": "docs/protocol.md",
+      "gpu_protocol": "docs/protocol.md"
+    },
+    "revision": "a3f9ba8cd00b34c751c6d1c3587e021543041245"
   }
 }

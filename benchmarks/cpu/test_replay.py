@@ -8,8 +8,12 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from prepare_replay import aligndock_sources, pack
-import replay
+if __package__:
+    from .prepare_replay import aligndock_sources, pack
+    from . import replay
+else:
+    from prepare_replay import aligndock_sources, pack
+    import replay
 
 
 class ReplayTests(unittest.TestCase):

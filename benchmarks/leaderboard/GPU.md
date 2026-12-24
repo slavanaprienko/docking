@@ -10,6 +10,8 @@ Group macro gives equal weight to each registered group, regardless of its case 
 
 Matched workflows start from the same prepared receptor, independent query conformer and pocket source. For occupied cross-docks, Trim can use the donor ligand’s heavy-atom coordinates and elements. Box-based engines such as Vina, QuickVina 2, GNINA and smina receive bounds derived from that same donor. Format conversion follows each engine’s protocol. Experimental query crystal coordinates enter only the verifier. PoseBusters v2 redocking has a crystal-centered box and Astex apo uses a pocket-residue-defined box. The comparison measures the resulting docking workflows with their permitted pocket information.
 
+External comparator receipts and shared case/group rosters are supplied by the [independent benchmark repository](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/results/OVERVIEW.md).
+
 ## PoseX-CD Human 463 — Independent Pocket
 
 A different bound molecule defines the site. The pinned verifier aligns the pocket proteins.

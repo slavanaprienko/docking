@@ -4,7 +4,7 @@
 
 [Benchmark index](README.md) · [CPU leaderboard](CPU.md) · [GPU leaderboard](GPU.md)
 
-Times below retain cohort, hardware and measurement method. CPU invocation results include process startup, engine-side preparation, search, ranking and output, and recorded failures and timeouts. Input generation and evaluation are outside these measurements. The 0.14 run used EPYC 7713 with one pinned search thread per invocation and up to 16 simultaneous invocations. The earlier CPU comparison used several EPYC processors and varying worker counts. See [CPU protocol](../cpu/README.md). The paired timing study controls hardware and case more tightly.
+Times below retain cohort, hardware and measurement method. CPU invocation results include process startup, engine-side preparation, search, ranking and output, and recorded failures and timeouts. Input generation and evaluation are outside these measurements. The 0.14 run used EPYC 7713 with one pinned search thread per invocation and up to 16 simultaneous invocations. The earlier CPU comparison used several EPYC processors and varying worker counts. See [independent CPU protocol](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/docs/protocol.md). The paired timing study controls hardware and case more tightly.
 
 ## Astex Non-native — CPU invocation time
 
@@ -165,7 +165,7 @@ Apple M2, one receptor per command, seven query ligands per library. Seconds/lig
 
 ## PoseX historical GPU batch throughput
 
-Shared H100 host, CPU quota 22.1 cores. These published times measure intervals between saved successful outputs, with varying worker counts, search budgets and contention. See [GPU timing protocol](../independent/README.md#how-to-read-timing).
+Shared H100 host, CPU quota 22.1 cores. These published times measure intervals between saved successful outputs, with varying worker counts, search budgets and contention. See [independent GPU timing protocol](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/docs/protocol.md).
 
 | Engine | Hardware | Batch s/successful output |
 | --- | --- | --- |
@@ -177,6 +177,8 @@ Shared H100 host, CPU quota 22.1 cores. These published times measure intervals 
 | AutoDock-GPU | NVIDIA H100 shared host | 2.65 |
 | Uni-Dock 2 | NVIDIA H100 shared host | 2.94 |
 | SurfDock | NVIDIA H100 shared host | 3.02 |
+
+[Independent GPU throughput summary](https://github.com/slavanaprienko/docking-benchmarks/blob/a3f9ba8cd00b34c751c6d1c3587e021543041245/results/records/posex-gpu-batch-timing.csv).
 
 ## AlignDockBench literature timings
 

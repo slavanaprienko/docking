@@ -42,8 +42,34 @@ def summary_cells(row: Summary):
 
 
 def evidence_link(path, label=None):
-    relative = os.path.relpath(path, "benchmarks/leaderboard")
+    relative = os.path.relpath(path, "leaderboard")
     return f"[{label or Path(path).name}]({relative})"
+
+
+def baseline_link(board, path, label=None):
+    config = board.registry["baseline_repository"]
+    relative = (Path(config["data_directory"]) / path).as_posix()
+    target = f"{config['url']}/blob/{config['revision']}/{relative}"
+    return f"[{label or Path(path).name}]({target})"
+
+
+def source_link(board, spec, label=None):
+    if spec.get("storage") == "baselines":
+        return baseline_link(board, spec["path"], label)
+    return evidence_link(spec["path"], label)
+
+
+def gpu_timing_rows(board):
+    local = list(read_rows(board.data_root, board.registry["reported_timing"]))
+    if board.baselines is None:
+        return local
+    config = board.registry["baseline_repository"]
+    external = list(read_rows(board.baseline_data_root, config["reported_timing"]))
+    if {row["engine"] for row in external} != set(config["gpu_engines"]) or len(external) != len(config["gpu_engines"]):
+        raise ValueError("Unexpected independent GPU timing inventory")
+    if {row["engine"] for row in local} & {row["engine"] for row in external}:
+        raise ValueError("Duplicate local and external GPU timing")
+    return local + external
 
 
 def document(title, sections):
@@ -71,6 +97,8 @@ def accuracy(board: Leaderboard, backend):
         "PoseBusters v2 redocking has a crystal-centered box and Astex apo uses a pocket-residue-defined box. "
         "The comparison measures the resulting docking workflows with their permitted pocket information.",
     ]
+    sections.append("External comparator receipts and shared case/group rosters are supplied by the "
+                    + baseline_link(board, board.registry["baseline_repository"]["links"]["overview"], "independent benchmark repository") + ".")
     headers = ["Engine", "Valid top-1", "Geometric top-1", "Preparation failures", "Docking failures", "Evaluation failures", "Missing"]
     for pool in board.registry.get("pools", []):
         if backend != pool["backend"]:
@@ -110,7 +138,7 @@ def accuracy(board: Leaderboard, backend):
             sections.append(table(["Engine", "Occupied valid top-1", "Apo valid top-1"], [
                 [row.engine, *[hit_fraction(by_site[site][row.engine].valid, by_site[site][row.engine].cases)
                                for site in ("occupied", "apo")]] for row in summaries]))
-    reported = [row for row in read_rows(board.root, board.registry["reported_accuracy"]) if row["backend"] == backend]
+    reported = [row for row in read_rows(board.data_root, board.registry["reported_accuracy"]) if row["backend"] == backend]
     if reported:
         sections.extend(["## AlignDockBench published geometric comparison",
                          "The literature reports full-panel geometric success (RMSD <2 Å) on the same 369 pairs. "
@@ -146,22 +174,25 @@ def cohorts(board: Leaderboard):
                      spec["protocol"], spec["metric"]])
         details.append(f"## {spec['title']}")
         details.append(spec["description"])
-        sources = [evidence_link(spec["roster"]["path"])] if cohort.available else [f"`{spec['roster']['path']}` (pending)"]
+        sources = [source_link(board, spec["roster"], "Frozen case roster")] if cohort.available else [f"`{spec['roster']['path']}` (pending)"]
         lookup = spec["roster"].get("group_lookup")
         if lookup:
-            sources.append(evidence_link(lookup["path"]))
+            sources.append(source_link(board, dict(lookup, storage=spec["roster"].get("storage")), "Group assignments"))
         details.append("Roster and group sources — " + ", ".join(sources) + ".")
         outcomes = []
         used = {outcome.source for (c, _, _), cases in board.outcomes.items() if c == cohort.id for outcome in cases.values()}
         for source in board.registry["sources"]:
             if source["id"] in used:
-                outcomes.append(evidence_link(source["path"]))
+                outcomes.append(source_link(board, source, ("External " if source.get("storage") == "baselines" else "Engine ") + Path(source["path"]).name))
         if outcomes:
             details.append("Outcome sources — " + ", ".join(dict.fromkeys(outcomes)) + ".")
         else:
             details.append("Outcome sources pending.")
+    links = board.registry["baseline_repository"]["links"]
+    cohort_sources = " · ".join(baseline_link(board, links[key], label) for key, label in (
+        ("cohorts", "Independent dataset index"), ("original_rosters", "Original rosters"), ("added_rosters", "Added rosters")))
     return document("Frozen benchmark cohorts", [
-        "[Benchmark index](README.md) · [CPU leaderboard](CPU.md) · [GPU leaderboard](GPU.md)",
+        "[Benchmark index](README.md) · [CPU leaderboard](CPU.md) · [GPU leaderboard](GPU.md)", cohort_sources,
         "Each registered cohort has its own case and group roster. An included case contributes one vote. "
         "Extension cohorts are listed separately to preserve the original denominators. "
         "The frozen roster is the authoritative population for every engine. Records outside it and duplicate "
@@ -178,7 +209,8 @@ def timing(board: Leaderboard):
         "startup, engine-side preparation, search, ranking and output, and recorded failures and timeouts. "
         "Input generation and evaluation are outside these measurements. The 0.14 run used EPYC 7713 with "
         "one pinned search thread per invocation and up to 16 simultaneous invocations. The earlier CPU comparison "
-        "used several EPYC processors and varying worker counts. See [CPU protocol](../cpu/README.md). "
+        "used several EPYC processors and varying worker counts. See "
+        + baseline_link(board, board.registry["baseline_repository"]["links"]["cpu_protocol"], "independent CPU protocol") + ". "
         "The paired timing study controls hardware and case more tightly.",
     ]
     groups = defaultdict(list)
@@ -204,7 +236,7 @@ def timing(board: Leaderboard):
         if rows:
             sections.extend([f"## {cohort.spec['title']} — CPU invocation time", table(
                 ["Engine", "CPU", "Study", "Records", "Timed", "Failures", "Mean s", "Median s"], rows)])
-    paired = list(read_rows(board.root, board.registry["paired_timing"]))
+    paired = list(read_rows(board.data_root, board.registry["paired_timing"]))
     strata = defaultdict(list)
     seen = set()
     for row in paired:
@@ -233,7 +265,7 @@ def timing(board: Leaderboard):
                      "Ratios use only successful pairs.",
                      table(["Stratum", "Pairs", "Successful pairs", "0.13 mean s", "0.14 mean s", "Median paired ratio"], pairs)])
     library = defaultdict(list)
-    for row in read_rows(board.root, board.registry["library_timing"]):
+    for row in read_rows(board.data_root, board.registry["library_timing"]):
         library[int(row["threads"]), row["method"]].append(row)
     library_rows = []
     for (threads, method), records in sorted(library.items()):
@@ -260,16 +292,18 @@ def timing(board: Leaderboard):
     sections.extend(["## PoseX historical GPU batch throughput",
                      "Shared H100 host, CPU quota 22.1 cores. These published times measure intervals between saved "
                      "successful outputs, with varying worker counts, search budgets and contention. "
-                     "See [GPU timing protocol](../independent/README.md#how-to-read-timing).",
+                     "See " + baseline_link(board, board.registry["baseline_repository"]["links"]["gpu_protocol"], "independent GPU timing protocol") + ".",
                      table(["Engine", "Hardware", "Batch s/successful output"], [
                          [row["engine"], row["hardware"], f"{float(row['seconds']):.2f}" if row["seconds"] else "Not timed"]
-                         for row in read_rows(board.root, board.registry["reported_timing"])])])
+                         for row in gpu_timing_rows(board)])])
+    if board.baselines is not None:
+        sections.append(baseline_link(board, board.registry["baseline_repository"]["reported_timing"], "Independent GPU throughput summary") + ".")
     sections.extend(["## AlignDockBench literature timings",
                      "Reported mean seconds per ligand using the authors' hardware and preparation. Source "
                      "[Bergues et al., Table 1](https://arxiv.org/html/2506.06305v2#S4).",
                      table(["Engine", "Backend", "Reported compute", "Reported s/ligand"], [
                          [row["engine"], row["backend"], row["compute"], f"{float(row['seconds']):.2f}"]
-                         for row in read_rows(board.root, board.registry["reported_accuracy"])])])
+                         for row in read_rows(board.data_root, board.registry["reported_accuracy"])])])
     return document("Benchmark timing by hardware and protocol", sections)
 
 
@@ -355,7 +389,6 @@ def expanded_research_sections(board, spec, original_outcomes):
     original = [family["original"] for family in families]
     added = [cohort for family in families for cohort in family["added"]]
     all_ids = original + added
-    unavailable = sum(len(keys) for keys in spec["unavailable_inputs"].values())
     sections = [
         "## Expanded research evaluation",
         "The same research selection configuration is evaluated on the original 2,094 cases and all 678 frozen additions. "
@@ -373,7 +406,7 @@ def expanded_research_sections(board, spec, original_outcomes):
         family_rows = [view.combined_summary([f["original"], *f["added"]], "CPU", engine) for f in families]
         macro = mean(row.valid / row.cases for row in family_rows) if total.complete else None
         rows.append([engine, completed_rate(old), completed_rate(new), completed_rate(total),
-                     completed_rate(total, geometric=True), percent(macro), unavailable if engine == identity else 0,
+                     completed_rate(total, geometric=True), percent(macro), total.unavailable,
                      total.preparation, total.docking, total.evaluation, total.missing])
     sections.append(table(["Configuration", "Original (2,094)", "Added (678)", "Combined (2,772)", "Geometric combined",
                            "Equal-family macro", "Unavailable original inputs", "Preparation failures", "Docking failures",
@@ -418,7 +451,7 @@ def expanded_research_sections(board, spec, original_outcomes):
                     "The interval requires complete records for both configurations and at least two registered groups. "
                     "The PoseBusters cases have no complete group assignment.")
     sources = [evidence_link(source["path"], Path(source["path"]).parent.name.title() + " research outcomes")
-               for source in extension["sources"] if (board.root / source["path"]).exists()]
+               for source in extension["sources"] if (board.data_root / source["path"]).exists()]
     sections.append("New research evidence — " + ", ".join(sources) + f" (`{extension['revision']}`). "
                     "[Research configuration manifest](../cpu/extension/research-manifest.json).")
     sections.extend(["### Prepared research stage timing",
@@ -442,7 +475,7 @@ def expanded_research_sections(board, spec, original_outcomes):
         sections.append("Research timing receipts pending.")
     timing_sources = [evidence_link(source["timing_receipt"], Path(source["timing_receipt"]).parent.name.title() + " research timing")
                       for source in extension["sources"]
-                      if (board.root / source["timing_receipt"]).exists()]
+                      if (board.data_root / source["timing_receipt"]).exists()]
     if timing_sources:
         sections.append("Research timing receipts — " + ", ".join(timing_sources) + ".")
     return sections
@@ -520,11 +553,11 @@ def expanded_cpu(board, *, release=None):
         family_rows = [board.combined_summary([f["original"], *f["added"]], backend, engine) for f in families]
         macro = sum(row.valid / row.cases for row in family_rows) / len(family_rows) if combined.complete else None
         overall.append([engine, completed_rate(old), completed_rate(new), completed_rate(combined),
-                        completed_rate(combined, geometric=True), percent(macro), combined.preparation,
+                        completed_rate(combined, geometric=True), percent(macro), combined.unavailable, combined.preparation,
                         combined.docking, combined.evaluation, combined.missing])
     sections.append(table(["Engine", f"Original ({n_original:,})", f"Added ({n_added:,})",
                            f"Combined ({n_original + n_added:,})", "Geometric combined", "Equal-family macro",
-                           "Preparation failures", "Docking failures", "Evaluation failures", "Missing"], overall))
+                           "Unavailable inputs", "Preparation failures", "Docking failures", "Evaluation failures", "Missing"], overall))
     complete = sum(board.combined_summary(all_cohorts, backend, engine).complete for engine in spec["engines"])
     sections.append(f"Complete expanded records for {complete} of {len(spec['engines'])} engines. "
                     "Recorded failure counts include the available receipts. Pending engines are ordered by original accuracy.")
@@ -545,14 +578,14 @@ def expanded_cpu(board, *, release=None):
         if family["added"]:
             parts.append(("Combined", ids))
         headers = ["Engine"] + [f"{title} ({sum(len(board.cohorts[c].cases) for c in cohorts):,})" for title, cohorts in parts]
-        headers += ["Geometric", "Group macro", f"Δ vs {reference}, pp [95% CI]", "Missing"]
+        headers += ["Geometric", "Group macro", f"Δ vs {reference}, pp [95% CI]", "Unavailable inputs", "Missing"]
         rows = []
         for engine in expansion_order(board, spec, ids):
             combined = board.combined_summary(ids, backend, engine, common_groups=True)
             rates = [completed_rate(board.combined_summary(cohorts, backend, engine)) for _, cohorts in parts]
             interval = board.combined_paired_interval(ids, backend, engine, reference) if engine != reference else None
             rows.append([engine, *rates, completed_rate(combined, geometric=True), percent(combined.macro),
-                         interval_text(interval), combined.missing])
+                         interval_text(interval), combined.unavailable, combined.missing])
         sections.append(table(headers, rows))
         for subtotal in family.get("subtotals", []):
             subtotal_ids = subtotal["cohorts"]
@@ -561,13 +594,68 @@ def expanded_cpu(board, *, release=None):
                 summary = board.combined_summary(subtotal_ids, backend, engine, common_groups=True)
                 interval = board.combined_paired_interval(subtotal_ids, backend, engine, reference) if engine != reference else None
                 rows.append([engine, completed_rate(summary), completed_rate(summary, geometric=True), percent(summary.macro),
-                             interval_text(interval), summary.missing])
+                             interval_text(interval), summary.unavailable, summary.missing])
             sections.extend([f"### {subtotal['title']} group comparison", table(
-                ["Engine", "Valid top-1", "Geometric top-1", "Group macro", f"Δ vs {reference}, pp [95% CI]", "Missing"], rows)])
+                ["Engine", "Valid top-1", "Geometric top-1", "Group macro", f"Δ vs {reference}, pp [95% CI]", "Unavailable inputs", "Missing"], rows)])
     return document(f"{release['engine']} benchmark leaderboard" if release else "Expanded CPU benchmark leaderboard", sections)
 
 
+def engine_only(board):
+    """Reproducible local results when the independent checkout is unavailable."""
+    release = board.registry["current_cpu_release"]
+    research_spec = board.registry["research"][release["research_index"]]
+    release_spec = dict(research_spec, extension=dict(research_spec["extension"], identity=release["engine"]))
+    view = expanded_research_board(board, release_spec)
+    spec = board.registry["expanded_cpu"]
+    original = [family["original"] for family in spec["families"]]
+    added = [c for family in spec["families"] for c in family["added"]]
+    all_ids = original + added
+    sections = [
+        "[Benchmark index](README.md) · [Combined release leaderboard](RELEASE.md) · [Research analysis](RESEARCH.md)",
+        "This offline report uses only outcome receipts stored in the engine repository. The independent benchmark checkout "
+        "supplies external comparator results and full shared group rosters when passed with `--baselines`. Case identities and "
+        "site information here come from the retained engine receipts, and only their recorded or directly encoded group "
+        "assignments are used. The joint endpoint and frozen case counts match the combined tables.",
+        "## Original CPU cohorts",
+    ]
+    pool = dict(board.registry["pools"][0])
+    rows = []
+    for summary in view.pooled(pool):
+        rows.append([summary.engine, *[completed_rate(view.summary(c, "CPU", summary.engine)) for c in original], completed_rate(summary)])
+    sections.append(table(["Engine", *[f"{board.cohorts[c].spec['title']} ({len(board.cohorts[c].cases):,})" for c in original], "Original total"], rows))
+    sections.append("## Expanded CPU cohorts")
+    rows = []
+    for engine in [release["engine"], *spec["engines"]]:
+        old = view.combined_summary(original, "CPU", engine)
+        new = view.combined_summary(added, "CPU", engine)
+        total = view.combined_summary(all_ids, "CPU", engine)
+        rows.append([engine, completed_rate(old), completed_rate(new), completed_rate(total), completed_rate(total, geometric=True),
+                     total.unavailable, total.preparation, total.docking, total.evaluation, total.missing])
+    sections.append(table(["Engine", "Original (2,094)", "Added (678)", "Combined (2,772)", "Geometric combined", "Unavailable inputs",
+                           "Preparation failures", "Docking failures", "Evaluation failures", "Missing"], rows))
+    sections.append("### Added cohort breakdown")
+    sections.append(table(["Engine", *[f"{board.cohorts[c].spec['title']} ({len(board.cohorts[c].cases)})" for c in added]], [
+        [engine, *[completed_rate(view.summary(c, "CPU", engine)) for c in added]] for engine in [release["engine"], *spec["engines"]]]))
+    sections.extend(["## GPU results on original PoseX", table(["Engine", "Valid top-1", "Geometric top-1"], [
+        [row.engine, completed_rate(row), completed_rate(row, geometric=True)] for row in board.summaries("posex", "GPU")]),
+        "## AlignDockBench", table(["Engine", "Joint top-1", "Geometric top-1"], [
+            [row.engine, completed_rate(row), completed_rate(row, geometric=True)] for row in board.summaries("aligndock", "CPU")])])
+    sections.extend(["## Original paired research progress",
+                     "The table counts paired gained and lost valid poses against the released 0.14 engine. "
+                     "Grouped confidence intervals appear only where local receipts supply group assignments."])
+    paired = paired_research_comparison(board, research_spec)
+    sections.append(table(["Cohort", "Prior valid", "Research valid", "Gained", "Lost", "Group macro change, pp [95% CI]"], [
+        [board.cohorts[row.cohort].spec["title"], hit_fraction(row.reference_hits, row.cases), hit_fraction(row.research_hits, row.cases),
+         row.gained, row.lost, interval_text(row.macro_interval)] for row in paired]))
+    sections.append("[Original research receipts](../cpu/frontier/rigging-weft-fresh-results.csv) · "
+                    "[Expanded research manifest](../cpu/extension/research-manifest.json) · "
+                    "[Independent benchmark overview](" + board.registry["baseline_repository"]["url"] + ").")
+    return document("Engine-only benchmark verification", sections)
+
+
 def generate(board):
+    if "baseline_repository" in board.registry and board.baselines is None:
+        return {"ENGINE_ONLY.md": engine_only(board)}
     documents = {"CPU.md": accuracy(board, "CPU"), "GPU.md": accuracy(board, "GPU"),
                  "COHORTS.md": cohorts(board), "TIMING.md": timing(board), "RESEARCH.md": research(board)}
     if "expanded_cpu" in board.registry:

@@ -2,13 +2,16 @@
 
 import csv
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
 
-from .model import (FLAGS, Case, Cohort, Leaderboard, Outcome, ROOT, cluster_interval,
+from .model import (FLAGS, Case, Cohort, Leaderboard, Outcome, REGISTRY, ROOT, cluster_interval,
                     expanded_research_board, paired_research_comparison, read_research_outcomes, research_summaries)
 from .report import completed_rate, generate
+
+BASELINES = os.environ.get("DOCKING_BASELINES")
 
 
 class PublishedEvidenceTest(unittest.TestCase):
@@ -19,8 +22,7 @@ class PublishedEvidenceTest(unittest.TestCase):
     def test_cpu_pool(self):
         pool = self.board.pooled(self.board.registry["pools"][0])
         self.assertEqual([(row.engine, row.valid) for row in pool], [
-            ("Trim 0.14", 846), ("GNINA default", 793), ("Trim 0.13", 772),
-            ("GNINA fast", 735), ("smina", 500), ("AutoDock Vina", 479), ("QuickVina 2", 476),
+            ("Trim 0.14", 846), ("Trim 0.13", 772),
         ])
         self.assertTrue(all(row.cases == 2094 and row.complete for row in pool))
         self.assertEqual((pool[0].near, pool[0].docking), (865, 3))
@@ -31,24 +33,25 @@ class PublishedEvidenceTest(unittest.TestCase):
     def test_posex_gpu_and_aligndock(self):
         rows = self.board.summaries("posex", "GPU")
         self.assertEqual([(row.engine, row.valid) for row in rows], [
-            ("Mooring + Lodestar", 209), ("Mooring", 202), ("GNINA", 200), ("Uni-Dock", 133),
-            ("Vina-GPU 2.1", 127), ("AutoDock-GPU", 124), ("Uni-Dock 2", 123), ("SurfDock", 119),
+            ("Mooring + Lodestar", 209), ("Mooring", 202),
         ])
         aligned = self.board.summary("aligndock", "CPU", "Trim 0.14")
         self.assertEqual((aligned.cases, aligned.valid, aligned.near), (369, 273, 292))
         self.assertFalse(self.board.summaries("aligndock", "GPU"))
 
     def test_groups_and_intervals(self):
-        expected = {"astex": 65, "posex": 38, "wierbowski": 27, "tide": 33, "aligndock": 61}
+        expected = {"astex": 65, "posex": 38, "tide": 33, "aligndock": 61}
         for cohort, count in expected.items():
             self.assertEqual(len({case.group for case in self.board.cohorts[cohort].cases.values()}), count)
         self.assertIsNone(self.board.summary("posebusters", "CPU", "Trim 0.14").macro)
         self.assertIsNone(self.board.paired_interval("posebusters", "CPU", "Trim 0.14", "GNINA default"))
-        diff = self.board.paired_interval("posex", "GPU", "Mooring + Lodestar", "GNINA", replicates=1000)
-        self.assertAlmostEqual(diff[0], 900 / 463)
-        self.assertLess(diff[1], 0)
-        self.assertGreater(diff[2], 0)
-        self.assertEqual(diff, self.board.paired_interval("posex", "GPU", "Mooring + Lodestar", "GNINA", replicates=1000))
+        self.assertFalse(self.board.cohorts["wierbowski"].grouped)
+        self.assertFalse(self.board.cohorts["posex-extension-human"].grouped)
+        diff = self.board.paired_interval("posex", "GPU", "Mooring + Lodestar", "Mooring", replicates=1000)
+        self.assertAlmostEqual(diff[0], 700 / 463)
+        self.assertLessEqual(diff[1], diff[0])
+        self.assertGreaterEqual(diff[2], diff[0])
+        self.assertEqual(diff, self.board.paired_interval("posex", "GPU", "Mooring + Lodestar", "Mooring", replicates=1000))
 
     def test_research_is_separate(self):
         spec = self.board.registry["research"][0]
@@ -69,7 +72,7 @@ class PublishedEvidenceTest(unittest.TestCase):
         self.assertEqual(sum(row.gained for row in rows), 163)
         self.assertEqual(sum(row.lost for row in rows), 78)
         for row in rows:
-            if row.cohort == "posebusters":
+            if not self.board.cohorts[row.cohort].grouped:
                 self.assertIsNone(row.groups)
                 self.assertIsNone(row.reference_macro)
                 self.assertIsNone(row.micro_interval)
@@ -89,7 +92,7 @@ class PublishedEvidenceTest(unittest.TestCase):
 
     def test_generated_documents(self):
         for name, content in generate(self.board).items():
-            self.assertEqual((ROOT / "benchmarks/leaderboard" / name).read_text(), content, name)
+            self.assertEqual((ROOT / REGISTRY.parent / name).read_text(), content, name)
 
 
 class ExpandedEvidenceTest(unittest.TestCase):
@@ -102,7 +105,7 @@ class ExpandedEvidenceTest(unittest.TestCase):
         ids = ("posex-extension-human", "posex-extension-nonhuman", "wierbowski-extension", "tide-extension")
         self.assertEqual(tuple(len(board.cohorts[c].cases) for c in ids), expected)
         self.assertNotIn("Trim 0.13", spec["engines"])
-        self.assertEqual(len(spec["engines"]), 6)
+        self.assertEqual(spec["engines"], ["Trim 0.14"])
 
     def test_completed_expanded_stable_totals(self):
         board = Leaderboard()
@@ -111,8 +114,7 @@ class ExpandedEvidenceTest(unittest.TestCase):
         added = [c for family in spec["families"] for c in family["added"]]
         actual = {engine: board.combined_summary(original + added, "CPU", engine) for engine in spec["engines"]}
         self.assertEqual({engine: row.valid for engine, row in actual.items()}, {
-            "Trim 0.14": 1185, "GNINA default": 1047, "GNINA fast": 961,
-            "smina": 652, "AutoDock Vina": 638, "QuickVina 2": 638,
+            "Trim 0.14": 1185,
         })
         self.assertTrue(all(row.complete and row.cases == 2772 for row in actual.values()))
 
@@ -127,7 +129,7 @@ class ExpandedEvidenceTest(unittest.TestCase):
         self.assertEqual(view.combined_summary(original, "CPU", identity).valid, 931)
         self.assertEqual(view.combined_summary(added, "CPU", identity).valid, 390)
         total = view.combined_summary(original + added, "CPU", identity)
-        self.assertEqual((total.valid, total.near, total.cases, total.preparation, total.missing), (1321, 1342, 2772, 1, 0))
+        self.assertEqual((total.valid, total.near, total.cases, total.preparation, total.missing, total.unavailable), (1321, 1342, 2772, 1, 0, 3))
         self.assertTrue(all(view.outcomes[("astex", "CPU", identity)][case].failure == "unavailable"
                             for case in spec["unavailable_inputs"]["astex"]))
         self.assertFalse(any(key[2] == identity for key in board.outcomes))
@@ -139,9 +141,9 @@ class ExpandedEvidenceTest(unittest.TestCase):
 
     def test_current_release_leaderboard(self):
         board = Leaderboard()
-        report = generate(board)["RELEASE.md"]
+        report = generate(board)["ENGINE_ONLY.md"]
         self.assertIn("| Trim 0.15 | 931/2,094 (44.5%) | 390/678 (57.5%) | 1,321/2,772 (47.7%) |", report)
-        self.assertIn("| Trim 0.15 | 240/463 (51.8%) | 84/162 (51.9%) | 222/301 (73.8%) |", report)
+        self.assertIn("| Trim 0.15 | 84/162 (51.9%) | 222/301 (73.8%) |", report)
 
     def test_no_partial_pooling_or_cross_version_merger(self):
         board = Leaderboard()
@@ -168,7 +170,7 @@ class ExpandedEvidenceTest(unittest.TestCase):
         self.assertTrue(combined.complete)
         self.assertEqual((combined.valid, combined.preparation, combined.missing), (224 + 462, 1, 0))
         self.assertEqual(completed_rate(combined), "686/926 (74.1%)")
-        self.assertIsNotNone(combined.macro)
+        self.assertIsNone(combined.macro)
         bad_spec = dict(board.registry["expanded_cpu"], engines=["Trim 0.15"])
         with self.assertRaisesRegex(ValueError, "unchanged published identity"):
             board.validate_expansion(bad_spec)
@@ -200,6 +202,125 @@ class ExpandedEvidenceTest(unittest.TestCase):
         self.assertEqual((combined.valid, combined.cases), (4, 5))
         estimate, lower, upper = board.combined_paired_interval(["old", "added"], "CPU", "A", "B", replicates=1000)
         self.assertEqual((estimate, lower, upper), (80.0, 0.0, 100.0))
+
+
+class BaselineIdentityTest(unittest.TestCase):
+    def test_engine_checkout_is_not_external_baselines(self):
+        with self.assertRaisesRegex(ValueError, "independent repository"):
+            Leaderboard(baselines=ROOT)
+
+    def test_missing_baseline_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "independent benchmark repository"):
+                Leaderboard(baselines=Path(tmp))
+
+
+@unittest.skipUnless(BASELINES, "Set DOCKING_BASELINES to the independent benchmark checkout")
+class CrossRepositoryTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.board = Leaderboard(baselines=Path(BASELINES))
+
+    def test_exact_external_inventory_and_metrics(self):
+        board = self.board
+        self.assertEqual(board.baseline_rows, 16638)
+        pool = board.pooled(board.registry["pools"][0])
+        self.assertEqual([(row.engine, row.valid) for row in pool], [
+            ("Trim 0.14", 846), ("GNINA default", 793), ("Trim 0.13", 772), ("GNINA fast", 735),
+            ("smina", 500), ("AutoDock Vina", 479), ("QuickVina 2", 476),
+        ])
+        spec = board.registry["expanded_cpu"]
+        ids = [c for family in spec["families"] for c in [family["original"], *family["added"]]]
+        rows = {engine: board.combined_summary(ids, "CPU", engine) for engine in spec["engines"]}
+        self.assertEqual({engine: row.valid for engine, row in rows.items()}, {
+            "Trim 0.14": 1185, "GNINA default": 1047, "GNINA fast": 961,
+            "smina": 652, "AutoDock Vina": 638, "QuickVina 2": 638,
+        })
+        self.assertTrue(all(row.complete and row.cases == 2772 for row in rows.values()))
+        self.assertEqual([(row.engine, row.valid) for row in board.summaries("posex", "GPU")], [
+            ("Mooring + Lodestar", 209), ("Mooring", 202), ("GNINA", 200), ("Uni-Dock", 133),
+            ("Vina-GPU 2.1", 127), ("AutoDock-GPU", 124), ("Uni-Dock 2", 123), ("SurfDock", 119),
+        ])
+
+    def test_external_group_assignments_and_paired_progress(self):
+        board = self.board
+        self.assertEqual({c: len({r.group for r in board.cohorts[c].cases.values()}) for c in
+                          ("wierbowski", "wierbowski-extension", "posex-extension-human", "posex-extension-nonhuman", "tide-extension")},
+                         {"wierbowski": 27, "wierbowski-extension": 84, "posex-extension-human": 7,
+                          "posex-extension-nonhuman": 39, "tide-extension": 18})
+        diff = board.paired_interval("posex", "GPU", "Mooring + Lodestar", "GNINA", replicates=1000)
+        self.assertAlmostEqual(diff[0], 900 / 463)
+        self.assertLess(diff[1], 0)
+        self.assertGreater(diff[2], 0)
+        paired = paired_research_comparison(board, board.registry["research"][0], replicates=1000)
+        self.assertIsNotNone(next(row for row in paired if row.cohort == "wierbowski").macro_interval)
+
+    def test_combined_generated_documents(self):
+        documents = generate(self.board)
+        self.assertIn("| Trim 0.15 | 931/2,094 (44.5%) | 390/678 (57.5%) | 1,321/2,772 (47.7%) |", documents["RELEASE.md"])
+        self.assertIn("| Trim 0.15 | 240/463 (51.8%) | 84/162 (51.9%) | 222/301 (73.8%) |", documents["RELEASE.md"])
+        for name, content in documents.items():
+            self.assertEqual((ROOT / REGISTRY.parent / name).read_text(), content, name)
+
+    def test_swapped_engine_and_baseline_roots(self):
+        with self.assertRaisesRegex(ValueError, "engine registry"):
+            Leaderboard(root=Path(BASELINES), baselines=ROOT)
+
+    def baseline_fixture(self, temp):
+        """Link immutable external receipts into an isolated test checkout."""
+        board = self.board
+        config = board.registry["baseline_repository"]
+        root = Path(temp) / config["data_directory"]
+        paths = {config["registry"]}
+        for cohort in board.registry["cohorts"]:
+            roster = cohort["roster"]
+            if roster.get("storage") == "baselines":
+                paths.add(roster["path"])
+                if "group_lookup" in roster:
+                    paths.add(roster["group_lookup"]["path"])
+        paths.update(s["path"] for s in board.registry["sources"] if s.get("storage") == "baselines")
+        for path in paths:
+            dest = root / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.symlink_to(board.baseline_data_root / path)
+        return root
+
+    def test_external_missing_receipt_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.baseline_fixture(tmp)
+            path = root / next(s["path"] for s in self.board.registry["sources"]
+                               if s.get("storage") == "baselines" and "tide-extension" in s["expected"])
+            lines = path.read_text().splitlines(keepends=True)
+            path.unlink()
+            path.write_text("".join(lines[:-1]))
+            with self.assertRaisesRegex(ValueError, "Incomplete external baseline receipts"):
+                Leaderboard(baselines=tmp)
+
+    def test_external_duplicate_receipt_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.baseline_fixture(tmp)
+            path = root / next(s["path"] for s in self.board.registry["sources"]
+                               if s.get("storage") == "baselines" and "tide-extension" in s["expected"])
+            lines = path.read_text().splitlines(keepends=True)
+            path.unlink()
+            path.write_text("".join(lines + [lines[-1]]))
+            with self.assertRaisesRegex(ValueError, "Duplicate outcome"):
+                Leaderboard(baselines=tmp)
+
+    def test_external_case_identity_mismatch_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.baseline_fixture(tmp)
+            path = root / self.board.cohorts["tide-extension"].spec["roster"]["path"]
+            with path.open(newline="") as handle:
+                rows = list(csv.DictReader(handle))
+            rows[0]["target"] = "different-case"
+            path.unlink()
+            with path.open("w", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=rows[0].keys())
+                writer.writeheader()
+                writer.writerows(rows)
+            with self.assertRaisesRegex(ValueError, "External frozen case identities differ"):
+                Leaderboard(baselines=tmp)
 
 
 class FrozenRosterTest(unittest.TestCase):

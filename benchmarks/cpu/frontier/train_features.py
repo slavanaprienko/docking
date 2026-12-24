@@ -12,16 +12,9 @@ output=root/'train'
 output.mkdir(exist_ok=True)
 
 def excluded_entries():
-    blocked=set()
-    for name,columns in [
-        ('benchmarks/cpu/astex.csv',('query','receptor')),
-        ('benchmarks/cpu/subset.csv',('query','receptor')),
-        ('benchmarks/tide/candidates.csv',('query','receptor')),
-        ('benchmarks/results/external07/posex-overlap.csv',('receptor','reference')),
-    ]:
-        for row in csv.DictReader(open(name)):
-            blocked.update(row[c].upper() for c in columns)
-    blocked.update(key[:4].upper() for key in Path('benchmarks/datasets/posebusters-v2-ids.txt').read_text().splitlines())
+    # Frozen pre-training exclusions from the original evaluation cohorts.
+    excluded = Path(__file__).with_name("feature-training-exclusions.txt")
+    blocked = set(excluded.read_text().splitlines())
     # If AlignDockBench's authoritative pair list becomes available, include those exact entries too.
     extra=root/'aligndock/exclude.txt'
     if extra.exists():blocked.update(extra.read_text().upper().splitlines())

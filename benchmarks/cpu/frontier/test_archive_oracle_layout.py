@@ -72,7 +72,7 @@ class ArchiveLayoutTest(unittest.TestCase):
     def test_posex_prediction_restores_original_query_graph(self):
         from rdkit import Chem
         from rdkit.Chem import AllChem
-        from benchmarks.cpu.extension.evaluate import posex_query_graph
+        from benchmarks.cpu.frontier.posex_mapping import posex_query_graph
 
         query = Chem.MolFromSmiles("CC(=O)N")
         AllChem.Compute2DCoords(query)

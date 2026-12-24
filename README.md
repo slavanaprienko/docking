@@ -2,15 +2,15 @@
 
 Docking predicts small-molecule poses in known protein pockets. Use [Trim on a CPU](docking/refine/README.md) or [Mooring on an NVIDIA GPU](docking/gpu/README.md). Both accept protein and ligand files and a positioned molecule that marks the site. Trim also accepts a search box.
 
-Trim 0.15 combines flexible conformer search with learned pose ranking. Across 2,772 CPU benchmark cases, its release configuration recovered **1,321 physically valid first poses (47.7%)**, compared with 1,047 (37.8%) for GNINA default and 638 (23.0%) for AutoDock Vina. On the expanded PoseX-CD panel, Trim recovered **546/926 (59.0%)**, versus 383/926 (41.4%) for GNINA default. This is a gain of 136 recoveries over Trim 0.14.
+Trim 0.15 recovered **1,321 of 2,772 physically valid first poses (47.7%)**, up from 1,185 with Trim 0.14. The largest increase came on PoseX-CD, where the number of recoveries rose from 487 to 546 out of 926 cases.
 
-**Expanded benchmark suite.** The repository also contributes 678 additional cross-docking cases, doubling the three expanded cohorts from 674 to 1,352 cases. The [frozen rosters, preparation tools and comparison results](#expanded-benchmark-suite) can be reused to evaluate other docking engines.
+[Installation](docs/installation.md) · [Download 0.15.0](https://github.com/slavanaprienko/docking/releases/tag/v0.15.0) · [Workflows](docs/workflows.md) · [Models](docs/models.md) · [Release results](benchmarks/leaderboard/RELEASE.md) · [Independent benchmarks](https://github.com/slavanaprienko/docking-benchmarks)
 
-[Installation](docs/installation.md) · [Download Docking 0.15.0](https://github.com/slavanaprienko/docking/releases/tag/v0.15.0) · [Workflows](docs/workflows.md) · [Benchmarks and datasets](benchmarks/README.md) · [Results](benchmarks/leaderboard/RELEASE.md) · [Models](docs/models.md) · [Release notes](docs/release-notes.md)
+## CPU results at release
 
-## CPU benchmarks
+A recovery requires symmetry-aware heavy-atom RMSD ≤2 Å and all 20 PoseBusters checks on the first pose before any separate relaxation. All failures count as misses.
 
-A valid first pose has symmetry-aware heavy-atom RMSD ≤2 Å and passes all 20 PoseBusters physical checks. The tables count all failures and timeouts as misses, and measure predictions before separate relaxation.
+This table keeps the [measurements used for the 0.15 comparison](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/ARCHIVE.md). The independent project separately reports [corrected results](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/CORRECTIONS.md) after repairing four inputs and an SDF reader. The numbers below use the original inputs and reader throughout.
 
 | CPU engine | Astex (1,112) | PoseX-CD (926) | PoseBusters (308) | Wierbowski (356) | Tide (70) | Total (2,772) |
 |---|---:|---:|---:|---:|---:|---:|
@@ -39,7 +39,7 @@ The matched 0.14 timing campaign on the 678 added cross-docks used the same CPU 
 
 On the EPYC 9965, the 0.15 prepared-search, ranking and correction stages averaged 2.90 s for the added human PoseX cases, 3.48 s for nonhuman PoseX, 4.50 s for Wierbowski and 4.08 s for Tide. These stage measurements and the complete invocation measurements above use different clock boundaries.
 
-[Hardware-specific and common-success timings](benchmarks/leaderboard/TIMING.md) · [Frozen cohorts and input preparation](benchmarks/cpu/extension/README.md) · [Per-case accuracy and failure records](benchmarks/leaderboard/COHORTS.md).
+[Hardware-specific and common-success timings](benchmarks/leaderboard/TIMING.md) · [Cohorts and input preparation](https://github.com/slavanaprienko/docking-benchmarks/blob/main/datasets/README.md) · [Per-case accuracy and failure records](benchmarks/leaderboard/COHORTS.md).
 
 ### Independent-pocket protocol
 
@@ -61,29 +61,11 @@ In the 369-case template-guided cross-docking benchmark, Trim 0.14 recovered 292
 
 Other methods' numbers are from [Bergues et al., Table 1](https://arxiv.org/html/2506.06305v2#S4), with their own preparation and compute. [Full comparison and per-case evidence](benchmarks/leaderboard/CPU.md#aligndockbench).
 
-## Expanded benchmark suite
+## Datasets and evaluation
 
-The benchmark work provides a reusable contribution to known-pocket docking evaluation. We extended three registered cross-docking cohorts using published structural datasets and newly released PDB complexes. The five-family CPU suite now contains 2,772 cases, including 625 human and 301 nonhuman PoseX cases.
+[Docking benchmarks](https://github.com/slavanaprienko/docking-benchmarks) provides the original 2,094 cases, 678 added cross-docks, per-case results for other programs and a common CPU runner and scorer. The additions more than double the combined size of the PoseX, Wierbowski and Tide panels, from 674 to 1,352 cases.
 
-| Cross-docking cohort | Original | Added | Expanded |
-|---|---:|---:|---:|
-| [PoseX-CD human](benchmarks/cpu/extension/posex/roster.csv) | 463 | 162 | 625 |
-| [PoseX-CD nonhuman](benchmarks/cpu/extension/posex/roster.csv) | 0 | 301 | 301 |
-| [Wierbowski](benchmarks/cpu/extension/wierbowski/roster.csv) | 178 | 178 | 356 |
-| [Tide 2026](benchmarks/cpu/extension/tide/roster.csv) | 33 | 37 | 70 |
-| **Expanded cohorts** | **674** | **678** | **1,352** |
-
-Astex Non-native and PoseBusters v2 add another 1,420 established benchmark cases. The extension includes frozen case lists, selection and exclusion ledgers, input hashes, reproducible structural and ligand preparation, an isolated physical-validity evaluator, and **4,068 per-case outcomes** from six CPU engine configurations on the additions. The preparation scripts reconstruct the inputs from the original data archives and PDB depositions. New engines can be evaluated against the same rosters and information protocol and compared with the stored results.
-
-[Expansion datasets and reproduction commands](benchmarks/cpu/extension/README.md) · [Full cohort registry](benchmarks/leaderboard/COHORTS.md) · [Engine comparison and accuracy](benchmarks/leaderboard/RELEASE.md).
-
-## Benchmarks, results and models
-
-| Area | Contents |
-|---|---|
-| [Benchmark datasets and protocols](benchmarks/README.md) | Original and expanded rosters, selection and exclusions, independent-pocket inputs, preparation and verification |
-| [Benchmark results](benchmarks/leaderboard/README.md) | CPU and GPU leaderboards, per-case evidence, physical validity, runtime and paired comparisons |
-| [Models and released configuration](docs/models.md) | Architecture, learned checkpoints, sampling and ranking ablations, training and validation evidence |
+This repository contains [Trim and Mooring measurements](benchmarks/leaderboard/ENGINE_ONLY.md), [development studies](benchmarks/README.md) and [instructions for reproducing the release comparisons](benchmarks/leaderboard/README.md). Docking runs without a benchmark checkout.
 
 ## GPU benchmarks
 

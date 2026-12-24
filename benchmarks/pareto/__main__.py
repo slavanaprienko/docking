@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 
 from .analysis import batch_points, frontier
-from .compare import comparison_csv, comparisons, league, ranking
+from .compare import COUNTS, comparison_csv, comparisons, grouped, league, ranking
 from .companion import EXTRA
 from .ledger import Study
 from .nine_audit import Study as Nine
@@ -27,6 +27,8 @@ def format_table(study, nine, baselines, clock, panel):
             ["Profile", "Valid top-1", "Identical to single", "Mean s/ligand"], rows)
     if panel == "main":
         keys = list(study.cases)
+    elif panel in COUNTS:
+        keys = grouped(study, nine)[panel]
     else:
         keys = [k for k in nine.cases if k[0] == panel]
     if clock == "nine":
@@ -44,11 +46,11 @@ def main():
     p.add_argument("--baselines", type=Path, help="Pinned independent checkout for comparisons")
     p.add_argument("--check", action="store_true", help="Validate evidence and generated Markdown")
     p.add_argument("--table", choices=("nine", "one", "warm", "batch"), help="Print one table and exit")
-    p.add_argument("--panel", choices=("main", *PANELS, *EXTRA), default="main")
+    p.add_argument("--panel", choices=("main", *PANELS, *EXTRA, *COUNTS), default="main")
     args = p.parse_args()
     if args.panel != "main" and args.table in (None, "batch"):
         p.error("Use --panel with --table nine, one or warm")
-    if args.panel in EXTRA and args.table != "nine":
+    if args.panel in (*EXTRA, *COUNTS) and args.table != "nine":
         p.error("Only the nine-output study includes the extra panels")
     if args.table and args.table != "nine" and args.baselines:
         p.error("The other products used --table nine")

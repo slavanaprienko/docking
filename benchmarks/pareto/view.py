@@ -5,7 +5,7 @@ import io
 import json
 from pathlib import Path
 
-from .compare import NAMES
+from .compare import NAMES, label
 from .study import ROOT, finite, require
 
 CONTROLS = {"GNINA default", "GNINA fast", "AutoDock Vina", "QuickVina 2", "smina"}
@@ -37,7 +37,7 @@ def snapshot(text, panel):
     """Show the full comparison from the bundled numbers without a second checkout."""
     from .report import fmt, percent, table
 
-    key = "All cases" if panel == "main" else "Panel " + panel
+    key = label(panel)
     group = tables(text)[key]
     total, timed = group[0]["n"], group[0]["timed"]
     title = (f"Nine requested poses, {total:,} cases, "

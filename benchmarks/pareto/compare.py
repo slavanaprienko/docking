@@ -51,12 +51,41 @@ def frontier_table(cases, results, common, leading, repeats):
         for name in results])
 
 
+COUNTS = {
+    "unique": "Main, one per current input",
+    "all": "All ten panels",
+    "all-unique": "All panels, one per current input",
+    "all-cross": "Cross-docking with reverse Astex",
+    "all-redocking": "Redocking with PoseX-SD",
+}
+
+
+def label(panel):
+    if panel == "main":
+        return "All cases"
+    return COUNTS.get(panel, "Panel " + panel)
+
+
+def grouped(study, nine):
+    all_cases = [k for k in nine.cases if k[0] != "astex-sites"]
+    redocks = {"posebusters", "redocking"}
+    return {
+        "unique": [k for k in study.cases if k in nine.retained],
+        "all": all_cases,
+        "all-unique": [k for k in all_cases if k in nine.retained],
+        "all-cross": [k for k in all_cases if k[0] not in redocks],
+        "all-redocking": [k for k in all_cases if k[0] in redocks],
+    }
+
+
 def subsets(study, nine):
     from .companion import EXTRA
     from .stage import PANELS
     yield from partitions(study.cases)
     for p in (*PANELS, *EXTRA):
-        yield f"Panel {p}", [k for k in nine.cases if k[0] == p]
+        yield label(p), [k for k in nine.cases if k[0] == p]
+    for key, cases in grouped(study, nine).items():
+        yield label(key), cases
 
 
 def comparison_csv(study, nine, externals):
@@ -160,6 +189,10 @@ def comparisons(study, nine, externals, repeats=10000):
         f"Timing uses the common {len(comp['astex-reverse'][1])} reverse cross-docks and "
         f"{len(comp['redocking'][1])} redocks with launches for every method. The 16 alternate sites "
         "were registered by the benchmark project before the comparison.",
+        "The CSV also gives descriptive totals for all 3,612 cases, including 2,952 cross-docks and "
+        "660 redocks. The alternative markers never count twice. The independent benchmark’s secondary "
+        "count sets aside eight cases with retired entries and five repeated inputs. It leaves 2,759 "
+        "main cases and 3,599 across all panels. The primary counts retain all cases.",
         "## One output and nine outputs",
         "These are paired observations from two machines. The single-output commands ran on an EPYC 7713 "
         "and the nine-output commands ran on the EPYC 9575F. A difference could come from either the "

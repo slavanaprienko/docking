@@ -59,6 +59,17 @@ def verify_extra(path, spec):
     return registered
 
 
+def selection(base, roster):
+    """Apply the independent duplicate rule for supplementary counts only."""
+    records = list(read(base / "datasets/metadata/entries.csv"))
+    tags = {(r["panel"], r["case"]): r["selection"] for r in records}
+    require(len(records) == len(tags) == 3612 and tags.keys() ==
+            {key for key in roster if key[0] != "astex-sites"}, "Different case metadata")
+    require(Counter(tags.values()) == {"keep": 3599, "retired": 8, "repeat": 5},
+            "Different sensitivity selection")
+    return {key for key, status in tags.items() if status == "keep"}
+
+
 def validate_spec(spec):
     require(spec["timer_sha256"] == CLOCK_SHA and spec["timeout_seconds"] == 300, "Unexpected clock")
     require(spec["workers"] == 32 and "EPYC 9575F" in spec["cpu"], "Unexpected shared processor")
@@ -80,6 +91,7 @@ def export(base, source, scored, destination):
     spec["finished"] = (source / "finished").read_text().strip()
     require(datetime.fromisoformat(spec["finished"]) > datetime.fromisoformat(spec["started"]), "Clock error")
     cases, inventory = verify_sources(base, spec)
+    retained = selection(base, cases)
     from docking_benchmarks.protocol import FLAGS
     lane_path = source / "lanes.csv"
     require(sha(lane_path) == spec["lanes_sha256"], "Lane file changed")
@@ -94,9 +106,9 @@ def export(base, source, scored, destination):
         out.mkdir()
         with (out / "cases.csv").open("w", newline="") as file:
             writer = csv.writer(file, lineterminator="\n")
-            writer.writerow(["panel", "case", "site", "group", "logical_cpu"])
+            writer.writerow(["panel", "case", "site", "group", "logical_cpu", "retained"])
             for key, case in sorted(cases.items()):
-                writer.writerow([*key, case.site, case.group, lanes[key]])
+                writer.writerow([*key, case.site, case.group, lanes[key], int(key in retained)])
         with table(out / "outcomes.csv.gz", FIELDS) as writer:
             for panel in ALL:
                 raw = read_scores(scored / (panel + ".csv"))
@@ -146,12 +158,18 @@ class Study:
         require(set(sums) == {"cases.csv", "outcomes.csv.gz"} and
                 all(digest(folder / key) == value for key, value in sums.items()), "Modified records")
         self.lanes = {}
+        self.retained = set()
         self.cases = {}
         for row in read(folder / "cases.csv"):
             key = row["panel"], row["case"]
             require(key not in self.lanes and row["panel"] in ALL, "Invalid registered case")
             self.lanes[key] = int(row["logical_cpu"])
             self.cases[key] = (row["site"], row["group"])
+            require(row["retained"] in ("0", "1"), "Invalid sensitivity flag")
+            if row["retained"] == "1":
+                self.retained.add(key)
+        require(len(self.retained) == 3599 and
+                sum(k[0] not in EXTRA for k in self.retained) == 2759, "Wrong sensitivity sample")
         require(len(self.cases) == 3628 and len(set(self.lanes.values())) == 32, "Wrong coverage")
         self.trim = {n: {} for n in METHODS}
         self.counts = defaultdict(Counter)
@@ -192,6 +210,8 @@ class Study:
         frozen = Leaderboard(base.resolve(), REGISTRY)
         verify(frozen)
         board = published(frozen)
+        require(self.retained == selection(base, self.cases)
+                and {k for _, k in self.retained} == board.keep, "Updated comparator selection")
         results = {name: {} for name in LABELS.values()}
         for panel in ALL:
             study = board.sites.study[panel] if panel == "astex-sites" else board.study[panel]

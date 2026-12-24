@@ -67,6 +67,20 @@ class StatisticsTests(unittest.TestCase):
         self.assertEqual({recipe(k) for k in GRID},
                          {(p, b, False) for p in profiles for b in settings})
 
+    def test_pooled_views_keep_alternative_boxes_out_of_the_count(self):
+        from types import SimpleNamespace
+        from .compare import grouped
+        regular = [("astex", "a"), ("astex", "b"), ("posebusters", "s")]
+        extra = [("astex-reverse", "r"), ("redocking", "t")]
+        full = regular + extra + [("astex-sites", "b")]
+        nine = SimpleNamespace(cases=full, retained=set(regular[1:] + extra))
+        slices = grouped(SimpleNamespace(cases=regular), nine)
+        self.assertEqual(slices["all"], regular + extra)
+        self.assertEqual(slices["all-unique"], regular[1:] + extra)
+        self.assertEqual(slices["unique"], regular[1:])
+        self.assertEqual(slices["all-redocking"], [regular[2], extra[1]])
+        self.assertEqual(slices["all-cross"], regular[:2] + extra[:1])
+
     def test_frontier_resamples_same_groups_for_cost_and_hits(self):
         from .analysis import frontier_frequency
         cases = {i: Case("astex", "occupied", str(i // 2)) for i in range(4)}

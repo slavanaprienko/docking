@@ -30,7 +30,7 @@ The first switch builds the `docking-rigid` library and `docking-pose-archive`. 
 
 ## Install the Python tools
 
-Run from the source directory with Python 3.12. The same environment serves the input-conversion frontend, workflows, and benchmark scripts. The shared requirements include LightGBM for Quay and the chemistry tools. The CPU requirements also install PyTorch 2.8.0, including the CPU-only wheel on x86-64 Linux. The Trim model weights are bundled under `benchmarks/weights/refinement/`.
+Run from the source directory with Python 3.12. The same environment serves the input-conversion frontend, workflows, and benchmark scripts. The shared requirements include LightGBM for Quay and the chemistry tools. The CPU requirements also install PyTorch 2.16.0, including the CPU-only wheel on x86-64 Linux. The Trim model weights are bundled under `benchmarks/weights/refinement/`.
 
 ```sh
 python3.12 -m venv build/.venv
@@ -49,9 +49,12 @@ The native frontend looks for `build/docking` and then for `docking` on `PATH`. 
 
 ## Set up CUDA for Mooring
 
-For a GPU environment install `benchmarks/requirements.txt` instead of `benchmarks/requirements-cpu.txt`, then install CUDA-enabled PyTorch. A CPU-only PyTorch wheel can be replaced by the matching CUDA wheel. The earlier GPU research ran on Linux on an NVIDIA H100 with PyTorch 2.8.0 built for CUDA 12.8. Use a PyTorch build compatible with your GPU and installed driver. For the tested PyTorch environment:
+Create a GPU environment with the shared chemistry requirements and CUDA-enabled PyTorch. This keeps the verified CPU and GPU dependency versions available in separate environments. The earlier GPU research ran on Linux on an NVIDIA H100 with PyTorch 2.8.0 built for CUDA 12.8. Use a PyTorch build compatible with your GPU and installed driver. For the tested PyTorch environment:
 
 ```sh
+python3.12 -m venv build/.venv-gpu
+. build/.venv-gpu/bin/activate
+python -m pip install -r benchmarks/requirements.txt
 python -m pip install torch==2.8.0+cu128 --index-url https://download.pytorch.org/whl/cu128
 python -c 'import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))'
 ./bin/docking gpu --help
@@ -100,20 +103,20 @@ The source release is a Git snapshot. Public release assets omit workstation art
 
 ## Use the prebuilt Apple Silicon binaries
 
-Use the Docking 0.14.0 source and native archives together.
+Use the Docking 0.15.0 source and native archives together.
 
-The [macOS arm64 download](https://github.com/slavanaprienko/docking/releases/download/v0.14.0/docking-native-0.14.0-Darwin-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
+The [macOS arm64 download](https://github.com/slavanaprienko/docking/releases/download/v0.15.0/docking-native-0.15.0-Darwin-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
 
-For Trim, download both archives and `SHA256SUMS` from the [0.14.0 release](https://github.com/slavanaprienko/docking/releases/tag/v0.14.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
+For Trim, download both archives and `SHA256SUMS` from the [0.15.0 release](https://github.com/slavanaprienko/docking/releases/tag/v0.15.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-tar -xzf docking-0.14.0-source.tar.gz
-tar -xzf docking-native-0.14.0-Darwin-arm64.tar.gz
-cd docking-0.14.0-source
+tar -xzf docking-0.15.0-source.tar.gz
+tar -xzf docking-native-0.15.0-Darwin-arm64.tar.gz
+cd docking-0.15.0-source
 mkdir -p build
-cp ../docking-native-0.14.0-Darwin-arm64/bin/docking* build/
-cp ../docking-native-0.14.0-Darwin-arm64/lib/libdocking-*.dylib build/
+cp ../docking-native-0.15.0-Darwin-arm64/bin/docking* build/
+cp ../docking-native-0.15.0-Darwin-arm64/lib/libdocking-*.dylib build/
 build/docking --version
 ```
 

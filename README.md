@@ -112,7 +112,7 @@ The example docks six molecules into trypsin. The structure contains benzamidine
 
 ## Run on CUDA
 
-[Install CUDA-enabled PyTorch](docs/installation.md#set-up-cuda-for-mooring) in the same environment, then run the GPU example.
+[Set up the CUDA environment](docs/installation.md#set-up-cuda-for-mooring), then run the GPU example.
 
 ```sh
 ./bin/docking gpu --receptor benchmarks/structures/3PTB.cif --chain A \

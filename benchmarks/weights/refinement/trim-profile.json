@@ -1,0 +1,15 @@
+{
+  "profile": "weft-spinnaker-rigging",
+  "seed": 17,
+  "weft_min_rotors": 4,
+  "weft_timeout_seconds": 60,
+  "ensemble_threshold": 0.15,
+  "checkpoints": {
+    "quay-2807.txt": "109cb94d5de1c04d88b45e0e8b21fa50b8fed761e7e5187c09dd1d6c830ceed3",
+    "ballast-spinnaker.pt": "206687b7275a3ae787057d91eb670852b0c1e8546822e05ce6c8e20b80ca3f1c",
+    "ballast-secondary.pt": "a775b2c4bcd09028aa7b95b3154c191b9536b5ada51bb5901bfd2f859d380d6e",
+    "ballast-expanded.pt": "e2ed82904d02a57cbae2214e9a4553fde0397e3ccfbb3dbad2d3c6ecdccede57",
+    "rigging.pt": "ca77f24dd02951531dfc9a3927b75fd54f39bca2c51eabbdc3d444264eccce40"
+  },
+  "source": "Fresh full-budget replay, synthesis-rigging-weft-fresh/configuration.json"
+}

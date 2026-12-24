@@ -10,8 +10,6 @@ import json
 from pathlib import Path
 import platform
 import shutil
-import subprocess
-import sys
 import math
 from tempfile import TemporaryDirectory
 import time
@@ -26,7 +24,8 @@ from benchmarks.cpu.frontier.synthesize import MODELS, NATIVE, ROOT, placed, wri
 from benchmarks.pose_ranking.archive import predict
 from benchmarks.run import read_ccd_block
 from docking.inputs import heavy_graph
-from docking.refine import ballast, binnacle, frontier, loom, precision, quay, rigging, rosette, weft
+from docking.refine import ballast, binnacle, frontier, precision, quay, rigging, rosette
+from docking.refine.conditioning import condition_query
 from docking.refine.choice._site_inputs import Receptor
 
 
@@ -317,26 +316,6 @@ def selector_profile(arm, label, method, common_seconds):
                 selection_seconds=selection_seconds, refinement_seconds=refinement_seconds,
                 stage_sum_seconds=common_seconds + arm["ranking_seconds"] + selection_seconds + refinement_seconds,
                 ready_wall_seconds=details["ready_wall_seconds"])
-
-
-def condition_query(method, ligand, destination, marker, elements, timeout=None):
-    """Generate conditioned frames, with an optional isolated wall-time bound."""
-    if timeout is None:
-        generator = loom if method == "loom" else weft
-        return generator.add_conformers(ligand, destination, marker, elements, seed=17)
-    marker_path = destination.with_suffix(".npz")
-    receipt = destination.with_suffix(".json")
-    np.savez(marker_path, points=marker, elements=elements)
-    try:
-        subprocess.run(
-            [sys.executable, "-m", "benchmarks.cpu.frontier.condition_query", method,
-             str(ligand), str(destination), str(marker_path), str(receipt)],
-            check=True, timeout=timeout,
-        )
-    except subprocess.TimeoutExpired:
-        destination.unlink(missing_ok=True)
-        return None
-    return json.loads(receipt.read_text())
 
 
 def run(request):

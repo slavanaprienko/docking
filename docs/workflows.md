@@ -17,7 +17,7 @@ Run the examples from the checkout after [installation](installation.md). Use a 
 
 ## Trim CPU docking
 
-Trim uses the CPU to search a protein pocket and rank poses. If you have an independently positioned site ligand, supply it with `--site`. Trim uses Rosette's atom-environment score, an extra guided search, and the Quay learned ranker. Fender applies a bounded local refinement to the selected poses. The [CPU benchmark results](../README.md#cpu-benchmarks) include Fender.
+Trim uses the CPU to search a protein pocket and rank poses. If you have an independently positioned site ligand, supply it with `--site`. Trim uses Rosette's atom-environment score, an extra guided search, and the Quay learned ranker. Weft generates additional site-conditioned query conformers for ligands with at least four rotatable bonds. Spinnaker ranks the initial shortlist for the remaining occupied queries and the timeout fallback. Two Ballast models and Rigging jointly select the first pose, then Fender applies bounded local refinement. The [CPU benchmark results](../README.md#cpu-benchmarks) include Fender.
 
 Install the native refiner and Python dependencies using the [installation guide](installation.md). This example uses deposited benzamidine to define the site in trypsin. Benzamidine also appears in the query library, so treat this as an installation check. The deposited ligand supplies the site positions and elements.
 
@@ -39,7 +39,7 @@ The site-guided workflow uses the site marker's heavy-atom positions and element
 
 ### Dock with a search box
 
-When only the pocket center is known, supply `--center` and the box dimensions in Å. Trim uses native candidate search, box-only Precision ranking and Fender. The center below corresponds to the trypsin example. Replace it with the coordinates in your receptor's frame.
+When only the pocket center is known, supply `--center` and the box dimensions in Å. Trim uses native candidate search, wide Precision ranking, the Ballast and Rigging shortlist ensemble, and Fender. The center below corresponds to the trypsin example. Replace it with the coordinates in your receptor's frame.
 
 ```sh
 ./bin/docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
@@ -47,13 +47,13 @@ When only the pocket center is known, supply `--center` and the box dimensions i
   --ligand examples/ligands.smi --threads 4 --out-dir build/trim-box
 ```
 
-For a box derived from a site file, use `--box-only --site earlier-binder.sdf`. Add `--wide-rank` to a box-only run to use the broader candidate ranking tested on PoseBusters v2. For a co-crystal, `--box-only --cocrystal-instance ID` selects the same box-only workflow.
+For a box derived from a site file, use `--box-only --site earlier-binder.sdf`. Wide ranking is enabled by default for ordinary boxes. `--wide-rank` remains accepted. For a co-crystal, `--box-only --cocrystal-instance ID` selects the same box-only workflow.
 
 ### Inspect the poses
 
 Open `scores.tsv` for the original inputs, status and pose paths. Load an SDF from `poses/` with the receptor in its original coordinate frame. The files in `baseline/` record original ranked poses, and those in `before/` record the selections before adjustment. The energy `input_native_score` belongs to the selected input pose. The final energy is unreported.
 
-For a library, `--pipeline` allows search and ranking to overlap when using multiple CPU threads. The full search is the benchmarked 0.14 setting. Adjust `--search-budget` for shorter search budgets and refer to the [command reference](command-reference.md#trim-cpu-options) for the options.
+For a library, `--pipeline` allows search and ranking to overlap when using multiple CPU threads. The full search and seed 17 reproduce the default benchmark budget and seed. Adjust `--search-budget` for shorter search budgets and refer to the [command reference](command-reference.md#trim-cpu-options) for the options.
 
 Trim can also use [earlier bound structures](preparation.md#calibrate-a-pocket-for-precision-ranking) by preparing an aligned pocket and running `./bin/docking cpu --pocket DIR`.
 

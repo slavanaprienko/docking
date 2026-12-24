@@ -8,7 +8,7 @@
 
 Run `./bin/docking cpu --help` or `./bin/docking gpu --help` for the full options. The [CPU example](workflows.md#trim-cpu-docking) and [GPU example](workflows.md#mooring-gpu-docking) use the same included receptor and six query molecules.
 
-Trim uses Quay and an additional site-guided search with Fender refinement when supplied a site molecule. A deposited ligand instance supplied with `--cocrystal-instance` selects the same workflow. With a box alone, Trim uses box-only Precision and Fender. It can incorporate earlier co-crystals by [calibrating the pocket](preparation.md#calibrate-a-pocket-for-precision-ranking). Mooring uses a site shape for search and ranking. Use the same coordinates as the receptor, and use earlier ligand information that would have been available before making the prediction.
+Trim uses Quay and an additional site-guided search when supplied a site molecule. Weft conditions flexible queries, while Spinnaker serves the remaining occupied queries. A deposited ligand instance supplied with `--cocrystal-instance` selects the same workflow. With a box alone, Trim uses wide Precision ranking. Both ordinary workflows select the first pose using Ballast and Rigging, then apply Fender refinement. It can incorporate earlier co-crystals by [calibrating the pocket](preparation.md#calibrate-a-pocket-for-precision-ranking). Mooring uses a site shape for search and ranking. Use the same coordinates as the receptor, and use earlier ligand information that would have been available before making the prediction.
 
 ## Legacy and research interfaces
 

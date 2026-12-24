@@ -1,4 +1,5 @@
-# Python 3.12 environment for the native benchmarks and target campaign tools.
+# Shared Python 3.12 environment. Install requirements-cpu.txt for Trim.
+# Install a compatible CUDA-enabled PyTorch build separately for Mooring.
 gemmi==0.7.5
 numpy==1.26.4
 rdkit==2023.9.5

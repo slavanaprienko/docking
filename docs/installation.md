@@ -1,6 +1,6 @@
 # Installation
 
-The full Docking checkout includes Trim (CPU), Mooring (CUDA), native code, trained weights, examples and benchmark evidence. Both primary workflows use the same native library and Python environment. Trim runs on a CPU. Mooring additionally requires a CUDA-compatible NVIDIA GPU and PyTorch.
+The full Docking checkout includes Trim (CPU), Mooring (CUDA), native code, trained weights, examples and benchmark evidence. Both primary workflows use the same native library and Python environment. Trim uses CPU PyTorch and LightGBM for ranking. Mooring requires a CUDA-compatible NVIDIA GPU and CUDA-enabled PyTorch.
 
 Clone the repository and work from its root.
 
@@ -30,34 +30,34 @@ The first switch builds the `docking-rigid` library and `docking-pose-archive`. 
 
 ## Install the Python tools
 
-Run from the source directory with Python 3.12. The same environment serves the input-conversion frontend, workflows, and benchmark scripts. The requirements include LightGBM for Trim's Quay model. Its weights are bundled with the source tree under `benchmarks/weights/refinement/`.
+Run from the source directory with Python 3.12. The same environment serves the input-conversion frontend, workflows, and benchmark scripts. The shared requirements include LightGBM for Quay and the chemistry tools. The CPU requirements also install PyTorch 2.8.0, including the CPU-only wheel on x86-64 Linux. The Trim model weights are bundled under `benchmarks/weights/refinement/`.
 
 ```sh
 python3.12 -m venv build/.venv
-build/.venv/bin/python -m pip install -r benchmarks/requirements.txt
+build/.venv/bin/python -m pip install -r benchmarks/requirements-cpu.txt
 . build/.venv/bin/activate
 ./bin/docking cpu --help
 ```
 
 To invoke `docking` from another directory, add the checkout’s `bin` directory to your `PATH` with `export PATH="$PWD/bin:$PATH"` while at the checkout root.
 
-Trim selects site-guided search, Quay and Fender when supplied a positioned molecule with `--site` or `--cocrystal-instance ID`. See the [Trim workflow](workflows.md#trim-cpu-docking).
+Trim selects site-guided search and Quay when supplied a positioned molecule with `--site` or `--cocrystal-instance ID`. Weft conditions flexible queries, Spinnaker handles other occupied queries, and ordinary boxes use wide ranking. Ballast and Rigging select the first pose before Fender correction. See the [Trim workflow](workflows.md#trim-cpu-docking).
 
-The native frontend looks for `build/docking` and then for `docking` on `PATH`. Use `--native /path/to/docking` with `python -m docking.native` to override it. The CPU refinement library and archive exporter can be selected with `--refinement-library` and `--archive-binary`. P2Rank is external and required only for predicting an unknown pocket. Vina, Meeko, PoseBusters, and neural checkpoints are optional dependencies of specific comparison or diagnostic tools.
+The native frontend looks for `build/docking` and then for `docking` on `PATH`. Use `--native /path/to/docking` with `python -m docking.native` to override it. The CPU refinement library and archive exporter can be selected with `--refinement-library` and `--archive-binary`. P2Rank is external and required only for predicting an unknown pocket. Vina, Meeko and PoseBusters are optional dependencies of specific comparison or diagnostic tools.
 
 [Optional preparation tools](preparation.md#install-the-optional-analysis-environment) use a separate chemistry environment for Open Babel, Dimorphite-DL, PLIP, ProLIF, PDB2PQR and PROPKA. The [OpenMM example](../benchmarks/receptor_relaxation/README.md) uses PDBFixer and OpenMM. Ordinary scoring, the pose ranker and the distance report work without those extras. [Training the pose ranker](../benchmarks/pose_ranking/README.md) requires additional packages only for training.
 
 ## Set up CUDA for Mooring
 
-The GPU workflow additionally needs CUDA-enabled PyTorch installed into the activated environment. The earlier GPU research ran on Linux on an NVIDIA H100 with PyTorch 2.8.0 built for CUDA 12.8. Use a PyTorch build compatible with your GPU and installed driver. For the tested PyTorch environment:
+For a GPU environment install `benchmarks/requirements.txt` instead of `benchmarks/requirements-cpu.txt`, then install CUDA-enabled PyTorch. A CPU-only PyTorch wheel can be replaced by the matching CUDA wheel. The earlier GPU research ran on Linux on an NVIDIA H100 with PyTorch 2.8.0 built for CUDA 12.8. Use a PyTorch build compatible with your GPU and installed driver. For the tested PyTorch environment:
 
 ```sh
-python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+python -m pip install torch==2.8.0+cu128 --index-url https://download.pytorch.org/whl/cu128
 python -c 'import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))'
 ./bin/docking gpu --help
 ```
 
-The trained models are supplied under `benchmarks/weights/`. See the [GPU guide](../docking/gpu/README.md) for the site input, options and outputs. The CPU workflow does not require PyTorch.
+The trained models are supplied under `benchmarks/weights/`. See the [GPU guide](../docking/gpu/README.md) for the site input, options and outputs.
 
 ## Run your first docking
 

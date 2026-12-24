@@ -120,8 +120,8 @@ Options parse(int argc, char** argv) {
                            options.training || seen.contains("--historical-guide") ||
                            seen.contains("--historical-output") || seen.contains("--historical-arms")))
         throw std::runtime_error("worker requires a ranker and accepts ligand and seed only through stdin");
-    if (!options.site_field.empty() && (options.training || options.worker || options.ranker.empty()))
-        throw std::runtime_error("site field requires a single ranked archive request");
+    if (!options.site_field.empty() && (options.training || !options.historical_guide.empty() || options.ranker.empty()))
+        throw std::runtime_error("site field requires a ranked archive request");
     if (options.site_field.empty() && (seen.contains("--site-strength") || options.site_extra))
         throw std::runtime_error("site search options require site field");
     if (!options.site_field.empty() && (!(options.site_strength > 0) || options.site_strength > 8))

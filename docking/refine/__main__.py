@@ -4,6 +4,7 @@ import argparse
 from contextlib import nullcontext
 from concurrent.futures import ThreadPoolExecutor
 import csv
+from functools import partial
 import json
 import math
 from pathlib import Path
@@ -48,11 +49,9 @@ def check_models(args):
         from .precision import coefficients
         coefficients(models)
         hashes["physics"] = digest(models / "physics.json")
-        if args.rosette:
-            from .quay import load as load_quay
-            quay_model = models / "quay.txt"
-            hashes["quay"] = digest(quay_model)
-            load_quay(str(quay_model))
+        if args.accurate:
+            from .accurate import check_models as check_accuracy_models
+            hashes.update(check_accuracy_models(models, args.rosette))
     return hashes
 
 
@@ -60,16 +59,23 @@ def predict_one(args, binary, native, receptor, chain, center, path, row, out, s
     block = gemmi.cif.read_file(str(path)).sole_block()
     graph = heavy_graph(read_ccd_block(block, path.name)[0])
     row["heavy_atoms"] = graph.GetNumAtoms()
+    conditioning = {}
     if search is None:
         pool = predict(binary, receptor, path, center, args.size, chain=chain or "", seed=args.seed,
                        ranker=args.pose_ranker, timeout=args.timeout, threads=args.threads, budget=args.search_budget,
                        **args.site_options)
     else:
         pool = search(path)
+        if args.accurate and args.rosette:
+            pool, conditioning = pool
     if tuple(pool["ccd_names"]) != tuple(a.GetProp("ccd_name") for a in graph.GetAtoms()):
         raise ValueError("Archive heavy-atom order does not match prepared CCD")
     options = dict(chain=chain, modes=args.modes, threads=args.threads - args.search_workers)
-    if args.method == "precision":
+    if args.accurate:
+        from .accurate import predict as rank_accurate
+        result = rank_accurate(receptor, path, graph, pool, args.model_dir, native,
+                               prior=args.site_prior, conditioned=conditioning.get("weft_conditioned", False), **options)
+    elif args.method == "precision":
         from .precision import predict as rank_precision
         plan, examples = None, None
         if pocket is not None:
@@ -93,7 +99,7 @@ def predict_one(args, binary, native, receptor, chain, center, path, row, out, s
         result = refine_result(receptor, graph, result, chain)
     save(out, row, graph, pool, result)
     tagged = supplied_protonation(Record(block.name, block))
-    return dict(**result.diagnostics, ligand_protonation="supplied" if tagged else "infer",
+    return dict(**result.diagnostics, **conditioning, ligand_protonation="supplied" if tagged else "infer",
                 original_energy=result.input_energy.tolist(), ligand_sha256=digest(path),
                 baseline_pose_sha256=digest(out / row["baseline_pose_file"]),
                 pose_sha256=digest(out / row["pose_file"]), input_pose_sha256=digest(out / row["input_pose_file"]))
@@ -166,7 +172,19 @@ def run(args):
                                     ranker=args.pose_ranker, threads=args.search_workers or args.threads, seed=args.seed,
                                     timeout=args.timeout, budget=args.search_budget, **args.site_options)
         cache = reuse_receptor() if len(prepared) > 1 else nullcontext()
+        if args.accurate:
+            import torch
+            torch.set_num_threads(args.threads - args.search_workers)
         with cache, session as worker, executor as queue:
+            if args.accurate and args.rosette:
+                from .accurate import search_site
+                if worker is None:
+                    def worker(path):
+                        return predict(binary, receptor, path, center, args.size, chain=chain or "",
+                                       seed=args.seed, ranker=args.pose_ranker, timeout=args.timeout,
+                                       threads=args.threads, budget=args.search_budget, **args.site_options)
+                worker = partial(search_site, search=worker, prior=args.site_prior,
+                                 directory=out / "prepared/conditioned")
             for path, row, search in pipeline(queue, worker, prepared):
                 try:
                     diagnostic = predict_one(args, binary, native, receptor, chain, center, path, row, out, search, pocket)
@@ -193,6 +211,7 @@ def run(args):
                       site_search=args.site_options.get("site_strength"),
                       site_extra=bool(args.site_options.get("site_extra")), quay=args.rosette,
                       wide_rank=args.wide_rank, fender=args.fender,
+                      accurate_profile=args.accurate, ensemble=args.accurate,
                       center=list(center), label_chain=chain, size=args.size,
                       seed=args.seed, threads=args.threads,
                       requested=len(rows), modes=args.modes, docked=sum(r["status"] == "docked" for r in rows),
@@ -205,6 +224,15 @@ def run(args):
                              "Input energies belong to the unadjusted coordinates in before/.",
                              "Archive indices are zero-based. Ligand indices and ranks are one-based.",
                              "The adjusted poses have no recomputed energy or activity prediction."])
+        if args.accurate:
+            from .accurate import ENSEMBLE_THRESHOLD, WEFT_MIN_ROTORS, WEFT_TIMEOUT
+            report.update(ensemble_threshold=ENSEMBLE_THRESHOLD,
+                          weft_min_rotors=WEFT_MIN_ROTORS if args.rosette else None,
+                          conditioning_timeout=WEFT_TIMEOUT if args.rosette else None)
+            report["versions"]["torch"] = str(torch.__version__)
+            if args.rosette:
+                import lightgbm
+                report["versions"]["lightgbm"] = lightgbm.__version__
         if args.site_options:
             report["site_field_sha256"] = digest(out / "prepared/site-field.txt")
         if args.pocket:
@@ -214,7 +242,7 @@ def run(args):
             raise ValueError("Output directory appeared during the run")
         out.rename(target)
     print(f"Docked {report['docked']}/{report['requested']} ligands. "
-          f"Retained the original ranking for {report['fallbacks']} undersized pools.")
+          f"Used the native shortlist for {report['fallbacks']} undersized pools.")
     return int(report["docked"] != report["requested"])
 
 
@@ -249,10 +277,10 @@ def main(argv=None, *, prog=None):
     scoring.add_argument("--box-only", action="store_true",
                          help="Use the site molecule only to define a box, without site-guided ranking or search")
     p.add_argument("--wide-rank", action="store_true",
-                   help="Evaluate physical and chemical corrections across the full box-search archive")
+                   help="Evaluate physical and chemical corrections across the full box-search archive (default for ordinary precision boxes)")
     p.add_argument("--fender", action=argparse.BooleanOptionalAction, default=None,
                    help="Apply bounded contact and strain repair (default for precision)")
-    p.add_argument("--seed", type=int, default=1)
+    p.add_argument("--seed", type=int, help="Native search seed (default 17 for ordinary precision, 1 for earlier methods)")
     p.add_argument("--threads", type=int, default=1, help="Native search and refinement workers per ligand (1 to 256)")
     p.add_argument("--modes", type=int, default=9)
     p.add_argument("--timeout", type=float, default=180., help="Seconds per native search")
@@ -281,6 +309,11 @@ def main(argv=None, *, prog=None):
         p.error("--wide-rank requires an ordinary precision box (use --box-only for an occupied site)")
     if (args.inlay or args.rosette) and (args.method != "precision" or not (args.site or args.cocrystal_instance)):
         p.error("--inlay and --rosette require precision and either --site or --cocrystal-instance")
+    args.accurate = args.method == "precision" and not (args.inlay or args.pocket)
+    if args.accurate and not args.rosette:
+        args.wide_rank = True
+    if args.seed is None:
+        args.seed = 17 if args.accurate else 1
     args.size_supplied = args.size is not None
     if args.site:
         if args.size is not None:
@@ -301,7 +334,7 @@ def main(argv=None, *, prog=None):
         p.error("Use a finite positive timeout")
     try:
         return run(args)
-    except (ValueError, TypeError, KeyError, OSError, RuntimeError, AttributeError) as error:
+    except (ValueError, TypeError, KeyError, OSError, RuntimeError, AttributeError, ImportError) as error:
         p.error(str(error))
 
 

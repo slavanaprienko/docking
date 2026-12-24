@@ -3,6 +3,7 @@
 The [benchmark leaderboards](leaderboard/README.md) are the central record of engine performance, regenerated from frozen rosters and per-case measurements.
 
 - [CPU engines](leaderboard/CPU.md) — Trim, Vina, QuickVina, smina and both GNINA configurations.
+- [Expanded CPU comparison](leaderboard/EXPANDED_CPU.md) — 2,772 frozen cases with original and added cohort scores.
 - [GPU engines](leaderboard/GPU.md) — Mooring and the GPU comparisons on PoseX.
 - [Cohorts and information protocols](leaderboard/COHORTS.md) — original and expanded datasets, reference alignment and measurement sources.
 - [Runtime measurements](leaderboard/TIMING.md) — hardware-specific timing and attempt coverage.

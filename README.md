@@ -12,7 +12,7 @@ Across the five other CPU benchmarks, Trim recovered 846 valid first poses, up f
 
 ## CPU benchmarks
 
-The [CPU leaderboard](benchmarks/leaderboard/CPU.md) collects per-cohort and overall scores. The [benchmark registry](benchmarks/leaderboard/COHORTS.md) lists the frozen rosters, pocket information and per-case records, including the expanded cohorts.
+The [CPU leaderboard](benchmarks/leaderboard/CPU.md) collects per-cohort and overall scores. The [expanded CPU leaderboard](benchmarks/leaderboard/EXPANDED_CPU.md) covers 2,772 frozen cases, including 678 additional cross-docks. The [benchmark registry](benchmarks/leaderboard/COHORTS.md) lists the rosters, pocket information and per-case records.
 
 These retrospective benchmarks give each engine a known pocket. A valid first pose must have symmetry-aware heavy-atom RMSD ≤2 Å and pass all 20 PoseBusters checks. The scores are from predictions before separate relaxation. Failures and timeouts count as misses.
 

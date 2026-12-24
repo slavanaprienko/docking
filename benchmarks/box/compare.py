@@ -1,6 +1,7 @@
 """Compare selectors on identical external poses before the physical repair stage."""
 
 import argparse
+from hashlib import sha256
 from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 import json
@@ -24,11 +25,23 @@ def standard(x):
     return (x - x.mean(-1, keepdims=True)) / x.std(-1, keepdims=True).clip(0.15)
 
 
-def vote(rec, ligand, graph, names, elements, poses, descriptors):
+def vote(rec, ligand, graph, names, elements, poses, descriptors, *, motion=(), center=None):
     model = WEIGHTS / "refinement"
-    changed, move = P.rigid.adjust(
-        rec, ligand, names, poses.astype(float), model / "rigid", library_path=LIBRARY
-    )
+    if motion:
+        from docking.refine import shearwater
+
+        native = P.library(LIBRARY)
+        x = poses.astype(float)
+        local = shearwater.prepare(native, rec, ligand, graph, x, model, None, center, motion)
+        base = P.Refined(np.arange(len(x)), x, x, -len(names) * descriptors[:, 0], {})
+        updated = shearwater.correct(
+            native, local, base, np.zeros(len(x)), support=0.0, learned=1.0, stiffness=5.0
+        )
+        changed, move = updated.xyz, {"rmsd": updated.diagnostics["displacement_A"]}
+    else:
+        changed, move = P.rigid.adjust(
+            rec, ligand, names, poses.astype(float), model / "rigid", library_path=LIBRARY
+        )
     rankings = []
     for n in (9, len(poses)):
         ranked = P.Refined(
@@ -46,7 +59,7 @@ def vote(rec, ligand, graph, names, elements, poses, descriptors):
     return changed, rankings
 
 
-def panel(row, root):
+def panel(row, root, motion=()):
     key = row["pair"]
     query, donor = key.split("__")
     receptor = root / "corpus" / donor / "receptor.cif"
@@ -58,17 +71,26 @@ def panel(row, root):
         features = data["features"][:24].astype(float)
         with reuse_receptor():
             changed, ((nine, first), (wide, longer)) = vote(
-                receptor, ligand, graph, names, data["elements"], xyz, features
+                receptor,
+                ligand,
+                graph,
+                names,
+                data["elements"],
+                xyz,
+                features,
+                motion=motion,
+                center=data["box"][0],
             )
         adjusted_label = label_rmsd(changed, data["reference"], graph)
         return data["label"][:24], adjusted_label, nine, first, wide, longer
 
 
-def baseline(root, upto, workers, out, *, prefix=None):
+def baseline(root, upto, workers, out, *, prefix=None, helm=()):
     start = monotonic()
     groups, _ = roster(root, upto)
     valid = groups["valid"]
-    job = partial(panel, root=root)
+    motion = [(f, sha256(f.read_bytes()).hexdigest()) for f in helm]
+    job = partial(panel, root=root, motion=motion)
     results = []
     if prefix is not None:
         with np.load(prefix) as data:
@@ -107,6 +129,7 @@ def baseline(root, upto, workers, out, *, prefix=None):
         chosen=chosen,
         wide=wide,
         chosen_wide=chosen_wide,
+        helm=[digest for _, digest in motion],
     )
 
 
@@ -174,12 +197,13 @@ if __name__ == "__main__":
     p.add_argument("file", type=Path)
     p.add_argument("--root", type=Path)
     p.add_argument("--prefix", type=Path)
+    p.add_argument("--helm", type=Path, action="append", default=[])
     p.add_argument("--model", type=Path, action="append")
     p.add_argument("--workers", type=int, default=3)
     p.add_argument("--upto", type=int)
     p.add_argument("--cutoff", type=float, default=2.0)
     args = p.parse_args()
     if args.root:
-        baseline(args.root, args.upto, args.workers, args.file, prefix=args.prefix)
+        baseline(args.root, args.upto, args.workers, args.file, prefix=args.prefix, helm=args.helm)
     else:
         compare(args.file, {path.name: path for path in args.model}, args.cutoff)

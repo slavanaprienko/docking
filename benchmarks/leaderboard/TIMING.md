@@ -75,6 +75,17 @@ Times below retain cohort, hardware and measurement method. CPU invocation resul
 | Trim 0.13 | Apple M2 | AlignDock 0.13 replay | 369 | 369 | 0 | 1.51 | 1.24 |
 | Trim 0.14 | AMD EPYC 7713 | Trim 0.14 replay | 369 | 369 | 0 | 5.38 | 5.19 |
 
+## Wierbowski extension — CPU invocation time
+
+| Engine | CPU | Study | Records | Timed | Failures | Mean s | Median s |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AutoDock Vina | AMD EPYC 9965 192-Core Processor | Extension invocation | 178 | 176 | 16 | 90.33 | 61.90 |
+| GNINA default | AMD EPYC 9965 192-Core Processor | Extension invocation | 178 | 177 | 3 | 81.05 | 72.92 |
+| GNINA fast | AMD EPYC 9965 192-Core Processor | Extension invocation | 178 | 177 | 3 | 60.01 | 49.30 |
+| QuickVina 2 | AMD EPYC 9965 192-Core Processor | Extension invocation | 178 | 176 | 14 | 34.12 | 32.30 |
+| Trim 0.14 | AMD EPYC 9965 192-Core Processor | Extension invocation | 178 | 177 | 1 | 3.68 | 3.63 |
+| smina | AMD EPYC 9965 192-Core Processor | Extension invocation | 178 | 177 | 6 | 73.00 | 58.22 |
+
 ## Paired CPU version timing
 
 Both versions run on the same pinned EPYC 7713 logical CPU in alternating order, ten cases per stratum. See [paired receipts](../cpu/v014/paired-timing.csv). Ratios use only successful pairs.

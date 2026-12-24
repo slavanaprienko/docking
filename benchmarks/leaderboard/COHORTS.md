@@ -73,7 +73,7 @@ Additional frozen cross-docking pairs beyond the original 178-case subset.
 
 Roster and group sources — [roster.csv](../cpu/extension/wierbowski/roster.csv).
 
-Outcome sources pending.
+Outcome sources — [outcomes.csv](../cpu/extension/wierbowski/outcomes.csv).
 
 ## PoseX human extension
 

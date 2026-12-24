@@ -124,7 +124,16 @@ Template-guided cross-docking; the published geometric cutoff is RMSD <2 Å. Loc
 
 ## Wierbowski extension
 
-Frozen 178-case roster; results pending.
+Additional frozen cross-docking pairs beyond the original 178-case subset.
+
+| Engine | Valid top-1 | Geometric top-1 | Preparation failures | Docking failures | Evaluation failures | Missing | Group macro | Δ vs Trim 0.14, pp [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Trim 0.14 | 57/178 (32.0%) | 61/178 (34.3%) | 1 | 0 | 0 | 0 | 31.7% | — |
+| GNINA default | 52/178 (29.2%) | 54/178 (30.3%) | 1 | 2 | 0 | 0 | 29.6% | -2.8 [-8.8, +3.4] |
+| GNINA fast | 47/178 (26.4%) | 50/178 (28.1%) | 1 | 2 | 0 | 0 | 26.4% | -5.6 [-12.1, +0.6] |
+| AutoDock Vina | 28/178 (15.7%) | 29/178 (16.3%) | 2 | 14 | 0 | 0 | 15.3% | -16.3 [-22.3, -10.4] |
+| QuickVina 2 | 28/178 (15.7%) | 29/178 (16.3%) | 2 | 12 | 0 | 0 | 15.3% | -16.3 [-22.6, -10.2] |
+| smina | 26/178 (14.6%) | 27/178 (15.2%) | 1 | 5 | 0 | 0 | 14.5% | -17.4 [-23.3, -11.7] |
 
 ## PoseX human extension
 

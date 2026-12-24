@@ -7,7 +7,7 @@ import numpy as np
 from rdkit import Chem
 
 from docking.inputs import open_input, suffix
-from docking.receptor import nonpolymer_heavy_sites, position, selected_sites
+from docking.receptor import cocrystal_sites, position, selected_sites
 
 
 def site_coordinates(path, *, heavy_only=True, with_elements=False):
@@ -57,16 +57,7 @@ def _points(coordinates):
 def cocrystal_coordinates(receptor, instance, *, with_elements=False):
     """Select a deposited ligand's occupied heavy-atom sites."""
     block = gemmi.cif.read_file(str(receptor)).sole_block()
-    label, separator, number = instance.partition(":")
-    if not label or (separator and not number):
-        raise ValueError("Use a ligand label chain or an author chain:residue pair")
-    if separator:
-        sites = [s for s in nonpolymer_heavy_sites(block)
-                 if s[13] == label and s[14] + s[15] == number]
-    else:
-        sites = [s for s in nonpolymer_heavy_sites(block) if s[4] == label]
-    if len({(s[3], s[4], s[6], s[14], s[15]) for s in sites}) != 1:
-        raise ValueError("The co-crystal selection must identify exactly one ligand residue")
+    sites = cocrystal_sites(block, instance)
     selected = list(selected_sites(sites))
     points = _points([position(s) for s in selected])
     if with_elements:

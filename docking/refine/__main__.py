@@ -138,19 +138,27 @@ def run(args):
             pocket = templates, examples
         else:
             receptor, chain = receptor_input(args.receptor, work, args.chain)
-            center = (predicted_center(args) if args.predicted_pockets is not None else
-                      pocket_center(receptor, chain, args.center, args.cocrystal_instance, args.site_residues))
+            if args.box_only and args.cocrystal_instance:
+                from docking.receptor import separate_site
+                from docking.site import point_box
+                filtered = work / "box-protein.cif"
+                center, widths = point_box(np.asarray(separate_site(receptor, args.cocrystal_instance, filtered)))
+                receptor = filtered
+                if not args.size_supplied:
+                    args.size = widths
+            else:
+                center = (predicted_center(args) if args.predicted_pockets is not None else
+                          pocket_center(receptor, chain, args.center, args.cocrystal_instance, args.site_residues))
         args.site_prior = None
         args.site_options = {}
-        if args.inlay or args.rosette or (args.box_only and args.cocrystal_instance):
+        if args.inlay or args.rosette:
             from docking.site import site_coordinates, cocrystal_coordinates, point_box
             atoms = (site_coordinates(args.site, with_elements=True) if args.site else
                      cocrystal_coordinates(receptor, args.cocrystal_instance, with_elements=True))
-            if args.rosette or args.inlay:
-                from .inlay import Inlay
-                from .rosette import Rosette
-                args.site_prior = (Rosette if args.rosette else Inlay)(*atoms)
-            if args.cocrystal_instance and (args.rosette or args.box_only):
+            from .inlay import Inlay
+            from .rosette import Rosette
+            args.site_prior = (Rosette if args.rosette else Inlay)(*atoms)
+            if args.cocrystal_instance and args.rosette:
                 center, widths = point_box(atoms[0])
                 if not args.size_supplied:
                     args.size = widths
@@ -219,7 +227,7 @@ def run(args):
         import scipy
         import threadpoolctl
         report = dict(method=args.method, pipeline_workers=args.search_workers,
-                      box_only=args.box_only, native_timeout_s=args.timeout,
+                      box_only=args.box_only or (args.center is not None and not args.site), native_timeout_s=args.timeout,
                       regenerate_3d=args.regenerate_3d, ligand_protonation=args.ligand_protonation,
                       search_budget=args.search_budget, inlay=args.inlay, rosette=args.rosette,
                       site_search=args.site_options.get("site_strength"),
@@ -304,7 +312,7 @@ def main(argv=None, *, prog=None):
     scoring.add_argument("--inlay", action="store_true",
                    help="Use the reference ligand shape and elements to rank Trim poses")
     scoring.add_argument("--box-only", action="store_true",
-                         help="Use the site molecule only to define a box, without site-guided ranking or search")
+                         help="Use just the box for search and ranking. Automatic with --center.")
     p.add_argument("--wide-rank", action="store_true",
                    help="Evaluate physical and chemical corrections across the full box-search archive (default for ordinary precision boxes)")
     p.add_argument("--fender", action=argparse.BooleanOptionalAction, default=None,
@@ -332,8 +340,8 @@ def main(argv=None, *, prog=None):
         args.fender = args.method == "precision"
     if args.fender and args.method != "precision":
         p.error("Fender repair requires precision")
-    if args.box_only and not (args.site or args.cocrystal_instance):
-        p.error("--box-only requires --site or --cocrystal-instance")
+    if args.box_only and not (args.site or args.cocrystal_instance or args.center is not None):
+        p.error("--box-only requires --center, --site or --cocrystal-instance")
     if args.wide_rank and (args.method != "precision" or args.pocket or args.rosette or args.inlay):
         p.error("--wide-rank requires an ordinary precision box (use --box-only for an occupied site)")
     if (args.inlay or args.rosette) and (args.method != "precision" or not (args.site or args.cocrystal_instance)):

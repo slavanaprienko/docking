@@ -3,6 +3,7 @@
 from collections import defaultdict
 from dataclasses import dataclass
 import math
+from pathlib import Path
 
 import gemmi
 import numpy as np
@@ -127,21 +128,65 @@ def nonpolymer_heavy_sites(block):
             and s[1].upper() not in ("H", "D") and s[3] not in ("HOH", "DOD"))
 
 
+def cocrystal_sites(block, instance):
+    """Resolve the deposited ligand once, in the first model."""
+    label, separator, number = instance.partition(":")
+    if not label or (separator and not number):
+        raise ValueError("Use a ligand label chain or an author chain:residue pair")
+    if separator:
+        sites = [s for s in nonpolymer_heavy_sites(block)
+                 if s[13] == label and s[14] + s[15] == number]
+    else:
+        sites = [s for s in nonpolymer_heavy_sites(block) if s[4] == label]
+    if len({(s[3], s[4], s[6], s[14], s[15]) for s in sites}) != 1:
+        raise ValueError("The co-crystal selection must identify exactly one ligand residue")
+    return sites
+
+
+def separate_site(source, instance, destination):
+    """Remove all atoms of the box-defining residue from a prepared copy.
+
+    Receptor typing normally ignores nonpolymer heavy atoms except metals.
+    Removing the whole residue also covers ligands containing a metal, hydrogens,
+    unused alternate positions and copies in subsequent models.
+    """
+    destination = Path(destination)
+    if destination.exists() or destination.is_symlink() or Path(source).resolve() == destination.resolve():
+        raise ValueError("Use a fresh destination for the box-only receptor")
+    doc = gemmi.cif.read_file(str(source))
+    block = doc.sole_block()
+    sites = cocrystal_sites(block, instance)
+    points = [position(s) for s in selected_sites(sites)]
+    if not points:
+        raise ValueError("The co-crystal selection has no occupied heavy-atom sites")
+    identity = (3, 4, 5, 6, 14, 15)
+    residue = tuple(sites[0][j] for j in identity)
+    table = _atom_table(block)
+    remove = [i for i, row in enumerate(table) if row.str(0) == "HETATM"
+              and tuple(row.str(j) if row.has(j) else "" for j in identity) == residue]
+    if len(remove) < len(sites):
+        raise ValueError("Could not remove the complete box-defining ligand")
+    for i in reversed(remove):
+        table.remove_row(i)
+    # A full deposition may also describe the marker in connectivity,
+    # chemical component or title records. Only feed the receptor readers
+    # the two categories that determine receptor identity and geometry.
+    output = gemmi.cif.Document()
+    receptor = output.add_new_block("box_receptor")
+    for name in ("_entity_poly.", "_atom_site."):
+        category = block.get_mmcif_category(name, raw=True)
+        if category:
+            receptor.set_mmcif_category(name, category, raw=True)
+    output.write_file(str(destination))
+    return points
+
+
 def pocket_center(receptor, chain, center, ligand_chain, residue_ids):
     if center is not None:
         return center
     if ligand_chain:
         block = gemmi.cif.read_file(str(receptor)).sole_block()
-        label, separator, number = ligand_chain.partition(":")
-        if separator and (not label or not number):
-            raise ValueError("Use a ligand label chain or an author chain:residue pair")
-        if separator:
-            sites = [s for s in nonpolymer_heavy_sites(block)
-                     if s[13] == label and s[14] + s[15] == number]
-        else:
-            sites = [s for s in nonpolymer_heavy_sites(block) if s[4] == label]
-        if len({(s[3], s[4], s[6], s[14], s[15]) for s in sites}) != 1:
-            raise ValueError("The co-crystal selection must identify exactly one ligand residue")
+        sites = cocrystal_sites(block, ligand_chain)
         points = [position(s) for s in selected_sites(sites)]
     else:
         requested = set(residue_ids or ())

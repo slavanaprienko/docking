@@ -2,9 +2,12 @@
 
 [Trim on a CPU](docking/refine/README.md) and [Mooring on an NVIDIA GPU](docking/gpu/README.md) predict how small molecules bind in a known protein pocket.
 
-For each CPU benchmark case, we give every engine the same receptor structure, search box, and starting conformation of the ligand to be docked (the **query ligand**). In 2,229 cross-docking cases, the receptor was crystallized with a different ligand. All workflows use this **reference ligand** to set the center and dimensions of the search box. Trim also uses its atomic coordinates and element types to generate and rank poses of the query ligand. [Input rules and commands](#how-the-cpu-engines-use-the-pocket)
+For each CPU benchmark case, every engine uses the same receptor structure, starting conformer of the query ligand, and search box. In 2,229 cross-docking cases, the receptor was crystallized with a different ligand. All workflows use this **reference ligand** to define the search box. Trim has two docking modes.
 
-[Install](docs/installation.md) · [Download 0.16.0](https://github.com/slavanaprienko/docking/releases/tag/v0.16.0) · [Examples](docs/workflows.md) · [Full CPU results](benchmarks/pareto/COMPARISON.md) · [Independent benchmarks](https://github.com/slavanaprienko/docking-benchmarks)
+- **Box-only docking** uses only the box center and dimensions to define the binding site. You can supply them directly or have Trim calculate them from a reference ligand.
+- **Reference-guided docking** uses the same box. Trim also uses the positions and element types of the reference ligand’s heavy atoms to generate and rank poses of the query ligand.
+
+[Input rules and commands](#how-the-cpu-engines-use-the-pocket) · [Install](docs/installation.md) · [Download 0.16.0](https://github.com/slavanaprienko/docking/releases/tag/v0.16.0) · [Examples](docs/workflows.md) · [Full CPU results](benchmarks/pareto/COMPARISON.md) · [Independent benchmarks](https://github.com/slavanaprienko/docking-benchmarks)
 
 ## CPU accuracy and speed
 
@@ -77,7 +80,7 @@ In cross-docking, we predict how a query ligand binds to a receptor structure de
 | Astex apo | A 24 Å cube centered on receptor residues matched to those around the query ligand in its crystal structure | Same box |
 | PoseBusters and PoseX-SD redocking | A 24 Å cube centered on the centroid of the query ligand’s heavy atoms in its crystal structure | Same box |
 
-When a reference ligand is available, we extend the box 4 Å beyond its outermost heavy atoms in each direction, with a minimum width of 20 Å per axis. Use `--site site.sdf` for reference-guided docking in Trim. Add `--box-only` to use the same box and discard the reference ligand before pose generation and ranking. See the [CPU protocol](benchmarks/pareto/README.md), [box definitions](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docs/protocol.md#information-available-at-inference) and [comparator commands](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docking_benchmarks/cpu/launch.py).
+For each axis, we center the box halfway between the outermost heavy atoms of the reference ligand. We add 4 Å on each side and set a minimum width of 20 Å. Use `--site site.sdf` for reference-guided docking in Trim. Add `--box-only` to use the same box and discard the reference ligand before pose generation and ranking. See the [CPU protocol](benchmarks/pareto/README.md), [box definitions](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docs/protocol.md#information-available-at-inference) and [comparator commands](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docking_benchmarks/cpu/launch.py).
 
 The default Deep profile combines physics-inspired native search with conformer sampling guided by the reference ligand (Weft), a learned chemical and geometric score (Quay), contextual shortlist ranking (Spinnaker, Ballast and Rigging) and bounded local correction (Fender). [Trim implementation](docking/refine/README.md) · [Profile comparisons](benchmarks/pareto/COMPARISON.md) · [PoseX alignment and information protocol](benchmarks/independent/README.md).
 

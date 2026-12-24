@@ -179,7 +179,7 @@ def main():
     parser.add_argument("--runs", type=Path, help="Directory containing runs/ and pdbqt/ (defaults to root)")
     parser.add_argument("--answers", type=Path, help="Isolated directory containing CASE/truth.sdf")
     parser.add_argument("--roster", type=Path)
-    parser.add_argument("--methods", nargs="+", choices=METHODS, default=list(METHODS))
+    parser.add_argument("--methods", nargs="+", choices=(*METHODS, "research-trim"), default=list(METHODS))
     parser.add_argument("--panel", required=True)
     parser.add_argument("--batch", default="extension")
     parser.add_argument("--output", type=Path)

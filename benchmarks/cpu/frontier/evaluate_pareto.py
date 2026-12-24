@@ -4,9 +4,11 @@ import argparse
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
+import platform
 import shutil
 from tempfile import TemporaryDirectory
 import time
@@ -43,6 +45,11 @@ class Settings:
     weft_max_rotors: int | None
     loom: bool = False
     rigging_model: Path | None = None
+    sieve_model: Path | None = None
+    braid_model: Path | None = None
+    ranker: Path = RANKER
+    models: Path = MODELS
+    raw_root: Path | None = None
 
 
 def case_order(row):
@@ -68,7 +75,7 @@ def eligible_rotors(rotors, minimum, maximum):
 def eligible_cases(rows, root, minimum, maximum):
     selected = []
     for row in rows:
-        if not row["site"]:
+        if not row["site"] or row.get("status", "included") != "included":
             continue
         path = root / "allowed" / row["panel"] / row["key"] / "ligand.cif"
         graph = heavy_graph(read_ccd_block(gemmi.cif.read_file(str(path)).sole_block())[0])
@@ -82,6 +89,31 @@ def atomic_json(path, data):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(data, indent=2))
     temporary.replace(path)
+
+
+@lru_cache(maxsize=1)
+def cpu_name():
+    info = Path("/proc/cpuinfo")
+    if info.is_file():
+        for line in info.read_text().splitlines():
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    return platform.processor() or platform.machine()
+
+
+def save_pool(root, panel, key, pool):
+    directory = root / panel / key
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / "pool.npz"
+    if path.is_file():
+        with np.load(path, allow_pickle=False) as previous:
+            if set(previous.files) != set(pool) or any(not np.array_equal(previous[name], value) for name, value in pool.items()):
+                raise ValueError("Existing raw pool differs from this fresh search")
+    else:
+        temporary = directory / "pool.partial.npz"
+        np.savez_compressed(temporary, **pool)
+        temporary.replace(path)
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def output_graph(path, query):
@@ -294,7 +326,12 @@ def run(request):
     if receipt.exists():
         return panel, key, "cached"
     start = time.perf_counter()
-    result = dict(status=0, budget=settings.budget, site=bool(row["site"]))
+    result = dict(status=0, budget=settings.budget, site=bool(row["site"]), cpu=cpu_name(), host=platform.node(),
+                  ranker="braid" if settings.braid_model else "sieve-quay" if settings.sieve_model else "quay")
+    if row.get("status", "included") != "included":
+        result.update(status=125, stage="preparation", error=row.get("error") or row["status"], seconds=None)
+        atomic_json(receipt, result)
+        return panel, key, "preparation_failed", result["error"]
     try:
         receptor, ligand = source / "receptor.cif", source / "ligand.cif"
         graph = heavy_graph(read_ccd_block(gemmi.cif.read_file(str(ligand)).sole_block())[0])
@@ -315,11 +352,15 @@ def run(request):
         result["conditioning_method"] = ("loom" if settings.loom else "weft") if conditioned else None
         with TemporaryDirectory() as tmp:
             directory = Path(tmp)
-            options = dict(seed=17, threads=1, ranker=RANKER, timeout=300, budget=settings.budget)
+            options = dict(seed=17, threads=1, ranker=settings.ranker, timeout=300, budget=settings.budget)
             if prior is not None:
                 field = directory / "marker.txt"
-                field.write_text("\n".join(f"{x:.5f} {y:.5f} {z:.5f} {int(element)}"
-                                           for (x, y, z), element in zip(marker, marker_elements, strict=True)))
+                if "source_panel" in row:
+                    field.write_text("\n".join(" ".join(map(str, [*xyz, int(element)]))
+                                               for xyz, element in zip(marker, marker_elements, strict=True)) + "\n")
+                else:
+                    field.write_text("\n".join(f"{x:.5f} {y:.5f} {z:.5f} {int(element)}"
+                                               for (x, y, z), element in zip(marker, marker_elements, strict=True)))
                 options.update(site_field=field, site_strength=1.6, site_extra=True)
             result["preparation_seconds"] = time.perf_counter() - start
             search_ligand = ligand
@@ -339,13 +380,16 @@ def run(request):
             result["candidates"] = len(pool["poses_A"])
             if tuple(pool["ccd_names"]) != names:
                 raise ValueError("Native archive changed the exact query atom order")
+            if settings.raw_root is not None:
+                result["raw_pool_sha256"] = save_pool(settings.raw_root, panel, key, pool)
 
             # Both ranking variants consume the same native pool. Weft changes
             # only the search CCD; the learned models see the ordinary query.
             rank_start = time.perf_counter()
-            ranked = frontier.predict(receptor, ligand, pool, MODELS, settings.native,
+            ranked = frontier.predict(receptor, ligand, pool, settings.models, settings.native,
                                       inlay=prior, elements=elements, quay_model=settings.quay if prior is not None else None,
-                                      wide_rank=prior is None, threads=1)
+                                      sieve_model=settings.sieve_model, braid_model=settings.braid_model,
+                                      wide_rank=prior is None and settings.sieve_model is None, threads=1)
             base = rank_arm("quay", "poses", ranked, time.perf_counter() - rank_start, settings, receptor,
                             ligand, graph, molecule, names, elements, marker, marker_elements, rec, destination, start)
             result["quay"] = base
@@ -357,7 +401,7 @@ def run(request):
             if settings.spinnaker is not None:
                 if use_spinnaker:
                     rank_start = time.perf_counter()
-                    wider = frontier.predict(receptor, ligand, pool, MODELS, settings.native,
+                    wider = frontier.predict(receptor, ligand, pool, settings.models, settings.native,
                                              inlay=prior, elements=elements, quay_model=settings.quay,
                                              spinnaker_model=settings.spinnaker, threads=1)
                     last = rank_arm("spinnaker", "spinnaker", wider, time.perf_counter() - rank_start, settings,
@@ -393,7 +437,8 @@ def run(request):
         atomic_json(receipt, result)
         return panel, key, "ok", result["candidates"], accurate["rank"], round(result["seconds"], 3)
     except Exception as error:
-        result.update(status=1, error=repr(error), prepared_wall_seconds=time.perf_counter() - start)
+        elapsed = time.perf_counter() - start
+        result.update(status=1, stage="engine", error=repr(error), prepared_wall_seconds=elapsed, seconds=elapsed)
         atomic_json(receipt, result)
         return panel, key, "failed", repr(error)
 
@@ -433,6 +478,8 @@ def main():
     parser.add_argument("--budget", choices=("quarter", "half", "full"), required=True)
     parser.add_argument("--quay", type=Path, default=ROOT / "quay-2807.txt")
     parser.add_argument("--spinnaker", type=Path)
+    parser.add_argument("--sieve", type=Path, help="Optional learned full-archive candidate preservation")
+    parser.add_argument("--braid", type=Path, help="Optional chemical ranker matching the frozen Sieve checkpoint")
     parser.add_argument("--ballast", type=Path, action="append", default=[], help="Repeat for a Ballast ensemble")
     parser.add_argument("--other-ballast", type=Path)
     parser.add_argument("--rigging", type=Path, help="Evaluate Rigging alone and, with Ballast, their standardized ensemble")
@@ -444,9 +491,13 @@ def main():
     parser.add_argument("--only-weft-eligible", action="store_true",
                         help="Evaluate only occupied cases inside the specified RDKit rotor range")
     parser.add_argument("--native", type=Path, default=NATIVE)
+    parser.add_argument("--ranker", type=Path, default=RANKER)
+    parser.add_argument("--models", type=Path, default=MODELS)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--roster", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--save-raw", action="store_true", help="Save fresh label-free pools under a separate research root")
+    parser.add_argument("--raw-root", type=Path, help="Explicit destination for fresh raw pools")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--timing-sample", action="store_true", help="Evaluate a fixed 60-case panel-stratified sample sequentially")
@@ -457,6 +508,12 @@ def main():
         parser.error("Invalid worker count, case limit or Ballast checkpoints")
     if args.weft_min_rotors < 0 or (args.weft_max_rotors is not None and args.weft_max_rotors < args.weft_min_rotors):
         parser.error("Weft rotor range must be nonnegative and ordered")
+    if args.braid and not args.sieve:
+        parser.error("Braid requires its frozen Sieve checkpoint")
+    if args.sieve and args.spinnaker:
+        parser.error("Sieve and Spinnaker use different candidate sets")
+    if (args.sieve or args.braid or args.save_raw or args.raw_root) and args.output is None:
+        parser.error("Choose an explicit output for new candidate or archive experiments")
     roster = args.roster or args.root / "tessera-boxes.json"
     rows = json.loads(roster.read_text())
     if args.only_weft_eligible:
@@ -481,13 +538,21 @@ def main():
         teacher = json.loads(args.spinnaker.with_suffix(".json").read_text())["teacher_sha256"]
         if teacher != quay_hash:
             parser.error("Spinnaker teacher checkpoint mismatch")
+    raw_root = args.raw_root or (args.root / "raw-pools" if args.save_raw else None)
+    if raw_root is not None and args.raw_root is None and not (args.root / "preparation-plan.json").is_file():
+        parser.error("Choose an explicit --raw-root outside previously generated archive trees")
     settings = Settings(args.root.resolve(), args.binary.resolve(), args.native.resolve(), args.quay.resolve(),
                         args.spinnaker.resolve() if args.spinnaker else None, tuple(path.resolve() for path in models),
                         output.resolve(), args.budget, args.weft, args.weft_min_rotors, args.weft_max_rotors, args.loom,
-                        args.rigging.resolve() if args.rigging else None)
+                        args.rigging.resolve() if args.rigging else None,
+                        args.sieve.resolve() if args.sieve else None, args.braid.resolve() if args.braid else None,
+                        args.ranker.resolve(), args.models.resolve(), raw_root.resolve() if raw_root else None)
     workers = 1 if args.timing_sample else args.workers
-    paths = (args.binary, args.native, RANKER, args.quay, *models,
+    paths = (args.binary, args.native, args.ranker, args.quay, *models,
              *((args.spinnaker,) if args.spinnaker else ()), *((args.rigging,) if args.rigging else ()))
+    for candidate in (args.sieve, args.braid):
+        if candidate is not None:
+            paths += (candidate, candidate.with_suffix(".json"))
     configuration = dict(budget=args.budget, seed=17, weft=args.weft, workers=workers,
                          weft_min_rotors=args.weft_min_rotors, weft_max_rotors=args.weft_max_rotors,
                          only_weft_eligible=args.only_weft_eligible,
@@ -498,6 +563,16 @@ def main():
         configuration["loom"] = True
     if args.rigging:
         configuration["rigging"] = str(settings.rigging_model)
+    if args.sieve:
+        configuration["sieve"] = str(settings.sieve_model)
+    if args.braid:
+        configuration["braid"] = str(settings.braid_model)
+    if args.models.resolve() != MODELS or "source_panel" in rows[0]:
+        configuration["model_dir"] = str(settings.models)
+        configuration["refinement_sha256"] = {str(path.relative_to(settings.models)): hashlib.sha256(path.read_bytes()).hexdigest()
+                                                for path in sorted(settings.models.rglob("*")) if path.is_file()}
+    if settings.raw_root is not None:
+        configuration["raw_root"] = str(settings.raw_root)
     config_path = output / "configuration.json"
     if config_path.exists() and json.loads(config_path.read_text()) != configuration:
         parser.error("Existing Pareto output belongs to a different configuration")

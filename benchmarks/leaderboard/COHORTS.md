@@ -97,4 +97,4 @@ Additional temporally eligible cross-docking pairs, separate from Tide 2026.
 
 Roster and group sources — [roster.csv](../cpu/extension/tide/roster.csv).
 
-Outcome sources pending.
+Outcome sources — [outcomes.csv](../cpu/extension/tide/outcomes.csv).

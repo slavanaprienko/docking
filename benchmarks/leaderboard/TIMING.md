@@ -86,6 +86,17 @@ Times below retain cohort, hardware and measurement method. CPU invocation resul
 | Trim 0.14 | AMD EPYC 9965 192-Core Processor | Extension invocation | 178 | 177 | 1 | 3.68 | 3.63 |
 | smina | AMD EPYC 9965 192-Core Processor | Extension invocation | 178 | 177 | 6 | 73.00 | 58.22 |
 
+## Tide extension — CPU invocation time
+
+| Engine | CPU | Study | Records | Timed | Failures | Mean s | Median s |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AutoDock Vina | AMD EPYC 9965 192-Core Processor | Extension invocation | 37 | 37 | 2 | 76.18 | 55.01 |
+| GNINA default | AMD EPYC 9965 192-Core Processor | Extension invocation | 37 | 37 | 0 | 67.45 | 59.72 |
+| GNINA fast | AMD EPYC 9965 192-Core Processor | Extension invocation | 37 | 37 | 0 | 48.48 | 42.93 |
+| QuickVina 2 | AMD EPYC 9965 192-Core Processor | Extension invocation | 37 | 37 | 3 | 29.24 | 26.87 |
+| Trim 0.14 | AMD EPYC 9965 192-Core Processor | Extension invocation | 37 | 37 | 0 | 2.94 | 2.98 |
+| smina | AMD EPYC 9965 192-Core Processor | Extension invocation | 37 | 37 | 0 | 57.47 | 48.07 |
+
 ## Paired CPU version timing
 
 Both versions run on the same pinned EPYC 7713 logical CPU in alternating order, ten cases per stratum. See [paired receipts](../cpu/v014/paired-timing.csv). Ratios use only successful pairs.

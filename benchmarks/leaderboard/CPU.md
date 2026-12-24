@@ -145,7 +145,16 @@ Frozen 301-case roster; results pending.
 
 ## Tide extension
 
-Frozen 37-case roster; results pending.
+Additional temporally eligible cross-docking pairs, separate from Tide 2026.
+
+| Engine | Valid top-1 | Geometric top-1 | Preparation failures | Docking failures | Evaluation failures | Missing | Group macro | Δ vs Trim 0.14, pp [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GNINA default | 19/37 (51.4%) | 20/37 (54.1%) | 0 | 0 | 0 | 0 | 50.6% | +0.0 [-14.7, +16.2] |
+| Trim 0.14 | 19/37 (51.4%) | 19/37 (51.4%) | 0 | 0 | 0 | 0 | 51.6% | — |
+| GNINA fast | 18/37 (48.6%) | 19/37 (51.4%) | 0 | 0 | 0 | 0 | 41.4% | -2.7 [-17.1, +8.8] |
+| smina | 16/37 (43.2%) | 17/37 (45.9%) | 0 | 0 | 0 | 0 | 37.7% | -8.1 [-20.0, +0.0] |
+| QuickVina 2 | 14/37 (37.8%) | 15/37 (40.5%) | 0 | 3 | 0 | 0 | 38.0% | -13.5 [-29.3, +0.0] |
+| AutoDock Vina | 12/37 (32.4%) | 12/37 (32.4%) | 0 | 2 | 0 | 0 | 30.7% | -18.9 [-35.7, -5.3] |
 
 ## AlignDockBench published geometric comparison
 

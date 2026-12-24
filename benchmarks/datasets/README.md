@@ -1,4 +1,10 @@
-# Benchmark data
+# Benchmark datasets
+
+## Expanded cross-docking datasets
+
+The current known-pocket CPU suite contains 2,772 cases across Astex Non-native, PoseX-CD, PoseBusters v2, Wierbowski and Tide. The [expansion protocol and registration records](../cpu/extension/README.md) cover the 678 added cases, exact rosters, source hashes and preparation commands. [Frozen cohorts](../leaderboard/COHORTS.md) lists each full roster and information regime. For accuracy and throughput, see the [benchmark results](../leaderboard/README.md).
+
+## Source archives
 
 The checkout includes public PDB and CCD fixtures and benchmark rosters. The larger datasets below are optional downloads. Keep them under `benchmarks/datasets/` when a benchmark calls for them. The [RCSB PDB usage policy](https://www2.rcsb.org/pages/usage-policy) covers its deposited files and API data.
 

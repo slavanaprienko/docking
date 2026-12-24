@@ -144,12 +144,15 @@ python -m benchmarks.pareto.consensus "$R/cold" "$R/consensus.csv"
 
 After prediction, transfer the finished results to the scoring environment. Use the independent project’s pinned evaluator for `SCORE`. The same alignment, corrected SDF reader, cutoff and physical checks apply across engines.
 
+We also ran the [aromatic bond check](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/results/GEOMETRY.md) on the four Trim presets. The [script](symmetry.py) checks that recalculating the original RMSD on each saved first pose agrees with the recorded value within 10⁻⁸ Å. It then changes aromatic bond perception for the RMSD calculation. Both recovery counts use the original physical checks. This analysis has no effect on pose selection or the primary score.
+
 ```bash
 SCORE="$B/build/tools/evaluator/bin/python"
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 "$SCORE" -m benchmarks.pareto.score "$B" "$R/inputs" "$R/timed" "$R/nine-scores" \
   --reference "$R/linux" --workers 16 --panels astex posex posebusters wierbowski tide posex-added \
   wierbowski-added tide-added astex-reverse redocking astex-sites
+"$SCORE" -m benchmarks.pareto.symmetry "$B" "$R/inputs" "$R/timed" "$R/symmetry.csv.gz" --workers 6
 "$SCORE" -m benchmarks.pareto.score "$B" "$R/inputs" "$R/cold" "$R/scored" \
   --reference "$R/warm" --library "$R/batch" --workers 16
 ```
@@ -159,5 +162,5 @@ The strict evidence exporters check the published hardware, full rosters and CPU
 ```bash
 python -m benchmarks.pareto.export "$B" "$R" --output "$R/exported"
 "$SCORE" -m benchmarks.pareto.nine_audit "$B" "$R/timed" "$R/nine-scores" --linux "$R/linux" \
-  --output "$R/verified/nine"
+  --symmetry "$R/symmetry.csv.gz" --output "$R/verified/nine"
 ```

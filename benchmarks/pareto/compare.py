@@ -217,7 +217,38 @@ def linux_results(study, tuned, linux, repeats=10000):
     ])
 
 
-def comparisons(study, nine, externals, repeats=10000):
+def symmetry_table(primary, alternate):
+    """Keep the primary physical checks and the original denominator under both rules."""
+    from .report import percent
+
+    rows = []
+    for name, records in primary.items():
+        if name not in alternate:
+            continue
+        regular = sum(outcome.hit for outcome in records.values())
+        paired = changed = gained = lost = 0
+        for key, outcome in records.items():
+            distance = alternate[name][key]
+            if distance is None:
+                if outcome.rmsd is not None:
+                    raise ValueError(f"Missing paired aromatic RMSD for {name}/{key}")
+                continue
+            if outcome.rmsd is None:
+                raise ValueError(f"Unexpected aromatic RMSD for {name}/{key}")
+            paired += 1
+            near = distance <= 2.
+            hit = near and outcome.checks == "1" * 20
+            changed += near != outcome.near
+            gained += hit and not outcome.hit
+            lost += outcome.hit and not hit
+        after = regular + gained - lost
+        rows.append([name, paired, changed, joint(records),
+                     f"{after:,} ({percent(after, len(records))})", gained, lost])
+    return table(["CPU configuration", "Paired", "2 Å flips", "Primary hits", "Aromatic hits",
+                  "Gained", "Lost"], rows)
+
+
+def comparisons(study, nine, externals, alternate, repeats=10000):
     cases = study.cases
     main, common, stats, leading = league(cases, nine.trim, externals)
     comp = {}
@@ -254,8 +285,9 @@ def comparisons(study, nine, externals, repeats=10000):
         "See the [Linux download comparison](LINUX.md) for the portable binaries.",
         "Each workflow starts from the same receptor, query and pocket source. For marked sites every "
         "workflow gets the box defined by the bound molecule. Trim can use its atoms as well. A Trim row "
-        "labeled box retains the bounds and drops that guidance. The experimental query pose enters only "
-        "at evaluation. [Input rules and exact commands](README.md).",
+        "labeled box retains the bounds and drops that guidance. The query’s crystal structure stays "
+        "with the evaluator. In the apo controls it identifies pocket residues during preparation. "
+        "In redocking it supplies the box center. [Input rules and exact commands](README.md).",
         "## Accuracy and time",
         "[Download the table as CSV](comparison.csv) for every configuration, dataset and panel. "
         "The file includes the accuracy denominator and number of common timed calls in every row.",
@@ -275,6 +307,15 @@ def comparisons(study, nine, externals, repeats=10000):
         "Each direction runs from the first named configuration to the second. The intervals resample "
         "registered groups within each family. See [uncertainty](COMPONENTS.md#uncertainty) for details.",
         effect_table(cases, comparisons, repeats),
+        "## Does aromatic bond assignment change the comparison?",
+        "Equivalent atoms in aromatic rings can receive different single and double bond assignments "
+        "in a structure file. We rescored the same first poses after recognizing aromatic rings. "
+        "Coordinates, protein alignment, reference selection and all 20 physical checks stay fixed. "
+        "Paired counts poses with two RMSD measurements. A flip crosses the 2 Å cutoff, even if a "
+        "physical check still fails. Both recovery columns use all 2,772 cases.",
+        symmetry_table(main, {**nine.alternatives, **{NAMES[k]: v for k, v in alternate.items()}}),
+        "The main comparison and profile selector use the original RMSD throughout. "
+        "[Distances for both rules](nine/symmetry.csv.gz) · [Reproduce this check](README.md#verify-the-first-poses).",
         "## When the site molecule guides conformer generation",
         "Cruise and Deep here use equal native search budgets. Only the first group qualifies for Weft. "
         "The grouping uses the starting query and keeps every case, including any conformer fallback. "

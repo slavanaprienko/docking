@@ -6,6 +6,7 @@ from datetime import datetime
 from hashlib import sha256
 import json
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 
 from .companion import EXTRA
@@ -185,7 +186,7 @@ def panel_scores(path, paired, packaged):
             if name.startswith("reference-") == packaged}
 
 
-def export(base, source, scored, destination, *, paired=False, tuned_source=None):
+def export(base, source, scored, destination, *, paired=False, tuned_source=None, symmetry=None):
     packaged = tuned_source is not None
     if packaged:
         from importlib.metadata import version
@@ -254,6 +255,8 @@ def export(base, source, scored, destination, *, paired=False, tuned_source=None
                         writer.writerow(dict(value, cpu=call["cpu"], order=i, count=call["poses"]))
                     require(all(x == data[0] for x in data), f"Input change for {panel}/{key}")
                 require(not raw, "Unknown measurement")
+        if symmetry is not None:
+            copyfile(symmetry, out / "symmetry.csv.gz")
         manifest = dict(measurements=spec, versions=VERSIONS, inputs=inventory, flags=FLAGS, models=signatures,
                         sha256={f.name: digest(f) for f in out.iterdir()})
         (out / "manifest.json").write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n")
@@ -267,7 +270,11 @@ class Study:
         validate_spec(self.meta["measurements"], methods)
         require(self.meta["versions"] == VERSIONS, "Unrecognized comparison source version")
         sums = self.meta["sha256"]
-        require(set(sums) == {"cases.csv", "outcomes.csv.gz"} and
+        expected = {"cases.csv", "outcomes.csv.gz"}
+        self.symmetry = folder / "symmetry.csv.gz"
+        if not packaged and self.symmetry.exists():
+            expected.add(self.symmetry.name)
+        require(set(sums) == expected and
                 all(digest(folder / key) == value for key, value in sums.items()), "Modified records")
         self.lanes = {}
         self.retained = set()
@@ -332,12 +339,16 @@ class Study:
         require(self.retained == selection(base, self.cases)
                 and {k for _, k in self.retained} == board.keep, "Updated comparator selection")
         results = {name: {} for name in LABELS.values()}
+        self.alternatives = {name: {} for name in results}
         for panel in ALL:
             study = board.sites.study[panel] if panel == "astex-sites" else board.study[panel]
             require(study.audit["input_inventory_sha256"] == inputs[panel], f"Different inputs in {panel}")
             for row in study.rows:
                 key = panel, row["case"]
-                target = results[LABELS[row["engine"]]]
+                label = LABELS[row["engine"]]
+                target = results[label]
+                value = row["aromatic_rmsd_angstrom"]
+                self.alternatives[label][key] = finite(value) if value else None
                 require(key not in target and int(row["logical_cpu"]) == self.lanes[key]
                         and row["cpu"] == self.meta["measurements"]["cpu"], "Unpaired processor or case")
                 target[key] = outcome(dict(row, error=row["evaluation_error"], pose=row["prediction_sha256"],
@@ -353,13 +364,17 @@ def main():
     parser.add_argument("scores", type=Path)
     parser.add_argument("--output", type=Path, default=LOCATION)
     parser.add_argument("--linux", type=Path, help="Second time run with the packaged Linux binaries")
+    parser.add_argument("--symmetry", type=Path, help="Paired aromatic RMSD file from the saved first poses")
     args = parser.parse_args()
     paired = args.linux is not None
     package = args.output.parent / "linux"
     if paired and (package.exists() or package == args.output):
         parser.error("Use a fresh output folder and leave its sibling linux/ free")
-    export(args.benchmark, args.measurements, args.scores, args.output, paired=paired)
+    export(args.benchmark, args.measurements, args.scores, args.output, paired=paired, symmetry=args.symmetry)
     tuned = Study(args.output)
+    if args.symmetry:
+        from .symmetry import read_distances
+        read_distances(tuned.symmetry, tuned.trim, {k: v for k, v in tuned.cases.items() if k[0] not in EXTRA}, PRESETS)
     if paired:
         export(args.benchmark, args.linux, args.scores, package, paired=True, tuned_source=args.measurements)
         verify_linux(tuned, Study(package, packaged=True))

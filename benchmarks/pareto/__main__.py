@@ -70,10 +70,13 @@ def main():
         return
     linux = Nine(LINUX, packaged=True)
     verify_linux(nine, linux)
+    from .presets import PRESETS
+    from .symmetry import read_distances
+    alternate = read_distances(nine.symmetry, nine.trim, study.cases, PRESETS)
     docs = {"PROFILES.md": profiles(study), "COMPONENTS.md": components(study),
             "LINUX.md": linux_results(study, nine, linux)}
     if baselines:
-        docs["COMPARISON.md"] = comparisons(study, nine, baselines)
+        docs["COMPARISON.md"] = comparisons(study, nine, baselines, alternate)
         docs["comparison.csv"] = comparison_csv(study, nine, baselines)
     if args.check or baselines:
         from .figure import render

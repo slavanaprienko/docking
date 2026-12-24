@@ -151,6 +151,37 @@ class StatisticsTests(unittest.TestCase):
         self.assertIn("Astex apo · Nine requested poses", snapshot(text, "apo"))
         self.assertIn("**Trim Scout 1/16**", snapshot(text, "apo"))
 
+    def test_aromatic_check_requires_the_same_case_pose_and_reference_distance(self):
+        from .symmetry import read_distances
+
+        key = ("panel", "id")
+        data = {"q16": {key: Outcome(True, True, .4, "abc", "", 1.99, "1" * 20)}}
+        head = "panel,case,method,pose,rmsd_angstrom,aromatic_rmsd_angstrom\n"
+        line = "panel,id,q16,abc,1.99,2.01\n"
+        with TemporaryDirectory() as temp:
+            p = Path(temp) / "scores.csv"
+            def check(body):
+                p.write_text(head + body)
+                return read_distances(p, data, {key: True}, ["q16"])
+            self.assertEqual(check(line)["q16"][key], 2.01)
+            for bad in ("", line + line, line.replace("abc", "new"), line.replace("id", "ID"),
+                        line.replace("q16", "w1"), line.replace("1.99", "2.01"), line.replace("2.01", "nan")):
+                with self.subTest(row=bad), self.assertRaises(ValueError):
+                    check(bad)
+
+    def test_aromatic_flips_use_the_original_physical_checks_and_all_cases(self):
+        from .compare import symmetry_table
+
+        base = {"one": {0: Outcome(False, False, .5, "x", "", 2.1, "1"*20),
+                        1: Outcome(False, False, .4, "y", "", 2.1, "1"*19 + "0"),
+                        2: Outcome(False, False, None, "", "preparation_failure"),
+                        3: Outcome(True, True, 1., "z", "", 1.9, "1"*20)}}
+        alt = {"one": {0: 2., 1: 1.9, 2: None, 3: 2.1}}
+        self.assertIn("one | 3 | 3 | 1 (25.0%) | 1 (25.0%) | 1 | 1", symmetry_table(base, alt))
+        for key, value in [(1, None), (2, 1.)]:
+            with self.assertRaises(ValueError):
+                symmetry_table(base, {"one": {**alt["one"], key: value}})
+
     def test_case_audit_preserves_failures_and_rmsd_boundary(self):
         from types import SimpleNamespace
         from .case import show

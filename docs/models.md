@@ -32,7 +32,7 @@ Fresh native searches on the original 2,094-case roster compare the final select
 | Rigging | 900/2,094 (43.0%) |
 | Trim 0.14 | 846/2,094 (40.4%) |
 
-The same full release configuration recovers 390/678 valid first poses on the registered additions. [Current release results](../benchmarks/leaderboard/RELEASE.md) · [Per-case ablations, paired gains and losses](../benchmarks/leaderboard/RESEARCH.md).
+The same full release configuration recovers 390/678 valid first poses on the registered additions. The packaged command and the evaluation harness produced identical nine-candidate archive indices and identical corrected first-pose coordinates in a full-budget parity check on three frozen inputs, covering Weft, Spinnaker and box-only search. [Current release results](../benchmarks/leaderboard/RELEASE.md) · [Per-case ablations, paired gains and losses](../benchmarks/leaderboard/RESEARCH.md).
 
 ### Search coverage
 

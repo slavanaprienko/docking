@@ -97,10 +97,10 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DDOCKING_BUILD_POSE_REFINER=ON
 cmake --build build --parallel
 python3.12 -m venv build/.venv
 . build/.venv/bin/activate
-python -m pip install -r benchmarks/requirements.txt
+python -m pip install -r benchmarks/requirements-cpu.txt
 ```
 
-For Trim’s CPU rankers, install PyTorch 2.8.0 using the [CPU installation instructions](docs/installation.md). For Mooring, use the CUDA-enabled PyTorch wheel.
+This installs the CPU rankers with PyTorch. For Mooring, follow the CUDA installation instructions below.
 
 The example docks six molecules into trypsin. The structure contains benzamidine at instance C. Benzamidine also appears in the input library, so treat this as an installation check.
 

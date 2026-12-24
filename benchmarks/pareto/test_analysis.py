@@ -124,6 +124,30 @@ class StatisticsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rows_for(candidates, limit=cap)
 
+    def test_case_audit_preserves_failures_and_rmsd_boundary(self):
+        from types import SimpleNamespace
+        from .case import show
+
+        key, alt = ("astex", "id"), ("astex-sites", "id")
+        study = SimpleNamespace(cases={key: ("occupied", "group"), alt: ("occupied", "group")},
+                                lanes={key: 1, alt: 3}, retained={key}, meta={"flags": list("abcdefghijklmnopqrst")})
+        study.trim = {"w1": {key: Outcome(False, False, .1, "hash", "", 2.00001, "1"*20),
+                             alt: Outcome(True, True, .2, "hash", "", 2., "1"*20)},
+                      "q16": {key: Outcome(True, False, .3, "hash", "", 2., "0-" + "1"*18),
+                              alt: Outcome(False, False, 300., "", "engine_failure", None, "-"*20)}}
+        study.comparators = lambda path: {
+            "other": {key: Outcome(False, False, None, "", "preparation_failure", None, "-"*20)}}
+        normal = show(study, "id", baselines=Path("."))
+        self.assertIn("2.00001 | 20/20 | no | above 2 Å", normal)
+        self.assertIn("2.000 | 18/20 | no | a, 1 check missing", normal)
+        self.assertIn("other | no launch | unavailable | 0/20 | no | preparation failure", normal)
+        second = show(study, "id", alternate=True)
+        self.assertIn("outside the pooled counts", second)
+        self.assertIn("2.000 | 20/20 | yes | pass", second)
+        self.assertIn("300.000 | unavailable | 0/20 | no | engine failure", second)
+        with self.assertRaisesRegex(ValueError, "one match"):
+            show(study, "unknown")
+
     def test_complete_profile_grid_plus_controls(self):
         from .nine import GRID, METHODS
         from .run import recipe

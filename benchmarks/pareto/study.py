@@ -160,6 +160,8 @@ class Outcome:
     seconds: float | None
     pose: str
     error: str
+    rmsd: float | None = None
+    checks: str = ""
 
 
 def outcome(row):
@@ -176,7 +178,7 @@ def outcome(row):
     require((str(int(near)), str(int(hit))) == (row["within_2A"], row["valid_top1"]),
             "First-pose endpoint mismatch")
     seconds = finite(row["seconds"], positive=True) if row["seconds"] else None
-    return Outcome(near, hit, seconds, row["pose"], error)
+    return Outcome(near, hit, seconds, row["pose"], error, rmsd, checks)
 
 
 def verify_manifest(base):

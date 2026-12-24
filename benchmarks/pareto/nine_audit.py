@@ -1,0 +1,221 @@
+"""Validate the 9-mode study on the independent suite's actual CPU assignments."""
+import argparse
+from collections import Counter, defaultdict
+import csv
+from datetime import datetime
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from .companion import EXTRA
+from .export import load, pose_digest, read_scores, scores, table, verify_run
+from .nine import ALL, METHODS, first_pose
+from .run import order
+from .stage import sha
+from .study import (Case, COLD_COMMIT, COLUMNS, LEGACY_COMMIT, RESULTS, digest, independent_roster,
+                    outcome, read, require, verify_inputs)
+
+VERSIONS = dict(inference=COLD_COMMIT, previous=LEGACY_COMMIT,
+                runner="916c06709fb2996ddae7142a32a9d6011eeec1e8")
+LOCATION = RESULTS.parent / "nine"
+FIELDS = (*COLUMNS, "cpu", "order", "count")
+
+
+def extra_registry(base, regular):
+    from docking_benchmarks.evaluate import frozen_rows
+    extra = {}
+    for panel, n in EXTRA.items():
+        rows = frozen_rows(panel, base / "datasets")
+        require(len(rows) == n, "Companion cohort size changed")
+        for r in rows:
+            key = r["target"]
+            if panel == "astex-sites":
+                case = regular["astex", key]
+                require(case.site == "occupied", "Replaced an unoccupied site")
+            else:
+                case = Case(panel, r["site"], r["group"])
+            extra[panel, key] = case
+    return extra
+
+
+def verify_extra(path, spec):
+    from docking_benchmarks.cpu.audit import inventory_digest
+    from docking_benchmarks.evaluate import frozen_rows
+    from docking_benchmarks.fingerprints import hashes, ENGINE_FILES
+
+    registered = {}
+    for panel in EXTRA:
+        keys = [r["target"] for r in frozen_rows(panel, path / "datasets")]
+        data = hashes(panel, data=path / "datasets")
+        names = sorted(ENGINE_FILES) if panel == "astex-sites" else ENGINE_FILES
+        files = {f"inputs/{k}/{n}": data[f"inputs/{k}/{n}"] for k in keys for n in names}
+        roster = "target,status\n" + "".join(f"{k},included\n" for k in keys)
+        files["roster.csv"] = sha256(roster.encode()).hexdigest()
+        desc = dict(panel=panel, preparation="standard", sha256=files)
+        expected = sha256((json.dumps(desc, indent=2) + "\n").encode()).hexdigest()
+        require(expected == spec["panel_sha256"][panel], f"Registered inputs differ for {panel}")
+        registered[panel] = inventory_digest({k: {n: files[f"inputs/{k}/{n}"] for n in ENGINE_FILES} for k in keys})
+    return registered
+
+
+def validate_spec(spec):
+    require(spec["workers"] == 32 and "EPYC 9575F" in spec["cpu"], "Unexpected shared processor")
+    require(spec["modes"] == 9 and spec["cold"] and tuple(spec["treatments"]) == METHODS
+            and spec["cases"] == 3628 and spec["remap"] is None, "Incomplete or remapped comparison")
+
+
+def verify_sources(base, spec):
+    cases = independent_roster(base)
+    inventory = verify_inputs(base, spec, cases)
+    inventory.update(verify_extra(base, spec))
+    cases.update(extra_registry(base, cases))
+    return cases, inventory
+
+
+def export(base, source, scored, destination):
+    spec = load(source / "study.json")
+    validate_spec(spec)
+    spec["finished"] = (source / "finished").read_text().strip()
+    require(datetime.fromisoformat(spec["finished"]) > datetime.fromisoformat(spec["started"]), "Clock error")
+    cases, inventory = verify_sources(base, spec)
+    from docking_benchmarks.protocol import FLAGS
+    lane_path = source / "lanes.csv"
+    require(sha(lane_path) == spec["lanes_sha256"], "Lane file changed")
+    lanes = {(r["panel"], r["case"]): int(r["logical_cpu"]) for r in read(lane_path)}
+    require(lanes.keys() == cases.keys() and len(set(lanes.values())) == 32, "Different case assignments")
+    if destination.exists():
+        raise FileExistsError(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    signatures = {}
+    with TemporaryDirectory(dir=destination.parent) as tmp:
+        out = Path(tmp) / "nine"
+        out.mkdir()
+        with (out / "cases.csv").open("w", newline="") as file:
+            writer = csv.writer(file, lineterminator="\n")
+            writer.writerow(["panel", "case", "site", "group", "logical_cpu"])
+            for key, case in sorted(cases.items()):
+                writer.writerow([*key, case.site, case.group, lanes[key]])
+        with table(out / "outcomes.csv.gz", FIELDS) as writer:
+            for panel in ALL:
+                raw = read_scores(scored / (panel + ".csv"))
+                folder = source / "receipts" / panel
+                expected = {k for p, k in cases if p == panel}
+                require({f.stem for f in folder.glob("*.json")} == expected, f"Incomplete panel {panel}")
+                for key in sorted(expected):
+                    calls = load(folder / (key + ".json"))
+                    plan = sorted(METHODS, key=lambda name: order(f"nine/{panel}/{key}/{name}"))
+                    require(list(calls) == plan, "Changed invocation order")
+                    case = cases[panel, key]
+                    data = []
+                    for i, name in enumerate(plan):
+                        call = calls[name]
+                        score = raw.pop((key, name))
+                        require(call["cpu"] == lanes[panel, key] and score["cpu"] == spec["cpu"],
+                                "Case moved to another CPU")
+                        require(score["site"] == case.site and float(score["seconds"]) == call["seconds"]
+                                and ((score["status"] == "0") == (call["status"] == 0)), "Conflicting receipts")
+                        first = source / "predictions" / panel / name / (key + ".sdf")
+                        full = source / "shortlists" / panel / name / (key + ".sdf")
+                        if call["status"]:
+                            require(call["poses"] == 0 and not full.exists(), "Pose for a failed call")
+                            signature = None
+                        else:
+                            require(sha(full) == call["list_sha256"], "Shortlist changed")
+                            n, block = first_pose(full.read_text())
+                            require(n == call["poses"] and block == first.read_text(), "Wrong first pose")
+                            data.append(verify_run(call["run"], name, case.occupied, signatures, modes=9))
+                            signature = call["files"][name]
+                        value = scores(score, panel, key, name, pose_digest(first, signature), FLAGS)
+                        writer.writerow(dict(value, cpu=call["cpu"], order=i, count=call["poses"]))
+                    require(all(x == data[0] for x in data), f"Input change for {panel}/{key}")
+                require(not raw, "Unknown measurement")
+        manifest = dict(measurements=spec, versions=VERSIONS, inputs=inventory, flags=FLAGS, models=signatures,
+                        sha256={f.name: digest(f) for f in out.iterdir()})
+        (out / "manifest.json").write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n")
+        out.rename(destination)
+
+
+class Study:
+    def __init__(self, folder=LOCATION):
+        self.meta = load(folder / "manifest.json")
+        validate_spec(self.meta["measurements"])
+        require(self.meta["versions"] == VERSIONS, "Unrecognized comparison source version")
+        sums = self.meta["sha256"]
+        require(set(sums) == {"cases.csv", "outcomes.csv.gz"} and
+                all(digest(folder / key) == value for key, value in sums.items()), "Modified records")
+        self.lanes = {}
+        self.cases = {}
+        for row in read(folder / "cases.csv"):
+            key = row["panel"], row["case"]
+            require(key not in self.lanes and row["panel"] in ALL, "Invalid registered case")
+            self.lanes[key] = int(row["logical_cpu"])
+            self.cases[key] = (row["site"], row["group"])
+        require(len(self.cases) == 3628 and len(set(self.lanes.values())) == 32, "Wrong coverage")
+        self.trim = {n: {} for n in METHODS}
+        self.counts = defaultdict(Counter)
+        schedules = {}
+        poses = {}
+        for row in read(folder / "outcomes.csv.gz"):
+            require(tuple(row) == FIELDS, "Unknown measurement layout")
+            key, name = (row["panel"], row["case"]), row["method"]
+            require(name in self.trim and key not in self.trim[name], "Duplicate or unknown treatment")
+            require(int(row["cpu"]) == self.lanes[key], "CPU lane differs from assignment")
+            if key not in schedules:
+                schedule = sorted(METHODS, key=lambda n: order(f"nine/{key[0]}/{key[1]}/{n}"))
+                schedules[key] = {code: i for i, code in enumerate(schedule)}
+            require(int(row["order"]) == schedules[key][name], "Changed within-case order")
+            item = outcome(row)
+            count = int(row["count"])
+            require(item.seconds is not None and 0 <= count <= 9 and
+                    (count > 0) == bool(item.pose) == (item.error != "engine_failure"), "Missing command")
+            if item.pose:
+                require(len(item.pose) == 64, "Invalid pose digest")
+                combo = item.near, item.hit, item.error
+                require(poses.setdefault((key, item.pose), combo) == combo, "Different score for one pose")
+            self.trim[name][key] = item
+            self.counts[name][count] += 1
+        require(all(records.keys() == self.cases.keys() for records in self.trim.values()), "Missing cases")
+
+    def comparators(self, base):
+        """Link to the independent suite by case, processor and all three input hashes."""
+        cases, inputs = verify_sources(base, self.meta["measurements"])
+        require(inputs == self.meta["inputs"] and
+                self.cases == {k: (v.site, v.group) for k, v in cases.items()}, "Different case roster")
+        from docking_benchmarks.leaderboard.model import REGISTRY, Leaderboard
+        from docking_benchmarks.leaderboard.integrity import verify
+        from docking_benchmarks.leaderboard.matched import published
+        from docking_benchmarks.case import LABELS
+        from docking_benchmarks.protocol import FLAGS
+        require(list(FLAGS) == self.meta["flags"], "Physical checks differ")
+        frozen = Leaderboard(base.resolve(), REGISTRY)
+        verify(frozen)
+        board = published(frozen)
+        results = {name: {} for name in LABELS.values()}
+        for panel in ALL:
+            study = board.sites.study[panel] if panel == "astex-sites" else board.study[panel]
+            require(study.audit["input_inventory_sha256"] == inputs[panel], f"Different inputs in {panel}")
+            for row in study.rows:
+                key = panel, row["case"]
+                target = results[LABELS[row["engine"]]]
+                require(key not in target and int(row["logical_cpu"]) == self.lanes[key]
+                        and row["cpu"] == self.meta["measurements"]["cpu"], "Unpaired processor or case")
+                target[key] = outcome(dict(row, error=row["evaluation_error"], pose=row["prediction_sha256"],
+                                           checks="".join(row[f] or "-" for f in FLAGS)))
+        require(all(r.keys() == self.cases.keys() for r in results.values()), "Incomplete comparator")
+        return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("benchmark", type=Path)
+    parser.add_argument("measurements", type=Path)
+    parser.add_argument("scores", type=Path)
+    parser.add_argument("--output", type=Path, default=LOCATION)
+    args = parser.parse_args()
+    export(args.benchmark, args.measurements, args.scores, args.output)
+    Study(args.output)
+
+
+if __name__ == "__main__":
+    main()

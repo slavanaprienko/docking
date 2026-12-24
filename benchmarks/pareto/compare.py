@@ -1,0 +1,124 @@
+"""Read the separate independent comparison by case and CPU assignment."""
+from .analysis import describe, difference, frontier, macro, partitions, ready
+from .nine import METHODS
+from .report import effect_table, family_table, fmt, joint, page, table
+from .study import title
+
+NAMES = {code: title(code) if code == "v015" else "Trim " + title(code) for code in METHODS}
+
+
+def measures(rows, keys):
+    return {k: rows[k] for k in keys}
+
+
+def league(cases, original, extra=None):
+    """All registered cases count toward accuracy. Clocks use a common intersection."""
+    values = {NAMES[k]: measures(v, cases) for k, v in original.items()}
+    if extra is not None:
+        values.update({label: measures(records, cases) for label, records in extra.items()})
+    common = [k for k in cases if all(panel[k].seconds is not None for panel in values.values())]
+    metrics = {name: describe(ready(result, common)) for name, result in values.items()}
+    points = {label: (metrics[label]["mean"], sum(r.hit for r in outcome.values()))
+              for label, outcome in values.items()}
+    best = frontier(points)
+    names = sorted(points, key=lambda label: (-points[label][1], points[label][0], label))
+    return {name: values[name] for name in names}, common, metrics, best
+
+
+def group_table(cases, values):
+    subsets = dict(partitions(cases))
+    return table(["CPU engine", "Original 2,094", "Added 678", "Cross-docks 2,464",
+                  "Mean across groups", "All 2,772"],
+                 [[name, *(joint(rows, subsets[group]) for group in ("Original", "Added", "Cross-docking")),
+                   f"{100*macro(cases, rows):.1f}%", joint(rows)] for name, rows in values.items()])
+
+
+def ranking(values, metrics, best):
+    lines = []
+    for name, rows in values.items():
+        d = metrics[name]
+        all_cases = describe(rows.values())
+        lines.append([f"**{name}**" if name in best else name, joint(rows), all_cases["geometric"],
+                      all_cases["errors"], fmt(d["mean"]), fmt(d["median"]), fmt(d["p95"])])
+    return table(["CPU engine", "Valid first poses", "Within 2 Å", "Errors", "Mean s", "Median s",
+                  "P95 s"], lines)
+
+
+def comparisons(study, nine, externals, repeats=10000):
+    cases = study.cases
+    main, common, stats, leading = league(cases, nine.trim, externals)
+    comp = {}
+    for panel in ("astex-reverse", "redocking", "astex-sites"):
+        keys = [k for k in nine.cases if k[0] == panel]
+        comp[panel] = league(keys, nine.trim, externals)
+    methods = {name: name for name in main}
+    pairing = []
+    for code in sorted(study.cold, key=lambda c: stats[NAMES[c]]["mean"]):
+        single = study.cold[code]
+        many = main[NAMES[code]]
+        same = sum(bool(single[k].pose) and single[k].pose == many[k].pose for k in cases)
+        a, b, g, lost = difference(single, many, cases)
+        pairing.append([title(code), same, a, b, g, lost])
+    x = {code: main[NAMES[code]] for code in ("s32", "q16", "n16", "n4", "w1", "v015")}
+    comparisons = [
+        ("Vina → Sprint 1/32", main["AutoDock Vina"], x["s32"]),
+        ("GNINA fast → Scout 1/16", main["GNINA fast"], x["q16"]),
+        ("GNINA default → Cruise 1/16", main["GNINA default"], x["n16"]),
+        ("GNINA default → Cruise 1/4", main["GNINA default"], x["n4"]),
+        ("GNINA default → Deep full", main["GNINA default"], x["w1"]),
+        ("Trim 0.15 → Deep full", x["v015"], x["w1"]),
+    ]
+    sections = [
+        "These CPU commands ran on one AMD EPYC 9575F host. All programs for a given case used "
+        "the same pinned logical CPU, one thread, seed 17 and a request for up to nine poses. "
+        "The comparator jobs and Trim jobs ran in separate time windows. The worker had 32 logical "
+        "CPUs on 16 physical cores.",
+        "Each workflow starts from the same receptor, query and pocket source. For marked sites every "
+        "workflow gets the box defined by the bound molecule. Trim can use its atoms as well. A Trim row "
+        "labeled box retains the bounds and drops that guidance. The experimental query pose enters only "
+        "at evaluation. [Input rules and exact commands](README.md).",
+        "## Accuracy and time",
+        "One success requires symmetry-aware RMSD ≤2 Å and all 20 PoseBusters checks on the first pose "
+        "before any separate relaxation. Every error counts as a miss. The 2,772 cases comprise 2,464 "
+        "cross-docks and 308 redocks.",
+        f"The timing columns use the same {len(common):,} cases with a launched call for every method. "
+        "Elapsed seconds include process startup, the program’s own preparation, search, ranking and writing "
+        "the results. Input conversion outside the command and verification are separate. Bold names are on "
+        "the observed frontier for mean time and valid hits across this entire table.",
+        ranking(main, stats, leading),
+        "## Valid first poses by benchmark",
+        family_table(cases, main, methods),
+        "## Original and added cases",
+        group_table(cases, main),
+        "## Paired comparisons",
+        "Each direction runs from the first named configuration to the second. The intervals resample "
+        "registered groups within each family. See [uncertainty](COMPONENTS.md#uncertainty) for details.",
+        effect_table(cases, comparisons, repeats),
+        "## Additional tests",
+        "The 488 reversed Astex cross-docks change which ligand is being predicted. The 352 PoseX-SD "
+        "cases are redocks. Neither changes the denominator above. The final column repeats 16 existing "
+        "Astex cases using the pocket marker with the most heavy atoms.",
+    ]
+    lines = []
+    keys = [k for k in nine.cases if k[0] == "astex-sites"]
+    original = [("astex", k[1]) for k in keys]
+    for name in main:
+        values = [name]
+        for panel in ("astex-reverse", "redocking"):
+            rows, shared, metrics, best = comp[panel]
+            values.extend((joint(rows[name]), fmt(metrics[name]["mean"])))
+        values.extend((joint(main[name], original), joint(comp["astex-sites"][0][name])))
+        lines.append(values)
+    sections.extend([
+        table(["Engine", "Reverse Astex (488)", "Mean s", "PoseX-SD (352)", "Mean s",
+               "Original marker (16)", "Largest marker (16)"], lines),
+        f"Timing uses the common {len(comp['astex-reverse'][1])} reverse cross-docks and "
+        f"{len(comp['redocking'][1])} redocks with launches for every method. The 16 alternate sites "
+        "were registered by the benchmark project before the comparison.",
+        "## One output and nine outputs",
+        "These are paired observations from two machines. The single-output commands ran on an EPYC 7713 "
+        "and the nine-output commands ran on the EPYC 9575F. A difference could come from either the "
+        "machine or the requested list length. Identical counts compare serialized first-pose molecular blocks.",
+        table(["Configuration", "Identical", "Top-1 with one output", "Top-1 with nine outputs", "Gained", "Lost"], pairing),
+    ])
+    return page("Same-host CPU comparison", sections)

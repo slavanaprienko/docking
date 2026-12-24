@@ -1,0 +1,81 @@
+"""Regenerate the Trim tables or print a single comparison without chemistry packages."""
+import argparse
+from pathlib import Path
+
+from .analysis import batch_points, frontier
+from .compare import comparisons, league, ranking
+from .companion import EXTRA
+from .ledger import Study
+from .nine_audit import Study as Nine
+from .report import components, full_table, joint, profiles, table
+from .stage import PANELS
+from .study import COLD, LIBRARY, RESULTS, ROOT, WARM, title
+
+
+def format_table(study, nine, baselines, clock, panel):
+    if clock == "batch":
+        pts = batch_points(study)
+        best = frontier(pts)
+        rows = []
+        for method in sorted(LIBRARY, key=lambda k: pts[k][0]):
+            name = title(method)
+            same = sum(bool(r.pose) and r.pose == study.cold[method][key].pose
+                       for key, r in study.batch[method].items())
+            rows.append([f"**{name}**" if method in best else name, joint(study.batch[method]),
+                         same, f"{pts[method][0]:.3f}"])
+        return "240 library commands per configuration, 935 queries\n\n" + table(
+            ["Profile", "Valid top-1", "Identical to single", "Mean s/ligand"], rows)
+    if panel == "main":
+        keys = list(study.cases)
+    else:
+        keys = [k for k in nine.cases if k[0] == panel]
+    if clock == "nine":
+        ordered, common, timings, best = league(keys, nine.trim, baselines)
+        return (f"Nine requested poses, {len(keys):,} cases, {len(common):,} common timed calls per method\n\n"
+                + ranking(ordered, timings, best))
+    data, codes = (study.cold, COLD) if clock == "one" else (study.warm, WARM)
+    subset = {code: {k: data[code][k] for k in keys} for code in codes}
+    kind = "Fresh command" if clock == "one" else "Running process"
+    return f"{kind}, one requested pose, {len(keys):,} cases\n\n" + full_table(subset, codes, codes)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--baselines", type=Path, help="Pinned independent checkout for comparisons")
+    p.add_argument("--check", action="store_true", help="Validate evidence and generated Markdown")
+    p.add_argument("--table", choices=("nine", "one", "warm", "batch"), help="Print one table and exit")
+    p.add_argument("--panel", choices=("main", *PANELS, *EXTRA), default="main")
+    args = p.parse_args()
+    if args.panel != "main" and args.table in (None, "batch"):
+        p.error("Use --panel with --table nine, one or warm")
+    if args.panel in EXTRA and args.table != "nine":
+        p.error("Only the nine-output study includes the extra panels")
+    if args.table and args.table != "nine" and args.baselines:
+        p.error("The other products used --table nine")
+    if args.table and args.check:
+        p.error("Use --check and --table separately")
+
+    study = Study(RESULTS)
+    nine = Nine()
+    baselines = nine.comparators(args.baselines) if args.baselines else None
+    if args.table:
+        print(format_table(study, nine, baselines, args.table, args.panel))
+        return
+    docs = {"PROFILES.md": profiles(study), "COMPONENTS.md": components(study)}
+    if baselines:
+        docs["COMPARISON.md"] = comparisons(study, nine, baselines)
+    for name, content in docs.items():
+        path = ROOT / name
+        if args.check:
+            if not path.is_file() or path.read_text() != content:
+                p.exit(1, f"Generated table differs from evidence in {name}\n")
+            print("Verified", name)
+        else:
+            path.write_text(content)
+            print("Updated", name)
+    if not baselines:
+        print("Use --baselines to include the independent CPU comparison.")
+
+
+if __name__ == "__main__":
+    main()

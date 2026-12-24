@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 import csv
 from gzip import GzipFile
+from hashlib import sha256
 from io import TextIOWrapper
 import json
 import math
@@ -10,7 +11,7 @@ from pathlib import Path
 from statistics import fmean, median
 
 from benchmarks.pareto.analysis import percentile
-from benchmarks.pareto.run import order
+from benchmarks.pareto.run import molecule, order
 from benchmarks.pareto.stage import sha
 from .report import registration
 
@@ -26,18 +27,20 @@ def records(root, treatments, *, pilot=False):
         len(set(roster)) != len(roster)
         or not roster
         or first["methods"] != ["first"]
-        or first["modes"] != 1
+        or first["modes"] not in (1, 9)
         or first["threads"] != 1
         or first["seed"] != 17
         or not first["lanes"]
+        or len(set(first["lanes"])) != len(first["lanes"])
     ):
         raise ValueError("Invalid timing protocol")
-    if not pilot and (set(roster) != registration().keys() or None in first["lanes"]):
+    cases = {} if pilot else registration()
+    if not pilot and (set(roster) != cases.keys() or None in first["lanes"]):
         raise ValueError("Use the full panel and pinned CPU lanes")
     for key, group in meta.items():
         if (
             any(group[k] != v for k, v in shared.items())
-            or not group["settings"].endswith("-box")
+            or (not group["settings"].endswith("-box") and not first.get("references"))
             or int((root / key / "finished").read_text()) != len(roster)
         ):
             raise ValueError("The timed commands did not share the same inputs and resources")
@@ -56,11 +59,40 @@ def records(root, treatments, *, pilot=False):
                 or not all(math.isfinite(info[k]) and info[k] > 0 for k in ("seconds", "cpu_seconds"))
             ):
                 raise ValueError("Unpaired, reordered or invalid elapsed times")
+            if not pilot:
+                expected = not meta[arm]["settings"].endswith("-box") and cases[panel, key].site in (
+                    "independent",
+                    "occupied",
+                )
+                if info.get("guided") is not expected:
+                    raise ValueError("Incorrect use of the reference ligand")
             error = info.get("error", "")
+            pose = ""
             if not error:
                 record = info["methods"]["first"]
                 if info["status"] != 0 or record["sha256"] != sha(path / "first" / (key + ".sdf")):
                     raise ValueError("Timed pose has changed")
+                if not pilot or "pose" in record:
+                    content = (path / "first" / (key + ".sdf")).read_text()
+                    blocks = content.split("$$$$\n")
+                    if (
+                        blocks[-1].strip()
+                        or not 1 <= len(blocks) - 1 == len(record["selected"]) <= first["modes"]
+                    ):
+                        raise ValueError("Invalid timed pose count")
+                    pose = sha256(molecule(blocks[0] + "$$$$\n").encode()).hexdigest()
+                    if pose != record["pose"]:
+                        raise ValueError("Timed first pose has changed")
+                if not pilot:
+                    identity = meta[arm]["identity"]
+                    if (
+                        identity["build/docking-pose-archive"] != info["archive"]
+                        or identity.get(
+                            "build/libdocking-rigid.so", identity.get("build/libdocking-rigid.dylib")
+                        )
+                        != info["library"]
+                    ):
+                        raise ValueError("Run used different binaries")
             elif error not in ("timeout", "engine"):
                 raise ValueError("Unknown inference failure")
             yield dict(
@@ -68,8 +100,14 @@ def records(root, treatments, *, pilot=False):
                 case=key,
                 method=arm,
                 settings=meta[arm]["settings"],
+                guided=int(info.get("guided", False)),
                 cpu=cpu,
                 order=n,
+                pose=pose,
+                version=info.get("versions", {}).get("docking", ""),
+                selector=info.get("box_selector", ""),
+                rotors=info.get("rotors", ""),
+                modes=first["modes"],
                 error=error,
                 seconds=info["seconds"],
                 cpu_seconds=info["cpu_seconds"],

@@ -29,7 +29,7 @@ from benchmarks.run import place, read_ccd_block
 from docking.inputs import heavy_graph, prepare_library, receptor_input
 from docking.refine import accurate, box, crosswind, fender, kestrel, precision as P, sounder, sounder_tree
 from docking.refine._prepared import reuse_receptor
-from docking.refine import shearwater
+from docking.refine import passage, shearwater
 from .generate import BINARY, LIBRARY, WEIGHTS
 
 MODEL = WEIGHTS / "refinement"
@@ -44,7 +44,17 @@ MOVEMENT = {
     "helm": dict(learned=1.0, support=0.0, stiffness=5.0),
     "swell": dict(learned=1.0, strength=1.3, support=0.65, stiffness=5.0),
 }
+PASSAGE = {
+    "rigid-support": passage.Rule(move=False),
+    "predicted": passage.Rule(posterior=False),
+    "supported": passage.Rule(),
+    "coupled": passage.Rule(support=0.65),
+    "rescore": passage.Rule(corrected_vote=1.0),
+    "stagger": passage.Rule(corrected_vote=0.5),
+    "rescore-plain": passage.Rule(corrected_vote=1.0, posterior=False),
+}
 METHODS = (
+    *PASSAGE,
     "release",
     "wide",
     "keep",
@@ -236,7 +246,17 @@ def load_models(trees, graphs):
 
 
 def evaluate(
-    problem, pool, archive, models, native, methods, fusion=None, coefficients=None, helm=(), tern=()
+    problem,
+    pool,
+    archive,
+    models,
+    native,
+    methods,
+    fusion=None,
+    coefficients=None,
+    helm=(),
+    tern=(),
+    contact=(),
 ):
     rec, chain, lig, els = problem.receptor, problem.chain, problem.ligand, problem.elements
     if archive is None:
@@ -245,6 +265,31 @@ def evaluate(
         )
         return {name: fallback for name in methods}
     result = {}
+    alternatives = set(methods) & PASSAGE.keys()
+    if alternatives:
+        adjusted = box.adjust(rec, lig, pool, archive, archive.ordinary, MODEL, LIBRARY, chain)
+        source = None if fusion is None else fusion.source[adjusted.indices]
+        prepared = passage.Passage(
+            MODEL,
+            rec,
+            lig,
+            problem.graph,
+            chain,
+            problem.center,
+            native,
+            archive,
+            adjusted,
+            models,
+            tuple(coefficients),
+            helm,
+            contact,
+            source,
+        )
+        for method in sorted(alternatives):
+            result[method] = prepared.select(PASSAGE[method], 9, method)
+        methods = set(methods) - alternatives
+        if not methods:
+            return result
     estimate = set(methods) & {"keep9", "keep", "tree", "graph", "blend9", "blend", "trust", "bayes"}
     tree = models.scores(archive) if models.forests and estimate else np.zeros(len(archive.matrix))
     if fusion is not None:
@@ -343,6 +388,7 @@ def infer(row, *, args):
                 args.coefficients,
                 args.helm,
                 args.tern,
+                args.contact,
             )
             corrected, results = {}, {}
             for name in args.methods:
@@ -384,11 +430,18 @@ def run(args):
     if args.other_cache is not None and (
         args.search != "ordinary"
         or args.cache == args.other_cache
-        or set(args.methods) - {"blend", "bayes", "trust", "tree", "graph", "lanyard", "posterior", *MOVEMENT}
+        or set(args.methods)
+        - {*PASSAGE, "blend", "bayes", "trust", "tree", "graph", "lanyard", "posterior", *MOVEMENT}
     ):
         raise ValueError("Use separate caches and joint scoring methods for paired searches")
-    if set(args.methods) & {"lanyard", "posterior", *MOVEMENT}:
-        if not args.coefficients or len(args.coefficients) != 2 + len(args.graphs) + len(args.trees):
+    if args.contact and set(args.methods) - PASSAGE.keys():
+        raise ValueError("Receptor-side votes require Passage")
+    if any(PASSAGE[k].move for k in set(args.methods) & PASSAGE.keys()) and not args.helm:
+        raise ValueError("Supply Helm weights for local corrections")
+    if set(args.methods) & {"lanyard", "posterior", *MOVEMENT, *PASSAGE}:
+        if not args.coefficients or len(args.coefficients) != 2 + len(args.graphs) + len(args.trees) + len(
+            args.contact
+        ):
             raise ValueError("Supply the fitted model weights in ensemble order")
         if sum(args.coefficients[:-1]) <= 0 or not np.isfinite(args.coefficients).all():
             raise ValueError("Calibration must use finite weights with positive overall influence")
@@ -413,6 +466,7 @@ def run(args):
     args.trees = tuple((str(p), sha(p)) for p in args.trees)
     args.graphs = tuple((str(p), sha(p)) for p in args.graphs)
     args.helm = tuple((str(p), sha(p)) for p in args.helm)
+    args.contact = tuple((str(p), sha(p)) for p in args.contact)
     args.tern = tuple((str(p), sha(p)) for p in args.tern)
     args.output.mkdir(parents=True, exist_ok=False)
     for panel in args.panels:
@@ -422,6 +476,7 @@ def run(args):
         coefficients=args.coefficients,
         helm=[k[1] for k in args.helm],
         tern=[k[1] for k in args.tern],
+        contact=[k[1] for k in args.contact],
         trees=[k[1] for k in args.trees],
         graphs=[k[1] for k in args.graphs],
         budget=args.budget,
@@ -461,6 +516,7 @@ if __name__ == "__main__":
     p.add_argument("--trees", type=Path, action="append", default=[])
     p.add_argument("--graphs", type=Path, action="append", default=[])
     p.add_argument("--helm", type=Path, action="append", default=[])
+    p.add_argument("--contact", type=Path, action="append", default=[])
     p.add_argument("--tern", type=Path, action="append", default=[])
     p.add_argument("--search", choices=["ordinary", "kestrel", "shapes", "contacts"], default="ordinary")
     p.add_argument("--budget", choices=BUDGETS, default="full")

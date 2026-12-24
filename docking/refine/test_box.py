@@ -13,7 +13,7 @@ import numpy as np
 from docking.cli import main
 from docking.receptor import cocrystal_sites, separate_site
 from docking.site import cocrystal_coordinates, point_box
-from . import sounder
+from . import passage, sounder
 from .profiles import PROFILES
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,6 +21,27 @@ RECEPTOR = ROOT / "benchmarks/structures/3PTB.cif"
 
 
 class BoxFeatures(unittest.TestCase):
+    def test_passage_checks_every_weight_archive(self):
+        root = ROOT / "benchmarks/weights/refinement"
+        for ensemble in (False, True):
+            selector = passage.load(root, ensemble=ensemble)
+            self.assertEqual(selector.ensemble, ensemble)
+            self.assertEqual(len(selector.models.forests), 1)
+            self.assertEqual(len(selector.models.graphs), 1)
+            self.assertEqual(len(selector.motion), int(selector.rule.move))
+            with TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                for label in selector.hashes:
+                    key = label + ".npz"
+                    (folder / key).write_bytes((root / key).read_bytes())
+                for label in selector.hashes:
+                    path = folder / (label + ".npz")
+                    initial = path.read_bytes()
+                    path.write_bytes(initial[:-4])
+                    with self.assertRaises(ValueError):
+                        passage.load(folder, ensemble=ensemble)
+                    path.write_bytes(initial)
+
     def test_region_is_relative_and_axis_equivariant(self):
         xyz = np.random.default_rng(17).normal(size=(29, 12, 3))
         center, width = np.array([1.0, 2.0, 3.0]), np.array([25.0, 18.0, 20.0])

@@ -1,4 +1,4 @@
-"""Time complete one-thread box-only invocations and seal each first pose.
+"""Time box-only and reference-guided commands and seal the poses from each.
 
 Interleave matched commands on the same logical CPU for each input. Launch a
 clean interpreter for every case, including preprocessing, search, model
@@ -23,7 +23,7 @@ import sys
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
-from benchmarks.pareto.run import THREAD_VARS, arguments, order, recipe
+from benchmarks.pareto.run import THREAD_VARS, arguments, cases, molecule, order, recipe
 from benchmarks.pareto.stage import PANELS, sha
 from .arena import problems
 
@@ -39,8 +39,8 @@ def trial(value):
     name, settings, folder = value.split("=", 2)
     if not re.fullmatch("[a-zA-Z][a-zA-Z0-9_-]*", name):
         raise ValueError("Name each command with a simple identifier")
-    if not recipe(settings)[2]:
-        raise ValueError("A timed box run requires an explicit box treatment")
+    if recipe(settings)[0] is None:
+        raise ValueError("Name a current Trim configuration")
     root = Path(folder).resolve(strict=True)
     if not (root / "bin/docking").is_file():
         raise ValueError("Expected a checkout containing the docking executable")
@@ -83,17 +83,16 @@ def usage():
     return stats.ru_utime + stats.ru_stime
 
 
-def launch(item, source, dest, env, timeout):
+def launch(item, source, dest, env, timeout, reference, modes):
     expected = json.loads((source / "box.json").read_text())
-    profile, budget, _ = recipe(item.settings)
+    profile, budget, box = recipe(item.settings)
+    guided = reference is not None and not box
     with TemporaryDirectory(prefix="trim-") as directory:
         out = Path(directory) / "run"
-        command = [
-            sys.executable,
-            str(item.root / "bin/docking"),
-            *arguments(source, None, item.settings, out),
-        ]
-        record = dict(started=stamp(), cpu=CPU, methods={})
+        options = arguments(source, reference if guided else None, item.settings, out)
+        options[options.index("--modes") + 1] = str(modes)
+        command = [sys.executable, str(item.root / "bin/docking"), *options]
+        record = dict(started=stamp(), cpu=CPU, guided=guided, methods={})
         before = usage()
         start = perf_counter()
         try:
@@ -111,11 +110,11 @@ def launch(item, source, dest, env, timeout):
             r["requested"] != 1
             or r["docked"] != 1
             or r["threads"] != 1
-            or r["modes"] != 1
+            or r["modes"] != modes
             or r["profile"] != profile
             or r["seed"] != 17
             or r["search_budget"] != budget
-            or r["rosette"]
+            or bool(r["rosette"]) != guided
             or any(
                 abs(a - b) > 1.0e-7
                 for i, k in enumerate(("center", "size"))
@@ -125,18 +124,34 @@ def launch(item, source, dest, env, timeout):
             raise ValueError("The command departed from the registered protocol")
         note = json.loads((out / "ranking.jsonl").read_text())
         sdf = (out / "poses/ligand-1-poses.sdf").read_text()
-        if sdf.count("$$$$") != 1:
-            raise ValueError("Expected exactly one first pose")
+        if not (1 <= sdf.count("$$$$") == len(note["selected"]) <= modes):
+            raise ValueError("Prediction and selection counts disagree")
         dest.write_text(sdf)
-        record["methods"]["first"] = dict(selected=[int(note["selected"][0])], sha256=sha(dest))
-        for name in ("box_selector", "fallback", "pool_size", "ensemble_original_rank"):
+        block = molecule(sdf.split("$$$$", 1)[0] + "$$$$\n")
+        record["methods"]["first"] = dict(
+            selected=list(map(int, note["selected"])),
+            sha256=sha(dest),
+            pose=sha256(block.encode()).hexdigest(),
+        )
+        record["versions"] = r["versions"]
+        record["models"] = r["models"]
+        record["archive"] = r["archive_binary_sha256"]
+        record["library"] = r["refinement_library_sha256"]
+        for name in (
+            "rotors",
+            "weft_conditioned",
+            "box_selector",
+            "fallback",
+            "pool_size",
+            "ensemble_original_rank",
+        ):
             if name in note:
                 record[name] = note[name]
         return record
 
 
-def compare(row, *, trials, output, timeout):
-    panel, key, source = row
+def compare(row, *, trials, output, timeout, modes):
+    panel, key, source, reference = row
     env = dict(os.environ)
     env.pop("PYTHONPATH", None)
     env.update({name: "1" for name in THREAD_VARS})
@@ -145,12 +160,22 @@ def compare(row, *, trials, output, timeout):
     failed = []
     for i, item in enumerate(sequence):
         folder = output / item.name / panel
-        record = launch(item, source, folder / "first" / (key + ".sdf"), env, timeout)
+        record = launch(item, source, folder / "first" / (key + ".sdf"), env, timeout, reference, modes)
         record.update(panel=panel, case=key, order=i)
         if "error" in record:
             failed.append((item.name, panel, key, record["error"]))
         (folder / (key + ".json")).write_text(json.dumps(record, sort_keys=True, allow_nan=False))
     return failed
+
+
+def cpu_name():
+    proc = Path("/proc/cpuinfo")
+    if proc.exists():
+        for row in proc.read_text().splitlines():
+            key, _, value = row.partition(":")
+            if key.strip() == "model name":
+                return value.strip()
+    return platform.processor()
 
 
 def run(args):
@@ -159,20 +184,27 @@ def run(args):
     lanes = sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else [None]
     if args.workers > len(lanes) or len({t.name for t in args.trial}) != len(args.trial):
         raise ValueError("Use distinct commands and one worker per available logical CPU")
-    rows = problems(args.inputs.resolve(), PANELS, args.limit)
+    if args.references:
+        rows = cases(args.inputs.resolve(), args.references.resolve(), args.limit)
+    else:
+        if any(not recipe(t.settings)[2] for t in args.trial):
+            raise ValueError("Provide the reference ligand folder for reference-guided trials")
+        rows = [(*r, None) for r in problems(args.inputs.resolve(), PANELS, args.limit)]
     args.output.mkdir(exist_ok=False, parents=True)
     state = dict(
         methods=["first"],
-        modes=1,
+        modes=args.modes,
+        references=sha(args.references / "sha256.json") if args.references else None,
         seed=17,
         threads=1,
         timeout=args.timeout,
         started=stamp(),
+        processor=cpu_name(),
         hostname_arch=platform.machine(),
         platform=platform.system(),
         python=platform.python_version(),
         lanes=lanes[: args.workers],
-        rows=[[p, k] for p, k, _ in rows],
+        rows=[[p, k] for p, k, _, _ in rows],
         panels={k: sha(args.inputs / k / "panel.json") for k in PANELS},
     )
     builds = {root: identity(root) for root in {x.root for x in args.trial}}
@@ -185,7 +217,7 @@ def run(args):
     q = ctx.Queue()
     for cpu in lanes[: args.workers]:
         q.put(cpu)
-    job = partial(compare, output=args.output, timeout=args.timeout, trials=args.trial)
+    job = partial(compare, output=args.output, timeout=args.timeout, trials=args.trial, modes=args.modes)
     start = perf_counter()
     errors = 0
     with ProcessPoolExecutor(args.workers, mp_context=ctx, initializer=init, initargs=(q,)) as pool:
@@ -209,6 +241,8 @@ if __name__ == "__main__":
     parser.add_argument("inputs", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--trial", type=trial, action="append", required=True, metavar="NAME=SETTINGS=ROOT")
+    parser.add_argument("--references", type=Path, help="Verified co-crystallized ligands for guided runs")
+    parser.add_argument("--modes", type=int, choices=(1, 9), default=9)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--timeout", type=int, default=360)
     parser.add_argument("--limit", type=int)

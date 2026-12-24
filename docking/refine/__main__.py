@@ -79,6 +79,9 @@ def predict_one(args, binary, native, receptor, chain, center, path, row, out, s
     if args.archive_only:
         from .sprint import select
         result = select(pool, graph, native, args.site_prior, args.modes)
+    elif args.box_selector is not None:
+        result = args.box_selector.predict(receptor, path, graph, pool, args.model_dir, native,
+                                           center, args.size, **options)
     elif args.accurate:
         from .accurate import predict as rank_accurate
         result = rank_accurate(receptor, path, graph, pool, args.model_dir, native,
@@ -127,6 +130,11 @@ def run(args):
         from .physics.basis import _configure
         _configure(lib)
     checks = check_models(args)
+    args.box_selector = None
+    if args.portable and args.accurate and not (args.rosette or args.archive_only):
+        from . import passage
+        args.box_selector = passage.load(args.model_dir, ensemble=args.ensemble)
+        checks.update(args.box_selector.hashes)
     target.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".refine-", dir=target.parent) as tmp:
         work = Path(tmp)
@@ -227,7 +235,7 @@ def run(args):
         import scipy
         import threadpoolctl
         report = dict(method=args.method, pipeline_workers=args.search_workers,
-                      box_only=args.box_only or (args.center is not None and not args.site), native_timeout_s=args.timeout,
+                      box_only=args.box_only or (args.accurate and not args.rosette), native_timeout_s=args.timeout,
                       regenerate_3d=args.regenerate_3d, ligand_protonation=args.ligand_protonation,
                       search_budget=args.search_budget, inlay=args.inlay, rosette=args.rosette,
                       site_search=args.site_options.get("site_strength"),
@@ -254,6 +262,9 @@ def run(args):
             report.update(ensemble_threshold=ENSEMBLE_THRESHOLD if args.ensemble else None,
                           weft_min_rotors=args.weft_min_rotors if args.condition else None,
                           conditioning_timeout=WEFT_TIMEOUT if args.condition else None)
+            if args.box_selector is not None:
+                report.update(box_selector="passage", box_coefficients=list(args.box_selector.coefficients),
+                              ensemble_threshold=0.0 if args.ensemble else None)
             if args.ensemble:
                 report["ensemble_runtime"] = "tiller" if args.portable else "torch"
                 if not args.portable:
@@ -288,7 +299,7 @@ def main(argv=None, *, prog=None):
     p.add_argument("--regenerate-3d", action="store_true")
     location = p.add_mutually_exclusive_group(required=True)
     location.add_argument("--center", type=float, nargs=3, metavar=("X", "Y", "Z"))
-    location.add_argument("--site", type=Path, help="Positioned SDF, MOL or PDB defining an independent site box")
+    location.add_argument("--site", type=Path, help="Co-crystallized reference ligand in SDF, MOL or PDB format. Use --box-only to retain just its box.")
     location.add_argument("--site-residues", nargs="+", metavar="LABEL_SEQ_ID")
     location.add_argument("--cocrystal-instance", metavar="LIGAND")
     location.add_argument("--predicted-pockets", type=Path)
@@ -297,22 +308,22 @@ def main(argv=None, *, prog=None):
     p.add_argument("--pocket-rank", type=int, default=1)
     p.add_argument("--size", type=float, nargs=3, help="Box widths in Å (default 20 20 20)")
     p.add_argument("--method", choices=("precision", "both", "choice", "rigid"), default="precision",
-                   help="Use precision (default), the 0.8 pair of stages (both), or one 0.8 stage")
+                   help="Choose the full Trim workflow (precision) or individual refinement stages")
     p.add_argument("--pipeline", action="store_true",
                    help="Overlap search and ranking in a library with at least two threads")
     p.add_argument("--profile", choices=tuple(PROFILES),
-                   help="Sprint uses the native ranking, Scout adds interaction scoring, Cruise adds "
-                        "a neural vote and Deep (default) adds site-guided conformers. "
+                   help="Sprint uses native ranking, Scout adds interaction scoring, Cruise adds "
+                        "a neural ensemble and Deep (default) expands the search. "
                         "Run 'docking profiles' for measured times and accuracy.")
     p.add_argument("--search-budget", choices=BUDGETS,
                    help="Override the profile’s number of search starts, restarts and initial conformers")
     scoring = p.add_mutually_exclusive_group()
     scoring.add_argument("--rosette", action="store_true",
-                         help="Rank poses by agreement with the reference molecule's atomic neighborhoods")
+                         help="Rank poses by agreement with the reference ligand's atomic neighborhoods")
     scoring.add_argument("--inlay", action="store_true",
                    help="Use the reference ligand shape and elements to rank Trim poses")
     scoring.add_argument("--box-only", action="store_true",
-                         help="Use just the box for search and ranking. Automatic with --center.")
+                         help="Use only the box center and dimensions for the pocket. Automatic with --center.")
     p.add_argument("--wide-rank", action="store_true",
                    help="Evaluate physical and chemical corrections across the full box-search archive (default for ordinary precision boxes)")
     p.add_argument("--fender", action=argparse.BooleanOptionalAction, default=None,

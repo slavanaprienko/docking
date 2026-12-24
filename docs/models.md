@@ -2,7 +2,7 @@
 
 [Trim CPU engine](../docking/refine/README.md) · [Mooring GPU engine](../docking/gpu/README.md) · [Benchmark datasets](https://github.com/slavanaprienko/docking-benchmarks/blob/main/datasets/README.md) · [Engine results](../benchmarks/leaderboard/README.md)
 
-## Trim 0.15
+## Trim 0.16
 
 Trim combines C++ molecular search with compact learned models. Its occupied-pocket path uses the coordinates and elements of a different bound molecule to guide conformer generation and rank possible placements. The box-only path uses protein–ligand chemistry and the search bounds. A query crystal pose is unnecessary for either path.
 
@@ -15,13 +15,27 @@ Trim combines C++ molecular search with compact learned models. Its occupied-poc
 | [Rigging](../docking/refine/rigging.py) | Learn relative atom environments and molecular graph features across the shortlist | [Rigging experiments](../benchmarks/cpu/frontier/README.md#fresh-weft-and-rigging-integration) |
 | [Fender](../docking/refine/fender.py) | Correct severe contacts and internal strain with bounded physical adjustments | [Correction and verification](../benchmarks/cpu/README.md) |
 
-The full-budget release configuration applies Weft in occupied pockets with at least four rotatable bonds, Spinnaker in other occupied pockets, and broad ranking with a numerical box. Two Ballast checkpoints and the Rigging checkpoint form the final ensemble. Weft has a 60-second conditioning limit with an ordinary search fallback. The selected model files, seed and hashes are registered in [trim-profile.json](../benchmarks/weights/refinement/trim-profile.json). See the [prepared-input evaluation manifest](../benchmarks/cpu/extension/research-manifest.json) for the full configuration used to measure accuracy.
+Deep uses Weft for flexible queries in occupied pockets. For queries below the four-rotor threshold, or if Weft times out at 60 seconds, it uses Spinnaker. Cruise always uses Spinnaker in occupied pockets. Both profiles use broad ranking with a numerical box. Two Ballast models and Rigging vote on the final shortlist.
+
+### CPU inference
+
+[Tiller](../docking/refine/tiller.py) runs the four trained neural networks with NumPy and SciPy. It verifies checkpoint hashes before reading the numerical weights, without loading their serialized Python objects. The [array index](../docking/refine/tiller.json) identifies the tensors in each checkpoint. [Parity tests](../docking/refine/test_tiller.py) compare the scores to the training implementation.
+
+| Network | Learned scalar parameters | Role |
+|---|---:|---|
+| Spinnaker | 516,999 | Rerank 24 candidates for an occupied pocket |
+| Ballast secondary | 296,647 | Vote on the shortlist |
+| Ballast expanded | 510,215 | Vote on the shortlist |
+| Rigging | 212,364 | Vote on the shortlist |
+| **Total** | **1,536,225** | Four neural checkpoints |
+
+The vote alone uses 1,019,226 neural parameters. Sprint and Scout skip these four networks. The counts above exclude the native learned pose score, fitted interaction terms and tree models. The compact Quay evaluator reads 120 trees from the same model used for training-time validation. See [checkpoint hashes](../benchmarks/weights/refinement/trim-profile.json) and [what each component contributes](../benchmarks/pareto/COMPONENTS.md).
 
 ### Training
 
 Quay uses an initial corpus of 2,807 external cross-docks. Spinnaker uses 22,012 external cross-docks and 7,547 validation cases grouped by protein accession. The two Ballast models use 31,850 and 41,808 examples. Rigging has 212,364 neural parameters and trains on 71,367 candidate lists containing 1,085,688 poses. The selected Rigging checkpoint is epoch three, chosen with accession-held-out validation. The training corpus and benchmark endpoint exclusions are described in the [training and experiment record](../benchmarks/cpu/frontier/README.md). The expanded benchmark registration records its own training-endpoint exclusions.
 
-### Model contributions
+### Earlier model comparisons on the 0.15 panels
 
 Fresh native searches on the original 2,094-case roster compare the final selection strategies with the same Weft and Spinnaker configuration. Each applies Fender and counts all failures as misses.
 
@@ -32,7 +46,7 @@ Fresh native searches on the original 2,094-case roster compare the final select
 | Rigging | 900/2,094 (43.0%) |
 | Trim 0.14 | 846/2,094 (40.4%) |
 
-The same full release configuration recovers 390/678 valid first poses on the registered additions. The packaged command and the evaluation harness produced identical nine-candidate archive indices and identical corrected first-pose coordinates in a full-budget parity check on three frozen inputs, covering Weft, Spinnaker and box-only search. [Current release results](../benchmarks/leaderboard/RELEASE.md) · [Per-case ablations, paired gains and losses](../benchmarks/leaderboard/RESEARCH.md).
+The 0.15 release configuration recovered 390/678 valid first poses on the registered additions. [Archived 0.15 results](../benchmarks/leaderboard/RELEASE.md) · [Per-case ablations and paired differences](../benchmarks/leaderboard/RESEARCH.md).
 
 ### Search coverage
 

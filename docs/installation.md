@@ -1,6 +1,6 @@
 # Installation
 
-The full Docking checkout includes Trim (CPU), Mooring (CUDA), native code, trained weights, examples and benchmark evidence. Both primary workflows use the same native library and Python environment. Trim uses CPU PyTorch and LightGBM for ranking. Mooring requires a CUDA-compatible NVIDIA GPU and CUDA-enabled PyTorch.
+The source checkout includes both engines, trained weights, examples and benchmark results. Trim runs on a CPU with a C++ build and five direct Python dependencies. Mooring requires an NVIDIA GPU and CUDA-enabled PyTorch.
 
 Clone the repository and work from its root.
 
@@ -30,7 +30,7 @@ The first switch builds the `docking-rigid` library and `docking-pose-archive`. 
 
 ## Install the Python tools
 
-Run from the source directory with Python 3.12. The same environment serves the input-conversion frontend, workflows, and benchmark scripts. The shared requirements include LightGBM for Quay and the chemistry tools. The CPU requirements also install PyTorch 2.16.0, including the CPU-only wheel on x86-64 Linux. The Trim model weights are bundled under `benchmarks/weights/refinement/`.
+Use Python 3.12 from the source directory. The CPU requirements install Gemmi, NumPy, RDKit, SciPy and threadpoolctl. The trained weights are in `benchmarks/weights/refinement/`. Trim reads the packaged tree and neural models directly.
 
 ```sh
 python3.12 -m venv build/.venv
@@ -41,7 +41,7 @@ build/.venv/bin/python -m pip install -r benchmarks/requirements-cpu.txt
 
 To invoke `docking` from another directory, add the checkout’s `bin` directory to your `PATH` with `export PATH="$PWD/bin:$PATH"` while at the checkout root.
 
-Trim selects site-guided search and Quay when supplied a positioned molecule with `--site` or `--cocrystal-instance ID`. Weft conditions flexible queries, Spinnaker handles other occupied queries, and ordinary boxes use wide ranking. Ballast and Rigging select the first pose before Fender correction. See the [Trim workflow](workflows.md#trim-cpu-docking).
+Run `./bin/docking cpu --help` for profiles and site options. [Try a six-molecule library](workflows.md#trim-cpu-docking) or see [how each profile ranks poses](../docking/refine/README.md).
 
 The native frontend looks for `build/docking` and then for `docking` on `PATH`. Use `--native /path/to/docking` with `python -m docking.native` to override it. The CPU refinement library and archive exporter can be selected with `--refinement-library` and `--archive-binary`. P2Rank is external and required only for predicting an unknown pocket. Vina, Meeko and PoseBusters are optional dependencies of specific comparison or diagnostic tools.
 
@@ -68,14 +68,26 @@ See the [Trim CPU example](workflows.md#trim-cpu-docking) or [Mooring GPU exampl
 
 ## Verify
 
-The commands below assume a source build with the two switches above. For prebuilt binaries, skip CTest. The remaining checks use the Python environment you activated.
+For a source build, enable both CMake switches above. Skip CTest with prebuilt binaries. These checks use the CPU environment.
 
 ```sh
 ctest --test-dir build --output-on-failure
-python -m unittest discover -s benchmarks -p 'test_*.py'
-python -m unittest discover -s benchmarks/pose_ranking -p 'test_*.py'
+python -m unittest benchmarks.pareto.test_analysis benchmarks.pareto.test_measure
+python -m benchmarks.pareto --check
+python -m benchmarks.pareto --table nine
 python -m unittest discover -s tests -p 'test_*.py'
 python -m unittest discover -s docking/refine -t . -p 'test_*.py'
+```
+
+For training, custom checkpoint experiments and parity tests against PyTorch and LightGBM, create a separate environment from the repository root. Some older research scripts need additional datasets.
+
+```sh
+python3.12 -m venv build/research
+. build/research/bin/activate
+python -m pip install -r benchmarks/requirements-research.txt
+python -m unittest docking.refine.test_tiller docking.refine.test_profiles
+python -m unittest discover -s benchmarks -p 'test_*.py'
+python -m unittest discover -s benchmarks/pose_ranking -p 'test_*.py'
 python -m benchmarks.pose_refinement.physics.refit
 python -m benchmarks.leaderboard --check
 python benchmarks/independent/check.py
@@ -104,20 +116,20 @@ The source release is a Git snapshot. Public release assets omit workstation art
 
 ## Use the prebuilt Apple Silicon binaries
 
-Use the Docking 0.15.0 source and native archives together.
+Use the Docking 0.16.0 source and native archives together.
 
-The [macOS arm64 download](https://github.com/slavanaprienko/docking/releases/download/v0.15.0/docking-native-0.15.0-Darwin-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
+The [macOS arm64 download](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-native-0.16.0-Darwin-arm64.tar.gz) targets Apple Silicon on macOS 14 or later. It includes the native search, pose archive exporter, template matcher and rigid adjustment library. Use the [three native examples](native-package.md) to run without Python.
 
-For Trim, download both archives and `SHA256SUMS` from the [0.15.0 release](https://github.com/slavanaprienko/docking/releases/tag/v0.15.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
+For Trim, download both archives and `SHA256SUMS` from the [0.16.0 release](https://github.com/slavanaprienko/docking/releases/tag/v0.16.0). In a directory containing just the downloads, verify and unpack them. Copy the prebuilt files into the source tree where the Python tools look for them.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-tar -xzf docking-0.15.0-source.tar.gz
-tar -xzf docking-native-0.15.0-Darwin-arm64.tar.gz
-cd docking-0.15.0-source
+tar -xzf docking-0.16.0-source.tar.gz
+tar -xzf docking-native-0.16.0-Darwin-arm64.tar.gz
+cd docking-0.16.0-source
 mkdir -p build
-cp ../docking-native-0.15.0-Darwin-arm64/bin/docking* build/
-cp ../docking-native-0.15.0-Darwin-arm64/lib/libdocking-*.dylib build/
+cp ../docking-native-0.16.0-Darwin-arm64/bin/docking* build/
+cp ../docking-native-0.16.0-Darwin-arm64/lib/libdocking-*.dylib build/
 build/docking --version
 ```
 

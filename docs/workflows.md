@@ -17,7 +17,9 @@ Run the examples from the checkout after [installation](installation.md). Use a 
 
 ## Trim CPU docking
 
-Trim uses the CPU to search a protein pocket and rank poses. If you have an independently positioned site ligand, supply it with `--site`. Trim uses Rosette's atom-environment score, an extra guided search, and the Quay learned ranker. Weft generates additional site-conditioned query conformers for ligands with at least four rotatable bonds. Spinnaker ranks the initial shortlist for the remaining occupied queries and the timeout fallback. Two Ballast models and Rigging jointly select the first pose, then Fender applies bounded local refinement. The [CPU benchmark results](../README.md#cpu-results-at-release) include Fender.
+Trim takes a receptor, a query molecule or library and a pocket definition. If a different bound molecule marks the pocket, supply it with `--site`. Trim can use its shape and elements during search and ranking.
+
+Choose the amount of work with `--profile`. Sprint and Scout use smaller searches and skip the neural vote. Cruise and Deep score a shortlist with three neural networks. Deep, the default, also generates conformers for flexible queries in occupied pockets. The [timing and accuracy tables](../benchmarks/pareto/PROFILES.md) cover single queries and libraries.
 
 Install the native refiner and Python dependencies using the [installation guide](installation.md). This example uses deposited benzamidine to define the site in trypsin. Benzamidine also appears in the query library, so treat this as an installation check. The deposited ligand supplies the site positions and elements.
 
@@ -47,13 +49,27 @@ When only the pocket center is known, supply `--center` and the box dimensions i
   --ligand examples/ligands.smi --threads 4 --out-dir build/trim-box
 ```
 
-For a box derived from a site file, use `--box-only --site earlier-binder.sdf`. Wide ranking is enabled by default for ordinary boxes. `--wide-rank` remains accepted. For a co-crystal, `--box-only --cocrystal-instance ID` selects the same box-only workflow.
+Use `--box-only --site earlier-binder.sdf` or `--box-only --cocrystal-instance ID` to keep the same bounds while disabling all further marker guidance. With a box, Scout, Cruise and Deep rank a broad set of candidates. Sprint uses the native archive.
 
 ### Inspect the poses
 
 Open `scores.tsv` for the original inputs, status and pose paths. Load an SDF from `poses/` with the receptor in its original coordinate frame. The files in `baseline/` record original ranked poses, and those in `before/` record the selections before adjustment. The energy `input_native_score` belongs to the selected input pose. The final energy is unreported.
 
-For a library, `--pipeline` allows search and ranking to overlap when using multiple CPU threads. The full search and seed 17 reproduce the default benchmark budget and seed. Adjust `--search-budget` for shorter search budgets and refer to the [command reference](command-reference.md#trim-cpu-options) for the options.
+For a library, pass one multi-record file or repeat `--ligand` in the same command. Trim reuses compatible receptor grids. With multiple threads, `--pipeline` overlaps search and ranking. The [command reference](command-reference.md#trim-cpu-options) explains how to change search effort independently of scoring.
+
+To compare the four profiles on your own receptor, run the following loop with a new output directory for each. The example uses the small library included in the repository.
+
+```sh
+for profile in sprint scout cruise deep
+do
+  ./bin/docking cpu --profile "$profile" \
+    --receptor benchmarks/structures/3PTB.cif --chain A \
+    --cocrystal-instance C --ligand examples/ligands.smi \
+    --threads 1 --modes 1 --out-dir "build/compare-$profile"
+done
+```
+
+Inspect `run.json` for the actual search budget and model files. If two profiles disagree, compare the first poses in `poses/`. A higher pose score on one ligand does not establish that it binds more tightly than another ligand.
 
 Trim can also use [earlier bound structures](preparation.md#calibrate-a-pocket-for-precision-ranking) by preparing an aligned pocket and running `./bin/docking cpu --pocket DIR`.
 

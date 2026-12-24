@@ -10,7 +10,18 @@ Follow [installation](../docs/installation.md) and run from the source root with
   --threads 4 --out-dir build/example-trim
 ```
 
-The six SMILES in `ligands.smi` include benzamidine, the observed ligand in the trypsin structure. This runs site-guided Trim, with Quay ranking, Weft for flexible queries or Spinnaker for the other occupied queries, Ballast and Rigging selection, and Fender local refinement. The co-crystal supplies the site positions and elements. The benzamidine query makes this an installation check. Open `build/example-trim/scores.tsv` and load the SDF poses with the included receptor. See [CPU outputs](../docs/command-reference.md#refine-a-shortlist).
+The six SMILES in `ligands.smi` include benzamidine, the observed ligand in this trypsin structure. Treat this as an installation check. The default profile is Deep. Open `build/example-trim/scores.tsv` and load the poses with the included receptor. See [CPU outputs](../docs/command-reference.md#refine-a-shortlist).
+
+Use the same library to compare profiles. This example keeps the three-model vote while reducing native search effort.
+
+```sh
+./bin/docking cpu --profile cruise --search-budget sixteenth \
+  --receptor benchmarks/structures/3PTB.cif --chain A \
+  --cocrystal-instance C --ligand examples/ligands.smi \
+  --modes 1 --threads 1 --out-dir build/example-cruise
+```
+
+The [four-profile workflow](../docs/workflows.md#trim-cpu-docking) compares all four defaults. For measured differences in accuracy and throughput, see the [CPU profile tables](../benchmarks/pareto/PROFILES.md).
 
 For a known box with no positioned site ligand, use the same receptor and supply the box coordinates.
 

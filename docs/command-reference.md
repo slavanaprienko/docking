@@ -19,26 +19,27 @@ Trim supports `--center X Y Z`, `--site-residues`, `--cocrystal-instance`, `--pr
 
 ### Trim CPU options
 
-The default Precision method has two workflows. A positioned molecule supplied with `--site` or `--cocrystal-instance` selects Rosette and Quay with an additional site-guided search. Weft generates conformers for queries with at least four rotatable bonds, with a 60-second limit. Other occupied queries and timeouts use Spinnaker. Ordinary search boxes use wide Precision ranking. Both paths use the Ballast–Rigging shortlist ensemble and Fender local refinement. Supply an independent site marker for evaluation.
+Choose a [Trim profile](../docking/refine/README.md) to set the search budget and the ranker together. The default is Deep. A site file or co-crystal instance enables guidance from the molecule that marks the pocket. A numerical box leaves the ranker to work with receptor and query chemistry alone.
 
 | Option | Meaning |
 | --- | --- |
-| `--rosette` | Explicitly select site-guided Trim, the default with `--site` or `--cocrystal-instance`. |
-| `--box-only` | Use box-only Precision with `--site` or `--cocrystal-instance`. |
-| `--wide-rank` | Explicitly select wider candidate ranking, already enabled by default for ordinary Precision boxes. With `--site` or `--cocrystal-instance`, also pass `--box-only`. |
+| `--profile NAME` | `sprint` uses the native ranking and optional site adjustment. `scout` adds learned rescoring and coordinate shifts. `cruise` adds neural voting. `deep` also enables conditioned conformers on eligible queries. Applies to ordinary `--method precision` without `--pocket` or `--inlay`. |
+| `--rosette` | Enable site guidance, the default for `--site` and `--cocrystal-instance`. |
+| `--box-only` | Derive the same search box from `--site` or `--cocrystal-instance` and discard the marker for the rest of the run. |
+| `--wide-rank` | Search the broad candidate set for ordinary numerical boxes. Scout, Cruise and Deep select this automatically. Incompatible with Sprint. |
 | `--inlay` | Select the earlier shape-and-element site ranking without Quay or the additional guided search. |
 | `--no-fender` | Omit the final bounded local refinement. |
-| `--search-budget full\|half\|quarter` | Full search (default), or reduced starts, restarts and conformers. The default accuracy results use the full setting. |
+| `--search-budget LEVEL` | Override the profile’s starts, restarts and conformer budget with `full`, `half`, `quarter`, `eighth`, `sixteenth` or `thirtysecond`. The fraction scales native search effort. The ranker stays the same. |
 | `--pipeline` | Overlap search and ranking for a ligand library. The option requires more than one CPU thread to overlap work. |
 
-The site-guided full-search workflow uses a second guided search at half budget. Quay ranks candidates using learned scores trained on 2,807 external cross-docks. Two Ballast checkpoints and Rigging score the nine-pose shortlist, with equal standardized weights and a selection threshold of 0.15. The choice is stable across the requested output mode count. Fender repairs severe ligand–protein contacts and excessive internal strain when the proposed correction stays within its displacement bounds. It is enabled for Precision by default.
+Cruise and Deep score up to nine candidates even with `--modes 1`. Two Ballast checkpoints and Rigging vote with equal standardized weights and a selection threshold of 0.15. Deep can spend up to 60 seconds on Weft conformer generation for a marked pocket with at least four rotatable bonds in the query. On timeout it continues with the original query. All four profiles use Fender by default to repair severe contacts and internal strain.
 
 ```sh
 ./bin/docking cpu --receptor protein.pdb --site bound.sdf --ligand library.sdf \
   --pipeline --threads 2 --out-dir build/trim-library
 ```
 
-See the [release leaderboard](../benchmarks/leaderboard/RELEASE.md) for measured accuracy and the [research configurations](../benchmarks/cpu/frontier/README.md) for method details.
+See the [CPU comparisons](../benchmarks/pareto/COMPARISON.md) for accuracy and timing against other programs, [profile measurements](../benchmarks/pareto/PROFILES.md) for single queries and libraries, and the [component study](../benchmarks/pareto/COMPONENTS.md) for changes to the ranker.
 
 ### Outputs
 
@@ -65,9 +66,9 @@ Run [the worked example](workflows.md#trim-cpu-docking) after enabling the refin
 
 For successful rows in `scores.tsv`, open `baseline_pose_file` for the original order, `input_pose_file` for the selected poses before adjustment and `pose_file` for the final poses. Each mmCIF has a companion SDF with candidate IDs, original energies and displacement in Å. The first selected pose's original energy is in `input_native_score`. The `score` column stays empty because the refiner does not recompute energy at the final coordinates. Check `fallback` for small pools that retained the original predictions. Inspect `ranking.jsonl` for per-query diagnostics and the Fender record for each returned pose. The `fender` entries identify accepted rigid and strain corrections (`rigid`, `strain`, `second_move`) or a repair error. `displacement_before_fender_A` records the previous movement and `displacement_A` records movement from the selected input pose after Fender.
 
-When fewer than 24 modes are available, Trim retains the original candidate shortlist and marks the fallback. The ordinary Precision ensemble can still promote one of those candidates. Fender can adjust the retained poses when enabled. See [model fitting](../benchmarks/pose_refinement/README.md) for the optional training recipe.
+With fewer than 24 candidates, Trim keeps the native shortlist and records the fallback. The Cruise and Deep votes can still move a candidate to first place. Fender can adjust the retained poses when enabled. See [model fitting](../benchmarks/pose_refinement/README.md) for the optional training recipe.
 
-The `run.json` manifest records the workflow flags `site_extra`, `quay`, `wide_rank`, `ensemble` and `fender`, and all model digests. `ranking.jsonl` records each original shortlist, selected ensemble rank, rotatable-bond count for occupied queries, Weft generation and any conditioning timeout. Conditioned input CCDs are retained in `prepared/conditioned/`. The `site_search` field is 1.6 for the guided search and null for box-only runs. Guided runs also record the Quay model digest in `models.quay`, save the marker field in `prepared/site-field.txt`, and record its SHA-256 digest in `site_field_sha256`.
+`run.json` records the profile, search budget, ranking options, model digests and the hashes of the inputs and native binaries. For a guided run, it also records the hash of `prepared/site-field.txt`. Scout, Cruise and Deep record a Quay digest for marked sites. `ranking.jsonl` reports which poses each query produced and which one moved to first place. For queries eligible for Weft, it records any conditioning timeout. Look in `prepared/conditioned/` for the resulting CCD files.
 
 ### Mooring GPU
 

@@ -4,8 +4,9 @@ This directory holds evaluation code, test fixtures, model inputs and archived s
 
 | Question | Evidence |
 | --- | --- |
-| How did the released CPU model perform? | [Trim 0.15](leaderboard/RELEASE.md) and [its model configuration](../docs/models.md) |
-| How can I verify this checkout? | [Engine results](leaderboard/ENGINE_ONLY.md) and [verification commands](leaderboard/README.md) |
+| How does Trim compare with other engines? | [Same-host CPU comparison](pareto/COMPARISON.md) and [input checks](pareto/README.md) |
+| Which profile should I choose? | [Single queries and libraries](pareto/PROFILES.md) · [Ranking, sampling and repair](pareto/COMPONENTS.md) |
+| How can I verify this checkout? | [Current CPU tables](pareto/README.md#read-or-verify-the-tables) and [archived results](leaderboard/README.md) |
 | How were the CPU and GPU poses selected? | [CPU studies](cpu/README.md), [Mooring and Lodestar](independent/README.md), [AlignDockBench](aligndock/README.md) |
 | What were the controls and the evaluation rules? | [Common protocol](https://github.com/slavanaprienko/docking-benchmarks/blob/main/docs/protocol.md), [archived results](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/ARCHIVE.md), [corrections](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/CORRECTIONS.md) |
 

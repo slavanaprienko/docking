@@ -1,6 +1,15 @@
 # Trim — CPU docking
 
-Trim docks a query ligand into a known protein pocket. It accepts a positioned site molecule or a numerical search box. The native C++ engine performs conformational and rigid-body search, followed by chemistry-aware pose ranking and bounded physical correction. The default Precision workflow uses CPU PyTorch and LightGBM.
+Trim predicts poses for one ligand or a library in a known pocket. It runs on a CPU. The four profiles share the native C++ search, a learned archive score and a bounded local correction called Fender.
+
+| Profile | Native budget | How it chooses a pose |
+|---|---:|---|
+| `sprint` | 1/32 | Use the native ranking and adjust for the shape and elements of a positioned site molecule when available |
+| `scout` | 1/16 | Rescore with protein–ligand interaction features, tree models and a learned coordinate shift |
+| `cruise` | 1/4 | Add a neural shortlist and a three-model vote |
+| `deep` (default) | Full | Add conformers guided by the site molecule for flexible queries |
+
+The fraction controls the initial search effort. It does not scale the time spent preparing inputs or ranking poses. [Compare all measured budgets](../../benchmarks/pareto/PROFILES.md) · [See the contribution of each ranking step](../../benchmarks/pareto/COMPONENTS.md).
 
 ## Run Trim
 
@@ -11,20 +20,25 @@ Trim docks a query ligand into a known protein pocket. It accepts a positioned s
 
 Use the [installation guide](../../docs/installation.md) to build the executable and the [CPU workflow](../../docs/workflows.md#trim-cpu-docking) for single ligands, library screening and explicit search boxes.
 
-The default occupied-site workflow runs Weft for ligands with at least four RDKit rotatable bonds. Weft derives partial scaffold mappings from the site atom cloud, generates independent conformers and adds up to four frames to the search CCD. Generation has a 60-second wall-time limit. If it times out, the original CCD and Spinnaker ranking are used. Lower-flexibility queries use Spinnaker directly. Ordinary search boxes use wide ranking.
+Deep uses Weft for queries with at least four RDKit rotatable bonds. Weft aligns matching pieces of the two molecules and adds up to four conformers. If generation exceeds 60 seconds, Trim keeps the original input and uses Spinnaker. Cruise and Deep also use Spinnaker on less flexible queries in occupied pockets. With only a box, Scout, Cruise and Deep consider the full candidate set for rescoring.
 
-The final nine-pose shortlist is scored by two Ballast checkpoints and Rigging with equal standardized weights and a 0.15 selection threshold. The selected candidate is placed first before Fender corrects each requested pose. The native search seed defaults to 17, and Weft uses a fixed conformer generation seed of 17. The `--search-budget`, `--modes`, `--threads` and `--no-fender` options remain available. The calibrated `--pocket`, `--inlay` and earlier `--method` workflows use their earlier ranking procedures.
+In Cruise and Deep, two Ballast models and Rigging compare up to nine candidates. The winning pose moves to first place before Fender runs. Setting `--modes 1` still allows the models to compare the shortlist. The default native seed is 17. Weft uses its own fixed seed of 17.
+
+Use `--profile` to change the profile or `--search-budget` to keep the same ranking method while changing the search. For example, `--profile cruise --search-budget sixteenth` runs the neural vote on a smaller search. Use `--box-only` with a site molecule to measure how the same search bounds work without its shape or elements. The separate `--pocket`, `--inlay` and alternate `--method` workflows have their own scoring rules.
+
+The five [CPU requirements](../../benchmarks/requirements-cpu.txt) cover all four bundled profiles. [Tiller](tiller.py) evaluates the neural networks and [Quay](quay.py) evaluates the trees directly. For the original checkpoint readers and training tools, use the [research environment](../../docs/installation.md#verify).
 
 ## Implementation
 
 | Component | Location | Role |
 |---|---|---|
 | Native search | [`src/`](../../src/) | Conformer search, interaction fields, torsional and rigid-body optimization |
-| CPU interface | [`__main__.py`](__main__.py) | Input preparation, search configuration and pose output |
+| CPU interface | [`__main__.py`](__main__.py), [`profiles.py`](profiles.py) | Input preparation, profile selection and output |
+| Sprint | [`sprint.py`](sprint.py) | Select from the native archive with optional site guidance |
 | Candidate ranking | [`frontier.py`](frontier.py), [`quay.py`](quay.py), [`spinnaker.py`](spinnaker.py), [`physics/`](physics/) | Physical interaction features and learned candidate ordering |
 | Conditioned conformers | [`weft.py`](weft.py), [`conditioning.py`](conditioning.py) | Independent search frames inferred from the site marker |
-| Final selection | [`accurate.py`](accurate.py), [`ballast.py`](ballast.py), [`rigging.py`](rigging.py) | Three-model shortlist scoring and pose promotion |
+| Final selection | [`accurate.py`](accurate.py), [`context.py`](context.py), [`tiller.py`](tiller.py) | Compute the votes and promote the winning pose |
 | Site guidance | [`rosette.py`](rosette.py) | Geometry of the independently bound site molecule |
 | Physical correction | [`fender.py`](fender.py), [`rigid/`](rigid/) | Local pose and strain adjustments |
 
-The [release leaderboard](../../benchmarks/leaderboard/RELEASE.md) reports engine comparisons. [Model inventory](../../docs/models.md) records the bundled checkpoints. [Research configurations and per-case evidence](../../benchmarks/cpu/frontier/README.md) cover newer sampling, ranking and interaction models.
+See the [same-host comparison](../../benchmarks/pareto/COMPARISON.md) for other CPU engines and the [model inventory](../../docs/models.md) for training and parameter counts.

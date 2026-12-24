@@ -1,9 +1,10 @@
 # Trim evaluation
 
-Trim 0.15 recovered 931/2,094 valid first poses on the original panels and 390/678 on the additional cross-docks. The [release tables](../leaderboard/RELEASE.md) give the case counts for each dataset. The [model guide](../../docs/models.md) explains the search, ranking and correction stages.
+For the current release, see [Trim on the same CPU host as the other engines](../pareto/COMPARISON.md). The [single-query and library tables](../pareto/PROFILES.md) show the effect of search effort. [Paired component tests](../pareto/COMPONENTS.md) hold either the inputs or the candidate poses fixed.
 
 | Study | Local evidence |
 | --- | --- |
+| Trim 0.16 | [Verified calls, per-case outcomes and scoring procedure](../pareto/README.md) |
 | CPU control used in 0.13 | [Four original panels](outcomes.csv) and [human PoseX](../independent/outcomes.csv) |
 | Trim 0.14 | [Rosette evaluation and paired timing](v014/README.md) |
 | Trim 0.15 | [New searches on the original cases](frontier/rigging-weft-fresh-results.csv) and [measurements on added cases](extension/README.md) |

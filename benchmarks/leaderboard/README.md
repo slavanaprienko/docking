@@ -1,5 +1,9 @@
 # Docking benchmark leaderboards
 
+The [current CPU study](../pareto/README.md) measures Trim profiles and five external configurations on the same machine. Use the [comparison](../pareto/COMPARISON.md), [per-profile results](../pareto/PROFILES.md) and [component analysis](../pareto/COMPONENTS.md) for 0.16.
+
+## Archived studies
+
 | Results | Scope |
 | --- | --- |
 | [Trim 0.15 release leaderboard](RELEASE.md) | Trim and external CPU configurations across all 2,772 frozen cases |

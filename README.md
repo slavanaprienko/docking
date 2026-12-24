@@ -2,7 +2,7 @@
 
 [Trim on a CPU](docking/refine/README.md) and [Mooring on an NVIDIA GPU](docking/gpu/README.md) predict how small molecules bind in a known protein pocket.
 
-**We compare docking engines as products.** In our CPU benchmarks, every workflow starts with the same receptor, query conformer and pocket definition. If a different molecule marks the pocket, its structure is available to every workflow. Some use it to set the search box. Trim also uses its shape and chemistry to generate and rank poses. **How each product uses the available data is part of what we measure.** [Input rules and commands](#how-the-cpu-engines-use-the-pocket)
+For each CPU benchmark case, we give every engine the same receptor structure, search box, and starting conformation of the ligand to be docked (the **query ligand**). In 2,229 cross-docking cases, the receptor was crystallized with a different ligand. All workflows use this **reference ligand** to set the center and dimensions of the search box. Trim also uses its atomic coordinates and element types to generate and rank poses of the query ligand. [Input rules and commands](#how-the-cpu-engines-use-the-pocket)
 
 [Install](docs/installation.md) · [Download 0.16.0](https://github.com/slavanaprienko/docking/releases/tag/v0.16.0) · [Examples](docs/workflows.md) · [Full CPU results](benchmarks/pareto/COMPARISON.md) · [Independent benchmarks](https://github.com/slavanaprienko/docking-benchmarks)
 
@@ -65,23 +65,23 @@ Each profile has a default search budget. Use `--search-budget` to choose any of
 
 Twelve of the 24 settings lie on the observed frontier, including all four defaults. For a mean under one second, `--profile sprint --search-budget quarter` recovered **1,035 valid poses (37.3%)** at 0.984 seconds per case. Closer to full accuracy, `--profile deep --search-budget half` recovered **1,307 (47.2%)** at 2.50 seconds.
 
-Use `--panel flexible` to see both accuracy and time for the 1,500 marked pockets whose queries have at least four rotatable bonds. `--max-mean 3` prints flags for the most accurate setting that averaged at most three seconds here. Individual ligands can take longer. See the [single-pose and library timings](benchmarks/pareto/PROFILES.md) and [contributions of the individual models](benchmarks/pareto/COMPONENTS.md).
+Use `--panel flexible` to see both accuracy and time for the 1,500 cross-docking cases with a reference ligand and at least four rotatable bonds in the query ligand. `--max-mean 3` prints flags for the most accurate setting that averaged at most three seconds here. Individual ligands can take longer. See the [single-pose and library timings](benchmarks/pareto/PROFILES.md) and [contributions of the individual models](benchmarks/pareto/COMPONENTS.md).
 
 ### How the CPU engines use the pocket
 
-Consider a protein crystallized with molecule A. The task is to predict how molecule B binds to that structure. The deposited coordinates of A are available before docking. For these occupied cross-docks, B’s experimental pose stays with the evaluator. The apo and redocking controls use the pocket definitions below.
+In cross-docking, we predict how a query ligand binds to a receptor structure determined without that ligand. When a co-crystallized reference ligand is available, we remove it from the receptor before docking. Its bound pose defines the search box independently of the query ligand’s experimental pose. The Astex apo and redocking protocols use the query’s experimental pose to locate the binding site.
 
-| Starting evidence | Trim | Vina, QuickVina 2, smina and GNINA runs |
+| Protocol | Trim | Vina, QuickVina 2, smina and GNINA runs |
 |---|---|---|
-| A different molecule marks the pocket | Its bounds define the search box. Its atom positions and elements also guide sampling and ranking. | The same molecule defines the box center and dimensions supplied to the program. |
-| Astex apo | A 24 Å cube centered on matched pocket residues identified with the native ligand | Same box |
-| PoseBusters and PoseX-SD redocking | A 24 Å cube centered on the experimental ligand’s centroid | Same box |
+| Cross-docking with a co-crystallized reference ligand | Search box plus the atomic coordinates and element types of the reference ligand | Same search box, supplied as its center and dimensions |
+| Astex apo | A 24 Å cube centered on receptor residues matched to those around the query ligand in its crystal structure | Same box |
+| PoseBusters and PoseX-SD redocking | A 24 Å cube centered on the centroid of the query ligand’s heavy atoms in its crystal structure | Same box |
 
-For occupied pockets, each box spans the molecule’s heavy atoms plus 4 Å on each side, with a minimum width of 20 Å per axis. Trim accepts `--site site.sdf`. Add `--box-only` to keep the same bounds and disable all further use of the reference molecule. See the [CPU protocol](benchmarks/pareto/README.md), [box definitions](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docs/protocol.md#information-available-at-inference) and [comparator commands](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docking_benchmarks/cpu/launch.py).
+When a reference ligand is available, we extend the box 4 Å beyond its outermost heavy atoms in each direction, with a minimum width of 20 Å per axis. Use `--site site.sdf` for reference-guided docking in Trim. Add `--box-only` to use the same box and discard the reference ligand before pose generation and ranking. See the [CPU protocol](benchmarks/pareto/README.md), [box definitions](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docs/protocol.md#information-available-at-inference) and [comparator commands](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docking_benchmarks/cpu/launch.py).
 
-The default Deep profile combines physics-inspired native search with marker-conditioned conformer sampling (Weft), a learned chemical and geometric score (Quay), contextual shortlist ranking (Spinnaker, Ballast and Rigging) and bounded local correction (Fender). [Trim implementation](docking/refine/README.md) · [Profile comparisons](benchmarks/pareto/COMPARISON.md) · [PoseX alignment and information protocol](benchmarks/independent/README.md).
+The default Deep profile combines physics-inspired native search with conformer sampling guided by the reference ligand (Weft), a learned chemical and geometric score (Quay), contextual shortlist ranking (Spinnaker, Ballast and Rigging) and bounded local correction (Fender). [Trim implementation](docking/refine/README.md) · [Profile comparisons](benchmarks/pareto/COMPARISON.md) · [PoseX alignment and information protocol](benchmarks/independent/README.md).
 
-How much does the pocket marker help? On the 2,229 occupied cross-docks, Deep recovered **772** valid first poses from the box alone and **1,091** when it could also use the molecule’s shape and chemistry. With identical bounds, that adds 14.3 percentage points. [Paired results and confidence intervals](benchmarks/pareto/COMPARISON.md#pocket-marker)
+On 2,229 cross-docks with identical search boxes, Deep recovered **772** valid first poses with the box alone and **1,091** with guidance from the reference ligand, a gain of 14.3 percentage points. [Paired results and confidence intervals](benchmarks/pareto/COMPARISON.md#pocket-marker)
 
 ### AlignDockBench
 
@@ -101,7 +101,7 @@ Other methods' numbers are from [Bergues et al., Table 1](https://arxiv.org/html
 
 We expanded the PoseX-CD, Wierbowski and Tide panels from 674 to 1,352 cross-docks. The [independent benchmark repository](https://github.com/slavanaprienko/docking-benchmarks) publishes those 678 additions alongside the 2,094 original cases, the commands, the evaluator and the results for other engines. Docking runs without a benchmark checkout.
 
-Two additional tests reverse the direction of 488 Astex cross-docks and add 352 PoseX-SD redocks. The [full report](benchmarks/pareto/COMPARISON.md#additional-tests) keeps those results separate and repeats 16 Astex cases with a different pocket marker. The [offline chart](benchmarks/pareto/README.md#explore-the-table-offline) also lets you inspect all 3,612 cases together, remove repeated inputs and retired structures, or restrict the analysis to cross-docking.
+Two additional tests reverse the direction of 488 Astex cross-docks and add 352 PoseX-SD redocks. The [full report](benchmarks/pareto/COMPARISON.md#additional-tests) keeps those results separate and repeats 16 Astex cases with a different reference ligand. The [offline chart](benchmarks/pareto/README.md#explore-the-table-offline) also lets you inspect all 3,612 cases together, remove repeated inputs and retired structures, or restrict the analysis to cross-docking.
 
 ## GPU benchmarks
 
@@ -120,7 +120,7 @@ Mooring searches 1,024 placements, scores candidates with three neural networks 
 | Uni-Dock 2 | 123/463 (26.6%) | 125/463 | 0 | 2.94 |
 | SurfDock | 119/463 (25.7%) | 168/463 | 0 | 3.02 |
 
-Lodestar reranks Mooring's candidates by matching chemical substructures to the site molecule. The nine-hit difference from GNINA has a group-bootstrap 95% interval of −4.1 to +8.7 percentage points. Its two-second matching limit can affect [repeatability](benchmarks/independent/README.md#ranking-replay).
+Lodestar reranks Mooring's candidates by matching chemical substructures to the reference ligand. The nine-hit difference from GNINA has a group-bootstrap 95% interval of −4.1 to +8.7 percentage points. Its two-second matching limit can affect [repeatability](benchmarks/independent/README.md#ranking-replay).
 
 GPU batch times measure seconds between successful outputs on shared hardware with varying worker counts and search budgets. [GPU comparison protocol](benchmarks/independent/README.md).
 
@@ -136,7 +136,7 @@ python -m pip install -r benchmarks/requirements-cpu.txt
 ./bin/docking profiles
 ```
 
-Try a six-molecule library against trypsin. Benzamidine marks the pocket at instance C and also appears in the library, so use this example as an installation check.
+Try a six-molecule library against trypsin. The co-crystallized ligand, benzamidine (instance C), also appears in the library. Use this example to check your installation.
 
 ```sh
 ./bin/docking cpu --profile cruise \

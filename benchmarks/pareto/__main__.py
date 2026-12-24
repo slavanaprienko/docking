@@ -77,6 +77,10 @@ def main():
     if baselines:
         docs["COMPARISON.md"] = comparisons(study, nine, baselines)
         docs["comparison.csv"] = comparison_csv(study, nine, baselines)
+    if args.check or baselines:
+        from .figure import render
+        text = docs["comparison.csv"] if baselines else (ROOT / "comparison.csv").read_text(encoding="utf-8")
+        docs["frontier.svg"] = render(text)
     for name, content in docs.items():
         path = ROOT / name
         if args.check:

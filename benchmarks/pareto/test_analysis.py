@@ -86,6 +86,13 @@ class StatisticsTests(unittest.TestCase):
         rows = head + "".join(
             f"{subset},{method},20,10,50.0000,13,1,19,1,1,1,1\n"
             for subset in ("All cases", *FAMILIES.values()) for method in set(NAMES.values()) | CONTROLS)
+        from .figure import render
+        from xml.etree import ElementTree
+
+        # Even identical accuracy and runtime for all settings give a valid chart.
+        svg = ElementTree.fromstring(render(rows))
+        self.assertEqual(len(svg.findall(".//{*}g[@class='measurement']")), 35)
+        self.assertEqual(len(svg.findall(".//{*}polyline")), 1)
         main, families = readme_tables(rows)
         for block in (main, families):
             self.assertEqual(len(block.splitlines()), 12)

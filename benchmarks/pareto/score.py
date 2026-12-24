@@ -9,11 +9,16 @@ from pathlib import Path
 from types import SimpleNamespace
 import sys
 
+from .companion import EXTRA
 from .run import molecule, order
 from .stage import PANELS, sha
 
 
 def answer_dir(base, panel):
+    if panel in ("astex-reverse", "redocking"):
+        return base / "work/prepared" / panel / "answers"
+    if panel == "astex-sites":
+        return base / "work/astex-answers"
     if panel.startswith("posex"):
         return base / "sources/posex_set.zip"
     if panel == "tide":
@@ -145,7 +150,7 @@ def main():
     p.add_argument("--reference", type=Path, help="Also score a second run on the same cases")
     p.add_argument("--library", type=Path, help="Score all batched predictions under the same protocol")
     p.add_argument("--workers", type=int, default=1)
-    p.add_argument("--panels", nargs="+", choices=PANELS, default=PANELS)
+    p.add_argument("--panels", nargs="+", choices=(*PANELS, *EXTRA), default=PANELS)
     args = p.parse_args()
     if args.workers < 1 or len(set(args.panels)) != len(args.panels):
         p.error("Provide distinct panels and at least one scoring worker")

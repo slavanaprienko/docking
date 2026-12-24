@@ -35,6 +35,10 @@ from .generate import BINARY, LIBRARY, WEIGHTS
 MODEL = WEIGHTS / "refinement"
 MOVEMENT = {
     "slip": {},
+    "team": dict(steering=1.0, support=0.0),
+    "dual": dict(steering=1.0, support=0.45),
+    "joint": dict(steering=1.0, support=0.0, learned=1.0, stiffness=5.0),
+    "half": dict(steering=0.5, support=0.0, learned=1.0, stiffness=5.0),
     "drive": dict(strength=1.5, support=0.0),
     "turn": dict(learned=1.0, support=0.65, stiffness=5.0),
     "helm": dict(learned=1.0, support=0.0, stiffness=5.0),
@@ -231,7 +235,9 @@ def load_models(trees, graphs):
     )
 
 
-def evaluate(problem, pool, archive, models, native, methods, fusion=None, coefficients=None, helm=()):
+def evaluate(
+    problem, pool, archive, models, native, methods, fusion=None, coefficients=None, helm=(), tern=()
+):
     rec, chain, lig, els = problem.receptor, problem.chain, problem.ligand, problem.elements
     if archive is None:
         fallback = accurate.predict(
@@ -255,9 +261,14 @@ def evaluate(problem, pool, archive, models, native, methods, fusion=None, coeff
         order = box.propose(native, pool, archive, tree) if expanded and fusion is None else archive.ordinary
         ranked = box.adjust(rec, lig, pool, archive, order[:width], MODEL, LIBRARY, chain)
         neural, selected = box.neural_votes(MODEL, rec, lig, problem.names, ranked, els, native, chain)
-        graph = []
+        graph, steering = [], None
         if requested - {"release", "wide", "tree", "argmax", "taper"}:
-            graph = box.graph_votes(models, rec, lig, problem.names, archive, ranked, native, chain)
+            voters = tuple(box.network(f, s) for f, s in tern)
+            graph = box.graph_votes(
+                models, rec, lig, problem.names, archive, ranked, native, chain, steers=voters
+            )
+            if voters:
+                graph, steering = graph
         scores = tree[ranked.indices]
         calibration = movement = None
         if requested & MOVEMENT.keys():
@@ -293,7 +304,7 @@ def evaluate(problem, pool, archive, models, native, methods, fusion=None, coeff
             if name in MOVEMENT:
                 scale = sum(coefficients[:-1])
                 candidate = shearwater.correct(
-                    native, movement, ranked, calibration / scale, **MOVEMENT[name]
+                    native, movement, ranked, calibration / scale, proposal=steering, **MOVEMENT[name]
                 )
             result[name] = box.choose(candidate, int(best), 9, method=name)
     return result
@@ -322,7 +333,16 @@ def infer(row, *, args):
                     pool, archive = fusion.pool, fusion.archive
                     extra["sources"] = fusion.source[fusion.archive.ordinary].tolist()
             ranked = evaluate(
-                prep, pool, archive, models, native, args.methods, fusion, args.coefficients, args.helm
+                prep,
+                pool,
+                archive,
+                models,
+                native,
+                args.methods,
+                fusion,
+                args.coefficients,
+                args.helm,
+                args.tern,
             )
             corrected, results = {}, {}
             for name in args.methods:
@@ -374,6 +394,8 @@ def run(args):
             raise ValueError("Calibration must use finite weights with positive overall influence")
     if any(MOVEMENT[k].get("learned") for k in set(args.methods) & MOVEMENT.keys()) and not args.helm:
         raise ValueError("Provide a trained Helm model for learned corrections")
+    if any(MOVEMENT[k].get("steering") for k in set(args.methods) & MOVEMENT.keys()) and not args.tern:
+        raise ValueError("Supply Tern weights for an atom-level recommendation")
     if not args.trees and set(args.methods) & {
         "keep9",
         "keep",
@@ -391,6 +413,7 @@ def run(args):
     args.trees = tuple((str(p), sha(p)) for p in args.trees)
     args.graphs = tuple((str(p), sha(p)) for p in args.graphs)
     args.helm = tuple((str(p), sha(p)) for p in args.helm)
+    args.tern = tuple((str(p), sha(p)) for p in args.tern)
     args.output.mkdir(parents=True, exist_ok=False)
     for panel in args.panels:
         for method in args.methods:
@@ -398,6 +421,7 @@ def run(args):
     config = dict(
         coefficients=args.coefficients,
         helm=[k[1] for k in args.helm],
+        tern=[k[1] for k in args.tern],
         trees=[k[1] for k in args.trees],
         graphs=[k[1] for k in args.graphs],
         budget=args.budget,
@@ -437,6 +461,7 @@ if __name__ == "__main__":
     p.add_argument("--trees", type=Path, action="append", default=[])
     p.add_argument("--graphs", type=Path, action="append", default=[])
     p.add_argument("--helm", type=Path, action="append", default=[])
+    p.add_argument("--tern", type=Path, action="append", default=[])
     p.add_argument("--search", choices=["ordinary", "kestrel", "shapes", "contacts"], default="ordinary")
     p.add_argument("--budget", choices=BUDGETS, default="full")
     p.add_argument("--seed", type=int, default=17)

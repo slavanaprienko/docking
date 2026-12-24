@@ -13,7 +13,7 @@ import numpy as np
 
 from benchmarks.run import read_ccd_block
 from docking.inputs import heavy_graph
-from docking.refine import helm, shearwater as S, precision as P
+from docking.refine import tern, helm, shearwater as S, precision as P
 from docking.refine.rigid._map import _controlled
 from docking.refine.rigid._models import load
 from docking.refine.rigid._twist import project
@@ -27,7 +27,7 @@ def errors(x, reference, symmetries):
     return np.sqrt(np.square(residual).mean(1))
 
 
-def measure(case, *, root, movement):
+def measure(case, *, root, movement, steering):
     key, quality = case
     q, d = key.split("__")
     ligand = root / "ligands" / (q + ".cif")
@@ -39,8 +39,18 @@ def measure(case, *, root, movement):
             raise ValueError("Mismatched query")
         x = data["xyz"][:24].astype(float)
         reference = data["reference"]
-        if movement:
+        if movement or steering:
             center, atom = data["box"][0], data["atom"][:24]
+        if steering:
+            features = data["features"][:24]
+            edges = data["edges"]
+            proposal = np.mean(
+                [
+                    tern.predict(tern.load(path, checksum), atom, edges, features, x, explain=True)[2]
+                    for path, checksum in steering
+                ],
+                axis=0,
+            )
     native = P.library(LIBRARY)
     models = load(WEIGHTS / "refinement" / "rigid")
     receptor, rows, gaps, force, local, vectors = S.directions(native, rec, ligand, names, x, models)
@@ -70,6 +80,17 @@ def measure(case, *, root, movement):
             ("posterior", force + 0.8 * shifts, 4.0),
             ("short", 0.6 * force, 6.0),
         ]
+    if steering:
+        corrections.extend(
+            [
+                ("steer", proposal, 4.0),
+                ("team", proposal + force, 4.0),
+                ("trust", 0.65 * proposal + force, 4.0),
+                ("dual", proposal + 0.45 * shifts + force, 4.0),
+            ]
+        )
+        if movement:
+            corrections.extend([("joint", learned + proposal, 5.0), ("half", learned + 0.5 * proposal, 5.0)])
     for label, field, stiffness in corrections:
         beta = S.solve(joint, field, stiffness=stiffness)
         output[label], _ = S.safe_move(native, receptor, rows, x, structure, gaps, beta)
@@ -84,7 +105,8 @@ def run(args):
     start = monotonic()
     collected = []
     movement = [(f, sha256(f.read_bytes()).hexdigest()) for f in args.helm]
-    fn = partial(measure, root=args.root, movement=movement)
+    steering = [(f, sha256(f.read_bytes()).hexdigest()) for f in args.tern]
+    fn = partial(measure, root=args.root, movement=movement, steering=steering)
     with ProcessPoolExecutor(args.workers) as pool:
         for i, r in enumerate(pool.map(fn, zip(base["pair"], quality), chunksize=3), 1):
             collected.append(r)
@@ -121,5 +143,6 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("--model", action="append", type=Path, required=True)
     p.add_argument("--helm", type=Path, action="append", default=[])
+    p.add_argument("--tern", type=Path, action="append", default=[])
     p.add_argument("--workers", type=int, default=3)
     run(p.parse_args())

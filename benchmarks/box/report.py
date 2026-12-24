@@ -83,9 +83,30 @@ def outcomes(files, cases):
     return dict(methods)
 
 
-def summary(files, baseline, *, repeats=10000):
+def published(base, cases):
+    """Reuse only verified decisions for these same cases from the earlier host."""
+    from benchmarks.pareto.nine_audit import Study
+
+    old = Study()
+    outputs = {"0.16/" + name: v for name, v in old.trim.items() if name.endswith("-box")}
+    if base is not None:
+        outputs.update(old.comparators(base))
+    if any(old.cases[key] != (c.site, c.group) for key, c in cases.items()):
+        raise ValueError("Published comparison groups changed")
+    return {
+        name: {key: Score(v[key].pose, v[key].near, v[key].hit, bool(v[key].error)) for key in cases}
+        for name, v in outputs.items()
+    }
+
+
+def summary(files, baseline, *, repeats=10000, baselines=None, include_previous=False):
     cases = registration()
     methods = outcomes(files, cases)
+    if include_previous or baselines is not None:
+        older = published(baselines, cases)
+        if methods.keys() & older.keys():
+            raise ValueError("Name collision with previous method")
+        methods.update(older)
     original = methods[baseline]
     contrasts = [(original, scores) for scores in methods.values()]
     bands = intervals(cases, contrasts, repeats=repeats)
@@ -107,6 +128,9 @@ def summary(files, baseline, *, repeats=10000):
             changed=len(distinct),
             gained=len(success - previous),
             lost=len(previous - success),
+            cross_docks=sum(k[0] != "posebusters" for k in success),
+            original=sum(not k[0].endswith("-added") for k in success),
+            additions=sum(k[0].endswith("-added") for k in success),
             delta_pp=100.0 * (len(success) - len(previous)) / len(scored),
             interval_pp=interval,
             equal_group_delta_pp=100.0 * sum(means) / len(means),
@@ -124,5 +148,20 @@ if __name__ == "__main__":
     parser.add_argument("scores", nargs="+", type=Path)
     parser.add_argument("--baseline", default="archive/release")
     parser.add_argument("--repeats", type=int, default=10000)
+    parser.add_argument("--previous", action="store_true", help="Include the 0.16 box controls")
+    parser.add_argument(
+        "--baselines", type=Path, help="Also check the independent docking-benchmarks checkout"
+    )
     args = parser.parse_args()
-    print(json.dumps(summary(args.scores, args.baseline, repeats=args.repeats), indent=2))
+    print(
+        json.dumps(
+            summary(
+                args.scores,
+                args.baseline,
+                repeats=args.repeats,
+                baselines=args.baselines,
+                include_previous=args.previous,
+            ),
+            indent=2,
+        )
+    )

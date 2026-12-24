@@ -223,9 +223,21 @@ def prepare(native, receptor, ligand, graph, x, model_dir, chain, center, weight
     return Local(rec, rows, gaps, structure, frame(x, structure), field, learned)
 
 
-def correct(native, context, ranked, quality, *, strength=1.0, support=0.8, learned=0.0, stiffness=4.0):
+def correct(
+    native,
+    context,
+    ranked,
+    quality,
+    *,
+    strength=1.0,
+    support=0.8,
+    learned=0.0,
+    stiffness=4.0,
+    proposal=None,
+    steering=0.0,
+):
     """Correct the shortlisted coordinates while keeping every ranking decision fixed."""
-    if not np.isfinite([strength, support, learned]).all() or not 0.0 <= learned <= 1.0:
+    if not np.isfinite([strength, support, learned, steering]).all() or not 0.0 <= learned <= 1.0:
         raise ValueError("Invalid correction weights")
     x = ranked.input_xyz
     force = context.force
@@ -234,6 +246,10 @@ def correct(native, context, ranked, quality, *, strength=1.0, support=0.8, lear
             raise ValueError("The learned motion requires a Helm checkpoint")
         force = (1.0 - learned) * force + learned * context.learned
     field = strength * force + support * drift(x, quality)
+    if steering:
+        if proposal is None or proposal.shape != x.shape or not np.isfinite(proposal).all():
+            raise ValueError("Expected an atom-level recommendation per candidate")
+        field = field + steering * proposal
     step = solve(context.jacobian, field, stiffness=stiffness)
     moved, factors = safe_move(native, context.receptor, context.rows, x, context.joints, context.gaps, step)
     displacement = np.sqrt(np.square(moved - x).sum(2).mean(1))
@@ -247,6 +263,7 @@ def correct(native, context, ranked, quality, *, strength=1.0, support=0.8, lear
             support=support,
             learned=learned,
             stiffness=stiffness,
+            steering=steering,
         ),
     )
     return replace(ranked, xyz=moved, diagnostics=details)

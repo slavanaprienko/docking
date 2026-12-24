@@ -107,14 +107,29 @@ def adjust(receptor, ligand, pool, archive, order, model_dir, library_path, chai
     return P.Refined(ids, initial, moved, energy[ids].copy(), info)
 
 
-def graph_votes(models, receptor, ligand, names, archive, adjusted, native, chain):
+def graph_votes(models, receptor, ligand, names, archive, adjusted, native, chain, *, steers=()):
     # The new networks see the original coordinates for which archive chemistry
     # was computed. The existing selector sees their rigid adjustments.
-    if not models.graphs:
+    if not models.graphs and not steers:
         return []
     local, edges = atom_features(receptor, ligand, names, adjusted.input_xyz, native=native, chain=chain)
     local = local.astype(np.float16).astype(np.float32)
     descriptors = archive.matrix[adjusted.indices]
+    if steers:
+        votes, corrections = [], []
+        directions = {}
+        for model in steers:
+            if model.version != tern.VERSION:
+                raise ValueError("Only Tern checkpoints predict directional votes")
+            vote, _, field = model.predict(local, edges, descriptors, adjusted.input_xyz, explain=True)
+            directions[id(model.weights)] = vote
+            corrections.append(field)
+        for model in models.graphs:
+            value = directions.get(id(model.weights))
+            if value is None:
+                value = model.predict(local, edges, descriptors, adjusted.input_xyz)
+            votes.append(value)
+        return votes, np.mean(corrections, axis=0)
     return [model.predict(local, edges, descriptors, adjusted.input_xyz) for model in models.graphs]
 
 

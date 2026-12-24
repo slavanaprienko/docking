@@ -64,14 +64,34 @@ def panel(row, root):
         return data["label"][:24], adjusted_label, nine, first, wide, longer
 
 
-def baseline(root, upto, workers, out):
+def baseline(root, upto, workers, out, *, prefix=None):
     start = monotonic()
     groups, _ = roster(root, upto)
     valid = groups["valid"]
     job = partial(panel, root=root)
     results = []
+    if prefix is not None:
+        with np.load(prefix) as data:
+            pairs = data["pair"].tolist()
+            if pairs != [r["pair"] for r in valid[: len(pairs)]]:
+                raise ValueError("Expected the same external prefix in the same order")
+            if data["redock"].tolist() != [r["redock"] for r in valid[: len(pairs)]] or data[
+                "family"
+            ].tolist() != [r["family"] for r in valid[: len(pairs)]]:
+                raise ValueError("The external validation groups changed")
+            names = ["y", "adjusted", "nine", "chosen", "wide", "chosen_wide"]
+            results.extend(zip(*(data[name] for name in names), strict=True))
+        if len(results) != len(pairs):
+            raise ValueError("Missing external decisions")
+        # The prefix is useful for large nested evaluations. Validate a panel
+        # of independent recomputations before appending any new rows.
+        for i in np.linspace(0, len(results) - 1, min(12, len(results)), dtype=int):
+            if any(not np.array_equal(a, b) for a, b in zip(job(valid[i]), results[i], strict=True)):
+                raise ValueError("A previous baseline changed on replay")
+        print("Replayed and reused", len(results), flush=True)
+    begin = len(results)
     with ProcessPoolExecutor(workers) as pool:
-        for k, result in enumerate(pool.map(job, valid, chunksize=3), 1):
+        for k, result in enumerate(pool.map(job, valid[begin:], chunksize=3), begin + 1):
             results.append(result)
             if k % 400 == 0 or k == len(valid):
                 print("Processed", k, round(monotonic() - start, 1), flush=True)
@@ -153,12 +173,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("file", type=Path)
     p.add_argument("--root", type=Path)
+    p.add_argument("--prefix", type=Path)
     p.add_argument("--model", type=Path, action="append")
     p.add_argument("--workers", type=int, default=3)
     p.add_argument("--upto", type=int)
     p.add_argument("--cutoff", type=float, default=2.0)
     args = p.parse_args()
     if args.root:
-        baseline(args.root, args.upto, args.workers, args.file)
+        baseline(args.root, args.upto, args.workers, args.file, prefix=args.prefix)
     else:
         compare(args.file, {path.name: path for path in args.model}, args.cutoff)

@@ -1,0 +1,156 @@
+{
+  "best": {
+    "base": 8276,
+    "change": -0.12427406013011932,
+    "epoch": 15,
+    "hits": 9636,
+    "poses": 24978,
+    "within1": 1726
+  },
+  "epochs": [
+    {
+      "base": 8276,
+      "change": -0.08822426199913025,
+      "epoch": 1,
+      "hits": 9256,
+      "poses": 24978,
+      "within1": 1584
+    },
+    {
+      "base": 8276,
+      "change": -0.09926658123731613,
+      "epoch": 2,
+      "hits": 9410,
+      "poses": 24978,
+      "within1": 1624
+    },
+    {
+      "base": 8276,
+      "change": -0.10518033057451248,
+      "epoch": 3,
+      "hits": 9468,
+      "poses": 24978,
+      "within1": 1652
+    },
+    {
+      "base": 8276,
+      "change": -0.11277810484170914,
+      "epoch": 4,
+      "hits": 9513,
+      "poses": 24978,
+      "within1": 1669
+    },
+    {
+      "base": 8276,
+      "change": -0.11508113145828247,
+      "epoch": 5,
+      "hits": 9532,
+      "poses": 24978,
+      "within1": 1668
+    },
+    {
+      "base": 8276,
+      "change": -0.11813382059335709,
+      "epoch": 6,
+      "hits": 9583,
+      "poses": 24978,
+      "within1": 1690
+    },
+    {
+      "base": 8276,
+      "change": -0.11949829012155533,
+      "epoch": 7,
+      "hits": 9584,
+      "poses": 24978,
+      "within1": 1698
+    },
+    {
+      "base": 8276,
+      "change": -0.12237120419740677,
+      "epoch": 8,
+      "hits": 9629,
+      "poses": 24978,
+      "within1": 1706
+    },
+    {
+      "base": 8276,
+      "change": -0.12007759511470795,
+      "epoch": 9,
+      "hits": 9605,
+      "poses": 24978,
+      "within1": 1704
+    },
+    {
+      "base": 8276,
+      "change": -0.12115035206079483,
+      "epoch": 10,
+      "hits": 9582,
+      "poses": 24978,
+      "within1": 1730
+    },
+    {
+      "base": 8276,
+      "change": -0.12285663932561874,
+      "epoch": 11,
+      "hits": 9620,
+      "poses": 24978,
+      "within1": 1716
+    },
+    {
+      "base": 8276,
+      "change": -0.12165220826864243,
+      "epoch": 12,
+      "hits": 9609,
+      "poses": 24978,
+      "within1": 1711
+    },
+    {
+      "base": 8276,
+      "change": -0.12225154787302017,
+      "epoch": 13,
+      "hits": 9604,
+      "poses": 24978,
+      "within1": 1723
+    },
+    {
+      "base": 8276,
+      "change": -0.1242024227976799,
+      "epoch": 14,
+      "hits": 9635,
+      "poses": 24978,
+      "within1": 1728
+    },
+    {
+      "base": 8276,
+      "change": -0.12427406013011932,
+      "epoch": 15,
+      "hits": 9636,
+      "poses": 24978,
+      "within1": 1726
+    },
+    {
+      "base": 8276,
+      "change": -0.12385884672403336,
+      "epoch": 16,
+      "hits": 9626,
+      "poses": 24978,
+      "within1": 1730
+    }
+  ],
+  "options": {
+    "batch": 48,
+    "epochs": 16,
+    "lr": 0.0015,
+    "readers": 2,
+    "seed": 127,
+    "threads": 3,
+    "upto": 19200,
+    "width": 96
+  },
+  "parameters": 54185,
+  "poses": 70931,
+  "train": 12966,
+  "valid": 4745,
+  "version": "helm-1",
+  "weights": "7a34a01567bfda47138c6daaae41f2f9992b9da506d097525cd6a3cabc1e6552"
+}

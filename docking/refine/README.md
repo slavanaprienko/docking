@@ -1,46 +1,54 @@
-# Trim — CPU docking
+# Trim CPU docking
 
-Trim predicts poses for one ligand or a library in a known pocket. It runs on a CPU. The four profiles share the native C++ search, a learned archive score and a bounded local correction called Fender.
+Trim predicts poses of a query ligand in a known protein pocket. Every profile runs the C++ search and a learned native pose score. The profile controls the number of search starts and the work Trim spends selecting a pose. The pocket input determines which information it can use.
 
-| Profile | Native budget | How it chooses a pose |
-|---|---:|---|
-| `sprint` | 1/32 | Use the native ranking and adjust for the shape and elements of a positioned site molecule when available |
-| `scout` | 1/8 | Rescore with protein–ligand interaction features, tree models and a learned coordinate shift |
-| `cruise` | 1/4 | Add a neural shortlist and a three-model vote |
-| `deep` (default) | Full | Add conformers guided by the site molecule for flexible queries |
+| Profile | Default search | Box only | Reference ligand |
+|---|---:|---|---|
+| `sprint` | 1/32 | Native ranking | Native ranking with a correction for the reference ligand’s shape and elements |
+| `scout` | 1/8 | Compare poses with Sounder and Gannet | Rescore contacts and reference geometry with Quay |
+| `cruise` | 1/4 | Add the neural ensemble and local motion model | Use Spinnaker to make a shortlist and three networks to choose the first pose |
+| `deep` | Full | Use Cruise’s scoring models with the full search | Also generate conformers guided by the reference ligand for eligible flexible queries |
 
-The fraction controls the initial search effort. It does not scale the time spent preparing inputs or ranking poses. [Compare all measured budgets](../../benchmarks/pareto/COMPARISON.md) · [See the contribution of each ranking step](../../benchmarks/pareto/COMPONENTS.md).
+Use `--profile deep` for the default search. A separate `--search-budget` option changes the number of search starts, restarts and initial conformers. It leaves the profile’s ranking method in place. Preparation, scoring and output also take time.
 
-Run `./bin/docking profiles` to see measured accuracy and time for the presets. Use `./bin/docking profiles --frontier` to compare the best tradeoffs across all 24 search and ranking combinations. The [command reference](../../docs/command-reference.md#compare-cpu-profiles) explains how to filter by mean time.
+[Install](../../docs/installation.md) · [Measured accuracy and latency](../../benchmarks/trim/COMPARISON.md) · [Profile browser](../../docs/command-reference.md#compare-cpu-profiles) · [Model inventory](../../docs/models.md)
 
-## Run Trim
+## Define the binding pocket
+
+Supply the center and edge lengths of a rectangular box in ångströms. Replace these example values with the coordinates of your binding site.
 
 ```sh
-./bin/docking cpu --receptor protein.pdb --site bound.sdf \
-  --ligand library.smi --threads 4 --out-dir build/trim-run
+./bin/docking cpu --receptor protein.pdb --ligand library.smi \
+  --center 12.5 -4.0 8.0 --size 22 20 24 --out-dir build/trim-box
 ```
 
-Use the [installation guide](../../docs/installation.md) to build the executable and the [CPU workflow](../../docs/workflows.md#trim-cpu-docking) for single ligands, library screening and explicit search boxes.
+If you know the bound pose of another ligand in the same coordinate frame, pass it to `--site`. To compare the two input modes, repeat the command with `--box-only`. The second run uses the same box and drops the reference coordinates before search and scoring.
 
-Deep uses Weft for queries with at least four RDKit rotatable bonds. Weft aligns matching pieces of the two molecules and adds up to four conformers. If generation exceeds 60 seconds, Trim keeps the original input and uses Spinnaker. Cruise and Deep also use Spinnaker on less flexible queries in occupied pockets. With only a box, Scout, Cruise and Deep consider the full candidate set for rescoring.
+```sh
+./bin/docking cpu --receptor protein.pdb --ligand library.smi \
+  --site reference.sdf --out-dir build/trim-guided
+./bin/docking cpu --receptor protein.pdb --ligand library.smi \
+  --site reference.sdf --box-only --out-dir build/trim-bounds
+```
 
-In Cruise and Deep, two Ballast models and Rigging compare up to nine candidates. The winning pose moves to first place before Fender runs. Setting `--modes 1` still allows the models to compare the shortlist. The default native seed is 17. Weft uses its own fixed seed of 17.
+For a co-crystal in one mmCIF file, use `--cocrystal-instance` to select the reference ligand. See the [trypsin example](../../docs/workflows.md#trim-cpu-docking). Keep the experimental query pose separate for evaluation.
 
-Use `--profile` to change the profile or `--search-budget` to keep the same ranking method while changing the search. For example, `--profile cruise --search-budget sixteenth` runs the neural vote on a smaller search. Use `--box-only` with a site molecule to measure how the same search bounds work without its shape or elements. The separate `--pocket`, `--inlay` and alternate `--method` workflows have their own scoring rules.
+## How Trim chooses a pose
 
-The five [CPU requirements](../../benchmarks/requirements-cpu.txt) cover all four bundled profiles. [Tiller](tiller.py) evaluates the neural networks and [Quay](quay.py) evaluates the trees directly. For the original checkpoint readers and training tools, use the [research environment](../../docs/installation.md#verify).
+**Box only.** [Passage](passage.py) compares 24 candidates when the search returns enough poses. [Sounder](sounder.py) scores interactions and agreement between placements. [Gannet](gannet.py) uses the ligand graph to estimate how well each atom fits. Scout gives these models equal weight. Cruise and Deep add the Ballast and Rigging networks. Their relative weights come from [external calibration](../../benchmarks/box/README.md).
 
-## Implementation
+[Helm](helm.py) predicts how the candidates could move. [Shearwater](shearwater.py) applies translations, rotations and torsions about eligible bonds. The neural ensemble scores the corrected poses. [Crosswind](crosswind.py) assesses agreement among the resulting poses in the receptor frame, accounting for molecular symmetry and discounting near-duplicates. If a search yields fewer than 24 candidates, Trim uses the available poses and records `short-archive` in `ranking.jsonl`.
 
-| Component | Location | Role |
-|---|---|---|
-| Native search | [`src/`](../../src/) | Conformer search, interaction fields, torsional and rigid-body optimization |
-| CPU interface | [`__main__.py`](__main__.py), [`profiles.py`](profiles.py) | Input preparation, profile selection and output |
-| Sprint | [`sprint.py`](sprint.py) | Select from the native archive with optional site guidance |
-| Candidate ranking | [`frontier.py`](frontier.py), [`quay.py`](quay.py), [`spinnaker.py`](spinnaker.py), [`physics/`](physics/) | Physical interaction features and learned candidate ordering |
-| Conditioned conformers | [`weft.py`](weft.py), [`conditioning.py`](conditioning.py) | Independent search frames inferred from the site marker |
-| Final selection | [`accurate.py`](accurate.py), [`context.py`](context.py), [`tiller.py`](tiller.py) | Compute the votes and promote the winning pose |
-| Site guidance | [`rosette.py`](rosette.py) | Geometry of the independently bound site molecule |
-| Physical correction | [`fender.py`](fender.py), [`rigid/`](rigid/) | Local pose and strain adjustments |
+**With a reference ligand.** [Rosette](rosette.py) compares the query placements to the heavy-atom positions and elements of the reference ligand. [Quay](quay.py) evaluates learned interaction terms. Cruise and Deep use [Spinnaker](spinnaker.py) to select candidates. When the query has at least four rotatable bonds, Deep can instead use [Weft](weft.py) to align compatible substructures and add up to four conformers. If generation exceeds 60 seconds, Trim keeps the starting input and uses Spinnaker. Two Ballast models and Rigging compare up to nine shortlisted poses.
 
-See the [same-host comparison](../../benchmarks/pareto/COMPARISON.md) for other CPU engines and the [model inventory](../../docs/models.md) for training and parameter counts.
+**Both modes.** [Fender](fender.py) limits severe clashes and internal strain before writing the result. The `--modes` flag limits output. Asking for one pose still allows the model to compare the internal shortlist. The default native search seed is 17. Weft uses its own fixed seed of 17.
+
+## Inspect a run
+
+- `scores.tsv` records one row per input molecule. Use the identifiers to find the ranked SDF files in `poses/`.
+- `run.json` records the pocket, parameters, package versions and model hashes.
+- `ranking.jsonl` records the selected candidates and ranking diagnostics. For example, `box_selector` identifies the box-only scoring path.
+
+Use `./bin/docking profiles --frontier --box-only` to inspect the best measured speed and accuracy tradeoffs for a box. Use `--reference-guided --panel occupied` to restrict the comparison to cross-docks with reference ligands. These commands read the results locally.
+
+The four profiles work with the five [CPU requirements](../../benchmarks/requirements-cpu.txt). [Tiller](tiller.py) reads the original neural weights and [Quay](quay.py) evaluates the fitted trees. Training and checkpoint parity tests have a separate [research environment](../../docs/installation.md#verify). The `--pocket`, `--inlay` and alternative `--method` workflows have their own scoring rules.

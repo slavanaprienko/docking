@@ -285,4 +285,5 @@ def load(model_dir, *, ensemble):
     movement = (str(root / "helm.npz"), HELM)
     helm.load(*movement)
     hashes["helm"] = HELM
-    return Selector(models, VOTE, Rule(), (movement,), hashes)
+    # Score the same geometry that the agreement calculation will compare.
+    return Selector(models, VOTE, Rule(corrected_vote=1.0), (movement,), hashes)

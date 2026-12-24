@@ -26,6 +26,8 @@ class BoxFeatures(unittest.TestCase):
         for ensemble in (False, True):
             selector = passage.load(root, ensemble=ensemble)
             self.assertEqual(selector.ensemble, ensemble)
+            self.assertEqual(selector.rule.corrected_vote, float(ensemble))
+            self.assertEqual(selector.rule.move, ensemble)
             self.assertEqual(len(selector.models.forests), 1)
             self.assertEqual(len(selector.models.graphs), 1)
             self.assertEqual(len(selector.motion), int(selector.rule.move))

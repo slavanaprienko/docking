@@ -186,7 +186,7 @@ Equivalent atoms in aromatic rings can receive different single and double bond 
 | AutoDock Vina | 2,712 | 37 | 665 (24.0%) | 700 (25.3%) | 35 | 0 |
 | QuickVina 2 | 2,695 | 39 | 644 (23.2%) | 680 (24.5%) | 36 | 0 |
 
-The main comparison and profile selector use the original RMSD throughout. [Distances for both rules](nine/symmetry.csv.gz) · [Reproduce this check](README.md#verify-the-first-poses).
+The main comparison and profile selector use the original RMSD throughout. [Distances for both rules](nine/symmetry.csv.gz) · [Second-platform replay](REPLAY.md) · [Reproduce this check](README.md#verify-the-first-poses).
 
 ## When the site molecule guides conformer generation
 

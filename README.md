@@ -27,7 +27,7 @@ Each of the 2,772 cases counts once. A hit means the **first pose** is within 2 
 
 We requested up to nine poses from every program and ran each case on one pinned logical CPU. Trim and the comparison programs ran in separate time windows on the same AMD EPYC 9575F host. Each case kept its CPU assignment across programs. The table uses source builds of Trim tuned for that CPU. [Linux package results](benchmarks/pareto/LINUX.md) cover the prebuilt download. The clock includes startup, preparation inside the command, search, ranking and output. It excludes external file conversion and evaluation. Timings cover the 2,766 cases where every program launched. P95 is the time within which 95% of those calls finished.
 
-[Compare all 35 configurations](benchmarks/pareto/COMPARISON.md) · [Download the interactive chart](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-cpu.html) · [CSV](benchmarks/pareto/comparison.csv) · [Reproduce the tables](benchmarks/pareto/README.md)
+[Compare all 35 configurations](benchmarks/pareto/COMPARISON.md) · [Download the interactive chart](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-cpu.html) · [CSV](benchmarks/pareto/comparison.csv) · [Reproduce the tables](benchmarks/pareto/README.md) · [Check 83,160 pose distances](benchmarks/pareto/REPLAY.md)
 
 [![Valid first-pose recovery versus mean time. The line connects the fastest Trim settings at each level of accuracy.](benchmarks/pareto/frontier.svg)](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-cpu.html)
 

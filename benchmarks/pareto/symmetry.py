@@ -11,7 +11,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-from benchmarks.pareto.nine import CHECK_SETTINGS
+from benchmarks.pareto.nine import CHECK_SETTINGS, METHODS
 from benchmarks.pareto.score import answer_dir, checked_prediction
 from benchmarks.pareto.stage import PANELS, sha
 from benchmarks.pareto.study import finite, read, require
@@ -86,7 +86,10 @@ def main():
     for arg in ("benchmark", "inputs", "study", "output"):
         p.add_argument(arg, type=Path)
     p.add_argument("--workers", type=int, default=4)
-    p.add_argument("--methods", nargs="+", default=CHECK_SETTINGS)
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--methods", nargs="+", default=CHECK_SETTINGS)
+    group.add_argument("--all-settings", dest="methods", action="store_const", const=METHODS,
+                       help="Replay every Trim setting in the 30-configuration time study")
     args = p.parse_args()
     if not (args.study / "finished").is_file() or args.output.exists():
         p.error("Use completed measurements and a new output file")

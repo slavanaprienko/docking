@@ -39,6 +39,8 @@ All four default budgets lie on the measured frontier. We chose Scout’s 1/8 bu
 
 The [CPU comparison](../benchmarks/pareto/COMPARISON.md) includes the 24 combinations, five box-only controls, the 0.15 command and the five independent baselines. The [case inspector](../benchmarks/pareto/README.md#inspect-an-individual-case) shows elapsed times and which checks a first pose missed. The companion studies add 488 reverse Astex cross-docks and 352 PoseX-SD redocks. The release carries forward the previous Mooring results without a new GPU study.
 
+The [cross-platform check](../benchmarks/pareto/REPLAY.md) repeated the geometry calculation for 83,160 saved first poses on macOS. Every 2 Å decision matched Linux. Running docking from scratch with a different build can move the pose. The portable Linux binaries recovered 1,328 valid first poses with Deep, compared with 1,317 for the host-tuned build.
+
 ### Downloads
 
 Use the [installation guide](installation.md) for the Linux x86-64 and Apple Silicon packages or to build from source. Each full archive includes the native binaries, Python source, models, examples and measurement records. The native-only packages contain the standalone C++ programs and examples. The [offline chart](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-cpu.html) and [CSV](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-cpu.csv) are separate downloads.
@@ -84,7 +86,7 @@ See the [Trim command reference](command-reference.md#trim-cpu-options) for flag
 
 Trim recovered 343 valid first poses on 1,112 Astex Non-native cross-docks, against 342 for GNINA default and 164 for Vina. Mean single-threaded wall time was 2.88 s per ligand, compared with 113.65 s and 88.48 s. Separate occupied and apo results, all failures, and common-success timing are included.
 
-The release adds the full Astex Non-native, PoseBusters v2, Wierbowski generalization and Tide 2026 CPU comparisons. Both CPU GNINA runs on PoseX-CD Human 463 are complete. Trim full Rosette and GNINA default recover 200/463 valid first poses. GNINA fast recovers 192/463. [0.13.0 benchmark tables](https://github.com/slavanaprienko/docking/blob/v0.13.0/README.md#cpu-results-at-release) · [Methods and case evidence](../benchmarks/cpu/README.md).
+The release adds the full Astex Non-native, PoseBusters v2, Wierbowski generalization and Tide 2026 CPU comparisons. Both CPU GNINA runs on PoseX-CD Human 463 are complete. Trim full Rosette and GNINA default recover 200/463 valid first poses. GNINA fast recovers 192/463. [0.13.0 benchmark tables](https://github.com/slavanaprienko/docking/blob/v0.13.0/README.md#cpu-benchmarks) · [Methods and case evidence](../benchmarks/cpu/README.md).
 
 The benchmarked numerical workflow is Trim 0.12.0. This release also names the Python package `docking`, uses `./bin/docking cpu` and `./bin/docking gpu` for the source workflows, and supplies native binaries and agent skills under the Docking name. [Install and run](installation.md).
 

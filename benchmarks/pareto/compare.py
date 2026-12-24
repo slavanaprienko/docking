@@ -336,7 +336,8 @@ def comparisons(study, nine, externals, alternate, repeats=10000):
         "physical check still fails. Both recovery columns use all 2,772 cases.",
         symmetry_table(main, {**nine.alternatives, **{NAMES[k]: v for k, v in alternate.items()}}),
         "The main comparison and profile selector use the original RMSD throughout. "
-        "[Distances for both rules](nine/symmetry.csv.gz) · [Reproduce this check](README.md#verify-the-first-poses).",
+        "[Distances for both rules](nine/symmetry.csv.gz) · [Second-platform replay](REPLAY.md) · "
+        "[Reproduce this check](README.md#verify-the-first-poses).",
         "## When the site molecule guides conformer generation",
         "Cruise and Deep here use equal native search budgets. Only the first group qualifies for Weft. "
         "The grouping uses the starting query and keeps every case, including any conformer fallback. "

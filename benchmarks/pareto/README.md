@@ -1,6 +1,6 @@
 # Trim CPU benchmarks
 
-[CPU engines on one host](COMPARISON.md) · [Linux download](LINUX.md) · [Download CSV](comparison.csv) · [Single calls and libraries](PROFILES.md) · [What each component changes](COMPONENTS.md)
+[CPU engines on one host](COMPARISON.md) · [Linux download](LINUX.md) · [Scoring on two platforms](REPLAY.md) · [Download CSV](comparison.csv) · [Single calls and libraries](PROFILES.md) · [What each component changes](COMPONENTS.md)
 
 All workflows start with the same receptor, independently prepared query and pocket source for each case. When a different molecule marks the site, any workflow can use that structure. All five external configurations use its bounding box. Trim can also use its coordinates and elements. Box controls measure the effect of that choice while keeping the bounds fixed.
 
@@ -157,6 +157,13 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 "$SCORE" -m benchmarks.pareto.symmetry "$B" "$R/inputs" "$R/timed" "$R/symmetry.csv.gz" --workers 6
 "$SCORE" -m benchmarks.pareto.score "$B" "$R/inputs" "$R/cold" "$R/scored" \
   --reference "$R/warm" --library "$R/batch" --workers 16
+```
+
+The [macOS replay](REPLAY.md) checks the RMSDs for all 30 Trim configurations against the original Linux evaluation. It uses the same saved first poses. In the scoring environment on Apple Silicon, with the same package versions, run the following from the source directory.
+
+```bash
+"$SCORE" -m benchmarks.pareto.symmetry "$B" "$R/inputs" "$R/timed" "$R/replay.csv.gz" \
+  --all-settings --workers 2
 ```
 
 The strict evidence exporters check the published hardware, full rosters and CPU assignments. For an independent rerun on another machine, read the new score CSVs directly. Use the full deployment settings only to audit these specific runs.

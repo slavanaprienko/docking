@@ -14,6 +14,38 @@ def hits(flags):
 
 
 class StatisticsTests(unittest.TestCase):
+    def test_replay_checks_identity_completeness_and_the_unrounded_boundary(self):
+        from .replay import compare
+
+        k = ("panel", "case")
+        trim = {"q8": {k: Outcome(True, True, .4, "a", "", 2., "1" * 20)},
+                "w1": {k: Outcome(True, False, .6, "b", "", 2., "0" + "1" * 19)}}
+        anchor = {"q8": {k: 2.}}
+        a = dict(panel="panel", case="case", method="q8", pose="a",
+                 rmsd_angstrom="2.0000001", aromatic_rmsd_angstrom="2.")
+        b = dict(a, method="w1", pose="b", rmsd_angstrom="1.8")
+        panels, methods = compare([a, b], trim, {k}, anchor)
+        all_rows = panels["panel"]
+        self.assertEqual((all_rows.total, all_rows.changed, all_rows.original, all_rows.repeated), (2, 1, 1, 0))
+        self.assertEqual((all_rows.paired, all_rows.changed_alt, all_rows.aromatic), (1, 0, 1))
+        self.assertEqual(methods["w1"].aromatic, 0)
+        for bad in ([a], [a, a], [a, dict(b, pose="wrong")], [b, dict(a, case="other")],
+                    [dict(a, aromatic_rmsd_angstrom="nan"), b]):
+            with self.assertRaises(ValueError):
+                compare(bad, trim, {k}, anchor)
+
+    def test_presets_are_frontier_choices_in_the_shipped_table(self):
+        from .compare import NAMES, label
+        from .presets import PRESETS, rows_for
+        from .study import ROOT
+        from .view import tables
+        grid = {r["name"]: r for r in tables((ROOT / "comparison.csv").read_text())[label("main")]}
+        self.assertEqual([NAMES[k] for k in PRESETS],
+                         ["Trim Sprint 1/32", "Trim Scout 1/8", "Trim Cruise 1/4", "Trim Deep full"])
+        self.assertTrue(set(PRESETS).issubset(rows_for(grid, best=True)))
+        self.assertEqual(int(grid[NAMES["w1"]]["hits"]), int(grid["Trim 0.15"]["hits"]))
+        self.assertLess(grid[NAMES["w1"]]["mean"], grid["Trim 0.15"]["mean"])
+
     def test_pareto_ties(self):
         points = dict(quick=(1., 2), equal=(1., 2), slower=(1.5, 2), best=(2., 4),
                       less=(2., 3), worst=(4., 1), fastest=(.2, 1))

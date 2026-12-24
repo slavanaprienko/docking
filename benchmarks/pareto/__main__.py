@@ -71,10 +71,11 @@ def main():
     linux = Nine(LINUX, packaged=True)
     verify_linux(nine, linux)
     from .nine import CHECK_SETTINGS
+    from .replay import report as replay
     from .symmetry import read_distances
     alternate = read_distances(nine.symmetry, nine.trim, study.cases, CHECK_SETTINGS)
     docs = {"PROFILES.md": profiles(study), "COMPONENTS.md": components(study),
-            "LINUX.md": linux_results(study, nine, linux)}
+            "LINUX.md": linux_results(study, nine, linux), "REPLAY.md": replay(study, nine, alternate)}
     if baselines:
         docs["COMPARISON.md"] = comparisons(study, nine, baselines, alternate)
         docs["comparison.csv"] = comparison_csv(study, nine, baselines)

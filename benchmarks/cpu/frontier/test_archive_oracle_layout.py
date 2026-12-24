@@ -31,6 +31,7 @@ class ArchiveLayoutTest(unittest.TestCase):
         self.input = self.root / "prepared/posex/inputs" / self.key
         self.input.mkdir(parents=True)
         (self.input / "protein.pdb").write_bytes(b"synthetic protein")
+        (self.input / "query.sdf").write_bytes(b"synthetic query")
         self.candidates = self.root / "candidates.json"
         self.candidates.write_text(json.dumps([dict(key=self.key, cohort="human", members={
             "references": "official/reference-ligands.sdf", "reference_protein": "official/reference.pdb",
@@ -62,11 +63,31 @@ class ArchiveLayoutTest(unittest.TestCase):
         for name in ("ligand.cif", "poses.sdf"):
             (allowed / name).write_text("synthetic allowed input")
         self.row["prepared_sha256"] = {name: layout.digest(allowed / name) for name in ("ligand.cif", "poses.sdf")}
-        self.row["source_sha256"] = {"protein.pdb": layout.digest(self.input / "protein.pdb")}
+        self.row["source_sha256"] = {name: layout.digest(self.input / name) for name in ("protein.pdb", "query.sdf")}
         layout.validate_extension_input(self.args, self.row)
         (allowed / "poses.sdf").write_text("changed")
         with self.assertRaisesRegex(ValueError, "Changed research query"):
             layout.validate_extension_input(self.args, self.row)
+
+    def test_posex_prediction_restores_original_query_graph(self):
+        from rdkit import Chem
+        from rdkit.Chem import AllChem
+        from benchmarks.cpu.extension.evaluate import posex_query_graph
+
+        query = Chem.MolFromSmiles("CC(=O)N")
+        AllChem.Compute2DCoords(query)
+        Chem.MolToMolFile(query, str(self.input / "query.sdf"))
+        # The research graph's atom order and bond representation can differ.
+        prediction = Chem.RenumberAtoms(query, [3, 2, 1, 0])
+        prediction.GetConformer().SetAtomPosition(0, (12.0, 2.0, 1.0))
+        path = self.root / "prediction.sdf"
+        Chem.MolToMolFile(prediction, str(path))
+        reference = posex_query_graph(self.input / "query.sdf", path)
+        layout.configure_extension(self.args, {"posex-human"}, [self.row], verify_archive=False)
+        layout.normalize_posex_prediction(self.args, "posex-human", self.key, path)
+        actual = Chem.SDMolSupplier(str(path))[0]
+        self.assertEqual(Chem.MolToSmiles(actual), Chem.MolToSmiles(query))
+        self.assertEqual(actual.GetConformer().GetPositions().tolist(), reference.GetConformer().GetPositions().tolist())
 
     def test_original_posex_reference_uses_legacy_receptor(self):
         args = SimpleNamespace(extension=False, panels=None, posex=True, posex_frozen=self.root / "legacy")

@@ -134,7 +134,7 @@ def extension_alignment_manifest(args):
         return {}
     return dict(posex_candidates_file=str(args.posex_candidates_file),
                 posex_candidates_sha256=digest(args.posex_candidates_file), posex_archive_sha256=POSEX_ARCHIVE_SHA256,
-                posex_inputs=str(inputs_root(args, "posex")))
+                posex_inputs=str(inputs_root(args, "posex")), query_graph_mapping="official PoseX extension query connectivity")
 
 
 def load_posex_reference(evaluator, archive, panel, key, work, args):
@@ -154,6 +154,18 @@ def load_posex_reference(evaluator, archive, panel, key, work, args):
     return files
 
 
+def normalize_posex_prediction(args, panel, key, path):
+    """Restore the original frozen query graph exactly as score_expansion does."""
+    if not args.extension:
+        return
+    from rdkit import Chem
+    from benchmarks.cpu.extension.evaluate import posex_query_graph
+
+    query_path = inputs_root(args, panel) / key / "query.sdf"
+    mapped = posex_query_graph(query_path, path)
+    Chem.MolToMolFile(mapped, str(path))
+
+
 def validate_extension_input(args, row):
     """Ensure the research query graph and receptor belong to the frozen preparation."""
     if not args.extension:
@@ -167,6 +179,8 @@ def validate_extension_input(args, row):
     path = receptor_path(args, row["panel"], row["key"])
     if digest(path) != row["source_sha256"]["protein.pdb"]:
         raise ValueError("Changed frozen receptor input")
+    if row["panel"] in POSEX_PANELS and digest(path.parent / "query.sdf") != row["source_sha256"]["query.sdf"]:
+        raise ValueError("Changed frozen PoseX query input")
 
 
 def unavailable_extension(args, row):

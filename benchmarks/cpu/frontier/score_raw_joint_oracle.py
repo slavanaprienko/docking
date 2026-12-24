@@ -128,6 +128,7 @@ def posex_scorer(oracle, query, xyz, panel, key, work, args):
 
     def score(index):
         write_prediction(oracle, query, xyz[index], files["predicted"])
+        layout.normalize_posex_prediction(args, panel, key, files["predicted"])
         evaluator.align(app.cmd, files, work)
         return evaluator.checks(oracle.buster(), files, work)
     return score

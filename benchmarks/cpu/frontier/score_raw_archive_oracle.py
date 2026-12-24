@@ -299,6 +299,7 @@ def posex_case(query, xyz, elements, evidence, stages, panel, key, args):
 
         def align_one(index):
             Chem.MolToMolFile(place(query, xyz[index]), str(files["predicted"]))
+            layout.normalize_posex_prediction(args, panel, key, files["predicted"])
             result = evaluator.align(app.cmd, files, work)
             aligned = next(safe_supply_mols(work / "predicted_aligned.sdf", **buster().config["loading"]["mol_pred"]))
             value = evaluator.finite(check_rmsd(aligned, truth)["results"]["rmsd"])

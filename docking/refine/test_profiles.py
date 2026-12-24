@@ -1,5 +1,6 @@
 """Check budget routing, site controls and the lightweight tree evaluator."""
 from contextlib import redirect_stderr, redirect_stdout
+import csv
 from importlib.util import find_spec
 from io import StringIO
 import json
@@ -10,6 +11,7 @@ from unittest.mock import patch
 
 import numpy as np
 
+from docking import __version__
 from docking.cli import main
 from . import accurate, quay
 from .profiles import PROFILES
@@ -71,6 +73,12 @@ class ProfileTests(unittest.TestCase):
                 run = json.loads((out / "run.json").read_text())
                 self.assertEqual(run["profile"], profile)
                 self.assertEqual(run["docked"], 1)
+                self.assertEqual(run["versions"]["docking"], __version__)
+                self.assertTrue(all(run["versions"][k] for k in
+                                    ("python", "scipy", "rdkit", "gemmi", "numpy", "threadpoolctl")))
+                self.assertEqual(run["box_only"], "--box-only" in extra)
+                self.assertEqual(run["native_timeout_s"], 180.)
+                self.assertFalse(run["regenerate_3d"])
                 self.assertEqual(run["search_budget"], PROFILES[profile].budget)
                 self.assertEqual(run["ensemble"], PROFILES[profile].ensemble)
                 if run["ensemble"]:
@@ -92,6 +100,38 @@ class ProfileTests(unittest.TestCase):
                     self.assertEqual(box["wide_rank"], not PROFILES[profile].archive_only)
                     self.assertEqual(box["center"], one["center"])
                     self.assertEqual(box["size"], one["size"])
+
+    @unittest.skipUnless((ROOT / "build/docking-pose-archive").is_file()
+                         and any((ROOT / "build").glob("libdocking-rigid.*")),
+                         "Build the CPU refinement targets first")
+    def test_pipelined_library_keeps_duplicate_names_and_failed_records(self):
+        with TemporaryDirectory(prefix="library with spaces ") as temp:
+            inputs = Path(temp) / "query list.smi"
+            inputs.write_text("NC(=N)c1ccccc1 same\nC.C fragment\nCCO same\n")
+            for profile in PROFILES:
+                with self.subTest(profile=profile):
+                    out = Path(temp) / profile
+                    args = ["cpu", "--receptor", str(ROOT / "benchmarks/structures/3PTB.cif"),
+                            "--chain", "A", "--cocrystal-instance", "C", "--ligand", str(inputs),
+                            "--profile", profile, "--threads", "2", "--pipeline", "--modes", "1",
+                            "--timeout", "90", "--out-dir", str(out)]
+                    with redirect_stdout(StringIO()):
+                        self.assertEqual(main(args), 1)
+                    run = json.loads((out / "run.json").read_text())
+                    self.assertEqual((run["requested"], run["docked"], run["pipeline_workers"]), (3, 2, 1))
+                    self.assertEqual(run["native_timeout_s"], 90.)
+                    with (out / "scores.tsv").open(newline="") as f:
+                        rows = list(csv.DictReader(f, delimiter="\t"))
+                    self.assertEqual([r["id"] for r in rows], ["same", "fragment", "same"])
+                    self.assertEqual([r["status"] for r in rows], ["docked", "preparation_failed", "docked"])
+                    self.assertFalse(rows[1]["pose_file"])
+                    files = {out / r["pose_file"] for r in rows if r["pose_file"]}
+                    self.assertEqual(len(files), 2)
+                    saved = {f: f.read_bytes() for f in files}
+                    with redirect_stderr(StringIO()), self.assertRaises(SystemExit) as exc:
+                        main(args)
+                    self.assertEqual(exc.exception.code, 2)
+                    self.assertEqual(saved, {f: f.read_bytes() for f in files})
 
     def test_conflicts(self):
         for flag in (("--method", "choice"), ("--inlay",), ("--profile", "unknown")):

@@ -10,6 +10,7 @@ import math
 from pathlib import Path
 import subprocess
 import shutil
+import sys
 from tempfile import TemporaryDirectory
 
 import gemmi
@@ -19,6 +20,7 @@ from rdkit import rdBase
 from benchmarks.dock_shortlist import apply_site_manifest, pocket_center as predicted_center
 from benchmarks.pose_ranking.archive import BUDGETS, predict
 from benchmarks.run import read_ccd_block
+from docking import __version__
 from docking.history import exporter
 from docking.inputs import Record, heavy_graph, prepare_library, receptor_input, save_inputs, supplied_protonation
 from docking.receptor import pocket_center
@@ -214,7 +216,11 @@ def run(args):
             table = csv.DictWriter(f, fieldnames=rows[0], delimiter="\t")
             table.writeheader()
             table.writerows(rows)
+        import scipy
+        import threadpoolctl
         report = dict(method=args.method, pipeline_workers=args.search_workers,
+                      box_only=args.box_only, native_timeout_s=args.timeout,
+                      regenerate_3d=args.regenerate_3d, ligand_protonation=args.ligand_protonation,
                       search_budget=args.search_budget, inlay=args.inlay, rosette=args.rosette,
                       site_search=args.site_options.get("site_strength"),
                       site_extra=bool(args.site_options.get("site_extra")), quay=args.rosette and not args.archive_only,
@@ -226,7 +232,10 @@ def run(args):
                       fallbacks=sum(bool(r["fallback"]) for r in rows), models=checks,
                       receptor_sha256=digest(receptor), library_sha256=digest(out / "prepared/library.cif"),
                       archive_binary_sha256=digest(binary), refinement_library_sha256=digest(native),
-                      versions=dict(rdkit=rdBase.rdkitVersion, gemmi=gemmi.__version__, numpy=np.__version__),
+                      versions=dict(docking=__version__, python=sys.version.split()[0],
+                                    rdkit=rdBase.rdkitVersion, gemmi=gemmi.__version__,
+                                    numpy=np.__version__, scipy=scipy.__version__,
+                                    threadpoolctl=threadpoolctl.__version__),
                       notes=["baseline/ stores the initial pose ranking from the archive model.",
                              "before/ and poses/ contain the same selected candidates in the same order.",
                              "Input energies belong to the unadjusted coordinates in before/.",
@@ -284,7 +293,9 @@ def main(argv=None, *, prog=None):
     p.add_argument("--pipeline", action="store_true",
                    help="Overlap search and ranking in a library with at least two threads")
     p.add_argument("--profile", choices=tuple(PROFILES),
-                   help="Choose a CPU search and ranking profile. Deep is the default.")
+                   help="Sprint uses the native ranking, Scout adds interaction scoring, Cruise adds "
+                        "a neural vote and Deep (default) adds site-guided conformers. "
+                        "Run 'docking profiles' for measured times and accuracy.")
     p.add_argument("--search-budget", choices=BUDGETS,
                    help="Override the profile’s number of search starts, restarts and initial conformers")
     scoring = p.add_mutually_exclusive_group()

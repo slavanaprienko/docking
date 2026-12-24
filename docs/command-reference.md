@@ -86,7 +86,7 @@ For successful rows in `scores.tsv`, open `baseline_pose_file` for the original 
 
 With fewer than 24 candidates, Trim keeps the native shortlist and records the fallback. The Cruise and Deep votes can still move a candidate to first place. Fender can adjust the retained poses when enabled. See [model fitting](../benchmarks/pose_refinement/README.md) for the optional training recipe.
 
-`run.json` records the profile, search budget, ranking options, model digests and the hashes of the inputs and native binaries. For a guided run, it also records the hash of `prepared/site-field.txt`. Scout, Cruise and Deep record a Quay digest for marked sites. `ranking.jsonl` reports which poses each query produced and which one moved to first place. For queries eligible for Weft, it records any conditioning timeout. Look in `prepared/conditioned/` for the resulting CCD files.
+`run.json` records the profile, search budget, native timeout, ligand preparation and ranking options, model digests and hashes of the prepared inputs and native binaries. The `versions` field identifies Docking, Python and each CPU dependency. `box_only` records whether you explicitly passed `--box-only`. For a guided run, it also records the hash of `prepared/site-field.txt`. Scout, Cruise and Deep record a Quay digest for marked sites. `ranking.jsonl` reports which poses each query produced and which one moved to first place. For queries eligible for Weft, it records any conditioning timeout. Look in `prepared/conditioned/` for the resulting CCD files.
 
 ### Mooring GPU
 

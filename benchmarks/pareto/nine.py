@@ -21,7 +21,9 @@ from . import run
 from .stage import PANELS, sha
 from .study import COLD, read, require
 
-METHODS = (*COLD, "q32", "q4", "n8", "w16")
+# Complete the public profile × budget grid and retain the registered controls.
+GRID = tuple(f"{kind}{divisor}" for kind in run.PATHS for divisor in run.BUDGET)
+METHODS = (*GRID, *(code for code in COLD if code.endswith("-box")), "v015")
 ALL = (*PANELS, *EXTRA)
 FIELDS = ["panel", "case", "logical_cpu"]
 

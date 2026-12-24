@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 
 from .analysis import batch_points, frontier
-from .compare import comparisons, league, ranking
+from .compare import comparison_csv, comparisons, league, ranking
 from .companion import EXTRA
 from .ledger import Study
 from .nine_audit import Study as Nine
@@ -64,6 +64,7 @@ def main():
     docs = {"PROFILES.md": profiles(study), "COMPONENTS.md": components(study)}
     if baselines:
         docs["COMPARISON.md"] = comparisons(study, nine, baselines)
+        docs["comparison.csv"] = comparison_csv(study, nine, baselines)
     for name, content in docs.items():
         path = ROOT / name
         if args.check:

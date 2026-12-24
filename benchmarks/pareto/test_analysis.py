@@ -19,6 +19,21 @@ class StatisticsTests(unittest.TestCase):
                       less=(2., 3), worst=(4., 1), fastest=(.2, 1))
         self.assertEqual(frontier(points), {"quick", "equal", "best", "fastest"})
 
+    def test_clock_intersection_keeps_misses_in_accuracy(self):
+        from .compare import league
+
+        trim = {0: Outcome(True, True, 100., "only", ""),
+                1: Outcome(False, False, 2., "also", "")}
+        other = {0: Outcome(False, False, None, "", "conversion"),
+                 1: Outcome(True, True, 4., "yes", "")}
+        values, common, clocks, leaders = league([0, 1], {"w1": trim}, {"engine": other})
+        name = "Trim Deep full"
+        self.assertEqual(common, [1])
+        self.assertEqual(clocks[name]["mean"], 2.)
+        self.assertEqual(len(values["engine"]), 2)
+        self.assertEqual(sum(row.hit for row in values[name].values()), 1)
+        self.assertEqual(leaders, {name})
+
     def test_nonfinite_scores_and_times(self):
         row = dict(error="", rmsd_angstrom="2.0", checks="1"*20, within_2A="1", valid_top1="1",
                    seconds="0.4", pose="valid")

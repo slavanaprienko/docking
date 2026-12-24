@@ -44,6 +44,31 @@ def ranking(values, metrics, best):
                   "P95 s"], lines)
 
 
+def comparison_csv(study, nine, externals):
+    """Expose the common clock and full accuracy denominator for each reported subset."""
+    from csv import writer
+    from io import StringIO
+    from .companion import EXTRA
+    from .stage import PANELS
+
+    buffer = StringIO()
+    output = writer(buffer, lineterminator="\n")
+    output.writerow(["subset", "engine", "cases", "valid_top1", "valid_percent", "within_2A",
+                     "errors", "common_timed", "mean_s", "median_s", "p95_s", "frontier"])
+    sections = list(partitions(study.cases))
+    sections.extend((f"Panel {p}", [k for k in nine.cases if k[0] == p]) for p in (*PANELS, *EXTRA))
+    for subset, keys in sections:
+        records, common, clocks, frontier = league(keys, nine.trim, externals)
+        for engine, values in records.items():
+            m = describe(values.values())
+            clock = clocks[engine]
+            output.writerow([subset, engine, m["n"], m["hits"], f'{100*m["hits"]/m["n"]:.4f}',
+                             m["geometric"], m["errors"], len(common),
+                             *(f"{clock[k]:.6f}" for k in ("mean", "median", "p95")),
+                             int(engine in frontier)])
+    return buffer.getvalue()
+
+
 def comparisons(study, nine, externals, repeats=10000):
     cases = study.cases
     main, common, stats, leading = league(cases, nine.trim, externals)
@@ -78,6 +103,8 @@ def comparisons(study, nine, externals, repeats=10000):
         "labeled box retains the bounds and drops that guidance. The experimental query pose enters only "
         "at evaluation. [Input rules and exact commands](README.md).",
         "## Accuracy and time",
+        "[Download the table as CSV](comparison.csv) for every configuration, dataset and panel. "
+        "The file includes the accuracy denominator and number of common timed calls in every row.",
         "One success requires symmetry-aware RMSD ≤2 Å and all 20 PoseBusters checks on the first pose "
         "before any separate relaxation. Every error counts as a miss. The 2,772 cases comprise 2,464 "
         "cross-docks and 308 redocks.",

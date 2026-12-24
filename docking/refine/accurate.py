@@ -12,17 +12,18 @@ from docking.inputs import heavy_graph
 from docking.templates import digest
 
 from .conditioning import condition_query
+from .profiles import DEFAULT, PROFILES
 
 QUAY = "quay-2807.txt"
 SPINNAKER = "ballast-spinnaker.pt"
 BALLOT = ("ballast-secondary.pt", "ballast-expanded.pt")
 RIGGING = "rigging.pt"
-WEFT_MIN_ROTORS = 4
+WEFT_MIN_ROTORS = PROFILES[DEFAULT].weft_min_rotors
 WEFT_TIMEOUT = 60.
 ENSEMBLE_THRESHOLD = .15
 
 
-def check_models(model_dir, site):
+def check_models(model_dir, site, *, ensemble=True):
     """Fail before search if a required model cannot be loaded."""
     from . import quay
 
@@ -30,8 +31,10 @@ def check_models(model_dir, site):
     hashes = {}
     if site:
         # Load the LightGBM runtime before Torch, including on macOS.
-        quay.load(str((models / QUAY).resolve()))
+        quay.load(str((models / QUAY).resolve()), compact=not ensemble)
         hashes["quay"] = digest(models / QUAY)
+    if not ensemble:
+        return hashes
     import torch
     from . import ballast, rigging
 
@@ -46,11 +49,11 @@ def check_models(model_dir, site):
     return hashes
 
 
-def search_site(path, search, prior, directory):
+def search_site(path, search, prior, directory, *, minimum=WEFT_MIN_ROTORS):
     """Search the original or independently conditioned CCD, keeping the graph untouched."""
     graph = heavy_graph(read_ccd_block(gemmi.cif.read_file(str(path)).sole_block())[0])
     rotors = int(rdMolDescriptors.CalcNumRotatableBonds(graph))
-    eligible = rotors >= WEFT_MIN_ROTORS
+    eligible = minimum is not None and rotors >= minimum
     receipt = dict(rotors=rotors, weft_eligible=eligible, weft_conditioned=False)
     if eligible:
         # Each prepared record has a unique filename. Retain the actual search
@@ -100,19 +103,23 @@ def promote(ranked, chosen, modes):
 
 
 def predict(receptor, ligand, graph, pool, model_dir, library_path, *, chain=None, modes=9, threads=1,
-            prior=None, conditioned=False):
-    """Select from the exact nine-mode shortlist before any Fender correction."""
-    from . import ballast, frontier, precision
+            prior=None, conditioned=False, ensemble=True):
+    """Select candidates before any Fender correction. The ensemble always sees nine modes."""
+    from . import frontier, precision
 
     model_dir = Path(model_dir).resolve()
     names = tuple(atom.GetProp("ccd_name") for atom in graph.GetAtoms())
     elements = np.array([atom.GetAtomicNum() for atom in graph.GetAtoms()])
     site = prior is not None
-    use_spinnaker = site and not conditioned
-    ranked = frontier.predict(receptor, ligand, pool, model_dir, library_path, chain=chain, modes=9,
-                              threads=threads, inlay=prior, elements=elements, wide_rank=not site,
-                              quay_model=model_dir / QUAY if site else None,
+    use_spinnaker = ensemble and site and not conditioned
+    ranked = frontier.predict(receptor, ligand, pool, model_dir, library_path, chain=chain,
+                              modes=9 if ensemble else modes, threads=threads, inlay=prior, elements=elements, wide_rank=not site,
+                              quay_model=model_dir / QUAY if site else None, compact_quay=not ensemble,
                               spinnaker_model=model_dir / SPINNAKER if use_spinnaker else None)
+    if not ensemble:
+        return ranked
+    from . import ballast
+
     chosen = 0
     if len(ranked.xyz) > 1:
         rankings = ensemble_rankings(model_dir, receptor, ligand, names, ranked, elements,

@@ -3,14 +3,14 @@
 from pathlib import Path
 import numpy as np
 
-from . import precision as P, meridian, sextant, quay, draft, shoal, spinnaker, sieve, braid
+from . import precision as P, meridian, sextant, quay, draft, shoal, sieve, braid
 
 
 def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, modes=9,
             threads=1, plan=None, examples=None, inlay=None, elements=None,
             site_early=False, meridian_model=None, sextant_model=None, wide_rank=False,
             quay_model=None, draft_model=None, shoal_model=None, shoal_threshold=0., spinnaker_model=None,
-            sieve_model=None, braid_model=None):
+            sieve_model=None, braid_model=None, compact_quay=False):
     if plan is not None:
         raise ValueError("Frontier ranking currently requires an ordinary independent pocket")
     if shoal_model is not None and (quay_model is None or wide_rank or draft_model is not None):
@@ -107,7 +107,8 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
     elif quay_model is not None:
         quay_features = quay.features(x[ids], elements, inlay.points, inlay.elements, e[ids], features,
                                      ev[ids], pr[ids], atom, linear_adjustment, prior[ids])
-        prediction = quay.load(str(Path(quay_model).resolve())).predict(quay_features, num_threads=1)
+        model = quay.load(str(Path(quay_model).resolve()), compact=compact_quay)
+        prediction = model.predict(quay_features, num_threads=1)
         correction += 1.6 * P._scaled(prediction, .2)
     if braid_model is not None:
         covered = braid.order(x[ids], ev[ids], pr[ids], correction, prediction, *braid_settings)
@@ -134,6 +135,7 @@ def predict(receptor, ligand, pool, model_dir, library_path, *, chain=None, mode
                                     np.searchsorted(ids, order), threshold=shoal_threshold)]
         order = np.r_[selected, order[order != selected]][:24]
     if spinnaker_model is not None:
+        from . import spinnaker
         selected = ids[spinnaker.choose(spinnaker_model, receptor, ligand, tuple(names), x[ids],
                                         quay_features, prediction, np.searchsorted(ids, order), native, chain=chain)]
         order = np.r_[selected, order[order != selected]][:24]

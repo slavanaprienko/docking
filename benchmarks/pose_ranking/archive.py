@@ -193,6 +193,9 @@ def _run(command, timeout):
     return result.stdout
 
 
+BUDGETS = ("full", "half", "quarter", "eighth", "sixteenth", "thirtysecond")
+
+
 def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=None, training=False,
             timeout=120, threads=1, budget="full", site_field=None, site_strength=1.6, site_extra=False,
             pocket_triplets=False, fragment_beam=False, pair_field=None, pair_strength=1.0):
@@ -205,8 +208,8 @@ def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=
     Pair field is an optional FDPAIR1 file for interaction-grid sampling.
     Archive energies always use the original native scoring function.
     """
-    if budget != "full" and (budget not in ("half", "quarter") or training):
-        raise ValueError("Use full, half or quarter search, and full search for training")
+    if budget not in BUDGETS or (training and budget != "full"):
+        raise ValueError("Unknown search budget or reduced budget for training")
     if ranker is not None and training:
         raise ValueError("ranker and training are mutually exclusive")
     command, box, seed = _request(binary, receptor, ligand, center, size, chain, seed, timeout)
@@ -391,7 +394,7 @@ def predict_guided(binary, receptor, ligand, center, size, *, mappings, chain=""
     if not ranker_path:
         raise ValueError("guided search requires a ranker file")
     command, box, seed = _request(binary, receptor, ligand, center, size, chain, seed, timeout)
-    if budget not in ("full", "half", "quarter"):
+    if budget not in BUDGETS:
         raise ValueError("Unknown guided search budget")
     if budget != "full":
         command.extend(("--search-budget", budget))

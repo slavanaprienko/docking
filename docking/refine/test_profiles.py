@@ -1,0 +1,78 @@
+"""Check budget routing, site controls and the lightweight tree evaluator."""
+from contextlib import redirect_stderr
+from importlib.util import find_spec
+from io import StringIO
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+
+from docking.cli import main
+from . import accurate, quay
+from .profiles import PROFILES
+
+ROOT = Path(__file__).resolve().parents[2]
+WEIGHTS = ROOT / "benchmarks/weights/refinement"
+
+
+class ProfileTests(unittest.TestCase):
+    def parse(self, *args):
+        with patch("docking.refine.__main__.run", return_value=0) as run:
+            self.assertEqual(main(["cpu", "--receptor", "protein.cif", "--smiles", "CCO",
+                                   "--out-dir", "output", *args]), 0)
+        return run.call_args.args[0]
+
+    def test_default_and_overrides(self):
+        for name, config in PROFILES.items():
+            args = self.parse("--profile", name, "--cocrystal-instance", "C")
+            self.assertEqual((args.search_budget, args.ensemble, args.weft_min_rotors),
+                             (config.budget, config.ensemble, config.weft_min_rotors))
+            self.assertTrue(args.rosette)
+            self.assertEqual(args.condition, config.weft_min_rotors is not None)
+            self.assertEqual(args.seed, 17)
+            box = self.parse("--profile", name, "--center", "1", "2", "3", "--search-budget", "half")
+            self.assertEqual(box.search_budget, "half")
+            self.assertFalse(box.rosette or box.condition)
+            self.assertTrue(box.wide_rank)
+        default = self.parse("--cocrystal-instance", "C")
+        self.assertEqual((default.profile, default.search_budget, default.weft_min_rotors),
+                         ("deep", "full", 4))
+        self.assertTrue(default.ensemble)
+
+    def test_box_only(self):
+        with patch("docking.site.site_box", return_value=([1., 2., 3.], [20., 21., 22.])):
+            args = self.parse("--profile", "deep", "--site", "site.sdf", "--box-only")
+        self.assertFalse(args.rosette or args.condition)
+        self.assertTrue(args.wide_rank)
+        self.assertEqual(args.size, [20., 21., 22.])
+
+    def test_conflicts(self):
+        for flag in (("--method", "choice"), ("--inlay",), ("--profile", "unknown")):
+            with self.subTest(flag=flag), redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+                self.parse("--profile", "scout", "--cocrystal-instance", "C", *flag)
+
+    def test_compact_tree_shapes(self):
+        model = quay.load(WEIGHTS / accurate.QUAY, compact=True)
+        self.assertEqual(model.feature.shape, (120, 30))
+        self.assertEqual(model.predict(np.zeros((0, 126))).shape, (0,))
+        for data in (np.empty((2, 127)), np.full((2, 126), np.nan)):
+            with self.assertRaisesRegex(ValueError, "126 finite"):
+                model.predict(data)
+
+    @unittest.skipUnless(find_spec("lightgbm"), "reference tree runtime unavailable")
+    def test_tree_thresholds(self):
+        path = WEIGHTS / accurate.QUAY
+        compact = quay.load(path, compact=True)
+        reference = quay.load(path)
+        rng = np.random.default_rng(3)
+        columns = compact.feature.ravel()
+        for dtype in (np.float32, np.float64):
+            features = rng.normal(size=(len(columns), 126)).astype(dtype)
+            exact = compact.threshold.ravel().astype(dtype)
+            for limits in (exact, np.nextafter(exact, dtype(np.inf)), np.nextafter(exact, dtype(-np.inf))):
+                features[np.arange(len(columns)), columns] = limits
+                np.testing.assert_array_equal(compact.predict(features), reference.predict(features, num_threads=1))
+            near_zero = np.array([-.5, -1., 0., .5, 1.]) * np.float32(1e-35)
+            features = rng.choice(np.r_[near_zero, -1., 1.], size=(1000, 126)).astype(dtype)
+            np.testing.assert_array_equal(compact.predict(features), reference.predict(features, num_threads=1))

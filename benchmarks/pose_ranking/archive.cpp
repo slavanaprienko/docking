@@ -21,11 +21,11 @@ namespace {
 
 constexpr std::string_view usage =
     "usage: docking-pose-archive --receptor FILE --ligand FILE --center X Y Z --size X Y Z "
-    "[--chain ID] [--search-budget full|half|quarter] [--seed N] [--threads N] [--fragment-beam] [--pose-ranker FDPOSE1 | --training] "
+    "[--chain ID] [--search-budget full|half|quarter|eighth|sixteenth|thirtysecond] [--seed N] [--threads N] [--fragment-beam] [--pose-ranker FDPOSE1 | --training] "
     "[--pair-field FDPAIR1 [--pair-strength N]] "
     "[--historical-guide FDHMAP1 --historical-output FDHIST1 [--historical-arms both|free|release]]\n"
     "       docking-pose-archive --worker --receptor FILE --center X Y Z --size X Y Z "
-    "[--chain ID] [--search-budget full|half|quarter] [--threads N] [--fragment-beam] --pose-ranker FDPOSE1";
+    "[--chain ID] [--search-budget full|half|quarter|eighth|sixteenth|thirtysecond] [--threads N] [--fragment-beam] --pose-ranker FDPOSE1";
 constexpr unsigned mode_limit = 24;
 constexpr std::uint32_t ranked_flag = 1, training_flag = 2;
 static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559);
@@ -75,6 +75,9 @@ Options parse(int argc, char** argv) {
             const std::string_view budget(value());
             if (budget == "half") options.divisor = 2;
             else if (budget == "quarter") options.divisor = 4;
+            else if (budget == "eighth") options.divisor = 8;
+            else if (budget == "sixteenth") options.divisor = 16;
+            else if (budget == "thirtysecond") options.divisor = 32;
             else if (budget != "full") throw std::runtime_error("Unknown search budget");
         }
         else if (name == "--chain") options.chain = value();

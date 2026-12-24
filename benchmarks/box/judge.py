@@ -90,7 +90,21 @@ def verify(case, molblock, directory, ev, truth, context):
         return digest, "", "-" * 20, 0, 0, "evaluation-" + type(exc).__name__
 
 
-def judge(opts, panel, rows, sources):
+def decisions(sources, panel, key, ranks):
+    """Group exact molecular blocks within one case, across all commands."""
+    groups = {}
+    for base, study in sources:
+        receipt = json.loads((base / panel / (key + ".json")).read_text())
+        if (receipt["panel"], receipt["case"]) != (panel, key):
+            raise ValueError("Misassigned result")
+        for name in study["methods"]:
+            tag = base.name + "/" + name
+            for i, block in enumerate(blocks(base, panel, key, name, receipt, ranks), 1):
+                groups.setdefault(block, []).append((panel, key, tag, i))
+    return groups
+
+
+def judge(opts, panel, rows, sources, single=None):
     from docking_benchmarks.evaluate import references
     from docking_benchmarks.poses import make_evaluator
 
@@ -100,20 +114,11 @@ def judge(opts, panel, rows, sources):
     with references(answers, panel, rows) as context, TemporaryDirectory() as tmp:
         for row in rows:
             key = row["target"]
-            verified = {}
             source = opts.inputs / panel / "inputs" / key
-            for base, study in sources:
-                receipt = json.loads((base / panel / (key + ".json")).read_text())
-                if (receipt["panel"], receipt["case"]) != (panel, key):
-                    raise ValueError("Misassigned result")
-                for name in study["methods"]:
-                    tag = base.name + "/" + name
-                    for i, block in enumerate(blocks(base, panel, key, name, receipt, opts.ranks), 1):
-                        if block not in verified:
-                            verified[block] = verify(
-                                source, block, Path(tmp), evaluator, answers / key / "truth.sdf", context
-                            )
-                        records.append((panel, key, tag, i, *verified[block]))
+            groups = decisions(sources, panel, key, opts.ranks).items() if single is None else (single,)
+            for block, uses in groups:
+                score = verify(source, block, Path(tmp), evaluator, answers / key / "truth.sdf", context)
+                records.extend((*identity, *score) for identity in uses)
     return records
 
 
@@ -126,13 +131,21 @@ def run(opts):
         raise ValueError("Compare distinct runs on identical cases")
     pairs, roster = sealed[0][2:]
     sources = [(s[0], {"methods": s[1]["methods"]}) for s in sealed]
+    split = {tuple(v.split("/", 1)) for v in opts.split_case}
+    if not split <= pairs:
+        raise ValueError("Split work only for a registered input")
     counter = Counter()
     records = []
     opts.output.parent.mkdir(exist_ok=True, parents=True)
     with ProcessPoolExecutor(opts.workers, mp_context=get_context("spawn")) as pool:
         pending = []
+        # Some energy checks take several minutes per pose. Run those blocks
+        # in parallel first, leaving the scoring code and roster unchanged.
+        for panel, key in sorted(split):
+            for item in decisions(sources, panel, key, opts.ranks).items():
+                pending.append(pool.submit(judge, opts, panel, [roster[panel][key]], sources, item))
         for panel in ("posex", "posex-added", *(k for k in PANELS if not k.startswith("posex"))):
-            rows = [roster[p][k] for p, k in sorted(pairs) if p == panel]
+            rows = [roster[p][k] for p, k in sorted(pairs - split) if p == panel]
             n = min(len(rows), opts.workers)
             for i in range(n):
                 pending.append(pool.submit(judge, opts, panel, rows[i::n], sources))
@@ -143,6 +156,8 @@ def run(opts):
     for row in records:
         if row[3] == 1:
             counter[row[2]] += 1
+    if len({r[:4] for r in records}) != len(records):
+        raise ValueError("Repeated case, method and rank in verifier output")
     if len(counter) != sum(len(s[1]["methods"]) for s in sources) or set(counter.values()) != {len(pairs)}:
         raise ValueError("A case did not receive a first-pose decision")
     with opts.output.open("xb") as fp, GzipFile(filename="", mode="wb", mtime=0, fileobj=fp) as gz:
@@ -173,6 +188,13 @@ if __name__ == "__main__":
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--ranks", type=int, choices=(1, 9), default=1)
     p.add_argument("--pilot", action="store_true")
+    p.add_argument(
+        "--split-case",
+        default=[],
+        action="append",
+        metavar="PANEL/CASE",
+        help="Schedule distinct predictions for this case on separate workers",
+    )
     args = p.parse_args()
     sys.path.insert(0, str(args.benchmark.resolve()))
     run(args)

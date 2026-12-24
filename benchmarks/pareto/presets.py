@@ -48,7 +48,7 @@ def summary(text, *, best=False, limit=None):
                      fmt(row["mean"]), fmt(row["p95"])])
     lines = [heading,
              f'{first["n"]:,} cases, {first["timed"]:,} common timed calls per method. '
-             "One EPYC 9575F thread per case. Nine poses requested.",
+             "Host-tuned builds. One EPYC 9575F thread per case. Nine poses requested.",
              table(["--profile", "--search-budget", "Hits", "Valid top-1", "Mean s", "P95 s"], rows),
              "A hit requires RMSD ≤2 Å and all 20 physical checks on the first pose. Failures count as misses."]
     if limit is not None:

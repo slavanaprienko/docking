@@ -14,7 +14,7 @@ Run these commands from the source directory with Python 3.11 or later. They rea
 
 The default view shows the four presets. `--frontier` keeps a setting when none of the other 23 settings matches or improves both accuracy and mean runtime while improving at least one. `--max-mean 3` prints flags for the most accurate setting that averaged at most three seconds on the benchmark CPU. The command breaks ties in favor of the lower mean. Hardware and ligand size affect runtime. To limit search time on your machine, see `--timeout` below.
 
-The selection uses all 2,772 cases and never reads a query or its answer. `--all` includes the five box controls, the previous release and the other CPU engines. Only this view uses all 35 rows to identify the frontier.
+The selection uses all 2,772 cases and never reads a query or its answer. It uses the host-tuned build times. See [Linux package results](../benchmarks/pareto/LINUX.md) for the four portable presets. `--all` includes the five box controls, the previous release and the other CPU engines. Only this view uses all 35 rows to identify the frontier.
 
 ## Dock ligands
 

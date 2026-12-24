@@ -3,10 +3,10 @@ import argparse
 from pathlib import Path
 
 from .analysis import batch_points, frontier
-from .compare import COUNTS, comparison_csv, comparisons, grouped, league, ranking
+from .compare import COUNTS, comparison_csv, comparisons, grouped, league, linux_results, ranking
 from .companion import EXTRA
 from .ledger import Study
-from .nine_audit import Study as Nine, verify_pair
+from .nine_audit import LINUX, Study as Nine, verify_linux, verify_pair
 from .report import components, full_table, joint, profiles, table
 from .stage import PANELS
 from .study import COLD, LIBRARY, RESULTS, ROOT, WARM, title
@@ -73,7 +73,10 @@ def main():
     if args.table:
         print(format_table(study, nine, baselines, args.table, args.panel))
         return
-    docs = {"PROFILES.md": profiles(study), "COMPONENTS.md": components(study)}
+    linux = Nine(LINUX, packaged=True)
+    verify_linux(nine, linux)
+    docs = {"PROFILES.md": profiles(study), "COMPONENTS.md": components(study),
+            "LINUX.md": linux_results(study, nine, linux)}
     if baselines:
         docs["COMPARISON.md"] = comparisons(study, nine, baselines)
         docs["comparison.csv"] = comparison_csv(study, nine, baselines)

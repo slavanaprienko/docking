@@ -136,6 +136,57 @@ def comparison_csv(study, nine, externals):
     return buffer.getvalue()
 
 
+def linux_results(study, tuned, linux, repeats=10000):
+    """Treat the second build as a portability check, outside profile selection."""
+    from .presets import PRESETS
+    main = list(study.cases)
+    rows = []
+    changes = []
+    for code in PRESETS:
+        a, b = tuned.trim[code], linux.trim[code]
+        base, packaged = (describe(s[k] for k in main) for s in (a, b))
+        identical = sum(bool(a[k].pose) and a[k].pose == b[k].pose for k in main)
+        rows.append([title(code), joint(a, main), joint(b, main), packaged["errors"], f"{identical:,}",
+                     fmt(base["mean"]), fmt(packaged["mean"]), fmt(packaged["p95"])])
+        changes.append((title(code), a, b))
+    extras = []
+    for k in PRESETS:
+        rows_for_code = []
+        for panel in ("astex-reverse", "redocking", "astex-sites"):
+            cases = [key for key in tuned.cases if key[0] == panel]
+            rows_for_code.extend(joint(s.trim[k], cases) for s in (tuned, linux))
+        extras.append([title(k), *rows_for_code])
+    return page("Linux download and source builds", [
+        "We tested the four preset budgets twice on the same EPYC 9575F host. The main run used a "
+        "Release build tuned for the host CPU. The second used the exact x86-64 executables and library "
+        "from the [Linux release](https://github.com/slavanaprienko/docking/releases/tag/v0.16.0). "
+        "The two runs used the same Python environment, model files, input structures, search settings, "
+        "verifier and logical CPU for each case. The second run began after the first finished.",
+        "## First poses on 2,772 cases",
+        "A hit requires RMSD ≤2 Å and all 20 physical checks on the first pose. Errors count as misses. "
+        "Identical counts exact matches of the serialized first molecular block, excluding the title and "
+        "score fields. Small numerical differences can change this count without changing the hit rate.",
+        table(["Profile", "Tuned hits", "Download hits", "Download errors", "Identical",
+               "Tuned mean s", "Download mean s", "Download P95 s"], rows),
+        "Each mean includes all 2,772 commands, with one pinned thread per command and up to nine outputs. "
+        "The [multi-engine comparison](COMPARISON.md) restricts timing to cases where every product "
+        "launched. A different compiler, CPU or load can change runtime and poses. These rows measure "
+        "the two builds as delivered, including any variation between repeated calls.",
+        "## Paired change from tuned to download",
+        effect_table(study.cases, changes, repeats),
+        "The intervals resample receptor groups as in [the component study](COMPONENTS.md#uncertainty). "
+        "The profile selector uses the main run only.",
+        "## Linux download by benchmark",
+        family_table(study.cases, {k: measures(linux.trim[k], main) for k in PRESETS},
+                     {k: title(k) for k in PRESETS}),
+        "## Companion studies and alternate sites",
+        table(["Profile", "Reverse Astex tuned", "Download (488)", "PoseX-SD tuned", "Download (352)",
+               "Alternate sites tuned", "Download (16)"], extras),
+        "The last pair repeats 16 primary cases under a different Astex marker. "
+        "See [per-case numerical records](linux/) and [verification instructions](README.md).",
+    ])
+
+
 def comparisons(study, nine, externals, repeats=10000):
     cases = study.cases
     main, common, stats, leading = league(cases, nine.trim, externals)
@@ -169,7 +220,8 @@ def comparisons(study, nine, externals, repeats=10000):
         "the same pinned logical CPU, one thread, seed 17 and a request for up to nine poses. "
         "One launcher enforces a 300-second command limit and records elapsed time for every program. "
         "The comparator jobs and Trim jobs ran in separate time windows. The worker had 32 logical "
-        "CPUs on 16 physical cores.",
+        "CPUs on 16 physical cores. Both Trim versions used source builds tuned for this CPU. "
+        "See the [Linux download comparison](LINUX.md) for the portable binaries.",
         "Each workflow starts from the same receptor, query and pocket source. For marked sites every "
         "workflow gets the box defined by the bound molecule. Trim can use its atoms as well. A Trim row "
         "labeled box retains the bounds and drops that guidance. The experimental query pose enters only "

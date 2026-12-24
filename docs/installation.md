@@ -11,6 +11,8 @@ Choose one package and download [SHA256SUMS](https://github.com/slavanaprienko/d
 | Linux x86-64 | [docking-0.16.0-Linux-x86_64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-Linux-x86_64.tar.gz) | Tested on Ubuntu 24.04. The binaries reference symbols up to GLIBC_2.35 and GLIBCXX_3.4.32. |
 | macOS on Apple Silicon | [docking-0.16.0-Darwin-arm64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-Darwin-arm64.tar.gz) | macOS 14 or later. Apple has not notarized this build. |
 
+The [Linux comparison](../benchmarks/pareto/LINUX.md) tests the four profiles with the distributed binaries. The main benchmark measures source builds tuned for the host CPU.
+
 In the download directory, verify the file that matches your machine and unpack it.
 
 ```sh

@@ -148,6 +148,57 @@ class StatisticsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "one match"):
             show(study, "unknown")
 
+    def test_package_score_split_requires_whole_rosters(self):
+        from .nine import METHODS
+        from .nine_audit import PRESETS, panel_scores
+
+        with TemporaryDirectory() as d:
+            path = Path(d) / "scores.csv"
+            labels = (*METHODS, *("reference-" + key for key in PRESETS))
+            data = ["case,engine", *(case + "," + k for case in ("a", "b") for k in labels)]
+            path.write_text("\n".join(data) + "\n")
+            a, b = (panel_scores(path, paired=True, packaged=flag) for flag in (False, True))
+            self.assertEqual(len(a), 60)
+            self.assertEqual(len(b), 8)
+            self.assertEqual(b["b", "w1"]["engine"], "reference-w1")
+            self.assertEqual(a["b", "w1"]["engine"], "w1")
+            for corrupt in (data[:-1], data + [data[1]], [*data[:-1], "c,reference-w1"]):
+                path.write_text("\n".join(corrupt) + "\n")
+                with self.assertRaises(ValueError):
+                    panel_scores(path, paired=True, packaged=True)
+
+    def test_validate_linux_build_and_clock(self):
+        from copy import deepcopy
+        from types import SimpleNamespace
+        from .nine_audit import LINUX_BINARIES, PRESETS, verify_linux
+
+        result = Outcome(True, True, 1., "pose", "", 1.2, "1" * 20)
+        metadata = dict(versions={}, inputs={}, flags=[], measurements=dict(
+            started="2026-01-01T01:00:00+00:00", finished="2026-01-01T01:10:00+00:00",
+            cpu="machine", treatments=["example"]))
+        metadata["models"] = {k+s: dict(models={"version": 1}, versions={}, **LINUX_BINARIES)
+                              for k in PRESETS for s in ("-bounds", "-site")}
+        a = SimpleNamespace(cases=["q"], retained={"q"}, lanes={"q": 7}, meta=metadata,
+                            trim={k: {"q": result} for k in PRESETS})
+        b = deepcopy(a)
+        b.meta["measurements"].update(started="2026-01-01T01:10:01+00:00",
+                                     finished="2026-01-01T01:17:00+00:00", treatments=list(PRESETS))
+        verify_linux(a, b)
+        for change in ("time", "model", "binary", "assignment", "evaluation"):
+            c = deepcopy(b)
+            if change == "time":
+                c.meta["measurements"]["started"] = "2026-01-01T01:00:01+00:00"
+            elif change == "model":
+                c.meta["models"]["w1-site"]["models"] = {}
+            elif change == "binary":
+                c.meta["models"]["s32-site"]["archive_binary_sha256"] = "other"
+            elif change == "assignment":
+                c.lanes["q"] = 9
+            else:
+                c.trim["q16"]["q"] = Outcome(False, False, 1., "pose", "", 5., "1" * 20)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify_linux(a, c)
+
     def test_complete_profile_grid_plus_controls(self):
         from .nine import GRID, METHODS
         from .run import recipe

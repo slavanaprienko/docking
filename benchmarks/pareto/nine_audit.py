@@ -11,6 +11,7 @@ from tempfile import TemporaryDirectory
 from .companion import EXTRA
 from .export import load, pose_digest, read_scores, scores, table, verify_run
 from .nine import ALL, CLOCK_SHA, FIELDS as LANE_FIELDS, METHODS, first_pose
+from .presets import PRESETS
 from .run import order
 from .stage import sha
 from .study import (Case, COLD_COMMIT, COLUMNS, LEGACY_COMMIT, RESULTS, digest, independent_roster,
@@ -22,6 +23,12 @@ VERSIONS = dict(inference=COLD_COMMIT, previous=LEGACY_COMMIT,
 # Sorted SHA-256 manifest from restoring the two Astex marker sets before timing.
 EXTRA_MARKERS = "bf1a7ec069348b48aad0e21b4f082bdf9b40a962d57440f438d6157d18d5991d"
 LOCATION = RESULTS.parent / "nine"
+LINUX = RESULTS.parent / "linux"
+# SHA-256 of the two native artifacts Trim loads from the Linux x86-64 release.
+LINUX_BINARIES = {
+    "archive_binary_sha256": "1aaacc58db307b8a0901eb75168f78fd9664b8e1f6b4653d124c2590212d2e4c",
+    "refinement_library_sha256": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
+}
 FIELDS = (*COLUMNS, "cpu", "order", "count")
 
 
@@ -100,11 +107,11 @@ def lane_digest(assignments):
     return sha256(stream.getvalue().encode()).hexdigest()
 
 
-def validate_spec(spec):
+def validate_spec(spec, methods=METHODS):
     require(spec["extra_sha256"] == EXTRA_MARKERS, "Different companion markers")
     require(spec["timer_sha256"] == CLOCK_SHA and spec["timeout_seconds"] == 300, "Unexpected clock")
     require(spec["workers"] == 32 and "EPYC 9575F" in spec["cpu"], "Unexpected shared processor")
-    require(spec["modes"] == 9 and spec["cold"] and tuple(spec["treatments"]) == METHODS
+    require(spec["modes"] == 9 and spec["cold"] and tuple(spec["treatments"]) == methods
             and spec["cases"] == 3628 and spec["remap"] is None, "Incomplete or remapped comparison")
 
 
@@ -116,9 +123,53 @@ def verify_sources(base, spec):
     return cases, inventory
 
 
-def export(base, source, scored, destination):
+def verify_linux(tuned, packaged):
+    """Both builds use the same inputs, lanes, Python runtime and packaged models."""
+    require(tuned.cases == packaged.cases and tuned.retained == packaged.retained and
+            tuned.lanes == packaged.lanes, "Linux comparison used different lanes or cases")
+    for key in ("versions", "inputs", "flags"):
+        require(tuned.meta[key] == packaged.meta[key], f"Packaged run changed {key}")
+    left, right = (s.meta["measurements"] for s in (tuned, packaged))
+    require({k: v for k, v in left.items() if k not in ("treatments", "started", "finished")} ==
+            {k: v for k, v in right.items() if k not in ("treatments", "started", "finished")},
+            "Linux comparison used different inputs or timing settings")
+    require(datetime.fromisoformat(left["finished"]) <= datetime.fromisoformat(right["started"]),
+            "Linux measurements overlap")
+    profiles = {c + suffix for c in PRESETS for suffix in ("-site", "-bounds")}
+    require(set(packaged.meta["models"]) == profiles, "Incomplete Linux model inventory")
+    for name in sorted(profiles):
+        a, b = (s.meta["models"][name] for s in (tuned, packaged))
+        require(a["versions"] == b["versions"] and a["models"] == b["models"],
+                f"Packaged run changed software or models for {name}")
+        require(all(b[k] == digest for k, digest in LINUX_BINARIES.items()),
+                f"Unrecognized Linux binary for {name}")
+    for code in PRESETS:
+        for key, old in tuned.trim[code].items():
+            new = packaged.trim[code][key]
+            if old.pose and old.pose == new.pose:
+                require((old.rmsd, old.checks, old.error) == (new.rmsd, new.checks, new.error),
+                        f"Different evaluation of the same first pose at {key}/{code}")
+
+
+def panel_scores(path, paired, packaged):
+    rows = read_scores(path)
+    if not paired:
+        require(not packaged, "The Linux validation needs the paired run")
+        return rows
+    # The scorer prefixes calls from the second run after confirming the same inputs.
+    # Check the complete combined roster before splitting the two sets of receipts.
+    expected = set(METHODS) | {"reference-" + name for name in PRESETS}
+    sizes = Counter(name for _, name in rows)
+    require(set(sizes) == expected and len(set(sizes.values())) == 1 and
+            len({key for key, _ in rows}) == sizes[METHODS[0]], "Incomplete paired score file")
+    return {(k, name.removeprefix("reference-")): row for (k, name), row in rows.items()
+            if name.startswith("reference-") == packaged}
+
+
+def export(base, source, scored, destination, *, paired=False, packaged=False):
     spec = load(source / "study.json")
-    validate_spec(spec)
+    methods = PRESETS if packaged else METHODS
+    validate_spec(spec, methods)
     spec["finished"] = (source / "finished").read_text().strip()
     require(datetime.fromisoformat(spec["finished"]) > datetime.fromisoformat(spec["started"]), "Clock error")
     cases, inventory = verify_sources(base, spec)
@@ -142,13 +193,13 @@ def export(base, source, scored, destination):
                 writer.writerow([*key, case.site, case.group, lanes[key], int(key in retained)])
         with table(out / "outcomes.csv.gz", FIELDS) as writer:
             for panel in ALL:
-                raw = read_scores(scored / (panel + ".csv"))
+                raw = panel_scores(scored / (panel + ".csv"), paired, packaged)
                 folder = source / "receipts" / panel
                 expected = {k for p, k in cases if p == panel}
                 require({f.stem for f in folder.glob("*.json")} == expected, f"Incomplete panel {panel}")
                 for key in sorted(expected):
                     calls = load(folder / (key + ".json"))
-                    plan = sorted(METHODS, key=lambda name: order(f"nine/{panel}/{key}/{name}"))
+                    plan = sorted(methods, key=lambda name: order(f"nine/{panel}/{key}/{name}"))
                     require(list(calls) == plan, "Changed invocation order")
                     case = cases[panel, key]
                     data = []
@@ -181,9 +232,10 @@ def export(base, source, scored, destination):
 
 
 class Study:
-    def __init__(self, folder=LOCATION):
+    def __init__(self, folder=LOCATION, *, packaged=False):
+        methods = PRESETS if packaged else METHODS
         self.meta = load(folder / "manifest.json")
-        validate_spec(self.meta["measurements"])
+        validate_spec(self.meta["measurements"], methods)
         require(self.meta["versions"] == VERSIONS, "Unrecognized comparison source version")
         sums = self.meta["sha256"]
         require(set(sums) == {"cases.csv", "outcomes.csv.gz"} and
@@ -204,7 +256,7 @@ class Study:
         require(len(self.cases) == 3628 and len(set(self.lanes.values())) == 32, "Wrong coverage")
         require(lane_digest(self.lanes) == self.meta["measurements"]["lanes_sha256"],
                 "Stored CPUs differ from the original assignment")
-        self.trim = {n: {} for n in METHODS}
+        self.trim = {n: {} for n in methods}
         self.counts = defaultdict(Counter)
         schedules = {}
         poses = {}
@@ -214,7 +266,7 @@ class Study:
             require(name in self.trim and key not in self.trim[name], "Duplicate or unknown treatment")
             require(int(row["cpu"]) == self.lanes[key], "CPU lane differs from assignment")
             if key not in schedules:
-                schedule = sorted(METHODS, key=lambda n: order(f"nine/{key[0]}/{key[1]}/{n}"))
+                schedule = sorted(methods, key=lambda n: order(f"nine/{key[0]}/{key[1]}/{n}"))
                 schedules[key] = {code: i for i, code in enumerate(schedule)}
             require(int(row["order"]) == schedules[key][name], "Changed within-case order")
             item = outcome(row)
@@ -267,9 +319,17 @@ def main():
     parser.add_argument("measurements", type=Path)
     parser.add_argument("scores", type=Path)
     parser.add_argument("--output", type=Path, default=LOCATION)
+    parser.add_argument("--linux", type=Path, help="Second time run with the packaged Linux binaries")
     args = parser.parse_args()
-    export(args.benchmark, args.measurements, args.scores, args.output)
-    Study(args.output)
+    paired = args.linux is not None
+    package = args.output.parent / "linux"
+    if paired and (package.exists() or package == args.output):
+        parser.error("Use a fresh output folder and leave its sibling linux/ free")
+    export(args.benchmark, args.measurements, args.scores, args.output, paired=paired)
+    tuned = Study(args.output)
+    if paired:
+        export(args.benchmark, args.linux, args.scores, package, paired=True, packaged=True)
+        verify_linux(tuned, Study(package, packaged=True))
 
 
 if __name__ == "__main__":

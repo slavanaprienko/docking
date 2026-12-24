@@ -599,7 +599,15 @@
         "rigging-fender": "Rigging",
         "ensemble-fender": "Three-model ensemble"
       },
-      "reference": "Trim 0.14"
+      "reference": "Trim 0.14",
+      "paired_selector": "Three-model ensemble",
+      "unavailable_inputs": {
+        "astex": [
+          "1OF1_1E2I",
+          "1OF1_1E2K",
+          "1OF1_1P7C"
+        ]
+      }
     }
   ],
   "expanded_cpu": {

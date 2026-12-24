@@ -18,3 +18,22 @@ Experimental pipeline uses Weft for occupied pockets with at least four rotatabl
 | Trim 0.14 (published) | 378/1,112 (34.0%) | 224/463 (48.4%) | 184/308 (59.7%) | 48/178 (27.0%) | 12/33 (36.4%) | 846/2,094 (40.4%) | 865/2,094 (41.3%) | 3 | 0 |
 
 Per-case research evidence — [rigging-weft-fresh-results.csv](../cpu/frontier/rigging-weft-fresh-results.csv) (`b1de9b3`).
+
+### Paired progress vs Trim 0.14
+
+The comparison pairs Three-model ensemble and the released engine on every frozen case. A gained case is a joint hit only for the research configuration, and a lost case is a joint hit only for the release. The three unavailable Astex inputs were also release docking failures and count as paired misses. The intervals resample each panel's registered groups with replacement (10,000 replicates, seed 17) and keep all paired outcomes together. The case-weighted interval weights each case equally. The group-macro interval weights each registered group equally. PoseBusters lacks complete group assignments, so its group-macro metric and interval are unavailable. The pooled result also has no group interval. The differences are descriptive on the development panels.
+
+| Benchmark | Groups | Released valid | Research valid | Gained | Lost | Case Δ pp [95% CI] | Released group macro | Research group macro | Macro Δ pp [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Astex Non-native | 65 | 378/1,112 (34.0%) | 431/1,112 (38.8%) | 95 | 42 | +4.8 [+0.3, +10.2] | 46.3% | 49.0% | +2.7 [-0.4, +5.9] |
+| PoseX-CD Human 463 — Independent Pocket | 38 | 224/463 (48.4%) | 240/463 (51.8%) | 29 | 13 | +3.5 [+0.2, +7.4] | 65.5% | 70.9% | +5.3 [+1.8, +9.7] |
+| PoseBusters v2 | — | 184/308 (59.7%) | 194/308 (63.0%) | 24 | 14 | +3.2 | — | — | — |
+| Wierbowski generalization subset | 27 | 48/178 (27.0%) | 49/178 (27.5%) | 10 | 9 | +0.6 [-4.2, +5.3] | 31.9% | 31.5% | -0.4 [-7.0, +6.2] |
+| Tide 2026 | 33 | 12/33 (36.4%) | 17/33 (51.5%) | 5 | 0 | +15.2 [+3.0, +27.3] | 36.4% | 51.5% | +15.2 [+3.0, +27.3] |
+| All five cohorts | — | 846/2,094 (40.4%) | 931/2,094 (44.5%) | 163 | 78 | +4.1 | — | — | — |
+
+Equal-benchmark macro (each of the five panel accuracies weighted equally) increases from 41.1% to 46.5%, a change of +5.4 percentage points.
+
+## Raw archive candidate coverage
+
+The pinned physical witness audit measures verified lower bounds on the existence of physically valid poses in the native nine, native 24, retained candidate subset and entire ordinary native archive, before Fender. [Physical coverage table and diagnostic protocol](../cpu/frontier/README.md#geometric-coverage-before-candidate-pruning) · [Per-case physical bounds](../cpu/frontier/raw-joint-coverage.csv).

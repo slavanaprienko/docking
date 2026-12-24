@@ -405,7 +405,7 @@ class Leaderboard:
         return cluster_interval(counts, delta, replicates=replicates)
 
 
-def cluster_interval(counts, delta, *, replicates=10000, seed=17):
+def cluster_interval(counts, delta, *, replicates=10000, seed=17, equal_groups=False):
     groups = sorted(counts)
     if len(groups) < 2 or replicates < 2:
         return None
@@ -414,15 +414,22 @@ def cluster_interval(counts, delta, *, replicates=10000, seed=17):
     rng = random.Random(seed)
     indices = range(len(groups))
     draws = []
-    for _ in range(replicates):
-        sample = rng.choices(indices, k=len(groups))
-        draws.append(100 * sum(differences[i] for i in sample) / sum(sizes[i] for i in sample))
+    if equal_groups:
+        effects = [100 * difference / size for difference, size in zip(differences, sizes)]
+        estimate = sum(effects) / len(groups)
+        for _ in range(replicates):
+            sample = rng.choices(indices, k=len(groups))
+            draws.append(sum(effects[i] for i in sample) / len(groups))
+    else:
+        estimate = 100 * sum(differences) / sum(sizes)
+        for _ in range(replicates):
+            sample = rng.choices(indices, k=len(groups))
+            draws.append(100 * sum(differences[i] for i in sample) / sum(sizes[i] for i in sample))
     draws.sort()
-    estimate = 100 * sum(differences) / sum(sizes)
     return estimate, draws[int(.025 * (replicates - 1))], draws[int(.975 * (replicates - 1))]
 
 
-def research_summaries(board, spec):
+def read_research_outcomes(board, spec):
     """Read experimental receipt flags separately from released outcomes."""
     outcomes = defaultdict(dict)
     cohorts = spec["cohorts"]
@@ -441,6 +448,12 @@ def research_summaries(board, spec):
         if near != (rmsd is not None and rmsd <= 2) or valid and not near:
             raise ValueError(f"Inconsistent research flags {key}:{case_id}")
         outcomes[key][case_id] = (near, valid)
+    return outcomes
+
+
+def research_summaries(board, spec, outcomes=None):
+    outcomes = read_research_outcomes(board, spec) if outcomes is None else outcomes
+    cohorts = spec["cohorts"]
     results = {}
     for engine in spec["engine_map"].values():
         summaries = []
@@ -452,3 +465,62 @@ def research_summaries(board, spec):
                                      len(cases) - len(recorded), None))
         results[engine] = summaries
     return results
+
+
+@dataclass(frozen=True)
+class ResearchComparison:
+    cohort: str
+    cases: int
+    reference_hits: int
+    research_hits: int
+    gained: int
+    lost: int
+    groups: int | None
+    reference_macro: float | None
+    research_macro: float | None
+    micro_interval: tuple[float, float, float] | None
+    macro_interval: tuple[float, float, float] | None
+
+
+def paired_research_comparison(board, spec, outcomes=None, replicates=10000):
+    """Pair every frozen case, including explicitly recorded unavailable input misses.
+
+    The published reference must cover the full roster. Only missing research
+    inputs declared in the frozen research receipt can be treated as misses
+    for inference; an unexpectedly missing receipt invalidates the comparison.
+    """
+    outcomes = read_research_outcomes(board, spec) if outcomes is None else outcomes
+    selector = spec["paired_selector"]
+    reference = spec["reference"]
+    rows = []
+    for cohort_id in spec["cohorts"]:
+        cases = board.cohorts[cohort_id].cases
+        baseline = board.outcomes.get((cohort_id, "CPU", reference), {})
+        candidate = outcomes.get((selector, cohort_id), {})
+        declared_missing = set(spec["unavailable_inputs"].get(cohort_id, []))
+        if set(cases) != set(baseline):
+            raise ValueError(f"Incomplete paired published baseline: {cohort_id}")
+        if set(cases) - set(candidate) != declared_missing or set(candidate) - set(cases):
+            raise ValueError(f"Unexpected missing paired research outcomes: {cohort_id}")
+        counts, old_groups, new_groups, delta = Counter(), Counter(), Counter(), Counter()
+        old_hits = new_hits = gained = lost = 0
+        for case in cases.values():
+            old = int(baseline[case.id].valid)
+            new = int(candidate.get(case.id, (False, False))[1])
+            old_hits += old
+            new_hits += new
+            gained += int(new > old)
+            lost += int(old > new)
+            counts[case.group] += 1
+            old_groups[case.group] += old
+            new_groups[case.group] += new
+            delta[case.group] += new - old
+        grouped = board.cohorts[cohort_id].grouped
+        old_macro = sum(old_groups[group] / counts[group] for group in counts) / len(counts) if grouped else None
+        new_macro = sum(new_groups[group] / counts[group] for group in counts) / len(counts) if grouped else None
+        micro_interval = cluster_interval(counts, delta, replicates=replicates) if grouped else None
+        macro_interval = cluster_interval(counts, delta, replicates=replicates, equal_groups=True) if grouped else None
+        rows.append(ResearchComparison(cohort_id, len(cases), old_hits, new_hits, gained, lost,
+                                       len(counts) if grouped else None, old_macro, new_macro,
+                                       micro_interval, macro_interval))
+    return rows

@@ -6,7 +6,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from .model import FLAGS, Case, Cohort, Leaderboard, Outcome, ROOT, cluster_interval, research_summaries
+from .model import (FLAGS, Case, Cohort, Leaderboard, Outcome, ROOT, cluster_interval,
+                    paired_research_comparison, read_research_outcomes, research_summaries)
 from .report import completed_rate, generate
 
 
@@ -56,6 +57,35 @@ class PublishedEvidenceTest(unittest.TestCase):
         self.assertEqual(sum(row.valid for row in summary), 931)
         self.assertEqual(sum(row.missing for row in summary), 3)
         self.assertNotIn(("astex", "CPU", "Three-model ensemble"), self.board.outcomes)
+
+    def test_paired_research_progress(self):
+        spec = self.board.registry["research"][0]
+        rows = paired_research_comparison(self.board, spec, replicates=1000)
+        self.assertEqual([(row.cohort, row.gained, row.lost) for row in rows], [
+            ("astex", 95, 42), ("posex", 29, 13), ("posebusters", 24, 14),
+            ("wierbowski", 10, 9), ("tide", 5, 0),
+        ])
+        self.assertEqual(sum(row.research_hits - row.reference_hits for row in rows), 85)
+        self.assertEqual(sum(row.gained for row in rows), 163)
+        self.assertEqual(sum(row.lost for row in rows), 78)
+        for row in rows:
+            if row.cohort == "posebusters":
+                self.assertIsNone(row.groups)
+                self.assertIsNone(row.reference_macro)
+                self.assertIsNone(row.micro_interval)
+                self.assertIsNone(row.macro_interval)
+            else:
+                self.assertAlmostEqual(row.micro_interval[0], 100 * (row.gained - row.lost) / row.cases)
+                self.assertAlmostEqual(row.macro_interval[0], 100 * (row.research_macro - row.reference_macro))
+        self.assertEqual(rows, paired_research_comparison(self.board, spec, replicates=1000))
+
+    def test_paired_research_rejects_unexpected_missing_receipt(self):
+        spec = self.board.registry["research"][0]
+        outcomes = read_research_outcomes(self.board, spec)
+        selected = outcomes[(spec["paired_selector"], "posex")]
+        selected.pop(next(iter(selected)))
+        with self.assertRaisesRegex(ValueError, "Unexpected missing paired research"):
+            paired_research_comparison(self.board, spec, outcomes, replicates=100)
 
     def test_generated_documents(self):
         for name, content in generate(self.board).items():
@@ -218,6 +248,15 @@ class FrozenRosterTest(unittest.TestCase):
         board = self.load()
         alpha = board.pooled(self.registry["pools"][0])[0]
         self.assertEqual((alpha.valid, alpha.preparation, alpha.docking, alpha.missing), (1, 1, 1, 0))
+
+    def test_group_macro_bootstrap_equal_weights(self):
+        counts = {"small": 1, "large": 9}
+        delta = {"small": 1, "large": -9}
+        micro = cluster_interval(counts, delta, replicates=1000)
+        macro = cluster_interval(counts, delta, replicates=1000, equal_groups=True)
+        self.assertEqual(micro[0], -80)
+        self.assertEqual(macro[0], 0)
+        self.assertEqual(macro[1:], (-100, 100))
 
     def test_bootstrap_identical_arms(self):
         self.assertEqual(cluster_interval({"a": 3, "b": 12}, {"a": 0, "b": 0}, replicates=50), (0, 0, 0))

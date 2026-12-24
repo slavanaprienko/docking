@@ -7,7 +7,7 @@
 | [GPU leaderboard](GPU.md) | Mooring, GNINA and other accelerator-backed comparators |
 | [Frozen cohorts](COHORTS.md) | Case rosters, pocket information, group assignments and outcome sources |
 | [Timing](TIMING.md) | Invocation time by study and hardware, paired version timings, library throughput and GPU batch throughput |
-| [Research results](RESEARCH.md) | Experimental configurations evaluated on the same development benchmark rosters |
+| [Research results](RESEARCH.md) | Experimental configurations, paired gain/loss and group-level changes, plus raw physical coverage |
 
 The primary score is physically valid top-1. A hit requires the first predicted pose to have symmetry-aware heavy-atom RMSD at most 2 Å and pass all 20 PoseBusters 0.4.4 checks. All frozen cases contribute to the denominator. Preparation failures, engine failures, evaluation errors and missing measurements count as misses. We also report geometric top-1, group-macro accuracy where group assignments are complete, and paired cluster-bootstrap uncertainty. The pooled published CPU result combines the same five known-pocket joint endpoints. AlignDockBench has its own geometric and joint definitions and literature protocol. Its results remain separate. GPU results and timing retain their original compute and measurement methods.
 
@@ -23,7 +23,7 @@ The released CPU tables use the evidence published with [v0.14.0](https://github
 - [Original CPU comparator outcomes](../cpu/outcomes.csv) and [protocol](../cpu/README.md). The published Trim 0.13 label refers to the original v0.12 computation released in 0.13. PoseX uses the corresponding full Rosette results from the [historical Trim study](../independent/trim/README.md). Apple M2 library timing is a separate measurement.
 - [Independent-pocket outcomes](../independent/outcomes.csv) and [protocol](../independent/README.md) for PoseX CPU and GPU comparators. Historical Linux and M2 Trim variants remain individually identifiable.
 - [AlignDock 0.14 outcomes](evidence/aligndock-v014.csv), copied verbatim from the published revision, along with the [0.14 protocol](https://github.com/slavanaprienko/docking/blob/b813095/benchmarks/aligndock/README.md), and the archived [0.13 outcomes](evidence/aligndock-v013.csv) from revision `5fb404f`. Geometric scores and mean times for literature methods come from [Bergues et al., Table 1](https://arxiv.org/html/2506.06305v2#S4) as reported in the [release README](https://github.com/slavanaprienko/docking/blob/b813095/README.md#aligndockbench). Full-panel per-case joint outcomes are unavailable for these literature methods.
-- [Fresh CPU research receipts](../cpu/frontier/rigging-weft-fresh-results.csv) from `b1de9b3` are shown in the research table.
+- [Fresh CPU research receipts](../cpu/frontier/rigging-weft-fresh-results.csv) from `b1de9b3` support the paired comparison in the research table. [Raw archive physical coverage](../cpu/frontier/README.md#geometric-coverage-before-candidate-pruning) reports lower bounds before correction.
 
 The per-case sources are registered in [registry.json](registry.json). The compact literature [accuracy](evidence/aligndock-reported-comparators.csv) and published GPU [batch timing](evidence/posex-gpu-batch-timing.csv) CSVs retain their source and measurement definition. Recompute metrics from these receipts using ordinary Python. Reproducing pose prediction, molecular alignment and physical checks also requires the original structures, executable versions and pinned verifier described in the source protocols.
 

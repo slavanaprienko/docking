@@ -15,6 +15,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import time
 
+if __package__:
+    from . import archive_oracle_layout as layout
+else:
+    import archive_oracle_layout as layout
+
 
 STAGES = ("native9", "native24", "retained", "full")
 ORDINARY = ("astex", "posebusters", "wierbowski", "tide")
@@ -117,13 +122,9 @@ def ordinary_scorer(oracle, query, xyz, truth_path, protein, work):
     return score
 
 
-def posex_scorer(oracle, query, xyz, key, work, args):
+def posex_scorer(oracle, query, xyz, panel, key, work, args):
     evaluator, app, archive = oracle.posex_runtime(args)
-    prefix = f"posex_set/posex_cross_docking_set/{key}/{key}_"
-    files = evaluator.load_ref(archive, dict(members=dict(reference_protein=prefix + "ref_protein.pdb",
-                                                          ligands=prefix + "ligands.sdf", protein=prefix + "protein.pdb")), work)
-    files["protein"].write_bytes((args.posex_frozen / key / (key + "_model_protein.pdb")).read_bytes())
-    files["predicted"] = work / "predicted.sdf"
+    files = layout.load_posex_reference(evaluator, archive, panel, key, work, args)
 
     def score(index):
         write_prediction(oracle, query, xyz[index], files["predicted"])
@@ -185,6 +186,10 @@ def run(request):
     start = time.monotonic()
     result = dict(panel=panel, key=key, status=0, method="raw physical witness verification")
     try:
+        if layout.unavailable_extension(args, row):
+            result["preparation_failed"] = True
+            raise ValueError("Frozen preparation failure")
+        layout.validate_extension_input(args, row)
         geometry_path = args.geometry_root / panel / key / "coverage.json"
         source_bytes = geometry_path.read_bytes()
         receipt = json.loads(source_bytes)
@@ -199,17 +204,17 @@ def run(request):
             raise ValueError("Geometric receipt index outside raw archive")
         physical = {}
         eligible = None
-        if witnesses or args.extra_per_stage and panel != "posex":
+        if witnesses or args.extra_per_stage and panel not in layout.POSEX_PANELS:
             query, elements = oracle.query_graph(args.allowed_root / panel / key, names)
             with TemporaryDirectory(prefix="raw-joint-") as temporary:
                 work = Path(temporary)
-                truth = args.answers_root / panel / key / "truth.sdf"
-                protein = args.receptors_root / panel / key / "protein.pdb"
-                score = (posex_scorer(oracle, query, xyz, key, work, args) if panel == "posex" else
+                truth = layout.truth_path(args, panel, key)
+                protein = layout.receptor_path(args, panel, key)
+                score = (posex_scorer(oracle, query, xyz, panel, key, work, args) if panel in layout.POSEX_PANELS else
                          ordinary_scorer(oracle, query, xyz, truth, protein, work))
                 for index in witnesses:
                     test_physical(index, score, physical)
-                if panel != "posex" and args.extra_per_stage:
+                if panel not in layout.POSEX_PANELS and args.extra_per_stage:
                     eligible = extra_ordinary(oracle, query, xyz, elements, truth, stages, receipt,
                                                geometry, physical, score, args.extra_per_stage)
         result["raw_count"] = len(xyz)
@@ -238,6 +243,8 @@ def summarize(output, roster):
                                              errors=len(candidates) - len(completed), geometric_hits=near,
                                              joint_hits=joint, joint_fraction_of_evaluated=joint / len(completed) if completed else None,
                                              joint_fraction_of_geometric_hits=joint / near if near else None))
+        if any(row.get("preparation_failed") for row in rows):
+            summary["preparation_failures"] = sum(bool(row.get("preparation_failed")) for row in rows)
         for name in STAGES:
             stages = [row.get("stages", {}).get(name, {}) for row in rows]
             hits = sum(bool(stage.get("hit")) for stage in stages)
@@ -258,7 +265,7 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT)
     for name in ("raw-root", "allowed-root", "answers-root", "receptors-root", "geometry-root", "roster", "output"):
         parser.add_argument("--" + name, type=Path)
-    parser.add_argument("--panels", nargs="+", choices=(*ORDINARY, "posex"), default=list(ORDINARY))
+    parser.add_argument("--panels", nargs="+", choices=(*ORDINARY, *layout.POSEX_PANELS))
     parser.add_argument("--posex", action="store_true")
     parser.add_argument("--posex-frozen", type=Path, default=Path("../trim-frontier-posex/frozen"))
     parser.add_argument("--reference07", type=Path, default=Path("../reference07"))
@@ -267,6 +274,7 @@ def main():
     parser.add_argument("--extra-per-stage", type=int, default=0, help="Optional bounded extra geometric checks on ordinary panels")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--summary-only", action="store_true", help="Summarize completed receipts without loading evaluation dependencies")
+    layout.extension_arguments(parser)
     args = parser.parse_args()
     if not 1 <= args.workers <= 256 or args.extra_per_stage < 0 or args.limit < 0:
         parser.error("Invalid worker or candidate budget")
@@ -274,15 +282,13 @@ def main():
                     geometry_root="raw-archive-oracle", output="raw-joint-oracle")
     for attribute, dirname in defaults.items():
         setattr(args, attribute, (getattr(args, attribute) or args.root / dirname).resolve())
-    roster_path = args.roster or args.root / "tessera-boxes.json"
+    roster_path = args.roster or args.root / ("keel-boxes.json" if args.extension else "tessera-boxes.json")
     if not roster_path.exists() and args.roster is None:
         roster_path = args.allowed_root / "roster.json"
     roster = json.loads(roster_path.read_text())
     if len({(row["panel"], row["key"]) for row in roster}) != len(roster):
         raise ValueError("Repeated frozen roster case")
-    panels = set(args.panels)
-    if args.posex:
-        panels.add("posex")
+    panels = layout.selected_panels(args, ORDINARY)
     rows = [row for row in roster if row["panel"] in panels]
     if args.limit:
         rows = rows[:args.limit]
@@ -293,18 +299,23 @@ def main():
     if args.summary_only:
         print(json.dumps(summarize(args.output, covered), indent=2))
         return
+    input_layout = layout.configure_extension(args, panels, rows)
     oracle = oracle_module()
     versions = config_check(oracle)
     args.output.mkdir(parents=True, exist_ok=True)
     manifest = dict(version=1, versions=versions, configuration_sha256=CONFIG_SHA, extra_per_stage=args.extra_per_stage,
                     **{attribute: str(getattr(args, attribute)) for attribute in defaults if attribute != "output"})
+    if input_layout is not None:
+        manifest["input_layout"] = input_layout
+        manifest["roster_sha256"] = layout.digest(roster_path)
     config = args.output / "configuration.json"
     if config.is_file() and json.loads(config.read_text()) != manifest:
         raise ValueError("Existing joint diagnostic belongs to a different input root or candidate budget")
     oracle.write_json(config, manifest)
-    if "posex" in panels:
+    if panels & set(layout.POSEX_PANELS):
         alignment = dict(reference07=str(args.reference07.resolve()), posex_frozen=str(args.posex_frozen.resolve()),
-                         posex_archive=str(args.posex_archive.resolve()) if args.posex_archive else "pinned default")
+                         posex_archive=str(args.posex_archive.resolve()) if args.posex_archive else "pinned default",
+                         **layout.extension_alignment_manifest(args))
         posex_config = args.output / "posex-configuration.json"
         if posex_config.is_file() and json.loads(posex_config.read_text()) != alignment:
             raise ValueError("Existing joint diagnostic uses different PoseX alignment inputs")

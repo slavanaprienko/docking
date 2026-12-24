@@ -17,6 +17,11 @@ from posebusters import PoseBusters
 from posebusters.modules.rmsd import check_rmsd, robust_rmsd
 from posebusters.tools.loading import safe_load_mol, safe_supply_mols
 
+if __package__:
+    from . import archive_oracle_layout as layout
+else:
+    import archive_oracle_layout as layout
+
 
 ROOT = Path("build/frontier")
 ORDINARY_PANELS = ("astex", "posebusters", "wierbowski", "tide")
@@ -283,15 +288,11 @@ def approximate_scores(query, xyz, truth, elements):
     return np.linalg.norm(center[:, None] - reference.mean(1)[None], axis=-1).min(1), "centroid distance under fixed alignment"
 
 
-def posex_case(query, xyz, elements, evidence, stages, key, args):
+def posex_case(query, xyz, elements, evidence, stages, panel, key, args):
     evaluator, app, archive = posex_runtime(args)
     with TemporaryDirectory(prefix="raw-oracle-posex-") as temporary:
         work = Path(temporary)
-        prefix = f"posex_set/posex_cross_docking_set/{key}/{key}_"
-        files = evaluator.load_ref(archive, dict(members=dict(reference_protein=prefix + "ref_protein.pdb",
-                                                              ligands=prefix + "ligands.sdf", protein=prefix + "protein.pdb")), work)
-        files["protein"].write_bytes((args.posex_frozen / key / (key + "_model_protein.pdb")).read_bytes())
-        files["predicted"] = work / "predicted.sdf"
+        files = layout.load_posex_reference(evaluator, archive, panel, key, work, args)
         truth = safe_load_mol(files["ligands"], **buster().config["loading"]["mol_true"])
         if truth is None:
             raise ValueError("Missing pinned PoseX ligand reference")
@@ -337,17 +338,21 @@ def run(request):
         return panel, key, "cached"
     start = time.perf_counter()
     result = dict(panel=panel, key=key, site=bool(row["site"]), status=0,
-                  method="verified PoseX lower bound" if panel == "posex" else "exact geometric existence")
+                  method="verified PoseX lower bound" if panel in layout.POSEX_PANELS else "exact geometric existence")
     try:
+        if layout.unavailable_extension(args, row):
+            result["preparation_failed"] = True
+            raise ValueError("Frozen preparation failure")
+        layout.validate_extension_input(args, row)
         xyz, names, evidence, stages = read_pool(args.raw_root / panel / key / "pool.npz")
         result["raw_count"] = len(xyz)
         result["native24_in_retained"] = bool(np.isin(stages["native24"], stages["retained"]).all())
         query, elements = query_graph(args.allowed_root / panel / key, names)
-        if panel == "posex":
-            coverage, checked, info = posex_case(query, xyz, elements, evidence, stages, key, args)
+        if panel in layout.POSEX_PANELS:
+            coverage, checked, info = posex_case(query, xyz, elements, evidence, stages, panel, key, args)
             result["screening"] = info
         else:
-            coverage, checked = ordinary_case(query, xyz, elements, args.answers_root / panel / key / "truth.sdf", stages)
+            coverage, checked = ordinary_case(query, xyz, elements, layout.truth_path(args, panel, key), stages)
         result["stages"] = coverage
         result["verified_candidates"] = [{"index": index, **checked[index]} for index in sorted(checked)]
     except Exception as error:
@@ -370,6 +375,8 @@ def summarize(output, roster):
     report = {}
     for panel, rows in groups.items():
         values = dict(cases=len(rows), failed=sum(bool(row["status"]) for row in rows), stages={})
+        if any(row.get("preparation_failed") for row in rows):
+            values["preparation_failures"] = sum(bool(row.get("preparation_failed")) for row in rows)
         for name in STAGES:
             hits, misses = 0, 0
             for row in rows:
@@ -391,7 +398,7 @@ def main():
     parser.add_argument("--answers-root", type=Path)
     parser.add_argument("--roster", type=Path)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--panels", nargs="+", choices=(*ORDINARY_PANELS, "posex"), default=list(ORDINARY_PANELS))
+    parser.add_argument("--panels", nargs="+", choices=(*ORDINARY_PANELS, *layout.POSEX_PANELS))
     parser.add_argument("--posex", action="store_true", help="Include PoseX verified lower-bound diagnostics")
     parser.add_argument("--posex-frozen", type=Path, default=Path("../trim-frontier-posex/frozen"))
     parser.add_argument("--reference07", type=Path, default=Path("../reference07"))
@@ -399,6 +406,7 @@ def main():
     parser.add_argument("--posex-candidates", type=int, default=12, help="Best approximate candidates per raw/retained stage")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--limit", type=int, default=0)
+    layout.extension_arguments(parser)
     args = parser.parse_args()
     if not 1 <= args.workers <= 256 or args.limit < 0 or not 1 <= args.posex_candidates <= 100:
         parser.error("Invalid case, worker or PoseX screening budget")
@@ -407,31 +415,33 @@ def main():
     args.allowed_root = (args.allowed_root or args.root / "allowed").resolve()
     args.answers_root = (args.answers_root or args.root / "answers").resolve()
     args.output = (args.output or args.root / "raw-archive-oracle").resolve()
-    roster_path = args.roster or args.root / "tessera-boxes.json"
+    roster_path = args.roster or args.root / ("keel-boxes.json" if args.extension else "tessera-boxes.json")
     if not roster_path.is_file() and args.roster is None:
         roster_path = args.allowed_root / "roster.json"
     roster = json.loads(roster_path.read_text())
     if len({(row["panel"], row["key"]) for row in roster}) != len(roster):
         raise ValueError("Repeated frozen benchmark case")
-    panels = set(args.panels)
-    if args.posex:
-        panels.add("posex")
+    panels = layout.selected_panels(args, ORDINARY_PANELS)
     rows = [row for row in roster if row["panel"] in panels]
     if args.limit:
         rows = rows[:args.limit]
     if not rows:
         raise ValueError("No frozen raw archive cases selected")
+    input_layout = layout.configure_extension(args, panels, rows)
     args.output.mkdir(parents=True, exist_ok=True)
     config = dict(version=1, versions=versions, raw_root=str(args.raw_root), allowed_root=str(args.allowed_root),
                   answers_root=str(args.answers_root), threshold_A=THRESHOLD)
+    if input_layout is not None:
+        config["input_layout"] = input_layout
+        config["roster_sha256"] = layout.digest(roster_path)
     manifest = args.output / "configuration.json"
     if manifest.is_file() and json.loads(manifest.read_text()) != config:
         raise ValueError("Existing raw-archive diagnostic belongs to a different verifier or screening budget")
     write_json(manifest, config)
-    if "posex" in panels:
+    if panels & set(layout.POSEX_PANELS):
         alignment = dict(reference07=str(args.reference07.resolve()), posex_frozen=str(args.posex_frozen.resolve()),
                          posex_archive=str(args.posex_archive.resolve()) if args.posex_archive else None,
-                         posex_candidates=args.posex_candidates)
+                         posex_candidates=args.posex_candidates, **layout.extension_alignment_manifest(args))
         posex_manifest = args.output / "posex-configuration.json"
         if posex_manifest.is_file() and json.loads(posex_manifest.read_text()) != alignment:
             raise ValueError("Existing PoseX raw-archive diagnostic belongs to a different alignment or screening budget")
@@ -441,7 +451,8 @@ def main():
         for result in pool.map(run, [(row, args) for row in rows], chunksize=1):
             print(*result, flush=True)
     # Include prior panels when PoseX is run as a second, separate pass.
-    evaluated = [row for row in roster if (args.output / row["panel"] / row["key"] / "coverage.json").is_file()]
+    evaluated = [row for row in roster if (args.extension and row["panel"] in panels) or
+                 (args.output / row["panel"] / row["key"] / "coverage.json").is_file()]
     report = summarize(args.output, evaluated)
     write_json(args.output / "summary.json", report)
     print(json.dumps(report, indent=2), flush=True)

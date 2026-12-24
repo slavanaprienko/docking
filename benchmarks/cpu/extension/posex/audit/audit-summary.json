@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "audited_cases": 463,
+  "engines": 6,
+  "receipts": 2778,
+  "frozen_roster_sha256": "92bf3d3a79194d5981c89c94295ff75a631186914542c3d620eef5ece9686876",
+  "frozen_inputs_sha256": "2254d6ce379cfd6e4473f923c46e8fb3cd74581d0891dcd571657fb554a0cef1",
+  "preparation": "posex",
+  "shards": [
+    "worker-01",
+    "worker-02",
+    "worker-03"
+  ],
+  "timing": [
+    {
+      "cpu": "AMD EPYC 7702P 64-Core Processor",
+      "engine": "ensemble",
+      "cases": 371,
+      "attempted": 371,
+      "success": 368,
+      "preparation_failures": 0,
+      "engine_failures": 3,
+      "timeouts": 3,
+      "scored": 371,
+      "valid_top1": 151,
+      "evaluation_failures": 5,
+      "attempted_seconds": {
+        "count": 371,
+        "mean": 103.9108296901821,
+        "median": 84.9311607349664,
+        "p90": 196.94936959445477,
+        "total_seconds": 38550.91781505756
+      },
+      "common_success_seconds": {
+        "count": 339,
+        "mean": 91.94465853407935,
+        "median": 76.14690024964511,
+        "p90": 152.57805059235542,
+        "total_seconds": 31169.2392430529
+      }
+    },
+    {
+      "cpu": "AMD EPYC 7702P 64-Core Processor",
+      "engine": "gnina",
+      "cases": 371,
+      "attempted": 371,
+      "success": 371,
+      "preparation_failures": 0,
+      "engine_failures": 0,
+      "timeouts": 0,
+      "scored": 371,
+      "valid_top1": 131,
+      "evaluation_failures": 5,
+      "attempted_seconds": {
+        "count": 371,
+        "mean": 72.49543312225099,
+        "median": 51.03226917795837,
+        "p90": 153.50415273290128,
+        "total_seconds": 26895.805688355118
+      },
+      "common_success_seconds": {
+        "count": 339,
+        "mean": 60.75871886291258,
+        "median": 45.44935642462224,
+        "p90": 122.91824402250349,
+        "total_seconds": 20597.205694527365
+      }
+    },
+    {
+      "cpu": "AMD EPYC 7702P 64-Core Processor",
+      "engine": "qvina2",
+      "cases": 371,
+      "attempted": 367,
+      "success": 366,
+      "preparation_failures": 4,
+      "engine_failures": 1,
+      "timeouts": 0,
+      "scored": 371,
+      "valid_top1": 97,
+      "evaluation_failures": 0,
+      "attempted_seconds": {
+        "count": 367,
+        "mean": 41.14376263861476,
+        "median": 37.14759672060609,
+        "p90": 81.97624917756767,
+        "total_seconds": 15099.760888371617
+      },
+      "common_success_seconds": {
+        "count": 339,
+        "mean": 37.149832829714896,
+        "median": 29.801036511547863,
+        "p90": 72.22172096930444,
+        "total_seconds": 12593.79332927335
+      }
+    },
+    {
+      "cpu": "AMD EPYC 7702P 64-Core Processor",
+      "engine": "smina",
+      "cases": 371,
+      "attempted": 371,
+      "success": 360,
+      "preparation_failures": 0,
+      "engine_failures": 11,
+      "timeouts": 11,
+      "scored": 371,
+      "valid_top1": 86,
+      "evaluation_failures": 5,
+      "attempted_seconds": {
+        "count": 371,
+        "mean": 82.68252393178331,
+        "median": 51.1232936270535,
+        "p90": 202.49295458104461,
+        "total_seconds": 30675.216378691606
+      },
+      "common_success_seconds": {
+        "count": 339,
+        "mean": 67.29898984582167,
+        "median": 45.80074666533619,
+        "p90": 157.41590604931113,
+        "total_seconds": 22814.357557733543
+      }
+    },
+    {
+      "cpu": "AMD EPYC 7702P 64-Core Processor",
+      "engine": "trim",
+      "cases": 371,
+      "attempted": 371,
+      "success": 371,
+      "preparation_failures": 0,
+      "engine_failures": 0,
+      "timeouts": 0,
+      "scored": 371,
+      "valid_top1": 210,
+      "evaluation_failures": 0,
+      "attempted_seconds": {
+        "count": 371,
+        "mean": 4.021232911428271,
+        "median": 3.877870970405638,
+        "p90": 5.379064788110554,
+        "total_seconds": 1491.8774101398885
+      },
+      "common_success_seconds": {
+        "count": 339,
+        "mean": 3.8558983913894775,
+        "median": 3.8010296411812305,
+        "p90": 4.894345585256814,
+        "total_seconds": 1307.149554681033
+      }
+    },
+    {
+      "cpu": "AMD EPYC 7702P 64-Core Processor",
+      "engine": "vina",
+      "cases": 371,
+      "attempted": 367,
+      "success": 339,
+      "preparation_failures": 4,
+      "engine_failures": 28,
+      "timeouts": 28,
+      "scored": 371,
+      "valid_top1": 96,
+      "evaluation_failures": 0,
+      "attempted_seconds": {
+        "count": 367,
+        "mean": 85.18840344856704,
+        "median": 55.531209581531584,
+        "p90": 238.24735084567266,
+        "total_seconds": 31264.144065624103
+      },
+      "common_success_seconds": {
+        "count": 339,
+        "mean": 67.43697233797273,
+        "median": 39.0069931615144,
+        "p90": 152.43270515147591,
+        "total_seconds": 22861.133622572757
+      }
+    },
+    {
+      "cpu": "AMD EPYC 9965 192-Core Processor",
+      "engine": "ensemble",
+      "cases": 92,
+      "attempted": 92,
+      "success": 92,
+      "preparation_failures": 0,
+      "engine_failures": 0,
+      "timeouts": 0,
+      "scored": 92,
+      "valid_top1": 32,
+      "evaluation_failures": 1,
+      "attempted_seconds": {
+        "count": 92,
+        "mean": 71.91700319258456,
+        "median": 63.058446277398616,
+        "p90": 126.02308717677371,
+        "total_seconds": 6616.364293717779
+      },
+      "common_success_seconds": {
+        "count": 91,
+        "mean": 71.53609863069973,
+        "median": 62.47712674178183,
+        "p90": 126.38138209562749,
+        "total_seconds": 6509.784975393675
+      }
+    },
+    {
+      "cpu": "AMD EPYC 9965 192-Core Processor",
+      "engine": "gnina",
+      "cases": 92,
+      "attempted": 92,
+      "success": 92,
+      "preparation_failures": 0,
+      "engine_failures": 0,
+      "timeouts": 0,
+      "scored": 92,
+      "valid_top1": 30,
+      "evaluation_failures": 1,
+      "attempted_seconds": {
+        "count": 92,
+        "mean": 49.70471780073991,
+        "median": 41.710144463926554,
+        "p90": 100.05789505364375,
+        "total_seconds": 4572.834037668072
+      },
+      "common_success_seconds": {
+        "count": 91,
+        "mean": 49.23540186226,
+        "median": 40.92509275395423,
+        "p90": 100.41065021976829,
+        "total_seconds": 4480.42156946566
+      }
+    },
+    {
+      "cpu": "AMD EPYC 9965 192-Core Processor",
+      "engine": "qvina2",
+      "cases": 92,
+      "attempted": 92,
+      "success": 92,
+      "preparation_failures": 0,
+      "engine_failures": 0,
+      "timeouts": 0,
+      "scored": 92,
+      "valid_top1": 23,
+      "evaluation_failures": 0,
+      "attempted_seconds": {
+        "count": 92,
+        "mean": 30.397206948665172,
+        "median": 28.985518804751337,
+        "p90": 57.44038583757356,
+        "total_seconds": 2796.543039277196
+      },
+      "common_success_seconds": {
+        "count": 91,
+        "mean": 30.356069066838085,
+        "median": 28.791047612205148,
+        "p90": 57.46725107636303,
+        "total_seconds": 2762.4022850822657
+      }
+    },
+    {
+      "cpu": "AMD EPYC 9965 192-Core Processor",
+      "engine": "smina",
+      "cases": 92,
+      "attempted": 92,
+      "success": 92,
+      "preparation_failures": 0,
+      "engine_failures": 0,
+      "timeouts": 0,
+      "scored": 92,
+      "valid_top1": 24,
+      "evaluation_failures": 1,
+      "attempted_seconds": {
+        "count": 92,
+        "mean": 58.3679388448515,
+        "median": 42.62324871402234,
+        "p90": 142.3943808488548,
+        "total_seconds": 5369.850373726338
+      },
+      "common_success_seconds": {
+        "count": 91,
+        "mean": 57.43782580257035,
+        "median": 41.9714833162725,
+        "p90": 136.8697772566229,
+        "total_seconds": 5226.842148033902
+      }
+    },
+    {
+      "cpu": "AMD EPYC 9965 192-Core Processor",
+      "engine": "trim",
+      "cases": 92,
+      "attempted": 92,
+      "success": 92,
+      "preparation_failures": 0,
+      "engine_failures": 0,
+      "timeouts": 0,
+      "scored": 92,
+      "valid_top1": 53,
+      "evaluation_failures": 0,
+      "attempted_seconds": {
+        "count": 92,
+        "mean": 3.149957948971702,
+        "median": 3.173999394290149,
+        "p90": 4.081151815224439,
+        "total_seconds": 289.79613130539656
+      },
+      "common_success_seconds": {
+        "count": 91,
+        "mean": 3.15175696377448,
+        "median": 3.1743998201563954,
+        "p90": 4.081334204412997,
+        "total_seconds": 286.8098837034777
+      }
+    },
+    {
+      "cpu": "AMD EPYC 9965 192-Core Processor",
+      "engine": "vina",
+      "cases": 92,
+      "attempted": 92,
+      "success": 91,
+      "preparation_failures": 0,
+      "engine_failures": 1,
+      "timeouts": 1,
+      "scored": 92,
+      "valid_top1": 23,
+      "evaluation_failures": 0,
+      "attempted_seconds": {
+        "count": 92,
+        "mean": 72.95134783438002,
+        "median": 51.62885602377355,
+        "p90": 180.73383957082407,
+        "total_seconds": 6711.524000762962
+      },
+      "common_success_seconds": {
+        "count": 91,
+        "mean": 70.45577791800906,
+        "median": 50.95803734380752,
+        "p90": 178.77139650285244,
+        "total_seconds": 6411.475790538825
+      }
+    }
+  ]
+}

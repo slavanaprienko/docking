@@ -7,7 +7,7 @@
 | [GPU leaderboard](GPU.md) | Mooring, GNINA and other accelerator-backed comparators |
 | [Frozen cohorts](COHORTS.md) | Case rosters, pocket information, group assignments and outcome sources |
 | [Timing](TIMING.md) | Invocation time by study and hardware, paired version timings, library throughput and GPU batch throughput |
-| [Research results](RESEARCH.md) | Experimental configurations, paired gain/loss and group-level changes, plus raw physical coverage |
+| [Research results](RESEARCH.md) | Experimental configurations on original and expanded cohorts, paired gain/loss, group-level changes and raw physical coverage |
 
 The primary score is physically valid top-1. A hit requires the first predicted pose to have symmetry-aware heavy-atom RMSD at most 2 Å and pass all 20 PoseBusters 0.4.4 checks. All frozen cases contribute to the denominator. Preparation failures, engine failures, evaluation errors and missing measurements count as misses. We also report geometric top-1, group-macro accuracy where group assignments are complete, and paired cluster-bootstrap uncertainty. The pooled published CPU result combines the same five known-pocket joint endpoints. AlignDockBench has its own geometric and joint definitions and literature protocol. Its results remain separate. GPU results and timing retain their original compute and measurement methods.
 
@@ -26,6 +26,8 @@ The released CPU tables use the evidence published with [v0.14.0](https://github
 - [Fresh CPU research receipts](../cpu/frontier/rigging-weft-fresh-results.csv) from `b1de9b3` support the paired comparison in the research table. [Raw archive physical coverage](../cpu/frontier/README.md#geometric-coverage-before-candidate-pruning) reports lower bounds before correction.
 
 The per-case sources are registered in [registry.json](registry.json). The compact literature [accuracy](evidence/aligndock-reported-comparators.csv) and published GPU [batch timing](evidence/posex-gpu-batch-timing.csv) CSVs retain their source and measurement definition. Recompute metrics from these receipts using ordinary Python. Reproducing pose prediction, molecular alignment and physical checks also requires the original structures, executable versions and pinned verifier described in the source protocols.
+
+The [expanded research evaluation](RESEARCH.md#expanded-research-evaluation) records the fresh research configuration on the 2,772-case frozen roster alongside released reference comparators. Research-stage timing remains separate from full released-engine invocation timing.
 
 The expanded comparison retains the 2,094 original cases and adds 678 independently registered cases (162 human PoseX, 301 nonhuman PoseX, 178 Wierbowski and 37 Tide). The [expanded CPU leaderboard](EXPANDED_CPU.md) displays original, added and combined accuracy for the six unchanged engine identities. A combined cell remains pending until its entire frozen case roster has recorded outcomes. Group names are shared across the corresponding original and added cohorts.
 

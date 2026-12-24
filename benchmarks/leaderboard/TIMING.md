@@ -86,6 +86,40 @@ Times below retain cohort, hardware and measurement method. CPU invocation resul
 | Trim 0.14 | AMD EPYC 9965 192-Core Processor | Extension invocation | 178 | 177 | 1 | 3.68 | 3.63 |
 | smina | AMD EPYC 9965 192-Core Processor | Extension invocation | 178 | 177 | 6 | 73.00 | 58.22 |
 
+## PoseX human extension — CPU invocation time
+
+| Engine | CPU | Study | Records | Timed | Failures | Mean s | Median s |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AutoDock Vina | AMD EPYC 7702P 64-Core Processor | Extension invocation | 130 | 128 | 4 | 79.81 | 61.94 |
+| AutoDock Vina | AMD EPYC 9965 192-Core Processor | Extension invocation | 32 | 32 | 0 | 61.27 | 40.14 |
+| GNINA default | AMD EPYC 7702P 64-Core Processor | Extension invocation | 130 | 130 | 0 | 102.29 | 99.19 |
+| GNINA default | AMD EPYC 9965 192-Core Processor | Extension invocation | 32 | 32 | 0 | 69.22 | 60.92 |
+| GNINA fast | AMD EPYC 7702P 64-Core Processor | Extension invocation | 130 | 130 | 0 | 69.94 | 66.35 |
+| GNINA fast | AMD EPYC 9965 192-Core Processor | Extension invocation | 32 | 32 | 0 | 45.33 | 38.29 |
+| QuickVina 2 | AMD EPYC 7702P 64-Core Processor | Extension invocation | 130 | 128 | 2 | 40.72 | 40.50 |
+| QuickVina 2 | AMD EPYC 9965 192-Core Processor | Extension invocation | 32 | 32 | 0 | 27.31 | 24.43 |
+| Trim 0.14 | AMD EPYC 7702P 64-Core Processor | Extension invocation | 130 | 130 | 0 | 3.96 | 3.87 |
+| Trim 0.14 | AMD EPYC 9965 192-Core Processor | Extension invocation | 32 | 32 | 0 | 3.03 | 3.02 |
+| smina | AMD EPYC 7702P 64-Core Processor | Extension invocation | 130 | 130 | 0 | 81.07 | 76.09 |
+| smina | AMD EPYC 9965 192-Core Processor | Extension invocation | 32 | 32 | 0 | 51.65 | 35.51 |
+
+## PoseX nonhuman extension — CPU invocation time
+
+| Engine | CPU | Study | Records | Timed | Failures | Mean s | Median s |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| AutoDock Vina | AMD EPYC 7702P 64-Core Processor | Extension invocation | 241 | 239 | 28 | 88.07 | 51.95 |
+| AutoDock Vina | AMD EPYC 9965 192-Core Processor | Extension invocation | 60 | 60 | 1 | 79.18 | 55.01 |
+| GNINA default | AMD EPYC 7702P 64-Core Processor | Extension invocation | 241 | 241 | 8 | 104.79 | 80.81 |
+| GNINA default | AMD EPYC 9965 192-Core Processor | Extension invocation | 60 | 60 | 1 | 73.36 | 63.06 |
+| GNINA fast | AMD EPYC 7702P 64-Core Processor | Extension invocation | 241 | 241 | 5 | 73.87 | 47.36 |
+| GNINA fast | AMD EPYC 9965 192-Core Processor | Extension invocation | 60 | 60 | 1 | 52.04 | 42.93 |
+| QuickVina 2 | AMD EPYC 7702P 64-Core Processor | Extension invocation | 241 | 239 | 3 | 41.37 | 35.23 |
+| QuickVina 2 | AMD EPYC 9965 192-Core Processor | Extension invocation | 60 | 60 | 0 | 32.04 | 29.99 |
+| Trim 0.14 | AMD EPYC 7702P 64-Core Processor | Extension invocation | 241 | 241 | 0 | 4.05 | 3.97 |
+| Trim 0.14 | AMD EPYC 9965 192-Core Processor | Extension invocation | 60 | 60 | 0 | 3.21 | 3.23 |
+| smina | AMD EPYC 7702P 64-Core Processor | Extension invocation | 241 | 241 | 16 | 83.55 | 48.43 |
+| smina | AMD EPYC 9965 192-Core Processor | Extension invocation | 60 | 60 | 1 | 61.95 | 44.57 |
+
 ## Tide extension — CPU invocation time
 
 | Engine | CPU | Study | Records | Timed | Failures | Mean s | Median s |

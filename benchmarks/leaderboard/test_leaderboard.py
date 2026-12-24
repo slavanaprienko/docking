@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 from .model import (FLAGS, Case, Cohort, Leaderboard, Outcome, ROOT, cluster_interval,
-                    paired_research_comparison, read_research_outcomes, research_summaries)
+                    expanded_research_board, paired_research_comparison, read_research_outcomes, research_summaries)
 from .report import completed_rate, generate
 
 
@@ -103,6 +103,39 @@ class ExpandedEvidenceTest(unittest.TestCase):
         self.assertEqual(tuple(len(board.cohorts[c].cases) for c in ids), expected)
         self.assertNotIn("Trim 0.13", spec["engines"])
         self.assertEqual(len(spec["engines"]), 6)
+
+    def test_completed_expanded_stable_totals(self):
+        board = Leaderboard()
+        spec = board.registry["expanded_cpu"]
+        original = [family["original"] for family in spec["families"]]
+        added = [c for family in spec["families"] for c in family["added"]]
+        actual = {engine: board.combined_summary(original + added, "CPU", engine) for engine in spec["engines"]}
+        self.assertEqual({engine: row.valid for engine, row in actual.items()}, {
+            "Trim 0.14": 1185, "GNINA default": 1047, "GNINA fast": 961,
+            "smina": 652, "AutoDock Vina": 638, "QuickVina 2": 638,
+        })
+        self.assertTrue(all(row.complete and row.cases == 2772 for row in actual.values()))
+
+    def test_expanded_research_identity_and_frozen_counts(self):
+        board = Leaderboard()
+        spec = board.registry["research"][0]
+        view = expanded_research_board(board, spec)
+        identity = spec["extension"]["identity"]
+        original = spec["cohorts"]
+        added = ["posex-extension-human", "posex-extension-nonhuman", "wierbowski-extension", "tide-extension"]
+        self.assertEqual([view.summary(c, "CPU", identity).valid for c in added], [84, 222, 63, 21])
+        self.assertEqual(view.combined_summary(original, "CPU", identity).valid, 931)
+        self.assertEqual(view.combined_summary(added, "CPU", identity).valid, 390)
+        total = view.combined_summary(original + added, "CPU", identity)
+        self.assertEqual((total.valid, total.near, total.cases, total.preparation, total.missing), (1321, 1342, 2772, 1, 0))
+        self.assertTrue(all(view.outcomes[("astex", "CPU", identity)][case].failure == "unavailable"
+                            for case in spec["unavailable_inputs"]["astex"]))
+        self.assertFalse(any(key[2] == identity for key in board.outcomes))
+        self.assertEqual(board.combined_summary(original + added, "CPU", "Trim 0.14").valid, 1185)
+        expected = {"posex-extension-human": 2.8966119094165386}
+        for cohort, mean_seconds in expected.items():
+            durations = [value.seconds for value in view.outcomes[(cohort, "CPU", identity)].values() if value.seconds is not None]
+            self.assertAlmostEqual(sum(durations) / len(durations), mean_seconds)
 
     def test_no_partial_pooling_or_cross_version_merger(self):
         board = Leaderboard()

@@ -81,7 +81,7 @@ Additional frozen human cross-docking cases, separate from the original 463.
 
 Roster and group sources — [roster.csv](../cpu/extension/posex/roster.csv).
 
-Outcome sources pending.
+Outcome sources — [outcomes.csv](../cpu/extension/posex/outcomes.csv).
 
 ## PoseX nonhuman extension
 
@@ -89,7 +89,7 @@ Additional frozen nonhuman cross-docking cases with verified taxonomy.
 
 Roster and group sources — [roster.csv](../cpu/extension/posex/roster.csv).
 
-Outcome sources pending.
+Outcome sources — [outcomes.csv](../cpu/extension/posex/outcomes.csv).
 
 ## Tide extension
 

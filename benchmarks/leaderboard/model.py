@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+from copy import copy
 import json
 import math
 import random
@@ -524,3 +525,53 @@ def paired_research_comparison(board, spec, outcomes=None, replicates=10000):
                                        len(counts) if grouped else None, old_macro, new_macro,
                                        micro_interval, macro_interval))
     return rows
+
+
+def expanded_research_board(board, spec, original_outcomes=None):
+    """Build a separate comparison view with the paired research configuration.
+
+    Preserve the stable outcome source inventory. Explicitly unavailable
+    original inputs count as known misses, while unreceived records are pending.
+    """
+    extension = spec["extension"]
+    identity = extension["identity"]
+    old = read_research_outcomes(board, spec) if original_outcomes is None else original_outcomes
+    view = copy(board)
+    view.outcomes = board.outcomes.copy()
+    for cohort_id in spec["cohorts"]:
+        rows = old.get((spec["paired_selector"], cohort_id), {})
+        outcomes = {case: Outcome(near, valid, None, None, None, None, "original-research")
+                    for case, (near, valid) in rows.items()}
+        unavailable = set(spec["unavailable_inputs"].get(cohort_id, []))
+        if unavailable & outcomes.keys() or unavailable - board.cohorts[cohort_id].cases.keys():
+            raise ValueError(f"Invalid declared unavailable research inputs: {cohort_id}")
+        outcomes.update({case: Outcome(False, False, "unavailable", None, None, None, "original-research-unavailable")
+                         for case in unavailable})
+        view.outcomes[(cohort_id, "CPU", identity)] = outcomes
+    for source in extension["sources"]:
+        for cohort_id in source["cohort_map"].values():
+            key = (cohort_id, "CPU", identity)
+            if key in view.outcomes:
+                raise ValueError(f"Duplicate research extension source: {cohort_id}")
+            view.outcomes[key] = {}
+        if not (board.root / source["path"]).exists():
+            continue
+        for row in read_rows(board.root, source["path"]):
+            if row["engine"] != extension["engine"] or row["batch"] != extension["batch"]:
+                raise ValueError(f"Unexpected research engine or batch in {source['path']}")
+            panel = row[source["cohort_column"]]
+            if panel not in source["cohort_map"]:
+                raise ValueError(f"Unregistered research extension panel: {panel}")
+            cohort_id = source["cohort_map"][panel]
+            cohort = board.cohorts[cohort_id]
+            case = row["case"]
+            if case not in cohort.cases:
+                raise ValueError(f"Research extension outcome outside frozen roster: {cohort_id}:{case}")
+            record = cohort.cases[case]
+            if row.get("group") and row["group"] != record.group or row["site"] != record.site:
+                raise ValueError(f"Research extension metadata differs from roster: {cohort_id}:{case}")
+            outcomes = view.outcomes[(cohort_id, "CPU", identity)]
+            if case in outcomes:
+                raise ValueError(f"Duplicate research extension outcome: {cohort_id}:{case}")
+            outcomes[case] = normalize(row, source, cohort)
+    return view

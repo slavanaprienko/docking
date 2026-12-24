@@ -137,11 +137,29 @@ Additional frozen cross-docking pairs beyond the original 178-case subset.
 
 ## PoseX human extension
 
-Frozen 162-case roster; results pending.
+Additional frozen human cross-docking cases, separate from the original 463.
+
+| Engine | Valid top-1 | Geometric top-1 | Preparation failures | Docking failures | Evaluation failures | Missing | Group macro | Δ vs Trim 0.14, pp [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Trim 0.14 | 76/162 (46.9%) | 76/162 (46.9%) | 0 | 0 | 0 | 0 | 64.3% | — |
+| GNINA default | 50/162 (30.9%) | 56/162 (34.6%) | 0 | 0 | 0 | 0 | 42.3% | -16.0 [-40.0, -2.5] |
+| GNINA fast | 37/162 (22.8%) | 41/162 (25.3%) | 0 | 0 | 0 | 0 | 34.9% | -24.1 [-48.6, -7.1] |
+| QuickVina 2 | 24/162 (14.8%) | 24/162 (14.8%) | 2 | 0 | 0 | 0 | 19.7% | -32.1 [-59.7, -11.5] |
+| smina | 24/162 (14.8%) | 24/162 (14.8%) | 0 | 0 | 0 | 0 | 24.4% | -32.1 [-56.0, -13.5] |
+| AutoDock Vina | 22/162 (13.6%) | 22/162 (13.6%) | 2 | 2 | 0 | 0 | 18.1% | -33.3 [-61.0, -13.6] |
 
 ## PoseX nonhuman extension
 
-Frozen 301-case roster; results pending.
+Additional frozen nonhuman cross-docking cases with verified taxonomy.
+
+| Engine | Valid top-1 | Geometric top-1 | Preparation failures | Docking failures | Evaluation failures | Missing | Group macro | Δ vs Trim 0.14, pp [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Trim 0.14 | 187/301 (62.1%) | 192/301 (63.8%) | 0 | 0 | 0 | 0 | 65.6% | — |
+| GNINA default | 133/301 (44.2%) | 145/301 (48.2%) | 0 | 3 | 6 | 0 | 38.7% | -17.9 [-29.6, -7.5] |
+| GNINA fast | 124/301 (41.2%) | 133/301 (44.2%) | 0 | 0 | 6 | 0 | 35.6% | -20.9 [-33.3, -11.9] |
+| AutoDock Vina | 97/301 (32.2%) | 100/301 (33.2%) | 2 | 27 | 0 | 0 | 34.5% | -29.9 [-40.2, -21.8] |
+| QuickVina 2 | 96/301 (31.9%) | 101/301 (33.6%) | 2 | 1 | 0 | 0 | 32.3% | -30.2 [-40.6, -22.7] |
+| smina | 86/301 (28.6%) | 90/301 (29.9%) | 0 | 11 | 6 | 0 | 27.3% | -33.6 [-47.0, -24.5] |
 
 ## Tide extension
 

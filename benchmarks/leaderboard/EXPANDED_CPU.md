@@ -25,14 +25,14 @@ The equal-family macro is the mean of the five benchmark-family joint accuracies
 
 | Engine | Original (2,094) | Added (678) | Combined (2,772) | Geometric combined | Equal-family macro | Preparation failures | Docking failures | Evaluation failures | Missing |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Trim 0.14 | 846/2,094 (40.4%) | Pending (463 missing) | Pending (463 missing) | Pending (463 missing) | — | 1 | 3 | 0 | 463 |
-| GNINA default | 793/2,094 (37.9%) | Pending (463 missing) | Pending (463 missing) | Pending (463 missing) | — | 1 | 33 | 0 | 463 |
-| GNINA fast | 735/2,094 (35.1%) | Pending (463 missing) | Pending (463 missing) | Pending (463 missing) | — | 1 | 26 | 0 | 463 |
-| smina | 500/2,094 (23.9%) | Pending (463 missing) | Pending (463 missing) | Pending (463 missing) | — | 1 | 94 | 0 | 463 |
-| AutoDock Vina | 479/2,094 (22.9%) | Pending (463 missing) | Pending (463 missing) | Pending (463 missing) | — | 2 | 157 | 0 | 463 |
-| QuickVina 2 | 476/2,094 (22.7%) | Pending (463 missing) | Pending (463 missing) | Pending (463 missing) | — | 2 | 74 | 0 | 463 |
+| Trim 0.14 | 846/2,094 (40.4%) | 339/678 (50.0%) | 1,185/2,772 (42.7%) | 1,213/2,772 (43.8%) | 44.0% | 1 | 3 | 0 | 0 |
+| GNINA default | 793/2,094 (37.9%) | 254/678 (37.5%) | 1,047/2,772 (37.8%) | 1,115/2,772 (40.2%) | 41.3% | 1 | 36 | 6 | 0 |
+| GNINA fast | 735/2,094 (35.1%) | 226/678 (33.3%) | 961/2,772 (34.7%) | 1,019/2,772 (36.8%) | 39.1% | 1 | 26 | 6 | 0 |
+| smina | 500/2,094 (23.9%) | 152/678 (22.4%) | 652/2,772 (23.5%) | 665/2,772 (24.0%) | 29.0% | 1 | 105 | 6 | 0 |
+| AutoDock Vina | 479/2,094 (22.9%) | 159/678 (23.5%) | 638/2,772 (23.0%) | 661/2,772 (23.8%) | 27.9% | 6 | 186 | 0 | 0 |
+| QuickVina 2 | 476/2,094 (22.7%) | 162/678 (23.9%) | 638/2,772 (23.0%) | 664/2,772 (24.0%) | 27.6% | 6 | 75 | 0 | 0 |
 
-Complete expanded records for 0 of 6 engines. Recorded failure counts include the available receipts. Pending engines are ordered by original accuracy.
+Complete expanded records for 6 of 6 engines. Recorded failure counts include the available receipts. Pending engines are ordered by original accuracy.
 
 ## Astex Non-native
 
@@ -53,23 +53,23 @@ Group macro and paired 95% cluster-bootstrap intervals use 83 shared group ident
 
 | Engine | Original (463) | Added human (162) | Added nonhuman (301) | All human (625) | Combined (926) | Geometric | Group macro | Δ vs Trim 0.14, pp [95% CI] | Missing |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Trim 0.14 | 224/463 (48.4%) | Pending (162 missing) | Pending (301 missing) | Pending (162 missing) | Pending (463 missing) | Pending (463 missing) | — | — | 463 |
-| GNINA default | 200/463 (43.2%) | Pending (162 missing) | Pending (301 missing) | Pending (162 missing) | Pending (463 missing) | Pending (463 missing) | — | — | 463 |
-| GNINA fast | 192/463 (41.5%) | Pending (162 missing) | Pending (301 missing) | Pending (162 missing) | Pending (463 missing) | Pending (463 missing) | — | — | 463 |
-| AutoDock Vina | 128/463 (27.6%) | Pending (162 missing) | Pending (301 missing) | Pending (162 missing) | Pending (463 missing) | Pending (463 missing) | — | — | 463 |
-| smina | 125/463 (27.0%) | Pending (162 missing) | Pending (301 missing) | Pending (162 missing) | Pending (463 missing) | Pending (463 missing) | — | — | 463 |
-| QuickVina 2 | 120/463 (25.9%) | Pending (162 missing) | Pending (301 missing) | Pending (162 missing) | Pending (463 missing) | Pending (463 missing) | — | — | 463 |
+| Trim 0.14 | 224/463 (48.4%) | 76/162 (46.9%) | 187/301 (62.1%) | 300/625 (48.0%) | 487/926 (52.6%) | 494/926 (53.3%) | 66.0% | — | 0 |
+| GNINA default | 200/463 (43.2%) | 50/162 (30.9%) | 133/301 (44.2%) | 250/625 (40.0%) | 383/926 (41.4%) | 413/926 (44.6%) | 44.8% | -11.2 [-18.4, -5.0] | 0 |
+| GNINA fast | 192/463 (41.5%) | 37/162 (22.8%) | 124/301 (41.2%) | 229/625 (36.6%) | 353/926 (38.1%) | 375/926 (40.5%) | 42.3% | -14.5 [-21.6, -8.4] | 0 |
+| AutoDock Vina | 128/463 (27.6%) | 22/162 (13.6%) | 97/301 (32.2%) | 150/625 (24.0%) | 247/926 (26.7%) | 255/926 (27.5%) | 35.0% | -25.9 [-33.7, -19.3] | 0 |
+| QuickVina 2 | 120/463 (25.9%) | 24/162 (14.8%) | 96/301 (31.9%) | 144/625 (23.0%) | 240/926 (25.9%) | 250/926 (27.0%) | 32.4% | -26.7 [-34.3, -20.2] | 0 |
+| smina | 125/463 (27.0%) | 24/162 (14.8%) | 86/301 (28.6%) | 149/625 (23.8%) | 235/926 (25.4%) | 244/926 (26.3%) | 30.4% | -27.2 [-35.5, -20.3] | 0 |
 
 ### All human group comparison
 
 | Engine | Valid top-1 | Geometric top-1 | Group macro | Δ vs Trim 0.14, pp [95% CI] | Missing |
 | --- | --- | --- | --- | --- | --- |
-| Trim 0.14 | Pending (162 missing) | Pending (162 missing) | — | — | 162 |
-| GNINA default | Pending (162 missing) | Pending (162 missing) | — | — | 162 |
-| GNINA fast | Pending (162 missing) | Pending (162 missing) | — | — | 162 |
-| AutoDock Vina | Pending (162 missing) | Pending (162 missing) | — | — | 162 |
-| smina | Pending (162 missing) | Pending (162 missing) | — | — | 162 |
-| QuickVina 2 | Pending (162 missing) | Pending (162 missing) | — | — | 162 |
+| Trim 0.14 | 300/625 (48.0%) | 302/625 (48.3%) | 65.4% | — | 0 |
+| GNINA default | 250/625 (40.0%) | 268/625 (42.9%) | 49.5% | -8.0 [-16.8, -0.2] | 0 |
+| GNINA fast | 229/625 (36.6%) | 242/625 (38.7%) | 47.6% | -11.4 [-20.6, -3.6] | 0 |
+| AutoDock Vina | 150/625 (24.0%) | 155/625 (24.8%) | 35.0% | -24.0 [-34.9, -14.9] | 0 |
+| smina | 149/625 (23.8%) | 154/625 (24.6%) | 32.8% | -24.2 [-34.8, -15.2] | 0 |
+| QuickVina 2 | 144/625 (23.0%) | 149/625 (23.8%) | 32.1% | -25.0 [-35.6, -16.2] | 0 |
 
 ## PoseBusters v2
 

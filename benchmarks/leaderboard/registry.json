@@ -607,6 +607,52 @@
           "1OF1_1E2K",
           "1OF1_1P7C"
         ]
+      },
+      "extension": {
+        "identity": "Weft / Spinnaker, Ballast and Rigging ensemble (research)",
+        "engine": "research-trim",
+        "batch": "research-weft-rigging-ensemble",
+        "revision": "1a6bf4c",
+        "manifest": "benchmarks/cpu/extension/research-manifest.json",
+        "sources": [
+          {
+            "id": "posex-research-extension",
+            "path": "benchmarks/cpu/extension/posex/research-outcomes.csv",
+            "timing_receipt": "benchmarks/cpu/extension/posex/research-timing.json",
+            "format": "cpu",
+            "cohort_column": "panel",
+            "cohort_map": {
+              "PoseX-extension-human": "posex-extension-human",
+              "PoseX-extension-nonhuman": "posex-extension-nonhuman"
+            },
+            "hardware_column": "cpu",
+            "timing": "research-stage-sum"
+          },
+          {
+            "id": "wierbowski-research-extension",
+            "path": "benchmarks/cpu/extension/wierbowski/research-outcomes.csv",
+            "timing_receipt": "benchmarks/cpu/extension/wierbowski/research-timing.json",
+            "format": "cpu",
+            "cohort_column": "panel",
+            "cohort_map": {
+              "Wierbowski-extension": "wierbowski-extension"
+            },
+            "hardware_column": "cpu",
+            "timing": "research-stage-sum"
+          },
+          {
+            "id": "tide-research-extension",
+            "path": "benchmarks/cpu/extension/tide/research-outcomes.csv",
+            "timing_receipt": "benchmarks/cpu/extension/tide/research-timing.json",
+            "format": "cpu",
+            "cohort_column": "panel",
+            "cohort_map": {
+              "Tide-extension": "tide-extension"
+            },
+            "hardware_column": "cpu",
+            "timing": "research-stage-sum"
+          }
+        ]
       }
     }
   ],

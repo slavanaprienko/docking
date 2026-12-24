@@ -34,6 +34,54 @@ The comparison pairs Three-model ensemble and the released engine on every froze
 
 Equal-benchmark macro (each of the five panel accuracies weighted equally) increases from 41.1% to 46.5%, a change of +5.4 percentage points.
 
+## Expanded research evaluation
+
+The same research selection configuration is evaluated on the original 2,094 cases and all 678 frozen additions. The extension run uses the registered full-budget Weft, Spinnaker and three-model ensemble profile, with Fender and a bounded 60-second conformer-conditioning timeout (one fallback). The three known unavailable original Astex inputs and the one Wierbowski extension preparation failure count as misses. The engine identity in this section is the research configuration. The [expanded CPU leaderboard](EXPANDED_CPU.md) retains the six verified released engine and comparator identities. A pending combined cell requires additional outcome receipts.
+
+| Configuration | Original (2,094) | Added (678) | Combined (2,772) | Geometric combined | Equal-family macro | Unavailable original inputs | Preparation failures | Docking failures | Evaluation failures | Missing receipts |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Weft / Spinnaker, Ballast and Rigging ensemble (research) | 931/2,094 (44.5%) | 390/678 (57.5%) | 1,321/2,772 (47.7%) | 1,342/2,772 (48.4%) | 49.3% | 3 | 1 | 0 | 0 | 0 |
+| Trim 0.14 | 846/2,094 (40.4%) | 339/678 (50.0%) | 1,185/2,772 (42.7%) | 1,213/2,772 (43.8%) | 44.0% | 0 | 1 | 3 | 0 | 0 |
+| GNINA default | 793/2,094 (37.9%) | 254/678 (37.5%) | 1,047/2,772 (37.8%) | 1,115/2,772 (40.2%) | 41.3% | 0 | 1 | 36 | 6 | 0 |
+| GNINA fast | 735/2,094 (35.1%) | 226/678 (33.3%) | 961/2,772 (34.7%) | 1,019/2,772 (36.8%) | 39.1% | 0 | 1 | 26 | 6 | 0 |
+
+Paired against Trim 0.14 across the complete expanded roster, the research configuration gains 234 cases and loses 98, a net change of +136 valid cases (+4.9 percentage points). On the newly frozen additions the net difference is +51 cases (+7.5 percentage points).
+
+### Expanded cohorts and independent extensions
+
+| Cohort | Cases | Research valid | Trim 0.14 | GNINA default | GNINA fast | Research group macro | Δ vs Trim 0.14, pp [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Astex Non-native | 1112 | 431/1,112 (38.8%) | 378/1,112 (34.0%) | 342/1,112 (30.8%) | 296/1,112 (26.6%) | 49.0% | +4.8 [+0.3, +10.2] |
+| PoseX-CD Human 463 — Independent Pocket | 463 | 240/463 (51.8%) | 224/463 (48.4%) | 200/463 (43.2%) | 192/463 (41.5%) | 70.9% | +3.5 [+0.2, +7.4] |
+| PoseX human extension | 162 | 84/162 (51.9%) | 76/162 (46.9%) | 50/162 (30.9%) | 37/162 (22.8%) | 65.9% | +4.9 [-4.9, +12.5] |
+| PoseX nonhuman extension | 301 | 222/301 (73.8%) | 187/301 (62.1%) | 133/301 (44.2%) | 124/301 (41.2%) | 73.4% | +11.6 [+3.0, +23.5] |
+| PoseX-CD all species — All human | 625 | 324/625 (51.8%) | 300/625 (48.0%) | 250/625 (40.0%) | 229/625 (36.6%) | 70.1% | +3.8 [+0.5, +7.4] |
+| PoseX-CD all species — combined | 926 | 546/926 (59.0%) | 487/926 (52.6%) | 383/926 (41.4%) | 353/926 (38.1%) | 72.2% | +6.4 [+2.4, +11.5] |
+| PoseBusters v2 | 308 | 194/308 (63.0%) | 184/308 (59.7%) | 195/308 (63.3%) | 193/308 (62.7%) | — | — |
+| Wierbowski generalization subset | 178 | 49/178 (27.5%) | 48/178 (27.0%) | 44/178 (24.7%) | 42/178 (23.6%) | 31.5% | +0.6 [-4.2, +5.3] |
+| Wierbowski extension | 178 | 63/178 (35.4%) | 57/178 (32.0%) | 52/178 (29.2%) | 47/178 (26.4%) | 34.7% | +3.4 [-1.1, +8.0] |
+| Wierbowski — combined | 356 | 112/356 (31.5%) | 105/356 (29.5%) | 96/356 (27.0%) | 89/356 (25.0%) | 35.0% | +2.0 [-1.3, +5.6] |
+| Tide 2026 | 33 | 17/33 (51.5%) | 12/33 (36.4%) | 12/33 (36.4%) | 12/33 (36.4%) | 51.5% | +15.2 [+3.0, +27.3] |
+| Tide extension | 37 | 21/37 (56.8%) | 19/37 (51.4%) | 19/37 (51.4%) | 18/37 (48.6%) | 59.4% | +5.4 [-5.4, +20.0] |
+| Tide — combined | 70 | 38/70 (54.3%) | 31/70 (44.3%) | 31/70 (44.3%) | 30/70 (42.9%) | 54.0% | +10.0 [+1.5, +19.7] |
+
+Group-macro accuracy and paired intervals share the frozen group identifiers across corresponding original and added cases. The interval requires complete records for both configurations and at least two registered groups. The PoseBusters cases have no complete group assignment.
+
+New research evidence — [Posex research outcomes](../cpu/extension/posex/research-outcomes.csv), [Wierbowski research outcomes](../cpu/extension/wierbowski/research-outcomes.csv), [Tide research outcomes](../cpu/extension/tide/research-outcomes.csv) (`1a6bf4c`). [Research configuration manifest](../cpu/extension/research-manifest.json).
+
+### Prepared research stage timing
+
+The new research receipts measure the sum of selected prepared-search, ranking and correction stages. Reported means and medians below use successful predictions with recorded durations, classified by actual CPU. Adapter preparation, full prepared-process wall time and their measurement definitions are in the individual timing receipts. Released invocation measurements remain in the separate [hardware timing tables](TIMING.md).
+
+| Extension cohort | CPU | Timed successful predictions | Mean stage sum s | Median stage sum s |
+| --- | --- | --- | --- | --- |
+| PoseX human extension | AMD EPYC 9965 192-Core Processor | 162 | 2.90 | 2.35 |
+| PoseX nonhuman extension | AMD EPYC 9965 192-Core Processor | 301 | 3.48 | 2.83 |
+| Wierbowski extension | AMD EPYC 9965 192-Core Processor | 177 | 4.50 | 3.87 |
+| Tide extension | AMD EPYC 9965 192-Core Processor | 37 | 4.08 | 3.47 |
+
+Research timing receipts — [Posex research timing](../cpu/extension/posex/research-timing.json), [Wierbowski research timing](../cpu/extension/wierbowski/research-timing.json), [Tide research timing](../cpu/extension/tide/research-timing.json).
+
 ## Raw archive candidate coverage
 
 The pinned physical witness audit measures verified lower bounds on the existence of physically valid poses in the native nine, native 24, retained candidate subset and entire ordinary native archive, before Fender. [Physical coverage table and diagnostic protocol](../cpu/frontier/README.md#geometric-coverage-before-candidate-pruning) · [Per-case physical bounds](../cpu/frontier/raw-joint-coverage.csv).

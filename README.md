@@ -4,62 +4,88 @@
 
 **We compare docking engines as products.** In our CPU benchmarks, every workflow starts with the same receptor, query conformer and pocket definition. If a different molecule marks the pocket, its structure is available to every workflow. Some use it to set the search box. Trim also uses its shape and chemistry to generate and rank poses. **How each product uses the available data is part of what we measure.** [Input rules and commands](#how-the-cpu-engines-use-the-pocket)
 
-Trim 0.15 recovered **1,321 of 2,772 physically valid first poses (47.7%)**, up from 1,185 with Trim 0.14. The largest increase came on PoseX-CD, where the number of recoveries rose from 487 to 546 out of 926 cases.
+[Install](docs/installation.md) · [Download 0.16.0](https://github.com/slavanaprienko/docking/releases/tag/v0.16.0) · [Examples](docs/workflows.md) · [Full CPU results](benchmarks/pareto/COMPARISON.md) · [Independent benchmarks](https://github.com/slavanaprienko/docking-benchmarks)
 
-[Installation](docs/installation.md) · [Download 0.15.0](https://github.com/slavanaprienko/docking/releases/tag/v0.15.0) · [Workflows](docs/workflows.md) · [Models](docs/models.md) · [Release results](benchmarks/leaderboard/RELEASE.md) · [Independent benchmarks](https://github.com/slavanaprienko/docking-benchmarks)
+## CPU accuracy and speed
 
-## CPU results at release
+**Trim Deep recovered 1,317 of 2,772 valid first poses (47.5%) in an average of 3.00 seconds per case.** GNINA default recovered 1,063 (38.3%) in 52.78 seconds per case. Deep returned the same first pose as Trim 0.15 in every case and cut mean runtime by 43%.
 
-A recovery requires symmetry-aware heavy-atom RMSD ≤2 Å and all 20 PoseBusters checks on the first pose before any separate relaxation. All failures count as misses.
+Each of the 2,772 cases counts once. A hit means the **first pose** is within 2 Å of the experimental pose by symmetry-aware heavy-atom RMSD and passes all 20 PoseBusters checks. We score the pose as returned, before any separate relaxation. Errors count as misses.
 
-This table keeps the [measurements used for the 0.15 comparison](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/ARCHIVE.md). The independent project separately reports [corrected results](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/CORRECTIONS.md) after repairing four inputs and an SDF reader. The numbers below use the original inputs and reader throughout.
+| CPU engine | Valid top-1 (2,772) | Within 2 Å | Errors | Mean s | Median s | P95 s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Trim Deep full | **1,317 (47.5%)** | 1,345 | 0 | 3.00 | 2.52 | 6.08 |
+| Trim 0.15 | **1,317 (47.5%)** | 1,345 | 0 | 5.25 | 4.78 | 8.39 |
+| Trim Cruise 1/4 | 1,211 (43.7%) | 1,250 | 0 | 1.38 | 1.37 | 1.87 |
+| Trim Scout 1/8 | 1,075 (38.8%) | 1,105 | 0 | 1.20 | 1.17 | 1.67 |
+| GNINA default | 1,063 (38.3%) | 1,131 | 5 | 52.78 | 45.41 | 108.94 |
+| GNINA fast | 976 (35.2%) | 1,035 | 5 | 36.63 | 29.05 | 90.93 |
+| Trim Sprint 1/32 | 763 (27.5%) | 777 | 0 | **0.82** | 0.82 | 1.12 |
+| smina | 675 (24.4%) | 690 | 24 | 43.26 | 30.58 | 134.74 |
+| AutoDock Vina | 665 (24.0%) | 691 | 60 | 53.18 | 29.40 | 210.01 |
+| QuickVina 2 | 644 (23.2%) | 674 | 77 | 22.13 | 18.91 | 55.43 |
 
-| CPU engine | Astex (1,112) | PoseX-CD (926) | PoseBusters (308) | Wierbowski (356) | Tide (70) | Total (2,772) |
-|---|---:|---:|---:|---:|---:|---:|
-| **Trim 0.15** | **431** | **546** | 194 | **112** | **38** | **1,321 (47.7%)** |
-| Trim 0.14 | 378 | 487 | 184 | 105 | 31 | 1,185 (42.7%) |
-| GNINA default | 342 | 383 | **195** | 96 | 31 | 1,047 (37.8%) |
-| GNINA fast | 296 | 353 | 193 | 89 | 30 | 961 (34.7%) |
-| smina | 184 | 235 | 149 | 57 | 27 | 652 (23.5%) |
-| AutoDock Vina | 164 | 247 | 151 | 52 | 24 | 638 (23.0%) |
-| QuickVina 2 | 176 | 240 | 146 | 52 | 24 | 638 (23.0%) |
+We requested up to nine poses from every program and ran each case on one pinned logical CPU. Trim and the comparison programs ran in separate time windows on the same AMD EPYC 9575F host. Each case kept its CPU assignment across programs. The table uses source builds of Trim tuned for that CPU. [Linux package results](benchmarks/pareto/LINUX.md) cover the prebuilt download. The clock includes startup, preparation inside the command, search, ranking and output. It excludes external file conversion and evaluation. Timings cover the 2,766 cases where every program launched. P95 is the time within which 95% of those calls finished.
 
-Trim 0.15 recovered 390/678 (57.5%) on the newly added cross-docks, up from 339/678 (50.0%) for 0.14. The new model’s accuracy comes from fresh prepared-input searches using the release configuration. See the [complete 0.15 leaderboard](benchmarks/leaderboard/RELEASE.md) for species, per-cohort accuracy, group-weighted results and paired confidence intervals.
+[Compare all 35 configurations](benchmarks/pareto/COMPARISON.md) · [Download the interactive chart](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-cpu.html) · [CSV](benchmarks/pareto/comparison.csv) · [Reproduce the tables](benchmarks/pareto/README.md)
 
-### CPU runtime
+[![Valid first-pose recovery versus mean time. The line connects the fastest Trim settings at each level of accuracy.](benchmarks/pareto/frontier.svg)](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-cpu.html)
 
-The matched 0.14 timing campaign on the 678 added cross-docks used the same CPU allocation for every engine in each case. The table reports mean wall seconds per attempted invocation, including startup, internal preparation and output. External format conversion and evaluation are outside the clock. Each engine runs on one pinned logical CPU. The PoseX cases are distributed across AMD EPYC hosts. Wierbowski and Tide use EPYC 9965.
+### Valid first poses by benchmark
 
-| CPU engine | PoseX added (463) | Wierbowski added (178) | Tide added (37) |
-|---|---:|---:|---:|
-| **Trim 0.14** | **3.85** | **3.68** | **2.94** |
-| GNINA default | 97.55 | 81.05 | 67.45 |
-| GNINA fast | 67.97 | 60.01 | 48.48 |
-| smina | 77.85 | 73.00 | 57.47 |
-| AutoDock Vina | 82.74 | 90.33 | 76.18 |
-| QuickVina 2 | 38.99 | 34.12 | 29.24 |
+The main comparison includes 2,464 cross-docks and 308 PoseBusters redocks. Bold counts mark the best result in each column among these ten configurations. We reran Trim 0.15 and the other programs with the same inputs and scorer as 0.16. The [previous release table](benchmarks/leaderboard/RELEASE.md) used an earlier [input and scoring protocol](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/results/CORRECTIONS.md).
 
-On the EPYC 9965, the 0.15 prepared-search, ranking and correction stages averaged 2.90 s for the added human PoseX cases, 3.48 s for nonhuman PoseX, 4.50 s for Wierbowski and 4.08 s for Tide. These stage measurements and the complete invocation measurements above use different clock boundaries.
+| CPU engine | Astex (1,112) | PoseX-CD (926) | PoseBusters (308) | Wierbowski (356) | Tide (70) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Trim Deep full | **431** | **551** | 186 | **112** | **37** |
+| Trim 0.15 | **431** | **551** | 186 | **112** | **37** |
+| Trim Cruise 1/4 | 387 | 502 | 181 | 105 | 36 |
+| Trim Scout 1/8 | 345 | 440 | 160 | 97 | 33 |
+| GNINA default | 345 | 392 | **199** | 96 | 31 |
+| GNINA fast | 299 | 359 | **199** | 89 | 30 |
+| Trim Sprint 1/32 | 243 | 323 | 99 | 70 | 28 |
+| smina | 187 | 244 | 158 | 59 | 27 |
+| AutoDock Vina | 172 | 258 | 159 | 52 | 24 |
+| QuickVina 2 | 178 | 246 | 144 | 52 | 24 |
 
-[Hardware-specific and common-success timings](benchmarks/leaderboard/TIMING.md) · [Cohorts and input preparation](https://github.com/slavanaprienko/docking-benchmarks/blob/main/datasets/README.md) · [Per-case accuracy and failure records](benchmarks/leaderboard/COHORTS.md).
+Cross-docking accounted for the lead. Deep recovered **1,131 of 2,464** cross-docks, against 864 for GNINA default. GNINA led on PoseBusters redocking with 199 of 308, against 186 for Deep. Across all five benchmarks, Deep’s lead was 9.2 percentage points. The [95% interval](benchmarks/pareto/COMPARISON.md#paired-comparisons) from resampling receptor groups was +4.9 to +13.3 points.
+
+### Choose a Trim profile
+
+Deep is the default and had the highest recovery rate. Cruise uses the same neural vote with a smaller search and skips the extra conformers for flexible queries. Scout scores protein–ligand interactions without the vote. Sprint ranks the native candidates with a site adjustment when a bound molecule is available.
+
+Each profile has a default search budget. Use `--search-budget` to choose any of six levels. These commands read the published measurements offline, even before you install the chemistry packages.
+
+```sh
+./bin/docking profiles
+./bin/docking profiles --frontier
+./bin/docking profiles --frontier --panel flexible
+./bin/docking profiles --max-mean 3
+```
+
+Twelve of the 24 settings lie on the observed frontier, including all four defaults. For a mean under one second, `--profile sprint --search-budget quarter` recovered **1,035 valid poses (37.3%)** at 0.984 seconds per case. Closer to full accuracy, `--profile deep --search-budget half` recovered **1,307 (47.2%)** at 2.50 seconds.
+
+Use `--panel flexible` to see both accuracy and time for the 1,500 marked pockets whose queries have at least four rotatable bonds. `--max-mean 3` prints flags for the most accurate setting that averaged at most three seconds here. Individual ligands can take longer. See the [single-pose and library timings](benchmarks/pareto/PROFILES.md) and [contributions of the individual models](benchmarks/pareto/COMPONENTS.md).
 
 ### How the CPU engines use the pocket
 
-Consider a protein crystallized with molecule A. The task is to predict how molecule B binds to that structure. The deposited coordinates of A are available before docking. B’s experimental pose stays with the evaluator.
+Consider a protein crystallized with molecule A. The task is to predict how molecule B binds to that structure. The deposited coordinates of A are available before docking. For these occupied cross-docks, B’s experimental pose stays with the evaluator. The apo and redocking controls use the pocket definitions below.
 
 | Starting evidence | Trim | Vina, QuickVina 2, smina and GNINA runs |
 |---|---|---|
 | A different molecule marks the pocket | Its bounds define the search box. Its atom positions and elements also guide sampling and ranking. | The same molecule defines the box center and dimensions supplied to the program. |
-| Astex apo | A 24 Å cube centered on matched pocket residues | Same box |
-| PoseBusters redocking | A 24 Å cube centered on the experimental ligand’s centroid | Same box |
+| Astex apo | A 24 Å cube centered on matched pocket residues identified with the native ligand | Same box |
+| PoseBusters and PoseX-SD redocking | A 24 Å cube centered on the experimental ligand’s centroid | Same box |
 
-For occupied pockets, each box spans the molecule’s heavy atoms plus 4 Å on each side, with a minimum width of 20 Å per axis. Trim accepts `--site site.sdf`. Add `--box-only` to keep the same bounds and disable all further use of the reference molecule. See the [CPU protocol](benchmarks/cpu/README.md), [box definitions](https://github.com/slavanaprienko/docking-benchmarks/blob/main/docs/protocol.md#information-available-at-inference) and [comparator commands](https://github.com/slavanaprienko/docking-benchmarks/blob/main/docking_benchmarks/cpu/launch.py).
+For occupied pockets, each box spans the molecule’s heavy atoms plus 4 Å on each side, with a minimum width of 20 Å per axis. Trim accepts `--site site.sdf`. Add `--box-only` to keep the same bounds and disable all further use of the reference molecule. See the [CPU protocol](benchmarks/pareto/README.md), [box definitions](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docs/protocol.md#information-available-at-inference) and [comparator commands](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docking_benchmarks/cpu/launch.py).
 
-Trim combines physics-inspired native search with marker-conditioned conformer sampling (Weft), a learned chemical and geometric score (Quay), contextual shortlist ranking (Spinnaker, Ballast and Rigging) and bounded local correction (Fender). [Trim implementation](docking/refine/README.md) · [CPU benchmarking methods](benchmarks/cpu/README.md) · [PoseX alignment and information protocol](benchmarks/independent/README.md).
+The default Deep profile combines physics-inspired native search with marker-conditioned conformer sampling (Weft), a learned chemical and geometric score (Quay), contextual shortlist ranking (Spinnaker, Ballast and Rigging) and bounded local correction (Fender). [Trim implementation](docking/refine/README.md) · [Profile comparisons](benchmarks/pareto/COMPARISON.md) · [PoseX alignment and information protocol](benchmarks/independent/README.md).
+
+How much does the pocket marker help? On the 2,229 occupied cross-docks, Deep recovered **772** valid first poses from the box alone and **1,091** when it could also use the molecule’s shape and chemistry. With identical bounds, that adds 14.3 percentage points. [Paired results and confidence intervals](benchmarks/pareto/COMPARISON.md#pocket-marker)
 
 ### AlignDockBench
 
-In the 369-case template-guided cross-docking benchmark, Trim 0.14 recovered 292 first poses within 2 Å and 273 physically valid first poses. The published FMA-PO+ result is 287 geometric recoveries with GPU and CPU acceleration.
+In an earlier 369-case template-guided cross-docking study, Trim 0.14 recovered 292 first poses within 2 Å and 273 physically valid first poses. The published FMA-PO+ result is 287 geometric recoveries with GPU and CPU acceleration.
 
 | Method | Within 2 Å | Valid top-1 | Mean s/ligand | Compute |
 |---|---:|---:|---:|---|
@@ -73,13 +99,13 @@ Other methods' numbers are from [Bergues et al., Table 1](https://arxiv.org/html
 
 ## Datasets and evaluation
 
-[Docking benchmarks](https://github.com/slavanaprienko/docking-benchmarks) provides the original 2,094 cases, 678 added cross-docks, per-case results for other programs and a common CPU runner and scorer. The additions more than double the combined size of the PoseX, Wierbowski and Tide panels, from 674 to 1,352 cases.
+We expanded the PoseX-CD, Wierbowski and Tide panels from 674 to 1,352 cross-docks. The [independent benchmark repository](https://github.com/slavanaprienko/docking-benchmarks) publishes those 678 additions alongside the 2,094 original cases, the commands, the evaluator and the results for other engines. Docking runs without a benchmark checkout.
 
-This repository contains [Trim and Mooring measurements](benchmarks/leaderboard/ENGINE_ONLY.md), [development studies](benchmarks/README.md) and [instructions for reproducing the release comparisons](benchmarks/leaderboard/README.md). Docking runs without a benchmark checkout.
+Two additional tests reverse the direction of 488 Astex cross-docks and add 352 PoseX-SD redocks. The [full report](benchmarks/pareto/COMPARISON.md#additional-tests) keeps those results separate and repeats 16 Astex cases with a different pocket marker. The [offline chart](benchmarks/pareto/README.md#explore-the-table-offline) also lets you inspect all 3,612 cases together, remove repeated inputs and retired structures, or restrict the analysis to cross-docking.
 
 ## GPU benchmarks
 
-Mooring searches 1,024 placements, scores candidates with three neural networks and compares them with the occupied site. The table uses the released Mooring workflows.
+Mooring searches 1,024 placements, scores candidates with three neural networks and compares them with the occupied site. These results come from the earlier GPU study. The 0.16 measurements above cover CPUs only.
 
 ### PoseX-CD Human 463 — Independent Pocket
 
@@ -100,25 +126,26 @@ GPU batch times measure seconds between successful outputs on shared hardware wi
 
 ## Install and run
 
-You need Python 3.12, a C++20 compiler, CMake 3.20 or newer and the Gemmi C++ headers. See [installation](docs/installation.md) for build options. Run these commands from the source directory.
+Choose the [Linux x86-64](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-Linux-x86_64.tar.gz) or [macOS Apple Silicon](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-Darwin-arm64.tar.gz) package. [Verify and unpack the download or build from source](docs/installation.md). From the resulting directory, install the five Python dependencies for Trim. All four profiles run without PyTorch or LightGBM.
 
 ```sh
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DDOCKING_BUILD_POSE_REFINER=ON
-cmake --build build --parallel
 python3.12 -m venv build/.venv
 . build/.venv/bin/activate
 python -m pip install -r benchmarks/requirements-cpu.txt
+./bin/docking --version
+./bin/docking profiles
 ```
 
-This installs the CPU rankers with PyTorch. For Mooring, follow the CUDA installation instructions below.
-
-The example docks six molecules into trypsin. The structure contains benzamidine at instance C. Benzamidine also appears in the input library, so treat this as an installation check.
+Try a six-molecule library against trypsin. Benzamidine marks the pocket at instance C and also appears in the library, so use this example as an installation check.
 
 ```sh
-./bin/docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
+./bin/docking cpu --profile cruise \
+  --receptor benchmarks/structures/3PTB.cif --chain A \
   --cocrystal-instance C --ligand examples/ligands.smi \
   --pipeline --threads 2 --out-dir build/trim-example
 ```
+
+Check the six entries in `build/trim-example/scores.tsv`. The ranked SDF files are under `poses/`. The `run.json` file records the profile, budget, software versions and model hashes. Use a fresh output directory for each run. The scores order candidate poses within a workflow. They do not measure binding affinity.
 
 ## Run on CUDA
 
@@ -132,14 +159,12 @@ The example docks six molecules into trypsin. The structure contains benzamidine
 
 Omit `--lodestar` to run Mooring alone.
 
-Open `scores.tsv` in the output directory to check each molecule’s status. Load a ranked SDF from `poses/` alongside the receptor to inspect its binding geometry. Keep a separate output directory for each run. Scores order candidates within a workflow and do not measure binding affinity.
-
 ## Dock your own compounds
 
 Supply a receptor PDB or mmCIF and a bound ligand from the same coordinate frame. Pass the earlier binder to `--site` and the compounds you want to dock to `--ligand`. Trim also accepts a pocket center with `--center X Y Z`.
 
 ```sh
-./bin/docking cpu --receptor protein.pdb --site bound.sdf \
+./bin/docking cpu --profile deep --receptor protein.pdb --site bound.sdf \
   --ligand library.smi --pipeline --threads 2 \
   --out-dir build/library
 ```

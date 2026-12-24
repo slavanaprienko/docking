@@ -1,6 +1,48 @@
 # Docking release notes
 
 
+## Docking 0.16.0
+
+**Trim Deep recovered 1,317 of 2,772 valid first poses (47.5%) in an average of 3.00 seconds per case.** GNINA default recovered 1,063 (38.3%) in 52.78 seconds per case. Deep returned the same first pose as Trim 0.15 in every case and cut mean runtime by 43%.
+
+| CPU engine | Valid top-1 (2,772) | Within 2 Å | Errors | Mean s | Median s | P95 s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Trim Deep full | **1,317 (47.5%)** | 1,345 | 0 | 3.00 | 2.52 | 6.08 |
+| Trim 0.15 | **1,317 (47.5%)** | 1,345 | 0 | 5.25 | 4.78 | 8.39 |
+| Trim Cruise 1/4 | 1,211 (43.7%) | 1,250 | 0 | 1.38 | 1.37 | 1.87 |
+| Trim Scout 1/8 | 1,075 (38.8%) | 1,105 | 0 | 1.20 | 1.17 | 1.67 |
+| GNINA default | 1,063 (38.3%) | 1,131 | 5 | 52.78 | 45.41 | 108.94 |
+| GNINA fast | 976 (35.2%) | 1,035 | 5 | 36.63 | 29.05 | 90.93 |
+| Trim Sprint 1/32 | 763 (27.5%) | 777 | 0 | **0.82** | 0.82 | 1.12 |
+| smina | 675 (24.4%) | 690 | 24 | 43.26 | 30.58 | 134.74 |
+| AutoDock Vina | 665 (24.0%) | 691 | 60 | 53.18 | 29.40 | 210.01 |
+| QuickVina 2 | 644 (23.2%) | 674 | 77 | 22.13 | 18.91 | 55.43 |
+
+The table uses physically valid first poses across 2,772 cases. A hit requires symmetry-aware heavy-atom RMSD ≤2 Å and all 20 PoseBusters checks on that pose before any additional relaxation. Errors count as misses. We requested up to nine poses from each program. Trim used builds tuned for the host. See the [Linux download check](../benchmarks/pareto/LINUX.md) for the portable binaries. Times cover full commands for the 2,766 cases where all programs launched, using one pinned CPU thread per case on the same EPYC 9575F host.
+
+### Four CPU profiles
+
+- **Deep** is the default. It uses the full native search, a three-model vote and additional conformers for eligible flexible ligands when a different bound molecule marks the pocket.
+- **Cruise** uses the vote with a quarter of the native search budget.
+- **Scout** uses learned interaction scores and coordinate shifts with 1/8 of the search budget.
+- **Sprint** uses the archive ranking, guided by a pocket marker when available, with 1/32 of the search budget.
+
+A search budget controls native search effort. Changing it leaves preparation and the choice of ranker in place. The [profile selector](command-reference.md#compare-cpu-profiles) reads the measured results and prints runnable options. Use `./bin/docking profiles --frontier` for the tradeoffs among all 24 current settings or `./bin/docking profiles --max-mean 3` for the best recovery rate within a three-second observed mean.
+
+Use `--panel` with any view to compare the same subset for both accuracy and speed. For example, `./bin/docking profiles --frontier --panel flexible` shows the choices for 1,500 queries with at least four rotatable bonds and a pocket marker.
+
+### What changed
+
+Trim reads its packaged neural weights and trees with NumPy and SciPy. The models retain the learned parameters. The CPU installation no longer requires PyTorch or LightGBM. A library command reuses receptor work across queries that share the same pocket. See [fresh commands and library runs](../benchmarks/pareto/PROFILES.md) and [component tests](../benchmarks/pareto/COMPONENTS.md).
+
+All four default budgets lie on the measured frontier. We chose Scout’s 1/8 budget after it recovered 117 more first poses than 1/16 for an extra 0.11 seconds per case. The earlier Linux build check and library study retain their explicit 1/16 Scout budget.
+
+The [CPU comparison](../benchmarks/pareto/COMPARISON.md) includes the 24 combinations, five box-only controls, the 0.15 command and the five independent baselines. The [case inspector](../benchmarks/pareto/README.md#inspect-an-individual-case) shows elapsed times and which checks a first pose missed. The companion studies add 488 reverse Astex cross-docks and 352 PoseX-SD redocks. The release carries forward the previous Mooring results without a new GPU study.
+
+### Downloads
+
+Use the [installation guide](installation.md) for the Linux x86-64 and Apple Silicon packages or to build from source. Each full archive includes the native binaries, Python source, models, examples and measurement records. The native-only packages contain the standalone C++ programs and examples. The [offline chart](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-cpu.html) and [CSV](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-cpu.csv) are separate downloads.
+
 ## Docking 0.15.0
 
 Trim's new CPU configuration recovers 1,321 physically valid first poses across 2,772 cases (47.7%), compared with 1,185 (42.7%) for Trim 0.14 and 1,047 (37.8%) for GNINA default. The largest expanded cross-docking panel, PoseX-CD, rises from 487/926 to 546/926. All five benchmark families improve over 0.14.

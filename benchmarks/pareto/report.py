@@ -15,7 +15,7 @@ MEASURE = ("A hit requires a symmetry-aware heavy-atom RMSD ≤2 Å and all 20 P
 
 def table(labels, rows):
     def line(data):
-        return "| " + " | ".join(map(str, data)) + " |"
+        return "| " + " | ".join(f"{v:,}" if type(v) is int else str(v) for v in data) + " |"
     result = [line(labels), line(["---"] + ["---:"] * (len(labels)-1))]
     for row in rows:
         if len(row) != len(labels):
@@ -145,13 +145,20 @@ def contrasts(s):
     ]
 
 
+def signed_points(value):
+    """Keep the sign of nonzero interval ends that round to zero at one decimal."""
+    if not value:
+        return "0.0"
+    return f"{value:+.2g}" if abs(value) < .05 else f"{value:+.1f}"
+
+
 def effect_table(cases, contrasts, repeats):
     ranges = intervals(cases, [(a, b) for _, a, b in contrasts], repeats=repeats)
     lines = []
     for (name, a, b), (lo, hi) in zip(contrasts, ranges):
         before, after, gained, lost = difference(a, b, cases)
         dp = 100 * (after - before) / len(cases)
-        lines.append([name, before, after, gained, lost, f"{dp:+.1f}", f"[{lo:+.1f}, {hi:+.1f}]"])
+        lines.append([name, before, after, gained, lost, signed_points(dp), f"[{signed_points(lo)}, {signed_points(hi)}]"])
     return table(["Change", "Before", "After", "Gained", "Lost", "Δ pp", "95% interval (pp)"], lines)
 
 

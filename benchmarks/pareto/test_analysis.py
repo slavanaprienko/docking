@@ -19,6 +19,11 @@ class StatisticsTests(unittest.TestCase):
                       less=(2., 3), worst=(4., 1), fastest=(.2, 1))
         self.assertEqual(frontier(points), {"quick", "equal", "best", "fastest"})
 
+    def test_signed_interval_ends_and_count_formatting(self):
+        from .report import signed_points, table
+        self.assertEqual([signed_points(x) for x in (-.031, 0., 1.32)], ["-0.031", "0.0", "+1.3"])
+        self.assertIn("| a | 1,025 |", table(["Name", "Count"], [["a", 1025]]))
+
     def test_nearest_rank_tail_matches_the_independent_timing_protocol(self):
         from .analysis import describe
         cut = [Outcome(False, False, i, "", "") for i in range(20, 0, -1)]

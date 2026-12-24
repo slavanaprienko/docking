@@ -1,12 +1,28 @@
 # Command reference
 
+## Compare CPU profiles
+
+Run these commands from the source directory with Python 3.11 or later. They read the [packaged CPU comparison](../benchmarks/pareto/COMPARISON.md) offline.
+
+```sh
+./bin/docking --version
+./bin/docking profiles
+./bin/docking profiles --frontier
+./bin/docking profiles --max-mean 3
+./bin/docking profiles --all
+```
+
+The default view shows the four presets. `--frontier` keeps a setting when none of the other 23 settings matches or improves both accuracy and mean runtime while improving at least one. `--max-mean 3` prints flags for the most accurate setting that averaged at most three seconds on the benchmark CPU. The command breaks ties in favor of the lower mean. Hardware and ligand size affect runtime. To limit search time on your machine, see `--timeout` below.
+
+The selection uses all 2,772 cases and never reads a query or its answer. `--all` includes the five box controls, the previous release and the other CPU engines. Only this view uses all 35 rows to identify the frontier.
+
 ## Dock ligands
 
 | Interface | Inputs and output |
 | --- | --- |
 | `./bin/docking cpu` | Trim CPU docking supports PDB and mmCIF receptors, SMILES, SDF, MOL, MOL2 and CCD ligands. Writes original, selected and adjusted poses in mmCIF and SDF. |
 | `./bin/docking gpu` | [Mooring](../docking/gpu/README.md) uses a positioned site ligand and flexible CUDA search. Writes ranked multi-record SDF files, `scores.tsv` and `run.json`. Requires native refiner and CUDA PyTorch. |
-| `python -m docking.refine` | Legacy interface to CPU Trim. |
+| `python -m docking.refine` | Python module entry point for Trim. |
 | `python -m docking.native` | Native search and research-mode interface. Writes indexed pose mmCIFs, scores, run metadata and native diagnostics. |
 | `docking --ligand query.cif --out poses.cif` | Runs a single CCD ligand against a receptor mmCIF. For this native command, include `--receptor`, `--center`, and `--size`. |
 | `docking --ligand-batch library.cif --scores-out scores.tsv` | Streams a multi-block CCD library through shared maps. A dash reads stdin or writes stdout. |

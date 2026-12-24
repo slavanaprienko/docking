@@ -25,6 +25,12 @@ class ProfileTests(unittest.TestCase):
                                    "--out-dir", "output", *args]), 0)
         return run.call_args.args[0]
 
+    def test_cli_summary_matches_inference(self):
+        from benchmarks.pareto.presets import PRESETS
+        from benchmarks.pareto.run import recipe
+        self.assertEqual([recipe(code) for code in PRESETS],
+                         [(k, profile.budget, False) for k, profile in PROFILES.items()])
+
     def test_default_and_overrides(self):
         for name, config in PROFILES.items():
             args = self.parse("--profile", name, "--cocrystal-instance", "C")

@@ -72,9 +72,28 @@ class StatisticsTests(unittest.TestCase):
         self.assertEqual(html.count("</script>"), 1)
         self.assertNotIn("/*DATA*/", html)
         for invalid in (rows + rows.splitlines()[-1], "\n".join(rows.splitlines()[:-1]),
-                        rows.replace("50.0000", "80.0000", 1)):
+                        rows.replace("50.0000", "80.0000", 1),
+                        rows.replace(",1.0,1.0,1.0,1", ",1.0,1.0,1.0,0", 1)):
             with self.assertRaises(ValueError):
                 render(invalid)
+
+    def test_profile_budget_and_frontier(self):
+        from .compare import NAMES
+        from .nine import GRID
+        from .presets import PRESETS, rows_for
+        # An older engine and a box-only control must not affect a new profile choice.
+        candidates = {NAMES[code]: dict(hits=1, mean=7.2) for code in GRID}
+        for code, hits, mean in [("w1", 10, 5.1), ("n8", 9, 2.4), ("q4", 9, 2.8), ("s32", 4, 1.),
+                                 ("v015", 13, .2), ("n4-box", 15, .4)]:
+            candidates[NAMES[code]] = dict(hits=hits, mean=mean)
+        self.assertEqual(rows_for(candidates, presets=True), list(PRESETS))
+        self.assertEqual(rows_for(candidates, limit=5.1), ["w1"])
+        self.assertEqual(rows_for(candidates, limit=3.), ["n8"])
+        self.assertEqual(rows_for(candidates, limit=1.), ["s32"])
+        self.assertEqual(rows_for(candidates, best=True), ["s32", "n8", "w1"])
+        for cap in (0., -1., .8, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                rows_for(candidates, limit=cap)
 
     def test_complete_profile_grid_plus_controls(self):
         from .nine import GRID, METHODS

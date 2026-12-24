@@ -12,6 +12,7 @@ CONTROLS = {"GNINA default", "GNINA fast", "AutoDock Vina", "QuickVina 2", "smin
 
 
 def tables(text):
+    from .analysis import frontier
     result = {}
     for row in csv.DictReader(io.StringIO(text)):
         name = row["engine"]
@@ -19,7 +20,7 @@ def tables(text):
         require(name not in group, f"Duplicate result for {name}")
         n, common, hits, near, errors, best = (
             int(row[key]) for key in ("cases", "common_timed", "valid_top1", "within_2A", "errors", "frontier"))
-        require(0 < common <= n and 0 <= hits <= near <= n and 0 <= errors <= n,
+        require(0 < common <= n and 0 <= hits <= near <= n and 0 <= errors <= n - hits,
                 f"Invalid coverage or count for {name}")
         require(row["valid_percent"] == f"{100*hits/n:.4f}", f"Inconsistent accuracy for {name}")
         mean, med, p95 = (finite(row[key], positive=True) for key in ("mean_s", "median_s", "p95_s"))
@@ -30,6 +31,9 @@ def tables(text):
     for subset, group in result.items():
         require(set(group) == set(NAMES.values()) | CONTROLS, f"Incomplete table for {subset}")
         require(len({(r["n"], r["timed"]) for r in group.values()}) == 1, "Different denominators")
+        expected = frontier({name: (r["mean"], r["hits"]) for name, r in group.items()})
+        require(expected == {name for name, r in group.items() if r["best"]},
+                f"Incorrect time–accuracy frontier for {subset}")
     return {key: list(rows.values()) for key, rows in result.items()}
 
 

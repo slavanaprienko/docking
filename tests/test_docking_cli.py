@@ -27,6 +27,16 @@ class DockingCommandTests(unittest.TestCase):
         self.assertIn("docking cpu --help", result.stdout)
         self.assertIn("docking gpu --help", result.stdout)
 
+    def test_version_and_profiles_without_chemistry_dependencies(self):
+        from docking import __version__
+        self.assertIn(f"project(docking VERSION {__version__} ", (ROOT / "CMakeLists.txt").read_text())
+        cli = [sys.executable, "-S", str(ROOT / "bin/docking")]
+        for args, want in [(["--version"], "docking " + __version__),
+                           (["profiles", "--help"], "--max-mean")]:
+            p = subprocess.run([*cli, *args], cwd=ROOT.parent, capture_output=True, text=True)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn(want, p.stdout)
+
     def test_cpu_help(self):
         with redirect_stdout(StringIO()) as output, self.assertRaises(SystemExit) as context:
             main(["cpu", "--help"])

@@ -11,6 +11,8 @@ Trim predicts poses for one ligand or a library in a known pocket. It runs on a 
 
 The fraction controls the initial search effort. It does not scale the time spent preparing inputs or ranking poses. [Compare all measured budgets](../../benchmarks/pareto/PROFILES.md) · [See the contribution of each ranking step](../../benchmarks/pareto/COMPONENTS.md).
 
+Run `./bin/docking profiles` to see measured accuracy and time for the presets. Use `./bin/docking profiles --frontier` to compare the best tradeoffs across all 24 search and ranking combinations. The [command reference](../../docs/command-reference.md#compare-cpu-profiles) explains how to filter by mean time.
+
 ## Run Trim
 
 ```sh

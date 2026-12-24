@@ -7,6 +7,7 @@ import argparse
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import csv
+from functools import lru_cache
 import json
 import multiprocessing
 import os
@@ -23,6 +24,23 @@ from .study import COLD, read, require
 METHODS = (*COLD, "q32", "q4", "n8", "w16")
 ALL = (*PANELS, *EXTRA)
 FIELDS = ["panel", "case", "logical_cpu"]
+
+CLOCK_SHA = "3f2ef0e82885bea615c2dc1140a69590a49b7b3230d19434e2500a4607db783b"
+
+
+@lru_cache(maxsize=1)
+def timer(path):
+    """Use the independent runner for the clock, process group and 300 s limit."""
+    root = path.resolve()
+    source = root / "docking_benchmarks/run.py"
+    require(sha(source) == CLOCK_SHA, "Use the pinned independent CPU runner")
+    sys.path.insert(0, str(root))
+    try:
+        from docking_benchmarks import run as clock
+    finally:
+        sys.path.pop(0)
+    require(Path(clock.__file__).resolve() == source and clock.TIMEOUT == 300, "Unexpected CPU runner")
+    return clock
 
 
 def lanes_from_public(root):
@@ -111,9 +129,13 @@ def measure(options, case, method, cpu):
     with TemporaryDirectory(prefix="trim-nine-") as tmp:
         dest = Path(tmp) / "results"
         args = command(source, marker, method, dest)
-        status, seconds, log = run.invoke(args, True, executable=executable, root=root)
+        clock = timer(options.benchmark)
+        logfile = Path(tmp) / "log"
+        status, error, seconds = clock.timed_command(
+            [str(executable), str(root / "bin/docking"), *args], root, clock.environment(), logfile)
         record = dict(status=status, seconds=seconds, cpu=cpu, started=began, files={}, poses=0)
         if status:
+            log = (error or "") + (logfile.read_text(errors="replace") if logfile.exists() else "")
             if (dest / "scores.tsv").exists():
                 log += (dest / "scores.tsv").read_text()
             record["error"] = log[-600:]
@@ -198,6 +220,7 @@ def evaluate_clock(args):
     for item in data:
         batches[remap[assigned[item[:2]]]].append(item)
     spec = dict(cold=True, modes=9, shadow=[], treatments=args.treatments, cpu=run.cpu_model(),
+                timer_sha256=CLOCK_SHA, timeout_seconds=timer(args.benchmark).TIMEOUT,
                 lanes_sha256=sha(args.lanes), remap=args.remap, workers=len(batches), cases=len(data),
                 site_sha256=sha(args.markers / "sha256.json"), extra_sha256=sha(args.extra_markers / "sha256.json"),
                 python=platform.python_version(), per_panel=0,
@@ -233,6 +256,8 @@ def main():
     clock = actions.add_parser("time", help="Time one complete command per case on its assigned CPU")
     for key in ("inputs", "markers", "extra_markers", "lanes", "out"):
         clock.add_argument(key, type=Path)
+    clock.add_argument("--benchmark", type=Path, required=True,
+                       help="Independent benchmark root with the pinned docking_benchmarks/run.py")
     clock.add_argument("--legacy-root", type=Path)
     clock.add_argument("--legacy-python", type=Path)
     clock.add_argument("--treatments", choices=METHODS, nargs="+", default=list(METHODS))

@@ -4,6 +4,8 @@ Docking predicts small-molecule poses in known protein pockets. Use [Trim on a C
 
 Trim 0.15 combines flexible conformer search with learned pose ranking. Across 2,772 CPU benchmark cases, its release configuration recovered **1,321 physically valid first poses (47.7%)**, compared with 1,047 (37.8%) for GNINA default and 638 (23.0%) for AutoDock Vina. On the expanded PoseX-CD panel, Trim recovered **546/926 (59.0%)**, versus 383/926 (41.4%) for GNINA default. This is a gain of 136 recoveries over Trim 0.14.
 
+**Expanded benchmark suite.** The repository also contributes 678 additional cross-docking cases, doubling the three expanded cohorts from 674 to 1,352 cases. The [frozen rosters, preparation tools and comparison results](#expanded-benchmark-suite) can be reused to evaluate other docking engines.
+
 [Installation](docs/installation.md) · [Download Docking 0.15.0](https://github.com/slavanaprienko/docking/releases/tag/v0.15.0) · [Workflows](docs/workflows.md) · [Benchmarks and datasets](benchmarks/README.md) · [Results](benchmarks/leaderboard/RELEASE.md) · [Models](docs/models.md) · [Release notes](docs/release-notes.md)
 
 ## CPU benchmarks
@@ -20,7 +22,7 @@ A valid first pose has symmetry-aware heavy-atom RMSD ≤2 Å and passes all 20 
 | AutoDock Vina | 164 | 247 | 151 | 52 | 24 | 638 (23.0%) |
 | QuickVina 2 | 176 | 240 | 146 | 52 | 24 | 638 (23.0%) |
 
-The benchmark expansion adds 463 PoseX, 178 Wierbowski and 37 Tide cross-docks. PoseX now includes 625 human and 301 nonhuman cases. Trim 0.15 recovered 390/678 (57.5%) on the additions, up from 339/678 (50.0%) for 0.14. The new model’s accuracy comes from fresh prepared-input searches using the release configuration. See the [complete 0.15 leaderboard](benchmarks/leaderboard/RELEASE.md) for species, per-cohort accuracy, group-weighted results and paired confidence intervals.
+Trim 0.15 recovered 390/678 (57.5%) on the newly added cross-docks, up from 339/678 (50.0%) for 0.14. The new model’s accuracy comes from fresh prepared-input searches using the release configuration. See the [complete 0.15 leaderboard](benchmarks/leaderboard/RELEASE.md) for species, per-cohort accuracy, group-weighted results and paired confidence intervals.
 
 ### CPU runtime
 
@@ -58,6 +60,22 @@ In the 369-case template-guided cross-docking benchmark, Trim 0.14 recovered 292
 | FitDock | 168/369 (45.5%) | — | 19.71 | 1 CPU core |
 
 Other methods' numbers are from [Bergues et al., Table 1](https://arxiv.org/html/2506.06305v2#S4), with their own preparation and compute. [Full comparison and per-case evidence](benchmarks/leaderboard/CPU.md#aligndockbench).
+
+## Expanded benchmark suite
+
+The benchmark work provides a reusable contribution to known-pocket docking evaluation. We extended three registered cross-docking cohorts using published structural datasets and newly released PDB complexes. The five-family CPU suite now contains 2,772 cases, including 625 human and 301 nonhuman PoseX cases.
+
+| Cross-docking cohort | Original | Added | Expanded |
+|---|---:|---:|---:|
+| [PoseX-CD human](benchmarks/cpu/extension/posex/roster.csv) | 463 | 162 | 625 |
+| [PoseX-CD nonhuman](benchmarks/cpu/extension/posex/roster.csv) | 0 | 301 | 301 |
+| [Wierbowski](benchmarks/cpu/extension/wierbowski/roster.csv) | 178 | 178 | 356 |
+| [Tide 2026](benchmarks/cpu/extension/tide/roster.csv) | 33 | 37 | 70 |
+| **Expanded cohorts** | **674** | **678** | **1,352** |
+
+Astex Non-native and PoseBusters v2 add another 1,420 established benchmark cases. The extension includes frozen case lists, selection and exclusion ledgers, input hashes, reproducible structural and ligand preparation, an isolated physical-validity evaluator, and **4,068 per-case outcomes** from six CPU engine configurations on the additions. The preparation scripts reconstruct the inputs from the original data archives and PDB depositions. New engines can be evaluated against the same rosters and information protocol and compared with the stored results.
+
+[Expansion datasets and reproduction commands](benchmarks/cpu/extension/README.md) · [Full cohort registry](benchmarks/leaderboard/COHORTS.md) · [Engine comparison and accuracy](benchmarks/leaderboard/RELEASE.md).
 
 ## Benchmarks, results and models
 

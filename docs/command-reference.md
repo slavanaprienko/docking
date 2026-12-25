@@ -2,34 +2,39 @@
 
 ## Compare CPU profiles
 
-Run these commands from the source directory with Python 3.11 or later. They read the [packaged CPU comparison](../benchmarks/pareto/COMPARISON.md) offline.
+Run these commands in a checkout or an unpacked download with Python 3.11 or later. They read the [packaged CPU results](../benchmarks/trim/COMPARISON.md) offline.
 
 ```sh
 ./bin/docking --version
 ./bin/docking profiles
-./bin/docking profiles --frontier
-./bin/docking profiles --frontier --panel occupied
-./bin/docking profiles --max-mean 3
-./bin/docking profiles --max-mean 3 --panel flexible
+./bin/docking profiles --box-only --frontier
+./bin/docking profiles --reference-guided --panel occupied
+./bin/docking profiles --box-only --max-mean 3
+./bin/docking profiles --panel flexible --max-mean 3
 ./bin/docking profiles --all
 ```
 
-The default view shows the four presets. `--frontier` keeps a setting when none of the other 23 settings matches or improves both accuracy and mean runtime while improving at least one. `--max-mean 3` prints flags for the most accurate setting that averaged at most three seconds on the benchmark CPU. The command breaks ties in favor of the lower mean. Hardware and ligand size affect runtime. To limit search time on your machine, see `--timeout` below.
+The default view shows Sprint, Scout, Cruise and Deep. Choose the mode that matches your inputs.
 
-By default the selector uses all 2,772 cases. The `--panel` option restricts **both** accuracy and timing to a published subset. It reads aggregate statistics offline and never inspects your query.
+- `--box-only` shows results for a numerical search box. Supply the center and dimensions or derive them from a reference ligand.
+- `--reference-guided` uses a co-crystallized reference ligand when available. The other cases use the same box-only command. Use `--panel occupied` to restrict the comparison to cases with a reference ligand.
+- `--frontier` shows settings for which no measured Trim alternative in the same mode is both at least as fast and at least as accurate, with an improvement on one measure.
+- `--max-mean 3` prints flags for the most accurate setting that averaged at most three seconds, breaking ties in favor of the lower mean. The limit applies to the published average. For a search timeout on your machine, see `--timeout`.
+- `--all` includes every measured budget in the selected modes and five external CPU configurations.
 
-| Use case | Option | Cases |
-|---|---|---:|
+Use `--panel` to choose the same cases for accuracy and timing. Run `./bin/docking profiles --help` for the full list.
+
+| Panel | Option | Cases |
+| --- | --- | ---: |
+| All cases | `--panel main` | 2,772 |
 | Cross-docking | `--panel cross` | 2,464 |
-| A different molecule marks the pocket | `--panel occupied` | 2,229 |
-| Marked pocket, query with at least four rotatable bonds | `--panel flexible` | 1,500 |
-| Marked pocket, query with fewer than four rotatable bonds | `--panel less-flexible` | 729 |
-| Astex apo receptor | `--panel apo` | 235 |
-| PoseX-CD, original human cases | `--panel posex` | 463 |
-| PoseX-CD, original and added cases | `--panel posex-combined` | 926 |
-| Primary and companion studies | `--panel all` | 3,612 |
-
-Run `./bin/docking profiles --help` for every panel. The selector uses the host-tuned build times. See [Linux package results](../benchmarks/pareto/LINUX.md) for the portable builds. That check used Scout at 1/16 and the other three profiles at their defaults. `--all` includes the five box controls, the previous release and the other CPU engines. Only this view uses all 35 rows to identify the frontier.
+| Cross-docking with a reference ligand | `--panel occupied` | 2,229 |
+| Reference ligand and at least four rotatable bonds in the query | `--panel flexible` | 1,500 |
+| Reference ligand and zero to three rotatable bonds in the query | `--panel less-flexible` | 729 |
+| Astex apo | `--panel apo` | 235 |
+| PoseBusters redocking | `--panel posebusters` | 308 |
+| Original datasets | `--panel original` | 2,094 |
+| Added cross-docks | `--panel added` | 678 |
 
 ## Dock ligands
 
@@ -50,13 +55,13 @@ Trim supports `--center X Y Z`, `--site-residues`, `--cocrystal-instance`, `--pr
 
 ### Trim CPU options
 
-Choose a [Trim profile](../docking/refine/README.md) to set the search budget and the ranker together. The default is Deep. A site file or co-crystal instance enables guidance from the molecule that marks the pocket. A numerical box leaves the ranker to work with receptor and query chemistry alone.
+Choose a [Trim profile](../docking/refine/README.md) to set the search budget and ranking method. Deep is the default. With `--center X Y Z`, Trim uses the box alone. With `--site` or `--cocrystal-instance`, Trim also uses the reference ligand’s heavy-atom positions and element types. Add `--box-only` to use just its bounding box.
 
 | Option | Meaning |
 | --- | --- |
 | `--profile NAME` | `sprint` uses the native ranking and optional site adjustment. `scout` adds learned rescoring and coordinate shifts. `cruise` adds neural voting. `deep` also enables conditioned conformers on eligible queries. Applies to ordinary `--method precision` without `--pocket` or `--inlay`. |
-| `--rosette` | Enable site guidance, the default for `--site` and `--cocrystal-instance`. |
-| `--box-only` | Derive the same search box from `--site` or `--cocrystal-instance` and discard the marker for the rest of the run. |
+| `--rosette` | Enable reference-ligand guidance, the default for `--site` and `--cocrystal-instance`. |
+| `--box-only` | Derive the box from `--site` or `--cocrystal-instance` and discard the reference ligand before search and ranking. |
 | `--wide-rank` | Search the broad candidate set for ordinary numerical boxes. Scout, Cruise and Deep select this automatically. Incompatible with Sprint. |
 | `--inlay` | Select the earlier shape-and-element site ranking without Quay or the additional guided search. |
 | `--no-fender` | Omit the final bounded local refinement. |
@@ -65,14 +70,14 @@ Choose a [Trim profile](../docking/refine/README.md) to set the search budget an
 
 A small search can return fewer candidates than a ranker needs. Trim records a fallback to native ranking in `scores.tsv` when the pool is too small. If there are no poses, the ligand receives `docking_failed` and the command exits with a nonzero status. Other ligands keep their results. Retry a failed ligand in a new directory with a larger search budget or a different seed. The benchmarks count the original failure.
 
-Cruise and Deep score up to nine candidates even with `--modes 1`. Two Ballast checkpoints and Rigging vote with equal standardized weights and a selection threshold of 0.15. Deep can spend up to 60 seconds on Weft conformer generation for a marked pocket with at least four rotatable bonds in the query. On timeout it continues with the original query. All four profiles use Fender by default to repair severe contacts and internal strain.
+In box-only mode, Scout, Cruise and Deep compare 24 candidates when the search returns a full shortlist. With a reference ligand, Cruise and Deep use two Ballast models and Rigging to choose among up to nine candidates. `--modes` limits the number written. Deep can spend up to 60 seconds generating conformers with Weft for a query with at least four rotatable bonds and a reference ligand. On timeout it continues with the original query. All profiles use Fender by default to repair severe contacts and internal strain.
 
 ```sh
 ./bin/docking cpu --receptor protein.pdb --site bound.sdf --ligand library.sdf \
   --pipeline --threads 2 --out-dir build/trim-library
 ```
 
-See the [CPU comparisons](../benchmarks/pareto/COMPARISON.md) for accuracy and timing against other programs, [profile measurements](../benchmarks/pareto/PROFILES.md) for single queries and libraries, and the [component study](../benchmarks/pareto/COMPONENTS.md) for changes to the ranker.
+See the [CPU comparisons](../benchmarks/trim/COMPARISON.md) and [model descriptions](models.md).
 
 ### Outputs
 

@@ -1,0 +1,639 @@
+panel,subset,setting,engine,profile,search_budget,input_policy,reference_cases,cases,valid_top1,valid_percent,within_2A,errors,common_timed,mean_s,median_s,p95_s,trim_frontier
+main,All cases,w1,Trim Deep,deep,full,Reference when available,2229,2772,1329,47.9437,1371,0,2766,4.670435469879062,3.8422044357284904,9.702554360963404,1
+main,All cases,w2,Trim Deep,deep,half,Reference when available,2229,2772,1310,47.2583,1345,0,2766,3.900033879955114,3.05955822346732,8.591667431406677,1
+main,All cases,w4,Trim Deep,deep,quarter,Reference when available,2229,2772,1291,46.5729,1320,0,2766,3.5391566970355983,2.6918903533369303,8.042231198400259,1
+main,All cases,n4,Trim Cruise,cruise,quarter,Reference when available,2229,2772,1237,44.6248,1271,0,2766,2.0975034305662863,2.020610746461898,2.8557352032512426,1
+main,All cases,n2,Trim Cruise,cruise,half,Reference when available,2229,2772,1233,44.4805,1272,0,2766,2.452630741511952,2.366338030900806,3.3558464627712965,0
+main,All cases,n8,Trim Cruise,cruise,eighth,Reference when available,2229,2772,1176,42.4242,1214,0,2766,1.8961853475295767,1.8219142775051296,2.6037926487624645,1
+main,All cases,q8,Trim Scout,scout,eighth,Reference when available,2229,2772,1105,39.8629,1139,0,2766,1.7971066875246555,1.7210989617742598,2.462140771560371,1
+main,All cases,w1-box,Trim Deep,deep,full,Box only,0,2772,1088,39.2496,1120,0,2766,3.443525599900617,3.381357001606375,4.777896014042199,1
+main,All cases,w2-box,Trim Deep,deep,half,Box only,0,2772,1074,38.7446,1105,0,2766,2.5344599408234942,2.454150921665132,3.445992105640471,1
+main,All cases,GNINA default,GNINA default,,,Box only,0,2772,1063,38.3478,1131,5,2766,52.78282328371857,45.409087921492755,108.94463450694457,
+main,All cases,n4-box,Trim Cruise,cruise,quarter,Box only,0,2772,1060,38.2395,1090,0,2766,2.0951331200375103,2.0226666587404907,2.8852149732410908,1
+main,All cases,s2,Trim Sprint,sprint,half,Reference when available,2229,2772,1051,37.9149,1074,0,2766,1.7722625649454704,1.7178616281598806,2.4192960374057293,1
+main,All cases,s4,Trim Sprint,sprint,quarter,Reference when available,2229,2772,1029,37.1212,1056,0,2766,1.4737618672213668,1.4210974927991629,1.9749718056991696,1
+main,All cases,s8,Trim Sprint,sprint,eighth,Reference when available,2229,2772,995,35.8947,1010,0,2766,1.3306340407320876,1.2811234444379807,1.770978276617825,1
+main,All cases,q4-box,Trim Scout,scout,quarter,Box only,0,2772,986,35.5700,1019,0,2766,1.9406140193970105,1.866705150809139,2.642571191303432,1
+main,All cases,GNINA fast,GNINA fast,,,Box only,0,2772,976,35.2092,1035,5,2766,36.625308368409584,29.049952819012105,90.93270169198513,
+main,All cases,n8-box,Trim Cruise,cruise,eighth,Box only,0,2772,975,35.1732,1004,0,2766,1.874205121270496,1.7932857791893184,2.5957695497199893,1
+main,All cases,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,2772,902,32.5397,933,0,2766,1.7706491010208343,1.692201322875917,2.4811201747506857,1
+main,All cases,q8-box,Trim Scout,scout,eighth,Box only,0,2772,901,32.5036,930,0,2766,1.7195563187404515,1.6454456923529506,2.3822774020954967,1
+main,All cases,s16,Trim Sprint,sprint,sixteenth,Reference when available,2229,2772,891,32.1429,911,0,2766,1.261388442499613,1.2100331913679838,1.7087955614551902,1
+main,All cases,q16-box,Trim Scout,scout,sixteenth,Box only,0,2772,820,29.5815,842,0,2766,1.613409776941941,1.5365531276911497,2.2659265929833055,1
+main,All cases,s32,Trim Sprint,sprint,thirtysecond,Reference when available,2229,2772,774,27.9221,790,0,2766,1.237585356783604,1.1796597531065345,1.6932673081755638,1
+main,All cases,smina,smina,,,Box only,0,2772,675,24.3506,690,24,2766,43.2563619787863,30.575462403940037,134.7407379061915,
+main,All cases,AutoDock Vina,AutoDock Vina,,,Box only,0,2772,665,23.9899,691,60,2766,53.17857305396554,29.40385157847777,210.01046065520495,
+main,All cases,QuickVina 2,QuickVina 2,,,Box only,0,2772,644,23.2323,674,77,2766,22.12819845357907,18.905342732556164,55.43179792398587,
+main,All cases,s4-box,Trim Sprint,sprint,quarter,Box only,0,2772,628,22.6551,645,0,2766,1.3496500421254825,1.2985033290460706,1.7981132650747895,1
+main,All cases,s8-box,Trim Sprint,sprint,eighth,Box only,0,2772,602,21.7172,615,0,2766,1.2557305409135304,1.2053174148313701,1.6742833647876978,1
+main,All cases,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,2772,522,18.8312,533,0,2766,1.2169272717285768,1.163967245258391,1.6375467367470264,1
+main,All cases,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,2772,439,15.8369,452,0,2766,1.2116976829275317,1.1531124450266361,1.6755098514258862,1
+occupied,Cross-docks with a reference ligand,w1,Trim Deep,deep,full,Reference when available,2229,2229,1098,49.2598,1115,0,2224,4.929751619231793,4.252162232063711,9.888978756964207,1
+occupied,Cross-docks with a reference ligand,w2,Trim Deep,deep,half,Reference when available,2229,2229,1072,48.0933,1083,0,2224,4.187510365793203,3.4585673101246357,8.716321053914726,1
+occupied,Cross-docks with a reference ligand,w4,Trim Deep,deep,quarter,Reference when available,2229,2229,1045,46.8820,1055,0,2224,3.842089361045091,3.083735062740743,8.265295288525522,1
+occupied,Cross-docks with a reference ligand,n2,Trim Cruise,cruise,half,Reference when available,2229,2229,995,44.6389,1010,0,2224,2.386890856365727,2.304081119596958,3.2302444567903876,1
+occupied,Cross-docks with a reference ligand,n4,Trim Cruise,cruise,quarter,Reference when available,2229,2229,991,44.4594,1006,0,2224,2.0481436764607843,1.9728466318920255,2.7766506439074874,1
+occupied,Cross-docks with a reference ligand,n8,Trim Cruise,cruise,eighth,Reference when available,2229,2229,965,43.2930,983,0,2224,1.848949522450449,1.7770771440118551,2.5142350690439343,1
+occupied,Cross-docks with a reference ligand,q8,Trim Scout,scout,eighth,Reference when available,2229,2229,895,40.1525,907,0,2224,1.765519854297322,1.6900907354429364,2.4197089057415724,1
+occupied,Cross-docks with a reference ligand,s2,Trim Sprint,sprint,half,Reference when available,2229,2229,864,38.7618,871,0,2224,1.794868571380582,1.74187366431579,2.4428075551986694,0
+occupied,Cross-docks with a reference ligand,w1-box,Trim Deep,deep,full,Box only,0,2229,857,38.4477,864,0,2224,3.405228323074939,3.3388625024817884,4.701893703080714,1
+occupied,Cross-docks with a reference ligand,s4,Trim Sprint,sprint,quarter,Reference when available,2229,2229,854,38.3131,866,0,2224,1.4697499334801276,1.4147072294726968,1.9597425032407045,1
+occupied,Cross-docks with a reference ligand,w2-box,Trim Deep,deep,half,Box only,0,2229,836,37.5056,843,0,2224,2.4873459724799005,2.400907651986927,3.3538287496194243,1
+occupied,Cross-docks with a reference ligand,s8,Trim Sprint,sprint,eighth,Reference when available,2229,2229,832,37.3262,838,0,2224,1.3144623128489572,1.2625927869230509,1.7251137848943472,1
+occupied,Cross-docks with a reference ligand,GNINA default,GNINA default,,,Box only,0,2229,816,36.6083,873,2,2224,53.44178603838676,46.616579527268186,109.10496641974896,
+occupied,Cross-docks with a reference ligand,n4-box,Trim Cruise,cruise,quarter,Box only,0,2229,814,36.5186,825,0,2224,2.046004845821483,1.9738193806260824,2.786131514236331,1
+occupied,Cross-docks with a reference ligand,n8-box,Trim Cruise,cruise,eighth,Box only,0,2229,764,34.2755,773,0,2224,1.8219210252148206,1.7467283345758915,2.5002628713846207,1
+occupied,Cross-docks with a reference ligand,q4-box,Trim Scout,scout,quarter,Box only,0,2229,750,33.6474,759,0,2224,1.8931797659950056,1.8253791690804064,2.5588046116754413,0
+occupied,Cross-docks with a reference ligand,s16,Trim Sprint,sprint,sixteenth,Reference when available,2229,2229,748,33.5576,760,0,2224,1.2367675472586919,1.1830580648966134,1.6424160553142428,1
+occupied,Cross-docks with a reference ligand,GNINA fast,GNINA fast,,,Box only,0,2229,741,33.2436,788,2,2224,37.30174725487843,30.325673828134313,91.48402402596548,
+occupied,Cross-docks with a reference ligand,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,2229,717,32.1669,723,0,2224,1.7180935500827015,1.6358474069274962,2.3916628472507,1
+occupied,Cross-docks with a reference ligand,q8-box,Trim Scout,scout,eighth,Box only,0,2229,691,31.0004,698,0,2224,1.6699358346434847,1.5976100829429924,2.296570025384426,1
+occupied,Cross-docks with a reference ligand,s32,Trim Sprint,sprint,thirtysecond,Reference when available,2229,2229,646,28.9816,654,0,2224,1.2048759591169387,1.1504061566665769,1.6254430189728737,1
+occupied,Cross-docks with a reference ligand,q16-box,Trim Scout,scout,sixteenth,Box only,0,2229,635,28.4881,638,0,2224,1.5625359616506167,1.488450386095792,2.173940529115498,1
+occupied,Cross-docks with a reference ligand,smina,smina,,,Box only,0,2229,504,22.6110,517,13,2224,44.657520856731736,31.154589062323794,135.16329715400934,
+occupied,Cross-docks with a reference ligand,AutoDock Vina,AutoDock Vina,,,Box only,0,2229,493,22.1175,516,42,2224,55.12183165604817,30.304973416263238,211.22061980282888,
+occupied,Cross-docks with a reference ligand,QuickVina 2,QuickVina 2,,,Box only,0,2229,488,21.8932,514,62,2224,22.38596396765855,19.329030545894057,55.586793687194586,
+occupied,Cross-docks with a reference ligand,s4-box,Trim Sprint,sprint,quarter,Box only,0,2229,453,20.3230,455,0,2224,1.3152857281945196,1.2639267365448177,1.7467429721727967,1
+occupied,Cross-docks with a reference ligand,s8-box,Trim Sprint,sprint,eighth,Box only,0,2229,439,19.6949,443,0,2224,1.2210300449929334,1.1710486127994955,1.6127193374559283,1
+occupied,Cross-docks with a reference ligand,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,2229,379,17.0031,382,0,2224,1.1812632068993336,1.1275622202083468,1.5679398700594902,1
+occupied,Cross-docks with a reference ligand,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,2229,311,13.9524,316,0,2224,1.173208229029769,1.1158858989365399,1.6015455052256584,1
+cross,All cross-docks,w1,Trim Deep,deep,full,Reference when available,2229,2464,1147,46.5503,1165,0,2459,4.790902209915478,3.905922258272767,9.834148734807968,1
+cross,All cross-docks,w2,Trim Deep,deep,half,Reference when available,2229,2464,1120,45.4545,1133,0,2459,4.0373450135323585,3.140477108769119,8.696583944372833,1
+cross,All cross-docks,w4,Trim Deep,deep,quarter,Reference when available,2229,2464,1098,44.5617,1111,0,2459,3.6859814879015214,2.8150037610903382,8.15968581661582,1
+cross,All cross-docks,n4,Trim Cruise,cruise,quarter,Reference when available,2229,2464,1044,42.3701,1062,0,2459,2.063343001877258,1.9957184810191393,2.773447603918612,1
+cross,All cross-docks,n2,Trim Cruise,cruise,half,Reference when available,2229,2464,1043,42.3295,1060,0,2459,2.408844262957285,2.3403279734775424,3.226385682821274,0
+cross,All cross-docks,n8,Trim Cruise,cruise,eighth,Reference when available,2229,2464,999,40.5438,1020,0,2459,1.863850819979404,1.8016705820336938,2.5172902857884765,1
+cross,All cross-docks,q8,Trim Scout,scout,eighth,Reference when available,2229,2464,931,37.7841,946,0,2459,1.7728828945855795,1.7095991466194391,2.4114546682685614,1
+cross,All cross-docks,w1-box,Trim Deep,deep,full,Box only,0,2464,906,36.7695,914,0,2459,3.4108048216820417,3.364277376793325,4.677967420779169,1
+cross,All cross-docks,s2,Trim Sprint,sprint,half,Reference when available,2229,2464,894,36.2825,901,0,2459,1.7789493050447454,1.72097325976938,2.42179465200752,0
+cross,All cross-docks,w2-box,Trim Deep,deep,half,Box only,0,2464,884,35.8766,893,0,2459,2.5002629273567667,2.430767774581909,3.345192162320018,1
+cross,All cross-docks,s4,Trim Sprint,sprint,quarter,Reference when available,2229,2464,877,35.5925,889,0,2459,1.4675255167824848,1.4165939167141914,1.9396457253023982,1
+cross,All cross-docks,n4-box,Trim Cruise,cruise,quarter,Box only,0,2464,867,35.1867,881,0,2459,2.06136292400465,1.9986960524693131,2.7855994272977114,1
+cross,All cross-docks,GNINA default,GNINA default,,,Box only,0,2464,864,35.0649,926,2,2459,52.4325375242364,45.56887455703691,107.80025278171524,
+cross,All cross-docks,s8,Trim Sprint,sprint,eighth,Reference when available,2229,2464,854,34.6591,861,0,2459,1.318926874180061,1.2734544342383742,1.7218903927132487,1
+cross,All cross-docks,q4-box,Trim Scout,scout,quarter,Box only,0,2464,803,32.5893,814,0,2459,1.9074639432051195,1.8471417296677828,2.5588046116754413,1
+cross,All cross-docks,n8-box,Trim Cruise,cruise,eighth,Box only,0,2464,798,32.3864,810,0,2459,1.839309096932502,1.7744940156117082,2.5129026724025607,1
+cross,All cross-docks,GNINA fast,GNINA fast,,,Box only,0,2464,777,31.5341,830,2,2459,36.236768507407945,29.131866483017802,90.44012702535838,
+cross,All cross-docks,s16,Trim Sprint,sprint,sixteenth,Reference when available,2229,2464,775,31.4529,787,0,2459,1.2458304142353707,1.1998520847409964,1.6416691159829497,1
+cross,All cross-docks,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,2464,749,30.3977,757,0,2459,1.735964886310513,1.66337747592479,2.4019362796097994,1
+cross,All cross-docks,q8-box,Trim Scout,scout,eighth,Box only,0,2464,727,29.5049,737,0,2459,1.6863377323668054,1.6272215181961656,2.309111835435033,1
+cross,All cross-docks,q16-box,Trim Scout,scout,sixteenth,Box only,0,2464,671,27.2321,676,0,2459,1.5797366478460326,1.51354746427387,2.181183555163443,1
+cross,All cross-docks,s32,Trim Sprint,sprint,thirtysecond,Reference when available,2229,2464,670,27.1916,678,0,2459,1.2175459857271085,1.1674701562151313,1.6297932816669345,1
+cross,All cross-docks,smina,smina,,,Box only,0,2464,517,20.9821,530,13,2459,43.06476330164337,30.774731158278883,133.81109698396176,
+cross,All cross-docks,AutoDock Vina,AutoDock Vina,,,Box only,0,2464,506,20.5357,529,42,2459,52.4616193694122,29.374545833095908,204.96442692400888,
+cross,All cross-docks,QuickVina 2,QuickVina 2,,,Box only,0,2464,500,20.2922,526,62,2459,21.902700509236887,18.951722827740014,54.8366671721451,
+cross,All cross-docks,s4-box,Trim Sprint,sprint,quarter,Box only,0,2464,476,19.3182,478,0,2459,1.327515086302274,1.2823135470971465,1.739565670490265,1
+cross,All cross-docks,s8-box,Trim Sprint,sprint,eighth,Box only,0,2464,461,18.7094,466,0,2459,1.2342384724062347,1.1898326696828008,1.6159659139811993,1
+cross,All cross-docks,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,2464,406,16.4773,409,0,2459,1.1956416442596414,1.146638672798872,1.5802735704928637,1
+cross,All cross-docks,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,2464,335,13.5958,340,0,2459,1.189035021484083,1.1356941051781178,1.6061373315751553,1
+original,Original cases,w1,Trim Deep,deep,full,Reference when available,1551,2094,945,45.1289,979,0,2093,4.639792616929409,3.818537952378392,9.646725599654019,1
+original,Original cases,w2,Trim Deep,deep,half,Reference when available,1551,2094,930,44.4126,960,0,2093,3.854657469436124,2.990693806670606,8.548145504668355,1
+original,Original cases,w4,Trim Deep,deep,quarter,Reference when available,1551,2094,912,43.5530,937,0,2093,3.4875995386418577,2.612314754165709,7.998006593436003,1
+original,Original cases,n2,Trim Cruise,cruise,half,Reference when available,1551,2094,892,42.5979,920,0,2093,2.489535393237861,2.3933757934719324,3.38556762970984,1
+original,Original cases,n4,Trim Cruise,cruise,quarter,Reference when available,1551,2094,891,42.5501,916,0,2093,2.1266577541080607,2.0409731520339847,2.8700612066313624,1
+original,Original cases,n8,Trim Cruise,cruise,eighth,Reference when available,1551,2094,850,40.5922,877,0,2093,1.9236329608306295,1.8480593217536807,2.6255652382969856,1
+original,Original cases,w1-box,Trim Deep,deep,full,Box only,0,2094,818,39.0640,846,0,2093,3.4793414271855347,3.396502822637558,4.777896014042199,1
+original,Original cases,w2-box,Trim Deep,deep,half,Box only,0,2094,810,38.6819,838,0,2093,2.568504519580841,2.4777195071801543,3.4660641131922603,1
+original,Original cases,n4-box,Trim Cruise,cruise,quarter,Box only,0,2094,808,38.5864,834,0,2093,2.127161814551756,2.0476442063227296,2.904486737214029,1
+original,Original cases,GNINA default,GNINA default,,,Box only,0,2094,800,38.2044,847,5,2093,52.24212865620216,44.849477655719966,106.88168023526669,
+original,Original cases,q8,Trim Scout,scout,eighth,Reference when available,1551,2094,793,37.8701,817,0,2093,1.8183457717522837,1.7372306510806084,2.474347021430731,1
+original,Original cases,q4-box,Trim Scout,scout,quarter,Box only,0,2094,760,36.2942,788,0,2093,1.9708609581015901,1.8937725136056542,2.658563256263733,1
+original,Original cases,n8-box,Trim Cruise,cruise,eighth,Box only,0,2094,753,35.9599,776,0,2093,1.9051867836425094,1.8158003129065037,2.6190773136913776,1
+original,Original cases,GNINA fast,GNINA fast,,,Box only,0,2094,744,35.5301,786,5,2093,36.07304715099702,28.427284916397184,89.42368802288547,
+original,Original cases,s2,Trim Sprint,sprint,half,Reference when available,1551,2094,726,34.6705,745,0,2093,1.7718337406348694,1.7179647674784064,2.379315795376897,1
+original,Original cases,q8-box,Trim Scout,scout,eighth,Box only,0,2094,709,33.8586,733,0,2093,1.7476788813477881,1.6670065689831972,2.4026291267946362,1
+original,Original cases,s4,Trim Sprint,sprint,quarter,Reference when available,1551,2094,700,33.4288,721,0,2093,1.4805042492052227,1.4276523180305958,1.9654451319947839,1
+original,Original cases,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,2094,700,33.4288,727,0,2093,1.800743233013366,1.7163558406755328,2.505280999466777,0
+original,Original cases,s8,Trim Sprint,sprint,eighth,Reference when available,1551,2094,685,32.7125,697,0,2093,1.3385266169364578,1.2918874053284526,1.7540160091593862,1
+original,Original cases,q16-box,Trim Scout,scout,sixteenth,Box only,0,2094,639,30.5158,660,0,2093,1.6405021790112468,1.5603781417012215,2.2895049350336194,1
+original,Original cases,s16,Trim Sprint,sprint,sixteenth,Reference when available,1551,2094,625,29.8472,639,0,2093,1.2724831033661799,1.2260033218190074,1.7133064744994044,1
+original,Original cases,s32,Trim Sprint,sprint,thirtysecond,Reference when available,1551,2094,550,26.2655,562,0,2093,1.2523941457439776,1.1994993006810546,1.6945277489721775,1
+original,Original cases,smina,smina,,,Box only,0,2094,514,24.5463,522,22,2093,42.42561192637598,29.9723620088771,134.26139475079253,
+original,Original cases,AutoDock Vina,AutoDock Vina,,,Box only,0,2094,501,23.9255,522,41,2093,51.514799604960174,28.114071059040725,209.84356647683308,
+original,Original cases,QuickVina 2,QuickVina 2,,,Box only,0,2094,482,23.0181,505,56,2093,22.138784459109047,18.554458186030388,57.581672261003405,
+original,Original cases,s8-box,Trim Sprint,sprint,eighth,Box only,0,2094,476,22.7316,487,0,2093,1.2717622335389704,1.2208054941147566,1.6958661088719964,1
+original,Original cases,s4-box,Trim Sprint,sprint,quarter,Box only,0,2094,474,22.6361,491,0,2093,1.3652168972723853,1.3121311506256461,1.8239188948646188,0
+original,Original cases,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,2094,413,19.7230,424,0,2093,1.233708173353394,1.1837830943986773,1.6486332714557648,1
+original,Original cases,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,2094,352,16.8099,364,0,2093,1.2286700740816117,1.176503013819456,1.6894663330167532,1
+added,Added cases,w1,Trim Deep,deep,full,Reference when available,678,678,384,56.6372,392,0,673,4.765733376600646,3.9680432649329305,9.888978756964207,1
+added,Added cases,w2,Trim Deep,deep,half,Reference when available,678,678,380,56.0472,385,0,673,4.041152493946564,3.2318390114232898,8.746667656116188,1
+added,Added cases,w4,Trim Deep,deep,quarter,Reference when available,678,678,379,55.8997,383,0,673,3.6994971614012724,2.9183407025411725,8.270917266607285,1
+added,Added cases,n4,Trim Cruise,cruise,quarter,Reference when available,678,678,346,51.0324,355,0,673,2.006834783949744,1.9202012931928039,2.8097172416746616,1
+added,Added cases,n2,Trim Cruise,cruise,half,Reference when available,678,678,341,50.2950,352,0,673,2.337858919725431,2.2662404514849186,3.286295611411333,0
+added,Added cases,s4,Trim Sprint,sprint,quarter,Reference when available,678,678,329,48.5251,335,0,673,1.45279335980352,1.3992949211969972,2.016762944869697,1
+added,Added cases,n8,Trim Cruise,cruise,eighth,Reference when available,678,678,326,48.0826,337,0,673,1.8108244936824687,1.7315459800884128,2.566609213128686,0
+added,Added cases,s2,Trim Sprint,sprint,half,Reference when available,678,678,325,47.9351,329,0,673,1.7735961894359422,1.7163441712036729,2.494225572794676,0
+added,Added cases,q8,Trim Scout,scout,eighth,Reference when available,678,678,312,46.0177,322,0,673,1.7310540823412597,1.6436966145411134,2.4365228628739715,0
+added,Added cases,s8,Trim Sprint,sprint,eighth,Reference when available,678,678,310,45.7227,313,0,673,1.3060884805601007,1.2474462492391467,1.8038058076053858,1
+added,Added cases,w1-box,Trim Deep,deep,full,Box only,0,678,270,39.8230,274,0,673,3.332139973589572,3.280348322354257,4.785111294128001,1
+added,Added cases,s16,Trim Sprint,sprint,sixteenth,Reference when available,678,678,266,39.2330,272,0,673,1.2268845417659957,1.1689619990065694,1.6516441674903035,1
+added,Added cases,w2-box,Trim Deep,deep,half,Box only,0,678,264,38.9381,267,0,673,2.428582818477095,2.3618843080475926,3.410139998421073,1
+added,Added cases,GNINA default,GNINA default,,,Box only,0,678,263,38.7906,284,0,673,54.46435947300808,48.08111684303731,115.50187914678827,
+added,Added cases,n4-box,Trim Cruise,cruise,quarter,Box only,0,678,252,37.1681,256,0,673,1.9955253078260446,1.9126438377425075,2.788008184172213,1
+added,Added cases,GNINA fast,GNINA fast,,,Box only,0,678,232,34.2183,249,0,673,38.34281613667776,31.464978235773742,101.12993724783882,
+added,Added cases,q4-box,Trim Scout,scout,quarter,Box only,0,678,226,33.3333,231,0,673,1.8465473883291277,1.7736704908311367,2.517411400564015,1
+added,Added cases,s32,Trim Sprint,sprint,thirtysecond,Reference when available,678,678,224,33.0383,228,0,673,1.1915306832411645,1.1220829477533698,1.6835790062323213,1
+added,Added cases,n8-box,Trim Cruise,cruise,eighth,Box only,0,678,222,32.7434,228,0,673,1.7778535323483209,1.6893570609390736,2.4196429289877415,1
+added,Added cases,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,678,202,29.7935,206,0,673,1.6770576920158287,1.5842958157882094,2.2983693284913898,1
+added,Added cases,q8-box,Trim Scout,scout,eighth,Box only,0,678,192,28.3186,197,0,673,1.6320964026376936,1.5579590164124966,2.2217378551140428,1
+added,Added cases,q16-box,Trim Scout,scout,sixteenth,Box only,0,678,181,26.6962,182,0,673,1.5291536141914852,1.441231956705451,2.1006069406867027,1
+added,Added cases,AutoDock Vina,AutoDock Vina,,,Box only,0,678,164,24.1888,169,19,673,58.352834315136775,35.48550513992086,213.92260857019573,
+added,Added cases,QuickVina 2,QuickVina 2,,,Box only,0,678,162,23.8938,169,21,673,22.095276448268162,20.76650533778593,46.12071982724592,
+added,Added cases,smina,smina,,,Box only,0,678,161,23.7463,168,2,673,45.83995760983357,33.08351600635797,135.36952373478562,
+added,Added cases,s4-box,Trim Sprint,sprint,quarter,Box only,0,678,154,22.7139,154,0,673,1.3012378165348921,1.2511272691190243,1.764123140834272,1
+added,Added cases,s8-box,Trim Sprint,sprint,eighth,Box only,0,678,126,18.5841,128,0,673,1.2058726914855271,1.152116745710373,1.6318966513499618,1
+added,Added cases,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,678,109,16.0767,109,0,673,1.1647394157096433,1.108487419784069,1.5751993944868445,1
+added,Added cases,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,678,87,12.8319,88,0,673,1.1589143030085278,1.0948217688128352,1.6520530357956886,1
+apo,Astex apo,q4-box,Trim Scout,scout,quarter,Box only,0,235,53,22.5532,55,0,235,2.0426469649723233,2.0027271527796984,2.525907827541232,1
+apo,Astex apo,n4-box,Trim Cruise,cruise,quarter,Box only,0,235,53,22.5532,56,0,235,2.2067091617891763,2.163357221521437,2.719995381310582,0
+apo,Astex apo,n4,Trim Cruise,cruise,quarter,Reference when available,0,235,53,22.5532,56,0,235,2.207186830499546,2.1678916085511446,2.7497776430100203,1
+apo,Astex apo,w4,Trim Deep,deep,quarter,Reference when available,0,235,53,22.5532,56,0,235,2.2086031480236574,2.1511573176831007,2.7359799444675446,0
+apo,Astex apo,w1-box,Trim Deep,deep,full,Box only,0,235,49,20.8511,50,0,235,3.4635798553084123,3.4697510777041316,4.17037386726588,0
+apo,Astex apo,w1,Trim Deep,deep,full,Reference when available,0,235,49,20.8511,50,0,235,3.4768550340878837,3.4890240151435137,4.160162635147572,0
+apo,Astex apo,w2,Trim Deep,deep,half,Reference when available,0,235,48,20.4255,50,0,235,2.616205679795685,2.590839296579361,3.1208244394510984,0
+apo,Astex apo,n2,Trim Cruise,cruise,half,Reference when available,0,235,48,20.4255,50,0,235,2.6166075661897343,2.603553295135498,3.1496013877913356,0
+apo,Astex apo,w2-box,Trim Deep,deep,half,Box only,0,235,48,20.4255,50,0,235,2.6225067896808083,2.595987875945866,3.1717531019821763,0
+apo,Astex apo,GNINA default,GNINA default,,,Box only,0,235,48,20.4255,53,0,235,42.88118137329857,43.75947952596471,54.842839411925524,
+apo,Astex apo,q16-box,Trim Scout,scout,sixteenth,Box only,0,235,36,15.3191,38,0,235,1.7425210142230734,1.6818074872717261,2.2535776225849986,1
+apo,Astex apo,q8-box,Trim Scout,scout,eighth,Box only,0,235,36,15.3191,39,0,235,1.8415625006079357,1.7903619017452002,2.3603925090283155,0
+apo,Astex apo,q8,Trim Scout,scout,eighth,Reference when available,0,235,36,15.3191,39,0,235,1.8425654545901937,1.7918003061786294,2.346182673238218,1
+apo,Astex apo,GNINA fast,GNINA fast,,,Box only,0,235,36,15.3191,42,0,235,26.157990914325605,27.3684887541458,36.88921595783904,
+apo,Astex apo,n8-box,Trim Cruise,cruise,eighth,Box only,0,235,34,14.4681,37,0,235,2.0038668479968575,1.947199816815555,2.557954062707722,0
+apo,Astex apo,n8,Trim Cruise,cruise,eighth,Reference when available,0,235,34,14.4681,37,0,235,2.0048741634023632,1.9462497541680932,2.5172902857884765,0
+apo,Astex apo,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,235,32,13.6170,34,0,235,1.9050961704409504,1.8336425954475999,2.492685659788549,0
+apo,Astex apo,s2,Trim Sprint,sprint,half,Reference when available,0,235,30,12.7660,30,0,235,1.628292078104742,1.6166725484654307,1.9119923785328865,1
+apo,Astex apo,s16,Trim Sprint,sprint,sixteenth,Reference when available,0,235,27,11.4894,27,0,235,1.331599844687004,1.302943211980164,1.6238064486533403,1
+apo,Astex apo,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,235,27,11.4894,27,0,235,1.331716728044,1.2955420268699527,1.6203514207154512,1
+apo,Astex apo,s32,Trim Sprint,sprint,thirtysecond,Reference when available,0,235,24,10.2128,24,0,235,1.3374529609654813,1.2969362158328295,1.6557865627110004,0
+apo,Astex apo,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,235,24,10.2128,24,0,235,1.3388170913495916,1.3059116387739778,1.6408108063042164,0
+apo,Astex apo,s4-box,Trim Sprint,sprint,quarter,Box only,0,235,23,9.7872,23,0,235,1.4432516498411907,1.4207407087087631,1.7058926951140165,0
+apo,Astex apo,s4,Trim Sprint,sprint,quarter,Reference when available,0,235,23,9.7872,23,0,235,1.4464740157801104,1.42704663798213,1.7144359517842531,0
+apo,Astex apo,s8-box,Trim Sprint,sprint,eighth,Box only,0,235,22,9.3617,23,0,235,1.3592407812027538,1.331899607554078,1.6213384699076414,0
+apo,Astex apo,s8,Trim Sprint,sprint,eighth,Reference when available,0,235,22,9.3617,23,0,235,1.361178722692297,1.336053604260087,1.6558668455109,0
+apo,Astex apo,AutoDock Vina,AutoDock Vina,,,Box only,0,235,13,5.5319,13,0,235,27.285823090780685,26.356384481303394,48.31424108473584,
+apo,Astex apo,smina,smina,,,Box only,0,235,13,5.5319,13,0,235,27.991176907955968,28.910687578376383,44.75262903096154,
+apo,Astex apo,QuickVina 2,QuickVina 2,,,Box only,0,235,12,5.1064,12,0,235,17.329177396344217,18.303323269821703,26.772482838947326,
+flexible,"Reference available, at least four rotatable bonds",w1,Trim Deep,deep,full,Reference when available,1500,1500,761,50.7333,777,0,1497,6.074649538790699,5.347138678655028,10.221032631583512,1
+flexible,"Reference available, at least four rotatable bonds",w2,Trim Deep,deep,half,Reference when available,1500,1500,725,48.3333,735,0,1497,5.220524943022477,4.492589185014367,9.011597944423556,1
+flexible,"Reference available, at least four rotatable bonds",w4,Trim Deep,deep,quarter,Reference when available,1500,1500,708,47.2000,716,0,1497,4.820775241236425,4.137476637028158,8.497330506332219,1
+flexible,"Reference available, at least four rotatable bonds",n4,Trim Cruise,cruise,quarter,Reference when available,1500,1500,654,43.6000,667,0,1497,2.1566395239099494,2.065584192983806,2.843538820743561,1
+flexible,"Reference available, at least four rotatable bonds",n2,Trim Cruise,cruise,half,Reference when available,1500,1500,648,43.2000,662,0,1497,2.5455065211268737,2.4517961591482162,3.3229454904794693,0
+flexible,"Reference available, at least four rotatable bonds",n8,Trim Cruise,cruise,eighth,Reference when available,1500,1500,630,42.0000,646,0,1497,1.9283037477974831,1.8553002960979939,2.568330734036863,1
+flexible,"Reference available, at least four rotatable bonds",q8,Trim Scout,scout,eighth,Reference when available,1500,1500,591,39.4000,602,0,1497,1.8398299444101018,1.757928834296763,2.459201534278691,1
+flexible,"Reference available, at least four rotatable bonds",s2,Trim Sprint,sprint,half,Reference when available,1500,1500,573,38.2000,578,0,1497,1.9312070834088968,1.8633440798148513,2.5345856742933393,0
+flexible,"Reference available, at least four rotatable bonds",s4,Trim Sprint,sprint,quarter,Reference when available,1500,1500,567,37.8000,579,0,1497,1.5556145354392443,1.498727879486978,2.0448761926963925,1
+flexible,"Reference available, at least four rotatable bonds",s8,Trim Sprint,sprint,eighth,Reference when available,1500,1500,548,36.5333,554,0,1497,1.3783284650559355,1.3241230137646198,1.8025061581283808,1
+flexible,"Reference available, at least four rotatable bonds",w1-box,Trim Deep,deep,full,Box only,0,1500,548,36.5333,554,0,1497,3.692587219021279,3.5663348035886884,4.793927242048085,1
+flexible,"Reference available, at least four rotatable bonds",w2-box,Trim Deep,deep,half,Box only,0,1500,539,35.9333,544,0,1497,2.644465783938178,2.536030293442309,3.4423818634822965,1
+flexible,"Reference available, at least four rotatable bonds",GNINA default,GNINA default,,,Box only,0,1500,528,35.2000,566,2,1497,64.35602301000023,53.333184779156,115.7137145861052,
+flexible,"Reference available, at least four rotatable bonds",n4-box,Trim Cruise,cruise,quarter,Box only,0,1500,510,34.0000,517,0,1497,2.1443734223311726,2.066009098663926,2.857539212331176,1
+flexible,"Reference available, at least four rotatable bonds",s16,Trim Sprint,sprint,sixteenth,Reference when available,1500,1500,478,31.8667,488,0,1497,1.288991753886029,1.238587561994791,1.716451152227819,1
+flexible,"Reference available, at least four rotatable bonds",n8-box,Trim Cruise,cruise,eighth,Box only,0,1500,478,31.8667,485,0,1497,1.8898730299969961,1.8130528908222914,2.5405011791735888,1
+flexible,"Reference available, at least four rotatable bonds",q4-box,Trim Scout,scout,quarter,Box only,0,1500,473,31.5333,481,0,1497,1.9781499277189394,1.9026767080649734,2.616347306407988,0
+flexible,"Reference available, at least four rotatable bonds",GNINA fast,GNINA fast,,,Box only,0,1500,469,31.2667,501,2,1497,47.922853956894876,36.63535794010386,100.37037642719224,
+flexible,"Reference available, at least four rotatable bonds",n16-box,Trim Cruise,cruise,sixteenth,Box only,0,1500,437,29.1333,442,0,1497,1.7741347257870341,1.703396650031209,2.415495667606592,1
+flexible,"Reference available, at least four rotatable bonds",q8-box,Trim Scout,scout,eighth,Box only,0,1500,428,28.5333,434,0,1497,1.7271731728868298,1.6575989164412022,2.3356269849464297,1
+flexible,"Reference available, at least four rotatable bonds",s32,Trim Sprint,sprint,thirtysecond,Reference when available,1500,1500,383,25.5333,389,0,1497,1.2541214721980358,1.200643907301128,1.69274384342134,1
+flexible,"Reference available, at least four rotatable bonds",q16-box,Trim Scout,scout,sixteenth,Box only,0,1500,368,24.5333,371,0,1497,1.6074182489891857,1.5396805498749018,2.1976298224180937,1
+flexible,"Reference available, at least four rotatable bonds",smina,smina,,,Box only,0,1500,325,21.6667,336,11,1497,60.017240447868794,42.598607066087425,147.12161393696442,
+flexible,"Reference available, at least four rotatable bonds",QuickVina 2,QuickVina 2,,,Box only,0,1500,306,20.4000,322,34,1497,28.587149685594014,24.42109519429505,58.07426662789658,
+flexible,"Reference available, at least four rotatable bonds",AutoDock Vina,AutoDock Vina,,,Box only,0,1500,306,20.4000,321,39,1497,74.83643491013484,45.10057127382606,240.55404190393165,
+flexible,"Reference available, at least four rotatable bonds",s4-box,Trim Sprint,sprint,quarter,Box only,0,1500,297,19.8000,299,0,1497,1.3783747652003078,1.3222447698935866,1.7887164186686277,1
+flexible,"Reference available, at least four rotatable bonds",s8-box,Trim Sprint,sprint,eighth,Box only,0,1500,278,18.5333,282,0,1497,1.2705620724481388,1.215677896514535,1.6566922711208463,1
+flexible,"Reference available, at least four rotatable bonds",s16-box,Trim Sprint,sprint,sixteenth,Box only,0,1500,235,15.6667,237,0,1497,1.2268866125348665,1.1793302092701197,1.6216554250568151,1
+flexible,"Reference available, at least four rotatable bonds",s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,1500,186,12.4000,191,0,1497,1.219845042703953,1.1657548965886235,1.6718223532661796,1
+less-flexible,"Reference available, zero to three rotatable bonds",n2,Trim Cruise,cruise,half,Reference when available,729,729,347,47.5995,348,0,727,2.060277857538441,2.0150186298415065,2.699479687027633,1
+less-flexible,"Reference available, zero to three rotatable bonds",w2,Trim Deep,deep,half,Reference when available,729,729,347,47.5995,348,0,727,2.0603813119937233,2.015192735940218,2.701038626022637,0
+less-flexible,"Reference available, zero to three rotatable bonds",n4,Trim Cruise,cruise,quarter,Reference when available,729,729,337,46.2277,339,0,727,1.8247347581232327,1.76175070181489,2.4278501961380243,1
+less-flexible,"Reference available, zero to three rotatable bonds",w4,Trim Deep,deep,quarter,Reference when available,729,729,337,46.2277,339,0,727,1.8268310905548204,1.7635598229244351,2.417498047463596,0
+less-flexible,"Reference available, zero to three rotatable bonds",w1,Trim Deep,deep,full,Reference when available,729,729,337,46.2277,338,0,727,2.5722382965637305,2.5197713216766715,3.384234015829861,0
+less-flexible,"Reference available, zero to three rotatable bonds",n8,Trim Cruise,cruise,eighth,Reference when available,729,729,335,45.9534,337,0,727,1.6855474930907377,1.613049242645502,2.3048220360651612,1
+less-flexible,"Reference available, zero to three rotatable bonds",w1-box,Trim Deep,deep,full,Box only,0,729,309,42.3868,310,0,727,2.8135140627837822,2.7558208340778947,3.614697423763573,1
+less-flexible,"Reference available, zero to three rotatable bonds",q8,Trim Scout,scout,eighth,Reference when available,729,729,304,41.7010,305,0,727,1.6125044417817356,1.5398216219618917,2.2234838055446744,1
+less-flexible,"Reference available, zero to three rotatable bonds",n4-box,Trim Cruise,cruise,quarter,Box only,0,729,304,41.7010,308,0,727,1.8434494688819987,1.7661038655787706,2.4901689905673265,1
+less-flexible,"Reference available, zero to three rotatable bonds",w2-box,Trim Deep,deep,half,Box only,0,729,297,40.7407,299,0,727,2.1638131557632,2.114254823885858,2.8396197641268373,0
+less-flexible,"Reference available, zero to three rotatable bonds",s2,Trim Sprint,sprint,half,Reference when available,729,729,291,39.9177,293,0,727,1.5141275087858268,1.4839208517223597,1.916788780130446,1
+less-flexible,"Reference available, zero to three rotatable bonds",GNINA default,GNINA default,,,Box only,0,729,288,39.5062,307,0,727,30.96776575433536,29.02279527299106,44.362500426825136,
+less-flexible,"Reference available, zero to three rotatable bonds",s4,Trim Sprint,sprint,quarter,Reference when available,729,729,287,39.3690,287,0,727,1.2929420804776548,1.2665612092241645,1.6171931335702538,1
+less-flexible,"Reference available, zero to three rotatable bonds",n8-box,Trim Cruise,cruise,eighth,Box only,0,729,286,39.2318,288,0,727,1.6819978461791716,1.600835190154612,2.3491429137066007,1
+less-flexible,"Reference available, zero to three rotatable bonds",s8,Trim Sprint,sprint,eighth,Reference when available,729,729,284,38.9575,284,0,727,1.1829525056222077,1.150791929103434,1.4919859003275633,1
+less-flexible,"Reference available, zero to three rotatable bonds",n16-box,Trim Cruise,cruise,sixteenth,Box only,0,729,280,38.4088,281,0,727,1.6026965211564483,1.5137186348438263,2.2416527904570103,1
+less-flexible,"Reference available, zero to three rotatable bonds",q4-box,Trim Scout,scout,quarter,Box only,0,729,277,37.9973,278,0,727,1.7182136970806605,1.6540402313694358,2.3178035663440824,0
+less-flexible,"Reference available, zero to three rotatable bonds",GNINA fast,GNINA fast,,,Box only,0,729,272,37.3114,287,0,727,15.431325338896816,13.442498966120183,27.614491313230246,
+less-flexible,"Reference available, zero to three rotatable bonds",s16,Trim Sprint,sprint,sixteenth,Reference when available,729,729,270,37.0370,272,0,727,1.1292302194442165,1.0987066682428122,1.4434021776542068,1
+less-flexible,"Reference available, zero to three rotatable bonds",q16-box,Trim Scout,scout,sixteenth,Box only,0,729,267,36.6255,267,0,727,1.47011672623681,1.3900305945426226,2.0821624603122473,1
+less-flexible,"Reference available, zero to three rotatable bonds",s32,Trim Sprint,sprint,thirtysecond,Reference when available,729,729,263,36.0768,265,0,727,1.1034721997188612,1.0713440561667085,1.419753641821444,1
+less-flexible,"Reference available, zero to three rotatable bonds",q8-box,Trim Scout,scout,eighth,Box only,0,729,263,36.0768,264,0,727,1.5520757309979716,1.4834886211901903,2.1632756274193525,0
+less-flexible,"Reference available, zero to three rotatable bonds",AutoDock Vina,AutoDock Vina,,,Box only,0,729,187,25.6516,195,3,727,14.526561956780295,10.48732179030776,30.32711401535198,
+less-flexible,"Reference available, zero to three rotatable bonds",QuickVina 2,QuickVina 2,,,Box only,0,729,182,24.9657,192,28,727,9.616809882721293,8.631717318668962,18.156378666404635,
+less-flexible,"Reference available, zero to three rotatable bonds",smina,smina,,,Box only,0,729,179,24.5542,181,2,727,13.029597572093262,10.433649437036365,27.166397402063012,
+less-flexible,"Reference available, zero to three rotatable bonds",s8-box,Trim Sprint,sprint,eighth,Box only,0,729,161,22.0850,161,0,727,1.1190363103293262,1.091928280889988,1.417885484173894,1
+less-flexible,"Reference available, zero to three rotatable bonds",s4-box,Trim Sprint,sprint,quarter,Box only,0,729,156,21.3992,156,0,727,1.1853761155429863,1.1540855271741748,1.5142706083133817,0
+less-flexible,"Reference available, zero to three rotatable bonds",s16-box,Trim Sprint,sprint,sixteenth,Box only,0,729,144,19.7531,145,0,727,1.0873178998341444,1.0593860261142254,1.3856160379946232,1
+less-flexible,"Reference available, zero to three rotatable bonds",s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,729,125,17.1468,125,0,727,1.0771761656594059,1.0464208088815212,1.3814987912774086,1
+unique,One case per distinct input,w1,Trim Deep,deep,full,Reference when available,2218,2759,1321,47.8797,1363,0,2753,4.667315118718125,3.8346982523798943,9.710433715954423,1
+unique,One case per distinct input,w2,Trim Deep,deep,half,Reference when available,2218,2759,1304,47.2635,1339,0,2753,3.896977092884684,3.0529761081561446,8.597726914100349,1
+unique,One case per distinct input,w4,Trim Deep,deep,quarter,Reference when available,2218,2759,1285,46.5748,1314,0,2753,3.536492138100694,2.6862492617219687,8.042941437102854,1
+unique,One case per distinct input,n4,Trim Cruise,cruise,quarter,Reference when available,2218,2759,1231,44.6176,1265,0,2753,2.0964427957195575,2.020506610162556,2.8557352032512426,1
+unique,One case per distinct input,n2,Trim Cruise,cruise,half,Reference when available,2218,2759,1226,44.4364,1265,0,2753,2.4513588554776944,2.3663108414039016,3.3558464627712965,0
+unique,One case per distinct input,n8,Trim Cruise,cruise,eighth,Reference when available,2218,2759,1171,42.4429,1209,0,2753,1.895267683387823,1.8222144274041057,2.5990036437287927,1
+unique,One case per distinct input,q8,Trim Scout,scout,eighth,Reference when available,2218,2759,1099,39.8333,1133,0,2753,1.796039243363036,1.7210440067574382,2.46176852658391,1
+unique,One case per distinct input,w1-box,Trim Deep,deep,full,Box only,0,2759,1081,39.1809,1113,0,2753,3.441674130357791,3.3805551948025823,4.777896014042199,1
+unique,One case per distinct input,w2-box,Trim Deep,deep,half,Box only,0,2759,1067,38.6734,1098,0,2753,2.5330379722674423,2.4539481699466705,3.445992105640471,1
+unique,One case per distinct input,GNINA default,GNINA default,,,Box only,0,2759,1056,38.2747,1124,5,2753,52.76253160796136,45.40896153496578,108.97639259835705,
+unique,One case per distinct input,n4-box,Trim Cruise,cruise,quarter,Box only,0,2759,1053,38.1660,1083,0,2753,2.0938484737073786,2.0218221032992005,2.884333866648376,1
+unique,One case per distinct input,s2,Trim Sprint,sprint,half,Reference when available,2218,2759,1045,37.8760,1068,0,2753,1.7716589340756763,1.717703809030354,2.4192960374057293,1
+unique,One case per distinct input,s4,Trim Sprint,sprint,quarter,Reference when available,2218,2759,1025,37.1511,1052,0,2753,1.473284909125151,1.4206413011997938,1.9749718056991696,1
+unique,One case per distinct input,s8,Trim Sprint,sprint,eighth,Reference when available,2218,2759,990,35.8826,1005,0,2753,1.330327300716136,1.2810824448242784,1.770978276617825,1
+unique,One case per distinct input,q4-box,Trim Scout,scout,quarter,Box only,0,2759,980,35.5201,1013,0,2753,1.939484472454536,1.8664917582646012,2.6418053554371,1
+unique,One case per distinct input,n8-box,Trim Cruise,cruise,eighth,Box only,0,2759,972,35.2302,1001,0,2753,1.8730636153108302,1.7928837146610022,2.5868861367926,1
+unique,One case per distinct input,GNINA fast,GNINA fast,,,Box only,0,2759,970,35.1577,1028,5,2753,36.599359379813706,29.02341668587178,91.05312019400299,
+unique,One case per distinct input,q8-box,Trim Scout,scout,eighth,Box only,0,2759,897,32.5118,926,0,2753,1.718673509001648,1.6454075826331973,2.3767008185386658,1
+unique,One case per distinct input,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,2759,897,32.5118,928,0,2753,1.769796613980013,1.6923703458160162,2.478851809166372,0
+unique,One case per distinct input,s16,Trim Sprint,sprint,sixteenth,Reference when available,2218,2759,886,32.1131,906,0,2753,1.2609457632508487,1.209830041974783,1.7087955614551902,1
+unique,One case per distinct input,q16-box,Trim Scout,scout,sixteenth,Box only,0,2759,815,29.5397,837,0,2753,1.612498735504944,1.5371758341789246,2.265440033748746,1
+unique,One case per distinct input,s32,Trim Sprint,sprint,thirtysecond,Reference when available,2218,2759,768,27.8362,784,0,2753,1.2371000452985383,1.1795988585799932,1.69274384342134,1
+unique,One case per distinct input,smina,smina,,,Box only,0,2759,669,24.2479,684,23,2753,43.22557657079628,30.573907340876758,134.7407379061915,
+unique,One case per distinct input,AutoDock Vina,AutoDock Vina,,,Box only,0,2759,661,23.9580,686,59,2753,53.1176470525624,29.380974508821964,210.01046065520495,
+unique,One case per distinct input,QuickVina 2,QuickVina 2,,,Box only,0,2759,638,23.1243,667,76,2753,22.10842147084001,18.904120123945177,55.370385020039976,
+unique,One case per distinct input,s4-box,Trim Sprint,sprint,quarter,Box only,0,2759,626,22.6894,643,0,2753,1.3492933554240614,1.298500893637538,1.7981132650747895,1
+unique,One case per distinct input,s8-box,Trim Sprint,sprint,eighth,Box only,0,2759,598,21.6745,611,0,2753,1.255270176329655,1.2049430347979069,1.6742833647876978,1
+unique,One case per distinct input,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,2759,518,18.7749,529,0,2753,1.216465901820577,1.1643431689590216,1.6375467367470264,1
+unique,One case per distinct input,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,2759,438,15.8753,451,0,2753,1.2109976624819638,1.1527918428182602,1.6739325439557433,1
+posex-added-human,"PoseX-CD additions, human",w4,Trim Deep,deep,quarter,Reference when available,162,162,83,51.2346,84,0,160,3.086028349114349,2.4139748509041965,6.594124988652766,1
+posex-added-human,"PoseX-CD additions, human",w1,Trim Deep,deep,full,Reference when available,162,162,82,50.6173,83,0,160,4.085754392313538,3.417832381557673,7.860163751989603,0
+posex-added-human,"PoseX-CD additions, human",w2,Trim Deep,deep,half,Reference when available,162,162,80,49.3827,82,0,160,3.4038958036107942,2.7299399208277464,6.905291962437332,0
+posex-added-human,"PoseX-CD additions, human",n4,Trim Cruise,cruise,quarter,Reference when available,162,162,70,43.2099,73,0,160,1.7859533748356626,1.7156471190974116,2.5291790068149567,1
+posex-added-human,"PoseX-CD additions, human",s4,Trim Sprint,sprint,quarter,Reference when available,162,162,69,42.5926,70,0,160,1.3333680696960073,1.292702897451818,1.8179018814116716,1
+posex-added-human,"PoseX-CD additions, human",n2,Trim Cruise,cruise,half,Reference when available,162,162,69,42.5926,72,0,160,2.101621529442491,2.0524249565787613,2.8848783215507865,0
+posex-added-human,"PoseX-CD additions, human",s2,Trim Sprint,sprint,half,Reference when available,162,162,66,40.7407,66,0,160,1.636961251217872,1.6127198683097959,2.296929771080613,0
+posex-added-human,"PoseX-CD additions, human",n8,Trim Cruise,cruise,eighth,Reference when available,162,162,65,40.1235,66,0,160,1.60079030226334,1.532480098772794,2.2003140058368444,0
+posex-added-human,"PoseX-CD additions, human",q8,Trim Scout,scout,eighth,Reference when available,162,162,61,37.6543,61,0,160,1.5264928380958735,1.4458041922189295,2.1414212472736835,0
+posex-added-human,"PoseX-CD additions, human",s8,Trim Sprint,sprint,eighth,Reference when available,162,162,59,36.4198,59,0,160,1.1896827740769367,1.139916635118425,1.6662199962884188,1
+posex-added-human,"PoseX-CD additions, human",n4-box,Trim Cruise,cruise,quarter,Box only,0,162,55,33.9506,57,0,160,1.767700805439381,1.7220982620492578,2.3594428403303027,1
+posex-added-human,"PoseX-CD additions, human",w1-box,Trim Deep,deep,full,Box only,0,162,53,32.7160,54,0,160,3.016742906847503,2.975599637720734,4.196909251622856,0
+posex-added-human,"PoseX-CD additions, human",w2-box,Trim Deep,deep,half,Box only,0,162,52,32.0988,52,0,160,2.167441902926657,2.1005513789132237,3.0002384604886174,0
+posex-added-human,"PoseX-CD additions, human",GNINA default,GNINA default,,,Box only,0,162,50,30.8642,56,0,160,49.11467120012385,47.39410531753674,83.89103018818423,
+posex-added-human,"PoseX-CD additions, human",q4-box,Trim Scout,scout,quarter,Box only,0,162,49,30.2469,52,0,160,1.644496429472929,1.5868740477599204,2.21048304438591,1
+posex-added-human,"PoseX-CD additions, human",s16,Trim Sprint,sprint,sixteenth,Reference when available,162,162,48,29.6296,49,0,160,1.1178236707113682,1.0606986419297755,1.5311625069007277,1
+posex-added-human,"PoseX-CD additions, human",n8-box,Trim Cruise,cruise,eighth,Box only,0,162,44,27.1605,45,0,160,1.572824325156398,1.4988948940299451,2.173424013890326,1
+posex-added-human,"PoseX-CD additions, human",q16-box,Trim Scout,scout,sixteenth,Box only,0,162,40,24.6914,40,0,160,1.35054163193563,1.2871196740306914,1.8543399274349213,1
+posex-added-human,"PoseX-CD additions, human",q8-box,Trim Scout,scout,eighth,Box only,0,162,40,24.6914,40,0,160,1.4523212867148687,1.3908303994685411,1.9530644547194242,0
+posex-added-human,"PoseX-CD additions, human",s32,Trim Sprint,sprint,thirtysecond,Reference when available,162,162,39,24.0741,39,0,160,1.097524275071919,1.047147564124316,1.5471514100208879,1
+posex-added-human,"PoseX-CD additions, human",GNINA fast,GNINA fast,,,Box only,0,162,37,22.8395,41,0,160,32.82782756972301,31.001208923524246,68.30833437107503,
+posex-added-human,"PoseX-CD additions, human",n16-box,Trim Cruise,cruise,sixteenth,Box only,0,162,34,20.9877,34,0,160,1.4800462692277505,1.403976914472878,2.0051896423101425,0
+posex-added-human,"PoseX-CD additions, human",QuickVina 2,QuickVina 2,,,Box only,0,162,24,14.8148,24,2,160,19.560087675540125,19.470456254668534,39.25265722675249,
+posex-added-human,"PoseX-CD additions, human",smina,smina,,,Box only,0,162,24,14.8148,24,0,160,37.22489107910078,29.75291359005496,94.24837092962116,
+posex-added-human,"PoseX-CD additions, human",AutoDock Vina,AutoDock Vina,,,Box only,0,162,22,13.5802,22,2,160,42.03841041890846,28.49769922043197,124.2425808571279,
+posex-added-human,"PoseX-CD additions, human",s4-box,Trim Sprint,sprint,quarter,Box only,0,162,21,12.9630,21,0,160,1.1997649074182846,1.169746972154826,1.5588599555194378,1
+posex-added-human,"PoseX-CD additions, human",s8-box,Trim Sprint,sprint,eighth,Box only,0,162,17,10.4938,17,0,160,1.1098363613826223,1.0812719473615289,1.4492389652878046,1
+posex-added-human,"PoseX-CD additions, human",s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,162,13,8.0247,13,0,160,1.0650107234192547,1.005552239716053,1.5387373296543956,1
+posex-added-human,"PoseX-CD additions, human",s16-box,Trim Sprint,sprint,sixteenth,Box only,0,162,13,8.0247,13,0,160,1.0667431891837622,1.0249457494355738,1.4263123590499163,0
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",w1,Trim Deep,deep,full,Reference when available,301,301,221,73.4219,224,0,299,4.5793913430705615,3.800503303296864,10.433410483412445,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",w2,Trim Deep,deep,half,Reference when available,301,301,218,72.4252,219,0,299,3.871761735189195,3.1336726741865277,9.232023054733872,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",w4,Trim Deep,deep,quarter,Reference when available,301,301,216,71.7608,217,0,299,3.542271647094609,2.83566221781075,8.546095210127532,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",n2,Trim Cruise,cruise,half,Reference when available,301,301,197,65.4485,202,0,299,2.2738970310604794,2.218261806294322,3.1579890036955476,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",n4,Trim Cruise,cruise,quarter,Reference when available,301,301,195,64.7841,198,0,299,1.9611390110722005,1.8921198742464185,2.6328049236908555,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",s4,Trim Sprint,sprint,quarter,Reference when available,301,301,191,63.4551,194,0,299,1.4273841454021408,1.3855885425582528,1.9637016225606203,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",s2,Trim Sprint,sprint,half,Reference when available,301,301,191,63.4551,194,0,299,1.737663220374356,1.6702467612922192,2.503513580188155,0
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",s8,Trim Sprint,sprint,eighth,Reference when available,301,301,187,62.1262,187,0,299,1.2887383684216933,1.253137594088912,1.7176760016009212,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",n8,Trim Cruise,cruise,eighth,Reference when available,301,301,186,61.7940,191,0,299,1.7729412654732482,1.7076274286955595,2.328693854622543,0
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",q8,Trim Scout,scout,eighth,Reference when available,301,301,180,59.8007,186,0,299,1.6948561184419737,1.6341455727815628,2.277815354987979,0
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",s16,Trim Sprint,sprint,sixteenth,Reference when available,301,301,152,50.4983,155,0,299,1.2049939973890333,1.1639330834150314,1.5800302000716329,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",w1-box,Trim Deep,deep,full,Box only,0,301,150,49.8339,150,0,299,3.2205926807267113,3.1229599714279175,4.749950149096549,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",w2-box,Trim Deep,deep,half,Box only,0,301,143,47.5083,145,0,299,2.3589989615878384,2.31761119235307,3.2989453971385956,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",GNINA default,GNINA default,,,Box only,0,301,142,47.1761,154,0,299,53.37401185493237,42.863241891842335,124.10936604905874,
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",s32,Trim Sprint,sprint,thirtysecond,Reference when available,301,301,136,45.1827,137,0,299,1.1677789428025285,1.1097926599904895,1.6297932816669345,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",GNINA fast,GNINA fast,,,Box only,0,301,130,43.1894,139,0,299,37.5113536520615,25.970637950114906,106.76169863343239,
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",n4-box,Trim Cruise,cruise,quarter,Box only,0,301,129,42.8571,129,0,299,1.9430969088684058,1.8632740881294012,2.5812276611104608,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",n8-box,Trim Cruise,cruise,eighth,Box only,0,301,118,39.2027,120,0,299,1.7378196209812393,1.6696794731542468,2.2447279496118426,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",q4-box,Trim Scout,scout,quarter,Box only,0,301,115,38.2060,116,0,299,1.799180500888356,1.729178606532514,2.381826459430158,0
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",n16-box,Trim Cruise,cruise,sixteenth,Box only,0,301,112,37.2093,115,0,299,1.6330113080719542,1.565480169840157,2.131424100138247,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",q8-box,Trim Scout,scout,eighth,Box only,0,301,103,34.2193,105,0,299,1.591154700493982,1.5330097172409296,2.0602552918717265,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",AutoDock Vina,AutoDock Vina,,,Box only,0,301,102,33.8870,106,4,299,57.63150082880874,31.883548187091947,240.55404190393165,
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",q16-box,Trim Scout,scout,sixteenth,Box only,0,301,99,32.8904,100,0,299,1.494476964725275,1.4302770076319575,1.946745810098946,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",QuickVina 2,QuickVina 2,,,Box only,0,301,96,31.8937,101,3,299,21.586069774103777,19.504903216846287,46.12071982724592,
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",smina,smina,,,Box only,0,301,95,31.5615,100,0,299,44.16269537509671,26.117732748854905,147.15214780531824,
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",s4-box,Trim Sprint,sprint,quarter,Box only,0,301,92,30.5648,92,0,299,1.2784351555935813,1.2329823095351458,1.6995067074894905,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",s8-box,Trim Sprint,sprint,eighth,Box only,0,301,72,23.9203,72,0,299,1.1892474776439144,1.1555902510881424,1.5465114656835794,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",s16-box,Trim Sprint,sprint,sixteenth,Box only,0,301,64,21.2625,64,0,299,1.1467973263155558,1.1080678813159466,1.4711319953203201,1
+posex-added-nonhuman,"PoseX-CD additions, nonhuman",s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,301,54,17.9402,54,0,299,1.1382478314504825,1.0822002897039056,1.5531462104991078,1
+posex-combined,PoseX-CD,w1,Trim Deep,deep,full,Reference when available,926,926,549,59.2873,555,0,922,4.42024892230302,3.8012030497193336,9.475792990066111,1
+posex-combined,PoseX-CD,w2,Trim Deep,deep,half,Reference when available,926,926,540,58.3153,544,0,922,3.69977701231009,3.1138595561496913,8.511530450545251,1
+posex-combined,PoseX-CD,w4,Trim Deep,deep,quarter,Reference when available,926,926,538,58.0994,541,0,922,3.3628855254208174,2.783293112181127,7.912682611495256,1
+posex-combined,PoseX-CD,n2,Trim Cruise,cruise,half,Reference when available,926,926,508,54.8596,516,0,922,2.2895007536053624,2.234030296560377,3.1973117934539914,1
+posex-combined,PoseX-CD,n4,Trim Cruise,cruise,quarter,Reference when available,926,926,500,53.9957,507,0,922,1.961499018887555,1.8888833466917276,2.699976515956223,1
+posex-combined,PoseX-CD,n8,Trim Cruise,cruise,eighth,Reference when available,926,926,470,50.7559,476,0,922,1.7672920688964555,1.6906258277595043,2.47980238776654,1
+posex-combined,PoseX-CD,s2,Trim Sprint,sprint,half,Reference when available,926,926,462,49.8920,467,0,922,1.7345932365845638,1.7075924556702375,2.3648575944826007,1
+posex-combined,PoseX-CD,s4,Trim Sprint,sprint,quarter,Reference when available,926,926,460,49.6760,466,0,922,1.4160018136306645,1.3739181538112462,1.8832425195723772,1
+posex-combined,PoseX-CD,q8,Trim Scout,scout,eighth,Reference when available,926,926,446,48.1641,452,0,922,1.6869887137914847,1.6061178571544588,2.384381042793393,0
+posex-combined,PoseX-CD,s8,Trim Sprint,sprint,eighth,Reference when available,926,926,440,47.5162,442,0,922,1.2685719353627665,1.228002766147256,1.6572820954024792,1
+posex-combined,PoseX-CD,w1-box,Trim Deep,deep,full,Box only,0,926,427,46.1123,430,0,922,3.2654907692945008,3.239948925562203,4.604234545491636,1
+posex-combined,PoseX-CD,w2-box,Trim Deep,deep,half,Box only,0,926,410,44.2765,413,0,922,2.371908559861902,2.3234062693081796,3.3189122723415494,1
+posex-combined,PoseX-CD,n4-box,Trim Cruise,cruise,quarter,Box only,0,926,402,43.4125,405,0,922,1.9497039165840748,1.871437490452081,2.7451752861961722,1
+posex-combined,PoseX-CD,GNINA default,GNINA default,,,Box only,0,926,392,42.3326,422,0,922,49.67086438191024,43.31148501019925,107.29345449479297,
+posex-combined,PoseX-CD,s16,Trim Sprint,sprint,sixteenth,Reference when available,926,926,377,40.7127,383,0,922,1.1903102135663517,1.14271816983819,1.5832302365452051,1
+posex-combined,PoseX-CD,n8-box,Trim Cruise,cruise,eighth,Box only,0,926,365,39.4168,369,0,922,1.7365918052998934,1.664159725420177,2.4689857000485063,1
+posex-combined,PoseX-CD,GNINA fast,GNINA fast,,,Box only,0,926,359,38.7689,381,0,922,33.56471191453364,27.246104759629816,91.31767700100318,
+posex-combined,PoseX-CD,q4-box,Trim Scout,scout,quarter,Box only,0,926,356,38.4449,362,0,922,1.8054902890743587,1.7429382554255426,2.5093637676909566,0
+posex-combined,PoseX-CD,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,926,337,36.3931,340,0,922,1.6340135180142883,1.5616750330664217,2.362946206703782,1
+posex-combined,PoseX-CD,q8-box,Trim Scout,scout,eighth,Box only,0,926,328,35.4212,330,0,922,1.5918804280613417,1.5263634137809277,2.243455270305276,1
+posex-combined,PoseX-CD,s32,Trim Sprint,sprint,thirtysecond,Reference when available,926,926,326,35.2052,330,0,922,1.1646033556053088,1.1056890483014286,1.5665362747386098,1
+posex-combined,PoseX-CD,q16-box,Trim Scout,scout,sixteenth,Box only,0,926,296,31.9654,298,0,922,1.489002500874861,1.4154944764450192,2.1212599920108914,1
+posex-combined,PoseX-CD,AutoDock Vina,AutoDock Vina,,,Box only,0,926,258,27.8618,268,8,922,46.02614063550385,29.02402207045816,160.75046177906916,
+posex-combined,PoseX-CD,QuickVina 2,QuickVina 2,,,Box only,0,926,246,26.5659,258,31,922,20.006209372026632,17.873883366584778,44.35708436463028,
+posex-combined,PoseX-CD,smina,smina,,,Box only,0,926,244,26.3499,254,2,922,38.79742160363935,28.197729598497972,123.22408573003486,
+posex-combined,PoseX-CD,s4-box,Trim Sprint,sprint,quarter,Box only,0,926,224,24.1901,225,0,922,1.267530427949701,1.2287998157553375,1.656688123010099,1
+posex-combined,PoseX-CD,s8-box,Trim Sprint,sprint,eighth,Box only,0,926,198,21.3823,198,0,922,1.1776504612046974,1.130991108249873,1.537303072400391,1
+posex-combined,PoseX-CD,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,926,152,16.4147,153,0,922,1.134833960971692,1.0897824596613646,1.4932751953601837,1
+posex-combined,PoseX-CD,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,926,132,14.2549,135,0,922,1.128476588894894,1.0730374311096966,1.531049038283527,1
+wierbowski-combined,Wierbowski,w2,Trim Deep,deep,half,Reference when available,356,356,111,31.1798,113,0,355,4.463145093005938,3.508088448084891,8.934888719581068,1
+wierbowski-combined,Wierbowski,w1,Trim Deep,deep,full,Reference when available,356,356,111,31.1798,115,0,355,5.2181587256123905,4.377688216045499,10.634639339521527,0
+wierbowski-combined,Wierbowski,n4,Trim Cruise,cruise,quarter,Reference when available,356,356,110,30.8989,113,0,355,2.2329882188949366,2.074432596564293,3.2992690289393067,1
+wierbowski-combined,Wierbowski,w4,Trim Deep,deep,quarter,Reference when available,356,356,110,30.8989,113,0,355,4.104819794001819,3.1547416746616364,8.736215765587986,0
+wierbowski-combined,Wierbowski,n8,Trim Cruise,cruise,eighth,Reference when available,356,356,106,29.7753,112,0,355,2.025720181064287,1.8850860809907317,2.9864887418225408,1
+wierbowski-combined,Wierbowski,n2,Trim Cruise,cruise,half,Reference when available,356,356,103,28.9326,106,0,355,2.584698872239342,2.445749052800238,3.692912505939603,0
+wierbowski-combined,Wierbowski,w2-box,Trim Deep,deep,half,Box only,0,356,96,26.9663,97,0,355,2.6986495273607507,2.5378832118585706,3.9191137701272964,1
+wierbowski-combined,Wierbowski,GNINA default,GNINA default,,,Box only,0,356,96,26.9663,99,2,355,61.94747021651866,47.06827369797975,161.68661432201043,
+wierbowski-combined,Wierbowski,w1-box,Trim Deep,deep,full,Box only,0,356,94,26.4045,97,0,355,3.654903220516485,3.4934534458443522,5.329999007284641,0
+wierbowski-combined,Wierbowski,q8,Trim Scout,scout,eighth,Reference when available,356,356,92,25.8427,96,0,355,1.9414031794845639,1.8063431894406676,2.883356855250895,1
+wierbowski-combined,Wierbowski,s4,Trim Sprint,sprint,quarter,Reference when available,356,356,91,25.5618,93,0,355,1.574594771678389,1.453599019907415,2.382154972292483,1
+wierbowski-combined,Wierbowski,s2,Trim Sprint,sprint,half,Reference when available,356,356,91,25.5618,92,0,355,1.9168386716159507,1.797250504605472,2.860823410563171,0
+wierbowski-combined,Wierbowski,n8-box,Trim Cruise,cruise,eighth,Box only,0,356,90,25.2809,93,0,355,1.9965522778863218,1.8669942440465093,2.928720804862678,1
+wierbowski-combined,Wierbowski,n4-box,Trim Cruise,cruise,quarter,Box only,0,356,89,25.0000,92,0,355,2.240349098190036,2.110237093642354,3.2345188977196813,0
+wierbowski-combined,Wierbowski,GNINA fast,GNINA fast,,,Box only,0,356,89,25.0000,93,2,355,46.627761720639036,31.672923089936376,144.69369920901954,
+wierbowski-combined,Wierbowski,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,356,86,24.1573,87,0,355,1.8926006867589664,1.7541429540142417,2.883948133327067,1
+wierbowski-combined,Wierbowski,s16,Trim Sprint,sprint,sixteenth,Reference when available,356,356,81,22.7528,84,0,355,1.3394723064646545,1.2484575910493731,1.9764606971293688,1
+wierbowski-combined,Wierbowski,q4-box,Trim Scout,scout,quarter,Box only,0,356,80,22.4719,80,0,355,2.06569663536748,1.9434517119079828,3.0381136275827885,0
+wierbowski-combined,Wierbowski,s8,Trim Sprint,sprint,eighth,Reference when available,356,356,77,21.6292,80,0,355,1.4224240644034785,1.3206097446382046,2.073942962102592,0
+wierbowski-combined,Wierbowski,q8-box,Trim Scout,scout,eighth,Box only,0,356,75,21.0674,77,0,355,1.8345108028527506,1.7097957311198115,2.7604165859520435,1
+wierbowski-combined,Wierbowski,q16-box,Trim Scout,scout,sixteenth,Box only,0,356,73,20.5056,73,0,355,1.7252125663656583,1.5993940709158778,2.6444491501897573,1
+wierbowski-combined,Wierbowski,s32,Trim Sprint,sprint,thirtysecond,Reference when available,356,356,68,19.1011,71,0,355,1.3082468725085048,1.2117013856768608,1.9831748344004154,1
+wierbowski-combined,Wierbowski,smina,smina,,,Box only,0,356,59,16.5730,60,11,355,57.719291261065436,34.01854421617463,236.01824294403195,
+wierbowski-combined,Wierbowski,s4-box,Trim Sprint,sprint,quarter,Box only,0,356,56,15.7303,56,0,355,1.41557490214653,1.312547999434173,2.135421996936202,1
+wierbowski-combined,Wierbowski,QuickVina 2,QuickVina 2,,,Box only,0,356,52,14.6067,59,20,355,23.442232444511177,19.507419675122947,49.8192292759195,
+wierbowski-combined,Wierbowski,AutoDock Vina,AutoDock Vina,,,Box only,0,356,52,14.6067,58,32,355,71.80349376388288,34.54182828683406,300.06332617392763,
+wierbowski-combined,Wierbowski,s8-box,Trim Sprint,sprint,eighth,Box only,0,356,49,13.7640,52,0,355,1.3183080239903548,1.2295137522742152,1.9548860676586628,1
+wierbowski-combined,Wierbowski,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,356,48,13.4831,49,0,355,1.2774055393255304,1.1976363053545356,1.934792528860271,1
+wierbowski-combined,Wierbowski,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,356,36,10.1124,37,0,355,1.280532476657503,1.177599050104618,1.9467611396685243,0
+tide-combined,Tide,n2,Trim Cruise,cruise,half,Reference when available,70,70,39,55.7143,39,0,70,2.350411102228931,2.3145877406932414,3.1383396172896028,1
+tide-combined,Tide,w2,Trim Deep,deep,half,Reference when available,70,70,38,54.2857,38,0,70,5.039655488796,3.6894475617446005,7.7716191010549664,0
+tide-combined,Tide,w2-box,Trim Deep,deep,half,Box only,0,70,36,51.4286,36,0,70,2.4655217631187822,2.454710187856108,3.1476079830899835,1
+tide-combined,Tide,w1-box,Trim Deep,deep,full,Box only,0,70,36,51.4286,36,0,70,3.398508725807603,3.446722545661032,4.3621119894087315,0
+tide-combined,Tide,w1,Trim Deep,deep,full,Reference when available,70,70,36,51.4286,36,0,70,5.832702411937395,4.424065022263676,8.554899106733501,0
+tide-combined,Tide,n4,Trim Cruise,cruise,quarter,Reference when available,70,70,35,50.0000,35,0,70,1.987239730012204,1.9784183627925813,2.5262094559147954,1
+tide-combined,Tide,s8,Trim Sprint,sprint,eighth,Reference when available,70,70,34,48.5714,34,0,70,1.2996853125946863,1.2668046467006207,1.6929583679884672,1
+tide-combined,Tide,w4,Trim Deep,deep,quarter,Reference when available,70,70,34,48.5714,34,0,70,4.663543512126697,3.3958497336134315,7.264558952301741,0
+tide-combined,Tide,q8,Trim Scout,scout,eighth,Reference when available,70,70,33,47.1429,33,0,70,1.7014498531552298,1.6608469067141414,2.153256976045668,0
+tide-combined,Tide,s2,Trim Sprint,sprint,half,Reference when available,70,70,33,47.1429,33,0,70,1.806611535032945,1.7787977894768119,2.557651308365166,0
+tide-combined,Tide,n8,Trim Cruise,cruise,eighth,Reference when available,70,70,32,45.7143,33,0,70,1.7875824116968684,1.744684824720025,2.283807904459536,0
+tide-combined,Tide,s16,Trim Sprint,sprint,sixteenth,Reference when available,70,70,31,44.2857,31,0,70,1.2620997381662684,1.1860693921335042,1.8024813951924443,1
+tide-combined,Tide,GNINA default,GNINA default,,,Box only,0,70,31,44.2857,32,0,70,55.35145273601104,50.44912423542701,103.0783509593457,
+tide-combined,Tide,s4,Trim Sprint,sprint,quarter,Reference when available,70,70,30,42.8571,30,0,70,1.4728219808877578,1.4592959550209343,1.9516486059874296,0
+tide-combined,Tide,n4-box,Trim Cruise,cruise,quarter,Box only,0,70,30,42.8571,31,0,70,1.9937706124037504,2.0118363928049803,2.565336836501956,1
+tide-combined,Tide,GNINA fast,GNINA fast,,,Box only,0,70,30,42.8571,31,0,70,39.172532707745475,34.55713899247348,84.94268470117822,
+tide-combined,Tide,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,70,29,41.4286,29,0,70,1.6655709553243858,1.605419575702399,2.2394177429378033,1
+tide-combined,Tide,s32,Trim Sprint,sprint,thirtysecond,Reference when available,70,70,28,40.0000,28,0,70,1.2049064305610955,1.147546081803739,1.6965238470584154,1
+tide-combined,Tide,q4-box,Trim Scout,scout,quarter,Box only,0,70,28,40.0000,29,0,70,1.8409461945029242,1.833299555350095,2.3607480954378843,0
+tide-combined,Tide,smina,smina,,,Box only,0,70,27,38.5714,28,0,70,47.70598722059679,36.84583680611104,129.6593480091542,
+tide-combined,Tide,n8-box,Trim Cruise,cruise,eighth,Box only,0,70,26,37.1429,27,0,70,1.7579413853851813,1.7364317616447806,2.2193911876529455,0
+tide-combined,Tide,q8-box,Trim Scout,scout,eighth,Box only,0,70,24,34.2857,25,0,70,1.6079637895870422,1.5728361811488867,2.042637148872018,1
+tide-combined,Tide,QuickVina 2,QuickVina 2,,,Box only,0,70,24,34.2857,25,4,70,23.320479956648445,20.57225015340373,53.650220164097846,
+tide-combined,Tide,AutoDock Vina,AutoDock Vina,,,Box only,0,70,24,34.2857,24,1,70,60.50747602195479,37.01902001653798,164.46613931609318,
+tide-combined,Tide,s8-box,Trim Sprint,sprint,eighth,Box only,0,70,21,30.0000,21,0,70,1.1922382996417582,1.1563558499328792,1.4781914902850986,1
+tide-combined,Tide,s4-box,Trim Sprint,sprint,quarter,Box only,0,70,21,30.0000,21,0,70,1.308402590307274,1.2680172910913825,1.634170139208436,0
+tide-combined,Tide,q16-box,Trim Scout,scout,sixteenth,Box only,0,70,21,30.0000,21,0,70,1.5028354159290238,1.447482149116695,1.95976079441607,0
+tide-combined,Tide,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,70,12,17.1429,12,0,70,1.1767228930390308,1.1133277975022793,1.7138099316507578,1
+tide-combined,Tide,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,70,7,10.0000,7,0,70,1.159029537891703,1.0949774906039238,1.7354247495532036,1
+astex,Astex,w1,Trim Deep,deep,full,Reference when available,877,1112,451,40.5576,459,0,1112,4.896244164919748,3.83332815207541,9.882186551578343,1
+astex,Astex,w2,Trim Deep,deep,half,Reference when available,877,1112,431,38.7590,438,0,1112,4.1182055671702695,3.062361789867282,8.708792388439178,1
+astex,Astex,w4,Trim Deep,deep,quarter,Reference when available,877,1112,416,37.4101,423,0,1112,3.758623157906775,2.6904101856052876,8.178198683075607,1
+astex,Astex,n4,Trim Cruise,cruise,quarter,Reference when available,877,1112,399,35.8813,407,0,1112,2.098417938303323,2.034342452418059,2.6326124435290694,1
+astex,Astex,n2,Trim Cruise,cruise,half,Reference when available,877,1112,393,35.3417,399,0,1112,2.455334056642831,2.387646859511733,3.138555678538978,0
+astex,Astex,n8,Trim Cruise,cruise,eighth,Reference when available,877,1112,391,35.1619,399,0,1112,1.8970363720415642,1.851329142227769,2.4159985184669495,1
+astex,Astex,q8,Trim Scout,scout,eighth,Reference when available,877,1112,360,32.3741,365,0,1112,1.7947984039858855,1.7401896053925157,2.3052774854004383,1
+astex,Astex,w1-box,Trim Deep,deep,full,Box only,0,1112,349,31.3849,351,0,1112,3.4541369722452577,3.3907607244327664,4.607192501425743,1
+astex,Astex,n4-box,Trim Cruise,cruise,quarter,Box only,0,1112,346,31.1151,353,0,1112,2.101058045243878,2.0479392320849,2.6507812244817615,1
+astex,Astex,GNINA default,GNINA default,,,Box only,0,1112,345,31.0252,373,0,1112,51.50100646905681,46.21637483895756,105.6234916690737,
+astex,Astex,w2-box,Trim Deep,deep,half,Box only,0,1112,342,30.7554,347,0,1112,2.5455393350235918,2.4686419968493283,3.257710146717727,0
+astex,Astex,q4-box,Trim Scout,scout,quarter,Box only,0,1112,339,30.4856,343,0,1112,1.94568637647857,1.9001816152594984,2.464938179589808,1
+astex,Astex,n8-box,Trim Cruise,cruise,eighth,Box only,0,1112,317,28.5072,321,0,1112,1.879398803276901,1.8188495440408587,2.438534471206367,1
+astex,Astex,s2,Trim Sprint,sprint,half,Reference when available,877,1112,308,27.6978,309,0,1112,1.7699647851601552,1.7134354119189084,2.3552655186504126,1
+astex,Astex,s8,Trim Sprint,sprint,eighth,Reference when available,877,1112,303,27.2482,305,0,1112,1.3288483313484145,1.2955735572613776,1.6648746570572257,1
+astex,Astex,q8-box,Trim Scout,scout,eighth,Box only,0,1112,300,26.9784,305,0,1112,1.7222859073143868,1.6755868596956134,2.2157702082768083,1
+astex,Astex,GNINA fast,GNINA fast,,,Box only,0,1112,299,26.8885,325,0,1112,34.950194850851695,29.621022334787995,88.2498149513267,
+astex,Astex,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,1112,297,26.7086,301,0,1112,1.774922644924674,1.7324280380271375,2.310528453439474,0
+astex,Astex,s4,Trim Sprint,sprint,quarter,Reference when available,877,1112,296,26.6187,300,0,1112,1.4757310170797537,1.4245122303254902,1.9014463685452938,0
+astex,Astex,s16,Trim Sprint,sprint,sixteenth,Reference when available,877,1112,286,25.7194,289,0,1112,1.2609454327607996,1.229564901906997,1.6100149089470506,1
+astex,Astex,q16-box,Trim Scout,scout,sixteenth,Box only,0,1112,281,25.2698,284,0,1112,1.6133661610359098,1.5701287579722703,2.10489942971617,1
+astex,Astex,s32,Trim Sprint,sprint,thirtysecond,Reference when available,877,1112,248,22.3022,249,0,1112,1.2332825495998825,1.2002981691621244,1.5702738370746374,1
+astex,Astex,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,1112,194,17.4460,195,0,1112,1.2211477718032937,1.1911574001424015,1.5636876821517944,1
+astex,Astex,s8-box,Trim Sprint,sprint,eighth,Box only,0,1112,193,17.3561,195,0,1112,1.256962813781206,1.2210783967748284,1.5945454584434628,0
+astex,Astex,smina,smina,,,Box only,0,1112,187,16.8165,188,0,1112,41.63243051894384,31.213582306401804,129.1459380290471,
+astex,Astex,QuickVina 2,QuickVina 2,,,Box only,0,1112,178,16.0072,184,7,1112,22.894414924854402,19.18067425279878,58.434110469184816,
+astex,Astex,s4-box,Trim Sprint,sprint,quarter,Box only,0,1112,175,15.7374,176,0,1112,1.3503410711008452,1.3120540576055646,1.687916848808527,0
+astex,Astex,AutoDock Vina,AutoDock Vina,,,Box only,0,1112,172,15.4676,179,1,1112,51.11623808968956,28.249461483675987,207.11590864602476,
+astex,Astex,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,1112,160,14.3885,161,0,1112,1.2119250053978732,1.181076442822814,1.5645339330658317,1
+posex,PoseX-CD original,w1,Trim Deep,deep,full,Reference when available,463,463,246,53.1317,248,0,463,4.433068665259439,4.160632607527077,8.64978736732155,1
+posex,PoseX-CD original,n2,Trim Cruise,cruise,half,Reference when available,463,463,242,52.2678,242,0,463,2.364503321439012,2.3192294649779797,3.2442390406504273,1
+posex,PoseX-CD original,w2,Trim Deep,deep,half,Reference when available,463,463,242,52.2678,243,0,463,3.6909596500013095,3.346267817541957,7.564558575861156,0
+posex,PoseX-CD original,w4,Trim Deep,deep,quarter,Reference when available,463,463,239,51.6199,240,0,463,3.34271424643285,2.916689882054925,6.928597669117153,0
+posex,PoseX-CD original,n4,Trim Cruise,cruise,quarter,Reference when available,463,463,235,50.7559,236,0,463,2.0223952292225307,1.9650305639952421,2.812240146100521,1
+posex,PoseX-CD original,w1-box,Trim Deep,deep,full,Box only,0,463,224,48.3801,226,0,463,3.380445815673094,3.3822328792884946,4.5826308615505695,1
+posex,PoseX-CD original,n8,Trim Cruise,cruise,eighth,Reference when available,463,463,219,47.3002,219,0,463,1.8211822911099276,1.7409228952601552,2.56145849917084,1
+posex,PoseX-CD original,n4-box,Trim Cruise,cruise,quarter,Box only,0,463,218,47.0842,219,0,463,2.0168658887009996,1.9382019490003586,2.8385035591199994,1
+posex,PoseX-CD original,w2-box,Trim Deep,deep,half,Box only,0,463,215,46.4363,216,0,463,2.4509034518566843,2.415770387277007,3.3538287496194243,0
+posex,PoseX-CD original,q8,Trim Scout,scout,eighth,Reference when available,463,463,205,44.2765,205,0,463,1.7373709732316611,1.6567268259823322,2.46176852658391,1
+posex,PoseX-CD original,s2,Trim Sprint,sprint,half,Reference when available,463,463,205,44.2765,207,0,463,1.766349591888069,1.768191497772932,2.2980309864506125,0
+posex,PoseX-CD original,n8-box,Trim Cruise,cruise,eighth,Box only,0,463,203,43.8445,204,0,463,1.7923924099094763,1.706773467361927,2.566718254238367,1
+posex,PoseX-CD original,s4,Trim Sprint,sprint,quarter,Reference when available,463,463,200,43.1965,202,0,463,1.4372071739543655,1.4233696619048715,1.844252779148519,1
+posex,PoseX-CD original,GNINA default,GNINA default,,,Box only,0,463,200,43.1965,212,0,463,47.471619921115874,43.20597319724038,84.78022569511086,
+posex,PoseX-CD original,s8,Trim Sprint,sprint,eighth,Reference when available,463,463,194,41.9006,196,0,463,1.2828106012830982,1.255764783360064,1.6214295299723744,1
+posex,PoseX-CD original,q4-box,Trim Scout,scout,quarter,Box only,0,463,192,41.4687,194,0,463,1.8652001037694852,1.7937554270029068,2.603417919948697,0
+posex,PoseX-CD original,GNINA fast,GNINA fast,,,Box only,0,463,192,41.4687,201,0,463,31.270663568202895,27.268038894981146,68.71187923103571,
+posex,PoseX-CD original,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,463,191,41.2527,191,0,463,1.6878675581408629,1.5999416457489133,2.454764576628804,1
+posex,PoseX-CD original,q8-box,Trim Scout,scout,eighth,Box only,0,463,185,39.9568,185,0,463,1.6405768754869925,1.5714047569781542,2.3619995173066854,1
+posex,PoseX-CD original,s16,Trim Sprint,sprint,sixteenth,Reference when available,463,463,177,38.2289,179,0,463,1.205876942494679,1.1673805573955178,1.6134791746735573,1
+posex,PoseX-CD original,q16-box,Trim Scout,scout,sixteenth,Box only,0,463,157,33.9093,158,0,463,1.533315404414825,1.4597480846568942,2.217100846581161,1
+posex,PoseX-CD original,s32,Trim Sprint,sprint,thirtysecond,Reference when available,463,463,151,32.6134,154,0,463,1.1857332742087077,1.124376978725195,1.5628957794979215,1
+posex,PoseX-CD original,AutoDock Vina,AutoDock Vina,,,Box only,0,463,134,28.9417,140,2,463,39.90958369567037,28.020208882167935,122.17494747927412,
+posex,PoseX-CD original,QuickVina 2,QuickVina 2,,,Box only,0,463,126,27.2138,133,26,463,19.1401212753026,17.051789613906294,41.81007203971967,
+posex,PoseX-CD original,smina,smina,,,Box only,0,463,125,26.9978,130,2,463,35.876013453013904,28.176520379725844,88.38998445495963,
+posex,PoseX-CD original,s4-box,Trim Sprint,sprint,quarter,Box only,0,463,111,23.9741,112,0,463,1.2839061724842722,1.2549083530902863,1.6541542261838913,1
+posex,PoseX-CD original,s8-box,Trim Sprint,sprint,eighth,Box only,0,463,109,23.5421,109,0,463,1.1935959213692897,1.1531714191660285,1.541023513302207,1
+posex,PoseX-CD original,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,463,75,16.1987,76,0,463,1.1506384474689997,1.1064710589125752,1.5266206841915846,1
+posex,PoseX-CD original,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,463,65,14.0389,68,0,463,1.1440984829596483,1.0960091892629862,1.5243033207952976,1
+posebusters,PoseBusters,GNINA fast,GNINA fast,,,Box only,0,308,199,64.6104,205,3,307,39.737424062881985,28.625296141952276,117.10563861811534,
+posebusters,PoseBusters,GNINA default,GNINA default,,,Box only,0,308,199,64.6104,205,3,307,55.58853234745356,43.259374380577356,132.536870486103,
+posebusters,PoseBusters,w4,Trim Deep,deep,quarter,Reference when available,0,308,193,62.6623,209,0,307,2.3631236001648954,2.233667464926839,3.4575353357940912,1
+posebusters,PoseBusters,n4-box,Trim Cruise,cruise,quarter,Box only,0,308,193,62.6623,209,0,307,2.3656246902160225,2.25470701046288,3.4087255327031016,1
+posebusters,PoseBusters,n4,Trim Cruise,cruise,quarter,Reference when available,0,308,193,62.6623,209,0,307,2.371120675342576,2.2556359600275755,3.4108071886003017,0
+posebusters,PoseBusters,w2,Trim Deep,deep,half,Reference when available,0,308,190,61.6883,212,0,307,2.800203008728909,2.693748950958252,4.037915212102234,0
+posebusters,PoseBusters,n2,Trim Cruise,cruise,half,Reference when available,0,308,190,61.6883,212,0,307,2.803350450847213,2.7064890526235104,4.0926274638623,0
+posebusters,PoseBusters,w2-box,Trim Deep,deep,half,Box only,0,308,190,61.6883,212,0,307,2.808370221327347,2.708254394121468,4.09124656394124,0
+posebusters,PoseBusters,q4-box,Trim Scout,scout,quarter,Box only,0,308,183,59.4156,205,0,307,2.2061385710447636,2.0871654050424695,3.1945857144892216,1
+posebusters,PoseBusters,w1,Trim Deep,deep,full,Reference when available,0,308,182,59.0909,206,0,307,3.7055243501736985,3.6174480309709907,5.498914078809321,0
+posebusters,PoseBusters,w1-box,Trim Deep,deep,full,Box only,0,308,182,59.0909,206,0,307,3.705611572667641,3.6141658714041114,5.472859058529139,0
+posebusters,PoseBusters,n8-box,Trim Cruise,cruise,eighth,Box only,0,308,177,57.4675,194,0,307,2.1537143194696076,2.009895848110318,3.1517185363918543,1
+posebusters,PoseBusters,n8,Trim Cruise,cruise,eighth,Reference when available,0,308,177,57.4675,194,0,307,2.155177540512883,2.014995130710304,3.199967452324927,1
+posebusters,PoseBusters,q8-box,Trim Scout,scout,eighth,Box only,0,308,174,56.4935,193,0,307,1.9856296213228462,1.866836791858077,2.918447437696159,1
+posebusters,PoseBusters,q8,Trim Scout,scout,eighth,Reference when available,0,308,174,56.4935,193,0,307,1.9911337456262461,1.8594816289842129,2.9135923413559794,1
+posebusters,PoseBusters,AutoDock Vina,AutoDock Vina,,,Box only,0,308,159,51.6234,162,18,307,58.92120859245633,30.38213452603668,267.928328956943,
+posebusters,PoseBusters,smina,smina,,,Box only,0,308,158,51.2987,160,11,307,44.791023695706436,26.976177711971104,166.06294176727533,
+posebusters,PoseBusters,s2,Trim Sprint,sprint,half,Reference when available,0,308,157,50.9740,173,0,307,1.7187033014141435,1.6671531163156033,2.36647090036422,1
+posebusters,PoseBusters,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,308,153,49.6753,176,0,307,2.048461752397642,1.9101802268996835,3.0747400233522058,0
+posebusters,PoseBusters,s4,Trim Sprint,sprint,quarter,Reference when available,0,308,152,49.3506,167,0,307,1.5237136122676564,1.4695665324106812,2.216599299572408,1
+posebusters,PoseBusters,s4-box,Trim Sprint,sprint,quarter,Box only,0,308,152,49.3506,167,0,307,1.5269459912110521,1.4627211578190327,2.1663777343928814,1
+posebusters,PoseBusters,q16-box,Trim Scout,scout,sixteenth,Box only,0,308,149,48.3766,166,0,307,1.8831238630879974,1.75620808172971,2.779681489802897,0
+posebusters,PoseBusters,QuickVina 2,QuickVina 2,,,Box only,0,308,144,46.7532,148,15,307,23.93438557129056,17.506661945953965,68.01083194976673,
+posebusters,PoseBusters,s8,Trim Sprint,sprint,eighth,Reference when available,0,308,141,45.7792,149,0,307,1.4244057754273087,1.3638470647856593,1.9643865507096052,1
+posebusters,PoseBusters,s8-box,Trim Sprint,sprint,eighth,Box only,0,308,141,45.7792,149,0,307,1.4278771091853224,1.3587339976802468,1.9640938928350806,1
+posebusters,PoseBusters,s16,Trim Sprint,sprint,sixteenth,Reference when available,0,308,116,37.6623,124,0,307,1.3860047014630386,1.3116864319890738,1.9337647194042802,1
+posebusters,PoseBusters,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,308,116,37.6623,124,0,307,1.3874202943543512,1.32630885951221,1.9217674676328897,1
+posebusters,PoseBusters,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,308,104,33.7662,112,0,307,1.3932204337074674,1.3106997413560748,1.9770476501435041,0
+posebusters,PoseBusters,s32,Trim Sprint,sprint,thirtysecond,Reference when available,0,308,104,33.7662,112,0,307,1.3980961497084325,1.327353723347187,1.9922013944014907,0
+wierbowski,Wierbowski original,n8,Trim Cruise,cruise,eighth,Reference when available,178,178,50,28.0899,51,0,178,1.9832260815029064,1.842381177470088,2.777920661494136,1
+wierbowski,Wierbowski original,n4,Trim Cruise,cruise,quarter,Reference when available,178,178,50,28.0899,50,0,178,2.181102964357379,2.010894050821662,3.2101568542420864,0
+wierbowski,Wierbowski original,w1,Trim Deep,deep,full,Reference when available,178,178,50,28.0899,50,0,178,4.8828573261513215,3.7012998182326555,12.102173898369074,0
+wierbowski,Wierbowski original,n2,Trim Cruise,cruise,half,Reference when available,178,178,49,27.5281,49,0,178,2.515168456789734,2.297961044125259,3.678808522410691,0
+wierbowski,Wierbowski original,w4,Trim Deep,deep,quarter,Reference when available,178,178,49,27.5281,50,0,178,3.8136425097159035,2.7190955337136984,10.213541202247143,0
+wierbowski,Wierbowski original,w2,Trim Deep,deep,half,Reference when available,178,178,49,27.5281,49,0,178,4.147493196253696,3.0216504195705056,11.119025242514908,0
+wierbowski,Wierbowski original,w2-box,Trim Deep,deep,half,Box only,0,178,48,26.9663,48,0,178,2.6282424434203278,2.4390095905400813,3.7772843344137073,1
+wierbowski,Wierbowski original,w1-box,Trim Deep,deep,full,Box only,0,178,47,26.4045,47,0,178,3.5317176515602746,3.245518658310175,5.188609750941396,0
+wierbowski,Wierbowski original,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,178,46,25.8427,46,0,178,1.8563007506322158,1.7130543156526983,2.841980028897524,1
+wierbowski,Wierbowski original,q16-box,Trim Scout,scout,sixteenth,Box only,0,178,44,24.7191,44,0,178,1.6972811314319207,1.572354986332357,2.620334466919303,1
+wierbowski,Wierbowski original,n8-box,Trim Cruise,cruise,eighth,Box only,0,178,44,24.7191,45,0,178,1.956842645987073,1.8157844836823642,2.8892455212771893,0
+wierbowski,Wierbowski original,GNINA default,GNINA default,,,Box only,0,178,44,24.7191,45,2,178,63.16762776303189,39.569009131751955,211.51142382388934,
+wierbowski,Wierbowski original,s2,Trim Sprint,sprint,half,Reference when available,178,178,42,23.5955,42,0,178,1.8827566554183872,1.6948638828471303,2.982135637663305,1
+wierbowski,Wierbowski original,GNINA fast,GNINA fast,,,Box only,0,178,42,23.5955,43,2,178,48.820747939689255,24.73988611996174,199.83791493391618,
+wierbowski,Wierbowski original,s4,Trim Sprint,sprint,quarter,Reference when available,178,178,41,23.0337,41,0,178,1.550195421997374,1.4081460372544825,2.3714110674336553,1
+wierbowski,Wierbowski original,q8,Trim Scout,scout,eighth,Reference when available,178,178,41,23.0337,41,0,178,1.9012579109122076,1.752059486694634,2.7906028339639306,0
+wierbowski,Wierbowski original,n4-box,Trim Cruise,cruise,quarter,Box only,0,178,41,23.0337,43,0,178,2.193886107869781,2.0305374721065164,3.1865457016974688,0
+wierbowski,Wierbowski original,q8-box,Trim Scout,scout,eighth,Box only,0,178,40,22.4719,40,0,178,1.8001219756650122,1.681107968557626,2.7604165859520435,0
+wierbowski,Wierbowski original,q4-box,Trim Scout,scout,quarter,Box only,0,178,37,20.7865,37,0,178,2.023005868690193,1.8683364083990455,2.8843514043837786,0
+wierbowski,Wierbowski original,s32,Trim Sprint,sprint,thirtysecond,Reference when available,178,178,36,20.2247,36,0,178,1.3007693357838925,1.1939943367615342,2.0154555048793554,1
+wierbowski,Wierbowski original,s16,Trim Sprint,sprint,sixteenth,Reference when available,178,178,33,18.5393,34,0,178,1.3288601950187697,1.2060534320771694,1.9989284332841635,0
+wierbowski,Wierbowski original,s8,Trim Sprint,sprint,eighth,Reference when available,178,178,33,18.5393,33,0,178,1.4056160932071926,1.2855892265215516,2.055387206375599,0
+wierbowski,Wierbowski original,smina,smina,,,Box only,0,178,33,18.5393,33,9,178,59.73078645726017,24.79547507991083,300.01325645530596,
+wierbowski,Wierbowski original,s4-box,Trim Sprint,sprint,quarter,Box only,0,178,27,15.1685,27,0,178,1.4025134748852488,1.277750718407333,2.1366395642980933,1
+wierbowski,Wierbowski original,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,178,25,14.0449,26,0,178,1.2738160515423822,1.1633345084264874,1.9408839493989944,1
+wierbowski,Wierbowski original,s8-box,Trim Sprint,sprint,eighth,Box only,0,178,25,14.0449,26,0,178,1.3113964101079894,1.1891827951185405,1.9593881433829665,0
+wierbowski,Wierbowski original,QuickVina 2,QuickVina 2,,,Box only,0,178,24,13.4831,30,7,178,21.925896458516128,15.147609610110521,52.47863419121131,
+wierbowski,Wierbowski original,AutoDock Vina,AutoDock Vina,,,Box only,0,178,24,13.4831,29,20,178,71.34880938892661,24.467559230979532,300.06679322523996,
+wierbowski,Wierbowski original,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,178,20,11.2360,20,0,178,1.2789577636396867,1.1341523164883256,1.9732673158869147,0
+tide,Tide original,n2,Trim Cruise,cruise,half,Reference when available,33,33,18,54.5455,18,0,33,2.338560470154114,2.3225370654836297,3.1894262060523033,1
+tide,Tide original,w2,Trim Deep,deep,half,Reference when available,33,33,18,54.5455,18,0,33,5.500698856755414,3.5712330462411046,7.049945308826864,0
+tide,Tide original,w1-box,Trim Deep,deep,full,Box only,0,33,16,48.4848,16,0,33,3.3286783793715364,3.2747664907947183,4.3621119894087315,1
+tide,Tide original,w1,Trim Deep,deep,full,Reference when available,33,33,16,48.4848,16,0,33,6.279001947548805,4.170907597057521,8.554899106733501,0
+tide,Tide original,w2-box,Trim Deep,deep,half,Box only,0,33,15,45.4545,15,0,33,2.4386396318335426,2.3771611461415887,3.2201067013666034,1
+tide,Tide original,w4,Trim Deep,deep,quarter,Reference when available,33,33,15,45.4545,15,0,33,5.090087112321546,3.1442898251116276,6.570702439174056,0
+tide,Tide original,s8,Trim Sprint,sprint,eighth,Reference when available,33,33,14,42.4242,14,0,33,1.2855551135585164,1.2134773284196854,1.6929583679884672,1
+tide,Tide original,s2,Trim Sprint,sprint,half,Reference when available,33,33,14,42.4242,14,0,33,1.8077187517544988,1.794898801483214,2.6269279094412923,0
+tide,Tide original,n4,Trim Cruise,cruise,quarter,Reference when available,33,33,14,42.4242,14,0,33,1.9731686617896864,1.8605033615604043,2.6568059576675296,0
+tide,Tide original,s16,Trim Sprint,sprint,sixteenth,Reference when available,33,33,13,39.3939,13,0,33,1.235582778117422,1.1513420073315501,1.8024813951924443,1
+tide,Tide original,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,33,13,39.3939,13,0,33,1.6502919552396194,1.5816254476085305,2.2394177429378033,1
+tide,Tide original,q8,Trim Scout,scout,eighth,Reference when available,33,33,13,39.3939,13,0,33,1.6932468602828907,1.612312593497336,2.2215321948751807,0
+tide,Tide original,n8,Trim Cruise,cruise,eighth,Reference when available,33,33,13,39.3939,14,0,33,1.7817634266490738,1.67631680611521,2.311995130032301,0
+tide,Tide original,n8-box,Trim Cruise,cruise,eighth,Box only,0,33,12,36.3636,12,0,33,1.7660150323909791,1.647330505773425,2.4804301988333464,0
+tide,Tide original,GNINA fast,GNINA fast,,,Box only,0,33,12,36.3636,12,0,33,38.438529098251216,33.7798536978662,85.48449291102588,
+tide,Tide original,AutoDock Vina,AutoDock Vina,,,Box only,0,33,12,36.3636,12,0,33,51.8843168860132,32.62736445106566,159.73624087078497,
+tide,Tide original,GNINA default,GNINA default,,,Box only,0,33,12,36.3636,12,0,33,54.08420872349631,49.92565763182938,96.51654997980222,
+tide,Tide original,s32,Trim Sprint,sprint,thirtysecond,Reference when available,33,33,11,33.3333,11,0,33,1.2152662484370398,1.1540857469663024,1.822271203622222,1
+tide,Tide original,s4,Trim Sprint,sprint,quarter,Reference when available,33,33,11,33.3333,11,0,33,1.4709308173112345,1.4227422401309013,2.127902342006564,0
+tide,Tide original,smina,smina,,,Box only,0,33,11,33.3333,11,0,33,45.69771309453768,36.82094720797613,129.6593480091542,
+tide,Tide original,q8-box,Trim Scout,scout,eighth,Box only,0,33,10,30.3030,10,0,33,1.6094809382533033,1.5465059326961637,2.0584880812093616,1
+tide,Tide original,n4-box,Trim Cruise,cruise,quarter,Box only,0,33,10,30.3030,10,0,33,1.975930847876677,1.8975290590897202,2.613261280581355,0
+tide,Tide original,QuickVina 2,QuickVina 2,,,Box only,0,33,10,30.3030,10,1,33,23.192254121514093,20.494613918941468,56.80836684210226,
+tide,Tide original,s4-box,Trim Sprint,sprint,quarter,Box only,0,33,9,27.2727,9,0,33,1.301555128344758,1.2701625106856227,1.6500886362046003,1
+tide,Tide original,q4-box,Trim Scout,scout,quarter,Box only,0,33,9,27.2727,9,0,33,1.8315606266542366,1.7569078961387277,2.408668790012598,0
+tide,Tide original,s8-box,Trim Sprint,sprint,eighth,Box only,0,33,8,24.2424,8,0,33,1.2010291139171883,1.1560467155650258,1.6740475669503212,1
+tide,Tide original,q16-box,Trim Scout,scout,sixteenth,Box only,0,33,8,24.2424,8,0,33,1.4953875755044548,1.4190993150696158,1.95976079441607,0
+tide,Tide original,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,33,3,9.0909,3,0,33,1.1761210867852876,1.120264956727624,1.7138099316507578,1
+tide,Tide original,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,33,3,9.0909,3,0,33,1.1774274655758883,1.0971694914624095,1.738614683970809,0
+posex-added,PoseX-CD additions,w1,Trim Deep,deep,full,Reference when available,463,463,303,65.4428,307,0,459,4.407317460453735,3.677738937549293,9.991883091628551,1
+posex-added,PoseX-CD additions,w4,Trim Deep,deep,quarter,Reference when available,463,463,299,64.5788,301,0,459,3.3832325889751282,2.737021554261446,8.270917266607285,1
+posex-added,PoseX-CD additions,w2,Trim Deep,deep,half,Reference when available,463,463,298,64.3629,301,0,459,3.7086712143775524,3.059001258574426,8.855279120616615,0
+posex-added,PoseX-CD additions,n2,Trim Cruise,cruise,half,Reference when available,463,463,266,57.4514,274,0,459,2.2138445686228363,2.137002225033939,3.13119900226593,1
+posex-added,PoseX-CD additions,n4,Trim Cruise,cruise,quarter,Reference when available,463,463,265,57.2354,271,0,459,1.900072122623734,1.7881607441231608,2.617719003930688,1
+posex-added,PoseX-CD additions,s4,Trim Sprint,sprint,quarter,Reference when available,463,463,260,56.1555,264,0,459,1.394611657138565,1.345156827941537,1.9267131425440311,1
+posex-added,PoseX-CD additions,s2,Trim Sprint,sprint,half,Reference when available,463,463,257,55.5076,260,0,459,1.7025601374439912,1.6442322926595807,2.48826911021024,0
+posex-added,PoseX-CD additions,n8,Trim Cruise,cruise,eighth,Reference when available,463,463,251,54.2117,257,0,459,1.7129322151168531,1.6273168660700321,2.2976016020402312,0
+posex-added,PoseX-CD additions,s8,Trim Sprint,sprint,eighth,Reference when available,463,463,246,53.1317,246,0,459,1.2542091852078348,1.2006618389859796,1.7042921017855406,1
+posex-added,PoseX-CD additions,q8,Trim Scout,scout,eighth,Reference when available,463,463,241,52.0518,247,0,459,1.6361673932668626,1.5530739864334464,2.250525373965502,0
+posex-added,PoseX-CD additions,w1-box,Trim Deep,deep,full,Box only,0,463,203,43.8445,204,0,459,3.149533936019362,3.0612279884517193,4.667419268749654,1
+posex-added,PoseX-CD additions,s16,Trim Sprint,sprint,sixteenth,Reference when available,463,463,200,43.1965,204,0,459,1.1746078268695859,1.1158869955688715,1.5753495246171951,1
+posex-added,PoseX-CD additions,w2-box,Trim Deep,deep,half,Box only,0,463,195,42.1166,197,0,459,2.292225259222285,2.2008820082992315,3.2164999563246965,1
+posex-added,PoseX-CD additions,GNINA default,GNINA default,,,Box only,0,463,192,41.4687,210,0,459,51.88927437177472,43.527319027110934,117.97244477784261,
+posex-added,PoseX-CD additions,n4-box,Trim Cruise,cruise,quarter,Box only,0,463,184,39.7408,186,0,459,1.8819566549497915,1.7939407676458359,2.548826025798917,1
+posex-added,PoseX-CD additions,s32,Trim Sprint,sprint,thirtysecond,Reference when available,463,463,175,37.7970,176,0,459,1.1432892982776972,1.0892844079062343,1.5993979657068849,1
+posex-added,PoseX-CD additions,GNINA fast,GNINA fast,,,Box only,0,463,167,36.0691,180,0,459,35.87875196758621,27.063336118590087,101.34836420370266,
+posex-added,PoseX-CD additions,q4-box,Trim Scout,scout,quarter,Box only,0,463,164,35.4212,168,0,459,1.7452601274102115,1.6662773890420794,2.337432436645031,1
+posex-added,PoseX-CD additions,n8-box,Trim Cruise,cruise,eighth,Box only,0,463,162,34.9892,165,0,459,1.680304920911578,1.6021884707733989,2.2367519047111273,1
+posex-added,PoseX-CD additions,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,463,146,31.5335,149,0,459,1.5796901616338876,1.5037702210247517,2.101102593354881,1
+posex-added,PoseX-CD additions,q8-box,Trim Scout,scout,eighth,Box only,0,463,143,30.8855,145,0,459,1.5427596107234849,1.4765743874013424,2.051362960599363,1
+posex-added,PoseX-CD additions,q16-box,Trim Scout,scout,sixteenth,Box only,0,463,139,30.0216,140,0,459,1.444303428240867,1.37419144064188,1.9248954886570573,1
+posex-added,PoseX-CD additions,AutoDock Vina,AutoDock Vina,,,Box only,0,463,124,26.7819,128,6,459,52.196000903789034,30.782054756302387,200.96922606695443,
+posex-added,PoseX-CD additions,QuickVina 2,QuickVina 2,,,Box only,0,463,120,25.9179,125,5,459,20.87984507743671,19.504903216846287,45.56134262075648,
+posex-added,PoseX-CD additions,smina,smina,,,Box only,0,463,119,25.7019,124,0,459,41.74428864882362,28.2189388172701,134.62046666676179,
+posex-added,PoseX-CD additions,s4-box,Trim Sprint,sprint,quarter,Box only,0,463,113,24.4060,113,0,459,1.2510119754017568,1.2011622432619333,1.6567002227529883,1
+posex-added,PoseX-CD additions,s8-box,Trim Sprint,sprint,eighth,Box only,0,463,89,19.2225,89,0,459,1.1615660427815904,1.112528845667839,1.5326654314994812,1
+posex-added,PoseX-CD additions,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,463,77,16.6307,77,0,459,1.11889174474456,1.0723684169352055,1.4666690388694406,1
+posex-added,PoseX-CD additions,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,463,67,14.4708,67,0,459,1.1127185563197712,1.0505113629624248,1.53945202101022,1
+wierbowski-added,Wierbowski additions,w2,Trim Deep,deep,half,Reference when available,178,178,62,34.8315,64,0,177,4.7805803338076265,4.033494637347758,8.655256635509431,1
+wierbowski-added,Wierbowski additions,w4,Trim Deep,deep,quarter,Reference when available,178,178,61,34.2697,63,0,177,4.397642147690479,3.6274191113188863,8.300351144745946,1
+wierbowski-added,Wierbowski additions,w1,Trim Deep,deep,full,Reference when available,178,178,61,34.2697,65,0,177,5.555354483262504,4.7358045894652605,9.684615183621645,0
+wierbowski-added,Wierbowski additions,n4,Trim Cruise,cruise,quarter,Reference when available,178,178,60,33.7079,63,0,177,2.2851666104637802,2.15770280174911,3.550849945284426,1
+wierbowski-added,Wierbowski additions,n8,Trim Cruise,cruise,eighth,Reference when available,178,178,56,31.4607,61,0,177,2.068454360284206,1.9474752731621265,3.23510205745697,1
+wierbowski-added,Wierbowski additions,n2,Trim Cruise,cruise,half,Reference when available,178,178,54,30.3371,57,0,177,2.65462211489488,2.5226375171914697,3.873610162176192,0
+wierbowski-added,Wierbowski additions,GNINA default,GNINA default,,,Box only,0,178,52,29.2135,54,0,177,60.72041912454491,53.49662421923131,125.9705421817489,
+wierbowski-added,Wierbowski additions,q8,Trim Scout,scout,eighth,Reference when available,178,178,51,28.6517,55,0,177,1.9817752574838825,1.8503642873838544,3.074438212439418,1
+wierbowski-added,Wierbowski additions,s4,Trim Sprint,sprint,quarter,Reference when available,178,178,50,28.0899,52,0,177,1.59913197079263,1.5051306812092662,2.383216507732868,1
+wierbowski-added,Wierbowski additions,s2,Trim Sprint,sprint,half,Reference when available,178,178,49,27.5281,50,0,177,1.951113241577342,1.8982108747586608,2.631835101172328,0
+wierbowski-added,Wierbowski additions,s16,Trim Sprint,sprint,sixteenth,Reference when available,178,178,48,26.9663,50,0,177,1.350144373342437,1.2816870836541057,1.9374870909377933,1
+wierbowski-added,Wierbowski additions,n4-box,Trim Cruise,cruise,quarter,Box only,0,178,48,26.9663,49,0,177,2.287074591280461,2.169985572807491,3.476268943399191,1
+wierbowski-added,Wierbowski additions,w2-box,Trim Deep,deep,half,Box only,0,178,48,26.9663,49,0,177,2.7694543914364305,2.6595572270452976,4.167608798481524,0
+wierbowski-added,Wierbowski additions,w1-box,Trim Deep,deep,full,Box only,0,178,47,26.4045,50,0,177,3.778784753139115,3.669158199802041,5.369229631498456,0
+wierbowski-added,Wierbowski additions,GNINA fast,GNINA fast,,,Box only,0,178,47,26.4045,50,0,177,44.42238574893882,36.25784785859287,104.69723466224968,
+wierbowski-added,Wierbowski additions,n8-box,Trim Cruise,cruise,eighth,Box only,0,178,46,25.8427,48,0,177,2.036486257988391,1.928311231546104,3.3157227905467153,1
+wierbowski-added,Wierbowski additions,s8,Trim Sprint,sprint,eighth,Reference when available,178,178,44,24.7191,47,0,177,1.4393269958890091,1.3486738251522183,2.089391519315541,0
+wierbowski-added,Wierbowski additions,q4-box,Trim Scout,scout,quarter,Box only,0,178,43,24.1573,43,0,177,2.108628592816955,1.994644838385284,3.2737061101943254,0
+wierbowski-added,Wierbowski additions,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,178,40,22.4719,41,0,177,1.9291057072706141,1.7883619293570518,2.922431637533009,1
+wierbowski-added,Wierbowski additions,q8-box,Trim Scout,scout,eighth,Box only,0,178,35,19.6629,37,0,177,1.869093917199742,1.7444716142490506,3.036724084056914,1
+wierbowski-added,Wierbowski additions,s32,Trim Sprint,sprint,thirtysecond,Reference when available,178,178,32,17.9775,35,0,177,1.3157666552033127,1.237285646609962,1.9638160346075892,1
+wierbowski-added,Wierbowski additions,s4-box,Trim Sprint,sprint,quarter,Box only,0,178,29,16.2921,29,0,177,1.4287101227821688,1.3306505726650357,2.135421996936202,1
+wierbowski-added,Wierbowski additions,q16-box,Trim Scout,scout,sixteenth,Box only,0,178,29,16.2921,29,0,177,1.7533018060165357,1.6347717307507992,2.69813681114465,0
+wierbowski-added,Wierbowski additions,QuickVina 2,QuickVina 2,,,Box only,0,178,28,15.7303,29,13,177,24.967135300483598,23.75210363790393,48.52648280514404,
+wierbowski-added,Wierbowski additions,AutoDock Vina,AutoDock Vina,,,Box only,0,178,28,15.7303,29,12,177,72.26074697711573,44.161763987038285,300.0592619208619,
+wierbowski-added,Wierbowski additions,smina,smina,,,Box only,0,178,26,14.6067,27,2,177,55.69643168523118,42.539144090842456,148.526429111138,
+wierbowski-added,Wierbowski additions,s8-box,Trim Sprint,sprint,eighth,Box only,0,178,24,13.4831,26,0,177,1.3252586865387226,1.2673617396503687,1.8977374024689198,1
+wierbowski-added,Wierbowski additions,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,178,23,12.9213,23,0,177,1.2810153067006735,1.2187744658440351,1.9247016543522477,1
+wierbowski-added,Wierbowski additions,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,178,16,8.9888,17,0,177,1.2821160863590357,1.197190761566162,1.8791408156976104,0
+tide-added,Tide additions,n4,Trim Cruise,cruise,quarter,Reference when available,37,37,21,56.7568,21,0,37,1.999789601670125,1.9834729535505176,2.440960269421339,1
+tide-added,Tide additions,n2,Trim Cruise,cruise,half,Reference when available,37,37,21,56.7568,21,0,37,2.3609805848902545,2.312773520126939,3.0978437354788184,0
+tide-added,Tide additions,w2-box,Trim Deep,deep,half,Box only,0,37,21,56.7568,21,0,37,2.489497718048861,2.4635241702198982,3.14135358389467,1
+tide-added,Tide additions,s8,Trim Sprint,sprint,eighth,Reference when available,37,37,20,54.0541,20,0,37,1.3122879225458648,1.2690864969044924,1.8517461465671659,1
+tide-added,Tide additions,q8,Trim Scout,scout,eighth,Reference when available,37,37,20,54.0541,20,0,37,1.708766035987316,1.6748419823125005,2.059811469167471,0
+tide-added,Tide additions,n4-box,Trim Cruise,cruise,quarter,Box only,0,37,20,54.0541,21,0,37,2.009681753738708,2.024294347502291,2.548241663724184,1
+tide-added,Tide additions,w1-box,Trim Deep,deep,full,Box only,0,37,20,54.0541,20,0,37,3.4607898456019326,3.47172287479043,4.474588709883392,0
+tide-added,Tide additions,w2,Trim Deep,deep,half,Reference when available,37,37,20,54.0541,20,0,37,4.628454647102469,3.8562336517497897,9.59053683374077,0
+tide-added,Tide additions,w1,Trim Deep,deep,full,Reference when available,37,37,20,54.0541,20,0,37,5.434651474770461,4.449457684531808,11.300570130348206,0
+tide-added,Tide additions,s4,Trim Sprint,sprint,quarter,Reference when available,37,37,19,51.3514,19,0,37,1.4745086943479002,1.474140863865614,1.7844626046717167,0
+tide-added,Tide additions,n8,Trim Cruise,cruise,eighth,Reference when available,37,37,19,51.3514,19,0,37,1.7927723172800363,1.7583623956888914,2.1840402334928513,0
+tide-added,Tide additions,s2,Trim Sprint,sprint,half,Reference when available,37,37,19,51.3514,19,0,37,1.805624017416424,1.7527183080092072,2.3687311112880707,0
+tide-added,Tide additions,q4-box,Trim Scout,scout,quarter,Box only,0,37,19,51.3514,20,0,37,1.8493171063679699,1.8360539693385363,2.357683239504695,1
+tide-added,Tide additions,w4,Trim Deep,deep,quarter,Reference when available,37,37,19,51.3514,19,0,37,4.283112733574534,3.5824955832213163,9.160304388031363,0
+tide-added,Tide additions,GNINA default,GNINA default,,,Box only,0,37,19,51.3514,20,0,37,56.48169739582148,50.562364196870476,104.13037565303966,
+tide-added,Tide additions,s16,Trim Sprint,sprint,sixteenth,Reference when available,37,37,18,48.6486,18,0,37,1.2857499998314559,1.2201805682852864,2.223758733831346,1
+tide-added,Tide additions,GNINA fast,GNINA fast,,,Box only,0,37,18,48.6486,19,0,37,39.82718457567279,34.62270203931257,84.94268470117822,
+tide-added,Tide additions,s32,Trim Sprint,sprint,thirtysecond,Reference when available,37,37,17,45.9459,17,0,37,1.1956665929960641,1.1270845755934715,1.6965238470584154,1
+tide-added,Tide additions,n16-box,Trim Cruise,cruise,sixteenth,Box only,0,37,16,43.2432,16,0,37,1.6791981716162048,1.6222024373710155,2.3879883978515863,1
+tide-added,Tide additions,smina,smina,,,Box only,0,37,16,43.2432,17,0,37,49.49715063032518,36.87072640424594,152.52178278798237,
+tide-added,Tide additions,q8-box,Trim Scout,scout,eighth,Box only,0,37,14,37.8378,15,0,37,1.6066106569928091,1.575677638873458,1.834975010715425,1
+tide-added,Tide additions,n8-box,Trim Cruise,cruise,eighth,Box only,0,37,14,37.8378,15,0,37,1.7507405650827128,1.739252908155322,2.026903612539172,0
+tide-added,Tide additions,QuickVina 2,QuickVina 2,,,Box only,0,37,14,37.8378,15,3,37,23.43484353933584,22.052103335037827,50.50814787577838,
+tide-added,Tide additions,s8-box,Trim Sprint,sprint,eighth,Box only,0,37,13,35.1351,13,0,37,1.1843978436663747,1.1566649843007326,1.4136194912716746,1
+tide-added,Tide additions,q16-box,Trim Scout,scout,sixteenth,Box only,0,37,13,35.1351,13,0,37,1.5094780844158016,1.4489061534404755,2.2731636287644506,0
+tide-added,Tide additions,s4-box,Trim Sprint,sprint,quarter,Box only,0,37,12,32.4324,12,0,37,1.3145097861116803,1.2658720714971423,1.5596465338021517,0
+tide-added,Tide additions,AutoDock Vina,AutoDock Vina,,,Box only,0,37,12,32.4324,12,1,37,68.19840173779458,43.50500774104148,226.78974848706275,
+tide-added,Tide additions,s16-box,Trim Sprint,sprint,sixteenth,Box only,0,37,9,24.3243,9,0,37,1.177259639157234,1.1123203802853823,1.8726156931370497,1
+tide-added,Tide additions,s32-box,Trim Sprint,sprint,thirtysecond,Box only,0,37,4,10.8108,4,0,37,1.1426205753625647,1.0844382205978036,1.7354247495532036,1

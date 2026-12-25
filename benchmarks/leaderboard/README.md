@@ -1,11 +1,12 @@
 # Docking benchmark leaderboards
 
-The [current CPU study](../pareto/README.md) measures Trim profiles and five external configurations on the same machine. Use the [comparison](../pareto/COMPARISON.md), [per-profile results](../pareto/PROFILES.md) and [component analysis](../pareto/COMPONENTS.md) for 0.16.
+The [current CPU results](../trim/COMPARISON.md) compare Trim with five external configurations. The [reproduction guide](../trim/README.md) describes how we defined the box, used the reference ligand and timed each command.
 
 ## Archived studies
 
 | Results | Scope |
 | --- | --- |
+| [Trim 0.16 CPU comparison](../pareto/COMPARISON.md) | [Profiles](../pareto/PROFILES.md), [component tests](../pareto/COMPONENTS.md) and [protocol](../pareto/README.md) |
 | [Trim 0.15 release leaderboard](RELEASE.md) | Trim and external CPU configurations across all 2,772 frozen cases |
 | [Original CPU leaderboard](CPU.md) | Original CPU cohorts, extension results and AlignDockBench |
 | [Expanded CPU comparator campaign](EXPANDED_CPU.md) | Trim 0.14 and external configurations on the expanded roster |

@@ -17,9 +17,9 @@ Run the examples from the checkout after [installation](installation.md). Use a 
 
 ## Trim CPU docking
 
-Trim takes a receptor, a query molecule or library and a pocket definition. If a different bound molecule marks the pocket, supply it with `--site`. Trim can use its shape and elements during search and ranking.
+Trim docks a query ligand or a library into a known protein pocket. Supply either a search box or a reference ligand from a co-crystal structure. The reference ligand must be in the receptor’s coordinate frame.
 
-Choose the amount of work with `--profile`. Sprint and Scout use smaller searches and skip the neural vote. Cruise and Deep score a shortlist with three neural networks. Deep, the default, also generates conformers for flexible queries in occupied pockets. The [timing and accuracy tables](../benchmarks/pareto/PROFILES.md) cover single queries and libraries.
+`--profile` controls search and ranking. Sprint uses the native ranking. Scout rescores the candidates using protein–ligand interactions. Cruise adds a neural ensemble. Deep, the default, searches more extensively and can use the reference ligand to generate conformers for a flexible query. [Compare CPU settings](../benchmarks/trim/COMPARISON.md).
 
 Install the native refiner and Python dependencies using the [installation guide](installation.md). This example uses deposited benzamidine to define the site in trypsin. Benzamidine also appears in the query library, so treat this as an installation check. The deposited ligand supplies the site positions and elements.
 
@@ -37,11 +37,16 @@ For your own structures, provide a receptor PDB or mmCIF and an earlier bound li
   --ligand library.sdf --threads 4 --out-dir build/trim-library
 ```
 
-The site-guided workflow uses the site marker's heavy-atom positions and elements. In a retrospective evaluation, use a separate starting query conformer and keep the query's experimental pose for scoring. Use `--ligand library.smi` to dock a SMILES library or `--smiles 'NC(=N)c1ccccc1'` for a single query.
+Keep the query ligand’s experimental pose separate for evaluation. Use `--ligand library.smi` to read SMILES or `--smiles 'NC(=N)c1ccccc1'` for a single query. To compare the two modes on the same box, repeat the command with `--box-only` and a fresh output directory.
+
+```sh
+./bin/docking cpu --receptor protein.pdb --site earlier-binder.sdf --box-only \
+  --ligand library.sdf --threads 4 --out-dir build/trim-library-box
+```
 
 ### Dock with a search box
 
-When only the pocket center is known, supply `--center` and the box dimensions in Å. Trim uses native candidate search, wide Precision ranking, the Ballast and Rigging shortlist ensemble, and Fender. The center below corresponds to the trypsin example. Replace it with the coordinates in your receptor's frame.
+When you already know the box, supply its center and three edge lengths in Å. The example uses the trypsin pocket. For your own protein, use coordinates in your receptor’s frame and remove any bound reference ligand from the receptor.
 
 ```sh
 ./bin/docking cpu --receptor benchmarks/structures/3PTB.cif --chain A \
@@ -49,7 +54,7 @@ When only the pocket center is known, supply `--center` and the box dimensions i
   --ligand examples/ligands.smi --threads 4 --out-dir build/trim-box
 ```
 
-Use `--box-only --site earlier-binder.sdf` or `--box-only --cocrystal-instance ID` to keep the same bounds while disabling all further marker guidance. With a box, Scout, Cruise and Deep rank a broad set of candidates. Sprint uses the native archive.
+Use `--box-only --site earlier-binder.sdf` or `--box-only --cocrystal-instance ID` to compute the box from a reference ligand. Trim discards its coordinates and element types before docking.
 
 ### Inspect the poses
 

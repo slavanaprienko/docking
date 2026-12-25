@@ -1,8 +1,10 @@
-# Trim CPU benchmarks
+# Archived CPU measurements for Trim 0.16
+
+For the current release, see [Trim CPU results](../trim/COMPARISON.md) and the [reproduction guide](../trim/README.md).
 
 [CPU engines on one host](COMPARISON.md) · [Linux download](LINUX.md) · [Scoring on two platforms](REPLAY.md) · [Download CSV](comparison.csv) · [Single calls and libraries](PROFILES.md) · [What each component changes](COMPONENTS.md)
 
-All workflows start with the same receptor, independently prepared query and pocket source for each case. When a different molecule marks the site, any workflow can use that structure. All five external configurations use its bounding box. Trim can also use its coordinates and elements. Box controls measure the effect of that choice while keeping the bounds fixed.
+All workflows start with the same receptor, independently prepared query and pocket source for each case. When the receptor was crystallized with a different ligand, that reference ligand is available to every workflow. All five external configurations use its bounding box. Trim can also use its coordinates and elements. Box controls measure the effect of that choice while keeping the bounds fixed.
 
 The primary endpoint is a **physically valid first pose**. The first record must have a symmetry-aware heavy-atom RMSD of at most 2 Å and pass all 20 PoseBusters 0.4.4 checks. No separate relaxation follows the engine’s own processing. Every registered case stays in the denominator, including preparation failures, timeouts and unreadable outputs.
 

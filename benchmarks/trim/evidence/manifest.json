@@ -1,0 +1,34 @@
+{
+  "benchmark_commit": "22d906913bda78f3acb4683bff71ac641838d981",
+  "cases": "93e369d4c1c6014352f1b07d37c78afdbbcb638977f78b9195340a99e998e54c",
+  "checks": [
+    "mol_pred_loaded",
+    "mol_true_loaded",
+    "mol_cond_loaded",
+    "sanitization",
+    "molecular_formula",
+    "molecular_bonds",
+    "tetrahedral_chirality",
+    "double_bond_stereochemistry",
+    "bond_lengths",
+    "bond_angles",
+    "internal_steric_clash",
+    "aromatic_ring_flatness",
+    "double_bond_flatness",
+    "internal_energy",
+    "minimum_distance_to_protein",
+    "minimum_distance_to_organic_cofactors",
+    "minimum_distance_to_inorganic_cofactors",
+    "volume_overlap_with_protein",
+    "volume_overlap_with_organic_cofactors",
+    "volume_overlap_with_inorganic_cofactors"
+  ],
+  "comparator_cpu": "AMD EPYC 9575F 64-Core Processor",
+  "selection": "51daf1c7f07ae168fb5573e75ca85c971f50e229f42a0333d18e6be4b76abb18",
+  "sha256": {
+    "controls.csv.gz": "e5bf33f8f6337331508b9ccdaaf861950e76a21d6c0f90d8fed632bacc4ffd06",
+    "run.json": "396c3912b8902cabed9e019ed75759459366bd39aaa9620b72fc079961ee61cd",
+    "timings.csv.gz": "86eb01cd1d8a2f70a48025389b59f68e5087f755e743e9ed9257285c8598b226",
+    "verified.csv.gz": "565bedc77e2cb7c09023ce02947dc926096e1217ccaeca8410ded621e88257ca"
+  }
+}

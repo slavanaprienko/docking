@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="405" viewBox="0 0 990 405" role="img" aria-labelledby="title description">
+<title id="title">Valid first poses with and without a reference ligand</title>
+<desc id="description">Same boxes for 2,229 paired cross-docks. Trim Sprint goes from 14.0% to 29.0%. Trim Scout goes from 31.0% to 40.2%. Trim Cruise goes from 36.5% to 44.5%. Trim Deep goes from 38.4% to 49.3%.</desc>
+<rect x="1" y="1" width="988" height="403" rx="14" fill="#ffffff" stroke="#d1dce3"/>
+<g font-family="system-ui, -apple-system, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="31" y="44" font-size="24" font-weight="670" fill="#172c3c" text-anchor="start">What does the reference ligand add?</text>
+<text x="31" y="74" font-size="16" font-weight="450" fill="#4d6273" text-anchor="start">Valid first poses on 2,229 cross-docks with identical search boxes</text>
+<circle cx="38" cy="109" r="6" fill="white" stroke="#2859b0" stroke-width="3"/>
+<text x="55" y="114" font-size="15" font-weight="600" fill="#2859b0" text-anchor="start">Box only</text>
+<rect x="170" y="102" width="14" height="14" rx="2" fill="#06664f"/>
+<text x="194" y="114" font-size="15" font-weight="600" fill="#06664f" text-anchor="start">Reference ligand</text>
+<text x="947" y="114" font-size="15" font-weight="600" fill="#4d6273" text-anchor="end">Net change</text>
+<line x1="147.0" x2="147.0" y1="141" y2="358" stroke="#e3eaef"/>
+<text x="147.0" y="383" font-size="13" font-weight="440" fill="#4d6273" text-anchor="middle">0%</text>
+<line x1="272.4" x2="272.4" y1="141" y2="358" stroke="#e3eaef"/>
+<text x="272.4" y="383" font-size="13" font-weight="440" fill="#4d6273" text-anchor="middle">10%</text>
+<line x1="397.8" x2="397.8" y1="141" y2="358" stroke="#e3eaef"/>
+<text x="397.8" y="383" font-size="13" font-weight="440" fill="#4d6273" text-anchor="middle">20%</text>
+<line x1="523.2" x2="523.2" y1="141" y2="358" stroke="#e3eaef"/>
+<text x="523.2" y="383" font-size="13" font-weight="440" fill="#4d6273" text-anchor="middle">30%</text>
+<line x1="648.6" x2="648.6" y1="141" y2="358" stroke="#e3eaef"/>
+<text x="648.6" y="383" font-size="13" font-weight="440" fill="#4d6273" text-anchor="middle">40%</text>
+<line x1="774.0" x2="774.0" y1="141" y2="358" stroke="#e3eaef"/>
+<text x="774.0" y="383" font-size="13" font-weight="440" fill="#4d6273" text-anchor="middle">50%</text>
+<text x="31" y="171" font-size="17" font-weight="610" fill="#172c3c" text-anchor="start">Sprint</text>
+<line x1="321.96" x2="510.43" y1="165" y2="165" stroke="#8bafbb" stroke-width="5" stroke-linecap="round"/>
+<circle cx="321.96" cy="165" r="6" fill="white" stroke="#2859b0" stroke-width="3"/>
+<rect x="503.43" y="158" width="14" height="14" rx="2" fill="#06664f"/>
+<text x="306.96" y="170" font-size="15" font-weight="600" fill="#2859b0" text-anchor="end">14.0%</text>
+<text x="525.4300000000001" y="170" font-size="15" font-weight="600" fill="#06664f" text-anchor="start">29.0%</text>
+<text x="947" y="170" font-size="16" font-weight="610" fill="#172c3c" text-anchor="end">+335 hits</text>
+<text x="31" y="228" font-size="17" font-weight="610" fill="#172c3c" text-anchor="start">Scout</text>
+<line x1="535.75" x2="650.51" y1="222" y2="222" stroke="#8bafbb" stroke-width="5" stroke-linecap="round"/>
+<circle cx="535.75" cy="222" r="6" fill="white" stroke="#2859b0" stroke-width="3"/>
+<rect x="643.51" y="215" width="14" height="14" rx="2" fill="#06664f"/>
+<text x="520.75" y="227" font-size="15" font-weight="600" fill="#2859b0" text-anchor="end">31.0%</text>
+<text x="665.51" y="227" font-size="15" font-weight="600" fill="#06664f" text-anchor="start">40.2%</text>
+<text x="947" y="227" font-size="16" font-weight="610" fill="#172c3c" text-anchor="end">+204 hits</text>
+<text x="31" y="285" font-size="17" font-weight="610" fill="#172c3c" text-anchor="start">Cruise</text>
+<line x1="604.94" x2="704.52" y1="279" y2="279" stroke="#8bafbb" stroke-width="5" stroke-linecap="round"/>
+<circle cx="604.94" cy="279" r="6" fill="white" stroke="#2859b0" stroke-width="3"/>
+<rect x="697.52" y="272" width="14" height="14" rx="2" fill="#06664f"/>
+<text x="589.94" y="284" font-size="15" font-weight="600" fill="#2859b0" text-anchor="end">36.5%</text>
+<text x="719.52" y="284" font-size="15" font-weight="600" fill="#06664f" text-anchor="start">44.5%</text>
+<text x="947" y="284" font-size="16" font-weight="610" fill="#172c3c" text-anchor="end">+177 hits</text>
+<text x="31" y="342" font-size="17" font-weight="610" fill="#172c3c" text-anchor="start">Deep</text>
+<line x1="629.13" x2="764.72" y1="336" y2="336" stroke="#8bafbb" stroke-width="5" stroke-linecap="round"/>
+<circle cx="629.13" cy="336" r="6" fill="white" stroke="#2859b0" stroke-width="3"/>
+<rect x="757.72" y="329" width="14" height="14" rx="2" fill="#06664f"/>
+<text x="614.13" y="341" font-size="15" font-weight="600" fill="#2859b0" text-anchor="end">38.4%</text>
+<text x="779.72" y="341" font-size="15" font-weight="600" fill="#06664f" text-anchor="start">49.3%</text>
+<text x="947" y="341" font-size="16" font-weight="610" fill="#172c3c" text-anchor="end">+241 hits</text>
+</g></svg>

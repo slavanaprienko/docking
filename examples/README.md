@@ -21,7 +21,7 @@ Use the same library to compare profiles. This example keeps the three-model vot
   --modes 1 --threads 1 --out-dir build/example-cruise
 ```
 
-The [four-profile workflow](../docs/workflows.md#trim-cpu-docking) compares all four defaults. For measured differences in accuracy and throughput, see the [CPU profile tables](../benchmarks/pareto/PROFILES.md).
+The [four-profile workflow](../docs/workflows.md#trim-cpu-docking) compares all four defaults. See the [CPU profile tables](../benchmarks/trim/COMPARISON.md) for accuracy and time per command in both modes.
 
 For a known box with no positioned site ligand, use the same receptor and supply the box coordinates.
 

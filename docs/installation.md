@@ -4,19 +4,19 @@ Each CPU download includes the Docking source, fitted weights, examples, benchma
 
 ## Use a prebuilt CPU package
 
-Choose one package and download [SHA256SUMS](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/SHA256SUMS).
+Choose one package and download [SHA256SUMS](https://github.com/slavanaprienko/docking/releases/download/v0.17.0/SHA256SUMS).
 
 | Platform | Complete download | Requirements |
 |---|---|---|
-| Linux x86-64 | [docking-0.16.0-Linux-x86_64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-Linux-x86_64.tar.gz) | Tested on Ubuntu 24.04. The binaries reference symbols up to GLIBC_2.35 and GLIBCXX_3.4.32. |
-| macOS on Apple Silicon | [docking-0.16.0-Darwin-arm64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-Darwin-arm64.tar.gz) | macOS 14 or later. Apple has not notarized this build. |
+| Linux x86-64 | [docking-0.17.0-Linux-x86_64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.17.0/docking-0.17.0-Linux-x86_64.tar.gz) | Tested on Ubuntu 24.04. The binaries reference symbols up to GLIBC_2.35 and GLIBCXX_3.4.32. |
+| macOS on Apple Silicon | [docking-0.17.0-Darwin-arm64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.17.0/docking-0.17.0-Darwin-arm64.tar.gz) | macOS 14 or later. Apple has not notarized this build. |
 
-The [Linux comparison](../benchmarks/pareto/LINUX.md) tests the four profiles with the distributed binaries, using a 1/16 budget for Scout and the default budgets for the others. The main benchmark measures source builds tuned for the host CPU.
+The [CPU comparison](../benchmarks/trim/COMPARISON.md) uses the Linux binaries in this release. A local build can produce different poses because of compiler and CPU differences.
 
 In the download directory, verify the file that matches your machine and unpack it.
 
 ```sh
-package="docking-0.16.0-$(uname -s)-$(uname -m)"
+package="docking-0.17.0-$(uname -s)-$(uname -m)"
 grep -F "  $package.tar.gz" SHA256SUMS | shasum -a 256 -c - &&
   tar -xzf "$package.tar.gz" &&
   cd "$package"
@@ -26,10 +26,10 @@ On Linux, `sha256sum -c -` also works in place of `shasum -a 256 -c -`. Continue
 
 ## Build the native engine
 
-For a source build, unpack the [0.16.0 source](https://github.com/slavanaprienko/docking/releases/download/v0.16.0/docking-0.16.0-source.tar.gz) or clone the release.
+For a source build, unpack the [0.17.0 source](https://github.com/slavanaprienko/docking/releases/download/v0.17.0/docking-0.17.0-source.tar.gz) or clone the release.
 
 ```sh
-git clone --branch v0.16.0 --depth 1 https://github.com/slavanaprienko/docking.git
+git clone --branch v0.17.0 --depth 1 https://github.com/slavanaprienko/docking.git
 cd docking
 ```
 
@@ -96,9 +96,10 @@ For a source build, enable both CMake switches above. Skip CTest with prebuilt b
 
 ```sh
 ctest --test-dir build --output-on-failure
-python -m unittest benchmarks.pareto.test_analysis benchmarks.pareto.test_measure
-python -m benchmarks.pareto --check
-python -m benchmarks.pareto --table nine
+python -m unittest discover -s benchmarks/trim -t .
+python -m unittest benchmarks.box.test_clock benchmarks.box.test_audit
+python -m benchmarks.trim --check
+./bin/docking profiles --all
 python -m unittest discover -s tests -p 'test_*.py'
 python -m unittest discover -s docking/refine -t . -p 'test_*.py'
 ```
@@ -138,14 +139,14 @@ cpack --config build-distribution/CPackConfig.cmake -B build-distribution/dist
 
 ## Build a combined CPU archive
 
-The [release](https://github.com/slavanaprienko/docking/releases/tag/v0.16.0) also provides small native-only downloads for the [standalone C++ examples](native-package.md). For a full Trim download, the packaging tool combines the corresponding native archive and a Git snapshot. It checks the platform headers and version, compares the three packaged native models and installs only the four required binaries under `build/`. Run these commands at the release tag after building the native archive.
+The [release](https://github.com/slavanaprienko/docking/releases/tag/v0.17.0) also provides small native-only downloads for the [standalone C++ examples](native-package.md). For a full Trim download, the packaging tool combines the corresponding native archive and a Git snapshot. It checks the platform headers and version, compares the three packaged native models and installs only the four required binaries under `build/`. Run these commands at the release tag after building the native archive.
 
 ```sh
 dist=build-distribution/dist
-git archive --format=tar.gz --prefix=docking-0.16.0-source/ \
-  -o "$dist/docking-0.16.0-source.tar.gz" v0.16.0
-python3 cmake/bundle.py "$dist/docking-0.16.0-source.tar.gz" \
-  "$dist/docking-native-0.16.0-$(uname -s)-$(uname -m).tar.gz" "$dist"
+git archive --format=tar.gz --prefix=docking-0.17.0-source/ \
+  -o "$dist/docking-0.17.0-source.tar.gz" v0.17.0
+python3 cmake/bundle.py "$dist/docking-0.17.0-source.tar.gz" \
+  "$dist/docking-native-0.17.0-$(uname -s)-$(uname -m).tar.gz" "$dist"
 ```
 
 Use the native download for the same platform and release version. Rebuilding with host-specific compiler options can change run time and individual predictions.

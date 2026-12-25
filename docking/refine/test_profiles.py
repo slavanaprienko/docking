@@ -28,9 +28,9 @@ class ProfileTests(unittest.TestCase):
         return run.call_args.args[0]
 
     def test_cli_summary_matches_inference(self):
-        from benchmarks.pareto.presets import PRESETS
+        from benchmarks.trim.config import DEFAULTS
         from benchmarks.pareto.run import recipe
-        self.assertEqual([recipe(code) for code in PRESETS],
+        self.assertEqual([recipe(code) for code in DEFAULTS],
                          [(k, profile.budget, False) for k, profile in PROFILES.items()])
 
     def test_default_and_overrides(self):
@@ -93,7 +93,17 @@ class ProfileTests(unittest.TestCase):
                 with self.subTest(profile=profile):
                     one, first = invoke(profile, 1)
                     many, top = invoke(profile, 9)
-                    box, _ = invoke(profile, 1, "--box-only")
+                    box, chosen = invoke(profile, 1, "--box-only")
+                    box_many, top_box = invoke(profile, 9, "--box-only")
+                    self.assertEqual(chosen, top_box)
+                    self.assertEqual(box["models"], box_many["models"])
+                    self.assertFalse({"sounder", "gannet", "helm"} & one["models"].keys())
+                    if profile == "sprint":
+                        self.assertNotIn("box_selector", box)
+                    else:
+                        self.assertEqual(box["box_selector"], "passage")
+                        self.assertTrue({"sounder", "gannet"} <= box["models"].keys())
+                        self.assertEqual(box["ensemble"], bool(box["box_coefficients"][0]))
                     self.assertEqual(first, top)
                     self.assertTrue(one["rosette"] and many["rosette"])
                     self.assertFalse(box["rosette"] or box["site_extra"] or box["quay"])

@@ -92,11 +92,6 @@ def main():
         else:
             path.write_text(content)
             print("Updated", name)
-    if args.check:
-        from .view import check_readme
-        check_readme((ROOT / "comparison.csv").read_text(encoding="utf-8"),
-                     (ROOT.parents[1] / "README.md").read_text(encoding="utf-8"))
-        print("Verified both CPU tables in README.md")
     if not baselines:
         if args.check:
             from .view import check_bundled

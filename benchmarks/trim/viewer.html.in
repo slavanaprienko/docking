@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trim 0.17 · CPU docking results</title>
+<style>
+:root{--ink:#172c3c;--muted:#4f6472;--paper:#fff;--rule:#d8e1e6;--box:#2859b0;--ref:#06664f;--other:#a05023}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,sans-serif;color:var(--ink);background:#f3f6f7;font-variant-numeric:tabular-nums}
+main{max-width:1240px;margin:auto;padding:32px 38px 64px}
+header,.row,nav,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(27px,3.1vw,39px);line-height:1.17;letter-spacing:-.038em}
+h2{font-size:20px;letter-spacing:-.02em}
+header small{color:var(--ref);font-weight:720;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:9px}
+.lead{margin:10px 0 22px;max-width:930px}
+p,small{color:var(--muted)}
+a{color:#17527e;text-underline-offset:.18em}
+button,select{font:inherit;font-size:14px;cursor:pointer;background:var(--paper);border:1px solid #a8b8c2;padding:8px 12px;border-radius:6px;color:var(--ink);font-weight:600}
+button:hover,select:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,svg [tabindex]:focus{outline:3px solid #eca339;outline-offset:3px}
+nav{justify-content:flex-start;gap:15px 22px;padding:19px 0;border-top:1px solid var(--rule)}
+nav label{color:var(--muted);font-size:13px;font-weight:600;max-width:100%}
+nav select{display:block;margin-top:5px;max-width:100%}
+nav label:first-child select{width:306px}
+#switch{display:flex;align-items:center;gap:6px;align-self:flex-end;min-height:40px;color:var(--ink);font-size:14px}
+input{width:17px;height:17px;accent-color:var(--ref)}
+.paper{background:#fff;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:0 0 26px;box-shadow:0 2px 4px #34425705}
+#scope{padding:20px 24px 3px}
+#numbers{font-size:14px;margin-top:4px}
+.legend{justify-content:flex-start;gap:11px 20px;font-size:13px}
+.legend span{display:inline-flex;gap:7px;align-items:center}
+i{display:inline-block;width:12px;height:12px;flex-shrink:0}
+.box i{border:3px solid var(--box);border-radius:100%}
+.ref i{background:var(--ref);border-radius:2px}
+.other i{transform:rotate(45deg) scale(.8);background:var(--other)}
+.vis{display:grid;grid-template-columns:minmax(0,1fr) 273px;gap:14px;padding:6px 23px 23px}
+#plot{width:100%;height:350px;display:block;overflow:visible}
+#plot text{font-size:12px;fill:var(--muted);font-family:inherit}
+#plot .name{font-weight:600;fill:var(--ink);paint-order:stroke;stroke:white;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+#plot path,#plot line{vector-effect:non-scaling-stroke}
+#plot [role=button]{cursor:pointer}
+#detail{background:#f2f6f6;border-radius:9px;margin-top:12px;padding:19px 18px;align-self:stretch}
+#detail b{font-size:21px;letter-spacing:-.03em}
+#detail .hero{font-weight:680;font-size:37px;line-height:1.1;margin-top:21px;letter-spacing:-.04em}
+#detail p{font-size:13px}
+#stats{display:grid;grid-template-columns:1fr auto;gap:3px 14px;margin:14px 0;font-size:13px}
+#stats span:nth-child(even){font-weight:650}
+code{font-size:12px;white-space:normal;overflow-wrap:anywhere}
+#detail code{border-top:1px solid #c6d3d6;display:block;padding-top:12px;line-height:1.6}
+#caption{padding:14px 24px;border-top:1px solid var(--rule);font-size:13px}
+#data{padding:0}
+.tools{padding:17px 22px 9px}
+.scroll{overflow:auto}
+table{width:100%;white-space:nowrap;border-spacing:0;border-collapse:collapse;font-size:14px;text-align:right}
+td,th{border-bottom:1px solid #e3eaef;padding:10px 14px 10px 4px}
+td:first-child,th:first-child{padding-left:22px}
+td:last-child,th:last-child{padding-right:22px}
+th{font-size:12px;font-weight:640;color:var(--muted)}
+td:nth-child(-n+2),th:nth-child(-n+2){text-align:left}
+th button,td button{background:none;border:none;color:inherit;font-size:inherit;padding:4px 1px;text-align:inherit}
+td button{text-underline-offset:3px}
+td button:hover,th button:hover{text-decoration:underline}
+tr[aria-selected=true]{background:#eaf2f5}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f2f7f8}
+td i{margin-right:7px}
+tbody tr:last-child td{border-bottom:none}
+footer{max-width:940px}
+footer p{margin:8px 0;font-size:14px}
+@media(max-width:940px){main{padding:23px 17px 50px}.vis{grid-template-columns:1fr}#detail{margin:0}#detail .hero{margin-top:9px}#stats{grid-template-columns:1fr auto 1fr auto}#plot{height:311px}}
+@media(max-width:540px){.vis{padding:5px 13px 14px}#scope,#caption,.tools{padding:14px}nav{gap:9px}nav label:not(#switch),nav select,nav label:first-child select{width:100%}#stats{grid-template-columns:1fr auto}#plot{height:294px}#numbers{font-size:13px}.legend{gap:8px 12px}#scope{gap:9px}}
+</style>
+<main>
+<header>
+ <div><small>Docking 0.17 · CPU benchmarks</small><h1>First-pose accuracy and speed</h1></div>
+ <a href="https://github.com/slavanaprienko/docking/tree/v0.17.0/benchmarks/trim">Protocol and evidence</a>
+</header>
+<p class="lead">Compare Trim with other CPU engines, then see how much a co-crystallized reference ligand helps.</p>
+<nav aria-label="Comparison filters">
+ <label>Benchmark<select id="panel"></select></label>
+ <label>Trim input<select id="mode"><option value="both">Both modes</option><option value="box">Box only</option><option value="ref">Reference when available</option></select></label>
+ <label>Trim settings<select id="view"><option value="preset">Profile defaults</option><option value="frontier">Observed frontier</option><option value="all">All measured budgets</option></select></label>
+ <label id="switch"><input type="checkbox" id="controls" checked>Other CPU engines</label>
+</nav>
+<section class="paper" aria-labelledby="heading">
+ <div id="scope" class="row"><div><h2 id="heading"></h2><p id="numbers"></p></div>
+ <div class="legend"><span class="box"><i></i>Trim · box only</span><span class="ref"><i></i>Trim · reference</span><span class="other"><i></i>Other engines</span></div></div>
+ <div class="vis">
+  <svg id="plot" role="group" aria-label="Mean command time and fraction of physically valid first poses"></svg>
+  <aside id="detail" aria-live="polite"><b id="engine"></b><p id="modeinfo"></p>
+    <div class="hero" id="rate"></div><p id="count"></p><div id="stats"></div><code id="flags"></code></aside>
+ </div>
+ <p id="caption">Faster settings appear to the left on a logarithmic time scale. Higher points mean more valid first poses. Select a point or table row for its exact settings.</p>
+</section>
+<section class="paper" id="data" aria-labelledby="rowsTitle">
+ <div class="row tools"><h2 id="rowsTitle">Measured settings</h2><button id="download">Save visible rows as CSV</button></div>
+ <div class="scroll">
+  <table aria-label="Accuracy and elapsed time"><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table>
+ </div>
+</section>
+<footer>
+<h2>How to read the results</h2>
+<p>A hit requires symmetry-aware heavy-atom RMSD ≤2 Å and all 20 PoseBusters checks on the first pose. We requested up to nine poses, counted failures as misses and applied no separate relaxation.</p>
+<p id="explain"></p>
+<p>For box-only docking, pass the center and dimensions with <code>--center</code> and <code>--size</code>. To dock with a reference ligand, supply its bound pose with <code>--site reference.sdf</code>. Add <code>--box-only</code> to use it only to define the box.</p>
+<p>Each process ran with one pinned CPU thread. Trim ran on an {{CPU}}. The other programs ran separately on an AMD EPYC 9575F. The clock includes command startup, preparation inside the command, search, ranking and output. Timing statistics use the same cases across all settings, including timeouts.</p>
+<p>The frontier is calculated separately for each input mode across the measured Trim settings. A setting drops out if another is at least as fast and accurate, with a strict improvement in either measure. Small differences may vary across receptor groups and machines.</p>
+<p><a href="https://github.com/slavanaprienko/docking-benchmarks/tree/22d906913bda78f3acb4683bff71ac641838d981">Independent benchmark suite</a> · <a href="https://github.com/slavanaprienko/docking/releases/tag/v0.17.0">Download Trim</a></p>
+</footer>
+</main>
+<script type="application/json" id="evidence">{{PANELS}}</script>
+<script>
+'use strict'
+const $ = key=>document.getElementById(key)
+const panels=JSON.parse($('evidence').textContent)
+const colors={box:'#2859b0',ref:'#06664f',other:'#a05023'}
+const num=n=>n.toLocaleString('en-US')
+const format=r=>(r.hits*100/r.n).toFixed(1)+'%'
+const desc=r=>r.reference?'Reference':'Box only'
+const fields=[['engine','CPU engine'],['kind','Input'],['budget','Budget'],['hits','Valid top-1'],['near','Within 2 Å'],['errors','Errors'],['mean','Mean s'],['median','Median s'],['p95','P95 s']]
+let rows=[],selected='',sort='hits',sign=-1
+for(const [k,v] of Object.entries(panels)) $('panel').add(new Option(v.title,k))
+function svg(tag,attrs,parent=$('plot'),value){
+ const e=document.createElementNS('http://www.w3.org/2000/svg',tag)
+ for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v))
+ if(value!=null)e.textContent=value
+ parent.append(e)
+ return e
+}
+function select(k){
+ const r=rows.find(r=>r.key===k)
+ if(!r)return
+ selected=r.key
+ $('engine').textContent=r.engine
+ $('modeinfo').textContent=desc(r)+(r.trim?' · '+r.budget+' budget':'')
+ $('rate').textContent=format(r)
+ $('count').textContent=num(r.hits)+' of '+num(r.n)+' valid first poses'
+ $('stats').replaceChildren()
+ for(const x of ['Mean',r.mean.toFixed(3)+' s','Median',r.median.toFixed(3)+' s','95th percentile',r.p95.toFixed(3)+' s','Errors',num(r.errors)]){
+  const e=document.createElement('span');e.textContent=x;$('stats').append(e)
+ }
+ $('flags').textContent=r.trim?r.flags:'See the independent benchmark suite for this command.'
+ for(const el of $('rows').children)el.setAttribute('aria-selected',el.dataset.key===selected)
+ for(const el of $('plot').querySelectorAll('[data-key]')){
+  const active=el.dataset.key===selected
+  el.querySelector('circle').setAttribute('stroke',active?'#142f41':'transparent')
+  el.setAttribute('aria-pressed',active)
+ }
+}
+function draw(){
+ const plot=$('plot')
+ const w=plot.clientWidth,h=plot.clientHeight
+ if(!w||!rows.length)return
+ plot.setAttribute('viewBox',[0,0,w,h].join(' '))
+ plot.replaceChildren()
+ const pad=52, end=w-20, top=27, bottom=h-56
+ const low=Math.min(...rows.map(r=>r.mean)),high=Math.max(...rows.map(r=>r.mean))
+ const a=Math.log10(low)-.085,b=Math.log10(high)+.105
+ const x=t=>pad+(Math.log10(t)-a)/(b-a)*(end-pad)
+ const ceiling=Math.max(10,Math.ceil(Math.max(...rows.map(r=>100*r.hits/r.n))/10)*10)
+ const y=r=>bottom-(bottom-top)*r/ceiling
+ const step=ceiling>65?20:10
+ for(let j=0;j<=ceiling;j+=step){
+  svg('line',{x1:pad,x2:end,y1:y(j),y2:y(j),stroke:'#dee6ea'})
+  svg('text',{x:pad-10,y:y(j)+4,'text-anchor':'end'},plot,j+'%')
+ }
+ const times=[]
+ for(let i=Math.floor(a);i<=Math.ceil(b);i++)for(const d of [1,1.25,1.5,2,2.5,3,4,5,6,8]){
+  const t=d*10**i,u=x(t)
+  if(u>=pad&&u<=end&&(!times.length||u-times.at(-1)>50)){
+   times.push(u)
+   svg('line',{x1:u,x2:u,y1:bottom,y2:bottom+5,stroke:'#708495'})
+   svg('text',{x:u,y:bottom+21,'text-anchor':'middle'},plot,String(Number(t.toPrecision(3))))
+  }
+ }
+ svg('text',{x:pad,y:13},plot,'Valid first poses')
+ svg('text',{x:(pad+end)/2,y:h-7,'text-anchor':'middle'},plot,'Mean seconds per case')
+ const used=[]
+ for(const r of [...rows].sort((a,b)=>b.hits-a.hits)){
+  const x0=x(r.mean),y0=y(100*r.hits/r.n),color=colors[r.kind]
+  const item=svg('g',{transform:'translate('+x0+','+y0+')',role:'button',tabindex:0,'data-key':r.key,
+      'aria-label':[r.engine,desc(r),r.budget,format(r),r.mean.toFixed(3)+' seconds'].join(', ')})
+  svg('title',{},item,[r.engine,r.budget,desc(r),format(r),r.mean.toFixed(3)+' s'].filter(Boolean).join(' · '))
+  svg('circle',{r:10,stroke:'transparent','stroke-width':1.6,fill:'transparent'},item)
+  if(r.kind==='box')svg('circle',{r:5,stroke:color,'stroke-width':3,fill:'#fff'},item)
+  else svg('rect',{x:-5.5,y:-5.5,width:11,height:11,rx:1.6,fill:color,
+       transform:r.trim?'rotate(0)':'rotate(45)',stroke:'#fff','stroke-width':1},item)
+  item.onmouseenter=item.onclick=item.onfocus=()=>select(r.key)
+  item.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(r.key)}}
+  if(w<455 || r.trim&&!r.preset)continue
+  const label=r.engine.replace('Trim ','').replace('AutoDock ','')
+  const len=label.length*7.4
+  // Keep labels beside their points. In a tight cluster, center them above or below.
+  for(const [x1,dy,anchor] of [[x0+14,4,'start'],[x0-14-len,4,'end'],
+         [x0-len/2,-13,'middle'],[x0-len/2,21,'middle']]){
+   const line=y0+dy,x2=x1+len
+   if(line<25||line>bottom||x1<pad||x2>end+8)continue
+   if(used.some(l=>l[0]<x2+5&&l[1]>x1-5&&Math.abs(l[2]-line)<16))continue
+   if(rows.some(o=>o!==r&&x(o.mean)>=x1-10&&x(o.mean)<=x2+10&&Math.abs(y(100*o.hits/o.n)-line+4)<13))continue
+   used.push([x1,x2,line])
+   const px=anchor==='middle'?x0:anchor==='end'?x2:x1
+   svg('text',{x:px,y:line,class:'name','text-anchor':anchor},plot,label)
+   break
+  }
+ }
+ select(selected)
+}
+function table(){
+ $('columns').replaceChildren();$('rows').replaceChildren()
+ for(const [key,title] of fields){
+  const th=document.createElement('th'),btn=document.createElement('button')
+  if(sort===key)th.setAttribute('aria-sort',sign===1?'ascending':'descending')
+  btn.textContent=title+(sort===key?(sign===1?' ↑':' ↓'):'')
+  btn.onclick=()=>{sign=sort===key?-sign:(['hits','near'].includes(key)?-1:1);sort=key;table();select(selected)}
+  th.append(btn);$('columns').append(th)
+ }
+ function val(r){return sort==='kind'?desc(r):sort==='budget'?(r.budget==='full'?1:1/Number(r.budget.slice(2)||'Infinity')):r[sort]}
+ rows.sort((a,b)=>sign*(typeof val(a)==='number'?val(a)-val(b):val(a).localeCompare(val(b)))||a.mean-b.mean)
+ for(const r of rows){
+  const tr=$('rows').insertRow();tr.dataset.key=r.key;tr.onclick=()=>select(r.key)
+  const td=tr.insertCell(),btn=document.createElement('button')
+  td.className=r.kind;td.append(document.createElement('i'));btn.textContent=r.engine;td.append(btn)
+  for(const t of [desc(r),r.budget||'n/a',num(r.hits)+' ('+format(r)+')',num(r.near),num(r.errors),
+                  r.mean.toFixed(3),r.median.toFixed(3),r.p95.toFixed(3)])tr.insertCell().textContent=t
+ }
+}
+function update(){
+ const panel=panels[$('panel').value],n=panel.rows[0].n,guided=Math.max(...panel.rows.map(r=>r.guided))
+ if(!guided&&$('mode').value==='ref')$('mode').value='box'
+ $('mode').querySelector('option[value=ref]').disabled=!guided
+ const policy=$('mode').value,view=$('view').value
+ rows=panel.rows.filter(r=>r.trim?(!r.reference||guided)&&(policy==='both'||r.kind===policy)
+     &&(view==='all'||r[view]):$('controls').checked)
+ for(const k of Object.keys(colors))document.querySelector('.legend .'+k).style.display=rows.some(r=>r.kind===k)?'inline-flex':'none'
+ $('heading').textContent=panel.title
+ $('numbers').textContent=num(n)+' cases · '+num(rows[0].timed)+' timed calls per setting'
+ $('explain').textContent=guided?
+   'A co-crystallized reference ligand defines the box in '+num(guided)+' cases. Reference-guided Trim uses the same box and also uses the ligand’s heavy-atom coordinates and element types.'+
+   (n>guided?' Both modes use only the box on the remaining '+num(n-guided)+' cases.':''):
+   'This panel has no independent reference ligand. The two Trim modes issue the same box-only command, so the results appear once.'
+ table();selected=rows[0].key;draw()
+}
+for(const k of ['panel','view','controls','mode'])$(k).onchange=update
+$('download').onclick=()=>{
+ const columns=['panel','engine','kind','budget','n','guided','hits','near','errors','timed','mean','median','p95','flags']
+ const quote=s=>'"'+String(s).replaceAll('"','""')+'"'
+ const file=[columns.join(','),...rows.map(r=>columns.map(k=>quote(k==='panel'?$('panel').value:r[k])).join(','))].join('\n')
+ const url=URL.createObjectURL(new Blob([file],{type:'text/csv;charset=utf-8'}))
+ const e=document.createElement('a');e.href=url;e.download='trim-'+$('panel').value+'.csv';e.click()
+ setTimeout(()=>URL.revokeObjectURL(url),500)
+}
+new ResizeObserver(draw).observe($('plot'))
+update()
+</script>
+</html>

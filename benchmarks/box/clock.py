@@ -25,7 +25,6 @@ from time import perf_counter
 
 from benchmarks.pareto.run import THREAD_VARS, arguments, cases, molecule, order, recipe
 from benchmarks.pareto.stage import PANELS, sha
-from .arena import problems
 
 
 @dataclass(frozen=True)
@@ -51,20 +50,29 @@ def stamp():
     return datetime.now(timezone.utc).isoformat()
 
 
-def identity(root):
-    hashes = {}
-    paths = [
-        root / "bin/docking",
-        root / "build/docking-pose-archive",
-        *sorted((root / "build").glob("libdocking-rigid.*")),
-    ]
-    for p in paths:
-        hashes[str(p.relative_to(root))] = sha(p)
+def source_identity(root):
+    """Identify the code and model data without requiring the measured Linux binaries."""
+    paths = (
+        "bin/docking",
+        "docking/refine/tiller.json",
+        "benchmarks/run.py",
+        "benchmarks/dock_shortlist.py",
+        "benchmarks/pose_ranking/archive.py",
+        "benchmarks/pose_ranking/history.py",
+    )
+    hashes = {p: sha(root / p) for p in paths}
     for d, pattern in (("docking", "*.py"), ("benchmarks/weights", "*")):
         items = [(str(f.relative_to(root)), sha(f)) for f in sorted((root / d).rglob(pattern)) if f.is_file()]
         if not items:
             raise ValueError("Incomplete engine tree")
         hashes[d] = sha256(json.dumps(items).encode()).hexdigest()
+    return hashes
+
+
+def identity(root):
+    hashes = source_identity(root)
+    for p in (root / "build/docking-pose-archive", *sorted((root / "build").glob("libdocking-rigid.*"))):
+        hashes[str(p.relative_to(root))] = sha(p)
     return hashes
 
 
@@ -189,6 +197,8 @@ def run(args):
     else:
         if any(not recipe(t.settings)[2] for t in args.trial):
             raise ValueError("Provide the reference ligand folder for reference-guided trials")
+        from .arena import problems
+
         rows = [(*r, None) for r in problems(args.inputs.resolve(), PANELS, args.limit)]
     args.output.mkdir(exist_ok=False, parents=True)
     state = dict(

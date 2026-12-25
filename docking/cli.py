@@ -23,7 +23,7 @@ def main(argv=None):
     command = parser.parse_args(args)
     try:
         if command.engine == "profiles":
-            from benchmarks.pareto.presets import main as show
+            from benchmarks.trim.profiles import main as show
             return show(command.options)
         if command.engine == "cpu":
             from docking.refine.__main__ import main as run

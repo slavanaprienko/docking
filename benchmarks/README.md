@@ -4,13 +4,14 @@ This directory holds evaluation code, test fixtures, model inputs and archived s
 
 | Question | Evidence |
 | --- | --- |
-| How does Trim compare with other engines? | [Same-host CPU comparison](pareto/COMPARISON.md) and [input checks](pareto/README.md) |
-| Which profile should I choose? | [Single queries and libraries](pareto/PROFILES.md) · [Ranking, sampling and repair](pareto/COMPONENTS.md) |
-| How can I verify this checkout? | [Current CPU tables](pareto/README.md#read-or-verify-the-tables) and [archived results](leaderboard/README.md) |
+| How does Trim compare with other engines? | [CPU comparison](trim/COMPARISON.md) and [input checks](trim/README.md) |
+| Which profile should I choose? | [Profiles and search budgets](trim/COMPARISON.md) · [How Trim ranks poses](../docking/refine/README.md) |
+| What did the box-only models learn from? | [Training pairs, exclusions and model checks](box/README.md) |
+| How can I verify this checkout? | [Current CPU tables](trim/README.md#verify-the-tables) and [archived results](leaderboard/README.md) |
 | How were the CPU and GPU poses selected? | [CPU studies](cpu/README.md), [Mooring and Lodestar](independent/README.md), [AlignDockBench](aligndock/README.md) |
 | What were the controls and the evaluation rules? | [Common protocol](https://github.com/slavanaprienko/docking-benchmarks/blob/main/docs/protocol.md), [archived results](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/ARCHIVE.md), [corrections](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/CORRECTIONS.md) |
 
-The experiments below cover earlier development, with their own datasets, settings and endpoints. Use the [release tables](leaderboard/README.md) for the released models.
+For the current release, see the [Trim CPU comparison](trim/COMPARISON.md) and [Mooring GPU results](independent/README.md). The experiments below document earlier versions and use their own datasets, settings and endpoints.
 
 ## Native development harness
 

@@ -48,7 +48,8 @@ button:hover{text-decoration:underline}
 dl{margin:15px 0 12px}
 dl div{display:flex;justify-content:space-between;gap:4px;padding:7px 0;border-top:1px solid #ccdcd6;font-size:14px}
 dt{color:var(--muted)}dd{font-weight:620;margin:0;text-align:right}
-#delta{font-size:14px;line-height:1.45;color:var(--ink);margin-top:auto}
+#detail #against{font-size:15px;margin:0 0 6px;font-weight:620;letter-spacing:0}#detail label[for="against"]{margin-top:auto;margin-bottom:4px}
+#delta{font-size:14px;line-height:1.45;color:var(--ink);margin:2px 0 0}
 #notice{font-size:13px;line-height:1.5;margin:12px 2px 28px;max-width:108ch}
 .listhead{margin:0 0 14px}.tools select{width:auto;margin:0;font-size:13px;padding-top:7px;padding-bottom:7px}
 .tablewrap{overflow:auto;max-height:580px}
@@ -102,6 +103,7 @@ td button{display:flex;align-items:center;gap:9px;color:var(--ink)}
 <label class="kicker">Inspect a method<select id="method"></select></label>
 <div id="rate"></div><p id="hits"></p>
 <dl><div><dt>Mean per case</dt><dd id="time"></dd></div><div><dt>CPU</dt><dd id="cpu"></dd></div><div><dt>Fitted weights</dt><dd id="fit"></dd></div><div><dt>Other settings</dt><dd id="settings"></dd></div></dl>
+<label class="kicker" for="against">Compare with</label><select id="against"></select>
 <p id="delta"></p>
 </aside>
 </section>
@@ -111,13 +113,13 @@ td button{display:flex;align-items:center;gap:9px;color:var(--ink)}
 </div>
 <div class="card tablewrap" tabindex="0" role="region" aria-label="Per-method results">
 <table>
-<thead><tr><th scope="col">Method</th><th scope="col">Recovery</th><th scope="col" id="countTitle">Hits</th><th scope="col">Mean time</th><th scope="col">EPYC CPU</th><th scope="col">Parameters</th><th scope="col" title="Hits missed by GNINA default">Gained</th><th scope="col" title="Misses recovered by GNINA default">Lost</th></tr></thead>
+<thead><tr><th scope="col">Method</th><th scope="col">Recovery</th><th scope="col" id="countTitle">Hits</th><th scope="col">Mean time</th><th scope="col">EPYC CPU</th><th scope="col">Parameters</th><th scope="col" id="wonLabel">Gained</th><th scope="col" id="lostLabel">Lost</th></tr></thead>
 <tbody id="body"></tbody>
 </table>
 </div>
 <div id="foot">
-<section><h3>How to read the comparison</h3><p>Gained and lost count differences from GNINA default on the same cases. With equal group weight, the percentages average receptor groups and the counts still show individual cases. Every failed prediction counts as a miss.</p></section>
-<section><h3>What the models use</h3><p>Plumbline uses physical search and fitted scoring equations. Its parameter budget includes score and motion coefficients plus decision settings. It excludes fixed constants in the search and chemistry libraries. The budget filter leaves the other engines visible.</p></section>
+<section><h3>How to read the comparison</h3><p>Gained and lost count cases where only one method succeeded. Choose a comparison method in the chart. With equal group weight, the percentages average receptor groups and the counts still show individual cases. Every failed prediction counts as a miss.</p></section>
+<section><h3>What the models use</h3><p>Plumbline uses physical search and fitted scoring equations. Its parameter budget includes score and motion coefficients plus decision settings. It excludes fixed constants in the search and chemistry libraries. The other engines remain visible at every budget. The four Trim profiles use the sealed 0.17 box-only results.</p></section>
 <section><h3>Which cases overlap?</h3><p>The original and added cases partition the full panel. The other filters overlap. Independent pockets use boxes derived from another ligand. Apo receptors have no bound ligand at the site. PoseBusters is a redocking control with boxes centered on the query.</p></section>
 <section><h3>Which ligands are new?</h3><p>“Different query graph” excludes heavy-atom graphs found in the Plumbline training partition. “New ring topology” keeps cyclic queries whose rings and connecting chains have a topology absent from training and validation. Related proteins can remain. These benchmarks informed development.</p></section>
 </div>
@@ -127,7 +129,8 @@ td button{display:flex;align-items:center;gap:9px;color:var(--ink)}
 'use strict';
 const $=id=>document.getElementById(id);
 const studies=JSON.parse($('observations').textContent);
-const baseline='GNINA default';
+const standard='GNINA default';
+let baseline=standard;
 const fmt=n=>n.toLocaleString('en-US');
 const pct=n=>n.toFixed(1)+'%';
 const sec=n=>n.toFixed(2)+' s';
@@ -209,7 +212,7 @@ function choose(name) {
   $('fit').textContent=d.count?d.fit:'External';
   $('settings').textContent=d.count?d.count-d.fit:'External';
   const delta=d.rate-ref.rate;
-  $('delta').textContent=d.name===baseline?'GNINA default is the reference for all paired counts.':(delta>0?'+':'')+delta.toFixed(2)+' points vs. GNINA default. '+fmt(d.wins)+' gained and '+fmt(d.losses)+' lost.';
+  $('delta').textContent=d.name===baseline?'Select another method to see the paired difference.':(delta>0?'+':'')+delta.toFixed(2)+' points · '+fmt(d.wins)+' gained and '+fmt(d.losses)+' lost.';
   for(const r of $('body').children) r.classList.toggle('selected',r.dataset.id===name);
   chart();
 }
@@ -217,8 +220,15 @@ function active() {return studies[$('study').value][$('panel').value]}
 function draw(preserve=false) {
   const s=active(), metric=$('metric').value, attr=metric==='groups'?'valid':metric;
   const limit=Number($('budget').value);
-  visible=s.methods.filter(d=>!d.count||d.count<=limit).map(d=>{
-    const [hits,wins,losses]=d[attr];
+  const rows=s.methods.map((d,i)=>({...d,index:i})).filter(d=>!d.count||d.count<=limit);
+  if(!rows.some(d=>d.name===baseline)) baseline=standard;
+  const ref=rows.find(d=>d.name===baseline);
+  options('against',rows.map(d=>d.name).sort(),baseline);
+  $('wonLabel').title='Hits missed by '+baseline;
+  $('lostLabel').title='Misses recovered by '+baseline;
+  visible=rows.map(d=>{
+    const hits=d[attr][0], both=s.shared[attr][d.index][ref.index];
+    const wins=hits-both, losses=ref[attr][0]-both;
     return {...d,hits,wins,losses,rate:metric==='groups'?d.groups:100*hits/s.n};
   }).sort((a,b)=>b.rate-a.rate || a.seconds-b.seconds);
   const target=preserve&&visible.some(x=>x.name===selected)?selected:visible[0].name;
@@ -230,7 +240,7 @@ function draw(preserve=false) {
   $('heading').textContent=visible.length+' methods on '+fmt(s.n)+' cases';
   $('countTitle').textContent='Hits / '+fmt(s.n);
   $('notice').textContent=$('study').value==='All CPU studies'
-    ?'The runs used different CPUs and loads. Plumbline ran 16 single-threaded jobs at a time and the external engines ran 32. The times describe those machines.'+(Object.keys(studies).length>1?' Choose “Same CPU and load” for a direct timing comparison.':'')
+    ?'The runs used different CPUs and loads. Plumbline and Trim ran 16 single-threaded jobs at a time. The other engines ran 32. The times describe those machines.'+(Object.keys(studies).length>1?' Choose “Same CPU and load” for a direct timing comparison.':'')
     :'Each case ran on one CPU core, with the order of the commands rotated across cases. All methods used the same host and load. Times include failed commands and a 300-second timeout.';
   $('body').replaceChildren();
   for (const d of sorted) {
@@ -254,8 +264,9 @@ options('study',Object.keys(studies));
 options('panel',Object.keys(studies[$('study').value]));
 for (const id of ['panel','metric','budget','study']) $(id).onchange=()=>draw();
 $('sort').onchange=()=>draw(true);
+$('against').onchange=()=>{baseline=$('against').value;draw(true)};
 $('method').onchange=()=>choose($('method').value);
-$('reset').onclick=()=>{for(const id of ['panel','metric','budget','study','sort']) $(id).selectedIndex=0;draw()};
+$('reset').onclick=()=>{baseline=standard;for(const id of ['panel','metric','budget','study','sort']) $(id).selectedIndex=0;draw()};
 window.addEventListener('resize',chart);draw();
 </script>
 </body>

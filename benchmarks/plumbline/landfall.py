@@ -10,7 +10,9 @@ from pathlib import Path
 from statistics import fmean
 
 from benchmarks.box.report import read as decision, registration
+from benchmarks.pareto.stage import sha
 from benchmarks.pareto.study import read, require
+from benchmarks.trim import config as trim
 from benchmarks.trim.ledger import load_controls
 from . import chartroom, flexibility, ledger, paired
 from .compare import CONTROLS
@@ -20,6 +22,7 @@ from .standings import FAMILIES, table
 HERE = Path(__file__).parent
 EVIDENCE = HERE / "evidence"
 GNINA = "GNINA default"
+TRIM_MANIFEST = "5f4840cc7e0e6eb65f8d4bd2763d8b6a3d81c2c81049e98a1721dca58613a8ad"
 
 
 @dataclass(frozen=True)
@@ -103,6 +106,29 @@ def details(label, cpu, fitted=None, total=None):
     )
 
 
+def trim_box(cases):
+    """Use the published v0.17.0 box-only records, sealed with the release."""
+    root = trim.EVIDENCE
+    manifest = root / "manifest.json"
+    require(sha(manifest) == TRIM_MANIFEST, "Different Trim release")
+    for path, digest in json.loads(manifest.read_bytes())["sha256"].items():
+        require(sha(root / path) == digest, "Modified release artifact")
+    config = json.loads((root / "run.json").read_bytes())
+    require(
+        config["threads"] == 1
+        and len(config["lanes"]) == 16
+        and config["versions"]["docking"] == "0.17.0",
+        "Different timing conditions",
+    )
+    data = defaultdict(dict)
+    predictions(root / "verified.csv.gz", root / "timings.csv.gz", data, tandem=True)
+    for profile in trim.DEFAULTS:
+        label = profile + trim.SUFFIX
+        rows = data[label + "/first"]
+        require(rows.keys() == cases.keys(), "Missing Trim case")
+        yield trim.name(label), config["processor"], rows
+
+
 def audit_all(cases, prefixes):
     scores = defaultdict(dict)
     meta = {}
@@ -122,6 +148,10 @@ def audit_all(cases, prefixes):
         require(
             sum(v.valid for v in scores[name].values()) == row["valid"], "Hit mismatch"
         )
+    for name, cpu, data in trim_box(cases):
+        require(name not in meta, "Repeated method label")
+        meta[name] = details(name, cpu)
+        scores[name] = data
     return meta, scores
 
 
@@ -150,6 +180,15 @@ def summarize(cases, keys, scores, meta):
     """Time every displayed method on the identical set of timed cases."""
     common = [k for k in keys if all(m[k].seconds is not None for m in scores.values())]
     group = {k: (cases[k].family, cases[k].group) for k in keys}
+    # A pair's common hits determine both directions of the paired comparison.
+    # Keep aggregate counts in the offline file without exporting case records.
+    shared = {}
+    for attr in ("valid", "precise", "near"):
+        bits = [
+            int.from_bytes(bytes(getattr(scores[m][k], attr) for k in keys), "little")
+            for m in meta
+        ]
+        shared[attr] = [[(a & b).bit_count() for b in bits] for a in bits]
     methods = []
     for name, info in meta.items():
         data = scores[name]
@@ -170,7 +209,11 @@ def summarize(cases, keys, scores, meta):
             )
         )
     return dict(
-        n=len(keys), timed=len(common), groups=len(set(group.values())), methods=methods
+        n=len(keys),
+        timed=len(common),
+        groups=len(set(group.values())),
+        shared=shared,
+        methods=methods,
     )
 
 

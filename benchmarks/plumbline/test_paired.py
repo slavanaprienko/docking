@@ -80,8 +80,23 @@ class Landfall(unittest.TestCase):
         self.assertEqual(b["valid"], [2, 2, 1])
         self.assertEqual(b["precise"], [1, 1, 0])
         self.assertEqual(b["near"], [3, 2, 0])
+        self.assertEqual(data["shared"]["valid"], [[1, 0], [0, 2]])
+        self.assertEqual(data["shared"]["near"], [[1, 1], [1, 3]])
+        self.assertEqual(data["shared"]["precise"], [[0, 0], [0, 1]])
         with self.assertRaises(ValueError):
             Record(False, True, False, 1.0)
+
+    def test_earlier_release_uses_only_its_published_box_profiles(self):
+        from benchmarks.box.report import registration
+        from .landfall import trim_box
+
+        totals = {
+            name: sum(r.valid for r in rows.values())
+            for name, _, rows in trim_box(registration())
+        }
+        self.assertEqual(totals, {
+            "Trim Deep": 1088, "Trim Cruise": 1060, "Trim Scout": 901, "Trim Sprint": 439,
+        })
 
     def test_report_data_cannot_close_the_script_element(self):
         from .landfall import render

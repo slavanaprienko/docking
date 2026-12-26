@@ -108,7 +108,7 @@ We also removed cases where the rings and their connecting chains had the same t
 
 ## Check the results
 
-To explore the results offline, run `python -m benchmarks.plumbline.landfall build/landfall.html` and open the file in a browser. [Landfall](landfall.py) checks the timing and accuracy records before it builds the chart. Choose a benchmark, a parameter limit and a recovery measure. Select a method to see the number of cases it gained and lost relative to GNINA default. The file contains only aggregate results.
+To explore the results offline, run `python -m benchmarks.plumbline.landfall build/landfall.html` and open the file in a browser. [Landfall](landfall.py) checks the timing and accuracy records before it builds the chart. Choose a benchmark, a parameter limit and a recovery measure. Select any two methods to see how many cases each recovered that the other missed. The chart includes [Trim 0.17](PROTOCOL.md#verify-the-trim-baseline) with the same box-only inputs. It stores only aggregate results.
 
 [Reproduction commands](PROTOCOL.md) · [Search and scoring settings](evidence/clock.json) · [Conformer runs](evidence/compass.json) · [Independent controls](https://github.com/slavanaprienko/docking-benchmarks/tree/22d906913bda78f3acb4683bff71ac641838d981)
 

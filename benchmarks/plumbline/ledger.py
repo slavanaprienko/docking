@@ -75,6 +75,8 @@ def export(folder, studies, prefix):
         # Preserve the absence of the field in runs preceding the box check.
         if "box_policy" in trial:
             protocols[tag]["box_policy"] = trial["box_policy"]
+        if "repeats" in trial:
+            protocols[tag]["repeats"] = trial["repeats"]
         protocols[tag]["sampling"] = trial.get("sampling", "standard")
         protocols[tag]["strain_guard"] = trial.get("strain_guard", False)
         protocols[tag]["workers"] = len(trial["lanes"])

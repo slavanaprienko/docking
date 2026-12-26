@@ -83,6 +83,21 @@ def verify_identity(study, weights):
             study.get("wall") and study["box_policy"] == BOX_POLICY,
             "Unknown box cofactor exclusion policy",
         )
+    repeats = None
+    if study.get("repeats") is not None:
+        from docking.plumbline.archipelago import REPEATS, protocol, validate_grid
+
+        names = [k for k in REPEATS if protocol(k) == study["repeats"]]
+        require(len(names) == 1, "Unknown independent search policy")
+        repeats = names[0]
+        validate_grid(
+            repeats,
+            study["budget"],
+            study["sampling"],
+            step,
+            study["flexible"],
+            study["steps"],
+        )
     total = parameter_count(
         energy,
         basin=selected,
@@ -93,12 +108,35 @@ def verify_identity(study, weights):
         fraction=study.get("fraction"),
         strain_guard=study.get("strain_guard", False),
         cofactors=study.get("wall") is not None,
+        repeats=repeats,
     )
     require(
         total == study["total_parameters"],
         "Parameter count does not match energy files and settings",
     )
     return total
+
+
+def verify_rounds(study, row):
+    """Check that no repeats, seeds or search-generated poses went unreported."""
+    from docking.plumbline.archipelago import Plan, seeds
+
+    plan = Plan()
+    rounds = row["rounds"]
+    require(
+        1 <= len(rounds) <= plan.rounds
+        and (study["repeats"]["adaptive"] or len(rounds) == plan.rounds)
+        and [r["seed"] for r in rounds]
+        == list(seeds(study["seed"], plan))[: len(rounds)]
+        and all(
+            r["candidates"] > 0
+            and r["voters"] == min(r["candidates"], study["basin"]["limit"])
+            and 0.0 <= r["support"] <= 1.0 + 1e-10
+            for r in rounds
+        )
+        and sum(r["candidates"] for r in rounds) == row["candidates"],
+        "Invalid independent search record",
+    )
 
 
 def verify_run(directory, scores, panel_hashes=None, *, paired_control=False):
@@ -144,6 +182,8 @@ def verify_records(directory, scores, cases, panel_hashes, *, paired_control=Fal
         panel, case = key
         row = json.loads((directory / panel / (case + ".json")).read_text())
         require(key == (row["panel"], row["case"]), "Mismatched prediction")
+        if study.get("repeats") and not row.get("error"):
+            verify_rounds(study, row)
         if row.get("error"):
             require(
                 all(

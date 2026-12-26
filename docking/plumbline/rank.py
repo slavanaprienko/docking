@@ -108,6 +108,7 @@ def parameter_count(
     fraction=None,
     strain_guard=False,
     cofactors=False,
+    repeats=None,
 ):
     count = len(model.weights) + (len(vars(rule(basin))) if basin else 0)
     if any(k.startswith("meniscus.") for k in model.weights) and not any(
@@ -162,6 +163,18 @@ def parameter_count(
                 "Contact blending needs a full population, voting and force correction"
             )
         count += 1
+    if repeats is not None:
+        from .archipelago import protocol
+
+        if (
+            current != "unbiased"
+            or basin != "mode"
+            or not drift
+            or fraction is not None
+            or shortlist is not None
+        ):
+            raise ValueError("Independent rounds require the full three-grid vote")
+        count += len(protocol(repeats))
     if count > CAP:
         raise ValueError(
             "Scoring, forces and basin settings exceed the parameter budget"
@@ -183,6 +196,7 @@ def adjust(
     shortlist=None,
     logbook=None,
     population=None,
+    trace=None,
 ):
     """Rank unmodified coordinates and apply corrections once to the chosen modes."""
     from .engine import diverse
@@ -227,6 +241,11 @@ def adjust(
                 policy=policy if basin else None,
             )
         )
+    if trace is not None:
+        if not basin or not drift:
+            raise ValueError("A vote trace requires voting and coordinate averaging")
+        keep = neighborhood.ids
+        trace.append((terms.names, terms.matrix[keep], values[keep]))
     del terms
     if force is None:
         return xyz, ids, scores, kept

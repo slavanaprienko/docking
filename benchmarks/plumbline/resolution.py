@@ -87,6 +87,31 @@ def validation_rows(study):
     return cases("volume" if study == "sandbar" else "backstay")
 
 
+def export_work(source, destination):
+    """Save the per-case stopping decisions separately from the accuracy bins."""
+    doc = json.loads(source.read_bytes())
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(["pair", "rotors", "rounds", "first", "second", "third"])
+    for expected, (row, result), stats in zip(
+        validation_rows("archipelago"), doc["rows"], doc["stats"], strict=True
+    ):
+        require(row == expected and row["split"] == "valid", "Unexpected study row")
+        require(
+            result
+            and len(stats["poses"]) == 3
+            and min(stats["poses"]) > 0
+            and 1 <= stats["adaptive_rounds"] <= 3
+            and stats["rotors"] >= 0,
+            "Incomplete round counts",
+        )
+        writer.writerow(
+            [row["pair"], stats["rotors"], stats["adaptive_rounds"], *stats["poses"]]
+        )
+    with destination.open("xb") as f:
+        f.write(gzip.compress(buf.getvalue().encode(), mtime=0))
+
+
 def export(source, study, path):
     """Export only bins from external validation, with no benchmark answers."""
     data = json.loads(source.read_bytes())
@@ -137,7 +162,12 @@ if __name__ == "__main__":
     p.add_argument("--file", type=Path)
     p.add_argument("--cutoff", type=float, choices=CUTOFFS, default=2.0)
     p.add_argument("--against")
+    p.add_argument("--work", type=Path, help="Save Archipelago round counts")
     args = p.parse_args()
+    if args.work:
+        if args.study != "archipelago" or not args.source:
+            p.error("Round counts require archipelago and --source")
+        export_work(args.source, args.work)
     path = args.file or Path(__file__).parent / "evidence" / (
         args.study + ".bins.csv.gz"
     )

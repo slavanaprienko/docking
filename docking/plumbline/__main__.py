@@ -14,6 +14,7 @@ from .spindrift import Drift
 from .leeway import Leeway
 from .undertow import CURRENTS
 from .bollard import BOX_POLICY, Wall
+from .archipelago import REPEATS, protocol, validate_grid
 
 
 def run(args):
@@ -28,6 +29,7 @@ def run(args):
         or args.drift
         or args.shortlist is not None
         or args.strain_guard
+        or args.repeats
     ):
         raise ValueError(
             "Basin integration and contact forces require a scoring function"
@@ -40,9 +42,19 @@ def run(args):
         raise ValueError("The third pass requires --sampling mixed and --force")
     if args.fraction is not None and not (args.flexible and args.steps == 2):
         raise ValueError("Backstay requires --flexible and --steps 2")
+    validate_grid(
+        args.repeats,
+        args.budget,
+        args.sampling,
+        args.spacing,
+        args.flexible,
+        args.steps,
+    )
     model = None if args.native else Score.load(args.weights)
-    if model and args.fraction is None and any(
-        key.startswith("capstan.") for key in model.weights
+    if (
+        model
+        and args.fraction is None
+        and any(key.startswith("capstan.") for key in model.weights)
     ):
         raise ValueError(
             "Mechanical scores require --fraction, --basin, --force, --steps 2 and --flexible"
@@ -59,6 +71,7 @@ def run(args):
             fraction=args.fraction,
             strain_guard=args.strain_guard,
             cofactors=args.cofactors,
+            repeats=args.repeats,
         )
         if model
         else 0
@@ -75,16 +88,33 @@ def run(args):
             args.chain,
             cofactors=args.cofactors,
         )
-        pool = case.search(
-            budget=args.budget,
-            seed=args.seed,
-            sampling=args.sampling,
-            spacing=args.spacing,
-            current=args.current,
-            force=force,
-        )
-        x = pool["poses_A"]
-        if args.native:
+        if args.repeats:
+            from .archipelago import predict
+
+            x, ids, scores, kept, poses, rounds = predict(
+                case,
+                model,
+                force,
+                seed=args.seed,
+                modes=args.modes,
+                repeats=args.repeats,
+                logbook=logbook,
+            )
+        else:
+            pool = case.search(
+                budget=args.budget,
+                seed=args.seed,
+                sampling=args.sampling,
+                spacing=args.spacing,
+                current=args.current,
+                force=force,
+            )
+            x = pool["poses_A"]
+            poses = len(x)
+        if args.repeats:
+            selected = kept[ids].tolist()
+            parameters = len(model.weights)
+        elif args.native:
             ids = list(map(int, pool["baseline_indices"][: args.modes]))
             scores, parameters = None, 0
             selected = ids
@@ -132,7 +162,7 @@ def run(args):
     print(
         json.dumps(
             dict(
-                poses=len(pool["poses_A"]),
+                poses=poses,
                 evaluated=len(x),
                 shortlist=args.shortlist,
                 spacing=args.spacing,
@@ -159,6 +189,11 @@ def run(args):
                 center=case.center.tolist(),
                 size=case.size.tolist(),
                 output=str(args.out),
+                **(
+                    {"repeats": protocol(args.repeats), "rounds": rounds}
+                    if args.repeats
+                    else {}
+                ),
                 **({"explanation": logbook} if logbook is not None else {}),
             )
         )
@@ -191,6 +226,11 @@ def add_settings(p):
         "--shortlist",
         type=int,
         help="Evaluate detailed geometry on this many high-scoring pair potentials",
+    )
+    p.add_argument(
+        "--repeats",
+        choices=REPEATS,
+        help="Combine three independent searches or stop early when the poses agree",
     )
     p.add_argument(
         "--current",

@@ -1,11 +1,21 @@
 """Independent search offsets, symmetries and early exit of Archipelago."""
 
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 from rdkit import Chem
 
-from .archipelago import Island, Plan, elect, seeds, stop
+from .archipelago import (
+    Island,
+    Plan,
+    elect,
+    seeds,
+    stop,
+    predict,
+    protocol,
+    validate_grid,
+)
 from .basins import Basins
 from .rank import rule
 
@@ -69,6 +79,64 @@ class Archipelago(unittest.TestCase):
                 Plan(**kwargs)
         with self.assertRaises(ValueError):
             elect(self.g, [])
+
+    def test_repeated_search_indices_and_coordinates_survive_changes_of_depth(self):
+        from types import SimpleNamespace
+
+        case = SimpleNamespace(graph=self.g)
+        plan = Plan()
+        original = elect(self.g, [self.base])
+        first = original.first(self.g)
+
+        def trial(depth, policy):
+            with patch(
+                "docking.plumbline.archipelago.recover",
+                return_value=(self.base, first, self.x),
+            ) as run:
+                result = predict(case, None, None, seed=11, modes=depth, repeats=policy)
+                self.assertEqual(run.call_count, len(result[-1]))
+                return result
+
+        a, b = (trial(n, "three") for n in (1, 9))
+        self.assertEqual(len(a[-1]), 3)
+        self.assertEqual(a[-2], 3 * len(self.x))
+        np.testing.assert_allclose(a[0][a[1][0]], b[0][b[1][0]])
+        np.testing.assert_allclose(a[0][a[1][0]], first)
+        np.testing.assert_array_equal(
+            b[3], np.concatenate([self.base.ids + i * len(self.x) for i in range(3)])
+        )
+        early = trial(1, "adaptive")
+        self.assertLessEqual(len(early[-1]), 2)
+        self.assertEqual(
+            [r["seed"] for r in early[-1]], list(seeds(11, plan))[: len(early[-1])]
+        )
+
+    def test_repeated_settings_and_parameter_limit(self):
+        from types import SimpleNamespace
+        from .rank import parameter_count
+
+        options = dict(
+            current="unbiased",
+            basin="mode",
+            drift=True,
+            force=SimpleNamespace(weights=dict.fromkeys(range(68))),
+        )
+        model = SimpleNamespace(weights=dict.fromkeys([str(i) for i in range(912)]))
+        for key in ("three", "adaptive"):
+            self.assertEqual(len(protocol(key)), 4)
+            self.assertEqual(
+                parameter_count(model, **options, repeats=key),
+                parameter_count(model, **options) + 4,
+            )
+            with self.assertRaises(ValueError):
+                parameter_count(model, **options, repeats=key, fraction=0.5)
+            with self.assertRaises(ValueError):
+                validate_grid(key, "full", "mixed", 0.60, True, 2)
+            extra = SimpleNamespace(weights=dict.fromkeys(str(i) for i in range(914)))
+            with self.assertRaises(ValueError):
+                parameter_count(extra, **options, repeats=key)
+        with self.assertRaises(ValueError):
+            protocol("anything")
 
 
 if __name__ == "__main__":

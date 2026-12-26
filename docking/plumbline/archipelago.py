@@ -15,6 +15,8 @@ from .model import CAP
 from .rank import adjust, parameter_count, rule
 from .spindrift import move
 
+REPEATS = ("three", "adaptive")
+
 
 @dataclass(frozen=True)
 class Plan:
@@ -33,16 +35,40 @@ class Plan:
             raise ValueError("Invalid independent search plan")
 
 
+def protocol(name):
+    """Both runs pay for the same three constants and the stopping policy."""
+    if name not in REPEATS:
+        raise ValueError("Unknown Archipelago policy")
+    return {**vars(Plan()), "adaptive": name == "adaptive"}
+
+
+def validate_grid(name, budget, sampling, spacing, flexible, steps):
+    if name and (budget, sampling, spacing, flexible, steps) != (
+        "half",
+        "mixed",
+        0.60,
+        True,
+        2,
+    ):
+        raise ValueError(
+            "Archipelago needs the mixed half budget, 0.60 Å and two flexible steps"
+        )
+
+
 def count(energy, force, plan, *, cofactors=False, strain_guard=False):
-    n = parameter_count(
-        energy,
-        force=force,
-        basin="mode",
-        drift=True,
-        current="unbiased",
-        cofactors=cofactors,
-        strain_guard=strain_guard,
-    ) + len(vars(plan))
+    n = (
+        parameter_count(
+            energy,
+            force=force,
+            basin="mode",
+            drift=True,
+            current="unbiased",
+            cofactors=cofactors,
+            strain_guard=strain_guard,
+        )
+        + len(vars(plan))
+        + 1
+    )
     if n > CAP:
         raise ValueError("Repeat settings exceed the coefficient budget")
     return n
@@ -55,6 +81,7 @@ class Island:
     potential: np.ndarray
     mass: np.ndarray
     candidates: int
+    ids: np.ndarray
 
     @classmethod
     def collect(cls, graph, *, ids, positions, corrected, values, policy, size):
@@ -64,6 +91,10 @@ class Island:
             or positions.shape != corrected.shape
             or len(ids) > size
             or len(ids) > policy.limit
+            or not np.issubdtype(np.asarray(ids).dtype, np.integer)
+            or len(np.unique(ids)) != len(ids)
+            or np.any(np.asarray(ids) < 0)
+            or np.any(np.asarray(ids) >= size)
             or not np.isfinite(corrected).all()
         ):
             raise ValueError("Inconsistent independent search")
@@ -77,7 +108,12 @@ class Island:
         # A separate additive energy offset in each run is immaterial.
         offset = logsumexp(log_mass)
         return cls(
-            positions, corrected, scores - offset, np.exp(log_mass - offset), size
+            positions,
+            corrected,
+            scores - offset,
+            np.exp(log_mass - offset),
+            size,
+            np.asarray(ids),
         )
 
 
@@ -129,7 +165,7 @@ def elect(graph, islands, *, recurrence=False):
     return Election(x, corrected, policy.temperature * logits, scores, support)
 
 
-def recover(case, energy, force, seed):
+def recover(case, energy, force, seed, *, trace=None):
     """Save exactly the candidates that contribute to one three-grid vote."""
     pool = case.search(
         sampling="mixed",
@@ -151,6 +187,7 @@ def recover(case, energy, force, seed):
         flexible=True,
         drift=True,
         population=candidates,
+        trace=trace,
     )
     result = Island.collect(case.graph, size=len(poses), **candidates)
     return result, poses[ids[0]], pool["poses_A"]
@@ -175,3 +212,60 @@ def stop(graph, winners, election, plan):
         return False
     pair = Basins(np.stack(winners[-2:]), [0.0, 0.0], graph=graph, limit=2)
     return bool(pair.distance2[0, 1] <= plan.agreement**2)
+
+
+def predict(case, energy, force, *, seed, modes, repeats, logbook=None):
+    """Pool votes from independent conformer searches, preserving raw indices."""
+    from .engine import diverse
+
+    schedule = protocol(repeats)
+    plan = Plan()
+    islands, winners, keep, records = [], [], [], []
+    trace = [] if logbook is not None else None
+    size = 0
+    for value in seeds(seed, plan):
+        island, best, _ = recover(case, energy, force, value, trace=trace)
+        keep.append(size + island.ids)
+        size += island.candidates
+        islands.append(island)
+        winners.append(best)
+        decision = elect(case.graph, islands)
+        records.append(
+            {
+                "seed": value,
+                "candidates": island.candidates,
+                "voters": len(island.ids),
+                "support": decision.confidence(),
+            }
+        )
+        if schedule["adaptive"] and stop(case.graph, winners, decision, plan):
+            break
+    kept = np.concatenate(keep)
+    ids = diverse(decision.initial, decision.scores, modes)
+    x = decision.corrected.copy()
+    for i in ids:
+        x[i] = move(case.graph, decision.corrected, decision.values, i)
+    if logbook is not None:
+        from .basis import Terms
+        from .logbook import explain
+
+        if any(t[0] != trace[0][0] for t in trace):
+            raise ValueError("Scoring terms changed across searches")
+        measurements = Terms(trace[0][0], np.concatenate([t[1] for t in trace]))
+        raw = np.concatenate([t[2] for t in trace])
+        logbook.update(
+            explain(
+                energy,
+                measurements,
+                kept,
+                ids,
+                raw,
+                decision.scores,
+                policy=rule("mode"),
+            )
+        )
+        logbook.update(
+            normalization="Vote includes normalization to unit mass per search",
+            rounds=records,
+        )
+    return x, ids, decision.scores, kept, size, records

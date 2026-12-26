@@ -12,6 +12,27 @@ from .paired import ratios, verify_pair
 
 
 class Reproduction(unittest.TestCase):
+    def test_repeats_require_a_fixed_prefix_and_candidate_count(self):
+        from .audit import verify_rounds
+        from docking.plumbline.archipelago import Plan, protocol, seeds
+
+        study = dict(seed=17, repeats=protocol("three"), basin=dict(limit=128))
+        draws = [
+            dict(seed=s, candidates=1100, voters=128, support=0.3)
+            for s in seeds(study["seed"], Plan())
+        ]
+        full = dict(candidates=3300, rounds=draws)
+        early = dict(candidates=2200, rounds=draws[:2])
+        verify_rounds(study, full)
+        verify_rounds(dict(study, repeats=protocol("adaptive")), early)
+        for change in (
+            early,
+            dict(full, candidates=3200),
+            dict(full, rounds=draws[::-1]),
+        ):
+            with self.assertRaises(ValueError):
+                verify_rounds(study, change)
+
     def test_supplement_binds_both_files(self):
         from benchmarks.pareto.stage import sha
         from .audit import supplement

@@ -25,6 +25,7 @@ from docking.plumbline.rank import RULES, rule, parameter_count
 from docking.plumbline.spindrift import Drift
 from docking.plumbline.undertow import CURRENTS
 from docking.plumbline.bollard import BOX_POLICY, Wall
+from docking.plumbline.archipelago import REPEATS, protocol, validate_grid
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -108,6 +109,8 @@ def trial(row, *, args, coefficients):
         cmd.extend(["--spacing", str(args.spacing)])
     if args.current:
         cmd.extend(["--current", args.current])
+    if args.repeats:
+        cmd.extend(["--repeats", args.repeats])
     if args.fraction is not None:
         cmd.extend(["--fraction", str(args.fraction)])
     if args.shortlist is not None:
@@ -157,6 +160,10 @@ def trial(row, *, args, coefficients):
         )
         if any(note[k] != v for k, v in expected.items()):
             raise ValueError("Changed command or model")
+        if note.get("repeats") != (protocol(args.repeats) if args.repeats else None):
+            raise ValueError("Independent search settings changed")
+        if args.repeats:
+            record["rounds"] = note["rounds"]
         ids = note["selected"]
         blocks = dest.read_text().split("$$$$\n")
         if (
@@ -191,6 +198,14 @@ def prepare(args, rows=None):
         args.force = args.force.resolve(strict=True)
     force = Leeway.load(args.force) if args.force else None
     args.force_count = len(force.weights) if force else 0
+    validate_grid(
+        args.repeats,
+        args.budget,
+        args.sampling,
+        args.spacing,
+        args.flexible,
+        args.steps,
+    )
     args.total_count = parameter_count(
         model,
         basin=args.basin,
@@ -201,6 +216,7 @@ def prepare(args, rows=None):
         fraction=args.fraction,
         strain_guard=args.strain_guard,
         cofactors=args.cofactors,
+        repeats=args.repeats,
     )
     lanes = (
         sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else [None]
@@ -243,6 +259,8 @@ def prepare(args, rows=None):
         panels={k: sha(args.inputs / k / "panel.json") for k in PANELS},
         identity=identity(args.weights, args.force),
     )
+    if args.repeats:
+        study["repeats"] = protocol(args.repeats)
     (args.output / "study.json").write_text(json.dumps(study, sort_keys=True))
     return rows, study
 
@@ -283,6 +301,7 @@ if __name__ == "__main__":
     p.add_argument("--force", type=Path)
     p.add_argument("--budget", choices=("full", "half"), default="full")
     p.add_argument("--current", choices=tuple(CURRENTS))
+    p.add_argument("--repeats", choices=REPEATS)
     p.add_argument("--fraction", type=float, choices=(0.0, 0.5, 1.0))
     p.add_argument("--spacing", type=float)
     p.add_argument("--shortlist", type=int)

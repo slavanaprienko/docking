@@ -681,6 +681,38 @@ class Verification(unittest.TestCase):
         with self.assertRaises(ValueError):
             eligible({"split": "valid"}, root=root)
 
+    def test_flexible_trials_and_repeated_searches_reproduce_the_shared_controls(self):
+        from .resolution import validation, validation_rows, CUTOFFS
+        import csv
+        import gzip
+        from collections import Counter
+
+        root = Path(__file__).parent / "evidence"
+        for cutoff in CUTOFFS:
+            trials, votes, repeats, prior = [
+                validation(root / (name + ".bins.csv.gz"), name, cutoff)
+                for name in ("marlinspike", "outrigger", "archipelago", "precision")
+            ]
+            self.assertEqual(trials["third/first"], votes["vote/mode"])
+            self.assertEqual(trials["third/pool"], repeats["one_pool"])
+            self.assertEqual(trials["base/first"], prior["leeway/2/average"])
+            for k in repeats["one_pool"]:
+                self.assertLessEqual(
+                    repeats["one_pool"][k][1], repeats["three_pool"][k][1]
+                )
+                self.assertLessEqual(
+                    trials["third/pool"][k][1], trials["combined/pool"][k][1]
+                )
+        with gzip.open(root / "archipelago.work.csv.gz", "rt") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(Counter(int(v["rounds"]) for v in rows), {1: 297, 2: 684, 3: 619})
+        repeated = validation(root / "archipelago.bins.csv.gz", "archipelago", 2.0)
+        for row, entry in zip(validation_rows("archipelago"), rows, strict=True):
+            key = row["pair"]
+            self.assertEqual(entry["pair"], key)
+            method = ("original", "two", "three")[int(entry["rounds"]) - 1]
+            self.assertEqual(repeated["adaptive"][key], repeated[method][key])
+
     def test_motion_control_matches_all_previous_cove_decisions(self):
         from benchmarks.pareto.stage import sha
         from .resolution import validation
@@ -828,7 +860,10 @@ class Verification(unittest.TestCase):
                     self.assertEqual(
                         getattr(config, attr), record.get(attr), (key, attr)
                     )
+                from docking.plumbline.archipelago import protocol
+
                 for attr, expected in {
+                    "repeats": protocol(config.repeats) if config.repeats else None,
                     "basin": vars(rule(config.basin)) if config.basin else None,
                     "drift": vars(Drift()) if config.drift else None,
                     "wall": vars(Wall()) if config.cofactors else None,

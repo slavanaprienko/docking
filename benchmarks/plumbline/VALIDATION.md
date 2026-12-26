@@ -319,6 +319,38 @@ Vernier fits the same equation as Taffrail and uses the same training candidates
 
 At 1 Å, Vernier gained three cases and lost two. At 2 Å it gained six and lost nine (−0.19 percentage points, 95% interval −0.88 to +0.37). Changing the training tolerances did little for precision. Changing how we move the winning pose had a larger effect in the [motion study](#can-we-improve-placement-without-changing-the-selected-pose).
 
+## What happens when we generate more poses?
+
+We tried two ways of increasing the number of candidates in the same box. One adds local changes to the ligand’s torsion angles. The other repeats the search with fresh initial conformers. Both use the same 1,600 validation cases. Each experiment has its own scoring equation, so compare rows within a table.
+
+### Flexible proposals
+
+With the Cove score, extra proposals helped the search reach finer detail. Combining the two local changes and a third grid produced a pose within 1 Å in 866 cases. The third grid alone did so in 688. At 2 Å the larger pool lost much of its advantage during ranking.
+
+| Search | Pool within 2 Å | Best 128 before voting | Top nine | First pose | First pose within 1 Å |
+|---|---:|---:|---:|---:|---:|
+| Two grids | 1,348 | 1,268 | 943 | 695 | 219 |
+| Add a third grid | 1,387 | 1,276 | 952 | 715 | 217 |
+| Add torsion scans | 1,392 | 1,103 | 910 | 714 | 247 |
+| Add branches from other poses | 1,395 | 1,109 | 896 | 704 | 235 |
+| Three grids and both local changes | 1,424 | 1,080 | 912 | 704 | 243 |
+
+Comparing the last row with the third grid alone, the [extra proposals](evidence/marlinspike.bins.csv.gz) improved first-pose recovery at 1 Å by 1.63 percentage points (95% interval +0.34 to +3.13). At 2 Å the difference was −0.69 points (−2.82 to +1.73). Changing [how nearby poses vote](evidence/outrigger.bins.csv.gz) on the original three-grid candidates produced 707 to 716 first-pose hits at 2 Å. The original rule recovered 715.
+
+### Independent rounds of docking
+
+[Archipelago](../../docking/plumbline/archipelago.py) repeats three-grid docking with a new random seed and fresh conformers. The Nacre score chooses 128 candidates per round. Each round contributes equal total weight in the vote. The [full pools](evidence/archipelago.bins.csv.gz) contained a candidate within 2 Å for 1,387 cases in one round and 1,468 cases in three. A suitable candidate reached the vote in 1,265 and 1,351 cases, respectively.
+
+| Search | Cross-docking out of 1,173 | Redocking out of 427 | First pose within 2 Å | First pose within 1 Å |
+|---|---:|---:|---:|---:|
+| One round | 479 | 214 | 693 | 225 |
+| Two rounds | 491 | 224 | 715 | 234 |
+| Three rounds | 506 | 222 | 728 | 233 |
+| Three rounds with extra credit for agreement | 504 | 222 | 726 | 234 |
+| Stop early on agreement or strong support | 494 | 225 | 719 | 238 |
+
+Three rounds gained 81 cases and lost 46 relative to one round. The difference was +2.19 percentage points (+1.03 to +3.46). Giving every accession equal weight produced a wider interval (+3.04 points, −0.16 to +6.38). The [early stopping rule](evidence/archipelago.work.csv.gz) took one round on 297 cases, two on 684 and three on 619, averaging 2.20 rounds. Its gain over one round was +1.63 points (+0.52 to +2.80).
+
 ## Recompute the counts
 
 ```bash
@@ -352,6 +384,9 @@ python -m benchmarks.plumbline.resolution precision --cutoff 1 --against leeway/
 python -m benchmarks.plumbline.resolution precision --cutoff 2 --against leeway/2/average
 python -m benchmarks.plumbline.resolution vernier --cutoff 1 --against taffrailstart/start/mode
 python -m benchmarks.plumbline.resolution vernier --cutoff 2 --against taffrailstart/start/mode
+python -m benchmarks.plumbline.resolution marlinspike --against third/first
+python -m benchmarks.plumbline.resolution outrigger --against vote/mode
+python -m benchmarks.plumbline.resolution archipelago --against original
 ```
 
 The [reader](validation.py) verifies each ordered pair against the registered external validation split. The first cohort contains the validation rows from the first 10,000 entries. The second contains the next 1,600 validation rows. Each column records whether that method met the 2 Å criterion. The pool and top-k columns record whether any candidate in the specified set met it. Those columns are diagnostics and never enter the score. Each interval uses 10,000 paired bootstrap samples over accessions. They describe these data and do not adjust for the number of alternatives tried.

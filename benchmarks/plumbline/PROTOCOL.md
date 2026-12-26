@@ -447,7 +447,7 @@ Within each round the best 128 candidates share one unit of voting mass. The mix
 python -m benchmarks.plumbline.archipelago "$R/mizzen" "$R/corpus" "$W/nacre.json" \
   "$W/force.json" "$R/repeat.json" --offset 10000 --count 1600 --workers 16
 python -m benchmarks.plumbline.resolution archipelago --source "$R/repeat.json" \
-  --file "$R/repeat.bins.csv.gz" --against original
+  --file "$R/repeat.bins.csv.gz" --work "$R/archipelago.work.csv.gz" --against original
 ```
 
 ### Surface response and force calibration
@@ -627,6 +627,18 @@ done
 python -m benchmarks.plumbline.clock "$R/inputs" "$R/cutter" "$W/lugsail.json" "${grids[@]}" "${adjust[@]}" "${guarded[@]}"
 python -m benchmarks.plumbline.clock "$R/inputs" "$R/yawl" "$W/lugsail.json" --sampling rings --drift "${adjust[@]}" "${guarded[@]}"
 python -m benchmarks.plumbline.clock "$R/inputs" "$R/braid" "$W/lanyard.json" "${grids[@]}" "${adjust[@]}" "${guarded[@]}"
+for method in convoy fleet flotilla regulus
+do
+  score=lanyard
+  field=force
+  policy=three
+  if [ "$method" = fleet ]; then policy=adaptive; fi
+  if [ "$method" = flotilla ]; then score=lugsail; fi
+  if [ "$method" = regulus ]; then field=astrolabe-force; fi
+  python -m benchmarks.plumbline.clock "$R/inputs" "$R/$method" "$W/$score.json" \
+    "${grids[@]}" --current unbiased --force "$W/$field.json" --steps 2 \
+    --flexible --basin mode --workers 16 "${guarded[@]}" --repeats "$policy"
+done
 ```
 
 ### Timing a control on the same CPU

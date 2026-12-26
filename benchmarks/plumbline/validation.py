@@ -128,6 +128,7 @@ RIGGING = competing_poses(
     "rigging", ("tack10", "pennant10", "jib10", "jibraw", "shackle", "downhaul")
 )
 CLASP = competing_poses("clasp", ("tack10", "shackle", "clasp"))
+GRAPNEL = competing_poses("trials", ("covetack", "stays10", "grapnel"))
 PILOT_TF = competing_poses(
     "pilot-tf", ("covetack", "spar10", "taffrail10", "taffrailstart", "stays10", "vang10")
 )
@@ -275,6 +276,7 @@ STUDIES = {
     "balance": BALANCE,
     "rigging": RIGGING,
     "clasp": CLASP,
+    "grapnel": GRAPNEL,
     "taffrail": PILOT_TF,
     "scale_tf": FULL_TF,
     "seiche": SEICHE,
@@ -435,7 +437,7 @@ if __name__ == "__main__":
                 "jib10_start",
             )
         ] + [("pennant10_start", "jib10_start")]
-    elif args.study in {"rigging", "clasp", "taffrail", "scale_tf", "seiche"}:
+    elif args.study in {"rigging", "clasp", "grapnel", "taffrail", "scale_tf", "seiche"}:
         comparisons = {
             "rigging": (
                 ("tack10", "pennant10"), ("pennant10", "jib10"),
@@ -444,6 +446,7 @@ if __name__ == "__main__":
                 ("shackle", "downhaul"), ("jib10", "downhaul"),
             ),
             "clasp": (("tack10", "shackle"), ("shackle", "clasp")),
+            "grapnel": (("covetack", "stays10"), ("stays10", "grapnel")),
             "taffrail": (
                 ("covetack", "spar10"), ("spar10", "taffrail10"),
                 ("taffrail10", "taffrailstart"), ("covetack", "taffrailstart"),

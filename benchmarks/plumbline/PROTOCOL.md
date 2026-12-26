@@ -334,6 +334,24 @@ python -m benchmarks.plumbline.backstay validate "$cache" "$W/force.json" "$R/co
   "$R/clasp.json" "$cp_model"/{tack10,shackle,clasp}/full.json --offset 10000 --count 1600 --workers 6
 ```
 
+Grapnel repeats the same experiment with the two surface measurements in Cove. Its control is Stays. The preliminary search and the 6,017 eligible training cases must match the Stays pilot. The extra archive retains coordinates so the polar contact calculation can use the original receptor atoms.
+
+```bash
+cache="$R/grapnel-cache"
+models="$R/grapnel-study"
+mkdir -p "$models"/{covetack,stays10}
+cp "$W/cove.json" "$models/covetack/full.json"
+cp "$R/fit-10000/stays/full.json" "$models/stays10/full.json"
+python -m benchmarks.plumbline.backstay prepare "$cache" "$W/force.json" "$W/cove.json" \
+  "$R/corpus" --vang --retain-xyz --limit 10000 --workers 9
+python -m benchmarks.plumbline.backstay fit "$cache" "$W/force.json" "$W/cove.json" \
+  "$models/grapnel" --limit 10000 --fraction 0 --ridge .15 --pennant --marginal .90 \
+  --mechanics --no-wake --clasp-corpus "$R/corpus" --steps 100 --workers 7 --threads 6
+python -m benchmarks.plumbline.backstay validate "$cache" "$W/force.json" "$R/corpus" \
+  "$models/trials.json" "$models"/{covetack,stays10,grapnel}/full.json --offset 10000 --count 1600 --workers 9
+python -m benchmarks.plumbline.validation grapnel --source "$models" --file "$models/hits.csv.gz"
+```
+
 ### Flexible search
 
 Marlinspike and Gimbal start from the same two search grids as the Cove control. Gimbal rotates one side of a bond in a high-scoring pose. Marlinspike takes that branch from a different candidate pose of the same query and aligns the bond axes. The native optimizer fits the resulting trial to a conformer of the query, then minimizes its energy without an alignment restraint. Neither operation requires a bound ligand.

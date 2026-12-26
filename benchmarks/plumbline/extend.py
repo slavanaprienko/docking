@@ -29,7 +29,7 @@ from docking.refine.rigid._native import library
 from docking.refine import physics
 from .generate import roster
 
-PROTEIN = ("fathom", "caravel", "nacre", "cove", "littoral")
+PROTEIN = ("fathom", "caravel", "nacre", "cove", "littoral", "meniscus")
 
 
 @lru_cache(maxsize=128)
@@ -72,6 +72,9 @@ def extra(root, row, family, corpus=None):
                 return nacre.measure(typed)
             if family == "cove":
                 return cove.measure(typed)
+            if family == "meniscus":
+                joined = cove.measure(typed, paired=True)
+                return Terms(cove.MENISCUS, joined.matrix[:, len(cove.NAMES) :])
             if family == "littoral":
                 return littoral.measure(typed)
             return chemistry(typed.matrix(), len(typed.names))
@@ -106,6 +109,8 @@ def store(row, *, root, family, corpus=None):
 
 @lru_cache(maxsize=16)
 def specification(root, sets):
+    if "meniscus" in sets and "cove" not in sets:
+        raise ValueError("Paired surface terms require the direct surface calculation")
     directories = [root] + [root / name for name in sets]
     items = [json.loads((folder / "terms.json").read_bytes()) for folder in directories]
     for item in items:

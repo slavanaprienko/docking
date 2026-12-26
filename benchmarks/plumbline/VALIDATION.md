@@ -169,6 +169,29 @@ On [the same 2,707 cases](evidence/compact.csv.gz), Lugsail recovered 67 more fi
 
 Scull and Lugsail both measure solvent exposure and the fit between surfaces. Adding one band of 108 chemical contact terms to Scull gained 107 cases and lost 68 (+1.44 percentage points, 95% interval +0.34 to +2.45). Lugsail trailed Cove by 29 recoveries. The interval for Cove's advantage extended from −0.15 to +2.45 points. The comparison with Wake was clearer, at +2.48 points for Lugsail (+1.21 to +4.20).
 
+### What do the two surfaces have in common?
+
+We removed the 46 pose-agreement terms from Cove and refit the remaining 847 terms. Each row then adds one set of measurements to that starting equation. Each fit used 7,063 training examples, the same search on 2,707 validation cases and the same 68 force coefficients. The [case results](evidence/substitutions.csv.gz) distinguish selection from the two subsequent force updates.
+
+| Additional measurements | Score weights | After voting | After two updates |
+|---|---:|---:|---:|
+| None | 847 | 944 | 996 |
+| Agreement with low-energy poses | 893 | 947 | 1,004 |
+| Internal ligand strain | 881 | 953 | 1,010 |
+| Chemical contact specificity | 919 | 955 | 999 |
+| Contrast with other candidates | 899 | 940 | 989 |
+| **Area by pair of chemical types** | **911** | **969** | **1,020** |
+
+[Meniscus](ARCHITECTURE.md#which-chemical-groups-face-one-another) gained 54 and lost 30 against the 847-term score. The gain was 0.89 percentage points, with a 95% interval of +0.25 to +1.56. Giving each protein equal weight yielded +1.37 points (+0.20 to +2.87). The net gain was 25 before the force updates and 24 after. The paired areas helped choose which pose to move. These intervals describe individual comparisons among several ideas tested on the same validation split.
+
+### Can we get useful gains from fewer than 100 score weights?
+
+Sprit refits Skiff's 94 weights using the mistakes of the initial fit. On the [same 2,707 cases](evidence/small.csv.gz), with identical voting, it recovered 790 against Skiff's 777. Two alternative equations used 88 weights each. Coracle recovered 775 and Davit recovered 770. These counts exclude the separate 68-term force field. Adding that field to Sprit increased the count to 855 and put the model beyond 100 parameters.
+
+### Does the frequency of each protein in training matter?
+
+We held the candidates, starting coefficients and training examples fixed. [Before voting or coordinate updates](evidence/balance.csv.gz), equal weighting per example gave 4,019 hits on 11,965 validation cases. The usual partial correction for protein frequency gave 4,000 and the stronger capped correction gave 3,955. The 19-case gain for equal weighting corresponds to +0.16 points (−0.13 to +0.46). We kept the usual weighting.
+
 ### Is search or ranking limiting recovery?
 
 We scored every candidate in [11,965 validation cases](evidence/coverage.csv.gz) with the two refitted surface equations. Each count asks whether any candidate in the specified set was within 2 Å, before voting or moving the ligand. Both rows use the same single search.
@@ -226,6 +249,9 @@ python -m benchmarks.plumbline.validation compact
 python -m benchmarks.plumbline.validation coverage
 python -m benchmarks.plumbline.validation contour
 python -m benchmarks.plumbline.validation volume
+python -m benchmarks.plumbline.validation substitutions
+python -m benchmarks.plumbline.validation small
+python -m benchmarks.plumbline.validation balance
 ```
 
 The [reader](validation.py) verifies each ordered pair against the registered external validation split. The first cohort contains the validation rows from the first 10,000 entries. The second contains the next 1,600 validation rows. Each column records whether that method met the 2 Å criterion. The pool and top-k columns record whether any candidate in the specified set met it. Those columns are diagnostics and never enter the score. Each interval uses 10,000 paired bootstrap samples over accessions. They describe these data and do not adjust for the number of alternatives tried.

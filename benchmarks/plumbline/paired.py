@@ -1,0 +1,191 @@
+"""Audit a paired CPU comparison including timeouts, order and CPU affinity."""
+
+from argparse import ArgumentParser
+import csv
+from datetime import datetime, timedelta
+import gzip
+import io
+import json
+import math
+from pathlib import Path
+from shutil import copyfile
+
+from benchmarks.box.report import outcomes, registration
+from benchmarks.pareto.run import order
+from benchmarks.pareto.stage import sha
+from benchmarks.pareto.study import require
+from .audit import bundle, verify_identity
+from .tandem import GNINA, LAUNCH, TIMEOUT, schedule
+from .timing import stats
+
+COLUMNS = (
+    "panel",
+    "case",
+    "method",
+    "pose",
+    "cpu",
+    "started",
+    "seconds",
+    "cpu_seconds",
+    "status",
+    "error",
+)
+SHARED = (
+    "lanes",
+    "methods",
+    "modes",
+    "panels",
+    "platform",
+    "processor",
+    "rows",
+    "seed",
+    "threads",
+    "timeout",
+)
+
+
+def export(folder, dest):
+    control = json.loads((folder / "gnina/study.json").read_bytes())
+    names = schedule(control["models"])[0]
+    summary = bundle(folder, names, paired=True)
+    docs = {}
+    buf = io.StringIO()
+    sink = csv.DictWriter(buf, fieldnames=COLUMNS, lineterminator="\n")
+    sink.writeheader()
+    for name in names:
+        base = folder / name
+        study = json.loads((base / "study.json").read_bytes())
+        require(all(study[k] == control[k] for k in SHARED), "Different CPU protocols")
+        docs[name] = {k: v for k, v in study.items() if k != "rows"}
+        for panel, case in study["rows"]:
+            row = json.loads((base / panel / (case + ".json")).read_bytes())
+            record = {k: row[k] for k in COLUMNS if k in row}
+            record["method"] = name
+            record["pose"] = row["methods"].get("first", {}).get("pose", "")
+            sink.writerow(record)
+    require(
+        list(map(tuple, control["rows"])) == case_order(registration()),
+        "Changed case order",
+    )
+    dest.mkdir(parents=True, exist_ok=False)
+    copyfile(folder / "scores.csv.gz", dest / "scores.csv.gz")
+    times = dest / "times.csv.gz"
+    times.write_bytes(gzip.compress(buf.getvalue().encode(), mtime=0))
+    summary.update(protocols=docs, clocks=sha(times))
+    (dest / "study.json").write_text(
+        json.dumps(summary, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    )
+
+
+def case_order(keys):
+    return sorted(keys, key=lambda pair: order("schedule/" + "/".join(pair)))
+
+
+def verify_pair(rows, sequence, lanes):
+    """Require a single CPU and successive, non-overlapping commands."""
+    require(set(rows) == set(sequence), "Missing paired observation")
+    cpu = int(rows[sequence[0]]["cpu"])
+    require(cpu in lanes, "Unregistered CPU")
+    earliest = None
+    for method in sequence:
+        row = rows[method]
+        require(int(row["cpu"]) == cpu, "CPU changed during a paired trial")
+        start = datetime.fromisoformat(row["started"])
+        require(start.tzinfo is not None, "No time zone")
+        wall, process = float(row["seconds"]), float(row["cpu_seconds"])
+        require(
+            all(math.isfinite(x) and x > 0 for x in (wall, process)),
+            "Invalid timing",
+        )
+        # The clocks use UTC and a monotonic timer respectively. Allow a
+        # small correction of the machine's wall clock during one command.
+        require(
+            earliest is None or start >= earliest, "Overlapping or reordered commands"
+        )
+        earliest = start + timedelta(seconds=wall * 0.999 - 0.002)
+        require(
+            row["error"] in ("", "timeout", "engine", "invalid-sdf"), "Unknown error"
+        )
+        require(
+            (bool(row["error"]) != bool(row["pose"]))
+            and (int(row["status"]) == 0 or row["error"] in ("timeout", "engine")),
+            "Inconsistent command status",
+        )
+
+
+def check(folder, weights):
+    doc = json.loads((folder / "study.json").read_bytes())
+    times, scores = folder / "times.csv.gz", folder / "scores.csv.gz"
+    require(
+        sha(times) == doc["clocks"] and sha(scores) == doc["scores"], "Evidence changed"
+    )
+    specs = doc["protocols"]
+    c = specs["gnina"]
+    orders = schedule(c["models"])
+    lanes = c["lanes"]
+    require(
+        c["identity"] == {"binary": GNINA, "launcher": LAUNCH}
+        and c["engine"] == "ensemble"
+        and c["orders"] == [list(p) for p in orders]
+        and c["threads"] == 1
+        and c["modes"] == 9
+        and c["methods"] == ["first"]
+        and c["seed"] == 17
+        and c["timeout"] == TIMEOUT
+        and c["platform"] == "Linux"
+        and c["panels"] == doc["panels"]
+        and len(lanes) == len(set(lanes)) > 0
+        and set(orders[0]) == set(specs),
+        "Paired protocol changed",
+    )
+    cases = registration()
+    methods = outcomes([scores], cases)
+    require({k + "/first" for k in specs} == set(methods), "Mismatched commands")
+    records = {k: {} for k in cases}
+    with gzip.open(times, "rt", newline="") as stream:
+        rows = csv.DictReader(stream)
+        require(tuple(rows.fieldnames) == COLUMNS, "Changed timing header")
+        for row in rows:
+            key = row["panel"], row["case"]
+            name = row["method"]
+            require(
+                key in records and name in specs and name not in records[key],
+                "Unknown or repeated clock",
+            )
+            outcome = methods[name + "/first"][key]
+            require(
+                outcome.pose == row["pose"] and (not row["error"] or outcome.failed),
+                "Timing does not match the evaluated pose",
+            )
+            records[key][name] = row
+    for i, key in enumerate(case_order(cases)):
+        verify_pair(records[key], orders[i % len(orders)], lanes)
+    result = {}
+    for name, spec in specs.items():
+        require(
+            all(spec[k] == c[k] for k in SHARED if k != "rows"),
+            "Mismatched command settings",
+        )
+        results = methods[name + "/first"]
+        result[name] = dict(
+            parameters=None if name == "gnina" else verify_identity(spec, weights),
+            hits=sum(row.hit for row in results.values()),
+            failures=sum(row.failed for row in results.values()),
+            timeouts=sum(case[name]["error"] == "timeout" for case in records.values()),
+            wall=stats(float(case[name]["seconds"]) for case in records.values()),
+            process=stats(
+                float(case[name]["cpu_seconds"]) for case in records.values()
+            ),
+        )
+    return result
+
+
+if __name__ == "__main__":
+    p = ArgumentParser(description=__doc__)
+    p.add_argument("folder", type=Path)
+    p.add_argument("--export", type=Path, help="Original sealed predictions")
+    p.add_argument("--weights", type=Path, default=Path(__file__).parent / "weights")
+    args = p.parse_args()
+    if args.export:
+        export(args.export, args.folder)
+    print(json.dumps(check(args.folder, args.weights), indent=2))

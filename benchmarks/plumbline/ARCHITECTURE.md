@@ -77,6 +77,14 @@ Projecting these motions onto the contact normals gives a matrix $D$. Each row d
 
 Vang computes seven quantities for each of six contact types, including hydrophobic contacts, polar contacts and clashes. Its 42 coefficients replace the 46 that measure agreement with low-energy poses. Its control drops the same 46 weights and fits the remaining terms independently. Both use the same training candidates, force corrections and fitting objective.
 
+### Which chemical groups face one another?
+
+Two poses can bury the same amount of polar surface and still make different contacts. A buried donor can face an acceptor in one pose and a nonpolar group in the other. [Meniscus](../../docking/plumbline/cove.py) assigns each exposed patch of the ligand to the nearest opposing atom, then repeats the calculation from the protein side. A patch counts most when the two surfaces are close and face one another. Each direction contributes half the area, weighted by the distance taper and the squared cosine of the facing angle.
+
+The eight types are aliphatic carbon, aromatic carbon, donor, acceptor, dual donor and acceptor, cation, anion and other. The score has **64 coefficients**, one for each ordered pair of types. The two directions share the same ligand-first indexing. The sum of all 64 areas must be half the sum of the facing areas measured on the two partners. A [test](../../docking/plumbline/test_plumbline.py) checks this identity against the native calculation.
+
+The 847-term starting score measures radial contacts, solvent exposure and direct surface fit. It omits Wake's 46 measures of agreement between poses. Adding the 64 paired areas gives 911 terms. A full three-grid run uses 68 more coefficients for the two contact-force steps and 20 settings, bringing the total to 999.
+
 ## What counts toward the limit?
 
 | Model | Score weights | Force weights | Voting settings | Total |

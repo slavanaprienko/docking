@@ -151,6 +151,68 @@ do
 done
 ```
 
+### Which surface measurements should we keep?
+
+Use the first 10,000 entries with both surface measurements already cached. Each addition to Quay uses its own fit to select challenging training poses. These commands produce the inputs to the `substitutions` table.
+
+```bash
+for term in strain fathom sounding meniscus
+do
+  python -m benchmarks.plumbline.extend "$P" "$term" --corpus "$R/corpus" --limit 10000 --workers 6
+done
+function fit_surface_score() {
+  local name=$1
+  shift
+  local args=(--workers 5 --threads 5 --kinds full --limit 10000 --add caravel nacre cove "$@")
+  python -m benchmarks.plumbline.fit "$P" "$R/$name-base" "${args[@]}" --ridge .033
+  python -m benchmarks.plumbline.fit "$P" "$R/$name" "${args[@]}" --ridge .018 --marginal .8 \
+    --steps 160 --prior "$R/$name-base/full.json"
+  python -m benchmarks.plumbline.halyard "$R/corpus" "$P" "$R/$name/full.json" \
+    "$W/force.json" "$R/bend-$name.json" --limit 10000 --workers 7
+}
+fit_surface_score quay
+fit_surface_score lanyard strain
+fit_surface_score beacon fathom
+fit_surface_score lookout sounding
+fit_surface_score meniscus10 meniscus
+```
+
+Sprit uses the Skiff score as a starting point. Davit and Coracle require newly fitted priors. Repeat the validation with and without the force updates to keep the 100-parameter budget explicit.
+
+```bash
+python -m benchmarks.plumbline.fit "$P" "$R/sprit" --kinds skiff --limit 10000 --workers 3 \
+  --threads 2 --ridge .018 --marginal .8 --steps 160 --prior "$W/skiff.json"
+python -m benchmarks.plumbline.fit "$P" "$R/coracle-base" --kinds coracle davit --add caravel nacre cove \
+  --limit 10000 --ridge .033 --workers 4 --threads 3
+for kind in coracle davit
+do
+  python -m benchmarks.plumbline.fit "$P" "$R/$kind" --kinds "$kind" --add caravel nacre cove \
+    --limit 10000 --ridge .018 --marginal .8 --steps 160 --workers 4 --threads 3 \
+    --prior "$R/coracle-base/$kind.json"
+done
+for item in "$W/skiff.json" "$R/sprit/skiff.json" "$R/coracle/coracle.json" "$R/davit/davit.json"
+do
+  python -m benchmarks.plumbline.halyard "$R/corpus" "$P" "$item" "$W/force.json" \
+    "$R/bend-$(basename "$(dirname "$item")").json" --limit 10000 --workers 6
+done
+```
+
+Sandbar refits Cove on the full training roster and uses the larger force fit. The weighting study holds the original training roster fixed. The three values of `--balance` are 0, 0.45 (Cove) and 1. Each example has weight $\max(1,n/20)^{-b}$ for $n$ examples from the same protein and exponent $b$.
+
+```bash
+python -m benchmarks.plumbline.extend "$P" cove --corpus "$R/corpus" --workers 8 --limit 44628 --offset 10000
+python -m benchmarks.plumbline.fit "$P" "$R/sandbar" --workers 9 --threads 6 --add wake caravel nacre cove \
+  --limit 44628 --kinds full --ridge .018 --marginal .80 --steps 160 --prior "$W/cove.json"
+for b in 0 1
+do
+  python -m benchmarks.plumbline.fit "$P" "$R/weight-$b" --add wake caravel nacre cove \
+    --limit 10000 --kinds full --ridge .018 --marginal .8 --steps 160 --workers 5 --threads 4 \
+    --prior "$W/cove-initial.json" --balance "$b"
+  python -m benchmarks.plumbline.diagnose "$P" "$R/weight-$b/full.json" "$R/diag-$b.json" \
+    --add wake caravel nacre cove --workers 5 --limit 44628
+done
+```
+
 ## Train on competing poses from two searches
 
 Backstay prepares a different set of training candidates. It runs the two half searches used by Tack and retains the top 128. It records contacts before and after the force update. The fit uses the corrected coordinates to label poses and the original coordinates to measure the similarity between poses.
@@ -290,7 +352,31 @@ python -m benchmarks.plumbline.clock "$R/inputs" "$R/cove-run" "$W/cove.json" "$
 python -m benchmarks.plumbline.clock "$R/inputs" "$R/sound" "$W/cove.json" "${triple[@]}" --cofactors --strain-guard
 python -m benchmarks.plumbline.clock "$R/inputs" "$R/jibwind" "$W/jib.json" "${triple[@]}" --fraction 0
 python -m benchmarks.plumbline.clock "$R/inputs" "$R/jibwall" "$W/jib.json" "${triple[@]}" --fraction 0 --cofactors --strain-guard
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/lugsail-run" "$W/lugsail.json" "${triple[@]}"
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/lugwall" "$W/lugsail.json" "${triple[@]}" --cofactors --strain-guard
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/sprit-run" "$W/sprit.json" --sampling rings --basin mode --workers 16
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/davit-run" "$W/davit.json" --sampling rings --basin mode --cofactors --strain-guard --workers 16
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/barque" "$W/meniscus.json" "${adjust[@]}" "${grids[@]}" --cofactors --strain-guard
+for model in meniscus lanyard
+do
+  python -m benchmarks.plumbline.clock "$R/inputs" "$R/$model-run" "$W/$model.json" "${triple[@]}" --cofactors --strain-guard
+done
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/sandbar-run" "$W/sandbar.json" "${grids[@]}" --current unbiased \
+  --force "$W/voyage-force.json" --steps 2 --flexible --basin mode --workers 16 --cofactors --strain-guard
 ```
+
+### Timing a control on the same CPU
+
+[Tandem](tandem.py) runs GNINA default and one to three selected profiles in succession on the same pinned Linux CPU for each case. It hashes the launcher from the independent benchmark and the official GNINA 1.3.3 executable. Copy only the launcher, CPU runtime files, inputs and coefficients to the prediction host. Keep the evaluation data and all previous predictions off the host. Use the real binary in `tools/gnina`. The independent benchmark's bootstrap script also creates a shell wrapper, which has a different hash.
+
+The case order is a deterministic shuffle of the registration. Within each case we rotate through the methods so that each appears in each position the same number of times. A worker starts a fresh command per method with one thread and a 300-second timeout. All 2,772 cases receive a timing including failures. The control uses the default CNN ensemble with `--no_gpu`. The official executable still requires the shared libraries listed in the benchmark's `bootstrap.sh`.
+
+```bash
+python -m benchmarks.plumbline.tandem "$R/inputs" "$R/paired" "$W" \
+  "$R/launch.py" "$R/tools" safeguard --workers 16 --libraries "$R"/cuda/nvidia/*/lib
+```
+
+For the paired run use its output directory as the root of the prediction seal. Include `gnina` and the selected profile names in `studies`. After separate scoring, put the coefficients in `paired/energy` and use `python -m benchmarks.plumbline.paired "$R/paired-evidence" --export "$R/paired"`. The verifier checks each command's start time, CPU number, duration, status and first-pose digest. It also checks that GNINA's output order was preserved.
 
 ## Scoring
 

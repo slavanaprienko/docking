@@ -110,6 +110,10 @@ def parameter_count(
     cofactors=False,
 ):
     count = len(model.weights) + (len(vars(rule(basin))) if basin else 0)
+    if any(k.startswith("meniscus.") for k in model.weights) and not any(
+        k.startswith("cove.") for k in model.weights
+    ):
+        raise ValueError("Meniscus requires the direct surface calculation")
     if any(key.startswith("nacre.") for key in model.weights):
         from .nacre import Solvent
 

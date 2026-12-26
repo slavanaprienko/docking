@@ -81,12 +81,22 @@ def verify_identity(study, weights):
     return total
 
 
-def verify_run(directory, scores, panel_hashes=None):
+def verify_run(directory, scores, panel_hashes=None, *, paired_control=False):
     cases = registration()
     study = json.loads((directory / "study.json").read_bytes())
+    if paired_control:
+        from .tandem import GNINA, LAUNCH
+
+        require(
+            directory.name == "gnina"
+            and study["engine"] == "ensemble"
+            and study["identity"] == {"binary": GNINA, "launcher": LAUNCH}
+            and study["methods"] == ["first"],
+            "Unexpected paired control",
+        )
     require(
         study["seed"] == 17
-        and study["budget"] in ("full", "half")
+        and (paired_control or study["budget"] in ("full", "half"))
         and study["modes"] == 9,
         "Unexpected seed, search budget or output count",
     )
@@ -99,7 +109,7 @@ def verify_run(directory, scores, panel_hashes=None):
     if panel_hashes is not None:
         require(study["panels"] == panel_hashes, "Panel hashes changed")
     methods = study["methods"]
-    if "identity" in study:
+    if "identity" in study and not paired_control:
         verify_identity(study, directory.parent / "energy")
     counts = {m: 0 for m in methods}
     if len(counts) != len(methods) or not methods:
@@ -130,10 +140,16 @@ def verify_run(directory, scores, panel_hashes=None):
                 and all(0 <= i < row["candidates"] for i in ids),
                 "Unexpected candidate IDs",
             )
-            for i, block in enumerate(text[:-1], 1):
+            if paired_control:
                 require(
-                    f">  <rank>\n{i}\n" in block, "Rank does not match the SDF order"
+                    ids == list(range(row["candidates"])),
+                    "GNINA output order changed",
                 )
+            else:
+                for i, block in enumerate(text[:-1], 1):
+                    require(
+                        f">  <rank>\n{i}\n" in block, "Rank does not match the SDF order"
+                    )
             digest = sha256(molecule(text[0] + "$$$$\n").encode()).hexdigest()
             require(
                 scores[directory.name + "/" + name][key].pose == digest,
@@ -148,7 +164,7 @@ def verify_run(directory, scores, panel_hashes=None):
     )
 
 
-def bundle(folder, studies):
+def bundle(folder, studies, *, paired=False):
     paths = (folder / "first.sha", folder / "scores.csv.gz")
     require(
         sha(paths[0]) == (folder / "seal.sha").read_text().split()[0],
@@ -183,7 +199,9 @@ def bundle(folder, studies):
     scores = outcomes([paths[1]], registration())
     panels, names, reports = None, set(), {}
     for name in studies:
-        report = verify_run(folder / name, scores, panels)
+        report = verify_run(
+            folder / name, scores, panels, paired_control=paired and name == "gnina"
+        )
         panels = report["panels"]
         names.update(name + "/" + m for m in report["methods"])
         reports[name] = report["predictions"]

@@ -26,8 +26,12 @@ def feature_groups(model):
     """Inputs to the shared contact calculation before per-score projections."""
     if model is None:
         return frozenset()
+    if model.family == "coracle":
+        # The native feature matrix uses the same column order as for Davit.
+        # Coracle shares the surface kernels and discards all radial shells.
+        return frozenset({"caravel", "nacre", "cove"})
     return frozenset(k.partition(".")[0] for k in model.weights).intersection(
-        {"caravel", "fathom", "nacre", "cove", "littoral"}
+        {"caravel", "fathom", "nacre", "cove", "littoral", "meniscus"}
     )
 
 
@@ -208,7 +212,8 @@ class Input:
             if solvent:
                 base = nacre.attach(base, nacre.measure(typed))
             if direct:
-                base = cove.attach(base, cove.measure(typed), solvent=solvent)
+                direct_terms = cove.measure(typed, paired="meniscus" in groups)
+                base = cove.attach(base, direct_terms, solvent=solvent)
             if "littoral" in groups:
                 from .basis import Terms
                 from .littoral import measure

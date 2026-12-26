@@ -398,6 +398,20 @@ class AnalyticalTerms(unittest.TestCase):
             l_types=np.array([0, 0]),
         )
         cutoff = Contour().cutoff
+        # All surface belongs to one ordered type pair. Count each facing
+        # sample with half weight on each side, independent of its direction.
+        paired = areas(env, paired=True)
+        np.testing.assert_array_equal(paired[:, :96], areas(env))
+        np.testing.assert_allclose(paired[:, 96], 0.5 * paired[:, 3:96:6].sum(1))
+        np.testing.assert_array_equal(paired[:, 97:], 0.0)
+        env.l_types[:] = 3
+        env.p_types[:] = 2
+        ordered = areas(env, paired=True)[:, 96:].reshape(-1, 8, 8)
+        np.testing.assert_allclose(ordered[:, 3, 2], paired[:, 96])
+        np.testing.assert_allclose(ordered.sum((1, 2)), paired[:, 96])
+        np.testing.assert_array_equal(ordered[:, 2, 3], 0.0)
+        env.l_types[:] = 0
+        env.p_types[:] = 0
         z = 1 - (2 * np.arange(64) + 1) / 64
         theta = np.arange(64) * np.pi * (3 - np.sqrt(5))
         r = np.sqrt(1 - z * z)
@@ -495,6 +509,25 @@ class AnalyticalTerms(unittest.TestCase):
         direct = cove.measure(env)
         joint = cove.attach(combined, direct, solvent=True)
         self.assertEqual(joint.matrix.shape, (3, 847))
+        contacts = cove.areas(env, paired=True)
+        np.testing.assert_allclose(contacts, cove.areas(other, paired=True), atol=1e-9)
+        np.testing.assert_array_equal(contacts[:, :96], cove.areas(env))
+        np.testing.assert_allclose(
+            contacts[:, 96:].sum(1), 0.5 * contacts[:, 3:96:6].sum(1)
+        )
+        paired = cove.attach(combined, cove.measure(env, paired=True), solvent=True)
+        self.assertEqual(paired.matrix.shape, (3, 911))
+        self.assertEqual(paired.names[-64:], cove.MENISCUS)
+        model = Score("full", True, dict.fromkeys(paired.names, 0.01))
+        case = Input(RECEPTOR, "A", LIGAND, self.graph, self.center, np.full(3, 20.0))
+        runtime = case.features(self.pool, model)
+        np.testing.assert_allclose(model(runtime), model(paired), atol=1e-6)
+        self.assertEqual(
+            parameter_count(
+                model, basin="mode", force=Leeway(dict.fromkeys(NAMES, 0.0)),
+                drift=True, current="unbiased", cofactors=True, strain_guard=True
+            ), 999
+        )
         self.assertEqual(
             cove.attach(partial, direct, solvent=False).matrix.shape, (3, 859)
         )
@@ -692,6 +725,24 @@ class AnalyticalTerms(unittest.TestCase):
         base = case.features(self.pool, initial)
         source = dict(zip(base.names, base.matrix.T, strict=True))
         a = source["caravel.alkyl.buried"] + source["caravel.aryl.buried"]
+        for small in ("coracle", "davit"):
+            grouped = project(base, small)
+            self.assertEqual(len(grouped.names), 88)
+            self.assertEqual(len(project(base, small, False).names), 87)
+            self.assertEqual(
+                sum(k.endswith(".3.75") for k in grouped.names), 24 if small == "davit" else 0
+            )
+            energy = Score(small, True, dict.fromkeys(grouped.names, 0.1))
+            score = energy(case.features(self.pool, energy))
+            np.testing.assert_allclose(score, energy(base), atol=1e-6)
+            self.assertEqual(parameter_count(
+                energy, basin="mode", cofactors=True, strain_guard=True
+            ), 100)
+            j = grouped.names.index("cove.ligand.carbon.facing")
+            np.testing.assert_array_equal(
+                grouped.matrix[:, j],
+                source["cove.ligand.alkyl.facing"] + source["cove.ligand.aryl.facing"]
+            )
         for name, size in (("scull", 302), ("lugsail", 410)):
             with self.assertRaises(ValueError):
                 project(case.features(self.pool), name)

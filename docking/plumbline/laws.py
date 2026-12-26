@@ -8,7 +8,7 @@ from .basis import Terms
 # Restrict the small score to contact curves, site capacity, burial and strain.
 # The individual knot locations belong to the native contact kernel.
 BASE_FAMILIES = ("lean", "core", "full", "skiff", "dory")
-SURFACE_FAMILIES = ("scull", "lugsail")
+SURFACE_FAMILIES = ("scull", "lugsail", "coracle", "davit")
 FAMILIES = BASE_FAMILIES + SURFACE_FAMILIES
 
 # All directions were fixed by the physical constraints in the original fit.
@@ -86,6 +86,20 @@ def _joint_key(name, kind):
         return name if name in DORY else None
     if kind == "skiff":
         return _skiff(group, types, term, name)
+    if kind in ("coracle", "davit"):
+        if group in ("nacre", "cove"):
+            partner, atom = types
+            if atom in ("alkyl", "aryl"):
+                chemistry = "carbon"
+            elif kind == "coracle" and atom in ("cation", "anion"):
+                chemistry = "ion"
+            else:
+                chemistry = "other"
+            return f"{group}.{partner}.{chemistry}.{term}"
+        if kind == "davit" and group == "caravel" and name.endswith(".3.75"):
+            chemistry = "carbon" if types[0] in ("alkyl", "aryl") else "other"
+            return f"caravel.{chemistry}.{types[1]}.3.75"
+        return name if name in DORY else None
     if kind in SURFACE_FAMILIES:
         # Keep both directions of the solvent and direct surface measurements.
         # For each occupied site share one coefficient across nonpolar carbons,
@@ -166,9 +180,15 @@ def _columns(names, kind, use_box):
         if key is not None and (use_box or not key.startswith("box.")):
             groups.setdefault(key, []).append(j)
     if kind in SURFACE_FAMILIES:
-        expected = (410 if kind == "lugsail" else 302) - (0 if use_box else 5)
+        size, box = {
+            "coracle": (88, 1),
+            "davit": (88, 1),
+            "lugsail": (410, 5),
+            "scull": (302, 5),
+        }[kind]
+        expected = size if use_box else size - box
         if len(groups) != expected:
-            raise ValueError("Expected both surface measurements and two contact bands")
+            raise ValueError("Incomplete contact or surface measurements")
     return tuple(groups), tuple(groups.values())
 
 
@@ -177,5 +197,7 @@ def project(terms, kind, use_box=True):
         return terms
     names, groups = _columns(terms.names, kind, use_box)
     x = terms.matrix
-    matrix = np.column_stack([x[:, j[0]] if len(j) == 1 else x[:, j].sum(1) for j in groups])
+    matrix = np.column_stack(
+        [x[:, j[0]] if len(j) == 1 else x[:, j].sum(1) for j in groups]
+    )
     return Terms(names, matrix)

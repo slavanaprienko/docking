@@ -129,7 +129,9 @@ struct Contour {
     Mask used = 0;
     Mask matched = 0;
     std::array<double, directions> gap, facing;
+    std::array<std::uint8_t, directions> opposite;
 
+    template<bool paired>
     void consider(const Sphere& a, const Sphere& b, Mask hidden, double cutoff) {
         const auto d = b.center - a.center;
         const double base = d.dot(d) + a.r*a.r;
@@ -145,6 +147,7 @@ struct Contour {
             const Mask bit = Mask{1} << k;
             if ((used & bit) && g >= gap[k]) continue;
             gap[k] = g;
+            if constexpr (paired) opposite[k] = b.group;
             // Minus the dot product of outward normals. Retain only patches
             // that face each other. A coincident center has no normal.
             facing[k] = r > 0. ? std::clamp((p - a.r)/r, 0., 1.) : 0.;
@@ -153,7 +156,8 @@ struct Contour {
         }
     }
 
-    void sum(const Sphere& a, double cutoff, double* out) {
+    void sum(const Sphere& a, double cutoff, double* out,
+             double* contacts, bool from_ligand) {
         auto* f = out + terms*a.group;
         const double area = 4.*std::numbers::pi_v<double>*a.r*a.r/directions;
         for (; used; used &= used - 1) {
@@ -168,6 +172,13 @@ struct Contour {
             f[3] += facing_area*facing[k];
             f[4] += (matched & (Mask{1} << k)) ? facing_area : 0.;
             f[5] += weight*u;
+            // Count both sides at half weight. The columns always use the
+            // ligand type first, including for a patch on the receptor.
+            if (contacts) {
+                const auto index = from_ligand ? classes*a.group + opposite[k]
+                                               : classes*opposite[k] + a.group;
+                contacts[index] += 0.5*facing_area*facing[k];
+            }
         }
         // No need to clear gap or facing. The bits above guard every read.
         matched = 0;
@@ -228,10 +239,12 @@ FD_RIGID_API int docking_nacre(std::size_t nr, std::size_t nk, std::size_t nl,
     }
 }
 
-FD_RIGID_API int docking_cove(std::size_t nr, std::size_t nk, std::size_t nl,
-                             const double* receptor, const std::uint8_t* rt,
-                             const double* poses, const std::uint8_t* lt,
-                             double cutoff, double* result) noexcept {
+namespace {
+template<bool paired>
+int contact_areas(std::size_t nr, std::size_t nk, std::size_t nl,
+                  const double* receptor, const std::uint8_t* rt,
+                  const double* poses, const std::uint8_t* lt,
+                  double cutoff, double* result) noexcept {
     if (!nr || !nk || !nl || !receptor || !poses || !rt || !lt || !result ||
         !std::isfinite(cutoff) || !(cutoff > 0.)) return 1;
     try {
@@ -254,8 +267,10 @@ FD_RIGID_API int docking_cove(std::size_t nr, std::size_t nk, std::size_t nl,
         }
         Contour ligand;
         for (std::size_t k = 0; k < nk; ++k) {
-            auto* row = result + 2*side*k;
-            std::fill_n(row, 2*side, 0.);
+            constexpr auto columns = 2*side + (paired ? classes*classes : 0);
+            auto* row = result + columns*k;
+            std::fill_n(row, columns, 0.);
+            auto* contacts = paired ? row + 2*side : nullptr;
             std::fill(mobile.begin(), mobile.end(), Patch{});
             // Establish all intramolecular occlusions before measuring contacts.
             for (std::size_t i = 0; i < nl; ++i) {
@@ -276,16 +291,31 @@ FD_RIGID_API int docking_cove(std::size_t nr, std::size_t nk, std::size_t nl,
                     const double reach = a.r + it->r + cutoff;
                     if (d.dot(d) >= reach*reach) continue;
                     const auto j = it - r.begin();
-                    ligand.consider(a, *it, mobile[i].self, cutoff);
-                    rc[j].consider(*it, a, fixed[j].self, cutoff);
+                    ligand.consider<paired>(a, *it, mobile[i].self, cutoff);
+                    rc[j].template consider<paired>(*it, a, fixed[j].self, cutoff);
                 }
-                ligand.sum(a, cutoff, row);
+                ligand.sum(a, cutoff, row, contacts, true);
             }
             for (std::size_t j = 0; j < nr; ++j)
-                if (rc[j].used) rc[j].sum(r[j], cutoff, row+side);
+                if (rc[j].used) rc[j].sum(r[j], cutoff, row+side, contacts, false);
         }
         return 0;
     } catch (...) {
         return 2;
     }
+}
+}  // namespace
+
+FD_RIGID_API int docking_cove(std::size_t nr, std::size_t nk, std::size_t nl,
+                             const double* receptor, const std::uint8_t* rt,
+                             const double* poses, const std::uint8_t* lt,
+                             double cutoff, double* result) noexcept {
+    return contact_areas<false>(nr, nk, nl, receptor, rt, poses, lt, cutoff, result);
+}
+
+FD_RIGID_API int docking_meniscus(std::size_t nr, std::size_t nk, std::size_t nl,
+                                 const double* receptor, const std::uint8_t* rt,
+                                 const double* poses, const std::uint8_t* lt,
+                                 double cutoff, double* result) noexcept {
+    return contact_areas<true>(nr, nk, nl, receptor, rt, poses, lt, cutoff, result);
 }

@@ -37,8 +37,11 @@ def retained(name):
 
 
 @lru_cache(maxsize=4)
-def _kernel(lib, direct):
-    f = lib.docking_cove if direct else lib.docking_nacre
+def _kernel(lib, direct, paired):
+    if paired:
+        f = lib.docking_meniscus
+    else:
+        f = lib.docking_cove if direct else lib.docking_nacre
     floats = np.ctypeslib.ndpointer(dtype=np.float64, flags=("C_CONTIGUOUS", "ALIGNED"))
     flags = np.ctypeslib.ndpointer(dtype=np.uint8, flags=("C_CONTIGUOUS", "ALIGNED"))
     f.argtypes = [ct.c_size_t] * 3 + [floats, flags, floats, flags, ct.c_double, floats]
@@ -85,8 +88,8 @@ def areas(encoded, *, native=None, rule=Solvent()):
     return surface(encoded, native=native, radius=rule.radius, margin=rule.margin)
 
 
-def surface(encoded, *, native, radius, margin, direct=False):
-    """Evaluate the two surface kernels in the same receptor frame."""
+def surface(encoded, *, native, radius, margin, direct=False, paired=False):
+    """Evaluate all surface kernels in the same receptor frame."""
     rec, ligand = encoded.protein, encoded.ligand
     if (
         rec.ndim != 2
@@ -101,6 +104,7 @@ def surface(encoded, *, native, radius, margin, direct=False):
         or not (radius == 0 if direct else 0 < radius < 10)
         or not 0 <= margin < 10
         or (direct and margin == 0)
+        or (paired and not direct)
     ):
         raise ValueError("Invalid surface geometry")
     count, atoms = ligand.shape[:2]
@@ -116,12 +120,12 @@ def surface(encoded, *, native, radius, margin, direct=False):
     reach = 3.0 * r[:, 3].max() + x[..., 3].max() + margin
     low, high = x[..., :3].min((0, 1)) - reach, x[..., :3].max((0, 1)) + reach
     keep = ((r[:, :3] >= low) & (r[:, :3] <= high)).all(1)
-    raw = np.zeros((count, len(NAMES)))
+    raw = np.zeros((count, len(NAMES) + (len(GROUPS) ** 2 if paired else 0)))
     if not keep.any():
         return raw
     ri = _attributes(rec, encoded.p_types)
     li = _attributes(ligand[0], encoded.l_types)
-    kernel = _kernel(library() if native is None else native, direct)
+    kernel = _kernel(library() if native is None else native, direct, paired)
     if kernel(int(keep.sum()), count, atoms, r[keep], ri[keep], x, li, margin, raw):
         raise ValueError("Could not compute interfacial surface")
     if not np.isfinite(raw).all() or np.any(raw < 0):

@@ -153,6 +153,40 @@ COVERAGE = {
     for name in ("nacretack", "covetack")
     for key in ("complete", "first_9", "first_50", "first_128", "pool")
 }
+SUBSTITUTIONS = {
+    name + "_" + step: ("bend-" + source, "mode/" + kind)
+    for name, source in (
+        ("bare", "quay"),
+        ("support", "covetack"),
+        ("strain", "lanyard"),
+        ("chemistry", "beacon"),
+        ("relative", "lookout"),
+        ("paired", "meniscus10"),
+    )
+    for step, kind in (("vote", "base"), ("moved", "bend2"))
+}
+SMALL = {
+    name + "_" + key: ("bend-" + source, rule)
+    for name, source in (
+        ("skiff", "compact10"),
+        ("sprit", "sprit"),
+        ("coracle", "coracle"),
+        ("davit", "davit"),
+    )
+    for key, rule in (
+        ("equal", "equal/base"),
+        ("mode", "mode/base"),
+        ("moved", "mode/bend2"),
+    )
+}
+BALANCE = {
+    name: ("diag-" + source, "complete")
+    for name, source in (
+        ("uniform", "unweighted"),
+        ("usual", "covetack"),
+        ("capped", "plimsoll"),
+    )
+}
 DECOMPOSE = {
     k: ("decompose", k)
     for k in (
@@ -206,12 +240,15 @@ STUDIES = {
     "volume": VOLUME,
     "coverage": COVERAGE,
     "contour": CONTOUR,
+    "substitutions": SUBSTITUTIONS,
+    "small": SMALL,
+    "balance": BALANCE,
 }
 LARGE = {
     "scale", "calibration", "surface", "decompose", "voting", "contour",
-    "volume", "coverage",
+    "volume", "coverage", "balance",
 }
-PREFIX = {"fits", "direct", "water", "compact"}
+PREFIX = {"fits", "direct", "water", "compact", "substitutions", "small"}
 
 
 def cases(name):
@@ -368,6 +405,20 @@ if __name__ == "__main__":
             ("jetty" + fit + "_" + step, "littoral" + fit + "_" + step)
             for fit in ("10", "tack")
             for step in ("vote", "moved")
+        ]
+    elif args.study == "balance":
+        pairs = [("usual", "uniform"), ("usual", "capped")]
+    elif args.study == "substitutions":
+        pairs = [
+            ("bare_" + step, model + "_" + step)
+            for model in ("support", "strain", "chemistry", "relative", "paired")
+            for step in ("vote", "moved")
+        ]
+    elif args.study == "small":
+        pairs = [
+            (a + "_" + step, b + "_" + step)
+            for a, b in (("skiff", "sprit"), ("sprit", "coracle"), ("sprit", "davit"))
+            for step in ("equal", "mode", "moved")
         ]
     elif args.study == "coverage":
         keys = ("complete", "first_9", "first_50", "first_128", "pool")

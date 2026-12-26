@@ -179,7 +179,7 @@ def trial(row, *, args, coefficients):
     return (panel, key, record.get("error"))
 
 
-def run(args):
+def prepare(args, rows=None):
     args.weights = args.weights.resolve(strict=True)
     args.output = args.output.resolve()
     model = Score.load(args.weights)
@@ -206,7 +206,8 @@ def run(args):
     )
     if not 1 <= args.workers <= len(lanes) or args.limit < 0 or args.timeout <= 0:
         raise ValueError("Invalid CPU allocation or timeout")
-    rows = problems(args.inputs.resolve(), PANELS, args.limit)
+    if rows is None:
+        rows = problems(args.inputs.resolve(), PANELS, args.limit)
     args.output.mkdir(parents=True, exist_ok=False)
     for panel in PANELS:
         (args.output / panel / "first").mkdir(parents=True)
@@ -241,6 +242,12 @@ def run(args):
         identity=identity(args.weights, args.force),
     )
     (args.output / "study.json").write_text(json.dumps(study, sort_keys=True))
+    return rows, study
+
+
+def run(args):
+    rows, study = prepare(args)
+    count = study["coefficients"]
     ctx = multiprocessing.get_context("spawn")
     q = ctx.Queue()
     for cpu in study["lanes"]:

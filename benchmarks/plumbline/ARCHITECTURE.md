@@ -69,6 +69,14 @@ Jib uses 809 of its 905 score weights to select 128 candidates. It applies two f
 
 The [Pennant objective](regatta.py) compares the strongest good pose against the strongest miss after voting. The fit downweights nearly duplicate poses. We selected the contact settings on the validation split. Inference never requires a reference pose.
 
+### How strongly does the pocket constrain each rotatable bond?
+
+[Vang](../../docking/plumbline/vang.py) asks whether the ligand can turn around one or more bonds without disturbing its contacts. For each rotatable bond we calculate the motion of every heavy atom caused by a small turn. We subtract the best rigid translation and rotation, then normalize the remaining displacement. This gives the same result regardless of which end of the bond we hold fixed.
+
+Projecting these motions onto the contact normals gives a matrix $D$. Each row describes one atom pair. For a diagonal matrix of contact strengths $W$, the eigenvalues of $D^T W D$ describe how much the contacts resist different combinations of rotations. We also measure the torque imbalance and the response to that imbalance with a unit restoring stiffness. These are geometric descriptors of a pose. The procedure leaves the actual coordinates unchanged.
+
+Vang computes seven quantities for each of six contact types, including hydrophobic contacts, polar contacts and clashes. Its 42 coefficients replace the 46 that measure agreement with low-energy poses. Its control drops the same 46 weights and fits the remaining terms independently. Both use the same training candidates, force corrections and fitting objective.
+
 ## What counts toward the limit?
 
 | Model | Score weights | Force weights | Voting settings | Total |

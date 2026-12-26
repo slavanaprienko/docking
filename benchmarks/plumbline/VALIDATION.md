@@ -151,6 +151,10 @@ On the middle row the solvent terms gained 395 cases and lost 296 (+0.83 percent
 
 In the solvent model, scaling up the training data gained 264 cases and lost 243 (+0.18 points, −0.48 to +0.92). The larger fit helped some proteins and hurt others. The evidence for adding solvent exposure was stronger than the evidence for increasing the number of training cases.
 
+The [full surface comparison](evidence/contour.csv.gz) also measures direct contact between the van der Waals surfaces. In the first row above, using that measurement alone raised recovery from 4,149 to 4,271. Combining it with solvent exposure reached **4,390** with 24 fewer weights than the distance equation. The net gain of 241 came from 553 wins and 312 losses (+2.01 points, 95% interval +1.23 to +2.79). Before the force update, the net gain was 234.
+
+After refitting on difficult poses, both surfaces together gave 4,389 recoveries with the smaller training set. The [larger fit](evidence/volume.csv.gz) reached 4,410. Its 21 extra hits amount to +0.18 points (−0.33 to +0.70). On the same 11,965 cases, the 410-weight Lugsail score reached 4,236 against 4,203 for the 917-weight Tack score. The interval for that difference spans −0.97 to +1.38 points.
+
 ### How small can the equation be?
 
 On [the same 2,707 cases](evidence/compact.csv.gz), Lugsail recovered 67 more first poses than Wake with three fewer weights. The difference was already 58 cases before moving any atoms. The scores below use the same search candidates, voting rule and force correction. Their fitting procedures differ, so the comparison measures the complete scoring equations.
@@ -220,6 +224,8 @@ python -m benchmarks.plumbline.validation surface
 python -m benchmarks.plumbline.validation water
 python -m benchmarks.plumbline.validation compact
 python -m benchmarks.plumbline.validation coverage
+python -m benchmarks.plumbline.validation contour
+python -m benchmarks.plumbline.validation volume
 ```
 
 The [reader](validation.py) verifies each ordered pair against the registered external validation split. The first cohort contains the validation rows from the first 10,000 entries. The second contains the next 1,600 validation rows. Each column records whether that method met the 2 Å criterion. The pool and top-k columns record whether any candidate in the specified set met it. Those columns are diagnostics and never enter the score. Each interval uses 10,000 paired bootstrap samples over accessions. They describe these data and do not adjust for the number of alternatives tried.

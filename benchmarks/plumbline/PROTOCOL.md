@@ -180,6 +180,38 @@ cp "$W/tack.json" "$R/tack10/full.json"
 
 The validation command reruns search for every example. Pennant and Jib share the same fitting criterion. Both used the average of the original and updated contacts in training. Validation evaluated all three fractions for each fitted equation.
 
+### Compare rigid and internal rotations
+
+Use a fresh cache with the Cove score. Preparing with `--vang` also saves the internal rotation measurements. The controls read the same cache and ignore those columns. Use a limit of 10,000 for the smaller experiment and 44,628 for the full roster. Choose a separate output directory for each fit. Both experiments use the same validation cases.
+
+```bash
+limit=10000
+cache="$R/vang-cache"
+models="$R/fit-$limit"
+mkdir -p "$models/cove"
+cp "$W/cove.json" "$models/cove/full.json"
+python -m benchmarks.plumbline.backstay prepare "$cache" "$W/force.json" "$W/cove.json" \
+  "$R/corpus" --workers 16 --limit "$limit" --vang
+fit_mechanics() {
+  local model="$1" fraction="$2"
+  shift 2
+  python -m benchmarks.plumbline.backstay fit "$cache" "$W/force.json" "$W/cove.json" \
+    "$models/$model" --workers 7 --threads 7 --limit "$limit" --fraction "$fraction" \
+    --ridge .15 --pennant --marginal .9 "$@"
+}
+fit_mechanics spar .5
+fit_mechanics taffrail .5 --mechanics
+fit_mechanics taffrailraw 0 --mechanics
+fit_mechanics stays 0 --mechanics --no-wake
+fit_mechanics vang 0 --mechanics --vang
+python -m benchmarks.plumbline.backstay validate "$cache" "$W/force.json" "$R/corpus" \
+  "$models/results.json" "$models"/{cove,spar,taffrail,taffrailraw,stays,vang}/full.json \
+  --workers 16 --offset 10000 --count 1600
+python -m benchmarks.plumbline.membership "$models/membership.csv.gz" \
+  "$models"/{spar,taffrail,taffrailraw,stays,vang}/full.run.json --limit "$limit" \
+  --source "$cache" --mixed
+```
+
 ## Benchmark inputs and inference
 
 Use the [benchmark suite at the recorded revision](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docs/suite.md) to prepare all panels. Keep the answers on a separate machine. Copy only `work/inputs/` to `$R/inputs/` on the prediction worker. Each problem supplies `protein.pdb`, `query.sdf` and `box.json`. The 2,772 cases include the original and expanded cross-docking panels and the PoseBusters redocking control.

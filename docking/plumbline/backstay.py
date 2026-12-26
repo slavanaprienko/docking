@@ -109,9 +109,11 @@ def path(case, pool, energy, force, *, limit, terms=None, scores=None):
     matrix[:, refresh] = updated.matrix[:, refresh]
     final = Terms(terms.names, matrix)
     if capstan.active(energy):
-        field = capstan.measure(case, y)
-        original = capstan.attach(original, field)
-        final = capstan.attach(final, field)
+        torsions = capstan.articulated(energy)
+        field = capstan.measure(case, y, articulated=torsions)
+        omit = capstan.no_wake(energy)
+        original = capstan.attach(original, field, articulated=torsions, no_wake=omit)
+        final = capstan.attach(final, field, articulated=torsions, no_wake=omit)
     penalty = obstacles.penalty(case.graph, y) if obstacles is not None else None
     return Trajectory(ids, x, y, original, final, penalty)
 

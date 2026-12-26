@@ -37,6 +37,58 @@ LIGAND = ROOT / "benchmarks/components/BEN.cif"
 
 
 class Contract(unittest.TestCase):
+    def test_vang_matches_explicit_contact_jacobian(self):
+        from . import vang
+        from docking.refine import shearwater
+
+        rng = np.random.default_rng(617)
+        graph = Chem.MolFromSmiles("CCCCCC")
+        xyz = rng.standard_normal((4, 6, 3))
+        q = vang.frame(xyz, graph)
+        self.assertEqual(q.shape, (4, 18, 3))
+        rigid = shearwater.frame(xyz, shearwater.joints(graph))[:, :, :6]
+        np.testing.assert_allclose(rigid.transpose(0, 2, 1) @ q, 0.0, atol=1e-11)
+        atoms = rng.integers(0, 24, 108)
+        w = rng.random(len(atoms))
+        u = rng.standard_normal((len(atoms), 3))
+        u /= np.linalg.norm(u, axis=1, keepdims=True)
+        measured = vang.response(q, atoms, u, w)
+        self.assertEqual(measured.shape, (4, 7))
+        for i in range(4):
+            mask = atoms // 6 == i
+            normal = u[mask]
+            d = q[i].reshape(6, 3, 3)[atoms[mask] % 6]
+            direct = np.einsum("ij,ijk->ik", normal, d)
+            gram = direct.T @ (w[mask, None] * direct)
+            g = direct.T @ w[mask]
+            expected = [
+                np.trace(gram) / 3,
+                np.linalg.slogdet(np.eye(3) + gram)[1] / 3,
+                np.linalg.eigvalsh(gram)[0],
+                np.linalg.eigvalsh(gram)[-1],
+                np.mean(np.diag(gram) / (1 + np.diag(gram))),
+                g @ g / 3,
+                g @ np.linalg.solve(gram + np.eye(3), g) / 3,
+            ]
+            np.testing.assert_allclose(measured[i], expected, atol=1e-6)
+        rot = Rotation.from_rotvec([2.0, -0.4, 1.0]).as_matrix()
+        other = vang.frame(xyz @ rot + 3.0, graph)
+        np.testing.assert_allclose(
+            measured, vang.response(other, atoms, u @ rot, w), atol=1e-6
+        )
+        # Reversing the chain swaps the two halves at its central rotor.
+        backwards = vang.frame(xyz[:, ::-1], graph)
+        flipped = atoms // 6 * 6 + 5 - atoms % 6
+        np.testing.assert_allclose(
+            measured, vang.response(backwards, flipped, u, w), atol=1e-6
+        )
+        ring = vang.frame(xyz, Chem.MolFromSmiles("c1ccccc1"))
+        self.assertEqual(ring.shape[-1], 0)
+        np.testing.assert_array_equal(vang.response(ring, atoms, u, w), 0.0)
+        np.testing.assert_array_equal(vang.response(q, atoms, u, 0 * w), 0.0)
+        with self.assertRaises(ValueError):
+            vang.response(q, atoms, u, -w)
+
     def test_reuse_only_compatible_geometry(self):
         from .engine import feature_groups
 
@@ -700,6 +752,52 @@ class AnalyticalTerms(unittest.TestCase):
                 )
         with self.assertRaises(ValueError):
             capstan.prior(model)
+
+    def test_vang_scoring_agrees_with_cached_fit_terms(self):
+        from . import capstan
+        from .backstay import path
+
+        root = ROOT / "benchmarks/plumbline/weights"
+        force = Leeway.load(root / "force.json")
+        case = Input(RECEPTOR, "A", LIGAND, self.graph, self.center, np.full(3, 20.0))
+        for name, size in (("cove", 904), ("tack", 901)):
+            initial = Score.load(root / (name + ".json"))
+            model = capstan.prior(initial, articulated=True)
+            self.assertEqual(len(model.weights), size)
+            self.assertFalse(any(k.startswith("wake.") for k in model.weights))
+            self.assertEqual(len(capstan.VANG), 42)
+            raw = expanded(case.features(self.pool, initial), initial, case.graph, self.pool)
+            selected = capstan.select(raw, model)
+            state = path(case, self.pool, model, force, limit=128)
+            self.assertEqual(set(model.weights), set(state.start.names))
+            np.testing.assert_allclose(model(state.start), selected[state.ids], atol=1e-6)
+            field = capstan.measure(case, state.corrected, articulated=True)
+            old = capstan.measure(case, state.corrected)
+            np.testing.assert_array_equal(field[:, :len(capstan.NAMES)], old)
+            training = capstan.attach(
+                Terms(raw.names, raw.matrix[state.ids]), field, articulated=True
+            )
+            control = capstan.prior(initial, no_wake=True)
+            without = capstan.attach(
+                Terms(raw.names, raw.matrix[state.ids]), old, no_wake=True
+            )
+            self.assertEqual(len(control.weights) + 42, size)
+            self.assertEqual(training.names[:-42], without.names)
+            np.testing.assert_array_equal(without.matrix, training.matrix[:, :-42])
+            np.testing.assert_array_equal(capstan.select(raw, control), selected)
+            np.testing.assert_allclose(
+                control(without), model(training), atol=1e-6
+            )
+            self.assertEqual(training.names, state.start.names)
+            np.testing.assert_allclose(training.matrix, state.start.matrix, atol=1e-6)
+            self.assertLess(
+                parameter_count(
+                    model, basin="mode", force=force, drift=True, fraction=0,
+                    current="unbiased", cofactors=True, strain_guard=True,
+                ), 1000
+            )
+            with self.assertRaises(ValueError):
+                capstan.attach(raw, old, articulated=True)
 
     def test_contact_field_rotates_and_preserves_geometry(self):
         e = self.encoded

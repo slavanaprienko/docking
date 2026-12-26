@@ -11,6 +11,7 @@ from scipy.spatial import cKDTree
 
 from docking.refine import physics
 from docking.refine.rigid._native import library
+from . import vang
 from .basis import Terms
 from .model import Score
 
@@ -42,9 +43,10 @@ TAFFRAIL = tuple(
     if kind != "overlap"
     for measure in ("net", "torque", "volume")
 )
+VANG = tuple(f"vang.{kind}.{name}" for kind in CHANNELS for name in vang.MEASURES)
 
 
-def layout(names):
+def layout(names, *, articulated=False, no_wake=False):
     """Return the retained contact terms and the mechanical terms in score order.
 
     With both solvent and direct surfaces, both outer shells have already
@@ -53,25 +55,36 @@ def layout(names):
     """
     names = tuple(names)
     groups = {k.split(".", 1)[0] for k in names}
-    if "capstan" in groups or "caravel" not in groups:
+    if groups.intersection({"capstan", "vang"}) or "caravel" not in groups:
         raise ValueError("Expected a contact score without mechanical terms")
+    if articulated or no_wake:
+        names = tuple(n for n in names if not n.startswith("wake."))
+    extra = VANG if articulated else ()
     if {"nacre", "cove"} <= groups:
-        return names, TAFFRAIL
+        return names, TAFFRAIL + extra
     suffix = ".4.90" if groups.intersection({"nacre", "cove"}) else ".6.30"
     kept = tuple(
         n for n in names if not (n.startswith("caravel.") and n.endswith(suffix))
     )
     if len(names) - len(kept) != 108:
         raise ValueError("Incomplete radial shell")
-    return kept, NAMES
+    return kept, NAMES + extra
 
 
 def active(model):
     return any(k.startswith("capstan.") for k in model.weights)
 
 
-def prior(model):
-    kept, extra = layout(model.weights)
+def articulated(model):
+    return any(k.startswith("vang.") for k in model.weights)
+
+
+def no_wake(model):
+    return not any(k.startswith("wake.") for k in model.weights)
+
+
+def prior(model, *, articulated=False, no_wake=False):
+    kept, extra = layout(model.weights, articulated=articulated, no_wake=no_wake)
     values = {k: model.weights[k] for k in kept}
     return Score("full", True, values | dict.fromkeys(extra, 0.0))
 
@@ -80,7 +93,9 @@ def select(terms, model):
     """Use the shared contact coefficients to nominate poses before the force step."""
     if not active(model):
         return model(terms)
-    keys, extra = layout(terms.names)
+    keys, extra = layout(
+        terms.names, articulated=articulated(model), no_wake=no_wake(model)
+    )
     if set(model.weights) != set(keys + extra):
         raise ValueError("Incompatible mechanical score")
     weights = np.array([model.weights.get(n, 0.0) for n in terms.names])
@@ -90,21 +105,22 @@ def select(terms, model):
     return values
 
 
-def attach(terms, moments):
-    kept, extra = layout(terms.names)
-    if moments.shape != (len(terms.matrix), len(NAMES)):
+def attach(terms, moments, *, articulated=False, no_wake=False):
+    kept, extra = layout(terms.names, articulated=articulated, no_wake=no_wake)
+    fields = NAMES + VANG if articulated else NAMES
+    if moments.shape != (len(terms.matrix), len(fields)):
         raise ValueError("Unexpected basis dimensions")
     keep = set(kept)
     indices = [i for i, k in enumerate(terms.names) if k in keep]
-    if extra == TAFFRAIL:
-        moments = moments[:, [NAMES.index(k) for k in extra]]
+    if extra != fields:
+        moments = moments[:, [fields.index(k) for k in extra]]
     return Terms(
         kept + extra,
         np.column_stack([terms.matrix[:, indices], moments]),
     )
 
 
-def moments(encoded):
+def moments(encoded, graph=None):
     x, rec = encoded.ligand, encoded.protein
     p, n, w = x.shape
     # Rescale the rotational coordinates by the radius of gyration. This
@@ -148,6 +164,8 @@ def moments(encoded):
     receptor_id = dense.ravel()
     group = distinct // nr
     data = []
+    internal = None if graph is None else vang.frame(x[:, :, :3], graph)
+    responses = []
     for strength in (
         packing,
         overlap,
@@ -160,6 +178,8 @@ def moments(encoded):
         weights = strength[valid]
         ids = rows[valid]
         directions = jac[valid].T
+        if internal is not None:
+            responses.append(vang.response(internal, i[valid], u[valid], weights))
 
         def total(values):
             return np.bincount(ids, weights=values, minlength=p)
@@ -200,10 +220,10 @@ def moments(encoded):
     result = np.column_stack(data).astype(np.float32)
     if result.shape != (p, len(NAMES)) or not np.isfinite(result).all():
         raise ValueError("Invalid contact mechanics")
-    return result
+    return np.column_stack([result, *responses]) if responses else result
 
 
-def measure(case, xyz):
+def measure(case, xyz, *, articulated=False):
     return moments(
         physics.encode(
             case.receptor,
@@ -212,5 +232,6 @@ def measure(case, xyz):
             xyz,
             native=library(),
             chain=case.chain,
-        )
+        ),
+        case.graph if articulated else None,
     )

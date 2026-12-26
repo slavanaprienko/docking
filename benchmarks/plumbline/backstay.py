@@ -40,8 +40,8 @@ def signature(file):
     return sha256(file.read_bytes()).hexdigest()
 
 
-def settings(model, force):
-    return dict(
+def settings(model, force, *, articulated=False):
+    recipe = dict(
         roster=ROSTER,
         mechanics=Terms(capstan.NAMES, np.empty(0)).signature,
         search=SEARCH,
@@ -52,6 +52,9 @@ def settings(model, force):
         flexible=True,
         binary=signature(BINARY),
     )
+    if articulated:
+        recipe["vang"] = Terms(capstan.VANG, np.empty(0)).signature
+    return recipe
 
 
 def request(row, corpus, root):
@@ -75,7 +78,7 @@ def reference(row, original, corpus):
     return target(corpus, query, donor, original, elements)
 
 
-def nominate(row, *, corpus, root, energy, force):
+def nominate(row, *, corpus, root, energy, force, articulated=False):
     if row["split"] != "train":
         raise ValueError("Validation pairs cannot enter the fit")
     key = row["pair"]
@@ -88,7 +91,7 @@ def nominate(row, *, corpus, root, energy, force):
         state = path(case, pool, energy, force, limit=LIMIT)
         m = len(state.ids)
         bank = Basins(state.original, -np.arange(m), graph=case.graph, limit=m)
-        constraints = capstan.measure(case, state.corrected)
+        constraints = capstan.measure(case, state.corrected, articulated=articulated)
         # The first access to the aligned training label occurs after all
         # search, ranking, contact updates and force corrections.
         ref = reference(row, original, corpus)
@@ -139,7 +142,7 @@ def prepare(args):
     params = parameter_count(energy, force=force, drift=True, basin="mode")
     if params + 1 >= 1000:
         raise ValueError("No room to blend contacts")
-    config = settings(args.model, args.force)
+    config = settings(args.model, args.force, articulated=args.vang)
     info = root / "setup.json"
     if info.exists():
         if json.loads(info.read_bytes()) != config:
@@ -149,7 +152,14 @@ def prepare(args):
             raise ValueError("Candidate files predate search configuration")
         info.write_text(json.dumps(config, indent=2) + "\n")
     rows = [r for r in roster()[: args.limit] if r["split"] == "train"]
-    work = partial(nominate, corpus=args.corpus, root=root, energy=energy, force=force)
+    work = partial(
+        nominate,
+        corpus=args.corpus,
+        root=root,
+        energy=energy,
+        force=force,
+        articulated=args.vang,
+    )
     start = perf_counter()
     counts = Counter()
     with (
@@ -177,7 +187,17 @@ def prepare(args):
                 raise RuntimeError("Too many missing training examples")
 
 
-def sample(row, *, root, spec, rule, fraction, mechanics=False):
+def sample(
+    row,
+    *,
+    root,
+    spec,
+    rule,
+    fraction,
+    mechanics=False,
+    articulated=False,
+    no_wake=False,
+):
     if row["split"] != "train":
         raise ValueError("Nontraining row")
     key = row["pair"]
@@ -193,8 +213,14 @@ def sample(row, *, root, spec, rule, fraction, mechanics=False):
         d2 = z["distances"].astype(float)
         matrix = (1 - fraction) * z["start"] + fraction * z["finish"]
         if mechanics:
+            field = z["constraints"]
+            if not articulated:
+                field = field[:, : len(capstan.NAMES)]
             matrix = capstan.attach(
-                Terms(tuple(spec["names"]), matrix), z["constraints"]
+                Terms(tuple(spec["names"]), matrix),
+                field,
+                articulated=articulated,
+                no_wake=no_wake,
             ).matrix
     if (
         not np.isfinite(matrix).all()
@@ -209,8 +235,11 @@ def sample(row, *, root, spec, rule, fraction, mechanics=False):
 
 def fit(args):
     initial, force = Score.load(args.model), Leeway.load(args.force)
-    recipe = settings(args.model, args.force)
-    if json.loads((args.root / "setup.json").read_bytes()) != recipe:
+    if (args.vang or args.no_wake) and not args.mechanics:
+        raise ValueError("Vang and its control require a mechanical score")
+    config = json.loads((args.root / "setup.json").read_bytes())
+    recipe = settings(args.model, args.force, articulated="vang" in config)
+    if config != recipe or (args.vang and "vang" not in recipe):
         raise ValueError("Cached nominations use different settings")
     spec = json.loads((args.root / "terms.json").read_bytes())
     names = tuple(spec["names"])
@@ -224,9 +253,9 @@ def fit(args):
         if any(name.startswith(k + ".") for name in names)
     ]
     if args.mechanics:
-        kept, extra = capstan.layout(names)
+        kept, extra = capstan.layout(names, articulated=args.vang, no_wake=args.no_wake)
         names = kept + extra
-        initial = capstan.prior(initial)
+        initial = capstan.prior(initial, articulated=args.vang, no_wake=args.no_wake)
     rule = RULES[args.basin]
     total = parameter_count(initial, force=force, basin=args.basin, drift=True) + 1
     rows = [r for r in roster()[: args.limit] if r["split"] == "train"]
@@ -242,8 +271,14 @@ def fit(args):
         rule=rule,
         fraction=args.fraction,
         mechanics=args.mechanics,
+        articulated=args.vang,
+        no_wake=args.no_wake,
     )
+    if args.vang or args.no_wake:
+        additions = [k for k in additions if k != "wake"]
     args.add = additions + (["capstan"] if args.mechanics else [])
+    if args.vang:
+        args.add.append("vang")
     optimize(
         args,
         initial,
@@ -353,6 +388,7 @@ if __name__ == "__main__":
         q.add_argument("--workers", type=int, default=1)
         if name in ("prepare", "fit"):
             q.add_argument("model", type=Path)
+            q.add_argument("--vang", action="store_true")
             q.add_argument("--limit", type=int, default=10000)
         if name in ("prepare", "validate"):
             q.add_argument("corpus", type=Path)
@@ -365,6 +401,7 @@ if __name__ == "__main__":
             )
             q.add_argument("--pennant", action="store_true")
             q.add_argument("--mechanics", action="store_true")
+            q.add_argument("--no-wake", action="store_true")
             q.add_argument("--ridge", type=float, default=0.075)
             q.add_argument("--marginal", type=float, default=0.70)
             q.add_argument("--steps", type=int, default=100)

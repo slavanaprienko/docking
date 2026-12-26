@@ -127,6 +127,7 @@ def competing_poses(filename, names):
 RIGGING = competing_poses(
     "rigging", ("tack10", "pennant10", "jib10", "jibraw", "shackle", "downhaul")
 )
+CLASP = competing_poses("clasp", ("tack10", "shackle", "clasp"))
 PILOT_TF = competing_poses(
     "pilot-tf", ("covetack", "spar10", "taffrail10", "taffrailstart", "stays10", "vang10")
 )
@@ -273,6 +274,7 @@ STUDIES = {
     "small": SMALL,
     "balance": BALANCE,
     "rigging": RIGGING,
+    "clasp": CLASP,
     "taffrail": PILOT_TF,
     "scale_tf": FULL_TF,
     "seiche": SEICHE,

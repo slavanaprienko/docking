@@ -77,6 +77,12 @@ Projecting these motions onto the contact normals gives a matrix $D$. Each row d
 
 Vang computes seven quantities for each of six contact types, including hydrophobic contacts, polar contacts and clashes. Its 42 coefficients replace the 46 that measure agreement with low-energy poses. Its control drops the same 46 weights and fits the remaining terms independently. Both use the same training candidates, force corrections and fitting objective.
 
+### Can several partners use the same polar site?
+
+[Clasp](../../docking/plumbline/clasp.py) gives a polar heavy atom at most one unit of hydrogen bond strength. If the raw contact strength between two atoms is $p$, and the competing contact strengths at each endpoint sum to $a$ and $b$, the assigned share is $p / \max(1,a,b)$. Each bond gets the same credit at both endpoints. Crowding at either end reduces that credit.
+
+For each of eight chemical environments, six coefficients describe raw strength, shared strength, competition with internal bonds, concentration of the shared strength, and the blocked solvent site with or without internal protection. We compute all 48 quantities on the original poses. This approximation treats even a multi-hydrogen donor as one site. It leaves protonation and the receptor coordinates fixed.
+
 ### Which chemical groups face one another?
 
 Two poses can bury the same amount of polar surface and still make different contacts. A buried donor can face an acceptor in one pose and a nonpolar group in the other. [Meniscus](../../docking/plumbline/cove.py) assigns each exposed patch of the ligand to the nearest opposing atom, then repeats the calculation from the protein side. A patch counts most when the two surfaces are close and face one another. Each direction contributes half the area, weighted by the distance taper and the squared cosine of the facing angle.

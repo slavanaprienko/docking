@@ -274,6 +274,25 @@ python -m benchmarks.plumbline.membership "$models/membership.csv.gz" \
   --source "$cache" --mixed
 ```
 
+### Competition for polar contacts
+
+The [Clasp calculation](../../docking/plumbline/clasp.py) uses the positions of the 128 candidates chosen in the first search stage. Run the Tack nomination once with coordinate retention. Fit the same 859 coefficients with and without 48 additional terms for polar contacts. Compare initial-contact scoring with the same force updates, voting and averaging.
+
+```bash
+cache="$R/clasp-cache"
+cp_model="$R/clasp-models"
+mkdir -p "$cp_model/tack10"
+cp "$W/tack.json" "$cp_model/tack10/full.json"
+python -m benchmarks.plumbline.backstay prepare "$cache" "$W/force.json" "$W/tack.json" \
+  "$R/corpus" --vang --retain-xyz --limit 10000 --workers 16
+clasp_fit=(python -m benchmarks.plumbline.backstay fit "$cache" "$W/force.json" "$W/tack.json")
+flags=(--mechanics --no-wake --fraction 0 --pennant --marginal .9 --ridge .15 --limit 10000 --workers 6 --threads 5)
+"${clasp_fit[@]}" "$cp_model/shackle" "${flags[@]}"
+"${clasp_fit[@]}" "$cp_model/clasp" "${flags[@]}" --clasp-corpus "$R/corpus"
+python -m benchmarks.plumbline.backstay validate "$cache" "$W/force.json" "$R/corpus" \
+  "$R/clasp.json" "$cp_model"/{tack10,shackle,clasp}/full.json --offset 10000 --count 1600 --workers 6
+```
+
 ### Flexible search
 
 Marlinspike and Gimbal start from the same two search grids as the Cove control. Gimbal rotates one side of a bond in a high-scoring pose. Marlinspike takes that branch from a different candidate pose of the same query and aligns the bond axes. The native optimizer fits the resulting trial to a conformer of the query, then minimizes its energy without an alignment restraint. Neither operation requires a bound ligand.

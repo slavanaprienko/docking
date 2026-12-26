@@ -11,7 +11,7 @@ from scipy.spatial import cKDTree
 
 from docking.refine import physics
 from docking.refine.rigid._native import library
-from . import seiche, vang
+from . import clasp, seiche, vang
 from .basis import Terms
 from .model import Score
 
@@ -83,12 +83,18 @@ def no_wake(model):
     return not any(k.startswith("wake.") for k in model.weights)
 
 
-def prior(model, *, articulated=False, no_wake=False, response=None):
+def prior(model, *, articulated=False, no_wake=False, response=None, competition=False):
     kept, extra = layout(model.weights, articulated=articulated, no_wake=no_wake)
     if response:
         if not no_wake or articulated or extra != TAFFRAIL:
-            raise ValueError("Surface response needs both surfaces and the Stays control")
+            raise ValueError(
+                "Surface response needs both surfaces and the Stays control"
+            )
         extra += seiche.names(response)
+    if competition:
+        if not no_wake or articulated or response:
+            raise ValueError("Clasp requires a mechanical score without Wake")
+        extra += clasp.NAMES
     values = {k: model.weights[k] for k in kept}
     return Score("full", True, values | dict.fromkeys(extra, 0.0))
 
@@ -103,6 +109,10 @@ def select(terms, model):
     response = seiche.active(model)
     if response and (extra != TAFFRAIL or not no_wake(model)):
         raise ValueError("Incorrect bases for surface response")
+    if clasp.active(model):
+        if not no_wake(model) or articulated(model) or response:
+            raise ValueError("Incompatible Clasp score")
+        extra += clasp.NAMES
     if set(model.weights) != set(keys + extra + seiche.names(response)):
         raise ValueError("Incompatible mechanical score")
     weights = np.array([model.weights.get(n, 0.0) for n in terms.names])

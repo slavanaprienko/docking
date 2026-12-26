@@ -19,7 +19,7 @@ from rdkit import RDLogger
 
 from benchmarks.box.generate import target, train_box
 from benchmarks.cpu.frontier.generate_sieve import independent_ligand, label_rmsd
-from docking.plumbline import capstan, seiche
+from docking.plumbline import capstan, clasp, seiche
 from docking.plumbline.backstay import path
 from docking.plumbline.basins import Basins
 from docking.plumbline.basis import Terms
@@ -204,6 +204,7 @@ def sample(
     articulated=False,
     no_wake=False,
     response=None,
+    clasp_corpus=None,
 ):
     if row["split"] != "train":
         raise ValueError("Nontraining row")
@@ -221,8 +222,8 @@ def sample(
         kernel = np.exp(-0.5 * d2 / rule.width**2)
         start, finish = z["start"], z["finish"]
         matrix = (1 - fraction) * start + fraction * finish
-        if response and (not mechanics or not no_wake or articulated):
-            raise ValueError("Expected the Stays control for a surface response")
+        if (response or clasp_corpus) and (not mechanics or not no_wake or articulated):
+            raise ValueError("Expected a mechanical control without Wake")
         if mechanics:
             field = z["constraints"]
             if not articulated:
@@ -233,6 +234,13 @@ def sample(
                 articulated=articulated,
                 no_wake=no_wake,
             )
+            if clasp_corpus:
+                if "xyz" not in z or response:
+                    raise ValueError(
+                        "Clasp needs retained coordinates and no surface response"
+                    )
+                case, _ = request(row, clasp_corpus, root)
+                terms = clasp.attach(terms, clasp.measure(case, z["xyz"]))
             if response:
                 columns = seiche.measure(response, spec["names"], start, finish, kernel)
                 terms = seiche.append(terms, response, columns)
@@ -253,6 +261,10 @@ def fit(args):
         raise ValueError("Vang and its control require a mechanical score")
     if args.response and (not args.no_wake or args.vang):
         raise ValueError("A surface response uses --mechanics --no-wake without Vang")
+    if args.clasp_corpus and (not args.no_wake or args.vang or args.response):
+        raise ValueError(
+            "Clasp uses --mechanics --no-wake without Vang or a surface response"
+        )
     config = json.loads((args.root / "setup.json").read_bytes())
     recipe = settings(args.model, args.force, articulated="vang" in config)
     if config != recipe or (args.vang and "vang" not in recipe):
@@ -271,8 +283,14 @@ def fit(args):
     if args.mechanics:
         kept, extra = capstan.layout(names, articulated=args.vang, no_wake=args.no_wake)
         names = kept + extra + seiche.names(args.response)
+        if args.clasp_corpus:
+            names += clasp.NAMES
         initial = capstan.prior(
-            initial, articulated=args.vang, no_wake=args.no_wake, response=args.response
+            initial,
+            articulated=args.vang,
+            no_wake=args.no_wake,
+            response=args.response,
+            competition=bool(args.clasp_corpus),
         )
     rule = RULES[args.basin]
     total = parameter_count(initial, force=force, basin=args.basin, drift=True) + 1
@@ -292,6 +310,7 @@ def fit(args):
         articulated=args.vang,
         no_wake=args.no_wake,
         response=args.response,
+        clasp_corpus=args.clasp_corpus,
     )
     if args.vang or args.no_wake:
         additions = [k for k in additions if k != "wake"]
@@ -300,6 +319,8 @@ def fit(args):
         args.add.append("vang")
     if args.response:
         args.add.append(args.response)
+    if args.clasp_corpus:
+        args.add.append("clasp")
     optimize(
         args,
         initial,
@@ -426,6 +447,11 @@ if __name__ == "__main__":
             q.add_argument("--mechanics", action="store_true")
             q.add_argument("--no-wake", action="store_true")
             q.add_argument("--response", choices=seiche.KINDS)
+            q.add_argument(
+                "--clasp-corpus",
+                type=Path,
+                help="Use retained query coordinates with this external corpus",
+            )
             q.add_argument("--ridge", type=float, default=0.075)
             q.add_argument("--marginal", type=float, default=0.70)
             q.add_argument("--steps", type=int, default=100)

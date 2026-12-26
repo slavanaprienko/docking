@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import capstan, seiche
+from . import capstan, clasp, seiche
 from .basins import Basins
 from .basis import Terms
 from .rank import expanded, parameter_count, rule
@@ -131,6 +131,11 @@ def path(case, pool, energy, force, *, limit, terms=None, scores=None):
         omit = capstan.no_wake(energy)
         original = capstan.attach(original, field, articulated=torsions, no_wake=omit)
         final = capstan.attach(final, field, articulated=torsions, no_wake=omit)
+        if clasp.active(energy):
+            # Bond competition is a property of the initial search minimum.
+            occupancy = clasp.measure(case, x)
+            original = clasp.attach(original, occupancy)
+            final = clasp.attach(final, occupancy)
     penalty = obstacles.penalty(case.graph, y) if obstacles is not None else None
     return Trajectory(ids, x, y, original, final, penalty)
 

@@ -15,7 +15,7 @@ class Seabed(unittest.TestCase):
     def test_pool_ranks_preserve_order_and_require_the_same_valid_pose(self):
         from .seabed import first_hits, validate
 
-        orders = {"minimum": [3, 0, 1, 2], "all": [2, 0, 1, 3], "wall": [0, 2, 1, 3]}
+        orders = {"minimum": [3, 0, 1, 2], "compact": [2, 0, 1, 3], "wall": [0, 2, 1, 3]}
         checked = []
 
         def physical(i):
@@ -25,7 +25,7 @@ class Seabed(unittest.TestCase):
         ranks, trace = first_hits(
             orders, [False, True, True, True], lambda i: i in (1, 2), physical
         )
-        self.assertEqual(ranks, {"minimum": 3, "all": 1, "wall": 2, "joint": 3})
+        self.assertEqual(ranks, {"minimum": 3, "compact": 1, "wall": 2, "joint": 3})
         self.assertEqual(checked, [2, 1])
         row = dict(n=4, failed=0, trace=json.dumps(trace), **ranks)
         self.assertEqual(validate(row)["checked"], 2)
@@ -42,7 +42,7 @@ class Seabed(unittest.TestCase):
             lambda i: i == LIMIT, lambda i: self.fail("Below cutoff"),
         )
         result = validate(dict(n=n, failed=0, trace=json.dumps(trace), **ranks))
-        self.assertEqual((result["all"], result["joint"], result["checked"]), (n, 0, 0))
+        self.assertEqual((result["compact"], result["joint"], result["checked"]), (n, 0, 0))
 
     def test_centroid_filter_uses_every_reference_and_allows_for_output_rounding(self):
         import numpy as np

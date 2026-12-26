@@ -43,17 +43,20 @@ SEARCH = dict(
 )
 SUBSETS = ("context", "contact", "physical", "no_surface", "no_box_signal")
 EQUATIONS = ("equal16", "fitted16", *SUBSETS, "all")
+SURFACE = ("direct", "compact")
 FINISH = {
     "context_out": "context",
     "physical_out": "physical",
     "no_box_out": "no_box_signal",
     "lagoon": "all",
+    "sound": "direct",
+    "lugwall": "compact",
 }
 STAGES = ("vote", "force", "average", "nacre")
 MOTION = ("local_only", "leeway_one", "astrolabe_one", "azimuth")
-PROTECTED = (*FINISH, *MOTION)
-METHODS = ("minimum", *EQUATIONS, *STAGES, *PROTECTED)
-FILES = ("force", "astrolabe-force", "nacre", "dory")
+PROTECTED = (*FINISH, *MOTION, "meridian")
+METHODS = ("minimum", *EQUATIONS, *SURFACE, *STAGES, *PROTECTED)
+FILES = ("force", "astrolabe-force", "nacre", "dory", "cove", "lugsail")
 COMPARISONS = (
     ("minimum", "equal16"),
     ("equal16", "fitted16"),
@@ -74,7 +77,15 @@ COMPARISONS = (
     ("astrolabe_one", "azimuth"),
     ("leeway_one", "azimuth"),
     ("lagoon", "azimuth"),
-    *[(control, "lagoon") for control in FINISH if control != "lagoon"],
+    ("all", "direct"),
+    ("all", "compact"),
+    ("direct", "compact"),
+    ("lagoon", "sound"),
+    ("lagoon", "lugwall"),
+    ("sound", "lugwall"),
+    ("compact", "lugwall"),
+    ("lugwall", "meridian"),
+    *[(control, "lagoon") for control in ("context_out", "physical_out", "no_box_out")],
 )
 
 
@@ -181,12 +192,15 @@ def moves(case, xyz, values, force, *, steps=2):
     return chosen, corrected[chosen], average
 
 
-def measure(case, pool, force, weights, nacre, save, astrolabe):
+def measure(case, pool, force, weights, nacre, save, astrolabe, cove, lugsail):
     """Every proposal starts with the same candidate coordinates and ordering."""
     xyz = pool["poses_A"]
     terms = expanded(case.features(pool, nacre), nacre, case.graph, pool)
     scores = evaluate(terms, weights)
     require(np.array_equal(scores["all"], nacre(terms)), "Different full score")
+    surfaces = case.features(pool, cove)
+    scores["direct"] = cove(expanded(surfaces, cove, case.graph, pool))
+    scores["compact"] = lugsail(surfaces)
     first = int(np.argmin(pool["native_energy"]))
     save("minimum", first, xyz[first])
     for name, values in scores.items():
@@ -209,10 +223,12 @@ def measure(case, pool, force, weights, nacre, save, astrolabe):
     ):
         idx, _, position = moves(case, xyz, scores["all"] - wall, model, steps=steps)
         save(name, idx, position, guard=True, protect=True)
-    return scores["all"], wall
+    idx, _, point = moves(case, xyz, scores["compact"] - wall, astrolabe)
+    save("meridian", idx, point, guard=True, protect=True)
+    return scores["compact"], wall
 
 
-def trial(row, *, args, weights, nacre, force, astrolabe):
+def trial(row, *, args, weights, nacre, force, astrolabe, cove, lugsail):
     panel, key, source = row
     folder = args.output / panel
     record = dict(panel=panel, case=key, methods={})
@@ -250,7 +266,9 @@ def trial(row, *, args, weights, nacre, force, astrolabe):
                 strain=bool(adjusted),
             )
 
-        values, wall = measure(case, pool, force, weights, nacre, save, astrolabe)
+        values, wall = measure(
+            case, pool, force, weights, nacre, save, astrolabe, cove, lugsail
+        )
         archive = getattr(args, "archive", None)
         if archive and not panel.startswith("posex"):
             from .seabed import preserve
@@ -290,7 +308,14 @@ def run(args):
     )
     (args.output / "study.json").write_text(json.dumps(spec, sort_keys=True))
     op = partial(
-        trial, args=args, weights=weights, nacre=nacre, force=force, astrolabe=astrolabe
+        trial,
+        args=args,
+        weights=weights,
+        nacre=nacre,
+        force=force,
+        astrolabe=astrolabe,
+        cove=Score.load(args.weights / "cove.json"),
+        lugsail=Score.load(args.weights / "lugsail.json"),
     )
     start, poses = perf_counter(), 0
     with ProcessPoolExecutor(args.workers) as workers:
@@ -304,9 +329,7 @@ def run(args):
 
 
 def input_hashes(folder):
-    return {
-        k: sha(folder / (k + ".json")) for k in (*FILES, "equations")
-    }
+    return {k: sha(folder / (k + ".json")) for k in (*FILES, "equations")}
 
 
 def archive(folder, out):
@@ -389,6 +412,7 @@ def integrity(folder, cases):
             require(
                 all(0 <= i < int(row["n"]) for i in ids.values())
                 and len({ids[k] for k in STAGES}) == 1
+                and ids["meridian"] == ids["lugwall"]
                 and all(ids[k] == ids["lagoon"] for k in MOTION),
                 "Candidate changed during displacement",
             )
@@ -420,7 +444,7 @@ def precision(filename, cases, *, repeats=10000):
     """Compare positions within 1 Å while retaining the same 20 validity checks."""
     from benchmarks.box.report import read
 
-    methods = {"waterline/" + k: k for k in ("lagoon", *MOTION)}
+    methods = {"waterline/" + k: k for k in ("lagoon", *MOTION, "lugwall", "meridian")}
     records = {key: {} for key in methods.values()}
     with gzip.open(filename, "rt", newline="") as stream:
         for row in csv.DictReader(stream):
@@ -447,7 +471,7 @@ def analyze(folder, *, repeats=10000):
     measures = outcomes([folder / "scores.csv.gz"], cases)
     data = {k: measures["waterline/" + k] for k in METHODS}
     require(len(measures) == len(data), "Different treatment count")
-    raw = ("minimum", *EQUATIONS, "vote")
+    raw = ("minimum", *EQUATIONS, *SURFACE, "vote")
     for k in cases:
         by_id = {}
         for method in raw:

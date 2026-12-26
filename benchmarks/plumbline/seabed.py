@@ -26,7 +26,7 @@ from benchmarks.pareto.stage import sha
 from benchmarks.pareto.study import require
 
 LIMIT = 128
-ORDERS = ("minimum", "all", "wall")
+ORDERS = ("minimum", "compact", "wall")
 COLUMNS = ("panel", "case", "pool", "archive", "n", *ORDERS, "joint", "failed", "trace")
 
 
@@ -43,7 +43,7 @@ def preserve(case, pool, values, wall, path):
             xyz=xyz,
             sdf=np.frombuffer(blob, dtype=np.uint8),
             minimum=np.argsort(pool["native_energy"], kind="stable"),
-            all=np.argsort(-values, kind="stable"),
+            compact=np.argsort(-values, kind="stable"),
             wall=np.argsort(wall - values, kind="stable"),
         )
     return sha(path)
@@ -322,7 +322,7 @@ def summarize(folder, predictions=None):
                 record = json.loads(source.read_bytes())
                 require(record["archive"] == row["archive"], "Wrong pool receipt")
             values = validate(row)
-            for name in ("minimum", "all"):
+            for name in ("minimum", "compact"):
                 winner = methods["waterline/" + name][k]
                 require(
                     winner.near == (values[name] == 1),
@@ -330,7 +330,7 @@ def summarize(folder, predictions=None):
                 )
             data[k] = values
     require(data.keys() == subset.keys(), "Incomplete diagnostics")
-    final = methods["waterline/lagoon"]
+    final = methods["waterline/lugwall"]
     parts = {k.family for k in subset.values()}
     result = {"pooled": describe(data, final, subset)}
     for panel in sorted(parts):

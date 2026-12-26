@@ -485,7 +485,7 @@ class Verification(unittest.TestCase):
             with gzip.open(path, "wt", newline="") as f:
                 writer = csv.writer(f)
                 writer.writerow(COLUMNS)
-                for label in ("lagoon", *MOTION):
+                for label in ("lagoon", *MOTION, "lugwall", "meridian"):
                     method = "waterline/" + label
                     for i, distance in enumerate((1, 1.0001, 0.8)):
                         flags = "1" * 19 + ("0" if i == 2 else "1")

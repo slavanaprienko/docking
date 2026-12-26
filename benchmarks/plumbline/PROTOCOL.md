@@ -598,7 +598,7 @@ A top-nine hit needs the geometry threshold and all 20 physical checks on the **
 
 ```bash
 mkdir -p "$R/energy"
-cp "$W"/{dory,nacre,force,astrolabe-force}.json "$R/energy/"
+cp "$W"/{dory,nacre,cove,lugsail,force,astrolabe-force}.json "$R/energy/"
 cp benchmarks/plumbline/evidence/waterline/equations.json "$R/energy/"
 python -m benchmarks.plumbline.waterline run "$R/inputs" "$R/energy" "$R/waterline" \
   --workers 16 --archive "$R/seabed-raw"
@@ -623,7 +623,7 @@ cp "$R/seabed.csv.gz" "$R/verified/"
 python -m benchmarks.plumbline.seabed report "$R/verified" --predictions "$R"
 ```
 
-We record the rank of the first pose within 2 Å under three orderings. They use search energy, the 905-term contact score, and the same score with the cofactor penalty. Each ordering contains the entire pool. The distance between the two heavy-atom centroids bounds RMSD from below for any atom permutation. We skip a pose only if this distance exceeds 2.001 Å for every reference, allowing for coordinate rounding. The remaining poses use the pinned PoseBusters symmetry calculation. The energy and contact winners must reproduce the geometry decisions of the normal verifier.
+We record the rank of the first pose within 2 Å under three orderings. They use search energy, Lugwall’s 410-term contact score, and the same score with the cofactor penalty. Each ordering contains the entire pool. The distance between the two heavy-atom centroids bounds RMSD from below for any atom permutation. We skip a pose only if this distance exceeds 2.001 Å for every reference, allowing for coordinate rounding. The remaining poses use the pinned PoseBusters symmetry calculation. The energy and contact winners must reproduce the geometry decisions of the normal verifier.
 
 For the cofactor-adjusted order we also ask which of the first 128 candidates is the earliest to meet both criteria. We send geometrically eligible predictions to the full physical verifier in order until the first success. The reported rank is zero if there is no success. The table keeps the checked ranks and their 20 flags. These are **unmodified candidates**. Voting, coordinate updates and clash repair can recover poses that none of the original candidates supplied.
 
@@ -668,13 +668,13 @@ studies=(first core full skiff rigid flexible caravel mixed rings)
 (cd "$R" && sha256sum -c seal.sha && sha256sum --quiet -c first.sha)
 PYTHONPATH="$B:$PWD" "$SCORE" -m benchmarks.box.judge "$B" "$R/inputs" "$R/scores.csv.gz" \
   "${studies[@]/#/$R/}" \
-  --workers 16 --ranks 1 --batch-case wierbowski-added/w1975 --split-case posebusters/8F4J_PHO
+  --workers 16 --ranks 1 --split-case wierbowski-added/w1975 --split-case posebusters/8F4J_PHO
 python -m benchmarks.plumbline.audit "$R" "${studies[@]}" --out "$R/checks.json"
 python -m benchmarks.plumbline.compare "$R/scores.csv.gz" --out "$R/report.json"
 python -m benchmarks.plumbline.timing "$R/flexible" "$R/scores.csv.gz" --out "$R/latency.json"
 ```
 
-Two expensive cases benefit from different scheduling. A single worker evaluates all poses of `w1975` so PoseBusters can reuse its cached conformer energies. Multiple workers evaluate the poses of `8F4J_PHO` in parallel. Earlier studies split both cases across workers or used the ordinary queue for `w1975`. These options assign jobs after the timer stops. All runs use the same physical checks, RMSD cutoff and case list.
+The evaluator can split distinct poses from one case across workers. The example does this for two slow cases. PoseBusters fails to build the conformer ensemble for `w1975` and cannot reuse a cached energy estimate. The energy check fails and the case stays in the denominator. Earlier runs used the ordinary queue for this case or split it across workers. Scheduling takes place after the docking timer stops. All runs use the same physical checks, RMSD cutoff and case list.
 
 The [comparison](compare.py) pairs the predictions with the same cases in the [CPU control ledger](../trim/evidence/controls.csv.gz). It resamples receptor groups within each benchmark 10,000 times. The confidence intervals describe the variability of paired results across groups. They do not correct for trying multiple methods during development. The timing comparison uses the 2,766 cases with timing records for every CPU control. All 2,772 cases remain in the accuracy denominator.
 

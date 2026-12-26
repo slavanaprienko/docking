@@ -302,6 +302,17 @@ At prediction time every row below uses contacts measured at the original coordi
 
 Taffrail adds 15 mechanical terms to Spar. Stays removes the 46 pose-agreement terms from Taffrail, and Vang adds 42 torsion terms to Stays. Fitting Taffrail on the original contacts gained 39 cases and lost 15 compared with fitting it on the average. The net gain was 1.50 percentage points (95% interval +0.63 to +2.45). The 119 protein accessions vary in size. Giving each equal weight changed the difference to −0.12 points (−2.24 to +1.42). Against Cove the pooled advantage was smaller, 17 cases (+1.06 points, −0.33 to +2.49).
 
+### Does fitting at several distances sharpen the first pose?
+
+Vernier fits the same equation as Taffrail and uses the same training candidates. It assigns part of the training loss to pairs of poses on opposite sides of 1 and 1.5 Å, in addition to the usual 2 Å comparisons. Both runs use the original contacts. The [1,600 paired validation cases](evidence/vernier.bins.csv.gz) reproduced all the earlier Cove and Taffrail decisions at 2 Å.
+
+| Training objective | Within 0.5 Å | Within 1 Å | Within 1.5 Å | Within 2 Å |
+|---|---:|---:|---:|---:|
+| Taffrail | 17 | 227 | 516 | 712 |
+| Vernier | 18 | 228 | 510 | 709 |
+
+At 1 Å, Vernier gained three cases and lost two. At 2 Å it gained six and lost nine (−0.19 percentage points, 95% interval −0.88 to +0.37). Changing the training tolerances did little for precision. Changing how we move the winning pose had a larger effect in the [motion study](#can-we-improve-placement-without-changing-the-selected-pose).
+
 ## Recompute the counts
 
 ```bash
@@ -332,6 +343,8 @@ python -m benchmarks.plumbline.resolution sandbar --cutoff 1 --against mode/bend
 python -m benchmarks.plumbline.resolution sandbar --cutoff 2 --against mode/bend1
 python -m benchmarks.plumbline.resolution precision --cutoff 1 --against leeway/2/average
 python -m benchmarks.plumbline.resolution precision --cutoff 2 --against leeway/2/average
+python -m benchmarks.plumbline.resolution vernier --cutoff 1 --against taffrailstart/start/mode
+python -m benchmarks.plumbline.resolution vernier --cutoff 2 --against taffrailstart/start/mode
 ```
 
 The [reader](validation.py) verifies each ordered pair against the registered external validation split. The first cohort contains the validation rows from the first 10,000 entries. The second contains the next 1,600 validation rows. Each column records whether that method met the 2 Å criterion. The pool and top-k columns record whether any candidate in the specified set met it. Those columns are diagnostics and never enter the score. Each interval uses 10,000 paired bootstrap samples over accessions. They describe these data and do not adjust for the number of alternatives tried.

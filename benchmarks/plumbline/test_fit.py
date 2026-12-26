@@ -375,6 +375,17 @@ class Fit(unittest.TestCase):
 
 
 class Verification(unittest.TestCase):
+    def test_validation_search_does_not_depend_on_contact_score(self):
+        from .validation import read as decisions
+
+        root = Path(__file__).parent / "evidence"
+        pool = decisions("taffrail", root / "taffrail.csv.gz")["pool"]
+        self.assertEqual(len(pool), 1600)
+        self.assertEqual(sum(value for _, value in pool.values()), 1348)
+        for name, key in (("current", "hybrid_pool"), ("nominations", "pool")):
+            repeated = decisions(name, root / f"{name}.csv.gz")
+            self.assertEqual(pool, repeated[key])
+
     def test_physical_checks_hold_at_every_resolution(self):
         from .resolution import bin_index, CUTOFFS, thresholds
 

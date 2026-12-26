@@ -242,6 +242,23 @@ Pennant and Jib trained on the same 6,002 examples containing both a correct pos
 
 The [search diagnostics](evidence/nominations.csv.gz) locate the gain. The raw search contained a candidate within 2 Å in 1,348 cases. Tack kept one in its 128 candidates 1,261 times and Jib 1,255 times. Before voting and coordinate updates, the first candidates succeeded 593 and 603 times respectively. Jib made more successful final choices despite the slightly smaller number of cases with a good candidate on its shortlist.
 
+### Fitting the contact score before or after movement
+
+We repeated the contact experiment with Cove’s solvent and surface measurements. These [1,600 validation cases](evidence/taffrail.csv.gz) use the same two searches as Jib. The original pool contained a good pose in exactly the same 1,348 cases. All new equations trained on the same 6,017 examples drawn from the first 10,000 entries in the roster. Each targets the pose after two force updates. The distinction is where we measure the contacts when fitting the weights.
+
+At prediction time every row below uses contacts measured at the original coordinates. The mechanical terms describe resistance to motion at the updated coordinates. All poses receive the same two force updates and final local average.
+
+| Equation | Contacts used in fitting | Cross-docking out of 1,173 | Redocking out of 427 | Total |
+|---|---|---:|---:|---:|
+| Cove control | Original | 477 | 218 | 695 |
+| Spar | Average | 475 | 223 | 698 |
+| Taffrail | Average | 469 | 219 | 688 |
+| Taffrail | Original | 492 | 220 | **712** |
+| Stays | Original | 480 | 220 | 700 |
+| Vang | Original | 481 | 218 | 699 |
+
+Taffrail adds 15 mechanical terms to Spar. Stays removes the 46 pose-agreement terms from Taffrail, and Vang adds 42 torsion terms to Stays. Fitting Taffrail on the original contacts gained 39 cases and lost 15 compared with fitting it on the average. The net gain was 1.50 percentage points (95% interval +0.63 to +2.45). The 119 protein accessions vary in size. Giving each equal weight changed the difference to −0.12 points (−2.24 to +1.42). Against Cove the pooled advantage was smaller, 17 cases (+1.06 points, −0.33 to +2.49).
+
 ## Recompute the counts
 
 ```bash
@@ -254,6 +271,7 @@ python -m benchmarks.plumbline.validation current
 python -m benchmarks.plumbline.validation third
 python -m benchmarks.plumbline.validation voting
 python -m benchmarks.plumbline.validation backstay
+python -m benchmarks.plumbline.validation taffrail
 python -m benchmarks.plumbline.validation nominations
 python -m benchmarks.plumbline.validation direct
 python -m benchmarks.plumbline.validation surface

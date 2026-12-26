@@ -701,6 +701,22 @@ class Verification(unittest.TestCase):
                 self.assertLess(verify_identity(record, WEIGHTS), 1000)
         self.assertEqual(found, set(PROFILES))
 
+    def test_cofactor_exclusion_policy_requires_the_matching_wall(self):
+        import json
+        from docking.plumbline.bollard import BOX_POLICY
+        from .__main__ import WEIGHTS
+        from .audit import verify_identity
+
+        file = Path(__file__).parent / "evidence/headland.json"
+        records = json.loads(file.read_bytes())["protocols"]
+        lagoon = records["lagoon/first"]
+        self.assertIsNone(lagoon.get("box_policy"))
+        self.assertEqual(verify_identity(dict(lagoon, box_policy=BOX_POLICY), WEIGHTS), 992)
+        with self.assertRaises(ValueError):
+            verify_identity(dict(lagoon, box_policy="unknown"), WEIGHTS)
+        with self.assertRaises(ValueError):
+            verify_identity(dict(records["nacre/first"], box_policy=BOX_POLICY), WEIGHTS)
+
     def test_physical_failures_against_a_frozen_control(self):
         from .changes import paired
 

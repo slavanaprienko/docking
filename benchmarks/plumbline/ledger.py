@@ -72,6 +72,9 @@ def export(folder, studies, prefix):
         report = collect(base, source)
         tag = report["command"]
         protocols[tag] = {k: trial.get(k) for k in META}
+        # Preserve the absence of the field in runs preceding the box check.
+        if "box_policy" in trial:
+            protocols[tag]["box_policy"] = trial["box_policy"]
         protocols[tag]["sampling"] = trial.get("sampling", "standard")
         protocols[tag]["strain_guard"] = trial.get("strain_guard", False)
         protocols[tag]["workers"] = len(trial["lanes"])

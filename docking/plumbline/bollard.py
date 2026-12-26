@@ -20,6 +20,25 @@ COFACTORS = frozenset(
     "HEM HEC HEA HEB HEO FAD FMN NAD NAP NAI NDP PLP PMP TPP COA SAM SAH "
     "THF B12 CBL FES SF4 F3S PQQ UQ1 MGD MPT".split()
 )
+BOX_POLICY = "exclude-centred-cofactor-v1"
+
+
+def defines_box(points, center):
+    """Recognize a residual box ligand using only the supplied receptor and box.
+
+    Some receptor files retain a cofactor whose bounding-box midpoint or
+    centroid was used to set the search center. Ignore it in the steric wall.
+    Allow one unit of PDB coordinate precision when comparing CIF/SDF and PDB
+    coordinates. A single ion is a receptor site, not an organic box ligand.
+    """
+    if center is None or len(points) < 2:
+        return False
+    x = np.asarray(points, dtype=float)
+    midpoint = 0.5 * (x.min(0) + x.max(0))
+    return any(
+        np.allclose(candidate, center, rtol=0, atol=0.001)
+        for candidate in (midpoint, x.mean(0))
+    )
 
 
 @dataclass(frozen=True)
@@ -35,7 +54,7 @@ class Obstacles:
     radius: np.ndarray
 
     @classmethod
-    def read(cls, path, chain=None):
+    def read(cls, path, chain=None, *, center=None):
         model = gemmi.read_structure(str(path))[0]
         table = Chem.GetPeriodicTable()
         points, radii = [], []
@@ -58,6 +77,8 @@ class Obstacles:
                     best = sites.get(atom.name)
                     if best is None or atom.occ > best.occ:
                         sites[atom.name] = atom
+                if known and defines_box([list(a.pos) for a in sites.values()], center):
+                    continue
                 for atom in sites.values():
                     number = atom.element.atomic_number
                     # A coordination bond can be shorter than a van der Waals

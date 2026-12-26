@@ -13,7 +13,7 @@ from .rank import RULES, rule, adjust, parameter_count
 from .spindrift import Drift
 from .leeway import Leeway
 from .undertow import CURRENTS
-from .bollard import Wall
+from .bollard import BOX_POLICY, Wall
 
 
 def run(args):
@@ -141,6 +141,7 @@ def run(args):
                 strain_guard=args.strain_guard,
                 strain_adjusted_ranks=repaired,
                 wall=vars(Wall()) if args.cofactors else None,
+                box_policy=BOX_POLICY if args.cofactors else None,
                 structural_atoms=len(case.obstacles.radius)
                 if case.obstacles is not None
                 else 0,
@@ -214,7 +215,7 @@ def add_settings(p):
     p.add_argument(
         "--cofactors",
         action="store_true",
-        help="Avoid overlap with structural cofactors and metals in the receptor",
+        help="Avoid structural cofactors and metals, excluding box-defining cofactors",
     )
     p.add_argument(
         "--strain-guard",

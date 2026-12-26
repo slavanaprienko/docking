@@ -94,7 +94,7 @@ class Input:
         if cofactors:
             from .bollard import Obstacles
 
-            obstacles = Obstacles.read(receptor, label)
+            obstacles = Obstacles.read(receptor, label, center=c)
         return cls(receptor, label, path, graph, c, s, obstacles)
 
     def search(

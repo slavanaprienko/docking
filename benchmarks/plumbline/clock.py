@@ -24,7 +24,7 @@ from docking.plumbline.leeway import Leeway
 from docking.plumbline.rank import RULES, rule, parameter_count
 from docking.plumbline.spindrift import Drift
 from docking.plumbline.undertow import CURRENTS
-from docking.plumbline.bollard import Wall
+from docking.plumbline.bollard import BOX_POLICY, Wall
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -149,6 +149,7 @@ def trial(row, *, args, coefficients):
             fraction=args.fraction,
             strain_guard=args.strain_guard,
             wall=vars(Wall()) if args.cofactors else None,
+            box_policy=BOX_POLICY if args.cofactors else None,
             shortlist=args.shortlist,
             seed=17,
             sampling=args.sampling,
@@ -222,6 +223,7 @@ def prepare(args, rows=None):
         fraction=args.fraction,
         strain_guard=args.strain_guard,
         wall=vars(Wall()) if args.cofactors else None,
+        box_policy=BOX_POLICY if args.cofactors else None,
         shortlist=args.shortlist,
         sampling=args.sampling,
         coefficients=count,

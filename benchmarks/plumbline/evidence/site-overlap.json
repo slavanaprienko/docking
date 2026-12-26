@@ -1,0 +1,115 @@
+{
+  "manifest": "a50ff4b2b905d684683ec915dd2348eeb5f876ffa64ee14a71c1a3420b8311cb",
+  "checked": 2229,
+  "radius_angstrom": 0.4,
+  "overlaps": [
+    {
+      "panel": "astex",
+      "case": "1OWE_1C5Z",
+      "atoms": 13,
+      "matches": 1,
+      "residues": [
+        "ATOM VAL A 239"
+      ]
+    },
+    {
+      "panel": "astex",
+      "case": "1OYT_1GHX",
+      "atoms": 7,
+      "matches": 5,
+      "residues": [
+        "ATOM PRO A 85"
+      ]
+    },
+    {
+      "panel": "astex",
+      "case": "1OYT_1GHY",
+      "atoms": 6,
+      "matches": 6,
+      "residues": [
+        "ATOM PRO A 85"
+      ]
+    },
+    {
+      "panel": "astex",
+      "case": "1OYT_2CF8",
+      "atoms": 8,
+      "matches": 8,
+      "residues": [
+        "ATOM LEU A 278"
+      ]
+    },
+    {
+      "panel": "astex",
+      "case": "1OYT_2CN0",
+      "atoms": 8,
+      "matches": 8,
+      "residues": [
+        "ATOM LEU A 278"
+      ]
+    },
+    {
+      "panel": "astex",
+      "case": "1YGC_1O5D",
+      "atoms": 9,
+      "matches": 9,
+      "residues": [
+        "ATOM GLN A 257"
+      ]
+    },
+    {
+      "panel": "posex-added",
+      "case": "8CCL_U9C",
+      "atoms": 53,
+      "matches": 53,
+      "residues": [
+        "HETATM FAD A 401"
+      ]
+    },
+    {
+      "panel": "posex-added",
+      "case": "8CCM_U8O",
+      "atoms": 53,
+      "matches": 53,
+      "residues": [
+        "HETATM FAD A 401"
+      ]
+    },
+    {
+      "panel": "posex-added",
+      "case": "8J5F_TQR",
+      "atoms": 27,
+      "matches": 27,
+      "residues": [
+        "HETATM ADP A 302"
+      ]
+    },
+    {
+      "panel": "posex-added",
+      "case": "8J5F_TV0",
+      "atoms": 27,
+      "matches": 27,
+      "residues": [
+        "HETATM ADP A 302"
+      ]
+    },
+    {
+      "panel": "posex-added",
+      "case": "8PZ4_CIT",
+      "atoms": 8,
+      "matches": 8,
+      "residues": [
+        "HETATM PE5 A 1018"
+      ]
+    },
+    {
+      "panel": "posex-added",
+      "case": "8RQP_FLC",
+      "atoms": 10,
+      "matches": 10,
+      "residues": [
+        "HETATM P6G A 506"
+      ]
+    }
+  ]
+}

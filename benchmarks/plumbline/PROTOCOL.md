@@ -334,6 +334,18 @@ python -m benchmarks.plumbline.resolution precision --cutoff 1 --against leeway/
   --source "$R/precision.json" --file "$R/precision.csv.gz"
 ```
 
+## Reference ligands in the receptor file
+
+Receptor files can retain part or all of the reference ligand used to define the box. The [audit](clearance.py) checks the 2,229 available reference structures after prediction. Run it on the analysis machine only. It verifies the reference manifest and all input files. A match is a reference heavy atom within 0.4 Å of an occupied nonwater heavy atom in the supplied receptor, in the original coordinate frame. A single match suffices to flag a case. It need not be the same molecule. This check never opens the experimental pose of the query.
+
+```bash
+python -m benchmarks.plumbline.clearance audit "$R/inputs" "$MARKERS" > "$R/site-overlap.json"
+cmp "$R/site-overlap.json" benchmarks/plumbline/evidence/site-overlap.json
+python -m benchmarks.plumbline.clearance sensitivity
+```
+
+The 12 [flagged receptors](evidence/site-overlap.json) include six standard amino acid residues and six hetero groups. Only two hetero groups match the [cofactor list](../../docking/plumbline/bollard.py). In both cases the receptor contains the same FAD that defined the box. Earlier runs counted it as excluded volume. The current cofactor policy skips a multi-atom cofactor if its heavy-atom centroid or bounding-box midpoint matches the search center to 0.001 Å in each coordinate. It uses just the supplied receptor and numerical box. It preserves individual metal ions. Earlier receipts and their timings remain unchanged.
+
 ## Benchmark inputs and inference
 
 Use the [benchmark suite at the recorded revision](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docs/suite.md) to prepare all panels. Keep the answers on a separate machine. Copy only `work/inputs/` to `$R/inputs/` on the prediction worker. Each problem supplies `protein.pdb`, `query.sdf` and `box.json`. The 2,772 cases include the original and expanded cross-docking panels and the PoseBusters redocking control.

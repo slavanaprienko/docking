@@ -90,7 +90,9 @@ PY
 
 Every method starts with the same receptor, query conformer and numerical box. The box alone identifies the site. For 2,229 cross-docks a different co-crystallized ligand defines the box. For 235 apo cross-docks the benchmark maps residues around the experimental query to the apo receptor. For 308 redocks it uses the experimental query centroid. Those last 543 boxes carry information about the query location.
 
-On the 2,229 independently located pockets, Steered recovered 881 valid first poses, Safeguard 877, GNINA default 816, GNINA fast 741 and Skiff 644. PoseX-CD, Wierbowski and Tide include the benchmark extensions. The [input protocol](../trim/README.md) fixes the starting geometry, alignment and case list.
+On the 2,229 independently located pockets, Lagoon recovered 900 valid first poses, Steered 881, GNINA default 816, GNINA fast 741 and Skiff 644. PoseX-CD, Wierbowski and Tide include the benchmark extensions. The [input protocol](../trim/README.md) fixes the starting geometry, alignment and case list.
+
+The [receptor audit](evidence/site-overlap.json) found 12 cases where at least one atom of the reference ligand lay within 0.4 Å of an atom in the supplied receptor. Six overlaps involved protein residues. In six others the receptor retained a separate molecule, including two copies of FAD that contributed to Lagoon’s steric penalty. Both Lagoon and GNINA missed both FAD cases. The tables keep all cases. Omitting **all 12** as a sensitivity check leaves the gap unchanged at 1,160 versus 1,062 of 2,760. [Audit procedure](PROTOCOL.md#reference-ligands-in-the-receptor-file)
 
 ## What drives recovery?
 

@@ -19,6 +19,44 @@ from .population import batch
 
 
 class Fit(unittest.TestCase):
+    def test_site_audit_requires_occupied_atoms_in_the_supplied_frame(self):
+        from tempfile import TemporaryDirectory
+
+        from rdkit import Chem
+
+        from .clearance import site_overlap
+
+        ligand = Chem.MolFromSmiles("CO")
+        conf = Chem.Conformer(2)
+        conf.SetAtomPosition(0, (0, 0, 0))
+        conf.SetAtomPosition(1, (1.4, 0, 0))
+        ligand.AddConformer(conf)
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            marker = root / "reference.sdf"
+            Chem.MolToMolFile(ligand, str(marker))
+            receptor = root / "protein.pdb"
+            row = ("panel", "case", root, marker)
+            ignored = (
+                "CRYST1    8.000    8.000    8.000  90.00  90.00  90.00 P 1\n"
+                "ATOM      1  CA  VAL A   5       8.000   0.000   0.000  1.00  0.00           C\n"
+                "ATOM      2  CB  VAL A   5       0.200   0.000   0.000  0.00  0.00           C\n"
+                "ATOM      3  H   VAL A   5       0.100   0.000   0.000  1.00  0.00           H\n"
+                "HETATM    4  O   HOH A 100       1.400   0.000   0.000  1.00  0.00           O\n"
+            )
+            receptor.write_text(ignored)
+            self.assertIsNone(site_overlap(row))
+            receptor.write_text(
+                ignored
+                + "HETATM    5  C1  FAD B  99       0.400   0.000   0.000  1.00  0.00           C\n"
+                + "HETATM    6  C2  FAD B  99       0.100   0.000   0.000  1.00  0.00           C\n"
+            )
+            self.assertEqual(
+                site_overlap(row),
+                dict(panel="panel", case="case", atoms=2, matches=1,
+                     residues=["HETATM FAD B 99"]),
+            )
+
     def test_paired_resampling_holds_benchmark_weight_and_shared_cases_fixed(self):
         from types import SimpleNamespace
         from .stability import matrices, resample, evaluate

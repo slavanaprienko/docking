@@ -163,6 +163,25 @@ class Contract(unittest.TestCase):
         self.assertTrue(all(t["difference"] is None for t in report["terms"]))
         json.dumps(report, allow_nan=False)
 
+    def test_residual_box_ligand_is_excluded_using_only_the_center(self):
+        from .bollard import Obstacles, defines_box
+
+        x = np.array([[0, 0, 0], [1, 2, 3], [7, 0, 0]], dtype=float)
+        self.assertTrue(defines_box(x, [3.5003, .9999, 1.5001]))
+        self.assertTrue(defines_box(x, x.mean(0)))
+        self.assertFalse(defines_box(x, [3.5, 1, 2]))
+        self.assertFalse(defines_box(x[:1], [0, 0, 0]))
+        with TemporaryDirectory() as tmp:
+            file = Path(tmp) / "receptor.pdb"
+            file.write_text(
+                "HETATM    1  C1  FAD A 201       0.000   0.000   0.000  1.00 10.00           C  \n"
+                "HETATM    2  O1  FAD A 201       2.000   4.000   6.000  1.00 10.00           O  \n"
+                "HETATM    3 ZN    ZN A 202       1.000   2.000   3.000  1.00 10.00          ZN  \n"
+            )
+            self.assertEqual(len(Obstacles.read(file, center=[5, 2, 3]).xyz), 3)
+            env = Obstacles.read(file, center=[1, 2, 3])
+            np.testing.assert_array_equal(env.xyz, [[1., 2., 3.]])
+
     def test_bollard_preserves_the_box_only_contract(self):
         from .bollard import Obstacles
 

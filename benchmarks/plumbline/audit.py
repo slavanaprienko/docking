@@ -63,6 +63,13 @@ def verify_identity(study, weights):
         require(study["steps"] == 2 and study["flexible"], "Invalid path update")
     if study.get("wall") is not None:
         require(study["wall"] == vars(Wall()), "Invalid cofactor wall")
+    if study.get("box_policy") is not None:
+        from docking.plumbline.bollard import BOX_POLICY
+
+        require(
+            study.get("wall") and study["box_policy"] == BOX_POLICY,
+            "Unknown box cofactor exclusion policy",
+        )
     total = parameter_count(
         energy,
         basin=selected,
@@ -82,7 +89,13 @@ def verify_identity(study, weights):
 
 
 def verify_run(directory, scores, panel_hashes=None, *, paired_control=False):
-    cases = registration()
+    return verify_records(
+        directory, scores, registration(), panel_hashes, paired_control=paired_control
+    )
+
+
+def verify_records(directory, scores, cases, panel_hashes, *, paired_control=False):
+    """Check the supplied records against a separately registered case list."""
     study = json.loads((directory / "study.json").read_bytes())
     if paired_control:
         from .tandem import GNINA, LAUNCH
@@ -148,7 +161,8 @@ def verify_run(directory, scores, panel_hashes=None, *, paired_control=False):
             else:
                 for i, block in enumerate(text[:-1], 1):
                     require(
-                        f">  <rank>\n{i}\n" in block, "Rank does not match the SDF order"
+                        f">  <rank>\n{i}\n" in block,
+                        "Rank does not match the SDF order",
                     )
             digest = sha256(molecule(text[0] + "$$$$\n").encode()).hexdigest()
             require(

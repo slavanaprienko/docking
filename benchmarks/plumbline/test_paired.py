@@ -8,10 +8,39 @@ import unittest
 from unittest.mock import patch
 
 from . import tandem
-from .paired import verify_pair
+from .paired import ratios, verify_pair
 
 
 class Tandem(unittest.TestCase):
+    def test_ratio_includes_timeouts_and_preserves_pairing(self):
+        from types import SimpleNamespace
+
+        rows = {}
+        cases = {}
+        for i, duration in enumerate((1, 2, 3, 25, 300)):
+            rows[i] = dict(
+                gnina=dict(
+                    seconds=duration,
+                    cpu_seconds=duration * 0.9,
+                    error="timeout" if duration == 300 else "",
+                ),
+                trial=dict(seconds=duration / 5, cpu_seconds=duration * 0.1),
+            )
+            cases[i] = SimpleNamespace(family=i // 3, group=i % 3)
+        speed = ratios(cases, rows, "trial", repeats=2111)
+        self.assertAlmostEqual(speed["seconds"]["gnina_over_method"], 5)
+        self.assertEqual(speed["seconds"]["shorter"], 5)
+        for bound in speed["cpu_seconds"]["interval"]:
+            self.assertAlmostEqual(bound, 9)
+        # A ratio of totals gives the longer command its full weight.
+        rows[4]["trial"]["seconds"] = 300
+        speed = ratios(cases, rows, "trial", repeats=2111)
+        self.assertAlmostEqual(speed["seconds"]["gnina_over_method"], 331 / 306.2)
+        self.assertEqual(speed["seconds"]["shorter"], 4)
+        del rows[4]
+        with self.assertRaises(ValueError):
+            ratios(cases, rows, "trial")
+
     def test_balanced_rotation(self):
         for n in range(1, 4):
             models = ["safeguard", "steered", "skiff"][:n]

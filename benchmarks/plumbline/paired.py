@@ -1,6 +1,7 @@
 """Audit a paired CPU comparison including timeouts, order and CPU affinity."""
 
 from argparse import ArgumentParser
+from collections import defaultdict
 import csv
 from datetime import datetime, timedelta
 import gzip
@@ -9,6 +10,8 @@ import json
 import math
 from pathlib import Path
 from shutil import copyfile
+
+import numpy as np
 
 from benchmarks.box.report import outcomes, registration
 from benchmarks.pareto.run import order
@@ -113,6 +116,52 @@ def verify_pair(rows, sequence, lanes):
         )
 
 
+def ratios(cases, records, name, *, repeats=10000):
+    """Ratio of total times including failed invocations on the same cases."""
+    from .stability import resample
+
+    groups = defaultdict(lambda: defaultdict(list))
+    require(cases.keys() == records.keys(), "Missing paired timing")
+    for key, case in sorted(cases.items()):
+        row = records[key]
+        groups[case.family][case.group].append(
+            [1.0]
+            + [
+                float(row[method][clock])
+                for clock in ("seconds", "cpu_seconds")
+                for method in ("gnina", name)
+            ]
+        )
+    grouped = {
+        family: np.array([np.sum(group, axis=0) for group in clusters.values()])
+        for family, clusters in sorted(groups.items())
+    }
+    require(
+        bool(grouped)
+        and all(
+            np.isfinite(table).all() and (table > 0).all() for table in grouped.values()
+        ),
+        "Missing or invalid timing",
+    )
+    totals = np.sum([table.sum(0) for table in grouped.values()], axis=0)[1:]
+    # resample scales each column by the same constant. It cancels in the
+    # ratio. Pairing is preserved for both clocks in each bootstrap sample.
+    samples = resample(grouped, repeats)
+    result = {}
+    for i, clock in ((0, "seconds"), (2, "cpu_seconds")):
+        result[clock] = dict(
+            gnina_over_method=float(totals[i] / totals[i + 1]),
+            interval=np.quantile(
+                samples[:, i] / samples[:, i + 1], [0.025, 0.975]
+            ).tolist(),
+            shorter=sum(
+                float(row[name][clock]) < float(row["gnina"][clock])
+                for row in records.values()
+            ),
+        )
+    return result
+
+
 def check(folder, weights):
     doc = json.loads((folder / "study.json").read_bytes())
     times, scores = folder / "times.csv.gz", folder / "scores.csv.gz"
@@ -177,6 +226,15 @@ def check(folder, weights):
                 float(case[name]["cpu_seconds"]) for case in records.values()
             ),
         )
+        if name != "gnina":
+            result[name]["paired_ratios"] = ratios(cases, records, name)
+            ref = methods["gnina/first"]
+            common = [k for k in cases if not ref[k].failed and not results[k].failed]
+            result[name]["both_evaluable"] = dict(
+                n=len(common),
+                hits=sum(results[k].hit for k in common),
+                gnina=sum(ref[k].hit for k in common),
+            )
     return result
 
 

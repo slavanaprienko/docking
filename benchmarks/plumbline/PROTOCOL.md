@@ -467,6 +467,8 @@ python -m benchmarks.plumbline.tandem "$R/inputs" "$R/paired" "$W" \
 
 For the paired run use its output directory as the root of the prediction seal. Include `gnina` and the selected profile names in `studies`. After separate scoring, put the coefficients in `paired/energy` and use `python -m benchmarks.plumbline.paired "$R/paired-evidence" --export "$R/paired"`. The verifier checks each command's start time, CPU number, duration, status and first-pose digest. It also checks that GNINA's output order was preserved.
 
+We divide GNINA’s total elapsed time by the other method’s total on exactly the same cases, including timeouts. We report the same ratio for process CPU time. The 95% intervals use 10,000 paired bootstrap samples of receptor groups within each benchmark, holding the original benchmark weights fixed. They describe differences between cases on this host. They do not capture variation between machines. The additional count on cases with two evaluable predictions shows how much of the accuracy difference survives the removal of failures.
+
 ### Report results by ligand flexibility
 
 Use RDKit's strict count of rotatable bonds on the prepared query SDF. The reporting script checks the SHA-256 of each panel manifest and every query. No pose coordinates from a prediction or experimental answer enter the grouping. These are exploratory subgroups. The docking commands use one fixed profile for every case.

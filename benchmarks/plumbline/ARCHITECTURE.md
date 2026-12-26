@@ -6,6 +6,29 @@ Both choices matter. On [11,965 validation cases](VALIDATION.md), giving 16 phys
 
 The search and the scoring equation have different jobs. The search tries many orientations, locations and conformations. The equation decides which merit a closer look. Nearby candidates then vote for a binding mode, and a second set of coefficients can make small adjustments to the ligand.
 
+## Inside the 498-parameter model
+
+Lugwall uses the [Lugsail equation](weights/lugsail.json) to score each pose. It adds a penalty for collisions with structural cofactors and checks the ligand for severe internal strain after placement. The `lugsail` and `lugwall` commands let you measure the effect of these two changes while holding the search, fitted weights and voting rule fixed.
+
+1. **Search the box three times.** The first search uses the starting conformer and a 0.375 Å grid. The next two use additional conformers, placements based on contacts in the pocket and different random seeds. Their grids have spacings of 0.60 and 0.45 Å. Merge the candidates and remove exact duplicates.
+2. **Rank every pose with 410 coefficients.** Each coefficient multiplies one measurement. The score is their sum. Large favorable contacts count more when the two surfaces face each other. A buried polar atom has a different effect depending on whether it can form a hydrogen bond.
+3. **Select a binding mode.** The top 128 candidates vote. A cluster of similar high-scoring orientations can outweigh one isolated candidate. The calculation accounts for molecular symmetry and discounts near-duplicates.
+4. **Adjust the ligand.** A separate [68-coefficient field](weights/force.json) supplies two small changes in position, orientation and rotatable bonds. The ligand then moves toward nearby poses to the extent its internal geometry permits. The final checks can repair clashes and relieve internal strain. The receptor stays fixed.
+
+| What the score measures | Weights |
+|---|---:|
+| Solvent exposure lost when the ligand and protein meet | 96 |
+| Direct contact area, surface alignment and overlap | 96 |
+| Ligand and protein atom types at a contact distance centered on 3.75 Å | 108 |
+| Local contacts around nonpolar carbons and other ligand atoms | 16 |
+| Pair distances, local packing, polar interactions, burial, angles and site geometry | 86 |
+| Search energy and relative position in the search box | 8 |
+| **Total** | **410** |
+
+The other 20 parameters are settings. Six govern voting, five govern averaging of nearby poses, three define the third search, three specify how to measure the surfaces, two control the cofactor penalty and one enables strain correction. **478 coefficients were fitted.** The [accounting rules](#what-counts-toward-the-limit) explain which fixed constants lie outside this count.
+
+For an example, run `lugwall` on [3PTB](README.md#run-one-example) with `--explain`. In one run it scored 1,728 candidates and wrote nine poses. The eventual winner ranked third before voting. Its linear score trailed the leader by 0.1002, and the votes of neighboring poses added 0.1103 to its margin. Neither candidate clashed with a cofactor. The final margin was 0.0101.
+
 ## Inspect one decision
 
 Pass `--explain` to a [docking command](README.md#run-one-example) and save its JSON output. The [report](../../docking/plumbline/logbook.py) compares the chosen pose with the highest-scoring *other* candidate before voting. That candidate may be a near-duplicate of the winner. The alternatives in the SDF go through an additional diversity filter.
@@ -106,7 +129,10 @@ The 847-term starting score measures radial contacts, solvent exposure and direc
 | Plumbline 367 | 367 | 0 | 0 | 367 |
 | Wake with force correction | 413 | 68 | 6 | 487 |
 | Schooner | 413 | 68 | 14 | 495 |
+| Lugwall | 410 | 68 | 20 | 498 |
+| Sound | 893 | 68 | 20 | 981 |
 | Caravel with force correction | 917 | 68 | 6 | 991 |
+| Jibwall | 905 | 68 | 18 | 991 |
 | Lagoon | 905 | 68 | 19 | 992 |
 | Safeguard | 917 | 68 | 12 | 997 |
 | Harbor | 917 | 68 | 14 | 999 |

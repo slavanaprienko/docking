@@ -19,6 +19,7 @@ GRIDS = (*HALF, "--spacing", "0.60", *DRIFT)
 REACH = (*MIXED, "--basin", "medoid", "--flexible", "--drift")
 THREE = (*GRIDS, "--current", "unbiased")
 PROTECT = ("--cofactors", "--strain-guard")
+MECHANICS = ("--fraction", "0")
 
 # Name, contact equation and remaining settings. The common force field, when
 # present, is used for two steps. No per-target choices enter this list.
@@ -49,6 +50,15 @@ PROFILES = {
     "reef": ("nacre", *THREE, "--cofactors"),
     "lagoon": ("nacre", *THREE, *PROTECT),
     "jetty": ("jetty", *THREE),
+    "pennant": ("pennant", *GRIDS, *MECHANICS),
+    "jib": ("jib", *GRIDS, *MECHANICS),
+    "triple": ("tack", *THREE),
+    "cove": ("cove", *THREE),
+    "sound": ("cove", *THREE, *PROTECT),
+    "jibwind": ("jib", *THREE, *MECHANICS),
+    "jibwall": ("jib", *THREE, *MECHANICS, *PROTECT),
+    "lugsail": ("lugsail", *THREE),
+    "lugwall": ("lugsail", *THREE, *PROTECT),
 }
 
 

@@ -8,13 +8,22 @@ Use the name in the first column with [the example command](README.md#run-one-ex
 
 | Method | Hits | Recovery | Mean seconds | Astex 1,112 | PoseX-CD 926 | Wierbowski 356 | Tide 70 | PoseBusters 308 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `lugwall` | 1,190 | 42.93% | 7.68 | 392 | 460 | 89 | 34 | 215 |
+| `sound` | 1,187 | 42.82% | 7.72 | 384 | 473 | 86 | 34 | 210 |
+| `jibwall` | 1,183 | 42.68% | 7.18 | 385 | 471 | 95 | 29 | 203 |
+| `lugsail` | 1,163 | 41.96% | 7.63 | 389 | 459 | 87 | 33 | 195 |
 | `lagoon` | 1,161 | 41.88% | 7.93 | 374 | 464 | 85 | 30 | 208 |
 | `reef` | 1,156 | 41.70% | 7.52 | 375 | 463 | 82 | 29 | 207 |
+| `cove` | 1,155 | 41.67% | 7.62 | 383 | 467 | 81 | 32 | 192 |
+| `jibwind` | 1,145 | 41.31% | 7.14 | 383 | 465 | 91 | 28 | 178 |
 | `nacre` | 1,135 | 40.95% | 7.32 | 375 | 462 | 82 | 29 | 187 |
 | `jetty` | 1,130 | 40.76% | 7.69 | 369 | 461 | 82 | 30 | 188 |
+| `jib` | 1,125 | 40.58% | 6.12 | 375 | 458 | 87 | 28 | 177 |
+| `triple` | 1,121 | 40.44% | 6.48 | 360 | 463 | 82 | 29 | 187 |
 | `mantle` | 1,106 | 39.90% | 6.18 | 354 | 456 | 83 | 30 | 183 |
 | `safeguard` | 1,102 | 39.75% | 5.49 | 346 | 450 | 90 | 32 | 184 |
 | `steered` | 1,102 | 39.75% | 7.24 | 349 | 460 | 83 | 29 | 181 |
+| `pennant` | 1,093 | 39.43% | 5.88 | 356 | 445 | 83 | 30 | 179 |
 | `harbor` | 1,093 | 39.43% | 7.44 | 364 | 417 | 86 | 30 | 196 |
 | `tack` | 1,088 | 39.25% | 5.49 | 344 | 448 | 83 | 30 | 183 |
 | `schooner` | 1,086 | 39.18% | 5.62 | 367 | 401 | 85 | 30 | 203 |
@@ -46,13 +55,22 @@ The original and added columns sum to the total. The additions comprise 463 Pose
 
 | Method | Original 2,094 | Added 678 | PoseX original 463 | PoseX added 463 | Cross-docks 2,464 | Independent 2,229 | Apo 235 | Redocks 308 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `lugwall` | 883 | 307 | 217 | 243 | 975 | 920 | 55 | 215 |
+| `sound` | 865 | 322 | 220 | 253 | 977 | 928 | 49 | 210 |
+| `jibwall` | 876 | 307 | 233 | 238 | 980 | 935 | 45 | 203 |
+| `lugsail` | 859 | 304 | 217 | 242 | 968 | 914 | 54 | 195 |
 | `lagoon` | 854 | 307 | 222 | 242 | 953 | 900 | 53 | 208 |
 | `reef` | 853 | 303 | 222 | 241 | 949 | 896 | 53 | 207 |
+| `cove` | 841 | 314 | 218 | 249 | 963 | 914 | 49 | 192 |
+| `jibwind` | 847 | 298 | 232 | 233 | 967 | 922 | 45 | 178 |
 | `nacre` | 833 | 302 | 222 | 240 | 948 | 895 | 53 | 187 |
 | `jetty` | 826 | 304 | 218 | 243 | 942 | 887 | 55 | 188 |
+| `jib` | 829 | 296 | 223 | 235 | 948 | 905 | 43 | 177 |
+| `triple` | 814 | 307 | 216 | 247 | 934 | 890 | 44 | 187 |
 | `mantle` | 807 | 299 | 218 | 238 | 923 | 872 | 51 | 183 |
 | `safeguard` | 791 | 311 | 209 | 241 | 918 | 877 | 41 | 184 |
 | `steered` | 792 | 310 | 211 | 249 | 921 | 881 | 40 | 181 |
+| `pennant` | 800 | 293 | 217 | 228 | 914 | 871 | 43 | 179 |
 | `harbor` | 818 | 275 | 208 | 209 | 897 | 854 | 43 | 196 |
 | `tack` | 781 | 307 | 207 | 241 | 905 | 865 | 40 | 183 |
 | `schooner` | 828 | 258 | 202 | 199 | 883 | 841 | 42 | 203 |
@@ -84,13 +102,22 @@ The groups use the [strict RDKit count of rotatable bonds](flexibility.py) in ea
 
 | Method | 0–3 bonds (941) | 4–7 bonds (1,392) | 8+ bonds (439) |
 |---|---:|---:|---:|
+| `lugwall` | 400 (42.5%) | 679 (48.8%) | 111 (25.3%) |
+| `sound` | 387 (41.1%) | 697 (50.1%) | 103 (23.5%) |
+| `jibwall` | 380 (40.4%) | 697 (50.1%) | 106 (24.1%) |
+| `lugsail` | 387 (41.1%) | 671 (48.2%) | 105 (23.9%) |
 | `lagoon` | 399 (42.4%) | 662 (47.6%) | 100 (22.8%) |
 | `reef` | 398 (42.3%) | 659 (47.3%) | 99 (22.6%) |
+| `cove` | 374 (39.7%) | 681 (48.9%) | 100 (22.8%) |
+| `jibwind` | 364 (38.7%) | 682 (49.0%) | 99 (22.6%) |
 | `nacre` | 386 (41.0%) | 652 (46.8%) | 97 (22.1%) |
 | `jetty` | 383 (40.7%) | 654 (47.0%) | 93 (21.2%) |
+| `jib` | 369 (39.2%) | 670 (48.1%) | 86 (19.6%) |
+| `triple` | 371 (39.4%) | 649 (46.6%) | 101 (23.0%) |
 | `mantle` | 377 (40.1%) | 640 (46.0%) | 89 (20.3%) |
 | `safeguard` | 367 (39.0%) | 641 (46.0%) | 94 (21.4%) |
 | `steered` | 364 (38.7%) | 645 (46.3%) | 93 (21.2%) |
+| `pennant` | 360 (38.3%) | 650 (46.7%) | 83 (18.9%) |
 | `harbor` | 375 (39.9%) | 634 (45.5%) | 84 (19.1%) |
 | `tack` | 365 (38.8%) | 632 (45.4%) | 91 (20.7%) |
 | `schooner` | 357 (37.9%) | 634 (45.5%) | 95 (21.6%) |
@@ -122,13 +149,22 @@ Every column uses the same first pose, the same 20 physical checks and the same 
 
 | Method | ≤ 0.5 Å | ≤ 1 Å | ≤ 1.5 Å | ≤ 2 Å | ≤ 2.5 Å | ≤ 3 Å |
 |---|---:|---:|---:|---:|---:|---:|
+| `lugwall` | 39 | 340 | 797 | 1,190 | 1,414 | 1,534 |
+| `sound` | 44 | 356 | 797 | 1,187 | 1,414 | 1,528 |
+| `jibwall` | 34 | 347 | 791 | 1,183 | 1,418 | 1,549 |
+| `lugsail` | 36 | 331 | 774 | 1,163 | 1,377 | 1,491 |
 | `lagoon` | 34 | 350 | 783 | 1,161 | 1,398 | 1,523 |
 | `reef` | 33 | 350 | 781 | 1,156 | 1,385 | 1,502 |
+| `cove` | 41 | 346 | 774 | 1,155 | 1,372 | 1,478 |
+| `jibwind` | 34 | 340 | 770 | 1,145 | 1,372 | 1,496 |
 | `nacre` | 31 | 337 | 764 | 1,135 | 1,362 | 1,479 |
 | `jetty` | 34 | 335 | 767 | 1,130 | 1,359 | 1,496 |
+| `jib` | 31 | 320 | 777 | 1,125 | 1,342 | 1,463 |
+| `triple` | 28 | 317 | 742 | 1,121 | 1,335 | 1,474 |
 | `mantle` | 25 | 312 | 742 | 1,106 | 1,328 | 1,466 |
 | `safeguard` | 28 | 311 | 729 | 1,102 | 1,341 | 1,482 |
 | `steered` | 27 | 307 | 734 | 1,102 | 1,354 | 1,492 |
+| `pennant` | 35 | 326 | 737 | 1,093 | 1,305 | 1,434 |
 | `harbor` | 23 | 313 | 756 | 1,093 | 1,342 | 1,496 |
 | `tack` | 27 | 310 | 725 | 1,088 | 1,315 | 1,448 |
 | `schooner` | 35 | 286 | 715 | 1,086 | 1,314 | 1,441 |
@@ -160,13 +196,22 @@ A win means that the method recovered the first pose and GNINA missed it. A loss
 
 | Method | Wins | Losses | Difference | 95% interval | Group mean difference |
 |---|---:|---:|---:|---:|---:|
+| `lugwall` | 422 | 295 | +4.58 | +0.87 to +8.33 | +3.82 |
+| `sound` | 421 | 297 | +4.47 | +0.32 to +8.70 | +3.58 |
+| `jibwall` | 421 | 301 | +4.33 | +0.52 to +8.01 | +1.90 |
+| `lugsail` | 416 | 316 | +3.61 | -0.09 to +7.36 | +0.05 |
 | `lagoon` | 405 | 307 | +3.54 | +0.05 to +7.04 | +1.75 |
 | `reef` | 404 | 311 | +3.35 | -0.12 to +6.83 | +1.36 |
+| `cove` | 410 | 318 | +3.32 | -0.86 to +7.48 | -0.33 |
+| `jibwind` | 406 | 324 | +2.96 | -0.84 to +6.65 | -2.90 |
 | `nacre` | 399 | 327 | +2.60 | -0.92 to +6.06 | -2.13 |
 | `jetty` | 399 | 332 | +2.42 | -1.12 to +5.92 | -1.99 |
+| `jib` | 401 | 339 | +2.24 | -1.37 to +5.67 | -3.53 |
+| `triple` | 402 | 344 | +2.09 | -1.57 to +5.69 | -1.88 |
 | `mantle` | 385 | 342 | +1.55 | -1.67 to +4.75 | -2.94 |
 | `safeguard` | 386 | 347 | +1.41 | -2.03 to +4.74 | -1.86 |
 | `steered` | 380 | 341 | +1.41 | -2.16 to +4.83 | -3.18 |
+| `pennant` | 378 | 348 | +1.08 | -2.61 to +4.64 | -3.32 |
 | `harbor` | 379 | 349 | +1.08 | -2.48 to +4.43 | -0.24 |
 | `tack` | 380 | 355 | +0.90 | -2.52 to +4.23 | -2.78 |
 | `schooner` | 402 | 379 | +0.83 | -2.92 to +4.37 | +0.03 |
@@ -191,18 +236,18 @@ These benchmarks informed development. Intervals describe the observed compariso
 
 ### How much does the size of each receptor group matter?
 
-For `lagoon`, the profile with the most hits overall, the first difference gives every case equal weight. The second averages differences in recovery rates across receptor groups. Both compare with GNINA default in percentage points. Group wins and losses count groups with more or fewer valid first poses. The last three rows overlap.
+For `lugwall`, the profile with the most hits overall, the first difference gives every case equal weight. The second averages differences in recovery rates across receptor groups. Both compare with GNINA default in percentage points. Group wins and losses count groups with more or fewer valid first poses. The last three rows overlap.
 
-| Subset | Cases | `lagoon` | GNINA | Per case | Per group | Groups | Won | Lost | Tied |
+| Subset | Cases | `lugwall` | GNINA | Per case | Per group | Groups | Won | Lost | Tied |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Astex | 1,112 | 374 | 345 | +2.61 | +0.55 | 65 | 22 | 22 | 21 |
-| PoseX-CD | 926 | 464 | 392 | +7.78 | +10.43 | 83 | 35 | 18 | 30 |
-| Wierbowski | 356 | 85 | 96 | -3.09 | -6.81 | 86 | 15 | 25 | 46 |
-| Tide | 70 | 30 | 31 | -1.43 | -3.91 | 49 | 7 | 9 | 33 |
-| PoseBusters | 308 | 208 | 199 | +2.92 | +3.01 | 293 | 51 | 44 | 198 |
-| Independent pockets | 2,229 | 900 | 816 | +3.77 | +0.14 | 276 | 76 | 72 | 128 |
-| All cross-docks | 2,464 | 953 | 864 | +3.61 | +0.44 | 283 | 79 | 74 | 130 |
-| All cases | 2,772 | 1,161 | 1,063 | +3.54 | +1.75 | 576 | 130 | 118 | 328 |
+| Astex | 1,112 | 392 | 345 | +4.23 | +2.60 | 65 | 22 | 19 | 24 |
+| PoseX-CD | 926 | 460 | 392 | +7.34 | +11.66 | 83 | 35 | 15 | 33 |
+| Wierbowski | 356 | 89 | 96 | -1.97 | -7.04 | 86 | 13 | 22 | 51 |
+| Tide | 70 | 34 | 31 | +4.29 | +1.70 | 49 | 8 | 6 | 35 |
+| PoseBusters | 308 | 215 | 199 | +5.19 | +5.40 | 293 | 58 | 43 | 192 |
+| Independent pockets | 2,229 | 920 | 816 | +4.67 | +1.80 | 276 | 77 | 61 | 138 |
+| All cross-docks | 2,464 | 975 | 864 | +4.50 | +2.17 | 283 | 78 | 62 | 143 |
+| All cases | 2,772 | 1,190 | 1,063 | +4.58 | +3.82 | 576 | 136 | 105 | 335 |
 
 ## Cost and physical checks
 
@@ -210,13 +255,22 @@ Each job used one CPU thread. Timings cover the complete command on the 2,766 ca
 
 | Method | Parameters | EPYC CPU | Median seconds | 95th percentile | Within 2 Å | Failed checks |
 |---|---:|---|---:|---:|---:|---:|
+| `lugwall` | 498 | 7713 | 7.35 | 12.54 | 1,227 | 37 |
+| `sound` | 981 | 7713 | 7.42 | 12.57 | 1,232 | 45 |
+| `jibwall` | 991 | 7713 | 6.82 | 11.50 | 1,219 | 36 |
+| `lugsail` | 495 | 7713 | 7.31 | 12.33 | 1,230 | 67 |
 | `lagoon` | 992 | 7713 | 7.51 | 13.13 | 1,203 | 42 |
 | `reef` | 991 | 7713 | 7.16 | 12.21 | 1,204 | 48 |
+| `cove` | 978 | 7713 | 7.33 | 12.26 | 1,230 | 75 |
+| `jibwind` | 988 | 7713 | 6.77 | 11.31 | 1,218 | 73 |
 | `nacre` | 989 | 7713 | 6.97 | 11.83 | 1,201 | 66 |
 | `jetty` | 943 | 7713 | 7.34 | 12.57 | 1,188 | 58 |
+| `jib` | 985 | 7713 | 5.75 | 9.90 | 1,192 | 67 |
+| `triple` | 999 | 7713 | 6.16 | 10.69 | 1,185 | 64 |
 | `mantle` | 986 | 7713 | 5.79 | 10.21 | 1,170 | 64 |
 | `safeguard` | 997 | 7702P | 5.10 | 9.49 | 1,157 | 55 |
 | `steered` | 999 | 7702P | 6.82 | 12.13 | 1,162 | 60 |
+| `pennant` | 997 | 7713 | 5.52 | 9.58 | 1,159 | 66 |
 | `harbor` | 999 | 7713 | 7.10 | 12.37 | 1,133 | 40 |
 | `tack` | 996 | 7702P | 5.10 | 9.31 | 1,157 | 69 |
 | `schooner` | 495 | 7713 | 5.24 | 9.67 | 1,117 | 31 |
@@ -244,6 +298,6 @@ Each job used one CPU thread. Timings cover the complete command on the 2,766 ca
 
 ## Reproduce the tables
 
-[clock](evidence/clock.json) · [compass](evidence/compass.json) · [fairway](evidence/fairway.json) · [guard](evidence/guard.json) · [headland](evidence/headland.json) · [wherry](evidence/wherry.json)
+[clock](evidence/clock.json) · [compass](evidence/compass.json) · [estuary](evidence/estuary.json) · [fairway](evidence/fairway.json) · [guard](evidence/guard.json) · [headland](evidence/headland.json) · [wherry](evidence/wherry.json)
 
 Run `python -m benchmarks.plumbline.report --check` from the repository root to verify the inputs and compare every table with its [source data](evidence). The [protocol](PROTOCOL.md) explains how to rerun the experiments.

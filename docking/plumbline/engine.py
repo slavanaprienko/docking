@@ -245,7 +245,7 @@ class Input:
         return result
 
     def write(self, path, xyz, ids, scores=None, *, guard=True, strain_guard=False):
-        """Resolve severe contacts before writing. Preserve the score order."""
+        """Resolve severe contacts and preserve the requested output order."""
         if strain_guard and not guard:
             raise ValueError("Strain correction requires rigid clash protection")
         protein = (

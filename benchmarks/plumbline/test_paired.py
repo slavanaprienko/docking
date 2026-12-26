@@ -199,6 +199,32 @@ class Tandem(unittest.TestCase):
         with self.assertRaises(ValueError):
             schedule(pairs, [], ["p/b"])
 
+    def test_ranks_are_paired_by_case_and_not_by_pose(self):
+        from benchmarks.box.report import Case, Score
+        from .crossbeam import compare, identical_first
+
+        a = Score("a" * 64, True, True, False)
+        b = Score("b" * 64, True, True, False)
+        invalid = Score("c" * 64, True, False, False)
+        absent = Score("", False, False, True)
+        controls = {0: [a], 1: [invalid], 2: [absent], 3: [invalid, b]}
+        trials = {0: [b], 1: [invalid, a, a], 2: [absent], 3: [invalid, b]}
+        cases = {i: Case("f", str(i // 2), "s") for i in controls}
+        record = identical_first(controls, trials)
+        self.assertEqual(
+            record, dict(n=4, identical=2, different=1, missing=1, changed_hits=0)
+        )
+        groups = {"a": controls, "b": trials}
+        rows = compare(cases, groups, [("a", "b")], repeats=80)
+        self.assertEqual([r["after"] for r in rows], [1, 3, 3, 3])
+        self.assertEqual([r["gained"] for r in rows], [0, 1, 1, 1])
+        self.assertEqual(rows[1]["delta_pp"], 25)
+        with self.assertRaises(ValueError):
+            compare(cases, groups, [("a", "a")], repeats=80)
+        del trials[2]
+        with self.assertRaises(ValueError):
+            compare(cases, groups, [("a", "b")], repeats=80)
+
     def test_shortlist_requires_joint_success_and_exact_file_order(self):
         import csv
         import gzip
@@ -242,6 +268,11 @@ class Tandem(unittest.TestCase):
             report = counts(results["trial/first"], cases)
             self.assertEqual(report["hit"], {1: 0, 3: 1, 5: 1, 9: 1})
             self.assertEqual(report["near"][1], 1)
+            strict = counts(load(table, cases, cutoff=1.0)["trial/first"], cases)
+            self.assertEqual(strict["near"][9], 1)
+            self.assertEqual(strict["hit"][9], 0)
+            with self.assertRaises(ValueError):
+                load(table, cases, cutoff=2.1)
             subset = scored(rows[:2])
             self.assertEqual(counts(subset["trial/first"], cases)["hit"][9], 0)
             with self.assertRaises(ValueError):

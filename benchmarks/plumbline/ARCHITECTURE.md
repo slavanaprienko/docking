@@ -40,6 +40,14 @@ The other 20 parameters are settings. Six govern voting, five govern averaging o
 
 For an example, run `lugwall` on [3PTB](README.md#run-one-example) with `--explain`. In one run it scored 1,728 candidates and wrote nine poses. The eventual winner ranked third before voting. Its linear score trailed the leader by 0.1002, and the votes of neighboring poses added 0.1103 to its margin. Neither candidate clashed with a cofactor. The final margin was 0.0101.
 
+## How do we choose the remaining eight poses?
+
+After the first choice, a second almost identical pose gives the user little additional information. [Compass Rose](../../docking/plumbline/weir.py) preserves Lanyard’s winner. For each remaining slot it asks how much of the vote another pose would cover for the first time. Each voter contributes its strongest overlap with any selected pose. Selecting a second pose near the same voters gives credit only for the improvement in overlap. We use the ligand’s chemical symmetries when measuring distances.
+
+**Weir** also changes which candidates enter the vote. It rotates substituents on the query and transfers alternative branch conformations between poses of the same query. These local searches can produce hundreds of nearly identical poses. Weir visits candidates in score order, defers poses within 0.6 Å of an earlier choice and fills any remaining places from the deferred list. Up to 128 poses vote, exactly as in Lanyard. **Trident** combines three independent rounds of Weir.
+
+These profiles use Lanyard’s existing coefficients. In their SDF files, use the `rank` field to read the shortlist. The `plumbline_score` describes the individual pose before coordinate correction. A lower-scoring pose can precede a higher-scoring one when it covers a different binding mode. Changing the number of requested poses preserves the first choice.
+
 ## When should we run another search?
 
 A single Lanyard run sometimes finds many copies of one binding mode. An independent set of starting conformers can lead to another mode. [Archipelago](../../docking/plumbline/archipelago.py) tests whether a pose attracts support across searches. One round runs all three grids. It keeps the best 128 candidates and normalizes their voting weights to sum to one. Each additional round contributes the same total weight, even if one search has a much higher maximum score.
@@ -154,8 +162,11 @@ The 847-term starting score measures radial contacts, solvent exposure and direc
 | Lugwall | 410 | 68 | 20 | 498 |
 | Flotilla | 410 | 68 | 24 | 502 |
 | Lanyard | 881 | 68 | 20 | 969 |
+| Compass Rose | 881 | 68 | 22 | 971 |
 | Convoy, Fleet and Regulus | 881 | 68 | 24 | 973 |
 | Sound | 893 | 68 | 20 | 981 |
+| Weir | 881 | 68 | 37 | 986 |
+| Trident | 881 | 68 | 41 | 990 |
 | Caravel with force correction | 917 | 68 | 6 | 991 |
 | Jibwall | 905 | 68 | 18 | 991 |
 | Lagoon | 905 | 68 | 19 | 992 |

@@ -20,10 +20,14 @@ from docking.plumbline.bollard import Wall
 
 def supplement(path):
     """Tie the extra ranks or raw candidates to the study that produced them."""
-    require(path.name in {"seabed.csv.gz", "nine.csv.gz"}, "Unknown comparison")
-    prefix = path.name.split(".", 1)[0]
+    require(
+        path.name in {"seabed.csv.gz", "nine.csv.gz", "crossbeam.nine.csv.gz"},
+        "Unknown comparison",
+    )
+    prefix = path.name.removesuffix(".csv.gz")
     manifest = path.with_name(prefix + ".sha256")
-    expected = [path.with_name("study.json"), path]
+    parent = "crossbeam.json" if prefix == "crossbeam.nine" else "study.json"
+    expected = [path.with_name(parent), path]
     require(
         manifest.read_text(encoding="ascii").splitlines()
         == [f"{sha(file)}  {file.name}" for file in expected],
@@ -83,15 +87,22 @@ def verify_identity(study, weights):
             study.get("wall") and study["box_policy"] == BOX_POLICY,
             "Unknown box cofactor exclusion policy",
         )
-    repeats = None
-    if study.get("repeats") is not None:
-        from docking.plumbline.archipelago import REPEATS, protocol, validate_grid
+    from docking.plumbline.archipelago import REPEATS, protocol, validate_grid
 
+    repeats = coverage = None
+    if study.get("repeats") is not None:
         names = [k for k in REPEATS if protocol(k) == study["repeats"]]
         require(len(names) == 1, "Unknown independent search policy")
         repeats = names[0]
+    if study.get("coverage") is not None:
+        from docking.plumbline.weir import VARIANTS, protocol as coverage_protocol
+
+        names = [k for k in VARIANTS if coverage_protocol(k) == study["coverage"]]
+        require(len(names) == 1, "Unknown coverage rule")
+        coverage = names[0]
+    if repeats or coverage:
         validate_grid(
-            repeats,
+            repeats or coverage,
             study["budget"],
             study["sampling"],
             step,
@@ -109,6 +120,7 @@ def verify_identity(study, weights):
         strain_guard=study.get("strain_guard", False),
         cofactors=study.get("wall") is not None,
         repeats=repeats,
+        coverage=coverage,
     )
     require(
         total == study["total_parameters"],

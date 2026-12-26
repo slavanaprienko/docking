@@ -109,6 +109,7 @@ def parameter_count(
     strain_guard=False,
     cofactors=False,
     repeats=None,
+    coverage=None,
 ):
     count = len(model.weights) + (len(vars(rule(basin))) if basin else 0)
     if any(k.startswith("meniscus.") for k in model.weights) and not any(
@@ -163,9 +164,7 @@ def parameter_count(
                 "Contact blending needs a full population, voting and force correction"
             )
         count += 1
-    if repeats is not None:
-        from .archipelago import protocol
-
+    if repeats is not None or coverage is not None:
         if (
             current != "unbiased"
             or basin != "mode"
@@ -173,8 +172,15 @@ def parameter_count(
             or fraction is not None
             or shortlist is not None
         ):
-            raise ValueError("Independent rounds require the full three-grid vote")
+            raise ValueError("This policy requires the full three-grid vote")
+    if repeats is not None:
+        from .archipelago import protocol
+
         count += len(protocol(repeats))
+    if coverage is not None:
+        from .weir import protocol as coverage_policy
+
+        count += len(coverage_policy(coverage))
     if count > CAP:
         raise ValueError(
             "Scoring, forces and basin settings exceed the parameter budget"
@@ -197,6 +203,7 @@ def adjust(
     logbook=None,
     population=None,
     trace=None,
+    coverage=None,
 ):
     """Rank unmodified coordinates and apply corrections once to the chosen modes."""
     from .engine import diverse
@@ -209,6 +216,8 @@ def adjust(
         drift=drift,
         shortlist=shortlist,
         cofactors=obstacles is not None,
+        current="unbiased" if coverage else None,
+        coverage=coverage,
     )
     xyz = pool["poses_A"]
     if shortlist is not None:
@@ -220,13 +229,26 @@ def adjust(
     values = model(terms)
     if obstacles is not None:
         values -= obstacles.penalty(case.graph, xyz)
-    if basin:
+    if coverage:
+        from .weir import Ballot
+
+        policy = rule(basin)
+        ballot = Ballot.choose(
+            case.graph, xyz, values, policy, spread=coverage == "weir"
+        )
+        voters = ballot.ids
+        # A deferred pose can enter only as a fallback when there are too
+        # few distinct nominees. Keep its score below the voting population.
+        scores = np.minimum(values, np.nextafter(ballot.levels.min(), -np.inf))
+        scores[voters] = ballot.levels
+    elif basin:
         policy = rule(basin)
         neighborhood = Basins(xyz, values, graph=case.graph, limit=policy.limit)
+        voters = neighborhood.ids
         scores = neighborhood.free_energy(policy)
     else:
         scores = values
-    ids = diverse(xyz, scores, modes)
+    ids = ballot.compass[:modes] if coverage else diverse(xyz, scores, modes)
     if logbook is not None:
         from .logbook import explain
 
@@ -244,23 +266,25 @@ def adjust(
     if trace is not None:
         if not basin or not drift:
             raise ValueError("A vote trace requires voting and coordinate averaging")
-        keep = neighborhood.ids
+        keep = voters
         trace.append((terms.names, terms.matrix[keep], values[keep]))
     del terms
     if force is None:
         return xyz, ids, scores, kept
-    pick = np.unique(np.r_[neighborhood.ids, ids]) if drift else ids
+    pick = np.unique(np.r_[voters, ids]) if drift else ids
+    if population is not None and drift:
+        initial = np.asarray(xyz[voters], dtype=np.float64)
     xyz = case.correct(xyz, pick, force, steps=steps, flexible=flexible)
     if drift:
         # Freeze all neighbor coordinates before moving any output. Requesting
         # more alternative poses must never change the first prediction.
-        keep = neighborhood.ids
+        keep = voters
         neighbors = xyz[keep]
         support = values[keep]
         if population is not None:
             population.update(
                 ids=kept[keep],
-                positions=neighborhood.xyz,
+                positions=initial,
                 corrected=neighbors,
                 values=support,
                 policy=policy,

@@ -7,6 +7,7 @@ counts once as a miss. No filling in missing ranks, sorting or rescoring.
 from argparse import ArgumentParser
 from collections import defaultdict
 import csv
+from dataclasses import replace
 import gzip
 from hashlib import sha256
 import json
@@ -18,7 +19,11 @@ from benchmarks.pareto.study import require
 from . import flexibility
 
 
-def load(table, cases):
+DEPTHS = (1, 3, 5, 9)
+
+
+def load(table, cases, *, cutoff=2.0):
+    require(cutoff in (1.0, 2.0), "Choose a registered distance threshold")
     data = defaultdict(lambda: defaultdict(dict))
     with gzip.open(table, "rt", newline="") as stream:
         rows = csv.DictReader(stream)
@@ -35,7 +40,11 @@ def load(table, cases):
                     rank == 1 and not row["pose"] and row["checks"] == "-" * 20,
                     "An inference failure cannot supply a pose",
                 )
-            results[rank] = read(row)
+            # Always verify the recorded endpoint before tightening its cutoff.
+            verdict = read(row)
+            if verdict.near and float(row["rmsd"]) > cutoff:
+                verdict = replace(verdict, near=False, hit=False)
+            results[rank] = verdict
     require(bool(data), "No scored methods")
     for method, scores in data.items():
         require(scores.keys() == cases.keys(), "Incomplete method")
@@ -73,7 +82,7 @@ def counts(results, keys):
     rows = [results[k] for k in keys]
     metric = {c: {} for c in ("near", "hit")}
     for field in metric:
-        for rank in (1, 3, 5, 9):
+        for rank in DEPTHS:
             metric[field][rank] = sum(
                 any(getattr(r, field) for r in poses[:rank]) for poses in rows
             )
@@ -90,6 +99,7 @@ def counts(results, keys):
 def summary(table, folder=None, original=None):
     cases = registration()
     data = load(table, cases)
+    precise = load(table, cases, cutoff=1.0)
     if folder:
         verify(data, folder)
     if original:
@@ -111,9 +121,12 @@ def summary(table, folder=None, original=None):
     report = {}
     for method, results in sorted(data.items()):
         require(any(len(x) == 9 for x in results.values()), "Only first poses supplied")
-        report[method] = {
-            label: counts(results, keys) for label, keys in groups.items()
-        }
+        report[method] = {}
+        for label, keys in groups.items():
+            row = counts(results, keys)
+            tighter = counts(precise[method], keys)
+            row.update(precise=tighter["hit"], near1=tighter["near"])
+            report[method][label] = row
     return report
 
 

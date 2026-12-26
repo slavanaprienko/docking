@@ -15,6 +15,7 @@ from .leeway import Leeway
 from .undertow import CURRENTS
 from .bollard import BOX_POLICY, Wall
 from .archipelago import REPEATS, protocol, validate_grid
+from .weir import VARIANTS, protocol as coverage_protocol
 
 
 def run(args):
@@ -30,6 +31,7 @@ def run(args):
         or args.shortlist is not None
         or args.strain_guard
         or args.repeats
+        or args.coverage
     ):
         raise ValueError(
             "Basin integration and contact forces require a scoring function"
@@ -43,7 +45,7 @@ def run(args):
     if args.fraction is not None and not (args.flexible and args.steps == 2):
         raise ValueError("Backstay requires --flexible and --steps 2")
     validate_grid(
-        args.repeats,
+        args.repeats or args.coverage,
         args.budget,
         args.sampling,
         args.spacing,
@@ -72,6 +74,7 @@ def run(args):
             strain_guard=args.strain_guard,
             cofactors=args.cofactors,
             repeats=args.repeats,
+            coverage=args.coverage,
         )
         if model
         else 0
@@ -98,8 +101,15 @@ def run(args):
                 seed=args.seed,
                 modes=args.modes,
                 repeats=args.repeats,
+                coverage=args.coverage,
                 logbook=logbook,
             )
+        elif args.coverage == "weir":
+            from .weir import pools
+
+            pool = pools(case, model, args.seed)[1]
+            x = pool["poses_A"]
+            poses = len(x)
         else:
             pool = case.search(
                 budget=args.budget,
@@ -147,6 +157,7 @@ def run(args):
                 drift=args.drift,
                 shortlist=args.shortlist,
                 logbook=logbook,
+                coverage=args.coverage,
             )
             selected = kept[ids].tolist()
             parameters = len(model.weights)
@@ -194,6 +205,11 @@ def run(args):
                     if args.repeats
                     else {}
                 ),
+                **(
+                    {"coverage": coverage_protocol(args.coverage)}
+                    if args.coverage
+                    else {}
+                ),
                 **({"explanation": logbook} if logbook is not None else {}),
             )
         )
@@ -226,6 +242,11 @@ def add_settings(p):
         "--shortlist",
         type=int,
         help="Evaluate detailed geometry on this many high-scoring pair potentials",
+    )
+    p.add_argument(
+        "--coverage",
+        choices=VARIANTS,
+        help="Choose distinct binding modes after rank one. Weir also explores alternative torsions before voting.",
     )
     p.add_argument(
         "--repeats",

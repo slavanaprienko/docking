@@ -10,6 +10,13 @@ from docking.refine.shearwater import joints
 
 from .engine import BINARY, diverse
 
+LIMIT = 576
+PARENTS = 128
+BATCH = 9
+OFFSETS = (45, -45, 105, -105, 165, -165)
+BRANCH_SEPARATION = 1.0
+REFINEMENT_SEED = 17
+
 
 def _axis(x, a, b):
     direction = x[..., b, :] - x[..., a, :]
@@ -44,7 +51,10 @@ def _mates(parent, donors, a, b, branch, limit):
     candidates = graft(parent, donors[np.argsort(d2, kind="stable")], a, b, branch)
     alternatives = [parent[branch]]
     for candidate in candidates:
-        if np.square(alternatives - candidate).sum(2).mean(1).min() >= 1.0:
+        if (
+            np.square(alternatives - candidate).sum(2).mean(1).min()
+            >= BRANCH_SEPARATION**2
+        ):
             alternatives.append(candidate)
             if len(alternatives) == limit + 1:
                 break
@@ -54,12 +64,12 @@ def _mates(parent, donors, a, b, branch, limit):
 def _scan(parent, a, b, branch):
     # Explore the current well's shoulders and the other torsional wells.
     axis = _axis(parent, a, b)
-    offsets = np.deg2rad([45, -45, 105, -105, 165, -165])
+    offsets = np.deg2rad(OFFSETS)
     rotations = Rotation.from_rotvec(offsets[:, None] * axis).as_matrix()
     return (parent[branch] - parent[b]) @ rotations.swapaxes(1, 2) + parent[b]
 
 
-def propose(graph, xyz, scores, kind, *, limit=576):
+def propose(graph, xyz, scores, kind, *, limit=LIMIT):
     """Explore different parents, then joints, before exhausting each move."""
     n = graph.GetNumAtoms()
     x = np.asarray(xyz, dtype=np.float64)
@@ -73,16 +83,16 @@ def propose(graph, xyz, scores, kind, *, limit=576):
         or not np.isfinite(x).all()
     ):
         raise ValueError("Invalid flexible search request")
-    order = np.argsort(-scores, kind="stable")[:128]
+    order = np.argsort(-scores, kind="stable")[:PARENTS]
     geometry = joints(graph)
-    parents = diverse(x, scores, 9)
+    parents = diverse(x, scores, BATCH)
     donors = x[order]
     result = []
     if len(geometry.a):
         # Start with separated binding modes. Additional parents allow a
         # small number of joints to use the same budget as a long chain.
         rest = [i for i in order if i not in parents]
-        batches = [parents] + [rest[i : i + 9] for i in range(0, len(rest), 9)]
+        batches = [parents] + [rest[i : i + BATCH] for i in range(0, len(rest), BATCH)]
         for batch in batches:
             moves = []
             for a, b, mask in zip(geometry.a, geometry.b, geometry.moving, strict=True):
@@ -91,9 +101,9 @@ def propose(graph, xyz, scores, kind, *, limit=576):
                     if kind == "gimbal":
                         branches = _scan(parent, a, b, mask)
                     else:
-                        branches = _mates(parent, donors, a, b, mask, 6)
+                        branches = _mates(parent, donors, a, b, mask, len(OFFSETS))
                     moves.append((parent, mask, branches))
-            for k in range(6):
+            for k in range(len(OFFSETS)):
                 for parent, mask, branches in moves:
                     if k >= len(branches):
                         continue
@@ -128,7 +138,7 @@ def refine(case, path, trials, *, spacing=0.45, binary=BINARY):
         case.size,
         chain=case.chain or "",
         threads=1,
-        seed=17,
+        seed=REFINEMENT_SEED,
         proposals=file,
         spacing=spacing,
         timeout=240,

@@ -6,13 +6,77 @@ chooses alternatives for the remaining portion of the vote distribution.
 """
 
 from dataclasses import dataclass
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from scipy.spatial import cKDTree
 
 from .basins import Basins
-from .engine import diverse
+from .engine import BINARY, combine_pools, diverse
 from .spindrift import move
+from .undertow import CURRENTS
+
+VARIANTS = ("rose", "weir")
+SEPARATION = 1.0
+
+
+def protocol(name):
+    """Count the selector and each additional control, including fixed angles."""
+    if name not in VARIANTS:
+        raise ValueError("Unknown coverage rule")
+    settings = {"rose": True, "separation_A": SEPARATION}
+    if name == "weir":
+        from . import marlinspike as ms
+
+        settings.update(
+            defer=True,
+            gimbal=True,
+            graft=True,
+            limit=ms.LIMIT,
+            donors=ms.PARENTS,
+            parents=ms.BATCH,
+            branches=len(ms.OFFSETS),
+            separation_branch_A=ms.BRANCH_SEPARATION,
+            refinement_seed=ms.REFINEMENT_SEED,
+            **{f"rotation_{i}": v for i, v in enumerate(ms.OFFSETS)},
+        )
+    return settings
+
+
+def pools(case, energy, seed):
+    """Add torsion scans and grafts to a three-grid search of the same query."""
+    from docking.refine import kestrel
+    from .marlinspike import propose, refine
+    from .rank import evaluate
+
+    base = case.search(sampling="mixed", spacing=0.60, budget="half", seed=seed)
+    values = evaluate(
+        case.features(base, energy), energy, case.graph, base, basin="mode"
+    )
+    current = CURRENTS["unbiased"]
+    with TemporaryDirectory() as d:
+        path = Path(d) / "shapes.cif"
+        kestrel.append(case.ligand, path, seed=(seed + 14) % (1 << 64))
+        three = combine_pools(
+            base,
+            case._search(
+                path,
+                "half",
+                (seed + current.seed_offset) % (1 << 64),
+                BINARY,
+                contacts=True,
+                spacing=current.spacing,
+            ),
+        )
+        combined = three
+        for name in ("gimbal", "marlinspike"):
+            attempts = propose(case.graph, base["poses_A"], values, name)
+            if len(attempts):
+                extra = refine(case, path, attempts, spacing=current.spacing)
+                if len(extra["poses_A"]):
+                    combined = combine_pools(combined, extra)
+    return three, combined
 
 
 def thin(graph, xyz, values, policy):
@@ -82,11 +146,28 @@ def rose(bank, policy, first, count=9):
     copies = np.exp(-0.5 * d2 / policy.duplicate**2).sum(axis=0)
     s = bank.scores[bank.ids]
     mass = np.exp((s - s.max()) / policy.temperature) / copies**policy.attenuation
+    return cover(d2, kernel, mass, first, count)
+
+
+def cover(d2, kernel, mass, first, count):
+    """The mass vector can also be an equally weighted mixture of searches."""
+    n = len(mass)
+    if (
+        d2.shape != (n, n)
+        or kernel.shape != d2.shape
+        or not 0 <= first < n
+        or type(count) is not int
+        or not 1 <= count <= 9
+        or not np.all(np.isfinite(mass))
+        or np.any(mass < 0)
+        or mass.sum() <= 0
+    ):
+        raise ValueError("Invalid coverage request")
     chosen = [int(first)]
     covered = kernel[first].copy()
     while len(chosen) < count:
         gain = np.maximum(0.0, kernel - covered) @ mass
-        gain[np.min(d2[chosen], axis=0) < 1.0] = -np.inf
+        gain[np.min(d2[chosen], axis=0) < SEPARATION**2] = -np.inf
         j = int(np.argmax(gain))
         if not np.isfinite(gain[j]):
             break
@@ -100,6 +181,7 @@ class Ballot:
     ids: np.ndarray
     ordinary: list[int]
     compass: list[int]
+    levels: np.ndarray
 
     @classmethod
     def choose(cls, graph, xyz, values, policy, *, spread):
@@ -128,13 +210,13 @@ class Ballot:
             for idx in tail:
                 alternative = xyz[idx, np.asarray(matches)]
                 d = xyz[compass, None] - alternative[None]
-                if np.min(np.square(d).sum(3).mean(2)) >= 1.0:
+                if np.min(np.square(d).sum(3).mean(2)) >= SEPARATION**2:
                     compass.append(int(idx))
                     if len(compass) == 9:
                         break
         if ordinary[0] != compass[0]:
             raise AssertionError("Alternatives displaced the winning nominee")
-        return cls(ids, ordinary, compass)
+        return cls(ids, ordinary, compass, levels)
 
     def output(self, graph, corrected, values):
         positions = {idx: j for j, idx in enumerate(self.ids)}

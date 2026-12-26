@@ -681,6 +681,26 @@ class Verification(unittest.TestCase):
         with self.assertRaises(ValueError):
             eligible({"split": "valid"}, root=root)
 
+    def test_lanyard_shortlists_preserve_control_pool_and_nested_hits(self):
+        from .resolution import CUTOFFS, validation
+
+        root = Path(__file__).parent / "evidence"
+        for cutoff in CUTOFFS:
+            trials = validation(root / "marlinspike.bins.csv.gz", "marlinspike", cutoff)
+            rows = validation(root / "weir-lanyard.bins.csv.gz", "weir-lanyard", cutoff)
+            self.assertEqual(rows["third/pool"], trials["third/pool"])
+            for arm in ("third", "combined"):
+                for model in ("standard", "weir"):
+                    prefix = f"{arm}/{model}/"
+                    for mode in ("top", "rose"):
+                        previous = rows[prefix + "first"]
+                        for rank in (3, 5, 9):
+                            current = rows[prefix + mode + str(rank)]
+                            self.assertTrue(
+                                all(previous[k][1] <= current[k][1] for k in previous)
+                            )
+                            previous = current
+
     def test_flexible_trials_and_repeated_searches_reproduce_the_shared_controls(self):
         from .resolution import validation, validation_rows, CUTOFFS
         import csv
@@ -872,9 +892,13 @@ class Verification(unittest.TestCase):
                         getattr(config, attr), record.get(attr), (key, attr)
                     )
                 from docking.plumbline.archipelago import protocol
+                from docking.plumbline.weir import protocol as coverage_protocol
 
                 for attr, expected in {
                     "repeats": protocol(config.repeats) if config.repeats else None,
+                    "coverage": coverage_protocol(config.coverage)
+                    if config.coverage
+                    else None,
                     "basin": vars(rule(config.basin)) if config.basin else None,
                     "drift": vars(Drift()) if config.drift else None,
                     "wall": vars(Wall()) if config.cofactors else None,

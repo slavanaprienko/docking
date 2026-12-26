@@ -641,6 +641,22 @@ do
 done
 ```
 
+### Flexible searches and shortlist coverage
+
+Run the following three commands on the same box inputs. The first tests the shortlist alone. The second adds flexible proposals and defers near-duplicate voters. The third repeats the second search three times with different starting conformers. All use the same 881 scoring coefficients and 68 coefficients for coordinate updates. Build the native pose archive with support for `--proposals` before these runs.
+
+```bash
+for method in rose weir trident
+do
+  extra=(--coverage "$method")
+  if [ "$method" = trident ]; then extra=(--coverage weir --repeats three); fi
+  python -m benchmarks.plumbline.clock "$R/inputs" "$R/$method" "$W/lanyard.json" \
+    "${triple[@]}" --cofactors --strain-guard "${extra[@]}"
+done
+```
+
+Use a fresh directory for each output. Freeze predictions before making reference coordinates available. Evaluate the three directories together for rank one, then [evaluate the saved alternatives](#how-often-does-the-shortlist-contain-a-good-pose). Equal first-pose hit counts alone do not establish that the first poses were preserved. Compare the molecular digests case by case.
+
 ### Timing a control on the same CPU
 
 [Tandem](tandem.py) runs GNINA default and one to three selected profiles in succession on the same pinned Linux CPU for each case. It hashes the launcher from the independent benchmark and the official GNINA 1.3.3 executable. Copy only the launcher, CPU runtime files, inputs and coefficients to the prediction host. Keep the evaluation data and all previous predictions off the host. Use the real binary in `tools/gnina`. The independent benchmark's bootstrap script also creates a shell wrapper, which has a different hash.
@@ -670,6 +686,8 @@ cp "$R/nine.csv.gz" "$R/paired-evidence/"
 ```
 
 A top-nine hit needs the geometry threshold and all 20 physical checks on the **same** pose. The denominator includes cases with fewer than nine poses and failed commands. The gap between top nine and top one counts how many cases a perfect choice from the saved shortlist could rescue. It says nothing about candidates the search discarded.
+
+For [Crossbeam](crossbeam.py), export the three flexible and coverage runs under the prefix `crossbeam` using the same ledger command as for the other timed methods. Store the independent evaluation of the saved alternatives as `crossbeam.nine.csv.gz` beside that ledger. From the evidence directory, run `shasum -a 256 crossbeam.json crossbeam.nine.csv.gz > crossbeam.nine.sha256`. Store the paired comparison in the `tandem` subdirectory. From the repository root, run `python -m benchmarks.plumbline.crossbeam benchmarks/plumbline/evidence`. It checks that the input manifests match and reports gains, losses and receptor-group intervals at ranks 1, 3, 5 and 9 for both 1 Å and 2 Å. These intervals describe each comparison individually.
 
 ### Waterline comparison on a fixed pool
 

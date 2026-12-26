@@ -343,6 +343,22 @@ With the Cove score, extra proposals helped the search reach finer detail. Combi
 
 Comparing the last row with the third grid alone, the [extra proposals](evidence/marlinspike.bins.csv.gz) improved first-pose recovery at 1 Å by 1.63 percentage points (95% interval +0.34 to +3.13). At 2 Å the difference was −0.69 points (−2.82 to +1.73). Changing [how nearby poses vote](evidence/outrigger.bins.csv.gz) on the original three-grid candidates produced 707 to 716 first-pose hits at 2 Å. The original rule recovered 715.
 
+### Choosing distinct alternatives
+
+On the [same 1,600 validation cases](evidence/weir-lanyard.bins.csv.gz), Lanyard’s original shortlist often repeated one binding mode. Compass Rose kept the first pose and used the other slots to cover as many high-scoring alternatives as possible. The number of cases with a pose within 2 Å in the top nine rose from 958 to 1,120. The change helped 177 cases and hurt 15, a gain of 10.13 percentage points (95% interval +8.23 to +12.04 across 119 protein groups). At 1 Å the count fell from 461 to 447.
+
+| Candidates and voting rule | Pool | Voters | First | Top three | Top five | Top nine |
+|---|---:|---:|---:|---:|---:|---:|
+| Three grids, original vote | 1,387 | 1,279 | 725 | 838 | 898 | 958 |
+| Same vote, Compass Rose | 1,387 | 1,279 | 725 | 948 | 1,041 | 1,120 |
+| Three grids, defer near-duplicates, Compass Rose | 1,387 | 1,313 | 726 | 959 | 1,042 | 1,123 |
+| Add flexible proposals, original vote, Compass Rose | 1,425 | 1,122 | 746 | 954 | 1,037 | 1,094 |
+| Add flexible proposals, defer near-duplicates, Compass Rose | 1,425 | 1,255 | 755 | 970 | 1,045 | 1,113 |
+
+All columns count cases within 2 Å. The pool and the 128 voters use uncorrected coordinates. The remaining columns include coordinate updates and local averaging. This study measures geometry only.
+
+The flexible proposals and the change in voting together gained 84 first poses and lost 54 relative to the first row (+1.88 points, 95% interval +0.25 to +3.67). Among 254 ligands with at least eight rotatable bonds, first-pose recovery rose from 69 to 88. The [per-case rotor counts](evidence/archipelago.work.csv.gz) come from the same query graphs in the same order. This subgroup analysis was exploratory.
+
 ### Independent rounds of docking
 
 [Archipelago](../../docking/plumbline/archipelago.py) repeats three-grid docking with a new random seed and fresh conformers. The Nacre score chooses 128 candidates per round. Each round contributes equal total weight in the vote. The [full pools](evidence/archipelago.bins.csv.gz) contained a candidate within 2 Å for 1,387 cases in one round and 1,468 cases in three. A suitable candidate reached the vote in 1,265 and 1,351 cases, respectively.

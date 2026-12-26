@@ -10,7 +10,6 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from time import perf_counter
 
 import numpy as np
@@ -18,14 +17,11 @@ from rdkit import RDLogger
 from rdkit.Chem import rdMolDescriptors
 
 from benchmarks.cpu.frontier.generate_sieve import label_rmsd
-from docking.plumbline.engine import BINARY, combine_pools
+from docking.plumbline.engine import BINARY
 from docking.plumbline.leeway import Leeway
-from docking.plumbline.marlinspike import propose, refine
 from docking.plumbline.model import Score
-from docking.plumbline.rank import evaluate, expanded, parameter_count, rule
-from docking.plumbline.undertow import CURRENTS
-from docking.plumbline.weir import Ballot
-from docking.refine import kestrel
+from docking.plumbline.rank import expanded, parameter_count, rule
+from docking.plumbline.weir import Ballot, pools
 from .backstay import SEARCH, reference, request, signature
 from .generate import ROSTER, roster
 from .validate import metric
@@ -80,32 +76,7 @@ def measure(case, pool, energy, force):
 
 
 def prediction(case, energy, force):
-    base = case.search(**SEARCH)
-    values = evaluate(
-        case.features(base, energy), energy, case.graph, base, basin="mode"
-    )
-    current = CURRENTS["unbiased"]
-    with TemporaryDirectory() as d:
-        path = Path(d) / "shapes.cif"
-        kestrel.append(case.ligand, path, seed=SEARCH["seed"] + 14)
-        three = combine_pools(
-            base,
-            case._search(
-                path,
-                SEARCH["budget"],
-                SEARCH["seed"] + current.seed_offset,
-                BINARY,
-                contacts=True,
-                spacing=current.spacing,
-            ),
-        )
-        combined = three
-        for name in ("gimbal", "marlinspike"):
-            attempts = propose(case.graph, base["poses_A"], values, name)
-            if len(attempts):
-                extra = refine(case, path, attempts, spacing=current.spacing)
-                if len(extra["poses_A"]):
-                    combined = combine_pools(combined, extra)
+    three, combined = pools(case, energy, SEARCH["seed"])
     first = measure(case, three, energy, force)
     second = first if combined is three else measure(case, combined, energy, force)
     return {

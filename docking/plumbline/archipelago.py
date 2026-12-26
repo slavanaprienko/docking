@@ -51,7 +51,7 @@ def validate_grid(name, budget, sampling, spacing, flexible, steps):
         2,
     ):
         raise ValueError(
-            "Archipelago needs the mixed half budget, 0.60 Å and two flexible steps"
+            f"{name} needs the mixed half budget, 0.60 Å and two flexible steps"
         )
 
 
@@ -124,6 +124,8 @@ class Election:
     values: np.ndarray
     scores: np.ndarray
     support: np.ndarray
+    distances: np.ndarray
+    mass: np.ndarray
 
     @property
     def best(self):
@@ -162,19 +164,27 @@ def elect(graph, islands, *, recurrence=False):
     scores = (1 - policy.fraction) * logits + policy.fraction * np.log(
         np.maximum(support, 1.0e-100)
     )
-    return Election(x, corrected, policy.temperature * logits, scores, support)
-
-
-def recover(case, energy, force, seed, *, trace=None):
-    """Save exactly the candidates that contribute to one three-grid vote."""
-    pool = case.search(
-        sampling="mixed",
-        spacing=0.60,
-        budget="half",
-        seed=seed,
-        current="unbiased",
-        force=force,
+    mass = np.concatenate([island.mass for island in islands]) / len(islands)
+    return Election(
+        x, corrected, policy.temperature * logits, scores, support, bank.distance2, mass
     )
+
+
+def recover(case, energy, force, seed, *, trace=None, coverage=None):
+    """Save exactly the candidates that contribute to one three-grid vote."""
+    if coverage == "weir":
+        from .weir import pools
+
+        pool = pools(case, energy, seed)[1]
+    else:
+        pool = case.search(
+            sampling="mixed",
+            spacing=0.60,
+            budget="half",
+            seed=seed,
+            current="unbiased",
+            force=force,
+        )
     candidates = {}
     poses, ids, _, _ = adjust(
         case,
@@ -188,6 +198,7 @@ def recover(case, energy, force, seed, *, trace=None):
         drift=True,
         population=candidates,
         trace=trace,
+        coverage=coverage,
     )
     result = Island.collect(case.graph, size=len(poses), **candidates)
     return result, poses[ids[0]], pool["poses_A"]
@@ -214,7 +225,7 @@ def stop(graph, winners, election, plan):
     return bool(pair.distance2[0, 1] <= plan.agreement**2)
 
 
-def predict(case, energy, force, *, seed, modes, repeats, logbook=None):
+def predict(case, energy, force, *, seed, modes, repeats, logbook=None, coverage=None):
     """Pool votes from independent conformer searches, preserving raw indices."""
     from .engine import diverse
 
@@ -224,7 +235,9 @@ def predict(case, energy, force, *, seed, modes, repeats, logbook=None):
     trace = [] if logbook is not None else None
     size = 0
     for value in seeds(seed, plan):
-        island, best, _ = recover(case, energy, force, value, trace=trace)
+        island, best, _ = recover(
+            case, energy, force, value, trace=trace, coverage=coverage
+        )
         keep.append(size + island.ids)
         size += island.candidates
         islands.append(island)
@@ -241,7 +254,14 @@ def predict(case, energy, force, *, seed, modes, repeats, logbook=None):
         if schedule["adaptive"] and stop(case.graph, winners, decision, plan):
             break
     kept = np.concatenate(keep)
-    ids = diverse(decision.initial, decision.scores, modes)
+    if coverage:
+        from .weir import cover
+
+        distances = decision.distances
+        kernel = np.exp(-0.5 * distances / rule("mode").width ** 2)
+        ids = cover(distances, kernel, decision.mass, decision.best, modes)
+    else:
+        ids = diverse(decision.initial, decision.scores, modes)
     x = decision.corrected.copy()
     for i in ids:
         x[i] = move(case.graph, decision.corrected, decision.values, i)

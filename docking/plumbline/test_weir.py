@@ -1,4 +1,4 @@
-"""Coverage, symmetry and vote invariants for the experimental shortlist."""
+"""Coverage, symmetry and vote invariants for Compass Rose and Weir."""
 
 import unittest
 
@@ -8,7 +8,7 @@ from scipy.spatial.transform import Rotation
 
 from .basins import Basins, Rule
 from .engine import diverse
-from .weir import Ballot, rose, thin
+from .weir import Ballot, cover, protocol, rose, thin
 
 
 class Weir(unittest.TestCase):
@@ -71,3 +71,48 @@ class Weir(unittest.TestCase):
         )
         self.assertEqual(ballot.compass, [0, 2])
         self.assertEqual(ballot.ordinary, [0, 1, 2, 3])
+
+    def test_coverage_across_rounds_preserves_prefixes(self):
+        poses = self.pose + np.arange(6)[:, None, None] * [2, 0, 0]
+        xyz = np.tile(poses, (3, 1, 1))
+        d2 = np.mean(np.square(xyz[:, None] - xyz).sum(axis=-1), axis=-1)
+        kernel = np.exp(-0.5 * d2)
+        mass = np.tile([1, 2, 4, 3, 7, 2], 3).astype(float)
+        chosen = cover(d2, kernel, mass, 13, 9)
+        self.assertEqual(chosen[0], 13)
+        self.assertEqual(len(chosen), 6)
+        self.assertEqual(set(np.asarray(chosen) % 6), set(range(6)))
+        for n in range(1, 10):
+            self.assertEqual(cover(d2, kernel, mass, 13, n), chosen[:n])
+        with self.assertRaises(ValueError):
+            cover(d2, kernel, -mass, 13, 9)
+
+    def test_settings_count_includes_rotations_and_independent_search(self):
+        from types import SimpleNamespace
+        from .rank import parameter_count
+
+        arguments = dict(
+            current="unbiased",
+            basin="mode",
+            drift=True,
+            force=SimpleNamespace(weights=dict.fromkeys(range(68))),
+            cofactors=True,
+            strain_guard=True,
+        )
+        weights = {f"cove.{i}": 0 for i in range(881)}
+        model = SimpleNamespace(weights=weights)
+        base = parameter_count(model, **arguments)
+        for name, delta in (("rose", 2), ("weir", 17)):
+            self.assertEqual(len(protocol(name)), delta)
+            for repeat, extra in ((None, 0), ("three", 4)):
+                self.assertEqual(
+                    parameter_count(model, **arguments, repeats=repeat, coverage=name),
+                    base + delta + extra,
+                )
+            with self.assertRaises(ValueError):
+                parameter_count(model, **arguments, coverage=name, shortlist=128)
+        weights.update({f"cove.more{i}": 0 for i in range(20)})
+        with self.assertRaises(ValueError):
+            parameter_count(model, **arguments, coverage="weir")
+        with self.assertRaises(ValueError):
+            protocol("unknown")

@@ -275,11 +275,16 @@ def diagnostic_panels(evidence=EVIDENCE):
             supplement(pool / "seabed.csv.gz")
             output["pool"] = seabed.summarize(pool)
     tandem = evidence / "tandem"
-    if (tandem / "nine.csv.gz").exists():
-        supplement(tandem / "nine.csv.gz")
-        output["ranks"] = shortlist.summary(
-            tandem / "nine.csv.gz", original=tandem / "scores.csv.gz"
-        )
+    for path, original in (
+        (tandem / "nine.csv.gz", tandem / "scores.csv.gz"),
+        (evidence / "crossbeam.nine.csv.gz", evidence / "crossbeam.csv.gz"),
+    ):
+        if path.exists():
+            supplement(path)
+            profiles = shortlist.summary(path, original=original)
+            ranks = output.setdefault("ranks", {})
+            require(not ranks.keys() & profiles.keys(), "Repeated shortlist study")
+            ranks.update(profiles)
     return output
 
 

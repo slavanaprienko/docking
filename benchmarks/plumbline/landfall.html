@@ -310,7 +310,7 @@ addTest('How much to move the pose','scores','The first five runs use the Nacre 
   ['local_only','Nacre · no correction'],['leeway_one','Nacre · Leeway × 1'],['lagoon','Nacre · Leeway × 2'],['astrolabe_one','Nacre · Astrolabe × 1'],['azimuth','Nacre · Astrolabe × 2'],['lugwall','Lugsail · Leeway × 2'],['meridian','Lugsail · Astrolabe × 2']]);
 addTest('Where candidates get lost','pool','Lugwall search on the four benchmarks with a fixed coordinate frame. The first row counts final successes. The remaining rows divide its misses according to what was available before refinement.',[
   ['final_valid','Final pose valid within 2 Å'],['missed_despite_valid_nominee','Valid hit among the first 128'],['missed_unusable_nominees','First 128 had only invalid near poses'],['missed_below_cutoff','Near pose below rank 128'],['missed_no_near_pose','No candidate within 2 Å']],[]);
-addTest('One pose or nine?','ranks','These are the actual ranked outputs of the timed commands. A case counts once if at least one pose within the selected depth passes the criterion.',[],['Valid within 2 Å','Within 2 Å']);
+addTest('One pose or nine?','ranks','These are the saved outputs of the timed commands. A case counts once if at least one pose within the selected depth passes the criterion.',[],['Valid within 2 Å','Valid within 1 Å','Within 2 Å','Within 1 Å']);
 function plotExperiment(){
   const {data,source,info,rows}=menus[$('experiment').value];
   const key=$('subset').value, result=data[key], metric=$('outcome').value;
@@ -324,10 +324,12 @@ function plotExperiment(){
     row.append(document.createTextNode(title),track,score);bars.append(row);
   }
   if(source==='ranks'){
-    for(const [name,cohorts] of Object.entries(data)) {
+    const field={'Valid within 2 Å':'hit','Valid within 1 Å':'precise','Within 2 Å':'near','Within 1 Å':'near1'}[metric];
+    const series=Object.entries(data).sort(([,a],[,b])=>b[key][field][9]-a[key][field][9]);
+    for(const [name,cohorts] of series) {
       const item=cohorts[key], label=name.split('/')[0];
       const display=label==='gnina'?'GNINA default':label.charAt(0).toUpperCase()+label.slice(1);
-      for(const k of [1,3,5,9]) drawBar(display+' · top '+k,item[metric==='Within 2 Å'?'near':'hit'][k],item.n);
+      for(const k of [1,3,5,9]) drawBar(display+' · top '+k,item[field][k],item.n);
     }
     $('barNote').textContent='Missing poses count as misses. Top nine measures the quality of the shortlist and uses the answer only to evaluate each pose.';
   }else if(source==='pool'){

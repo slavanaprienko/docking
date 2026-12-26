@@ -12,6 +12,58 @@ from .paired import ratios, verify_pair
 
 
 class Tandem(unittest.TestCase):
+    def test_shortlist_requires_joint_success_and_exact_file_order(self):
+        import csv
+        import gzip
+        from hashlib import sha256
+
+        from benchmarks.box.judge import COLUMNS
+        from benchmarks.pareto.run import molecule
+        from .shortlist import counts, load, verify
+
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            dest = root / "trial" / "p"
+            (dest / "first").mkdir(parents=True)
+            poses = [f"L\nrank {i}\nM  END\n$$$$\n" for i in (1, 2, 3)]
+            path = dest / "first" / "c.sdf"
+            path.write_text("".join(poses))
+            receipt = dict(
+                sha256=sha256(path.read_bytes()).hexdigest(), selected=[5, 4, 0]
+            )
+            (dest / "c.json").write_text(
+                json.dumps(dict(panel="p", case="c", methods=dict(first=receipt)))
+            )
+            hashes = [sha256(molecule(x).encode()).hexdigest() for x in poses]
+            rows = [
+                ("p", "c", "trial/first", 1, hashes[0], 1, "1" * 19 + "0", 1, 0, ""),
+                ("p", "c", "trial/first", 2, hashes[1], 3, "1" * 20, 0, 0, ""),
+                ("p", "c", "trial/first", 3, hashes[2], 2, "1" * 20, 1, 1, ""),
+            ]
+            table = root / "records.gz"
+            cases = {("p", "c"): None}
+
+            def scored(values):
+                with gzip.open(table, "wt", newline="") as f:
+                    writer = csv.writer(f)
+                    writer.writerow(COLUMNS)
+                    writer.writerows(values)
+                return load(table, cases)
+
+            results = scored(rows)
+            verify(results, root)
+            report = counts(results["trial/first"], cases)
+            self.assertEqual(report["hit"], {1: 0, 3: 1, 5: 1, 9: 1})
+            self.assertEqual(report["near"][1], 1)
+            subset = scored(rows[:2])
+            self.assertEqual(counts(subset["trial/first"], cases)["hit"][9], 0)
+            with self.assertRaises(ValueError):
+                verify(subset, root)
+            with self.assertRaises(ValueError):
+                scored(rows[1:])
+            with self.assertRaises(ValueError):
+                scored(rows + rows[:1])
+
     def test_ratio_includes_timeouts_and_preserves_pairing(self):
         from types import SimpleNamespace
 

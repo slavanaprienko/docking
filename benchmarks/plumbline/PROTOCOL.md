@@ -469,6 +469,17 @@ For the paired run use its output directory as the root of the prediction seal. 
 
 We divide GNINA’s total elapsed time by the other method’s total on exactly the same cases, including timeouts. We report the same ratio for process CPU time. The 95% intervals use 10,000 paired bootstrap samples of receptor groups within each benchmark, holding the original benchmark weights fixed. They describe differences between cases on this host. They do not capture variation between machines. The additional count on cases with two evaluable predictions shows how much of the accuracy difference survives the removal of failures.
 
+### How often does the shortlist contain a good pose?
+
+Run the same `benchmarks.box.judge` command on the sealed outputs with `--ranks 9` and a separate output path. This evaluates every pose the command actually returned, up to nine. Check the digest of every molecular block and compare the first-pose decisions with the earlier evaluation.
+
+```bash
+python -m benchmarks.plumbline.shortlist "$R/nine.csv.gz" \
+  --predictions "$R/paired" --original "$R/paired/scores.csv.gz"
+```
+
+A top-nine hit needs the geometry threshold and all 20 physical checks on the **same** pose. The denominator includes cases with fewer than nine poses and failed commands. The gap between top nine and top one counts how many cases a perfect choice from the saved shortlist could rescue. It says nothing about candidates the search discarded.
+
 ### Report results by ligand flexibility
 
 Use RDKit's strict count of rotatable bonds on the prepared query SDF. The reporting script checks the SHA-256 of each panel manifest and every query. No pose coordinates from a prediction or experimental answer enter the grouping. These are exploratory subgroups. The docking commands use one fixed profile for every case.

@@ -2,7 +2,7 @@
 
 Plumbline docks a small molecule in a known protein pocket on one CPU thread. Give it a protein, a starting conformer of the query and the center and dimensions of a search box. Its scoring functions use fitted equations with named physical and geometric terms. No neural networks, decision trees or reference ligands are needed.
 
-**Schooner recovered 1,086 valid first poses in 2,772 cases with 481 fitted coefficients and 14 settings.** GNINA default recovered 1,063. The two methods effectively tied when each receptor group counted equally. The strongest overall count was 1,102 for Safeguard and Steered.
+**Lagoon recovered 1,161 valid first poses in 2,772 cases (41.9%), compared with 1,063 for GNINA default (38.3%).** Lagoon uses 973 fitted coefficients and 19 settings. Schooner recovered 1,086 poses with about half that many parameters. Launch beat Vina on each of the five benchmarks with just 94 coefficients and six voting settings.
 
 ## Box-only results
 
@@ -10,9 +10,9 @@ A hit requires the first pose to be within 2 Å of the experimental pose and pas
 
 | CPU method | Parameters¹ | All 2,772 | Seconds | Astex 1,112 | PoseX-CD 926 | Wierbowski 356 | Tide 70 | PoseBusters 308 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Safeguard** | 997 | 1,102 (39.8%) | 5.49 | 346 | 450 | 90 | 32 | 184 |
-| Steered | 999 | 1,102 (39.8%) | 7.24 | 349 | 460 | 83 | 29 | 181 |
-| Harbor | 999 | 1,093 (39.4%) | 7.44 | 364 | 417 | 86 | 30 | 196 |
+| **Lagoon** | 992 | 1,161 (41.9%) | 7.93 | 374 | 464 | 85 | 30 | 208 |
+| Nacre | 989 | 1,135 (40.9%) | 7.32 | 375 | 462 | 82 | 29 | 187 |
+| Safeguard | 997 | 1,102 (39.8%) | 5.49 | 346 | 450 | 90 | 32 | 184 |
 | **Schooner** | 495 | 1,086 (39.2%) | 5.62 | 367 | 401 | 85 | 30 | 203 |
 | GNINA default | Control | 1,063 (38.3%) | 52.78 | 345 | 392 | 96 | 31 | 199 |
 | Shoal | 997 | 976 (35.2%) | 3.58 | 329 | 367 | 83 | 31 | 166 |
@@ -27,11 +27,20 @@ A hit requires the first pose to be within 2 Å of the experimental pose and pas
 
 ¹ We count our fitted coefficients, including zeros, and numerical settings for voting and optional pose corrections. [Architecture and accounting](ARCHITECTURE.md) explains the scope. The five external engines have their own parameter conventions.
 
-**Where is the difference?** Safeguard recovered 918 of 2,464 cross-docks against GNINA default's 864. On the 308 redocks, GNINA led 199 to 184. The pooled gain depends on the added cases. Safeguard trailed by nine on the 2,094 original cases and led by 48 on the 678 additions. It gained 49 on the PoseX-CD extension and lost one across the other two extensions.
+**Where is the difference?** Lagoon recovered 953 of 2,464 cross-docks against GNINA default’s 864. On the 308 redocks the counts were 208 and 199. Lagoon led by 54 on the original 2,094 cases and by 44 on the 678 additions. PoseX-CD accounted for 72 of the 98 extra hits. GNINA led on Wierbowski and Tide. It also recovered more first poses at a tighter 1 Å cutoff, 370 to 350.
 
-The paired difference was +1.41 percentage points. Resampling receptor groups within each benchmark gave a 95% interval of −2.03 to +4.74 points. Giving every group equal weight put Safeguard 1.86 points behind. The evidence is stronger against GNINA fast (+4.55 points, +0.95 to +8.40) and for Skiff against Vina (+6.02 points, +2.67 to +9.97). These panels have informed development.
+Lagoon’s lead was 3.54 percentage points. Resampling receptor groups within each benchmark gave a 95% interval of +0.05 to +7.04 points. Giving every group equal weight reduced the lead to 1.75 points. We have tried many variants on these panels. A [simultaneous interval](stability.py) across the first 26 timed profiles widened the range to −1.19 to +8.26 points. The observed lead may not carry over to other targets.
 
-**What changed?** Tack uses two searches and a fitted contact equation. Safeguard adds a restrained ligand-only correction for severe strain. It adjusted 296 first poses, gained 15 hits and lost one, with no changes in candidate order. Steered reached the same total with a third search that uses the fitted forces to guide placement. It never runs the strain correction.
+**What changed?** All four runs below used the same 905 coefficients for contacts and solvent exposure and the same 68 for ligand movement. Each row adds one step. The last two columns count changes from the preceding row.
+
+| Profile | Procedure | Valid first poses | Gained | Lost |
+|---|---|---:|---:|---:|
+| Mantle | Two searches, with different grids and conformers | 1,106 | Baseline | Baseline |
+| Nacre | Add a third search on a 0.45 Å grid | 1,135 | 96 | 67 |
+| Reef | Penalize clashes with structural cofactors and metals in the receptor | 1,156 | 22 | 1 |
+| Lagoon | Correct severe internal strain in the ligand | 1,161 | 7 | 2 |
+
+The [cofactor step](evidence/nacre-reef.json) could affect 353 cases. It changed the first candidate in 32 cases. The [strain correction](evidence/reef-lagoon.json) moved 282 first poses and left the candidate order unchanged. Its runtime is included.
 
 **How much does the search matter?** Skiff and Launch use the same 94 fitted coefficients and six voting settings. Launch adds ring conformers, pocket contact starts and fragment placement, and uses a different seed. It gained 255 hits and lost 142. That is a net gain of 4.08 points (95% interval +2.37 to +5.89). Launch beat Vina by 10.10 points (+6.36 to +14.26).
 
@@ -39,9 +48,9 @@ The paired difference was +1.41 percentage points. Resampling receptor groups wi
 
 Each program requested up to nine poses. We scored rank one with [symmetry-aware heavy-atom RMSD and PoseBusters 0.4.4](../box/judge.py) before any separate relaxation. The [timers](timing.py) cover 2,766 shared cases, including timeouts. Six inputs failed preparation for at least one control before timing began. Each command includes startup, internal preparation, search, ranking and output. External conversions and benchmark evaluation are outside the timer.
 
-The [single-search](evidence/clock.json) and [strain and third-grid](evidence/guard.json) comparisons ran on an AMD EPYC 7702P. The [conformer](evidence/compass.json), [grid](evidence/fairway.json) and [compact score](evidence/wherry.json) comparisons ran on an EPYC 7713. All used 16 simultaneous single-threaded jobs. The [external controls](../trim/COMPARISON.md) ran on an EPYC 9575F with 32 jobs. These times describe the tested machines. They cannot establish a speed ratio at matched hardware and load.
+The [single-search](evidence/clock.json) and [strain and third-grid](evidence/guard.json) comparisons ran on an AMD EPYC 7702P. The [conformer](evidence/compass.json), [grid](evidence/fairway.json), [solvent exposure](evidence/headland.json) and [compact score](evidence/wherry.json) comparisons ran on an EPYC 7713. All used 16 simultaneous single-threaded jobs. The [external controls](../trim/COMPARISON.md) ran on an EPYC 9575F with 32 jobs. These times describe the tested machines. They cannot establish a speed ratio at matched hardware and load.
 
-The [breakdown by rotatable bonds](RESULTS.md#ligand-flexibility) shows a weakness shared by Safeguard and Schooner. With four to seven rotatable bonds, they recovered 641 and 634 of 1,392 poses, compared with 573 for GNINA default. With eight or more bonds, they recovered 94 and 95 of 439, compared with 119 for GNINA. These groups also differ in receptor composition and ligand size.
+The [breakdown by rotatable bonds](RESULTS.md#ligand-flexibility) shows a weakness shared by Lagoon and Schooner. With four to seven rotatable bonds, they recovered 662 and 634 of 1,392 poses, compared with 573 for GNINA default. With eight or more bonds, they recovered 100 and 95 of 439, compared with 119 for GNINA. These groups also differ in receptor composition and ligand size.
 
 ## Run one example
 
@@ -55,6 +64,7 @@ query=(--receptor benchmarks/structures/3PTB.cif --chain A
 python -m benchmarks.plumbline skiff "${query[@]}" --out build/skiff.sdf
 python -m benchmarks.plumbline launch "${query[@]}" --out build/launch.sdf
 python -m benchmarks.plumbline schooner "${query[@]}" --out build/schooner.sdf
+python -m benchmarks.plumbline lagoon "${query[@]}" --out build/lagoon.sdf
 python -m benchmarks.plumbline safeguard "${query[@]}" --out build/safeguard.sdf
 python -m benchmarks.plumbline shoal "${query[@]}" --out build/shoal.sdf
 ```
@@ -95,9 +105,10 @@ The [training roster](../box/training/roster.jsonl.gz) excludes all 2,437 distin
 ```bash
 python -m benchmarks.plumbline.report --check
 E=benchmarks/plumbline/evidence
-python -m benchmarks.plumbline.standings "$E/clock" "$E/compass" "$E/fairway" "$E/guard"
-python -m benchmarks.plumbline.compare "$E/clock.csv.gz" "$E/compass.csv.gz" "$E/fairway.csv.gz" "$E/guard.csv.gz" --against 'GNINA default'
-python -m benchmarks.plumbline.changes 'GNINA default' safeguard/first "$E/guard.csv.gz" --family PoseBusters
+python -m benchmarks.plumbline.standings "$E"/{clock,compass,fairway,guard,headland,wherry}
+python -m benchmarks.plumbline.compare "$E"/{clock,compass,fairway,guard,headland,wherry}.csv.gz --against 'GNINA default'
+python -m benchmarks.plumbline.changes 'GNINA default' lagoon/first "$E/headland.csv.gz" --family PoseBusters
+python -m benchmarks.plumbline.stability --studies clock compass fairway guard headland wherry
 python -m benchmarks.plumbline.validation calibration
 python -m benchmarks.box.audit
 python -m unittest docking.plumbline.test_plumbline benchmarks.plumbline.test_fit

@@ -19,6 +19,33 @@ from .population import batch
 
 
 class Fit(unittest.TestCase):
+    def test_paired_resampling_holds_benchmark_weight_and_shared_cases_fixed(self):
+        from types import SimpleNamespace
+        from .stability import matrices, resample, evaluate
+
+        # A small benchmark with two groups, and another with four cases
+        # but just two groups. One contrast is identical in every resample.
+        panel = {i: SimpleNamespace(family=i // 4, group=i % 3) for i in range(6)}
+        panel[2].group = 0
+
+        def score(ids):
+            return {k: SimpleNamespace(hit=k in ids) for k in panel}
+
+        baseline = score({4, 5})
+        models = dict(a=score({0, 1, 2, 3}), b=score({0, 4}), c=score({0, 4}))
+        design = matrices(panel, baseline, models)
+        sample = resample(design, 2183)
+        np.testing.assert_allclose(sample[:, 0], 100.0 / 3.0)
+        np.testing.assert_array_equal(sample[:, 1], sample[:, 2])
+        np.testing.assert_array_equal(sample, resample(design, 2183))
+        data = evaluate(panel, baseline, models, repeats=2183)
+        self.assertEqual(data["a"]["omit"][0], dict(n=2, gain=-2))
+        self.assertEqual(data["a"]["omit"][1], dict(n=4, gain=4))
+        self.assertEqual(data["b"], data["c"])
+        del models["b"][2]
+        with self.assertRaises(ValueError):
+            matrices(panel, baseline, models)
+
     def test_displacement_fit_normalizes_per_query(self):
         from .astrolabe import gram, sample
         from docking.plumbline.leeway import NAMES

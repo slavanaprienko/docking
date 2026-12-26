@@ -17,6 +17,7 @@ MIXED = ("--sampling", "mixed")
 HALF = (*MIXED, "--budget", "half")
 GRIDS = (*HALF, "--spacing", "0.60", *DRIFT)
 REACH = (*MIXED, "--basin", "medoid", "--flexible", "--drift")
+THREE = (*GRIDS, "--current", "unbiased")
 PROTECT = ("--cofactors", "--strain-guard")
 
 # Name, contact equation and remaining settings. The common force field, when
@@ -43,6 +44,11 @@ PROFILES = {
     "launch": ("skiff", "--sampling", "rings", "--basin", "equal"),
     "schooner": ("wake", "--sampling", "rings", *DRIFT, *PROTECT),
     "harbor": ("caravel", *REACH, *PROTECT),
+    "mantle": ("nacre", *GRIDS),
+    "nacre": ("nacre", *THREE),
+    "reef": ("nacre", *THREE, "--cofactors"),
+    "lagoon": ("nacre", *THREE, *PROTECT),
+    "jetty": ("jetty", *THREE),
 }
 
 

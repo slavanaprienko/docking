@@ -8,6 +8,11 @@ Use the name in the first column with [the example command](README.md#run-one-ex
 
 | Method | Hits | Recovery | Mean seconds | Astex 1,112 | PoseX-CD 926 | Wierbowski 356 | Tide 70 | PoseBusters 308 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `lagoon` | 1,161 | 41.88% | 7.93 | 374 | 464 | 85 | 30 | 208 |
+| `reef` | 1,156 | 41.70% | 7.52 | 375 | 463 | 82 | 29 | 207 |
+| `nacre` | 1,135 | 40.95% | 7.32 | 375 | 462 | 82 | 29 | 187 |
+| `jetty` | 1,130 | 40.76% | 7.69 | 369 | 461 | 82 | 30 | 188 |
+| `mantle` | 1,106 | 39.90% | 6.18 | 354 | 456 | 83 | 30 | 183 |
 | `safeguard` | 1,102 | 39.75% | 5.49 | 346 | 450 | 90 | 32 | 184 |
 | `steered` | 1,102 | 39.75% | 7.24 | 349 | 460 | 83 | 29 | 181 |
 | `harbor` | 1,093 | 39.43% | 7.44 | 364 | 417 | 86 | 30 | 196 |
@@ -41,6 +46,11 @@ The original and added columns sum to the total. The additions comprise 463 Pose
 
 | Method | Original 2,094 | Added 678 | PoseX original 463 | PoseX added 463 | Cross-docks 2,464 | Independent 2,229 | Apo 235 | Redocks 308 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `lagoon` | 854 | 307 | 222 | 242 | 953 | 900 | 53 | 208 |
+| `reef` | 853 | 303 | 222 | 241 | 949 | 896 | 53 | 207 |
+| `nacre` | 833 | 302 | 222 | 240 | 948 | 895 | 53 | 187 |
+| `jetty` | 826 | 304 | 218 | 243 | 942 | 887 | 55 | 188 |
+| `mantle` | 807 | 299 | 218 | 238 | 923 | 872 | 51 | 183 |
 | `safeguard` | 791 | 311 | 209 | 241 | 918 | 877 | 41 | 184 |
 | `steered` | 792 | 310 | 211 | 249 | 921 | 881 | 40 | 181 |
 | `harbor` | 818 | 275 | 208 | 209 | 897 | 854 | 43 | 196 |
@@ -74,6 +84,11 @@ The groups use the [strict RDKit count of rotatable bonds](flexibility.py) in ea
 
 | Method | 0–3 bonds (941) | 4–7 bonds (1,392) | 8+ bonds (439) |
 |---|---:|---:|---:|
+| `lagoon` | 399 (42.4%) | 662 (47.6%) | 100 (22.8%) |
+| `reef` | 398 (42.3%) | 659 (47.3%) | 99 (22.6%) |
+| `nacre` | 386 (41.0%) | 652 (46.8%) | 97 (22.1%) |
+| `jetty` | 383 (40.7%) | 654 (47.0%) | 93 (21.2%) |
+| `mantle` | 377 (40.1%) | 640 (46.0%) | 89 (20.3%) |
 | `safeguard` | 367 (39.0%) | 641 (46.0%) | 94 (21.4%) |
 | `steered` | 364 (38.7%) | 645 (46.3%) | 93 (21.2%) |
 | `harbor` | 375 (39.9%) | 634 (45.5%) | 84 (19.1%) |
@@ -107,6 +122,11 @@ Every column uses the same first pose, the same 20 physical checks and the same 
 
 | Method | ≤ 0.5 Å | ≤ 1 Å | ≤ 1.5 Å | ≤ 2 Å | ≤ 2.5 Å | ≤ 3 Å |
 |---|---:|---:|---:|---:|---:|---:|
+| `lagoon` | 34 | 350 | 783 | 1,161 | 1,398 | 1,523 |
+| `reef` | 33 | 350 | 781 | 1,156 | 1,385 | 1,502 |
+| `nacre` | 31 | 337 | 764 | 1,135 | 1,362 | 1,479 |
+| `jetty` | 34 | 335 | 767 | 1,130 | 1,359 | 1,496 |
+| `mantle` | 25 | 312 | 742 | 1,106 | 1,328 | 1,466 |
 | `safeguard` | 28 | 311 | 729 | 1,102 | 1,341 | 1,482 |
 | `steered` | 27 | 307 | 734 | 1,102 | 1,354 | 1,492 |
 | `harbor` | 23 | 313 | 756 | 1,093 | 1,342 | 1,496 |
@@ -140,6 +160,11 @@ A win means that the method recovered the first pose and GNINA missed it. A loss
 
 | Method | Wins | Losses | Difference | 95% interval | Group mean difference |
 |---|---:|---:|---:|---:|---:|
+| `lagoon` | 405 | 307 | +3.54 | +0.05 to +7.04 | +1.75 |
+| `reef` | 404 | 311 | +3.35 | -0.12 to +6.83 | +1.36 |
+| `nacre` | 399 | 327 | +2.60 | -0.92 to +6.06 | -2.13 |
+| `jetty` | 399 | 332 | +2.42 | -1.12 to +5.92 | -1.99 |
+| `mantle` | 385 | 342 | +1.55 | -1.67 to +4.75 | -2.94 |
 | `safeguard` | 386 | 347 | +1.41 | -2.03 to +4.74 | -1.86 |
 | `steered` | 380 | 341 | +1.41 | -2.16 to +4.83 | -3.18 |
 | `harbor` | 379 | 349 | +1.08 | -2.48 to +4.43 | -0.24 |
@@ -170,6 +195,11 @@ Each job used one CPU thread. Timings cover the complete command on the 2,766 ca
 
 | Method | Parameters | EPYC CPU | Median seconds | 95th percentile | Within 2 Å | Failed checks |
 |---|---:|---|---:|---:|---:|---:|
+| `lagoon` | 992 | 7713 | 7.51 | 13.13 | 1,203 | 42 |
+| `reef` | 991 | 7713 | 7.16 | 12.21 | 1,204 | 48 |
+| `nacre` | 989 | 7713 | 6.97 | 11.83 | 1,201 | 66 |
+| `jetty` | 943 | 7713 | 7.34 | 12.57 | 1,188 | 58 |
+| `mantle` | 986 | 7713 | 5.79 | 10.21 | 1,170 | 64 |
 | `safeguard` | 997 | 7702P | 5.10 | 9.49 | 1,157 | 55 |
 | `steered` | 999 | 7702P | 6.82 | 12.13 | 1,162 | 60 |
 | `harbor` | 999 | 7713 | 7.10 | 12.37 | 1,133 | 40 |
@@ -199,6 +229,6 @@ Each job used one CPU thread. Timings cover the complete command on the 2,766 ca
 
 ## Reproduce the tables
 
-[clock](evidence/clock.json) · [compass](evidence/compass.json) · [fairway](evidence/fairway.json) · [guard](evidence/guard.json) · [wherry](evidence/wherry.json)
+[clock](evidence/clock.json) · [compass](evidence/compass.json) · [fairway](evidence/fairway.json) · [guard](evidence/guard.json) · [headland](evidence/headland.json) · [wherry](evidence/wherry.json)
 
 Run `python -m benchmarks.plumbline.report --check` from the repository root to verify the inputs and compare every table with its [source data](evidence). The [protocol](PROTOCOL.md) explains how to rerun the experiments.

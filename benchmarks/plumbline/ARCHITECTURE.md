@@ -97,6 +97,7 @@ The 847-term starting score measures radial contacts, solvent exposure and direc
 | Wake with force correction | 413 | 68 | 6 | 487 |
 | Schooner | 413 | 68 | 14 | 495 |
 | Caravel with force correction | 917 | 68 | 6 | 991 |
+| Lagoon | 905 | 68 | 19 | 992 |
 | Safeguard | 917 | 68 | 12 | 997 |
 | Harbor | 917 | 68 | 14 | 999 |
 

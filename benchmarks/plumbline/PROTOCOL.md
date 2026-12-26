@@ -450,3 +450,11 @@ python -m benchmarks.plumbline.timing "$R/flexible" "$R/scores.csv.gz" --out "$R
 ```
 
 The [comparison](compare.py) pairs the predictions with the same cases in the [CPU control ledger](../trim/evidence/controls.csv.gz). It resamples receptor groups within each benchmark 10,000 times. The confidence intervals describe the variability of paired results across groups. They do not correct for trying multiple methods during development. The timing comparison uses the 2,766 cases with timing records for every CPU control. All 2,772 cases remain in the accuracy denominator.
+
+The [stability check](stability.py) repeats the paired comparison with 200,000 draws and reports the effect of dropping each benchmark. For simultaneous intervals it estimates each profile’s standard error from its bootstrap replicates. On each draw it takes the largest absolute departure from the observed gain in units of the corresponding standard error. The 95th percentile of those maxima sets a common multiplier for the intervals. The calculation uses the same resampled groups for every profile and keeps each benchmark’s weight fixed. It covers the listed profiles against one frozen control. It cannot account for unrecorded development choices or guarantee performance on unseen data.
+
+```bash
+python -m benchmarks.plumbline.stability --studies clock compass fairway guard headland wherry
+python -m benchmarks.plumbline.protection "$R/nacre-run" "$R/reef"
+python -m benchmarks.plumbline.protection "$R/reef" "$R/lagoon"
+```

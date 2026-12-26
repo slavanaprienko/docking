@@ -1,0 +1,282 @@
+{
+  "clocks": "ae1699aa89f139958b0e91ed3102e25f8fcd9d73752801346d1e1fc3e0eb1180",
+  "decisions": {
+    "jetty": {
+      "first": 2772
+    },
+    "lagoon": {
+      "first": 2772
+    },
+    "mantle": {
+      "first": 2772
+    },
+    "nacre": {
+      "first": 2772
+    },
+    "reef": {
+      "first": 2772
+    }
+  },
+  "panels": {
+    "astex": "83171112a000ca7915fb3d13f8eb85ae278cfac54734206b449af72e209cd6b1",
+    "posebusters": "176d81f561ec5de6d3f8dad68f5d8379fd5104aebab578b056ec3a867a05c20f",
+    "posex": "d9202e212898391e1c608f725d98e1b6d25be820882862c65ab080f42dc40d14",
+    "posex-added": "d10ea9c2415dfc2923c05d3a4bb3f1de47da46f48d18724c0b321a63de6b5979",
+    "tide": "a2780268e99727ee457bba818eb28c082953d3ba8e82d2fb830ae1afb29254f7",
+    "tide-added": "5fe6730fca46644f55878f34f3142eb28246049bb933d3775b6c097e65915829",
+    "wierbowski": "819db286d56c36cf4d21a2722710463e337b58b83e54ae462e51e7dfa6c8210b",
+    "wierbowski-added": "0458dbb0dd6a1bf7bc81a348f8097a992ece1c142bdae521def46bb072566cad"
+  },
+  "prediction_files": 27730,
+  "prediction_seal": "d5c5a0a55b6c9ddab9f6d2277c10428e4b5945ddc9c8b7a212cebb05c0e3ea92",
+  "protocols": {
+    "jetty/first": {
+      "basin": {
+        "attenuation": 0.5,
+        "duplicate": 0.6,
+        "fraction": 0.85,
+        "limit": 128,
+        "temperature": 1.0,
+        "width": 1.4
+      },
+      "budget": "half",
+      "coefficients": 859,
+      "current": {
+        "seed_offset": 54,
+        "spacing": 0.45,
+        "strength": 0.0
+      },
+      "drift": {
+        "clash_slack": 0.025,
+        "max_motion": 0.6,
+        "max_turn": 0.2,
+        "stiffness": 8.0,
+        "width": 1.5
+      },
+      "flexible": true,
+      "forces": 68,
+      "fraction": null,
+      "identity": {
+        "forces": "a3dd65baa1b71ed75494993a3fd557e65a9e90b0f999d46e152fc3c090dce5ee",
+        "library": "f89d9aec9985c374023840a1dbefa781b95c8877b5180ffc0ddd6a967555b667",
+        "search": "741c645110c0f32bfb81da13e15c4b7403c51bc88606dbe88b1e4c426c58af32",
+        "sources": "6e4c0977b2c59fc4f0bf02dc57712d93b0e21fed39483c002ff86e549ebaaa3a",
+        "weights": "4539ad5136af1a5605706b76842bca48d9c416a2dcf3fb45f209080aab4a9444"
+      },
+      "modes": 9,
+      "platform": "Linux",
+      "processor": "AMD EPYC 7713 64-Core Processor",
+      "python": "3.12.16",
+      "sampling": "mixed",
+      "seed": 17,
+      "shortlist": null,
+      "spacing": 0.6,
+      "steps": 2,
+      "strain_guard": false,
+      "threads": 1,
+      "timeout": 300,
+      "total_parameters": 943,
+      "wall": null,
+      "workers": 16
+    },
+    "lagoon/first": {
+      "basin": {
+        "attenuation": 0.5,
+        "duplicate": 0.6,
+        "fraction": 0.85,
+        "limit": 128,
+        "temperature": 1.0,
+        "width": 1.4
+      },
+      "budget": "half",
+      "coefficients": 905,
+      "current": {
+        "seed_offset": 54,
+        "spacing": 0.45,
+        "strength": 0.0
+      },
+      "drift": {
+        "clash_slack": 0.025,
+        "max_motion": 0.6,
+        "max_turn": 0.2,
+        "stiffness": 8.0,
+        "width": 1.5
+      },
+      "flexible": true,
+      "forces": 68,
+      "fraction": null,
+      "identity": {
+        "forces": "a3dd65baa1b71ed75494993a3fd557e65a9e90b0f999d46e152fc3c090dce5ee",
+        "library": "f89d9aec9985c374023840a1dbefa781b95c8877b5180ffc0ddd6a967555b667",
+        "search": "741c645110c0f32bfb81da13e15c4b7403c51bc88606dbe88b1e4c426c58af32",
+        "sources": "6e4c0977b2c59fc4f0bf02dc57712d93b0e21fed39483c002ff86e549ebaaa3a",
+        "weights": "60032f9f72705e0c1e728a0aaddb32d39a1925251f9fb996b5f8ca865e9a201d"
+      },
+      "modes": 9,
+      "platform": "Linux",
+      "processor": "AMD EPYC 7713 64-Core Processor",
+      "python": "3.12.16",
+      "sampling": "mixed",
+      "seed": 17,
+      "shortlist": null,
+      "spacing": 0.6,
+      "steps": 2,
+      "strain_guard": true,
+      "threads": 1,
+      "timeout": 300,
+      "total_parameters": 992,
+      "wall": {
+        "contact": 0.75,
+        "stiffness": 20.0
+      },
+      "workers": 16
+    },
+    "mantle/first": {
+      "basin": {
+        "attenuation": 0.5,
+        "duplicate": 0.6,
+        "fraction": 0.85,
+        "limit": 128,
+        "temperature": 1.0,
+        "width": 1.4
+      },
+      "budget": "half",
+      "coefficients": 905,
+      "current": null,
+      "drift": {
+        "clash_slack": 0.025,
+        "max_motion": 0.6,
+        "max_turn": 0.2,
+        "stiffness": 8.0,
+        "width": 1.5
+      },
+      "flexible": true,
+      "forces": 68,
+      "fraction": null,
+      "identity": {
+        "forces": "a3dd65baa1b71ed75494993a3fd557e65a9e90b0f999d46e152fc3c090dce5ee",
+        "library": "f89d9aec9985c374023840a1dbefa781b95c8877b5180ffc0ddd6a967555b667",
+        "search": "741c645110c0f32bfb81da13e15c4b7403c51bc88606dbe88b1e4c426c58af32",
+        "sources": "6e4c0977b2c59fc4f0bf02dc57712d93b0e21fed39483c002ff86e549ebaaa3a",
+        "weights": "60032f9f72705e0c1e728a0aaddb32d39a1925251f9fb996b5f8ca865e9a201d"
+      },
+      "modes": 9,
+      "platform": "Linux",
+      "processor": "AMD EPYC 7713 64-Core Processor",
+      "python": "3.12.16",
+      "sampling": "mixed",
+      "seed": 17,
+      "shortlist": null,
+      "spacing": 0.6,
+      "steps": 2,
+      "strain_guard": false,
+      "threads": 1,
+      "timeout": 300,
+      "total_parameters": 986,
+      "wall": null,
+      "workers": 16
+    },
+    "nacre/first": {
+      "basin": {
+        "attenuation": 0.5,
+        "duplicate": 0.6,
+        "fraction": 0.85,
+        "limit": 128,
+        "temperature": 1.0,
+        "width": 1.4
+      },
+      "budget": "half",
+      "coefficients": 905,
+      "current": {
+        "seed_offset": 54,
+        "spacing": 0.45,
+        "strength": 0.0
+      },
+      "drift": {
+        "clash_slack": 0.025,
+        "max_motion": 0.6,
+        "max_turn": 0.2,
+        "stiffness": 8.0,
+        "width": 1.5
+      },
+      "flexible": true,
+      "forces": 68,
+      "fraction": null,
+      "identity": {
+        "forces": "a3dd65baa1b71ed75494993a3fd557e65a9e90b0f999d46e152fc3c090dce5ee",
+        "library": "f89d9aec9985c374023840a1dbefa781b95c8877b5180ffc0ddd6a967555b667",
+        "search": "741c645110c0f32bfb81da13e15c4b7403c51bc88606dbe88b1e4c426c58af32",
+        "sources": "6e4c0977b2c59fc4f0bf02dc57712d93b0e21fed39483c002ff86e549ebaaa3a",
+        "weights": "60032f9f72705e0c1e728a0aaddb32d39a1925251f9fb996b5f8ca865e9a201d"
+      },
+      "modes": 9,
+      "platform": "Linux",
+      "processor": "AMD EPYC 7713 64-Core Processor",
+      "python": "3.12.16",
+      "sampling": "mixed",
+      "seed": 17,
+      "shortlist": null,
+      "spacing": 0.6,
+      "steps": 2,
+      "strain_guard": false,
+      "threads": 1,
+      "timeout": 300,
+      "total_parameters": 989,
+      "wall": null,
+      "workers": 16
+    },
+    "reef/first": {
+      "basin": {
+        "attenuation": 0.5,
+        "duplicate": 0.6,
+        "fraction": 0.85,
+        "limit": 128,
+        "temperature": 1.0,
+        "width": 1.4
+      },
+      "budget": "half",
+      "coefficients": 905,
+      "current": {
+        "seed_offset": 54,
+        "spacing": 0.45,
+        "strength": 0.0
+      },
+      "drift": {
+        "clash_slack": 0.025,
+        "max_motion": 0.6,
+        "max_turn": 0.2,
+        "stiffness": 8.0,
+        "width": 1.5
+      },
+      "flexible": true,
+      "forces": 68,
+      "fraction": null,
+      "identity": {
+        "forces": "a3dd65baa1b71ed75494993a3fd557e65a9e90b0f999d46e152fc3c090dce5ee",
+        "library": "f89d9aec9985c374023840a1dbefa781b95c8877b5180ffc0ddd6a967555b667",
+        "search": "741c645110c0f32bfb81da13e15c4b7403c51bc88606dbe88b1e4c426c58af32",
+        "sources": "6e4c0977b2c59fc4f0bf02dc57712d93b0e21fed39483c002ff86e549ebaaa3a",
+        "weights": "60032f9f72705e0c1e728a0aaddb32d39a1925251f9fb996b5f8ca865e9a201d"
+      },
+      "modes": 9,
+      "platform": "Linux",
+      "processor": "AMD EPYC 7713 64-Core Processor",
+      "python": "3.12.16",
+      "sampling": "mixed",
+      "seed": 17,
+      "shortlist": null,
+      "spacing": 0.6,
+      "steps": 2,
+      "strain_guard": false,
+      "threads": 1,
+      "timeout": 300,
+      "total_parameters": 991,
+      "wall": {
+        "contact": 0.75,
+        "stiffness": 20.0
+      },
+      "workers": 16
+    }
+  },
+  "scores": "83a7be446c1c19a79898ca51fc48f9255ba50546de657e4a2871a784b7ad4fd0"
+}

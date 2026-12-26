@@ -1,0 +1,71 @@
+{
+  "after": "lagoon",
+  "before": "reef",
+  "code_changes": [],
+  "intervention": "strain",
+  "panels": {
+    "astex": {
+      "applicable": 126,
+      "cases": 1112,
+      "changed_first_id": 0,
+      "changed_first_pose": 126,
+      "changed_order": 0
+    },
+    "posebusters": {
+      "applicable": 38,
+      "cases": 308,
+      "changed_first_id": 0,
+      "changed_first_pose": 38,
+      "changed_order": 0
+    },
+    "posex": {
+      "applicable": 31,
+      "cases": 463,
+      "changed_first_id": 0,
+      "changed_first_pose": 31,
+      "changed_order": 0
+    },
+    "posex-added": {
+      "applicable": 40,
+      "cases": 463,
+      "changed_first_id": 0,
+      "changed_first_pose": 40,
+      "changed_order": 0
+    },
+    "tide": {
+      "applicable": 3,
+      "cases": 33,
+      "changed_first_id": 0,
+      "changed_first_pose": 3,
+      "changed_order": 0
+    },
+    "tide-added": {
+      "applicable": 2,
+      "cases": 37,
+      "changed_first_id": 0,
+      "changed_first_pose": 2,
+      "changed_order": 0
+    },
+    "wierbowski": {
+      "applicable": 18,
+      "cases": 178,
+      "changed_first_id": 0,
+      "changed_first_pose": 18,
+      "changed_order": 0
+    },
+    "wierbowski-added": {
+      "applicable": 24,
+      "cases": 178,
+      "changed_first_id": 0,
+      "changed_first_pose": 24,
+      "changed_order": 0
+    }
+  },
+  "total": {
+    "applicable": 282,
+    "cases": 2772,
+    "changed_first_id": 0,
+    "changed_first_pose": 282,
+    "changed_order": 0
+  }
+}

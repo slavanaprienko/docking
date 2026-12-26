@@ -308,6 +308,12 @@ At prediction time every row below uses contacts measured at the original coordi
 
 Taffrail adds 15 mechanical terms to Spar. Stays removes the 46 pose-agreement terms from Taffrail, and Vang adds 42 torsion terms to Stays. Fitting Taffrail on the original contacts gained 39 cases and lost 15 compared with fitting it on the average. The net gain was 1.50 percentage points (95% interval +0.63 to +2.45). The 119 protein accessions vary in size. Giving each equal weight changed the difference to −0.12 points (−2.24 to +1.42). Against Cove the pooled advantage was smaller, 17 cases (+1.06 points, −0.33 to +2.49).
 
+### Do changes in surface area help?
+
+The Stays equation recovered 700 first poses out of 1,600. We added 48 terms to measure how the contact and solvent-exposed areas vary, then refitted each equation on the same training lists. [Surge](../../docking/plumbline/seiche.py) compares each pose before and after a force update. Seiche compares neighboring poses before the update. Ripple compares them after it. These calculations run on the 128 nominees.
+
+Surge and Seiche each recovered 710 poses. Ripple recovered 707. Seiche [gained 18 cases and lost eight](evidence/seiche.csv.gz) compared with Stays, a difference of +0.63 points (95% interval +0.08 to +1.25). With equal weight per protein the difference was +0.71 points (−0.13 to +1.68). All three gains were small compared with the gain from adding polar terms to Shackle.
+
 ### Does fitting at several distances sharpen the first pose?
 
 Vernier fits the same equation as Taffrail and uses the same training candidates. It assigns part of the training loss to pairs of poses on opposite sides of 1 and 1.5 Å, in addition to the usual 2 Å comparisons. Both runs use the original contacts. The [1,600 paired validation cases](evidence/vernier.bins.csv.gz) reproduced all the earlier Cove and Taffrail decisions at 2 Å.
@@ -367,6 +373,7 @@ python -m benchmarks.plumbline.validation rigging
 python -m benchmarks.plumbline.validation clasp
 python -m benchmarks.plumbline.validation latch
 python -m benchmarks.plumbline.validation taffrail
+python -m benchmarks.plumbline.validation seiche
 python -m benchmarks.plumbline.validation nominations
 python -m benchmarks.plumbline.validation direct
 python -m benchmarks.plumbline.validation surface

@@ -713,6 +713,17 @@ class Verification(unittest.TestCase):
             method = ("original", "two", "three")[int(entry["rounds"]) - 1]
             self.assertEqual(repeated["adaptive"][key], repeated[method][key])
 
+    def test_surface_response_preserves_reference_decisions(self):
+        from .validation import read as decisions
+
+        folder = Path(__file__).parent / "evidence"
+        control = decisions("taffrail", folder / "taffrail.csv.gz")
+        response = decisions("seiche", folder / "seiche.csv.gz")
+        keys = control.keys() & response.keys()
+        self.assertEqual(len(keys), 11)
+        for key in keys:
+            self.assertEqual(control[key], response[key])
+
     def test_motion_control_matches_all_previous_cove_decisions(self):
         from benchmarks.pareto.stage import sha
         from .resolution import validation

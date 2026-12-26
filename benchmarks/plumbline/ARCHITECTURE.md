@@ -40,6 +40,14 @@ The other 20 parameters are settings. Six govern voting, five govern averaging o
 
 For an example, run `lugwall` on [3PTB](README.md#run-one-example) with `--explain`. In one run it scored 1,728 candidates and wrote nine poses. The eventual winner ranked third before voting. Its linear score trailed the leader by 0.1002, and the votes of neighboring poses added 0.1103 to its margin. Neither candidate clashed with a cofactor. The final margin was 0.0101.
 
+## When should we run another search?
+
+A single Lanyard run sometimes finds many copies of one binding mode. An independent set of starting conformers can lead to another mode. [Archipelago](../../docking/plumbline/archipelago.py) tests whether a pose attracts support across searches. One round runs all three grids. It keeps the best 128 candidates and normalizes their voting weights to sum to one. Each additional round contributes the same total weight, even if one search has a much higher maximum score.
+
+Convoy runs three rounds with the Lanyard equation. Flotilla uses the smaller Lugsail equation. Regulus changes the field that moves each pose after selection. Fleet uses Lanyard and can stop after one or two rounds. It stops when at least half the vote supports the winning neighborhood or when the best poses of two successive rounds agree within 1.4 Å. The reported support is a fraction of the voting mass. It is not a calibrated probability of being correct.
+
+All four profiles reuse a single set of coefficients. The parameter count adds four settings for the maximum number of rounds, the support threshold, the agreement distance and the choice to stop early. The [validation study](VALIDATION.md#independent-rounds-of-docking) measures the effect of more searches on the same examples.
+
 ## Inspect one decision
 
 Pass `--explain` to a [docking command](README.md#run-one-example) and save its JSON output. The [report](../../docking/plumbline/logbook.py) compares the chosen pose with the highest-scoring *other* candidate before voting. That candidate may be a near-duplicate of the winner. The alternatives in the SDF go through an additional diversity filter.
@@ -144,7 +152,9 @@ The 847-term starting score measures radial contacts, solvent exposure and direc
 | Wake with force correction | 413 | 68 | 6 | 487 |
 | Schooner | 413 | 68 | 14 | 495 |
 | Lugwall | 410 | 68 | 20 | 498 |
+| Flotilla | 410 | 68 | 24 | 502 |
 | Lanyard | 881 | 68 | 20 | 969 |
+| Convoy, Fleet and Regulus | 881 | 68 | 24 | 973 |
 | Sound | 893 | 68 | 20 | 981 |
 | Caravel with force correction | 917 | 68 | 6 | 991 |
 | Jibwall | 905 | 68 | 18 | 991 |

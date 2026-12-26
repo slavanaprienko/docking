@@ -44,6 +44,22 @@ The equation is linear in the fitted weights. The measurements can be nonlinear 
 
 **4. Move the ligand.** [Leeway](../../docking/plumbline/leeway.py) forms a vector at each atom. It uses 11 kinds of interaction at six separations plus two terms for displacement from the box center. These [68 coefficients](weights/force.json) were fitted to displacements on external training examples. [Halyard](../../docking/plumbline/halyard.py) projects the vector field onto translation, rotation and flexible bonds. Caravel takes two bounded steps. A [rigid adjustment](../../docking/refine/fender.py) can resolve remaining severe protein clashes. The receptor stays fixed. The output contains up to nine poses in the chosen order.
 
+## What changes in Reach and Shoal?
+
+Reach uses the **same 985 fitted coefficients** as Caravel and the same search. The winning candidate maximizes neighborhood support, with a voting temperature of 0.7. After the force updates, [Spindrift](../../docking/plumbline/spindrift.py) aligns symmetry-equivalent atoms in nearby poses and estimates their weighted average displacement. It applies only the part of that displacement achievable through translation, rotation and rotatable bonds. This step uses five settings. Reach therefore counts 996 parameters.
+
+Shoal runs one search at a grid spacing of 0.60 Å. It uses the search, box, shape and pair terms to shortlist 384 candidates. Only these candidates need the more expensive packing and chemical measurements. The final equation reuses the same coefficients. The shortlist size costs one setting. Twin uses the same approach with two half searches, both at 0.375 Å, and a shortlist of 128.
+
+## Surface fit and mechanical constraints
+
+[Cove](../../docking/plumbline/cove.py) asks whether the exposed patches on the ligand and protein fit together. We sample each atom's van der Waals surface at 64 points. For each point exposed to the opposite binding partner, we measure the gap, how well the two surfaces face each other and how much they overlap. The contact weight falls to zero at a gap of 1.6 Å. The full Cove equation includes Nacre's separate measurements of solvent exposure. The two sets of surface terms replace the two outermost bands of distance measurements.
+
+[Jib](weights/jib.json) asks a different question. If a pose moves a little, which contacts resist the motion? We treat each contact as a spring along the line between two atoms. A contact far from the center of the ligand can have a large effect on rotation. [Capstan](../../docking/plumbline/capstan.py) combines all these effects in a six-by-six matrix for three translations and three rotations. Its eigenvalues describe how tightly the pocket constrains each direction. The calculation distinguishes polar, hydrophobic, backbone and side-chain contacts, as well as packing and overlap. These are geometric measures of local stiffness.
+
+Jib uses 809 of its 905 score weights to select 128 candidates. It applies two force corrections and evaluates the 96 mechanical terms on the corrected coordinates. For the best [validation setting](VALIDATION.md#which-contacts-should-the-score-use), the original contacts retain their scores. The same coefficient vector now ranks the candidates with all 905 terms. The voting and averaging rules produce the final coordinates.
+
+The [Pennant objective](regatta.py) compares the strongest good pose against the strongest miss after voting. The fit downweights nearly duplicate poses. We selected the contact settings on the validation split. Inference never requires a reference pose.
+
 ## What counts toward the limit?
 
 | Model | Score weights | Force weights | Voting settings | Total |
@@ -63,4 +79,4 @@ The [counting function](../../docking/plumbline/rank.py) includes zero weights. 
 
 The [score fit](fit.py) compares alternative poses of the same ligand. A smooth target favors smaller aligned RMSD, especially near 2 Å. Regularization discourages large coefficients. Sign constraints keep obvious clashes unfavorable. The [force fit](forces.py) learns how far and in which direction the ligand should move. It uses least squares, independently of the pose score.
 
-The 89- and 367-term scores used 1,391 external training cases each. Skiff and Wake used 7,063, Caravel used 3,384 and the force field used 3,280. These sets overlap. Differences between the public rows can therefore reflect the training set, the search and the equation. The [controlled study](VALIDATION.md) holds the candidates fixed and changes one factor at a time. [Reproduction commands](PROTOCOL.md) give the exact training and inference settings.
+The 89- and 367-term scores used 1,391 external training cases each. Skiff, Wake, Tack, Jetty, Nacre and Cove used 7,063, Caravel used 3,384 and Dory used 31,658. Pennant and Jib refitted Tack on 6,002 cases where the shortlist included both a correct and an incorrect pose. The initial force field used 3,280. These sets overlap. Differences between the public rows can therefore reflect the training set, the search and the equation. The [controlled study](VALIDATION.md) holds the candidates fixed and changes one factor at a time. [Reproduction commands](PROTOCOL.md) give the exact training and inference settings.

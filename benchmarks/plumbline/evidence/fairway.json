@@ -1,0 +1,212 @@
+{
+  "clocks": "0ad7afaee3c259bec121a27d668ceb13e527b3acb5baeeb8cb788889d89e0ef1",
+  "decisions": {
+    "hybrid": {
+      "first": 2772
+    },
+    "reach": {
+      "first": 2772
+    },
+    "shoal": {
+      "first": 2772
+    },
+    "twin": {
+      "first": 2772
+    }
+  },
+  "panels": {
+    "astex": "83171112a000ca7915fb3d13f8eb85ae278cfac54734206b449af72e209cd6b1",
+    "posebusters": "176d81f561ec5de6d3f8dad68f5d8379fd5104aebab578b056ec3a867a05c20f",
+    "posex": "d9202e212898391e1c608f725d98e1b6d25be820882862c65ab080f42dc40d14",
+    "posex-added": "d10ea9c2415dfc2923c05d3a4bb3f1de47da46f48d18724c0b321a63de6b5979",
+    "tide": "a2780268e99727ee457bba818eb28c082953d3ba8e82d2fb830ae1afb29254f7",
+    "tide-added": "5fe6730fca46644f55878f34f3142eb28246049bb933d3775b6c097e65915829",
+    "wierbowski": "819db286d56c36cf4d21a2722710463e337b58b83e54ae462e51e7dfa6c8210b",
+    "wierbowski-added": "0458dbb0dd6a1bf7bc81a348f8097a992ece1c142bdae521def46bb072566cad"
+  },
+  "prediction_files": 22184,
+  "prediction_seal": "477d0c2e8882b2d1a2391a1633303936959aaaefc688b37f7ab31871e8b6165d",
+  "protocols": {
+    "hybrid/first": {
+      "basin": {
+        "attenuation": 0.5,
+        "duplicate": 0.6,
+        "fraction": 0.85,
+        "limit": 128,
+        "temperature": 1.0,
+        "width": 1.4
+      },
+      "budget": "half",
+      "coefficients": 917,
+      "current": null,
+      "drift": {
+        "clash_slack": 0.025,
+        "max_motion": 0.6,
+        "max_turn": 0.2,
+        "stiffness": 8.0,
+        "width": 1.5
+      },
+      "flexible": true,
+      "forces": 68,
+      "fraction": null,
+      "identity": {
+        "forces": "a3dd65baa1b71ed75494993a3fd557e65a9e90b0f999d46e152fc3c090dce5ee",
+        "library": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
+        "search": "6945c0b34a44fe8d0e1553416a6e6db1486284af4388aa322b868bc09e717285",
+        "sources": "08caeb84ea8943e669a82dd9d721a216858bc32df8f71d64a362fa2ae735ba0e",
+        "weights": "951f4be107a69c7e8e63707b9743675ec33a51a0e4354621412000e7cdab4909"
+      },
+      "modes": 9,
+      "platform": "Linux",
+      "processor": "AMD EPYC 7713 64-Core Processor",
+      "python": "3.12.16",
+      "sampling": "mixed",
+      "seed": 17,
+      "shortlist": null,
+      "spacing": 0.6,
+      "steps": 2,
+      "strain_guard": false,
+      "threads": 1,
+      "timeout": 300,
+      "total_parameters": 996,
+      "wall": null,
+      "workers": 16
+    },
+    "reach/first": {
+      "basin": {
+        "attenuation": 0.5,
+        "duplicate": 0.6,
+        "fraction": 1.0,
+        "limit": 128,
+        "temperature": 0.7,
+        "width": 1.4
+      },
+      "budget": "full",
+      "coefficients": 917,
+      "current": null,
+      "drift": {
+        "clash_slack": 0.025,
+        "max_motion": 0.6,
+        "max_turn": 0.2,
+        "stiffness": 8.0,
+        "width": 1.5
+      },
+      "flexible": true,
+      "forces": 68,
+      "fraction": null,
+      "identity": {
+        "forces": "a3dd65baa1b71ed75494993a3fd557e65a9e90b0f999d46e152fc3c090dce5ee",
+        "library": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
+        "search": "6945c0b34a44fe8d0e1553416a6e6db1486284af4388aa322b868bc09e717285",
+        "sources": "08caeb84ea8943e669a82dd9d721a216858bc32df8f71d64a362fa2ae735ba0e",
+        "weights": "951f4be107a69c7e8e63707b9743675ec33a51a0e4354621412000e7cdab4909"
+      },
+      "modes": 9,
+      "platform": "Linux",
+      "processor": "AMD EPYC 7713 64-Core Processor",
+      "python": "3.12.16",
+      "sampling": "mixed",
+      "seed": 17,
+      "shortlist": null,
+      "spacing": null,
+      "steps": 2,
+      "strain_guard": false,
+      "threads": 1,
+      "timeout": 300,
+      "total_parameters": 996,
+      "wall": null,
+      "workers": 16
+    },
+    "shoal/first": {
+      "basin": {
+        "attenuation": 0.5,
+        "duplicate": 0.6,
+        "fraction": 0.85,
+        "limit": 128,
+        "temperature": 1.0,
+        "width": 1.4
+      },
+      "budget": "full",
+      "coefficients": 917,
+      "current": null,
+      "drift": {
+        "clash_slack": 0.025,
+        "max_motion": 0.6,
+        "max_turn": 0.2,
+        "stiffness": 8.0,
+        "width": 1.5
+      },
+      "flexible": true,
+      "forces": 68,
+      "fraction": null,
+      "identity": {
+        "forces": "a3dd65baa1b71ed75494993a3fd557e65a9e90b0f999d46e152fc3c090dce5ee",
+        "library": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
+        "search": "6945c0b34a44fe8d0e1553416a6e6db1486284af4388aa322b868bc09e717285",
+        "sources": "08caeb84ea8943e669a82dd9d721a216858bc32df8f71d64a362fa2ae735ba0e",
+        "weights": "951f4be107a69c7e8e63707b9743675ec33a51a0e4354621412000e7cdab4909"
+      },
+      "modes": 9,
+      "platform": "Linux",
+      "processor": "AMD EPYC 7713 64-Core Processor",
+      "python": "3.12.16",
+      "sampling": "standard",
+      "seed": 17,
+      "shortlist": 384,
+      "spacing": 0.6,
+      "steps": 2,
+      "strain_guard": false,
+      "threads": 1,
+      "timeout": 300,
+      "total_parameters": 997,
+      "wall": null,
+      "workers": 16
+    },
+    "twin/first": {
+      "basin": {
+        "attenuation": 0.5,
+        "duplicate": 0.6,
+        "fraction": 0.85,
+        "limit": 128,
+        "temperature": 1.0,
+        "width": 1.4
+      },
+      "budget": "half",
+      "coefficients": 917,
+      "current": null,
+      "drift": {
+        "clash_slack": 0.025,
+        "max_motion": 0.6,
+        "max_turn": 0.2,
+        "stiffness": 8.0,
+        "width": 1.5
+      },
+      "flexible": true,
+      "forces": 68,
+      "fraction": null,
+      "identity": {
+        "forces": "a3dd65baa1b71ed75494993a3fd557e65a9e90b0f999d46e152fc3c090dce5ee",
+        "library": "d66baed14e273f6b7858a55744f610d184bb0bc276892cc6d47a1478d4dc02a7",
+        "search": "6945c0b34a44fe8d0e1553416a6e6db1486284af4388aa322b868bc09e717285",
+        "sources": "08caeb84ea8943e669a82dd9d721a216858bc32df8f71d64a362fa2ae735ba0e",
+        "weights": "951f4be107a69c7e8e63707b9743675ec33a51a0e4354621412000e7cdab4909"
+      },
+      "modes": 9,
+      "platform": "Linux",
+      "processor": "AMD EPYC 7713 64-Core Processor",
+      "python": "3.12.16",
+      "sampling": "mixed",
+      "seed": 17,
+      "shortlist": 128,
+      "spacing": null,
+      "steps": 2,
+      "strain_guard": false,
+      "threads": 1,
+      "timeout": 300,
+      "total_parameters": 997,
+      "wall": null,
+      "workers": 16
+    }
+  },
+  "scores": "88eaa484ff751f2ae3e45c27c2ceae09fe80421f1758d3a00678e4aea3b6c662"
+}

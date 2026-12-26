@@ -41,6 +41,12 @@ def run(args):
     if args.fraction is not None and not (args.flexible and args.steps == 2):
         raise ValueError("Backstay requires --flexible and --steps 2")
     model = None if args.native else Score.load(args.weights)
+    if model and args.fraction is None and any(
+        key.startswith("capstan.") for key in model.weights
+    ):
+        raise ValueError(
+            "Mechanical scores require --fraction, --basin, --force, --steps 2 and --flexible"
+        )
     force = Leeway.load(args.force) if args.force else None
     count = (
         parameter_count(

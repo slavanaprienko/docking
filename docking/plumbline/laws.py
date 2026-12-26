@@ -7,7 +7,9 @@ from .basis import Terms
 
 # Restrict the small score to contact curves, site capacity, burial and strain.
 # The individual knot locations belong to the native contact kernel.
-FAMILIES = ("lean", "core", "full", "skiff", "dory")
+BASE_FAMILIES = ("lean", "core", "full", "skiff", "dory")
+SURFACE_FAMILIES = ("scull", "lugsail")
+FAMILIES = BASE_FAMILIES + SURFACE_FAMILIES
 
 # All directions were fixed by the physical constraints in the original fit.
 # Give a single term each to attractive and unfavorable contacts of each kind.
@@ -84,6 +86,21 @@ def _joint_key(name, kind):
         return name if name in DORY else None
     if kind == "skiff":
         return _skiff(group, types, term, name)
+    if kind in SURFACE_FAMILIES:
+        # Keep both directions of the solvent and direct surface measurements.
+        # For each occupied site share one coefficient across nonpolar carbons,
+        # another across all remaining atoms. Lugsail restores the central
+        # contact band, retaining ligand and receptor chemical types there.
+        if group in ("nacre", "cove"):
+            return name
+        if group == "caravel":
+            if len(types) == 1:
+                role = "nonpolar" if types[0] in ("alkyl", "aryl") else "other"
+                return f"caravel.{role}.{term}"
+            if kind == "lugsail" and name.endswith(".3.75"):
+                return name
+            return None
+        return _skiff(group, types, term, name)
     if group in ("self", "torsion"):
         return name if kind == "core" else None
     if group == "pair":
@@ -148,6 +165,10 @@ def _columns(names, kind, use_box):
         key = _joint_key(name, kind)
         if key is not None and (use_box or not key.startswith("box.")):
             groups.setdefault(key, []).append(j)
+    if kind in SURFACE_FAMILIES:
+        expected = (410 if kind == "lugsail" else 302) - (0 if use_box else 5)
+        if len(groups) != expected:
+            raise ValueError("Expected both surface measurements and two contact bands")
     return tuple(groups), tuple(groups.values())
 
 

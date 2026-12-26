@@ -1,5 +1,6 @@
 """Training invariants and checks that the reported metric matches the frozen panel."""
 
+from pathlib import Path
 import unittest
 
 import numpy as np
@@ -19,7 +20,6 @@ from .population import batch
 
 class Fit(unittest.TestCase):
     def test_physical_equation_is_separate_from_search_context(self):
-        from pathlib import Path
         from docking.plumbline.model import Score
         from .decompose import partitions
 
@@ -36,7 +36,6 @@ class Fit(unittest.TestCase):
 
     def test_exported_dory_uses_only_registered_terms(self):
         import json
-        from pathlib import Path
         from tempfile import TemporaryDirectory
 
         from docking.plumbline.model import Score
@@ -265,11 +264,35 @@ class Fit(unittest.TestCase):
 
 
 class Verification(unittest.TestCase):
+    def test_physical_failures_against_a_frozen_control(self):
+        from .changes import paired
+
+        path = Path(__file__).parent / "evidence/fairway.csv.gz"
+        row = paired([path], "GNINA default", "reach/first", family="PoseBusters")
+        self.assertEqual(row["n"], 308)
+        self.assertEqual(row["categories"]["GNINA default"]["valid"], 199)
+        self.assertEqual(row["categories"]["reach/first"]["valid"], 172)
+        self.assertEqual(row["categories"]["reach/first"]["cofactor_involved"], 30)
+        self.assertEqual(sum(row["transitions"].values()), 308)
+        self.assertEqual(sum(row["gains"].values()) - sum(row["losses"].values()), -27)
+
     def test_one_pose_endpoint(self):
+        from .changes import event
+
         base = dict(
             rmsd="2", pose="0" * 64, checks="1" * 20, near="1", hit="1", error=""
         )
         self.assertTrue(verify_row(base).hit)
+        self.assertEqual(event(base), "valid")
+        self.assertEqual(event(dict(base, rmsd="2.01", near="0", hit="0")), "outside")
+        self.assertEqual(
+            event(dict(base, checks="1" * 13 + "0" + "1" * 6, hit="0")),
+            "strain_only",
+        )
+        self.assertEqual(
+            event(dict(base, checks="1" * 14 + "00" + "1" * 4, hit="0")),
+            "cofactor_involved",
+        )
         self.assertFalse(verify_row(dict(base, checks="0" + "1" * 19, hit="0")).hit)
         self.assertFalse(verify_row(dict(base, rmsd="2.0001", near="0", hit="0")).hit)
         with self.assertRaises(ValueError):

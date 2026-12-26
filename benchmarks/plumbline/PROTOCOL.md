@@ -86,6 +86,55 @@ python -m benchmarks.plumbline.fit "$P" "$R/pearl" --kinds full --add wake carav
 
 Use the `halyard` command above to compare Nacre with Tack. The original 10,000-row fits use `$W/force.json`. Both full-data fits use the same `$R/forces-all/force.json`. Compare `mode/base` for voting alone and `mode/bend2` after two force adjustments.
 
+## Compare surface measurements
+
+Use the same search pools, conformers, force coefficients and 10,000-row prefix for the four choices of distance and surface measurements. The direct surface calculation uses the native library built with the source tree.
+
+```bash
+python -m benchmarks.plumbline.extend "$P" cove --corpus "$R/corpus" --workers 5 --limit 10000
+python -m benchmarks.plumbline.fit "$P" "$R/direct" --kinds full --add wake caravel cove \
+  --limit 10000 --ridge .033 --workers 6 --threads 5
+python -m benchmarks.plumbline.fit "$P" "$R/cove-initial" --kinds full --add wake caravel nacre cove \
+  --limit 10000 --ridge .033 --workers 6 --threads 5
+python -m benchmarks.plumbline.fit "$P" "$R/cove" --kinds full --add wake caravel nacre cove \
+  --limit 10000 --ridge .018 --marginal .8 --steps 160 --workers 6 --threads 5 \
+  --prior "$R/cove-initial/full.json"
+for score in caravel10 direct nacre-initial cove-initial tack nacre cove
+do
+  python -m benchmarks.plumbline.halyard "$R/corpus" "$P" "$R/$score/full.json" \
+    "$W/force.json" "$R/$score-validation.json" --workers 7 --limit 10000
+done
+```
+
+## Train on competing poses from two searches
+
+Backstay prepares a different set of training candidates. It runs the two half searches used by Tack and retains the top 128. It records contacts before and after the force update. The fit uses the corrected coordinates to label poses and the original coordinates to measure the similarity between poses.
+
+```bash
+cache="$R/nominations"
+backstay=(python -m benchmarks.plumbline.backstay)
+"${backstay[@]}" prepare "$cache" "$W/force.json" "$W/tack.json" "$R/corpus" --workers 16
+fit_contacts() {
+  local name="$1" fraction="$2" ridge="$3"
+  shift 3
+  "${backstay[@]}" fit "$cache" "$W/force.json" "$W/tack.json" "$R/$name" \
+    --workers 5 --threads 5 --fraction "$fraction" --ridge "$ridge" "$@"
+}
+fit_contacts launch10 0 .075
+fit_contacts backstay10 .5 .075
+fit_contacts final10 1 .075
+fit_contacts capstan10 .5 .075 --mechanics
+fit_contacts pennant10 .5 .15 --pennant --marginal .9
+fit_contacts jib10 .5 .15 --pennant --mechanics --marginal .9
+mkdir -p "$R/tack10"
+cp "$W/tack.json" "$R/tack10/full.json"
+"${backstay[@]}" validate "$cache" "$W/force.json" "$R/corpus" "$R/testlaunch.json" \
+  "$R"/{tack10,launch10,backstay10,final10,capstan10,pennant10,jib10}/full.json \
+  --workers 16 --offset 10000 --count 1600
+```
+
+The validation command reruns search for every example. Pennant and Jib share the same fitting criterion. Both used the average of the original and updated contacts in training. Validation evaluated all three fractions for each fitted equation.
+
 ## Benchmark inputs and inference
 
 Use the [benchmark suite at the recorded revision](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docs/suite.md) to prepare all panels. Keep the answers on a separate machine. Copy only `work/inputs/` to `$R/inputs/` on the prediction worker. Each problem supplies `protein.pdb`, `query.sdf` and `box.json`. The 2,772 cases include the original and expanded cross-docking panels and the PoseBusters redocking control.
@@ -142,6 +191,28 @@ python -m benchmarks.plumbline.clock "$R/inputs" "$R/mantle" "$W/nacre.json" "${
 python -m benchmarks.plumbline.clock "$R/inputs" "$R/nacre-run" "$W/nacre.json" "${adjust[@]}" "${grids[@]}" --current unbiased
 python -m benchmarks.plumbline.clock "$R/inputs" "$R/reef" "$W/nacre.json" "${adjust[@]}" "${grids[@]}" --current unbiased --cofactors
 python -m benchmarks.plumbline.clock "$R/inputs" "$R/lagoon" "$W/nacre.json" "${adjust[@]}" "${grids[@]}" --current unbiased --cofactors --strain-guard
+```
+
+The smallest scores and the extra protections use the following configurations. The same `adjust` and `grids` arrays apply throughout.
+
+```bash
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/jetty" "$W/jetty.json" "${adjust[@]}" "${grids[@]}" --current unbiased
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/dory" "$W/dory.json" --workers 16
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/sail" "$W/dory.json" "${adjust[@]}" --sampling rings --drift --strain-guard --cofactors
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/launch" "$W/skiff.json" --sampling rings --basin equal --workers 16
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/schooner" "$W/wake.json" "${adjust[@]}" --sampling rings --drift --strain-guard --cofactors
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/harbor" "$W/caravel.json" --sampling mixed --basin medoid \
+  --force "$W/force.json" --steps 2 --flexible --drift --workers 16 --cofactors --strain-guard
+for model in pennant jib
+do
+  python -m benchmarks.plumbline.clock "$R/inputs" "$R/$model-run" "$W/$model.json" "${adjust[@]}" "${grids[@]}" --fraction 0
+done
+triple=("${adjust[@]}" "${grids[@]}" --current unbiased)
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/triple" "$W/tack.json" "${triple[@]}"
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/cove-run" "$W/cove.json" "${triple[@]}"
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/sound" "$W/cove.json" "${triple[@]}" --cofactors --strain-guard
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/jibwind" "$W/jib.json" "${triple[@]}" --fraction 0
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/jibwall" "$W/jib.json" "${triple[@]}" --fraction 0 --cofactors --strain-guard
 ```
 
 ## Scoring

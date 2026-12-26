@@ -1,0 +1,40 @@
+{
+  "registered": "be6db59bbd274d5ca6d31f46276e3c4cd6eb3bba72c1384ffe38b83712e3275d",
+  "limit": 10000,
+  "train": 6002,
+  "poses": 768256,
+  "parameters": 917,
+  "total_parameters": 997,
+  "selection": "3b8213c16060169a6ad4fe209b20b1cbe1a61789efbd26bf74b3a2c73fb2b3b2",
+  "additions": [
+    "wake",
+    "caravel"
+  ],
+  "prior": "2aa6e49f221383015d5dcca9a7915a33a44802d7c439bc29bd6f00b717cf8d64",
+  "forces": "a3dd65baa1b71ed75494993a3fd557e65a9e90b0f999d46e152fc3c090dce5ee",
+  "rule": {
+    "width": 1.4,
+    "temperature": 1.0,
+    "attenuation": 0.5,
+    "fraction": 0.85,
+    "duplicate": 0.6,
+    "limit": 128
+  },
+  "ridge": 0.15,
+  "marginal": 0.9,
+  "steps": 35,
+  "criterion": "pennant",
+  "initial_loss": 1.5018456196873933,
+  "loss": 1.4563800734146635,
+  "stop": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH",
+  "fraction": 0.5,
+  "sampling": {
+    "sampling": "mixed",
+    "spacing": 0.6,
+    "budget": "half",
+    "seed": 17
+  },
+  "missing": 3,
+  "mechanics": false,
+  "drift": true
+}

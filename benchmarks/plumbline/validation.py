@@ -76,6 +76,56 @@ SURFACE = {
     )
     for choice, step in (("vote", "base"), ("moved", "bend2"))
 }
+DIRECT = {
+    name + "_" + step: (filename, "mode/" + kind)
+    for name, filename in (
+        ("shell", "bend10caravel"),
+        ("direct", "bend-dry10"),
+        ("solvent", "bend-nacre10"),
+        ("both", "bend-cove10"),
+        ("mined_shell", "bend10tack"),
+        ("mined_solvent", "bend-nacretack"),
+        ("mined_both", "bend-covetack"),
+    )
+    for step, kind in (("vote", "base"), ("moved", "bend2"))
+}
+WATER = {
+    name + "_" + step: ("bend-" + name, "mode/" + kind)
+    for name in ("jetty10", "littoral10", "jettytack", "littoraltack")
+    for step, kind in (("vote", "base"), ("moved", "bend2"))
+}
+BACKSTAY = {
+    name + "_" + step: ("testlaunch", name + "/" + step + "/mode")
+    for name in (
+        "tack10",
+        "launch10",
+        "backstay10",
+        "final10",
+        "capstan10",
+        "pennant10",
+        "jib10",
+    )
+    for step in ("start", "average", "finish")
+}
+NOMINATIONS = {
+    name + "_" + step: ("testlaunch", name + "/" + step)
+    for name in ("tack10", "pennant10", "jib10")
+    for step in ("available", "raw", "start/mode")
+}
+NOMINATIONS["pool"] = ("testlaunch", "pool")
+CONTOUR = {
+    name + "_" + step: (filename, "mode/" + kind)
+    for name, filename in (
+        ("shell", "caravel-base-ext"),
+        ("direct", "dry-ext"),
+        ("solvent", "nacre-base-ext"),
+        ("both", "cove-base-ext"),
+        ("mined_shell", "abridge"),
+        ("mined_solvent", "nacre-tack-ext"),
+        ("mined_both", "cove-tack-ext"),
+    )
+    for step, kind in (("vote", "base"), ("moved", "bend2"))
+}
 DECOMPOSE = {
     k: ("decompose", k)
     for k in (
@@ -121,22 +171,28 @@ STUDIES = {
     "calibration": CALIBRATION,
     "decompose": DECOMPOSE,
     "surface": SURFACE,
+    "direct": DIRECT,
+    "water": WATER,
+    "backstay": BACKSTAY,
+    "nominations": NOMINATIONS,
+    "contour": CONTOUR,
 }
-LARGE = {"scale", "calibration", "surface", "decompose", "voting"}
+LARGE = {"scale", "calibration", "surface", "decompose", "voting", "contour"}
+PREFIX = {"fits", "direct", "water"}
 
 
 def cases(name):
     if name not in STUDIES:
         raise ValueError("Unknown validation study")
     records = roster()
-    if name == "fits":
+    if name in PREFIX:
         records = records[:10000]
     elif name not in LARGE:
         records = records[10000:]
     rows = [r for r in records if r["split"] == "valid"]
-    if name not in LARGE and name != "fits":
+    if name not in LARGE and name not in PREFIX:
         rows = rows[:1600]
-    size = 11965 if name in LARGE else (2707 if name == "fits" else 1600)
+    size = 11965 if name in LARGE else (2707 if name in PREFIX else 1600)
     if len(rows) != size:
         raise ValueError("Unexpected cohort size")
     return rows
@@ -252,6 +308,45 @@ if __name__ == "__main__":
             ("no_surface", "all"),
             ("no_box_signal", "all"),
             ("no_vote_signal", "all"),
+        ]
+    elif args.study == "nominations":
+        pairs = [
+            ("tack10_" + step, "jib10_" + step)
+            for step in ("available", "raw", "start/mode")
+        ]
+    elif args.study == "backstay":
+        pairs = [
+            ("tack10_start", b)
+            for b in (
+                "tack10_average",
+                "tack10_finish",
+                "launch10_start",
+                "backstay10_average",
+                "final10_finish",
+                "capstan10_average",
+                "pennant10_average",
+                "jib10_average",
+                "pennant10_start",
+                "jib10_start",
+            )
+        ] + [("pennant10_start", "jib10_start")]
+    elif args.study == "water":
+        pairs = [
+            ("jetty" + fit + "_" + step, "littoral" + fit + "_" + step)
+            for fit in ("10", "tack")
+            for step in ("vote", "moved")
+        ]
+    elif args.study in {"direct", "contour"}:
+        pairs = [
+            (a + "_" + step, b + "_" + step)
+            for a, b in (
+                ("shell", "direct"),
+                ("shell", "both"),
+                ("solvent", "both"),
+                ("mined_shell", "mined_both"),
+                ("mined_solvent", "mined_both"),
+            )
+            for step in ("vote", "moved")
         ]
     elif args.study == "surface":
         pairs = [

@@ -36,12 +36,34 @@ QUANTITIES = (
 NAMES = tuple(
     f"capstan.{kind}.{measure}" for kind in CHANNELS for measure in QUANTITIES
 )
+TAFFRAIL = tuple(
+    f"capstan.{kind}.{measure}"
+    for kind in CHANNELS
+    if kind != "overlap"
+    for measure in ("net", "torque", "volume")
+)
 
 
-def retained(name):
-    # Sacrifice the 108 most distant type-specific shells to pay for 96
-    # collective measurements. Closer contacts are unchanged.
-    return not (name.startswith("caravel.") and name.endswith(".6.30"))
+def layout(names):
+    """Return the retained contact terms and the mechanical terms in score order.
+
+    With both solvent and direct surfaces, both outer shells have already
+    been replaced. Taffrail keeps their replacements and adds only the
+    force imbalance, torque and log-volume of each non-clash channel.
+    """
+    names = tuple(names)
+    groups = {k.split(".", 1)[0] for k in names}
+    if "capstan" in groups or "caravel" not in groups:
+        raise ValueError("Expected a contact score without mechanical terms")
+    if {"nacre", "cove"} <= groups:
+        return names, TAFFRAIL
+    suffix = ".4.90" if groups.intersection({"nacre", "cove"}) else ".6.30"
+    kept = tuple(
+        n for n in names if not (n.startswith("caravel.") and n.endswith(suffix))
+    )
+    if len(names) - len(kept) != 108:
+        raise ValueError("Incomplete radial shell")
+    return kept, NAMES
 
 
 def active(model):
@@ -49,20 +71,19 @@ def active(model):
 
 
 def prior(model):
-    values = {k: v for k, v in model.weights.items() if retained(k)}
-    if len(model.weights) - len(values) != 108 or active(model):
-        raise ValueError("Expected a complete shell energy")
-    return Score("full", True, values | dict.fromkeys(NAMES, 0.0))
+    kept, extra = layout(model.weights)
+    values = {k: model.weights[k] for k in kept}
+    return Score("full", True, values | dict.fromkeys(extra, 0.0))
 
 
 def select(terms, model):
     """Use the shared contact coefficients to nominate poses before the force step."""
     if not active(model):
         return model(terms)
-    keys = tuple(n for n in terms.names if retained(n))
-    if set(model.weights) != set(keys + NAMES):
+    keys, extra = layout(terms.names)
+    if set(model.weights) != set(keys + extra):
         raise ValueError("Incompatible mechanical score")
-    weights = np.array([model.weights[n] if retained(n) else 0.0 for n in terms.names])
+    weights = np.array([model.weights.get(n, 0.0) for n in terms.names])
     values = np.einsum("ij,j->i", terms.matrix, weights)
     if not np.isfinite(values).all():
         raise ValueError("Nonfinite first pass")
@@ -70,15 +91,16 @@ def select(terms, model):
 
 
 def attach(terms, moments):
-    keep = [i for i, k in enumerate(terms.names) if retained(k)]
-    if len(keep) != len(terms.names) - 108 or moments.shape != (
-        len(terms.matrix),
-        len(NAMES),
-    ):
+    kept, extra = layout(terms.names)
+    if moments.shape != (len(terms.matrix), len(NAMES)):
         raise ValueError("Unexpected basis dimensions")
+    keep = set(kept)
+    indices = [i for i, k in enumerate(terms.names) if k in keep]
+    if extra == TAFFRAIL:
+        moments = moments[:, [NAMES.index(k) for k in extra]]
     return Terms(
-        tuple(terms.names[i] for i in keep) + NAMES,
-        np.column_stack([terms.matrix[:, keep], moments]),
+        kept + extra,
+        np.column_stack([terms.matrix[:, indices], moments]),
     )
 
 

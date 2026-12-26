@@ -23,7 +23,7 @@ from threadpoolctl import threadpool_limits
 
 from benchmarks.box.plan import random_key
 from docking.plumbline.basis import Terms
-from docking.plumbline.laws import FAMILIES, project
+from docking.plumbline.laws import BASE_FAMILIES, FAMILIES, project
 from docking.plumbline.model import Score
 from .generate import roster, ROSTER
 from .extend import combine, specification
@@ -298,7 +298,7 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("--limit", type=int)
     p.add_argument("--count", type=int, default=96)
-    p.add_argument("--kinds", nargs="+", choices=FAMILIES, default=FAMILIES)
+    p.add_argument("--kinds", nargs="+", choices=FAMILIES, default=BASE_FAMILIES)
     p.add_argument("--no-box", action="store_true")
     p.add_argument("--free", action="store_true")
     p.add_argument("--workers", type=int, default=2)

@@ -121,6 +121,56 @@ The force-guided grid improved the initial selection by 12 over the ordinary thi
 
 We held Tack's equation and the pose pools fixed. The [Foresail experiment](foresail.py) tuned five continuous voting settings on 6,949 training examples. The number of voters stayed at 128. We then tested the settings on all 11,965 validation examples before moving any atoms. The original rule recovered 3,967. The three fitted alternatives recovered [3,790, 3,790 and 3,821](evidence/voting.csv.gz). Even the best of those three lost 146 recoveries. We kept the original rule.
 
+## Measuring the fit between surfaces
+
+We replaced the outermost band of atom-pair distances with either the amount of solvent-accessible surface buried on binding or the fit between the van der Waals surfaces. To include both, we also removed the next outermost band. Each replacement exchanges 108 distance coefficients for 96 surface coefficients. The [2,707 validation cases](evidence/direct.csv.gz) use identical candidate pools and the same force correction.
+
+| Physical terms | Score weights | After voting | After two force updates |
+|---|---:|---:|---:|
+| Four distance bands | 917 | 883 | 936 |
+| Solvent exposure | 905 | 919 | 967 |
+| Direct surface fit | 905 | 920 | 970 |
+| Both surfaces | 893 | 942 | **997** |
+| Four bands, refit on difficult poses | 917 | 894 | 946 |
+| Solvent exposure, refit | 905 | 937 | 985 |
+| Both surfaces, refit | 893 | 947 | **1,004** |
+
+The first comparison gained 121 cases and lost 60 when we exchanged the two outer bands for both surfaces. The refit gained 126 and lost 68. For the refit, the pooled difference was +2.14 percentage points (95% interval +0.74 to +3.43). Giving each protein equal weight yielded +2.06 points (+0.17 to +4.08). Adding direct contacts to an equation that already had solvent exposure gave a smaller gain of 19, with an interval that included zero.
+
+### More structures or better physics?
+
+We repeated the solvent comparison on the [full 11,965 cases](evidence/surface.csv.gz), including the 2,707 above. Each row uses the same force model for both columns. The final row uses more training data for both the score and the forces.
+
+| Training | Four distance bands | Replace the outer band with solvent exposure | Net gain |
+|---|---:|---:|---:|
+| 7,063 cases | 4,149 | 4,243 | 94 |
+| 7,063 cases, refit on difficult poses | 4,203 | 4,302 | 99 |
+| 31,658 cases, refit on difficult poses | 4,246 | 4,323 | 77 |
+
+On the middle row the solvent terms gained 395 cases and lost 296 (+0.83 percentage points, 95% interval +0.14 to +1.44). Before the force correction, they gained a net 102 cases. Of the final 99 additional hits, 60 came from the 9,258 examples outside the original comparison. These additional cases include proteins from the original set.
+
+In the solvent model, scaling up the training data gained 264 cases and lost 243 (+0.18 points, −0.48 to +0.92). The larger fit helped some proteins and hurt others. The evidence for adding solvent exposure was stronger than the evidence for increasing the number of training cases.
+
+## Which contacts should the score use?
+
+The same two searches produced all the candidates below. We measured contacts at the original coordinates and again after two force updates. In each column we ranked the poses with a different combination of these measurements. Every prediction still received the force updates and local averaging. The [paired records](evidence/backstay.csv.gz) cover 1,600 cases across 119 protein accessions.
+
+| Score | Original contacts | Average of both | Updated contacts |
+|---|---:|---:|---:|
+| Tack | 656 | 648 | 610 |
+| Refit on the original contacts | 640 | 628 | 589 |
+| Refit on the average | 633 | 644 | 597 |
+| Refit on updated contacts | 637 | 651 | 624 |
+| Average plus contact mechanics | 668 | 664 | 614 |
+| Pennant, fit to separate good poses from misses | 681 | 662 | 632 |
+| Jib, Pennant with contact mechanics | **694** | 684 | 644 |
+
+Moving a pose can improve the coordinates and erase evidence about which pose to select. For Tack, using only the updated contacts lost 46 first poses. For Jib, the strongest combination used the original contact measurements together with the mechanical constraints calculated after movement. The mechanical terms describe how contacts oppose translation and rotation.
+
+Pennant and Jib trained on the same 6,002 examples containing both a correct pose and a miss among the 128 candidates. Jib replaced the outermost 108 distance terms with 96 mechanical measurements. That change gained 47 cases and lost 34, a net +0.81 percentage points (95% interval −0.19 to +1.96). The difference between Tack and Jib was larger, with 94 wins and 56 losses (+2.38 points, +0.50 to +4.26). It also includes the new training examples and objective. Weighting each accession equally reduced the latter estimate to +0.55 points (−3.17 to +3.78). We chose this configuration after examining these comparisons.
+
+The [search diagnostics](evidence/nominations.csv.gz) locate the gain. The raw search contained a candidate within 2 Å in 1,348 cases. Tack kept one in its 128 candidates 1,261 times and Jib 1,255 times. Before voting and coordinate updates, the first candidates succeeded 593 and 603 times respectively. Jib made more successful final choices despite the slightly smaller number of cases with a good candidate on its shortlist.
+
 ## Recompute the counts
 
 ```bash
@@ -132,6 +182,10 @@ python -m benchmarks.plumbline.validation search
 python -m benchmarks.plumbline.validation current
 python -m benchmarks.plumbline.validation third
 python -m benchmarks.plumbline.validation voting
+python -m benchmarks.plumbline.validation backstay
+python -m benchmarks.plumbline.validation nominations
+python -m benchmarks.plumbline.validation direct
+python -m benchmarks.plumbline.validation surface
 ```
 
 The [reader](validation.py) verifies each ordered pair against the registered external validation split. The first cohort contains the validation rows from the first 10,000 entries. The second contains the next 1,600 validation rows. Each column records whether that method met the 2 Å criterion. The pool and top-k columns record whether any candidate in the specified set met it. Those columns are diagnostics and never enter the score. Each interval uses 10,000 paired bootstrap samples over accessions. They describe these data and do not adjust for the number of alternatives tried.

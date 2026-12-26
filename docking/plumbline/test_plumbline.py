@@ -632,6 +632,75 @@ class AnalyticalTerms(unittest.TestCase):
         )
         self.assertTrue(np.isfinite(model(state.blend(0.5))).all())
 
+    def test_grouped_surface_scores_share_carbon_sites_and_keep_the_central_band(self):
+        root = ROOT / "benchmarks/plumbline/weights"
+        force = Leeway.load(root / "force.json")
+        initial = Score.load(root / "cove.json")
+        case = Input(RECEPTOR, "A", LIGAND, self.graph, self.center, np.full(3, 20.0))
+        base = case.features(self.pool, initial)
+        source = dict(zip(base.names, base.matrix.T, strict=True))
+        a = source["caravel.alkyl.buried"] + source["caravel.aryl.buried"]
+        for name, size in (("scull", 302), ("lugsail", 410)):
+            with self.assertRaises(ValueError):
+                project(case.features(self.pool), name)
+            grouped = project(base, name)
+            cols = dict(zip(grouped.names, grouped.matrix.T, strict=True))
+            self.assertEqual(len(cols), size)
+            self.assertEqual(len(project(base, name, False).names), size - 5)
+            np.testing.assert_array_equal(cols["caravel.nonpolar.buried"], a)
+            self.assertEqual(
+                sum(k.endswith(".3.75") for k in cols), 108 if name == "lugsail" else 0
+            )
+            self.assertFalse(any(k.startswith("wake.") for k in cols))
+            model = Score(name, True, dict.fromkeys(cols, 0.1))
+            self.assertEqual(
+                parameter_count(
+                    model, basin="mode", force=force, drift=True, current="unbiased",
+                    cofactors=True, strain_guard=True,
+                ),
+                size + 88,
+            )
+            recalc = case.features(self.pool, model)
+            np.testing.assert_allclose(model(base), model(recalc), atol=1e-6)
+            self.assertEqual(
+                set(cols), set(project(expanded(base, initial, self.graph, self.pool), name).names)
+            )
+
+    def test_surface_mechanics_keeps_both_surfaces_and_uses_one_score(self):
+        from . import capstan
+        from .backstay import path
+        from .rank import expanded
+
+        root = ROOT / "benchmarks/plumbline/weights"
+        force = Leeway.load(root / "force.json")
+        case = Input(RECEPTOR, "A", LIGAND, self.graph, self.center, np.full(3, 20.0))
+        for name, size in (("nacre", 893), ("cove", 908)):
+            initial = Score.load(root / (name + ".json"))
+            model = capstan.prior(initial)
+            self.assertEqual(len(model.weights), size)
+            raw = expanded(case.features(self.pool, initial), initial, case.graph, self.pool)
+            selected = capstan.select(raw, model)
+            state = path(case, self.pool, model, force, limit=128)
+            self.assertEqual(set(model.weights), set(state.start.names))
+            np.testing.assert_allclose(model(state.start), selected[state.ids], atol=1e-6)
+            if name == "cove":
+                np.testing.assert_allclose(selected, initial(raw), atol=1e-6)
+                self.assertEqual(state.start.names[-15:], capstan.TAFFRAIL)
+                field = capstan.measure(case, state.corrected)
+                indices = [capstan.NAMES.index(k) for k in capstan.TAFFRAIL]
+                np.testing.assert_allclose(
+                    state.start.matrix[:, -15:], field[:, indices], atol=1e-6
+                )
+                self.assertEqual(
+                    parameter_count(
+                        model, basin="mode", force=force, drift=True, fraction=0,
+                        current="unbiased", cofactors=True, strain_guard=True,
+                    ),
+                    997,
+                )
+        with self.assertRaises(ValueError):
+            capstan.prior(model)
+
     def test_contact_field_rotates_and_preserves_geometry(self):
         e = self.encoded
         forces = field(e, self.center)

@@ -30,6 +30,10 @@ FAMILIES = {
     "shape": ("shape",),
     "internal": ("torsion", "self"),
     "support": ("wake",),
+    "shells": ("caravel",),
+    "solvent_surface": ("nacre",),
+    "direct_surface": ("cove",),
+    "water": ("littoral",),
     "relative": ("sounding",),
 }
 

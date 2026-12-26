@@ -2,7 +2,7 @@
 
 Plumbline docks a small molecule in a known protein pocket on one CPU thread. Give it a protein, a starting conformer of the query and the center and dimensions of a search box. Its scoring functions use fitted equations with named physical and geometric terms. No neural networks, decision trees or reference ligands are needed.
 
-With **94 fitted coefficients and six voting settings**, Skiff recovered **832 valid first poses in 2,772 cases**. The same five benchmarks gave 675 for smina, 665 for Vina and 644 for QuickVina 2. A more detailed equation, Caravel, recovered **1,040**. That puts its count between GNINA fast and GNINA default.
+With **94 fitted coefficients and six voting settings**, Skiff recovered **832 valid first poses in 2,772 cases**. The same five benchmarks gave 675 for smina, 665 for Vina and 644 for QuickVina 2. The most accurate setting, Reach, recovered **1,056**, seven fewer than GNINA default. Shoal matched GNINA fast at 976 and averaged 3.58 seconds per ligand.
 
 ## Box-only results
 
@@ -11,9 +11,13 @@ A hit requires the first pose to be within 2 Å of the experimental pose and pas
 | CPU method | Parameters¹ | All 2,772 | Seconds | Astex 1,112 | PoseX-CD 926 | Wierbowski 356 | Tide 70 | PoseBusters 308 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | GNINA default | | 1,063 (38.3%) | 52.78 | 345 | 392 | 96 | 31 | 199 |
-| **Caravel** | 991 | **1,040 (37.5%)** | 6.89 | 357 | 407 | 76 | 30 | 170 |
+| **Reach** | 996 | **1,056 (38.1%)** | 7.47 | 358 | 414 | 82 | 30 | 172 |
+| Caravel, mixed grids | 996 | 1,053 (38.0%) | 5.74 | 347 | 416 | 86 | 28 | 176 |
+| Caravel | 991 | 1,040 (37.5%) | 6.89 | 357 | 407 | 76 | 30 | 170 |
 | Wake, extra conformers | 487 | 1,020 (36.8%) | 5.23 | 353 | 389 | 76 | 30 | 172 |
 | Wake, both searches | 487 | 1,014 (36.6%) | 6.82 | 345 | 394 | 72 | 28 | 175 |
+| Twin | 997 | 1,010 (36.4%) | 5.64 | 317 | 412 | 74 | 28 | 179 |
+| **Shoal** | 997 | **976 (35.2%)** | **3.58** | 329 | 367 | 83 | 31 | 166 |
 | GNINA fast | | 976 (35.2%) | 36.63 | 299 | 359 | 89 | 30 | 199 |
 | Wake, flexible correction | 487 | 939 (33.9%) | 3.39 | 322 | 359 | 63 | 30 | 165 |
 | Wake, rigid correction | 487 | 939 (33.9%) | 3.82 | 319 | 352 | 67 | 29 | 172 |
@@ -26,13 +30,13 @@ A hit requires the first pose to be within 2 Å of the experimental pose and pas
 
 ¹ We count our fitted coefficients, including zeros, and numerical settings for voting and optional pose corrections. [Architecture and accounting](ARCHITECTURE.md) explains the scope. The five external engines have their own parameter conventions.
 
-**How close is the comparison?** Skiff recovered 394 cases that Vina missed and missed 227 that Vina recovered. The net gain was 6.02 percentage points. Resampling receptor groups within benchmarks gave a 95% interval of +2.67 to +9.97 points. Caravel gained 2.31 points over GNINA fast (−1.27 to +5.83) and trailed GNINA default by 0.83 points (−4.47 to +2.49). Both GNINA comparisons remain uncertain.
+**How close is the comparison?** Skiff recovered 394 cases that Vina missed and missed 227 that Vina recovered. The net gain was 6.02 percentage points. Resampling receptor groups within benchmarks gave a 95% interval of +2.67 to +9.97 points. Reach gained 2.89 points over GNINA fast (−0.62 to +6.47) and trailed GNINA default by 0.25 points (−3.80 to +3.04). Both GNINA comparisons remain uncertain.
 
-On the 2,464 cross-docks, Caravel recovered 870 and GNINA default 864. Giving every receptor group equal weight put Caravel 2.05 points behind. On the 308 redocks, Caravel recovered 170 and GNINA default 199. These panels have informed development, so the results describe performance on these cases.
+On the 2,464 cross-docks, Reach recovered 884 and GNINA default 864. Giving every receptor group equal weight put Reach 0.88 points behind. On the 308 redocks, Reach placed the ligand within 2 Å in 212 cases, but 40 of those poses failed at least one physical check. Thirty involved cofactor contacts. That left 172 valid first poses, compared with 199 for GNINA default. These panels have informed development, so the results describe performance on these cases.
 
 Each program requested up to nine poses. We scored rank one with [symmetry-aware heavy-atom RMSD and PoseBusters 0.4.4](../box/judge.py) before any separate relaxation. The [timers](timing.py) cover 2,766 shared cases, including timeouts. Six inputs failed preparation for at least one control before timing began. Each command includes startup, internal preparation, search, ranking and output. External conversions and benchmark evaluation are outside the timer.
 
-The standard searches ran on an AMD EPYC 7702P. The runs using extra conformers, including Caravel, ran on an EPYC 7713. Both used 16 simultaneous single-threaded jobs. The [external controls](../trim/COMPARISON.md) ran on an EPYC 9575F with 32 jobs. These times describe the tested machines. They cannot establish a speed ratio at matched hardware and load.
+The first [single-search comparison](evidence/clock.json) ran on an AMD EPYC 7702P. The [conformer](evidence/compass.json) and [grid comparisons](evidence/fairway.json) ran on an EPYC 7713. Both hosts used 16 simultaneous single-threaded jobs. The [external controls](../trim/COMPARISON.md) ran on an EPYC 9575F with 32 jobs. These times describe the tested machines. They cannot establish a speed ratio at matched hardware and load.
 
 ## Run one example
 
@@ -48,11 +52,15 @@ python -m docking.plumbline "${query[@]}" \
   --weights "$W/skiff.json" --basin equal --out build/skiff.sdf
 
 python -m docking.plumbline "${query[@]}" \
-  --weights "$W/caravel.json" --sampling mixed --basin mode \
-  --force "$W/force.json" --steps 2 --flexible --out build/caravel.sdf
+  --weights "$W/caravel.json" --sampling mixed --basin medoid \
+  --force "$W/force.json" --steps 2 --flexible --drift --out build/reach.sdf
+
+python -m docking.plumbline "${query[@]}" \
+  --weights "$W/caravel.json" --spacing 0.60 --shortlist 384 --basin mode \
+  --force "$W/force.json" --steps 2 --flexible --drift --out build/shoal.sdf
 ```
 
-The SDF contains up to nine ranked poses. The command reports the candidate count, selected indices and parameter count. To run the 487-parameter conformer search, change `caravel.json` to `wake.json` and `--sampling mixed` to `--sampling rings`.
+The SDF contains up to nine ranked poses. The command reports the candidate count, selected indices and parameter count. Reach and Shoal use the same coefficients. Reach runs two searches and scores every candidate in detail. Shoal runs one search and reserves the detailed calculation for 384 promising candidates. The [protocol](PROTOCOL.md) lists the other configurations.
 
 To see [why a pose won](ARCHITECTURE.md#inspect-one-decision), add `--explain`. The smallest equation, Dory, has just 16 terms. The following example prints the contributions with the largest differences between the first pose and its closest scoring competitor.
 
@@ -73,7 +81,7 @@ PY
 
 Every method starts with the same receptor, query conformer and numerical box. The box alone identifies the site. For 2,229 cross-docks a different co-crystallized ligand defines the box. For 235 apo cross-docks the benchmark maps residues around the experimental query to the apo receptor. For 308 redocks it uses the experimental query centroid. Those last 543 boxes carry information about the query location.
 
-On the 2,229 independently located pockets, Caravel recovered 828 valid first poses, GNINA default 816, GNINA fast 741 and Skiff 644. PoseX-CD, Wierbowski and Tide include the benchmark extensions. The [input protocol](../trim/README.md) fixes the starting geometry, alignment and case list.
+On the 2,229 independently located pockets, Reach recovered 842 valid first poses, GNINA default 816, GNINA fast 741 and Skiff 644. PoseX-CD, Wierbowski and Tide include the benchmark extensions. The [input protocol](../trim/README.md) fixes the starting geometry, alignment and case list.
 
 ## What drives recovery?
 
@@ -87,8 +95,9 @@ The [training roster](../box/training/roster.jsonl.gz) excludes all 2,437 distin
 
 ```bash
 E=benchmarks/plumbline/evidence
-python -m benchmarks.plumbline.standings "$E/clock" "$E/compass"
-python -m benchmarks.plumbline.compare "$E/clock.csv.gz" "$E/compass.csv.gz" --against 'GNINA default'
+python -m benchmarks.plumbline.standings "$E/clock" "$E/compass" "$E/fairway"
+python -m benchmarks.plumbline.compare "$E/clock.csv.gz" "$E/compass.csv.gz" "$E/fairway.csv.gz" --against 'GNINA default'
+python -m benchmarks.plumbline.changes 'GNINA default' reach/first "$E/fairway.csv.gz" --family PoseBusters
 python -m benchmarks.plumbline.validation calibration
 python -m benchmarks.box.audit
 python -m unittest docking.plumbline.test_plumbline benchmarks.plumbline.test_fit

@@ -34,7 +34,6 @@ from .validate import metric
 
 LIMIT = 128
 SEARCH = dict(sampling="mixed", spacing=0.60, budget="half", seed=17)
-ADDITIONS = ["wake", "caravel"]
 
 
 def signature(file):
@@ -217,8 +216,16 @@ def fit(args):
     names = tuple(spec["names"])
     if Terms(names, np.empty(0)).signature != spec["signature"]:
         raise ValueError("Bad term list")
+    if set(names) != set(initial.weights):
+        raise ValueError("Nomination features differ from the initial score")
+    additions = [
+        k
+        for k in ("wake", "caravel", "nacre", "cove", "littoral")
+        if any(name.startswith(k + ".") for name in names)
+    ]
     if args.mechanics:
-        names = tuple(k for k in names if capstan.retained(k)) + capstan.NAMES
+        kept, extra = capstan.layout(names)
+        names = kept + extra
         initial = capstan.prior(initial)
     rule = RULES[args.basin]
     total = parameter_count(initial, force=force, basin=args.basin, drift=True) + 1
@@ -236,7 +243,7 @@ def fit(args):
         fraction=args.fraction,
         mechanics=args.mechanics,
     )
-    args.add = ADDITIONS + (["capstan"] if args.mechanics else [])
+    args.add = additions + (["capstan"] if args.mechanics else [])
     optimize(
         args,
         initial,

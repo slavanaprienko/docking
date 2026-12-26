@@ -139,6 +139,21 @@ class DecodeTests(TestCase):
 
 class PredictTests(TestCase):
     @patch.object(archive.subprocess, "run")
+    def test_flexible_starts_require_standalone_query(self, run):
+        run.return_value = subprocess.CompletedProcess([], 0, wire(seed=7), b"")
+        args = ("binary", "receptor", "ligand", BOX[:3], BOX[3:])
+        archive.predict(*args, seed=7, proposals=Path("starts"), spacing=0.45)
+        cmd = run.call_args.args[0]
+        self.assertEqual(cmd[cmd.index("--proposals") + 1], "starts")
+        run.reset_mock()
+        for options in ({"training": True}, {"ranker": "file"}, {"budget": "half"},
+                        {"undertow": "control"}, {"pair_field": "field"},
+                        {"fragment_beam": True}, {"pocket_triplets": True}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                archive.predict(*args, proposals=Path("starts"), **options)
+        run.assert_not_called()
+
+    @patch.object(archive.subprocess, "run")
     def test_spacing_is_opt_in_for_unranked_poses(self, run):
         run.return_value = subprocess.CompletedProcess([], 0, wire(seed=7), b"")
         args = ("binary", "receptor", "ligand", BOX[:3], BOX[3:])

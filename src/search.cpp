@@ -2173,6 +2173,48 @@ std::vector<Result> search_guided(const Grid& grid, Box box, const Ligand& ligan
     return search_impl(grid, box, ligand, options, &guide, candidates);
 }
 
+std::vector<Result> refine_proposals(const Grid& grid, const Ligand& ligand,
+                                     const SearchOptions& options,
+                                     std::span<const std::vector<Vec>> proposals) {
+    if (ligand.heavy_atoms.size() < 3 || proposals.empty() || proposals.size() > 1152 ||
+        !options.threads || !options.steps)
+        throw std::invalid_argument("invalid refinement request");
+    std::vector<Ligand> alternates;
+    std::vector<Vector> scaling{scales(ligand)};
+    for (const auto& coordinates : ligand.alternate_geometries) {
+        alternates.push_back(alternate(ligand, coordinates));
+        scaling.push_back(scales(alternates.back()));
+    }
+    const auto blocks = clash_blocks(ligand);
+    std::vector<Result> result(proposals.size());
+    parallel_for(static_cast<unsigned>(proposals.size()), options.threads, [&](unsigned i) {
+        if (proposals[i].size() != ligand.heavy_atoms.size())
+            throw std::invalid_argument("proposal differs from the ligand");
+        PlacementGuide trial;
+        trial.correspondences.push_back(ligand.heavy_atoms);
+        for (const auto p : proposals[i]) {
+            if (!std::isfinite(p.x) || !std::isfinite(p.y) || !std::isfinite(p.z))
+                throw std::invalid_argument("nonfinite proposal");
+            trial.points.push_back({p.x, p.y, p.z});
+        }
+        std::vector<Conformer> shapes;
+        std::vector<Seed> starts;
+        // Fit the torsions, ring conformer and rigid transform only. This is
+        // the same projection used to initialize an aligned conformer.
+        add_reference_start(grid, ligand, alternates, trial, shapes, starts);
+        if (starts.empty()) return;
+        const auto& shape = shapes.front();
+        const auto& model = shape.geometry ? alternates[shape.geometry - 1] : ligand;
+        const auto& scale = scaling[shape.geometry];
+        Objective objective(grid, model, shape, scale, starts.front().pose, blocks);
+        result[i] = refine(std::move(objective), scale, options.steps);
+    });
+    std::erase_if(result, [&](const auto& pose) {
+        return pose.coordinates.empty() || !std::isfinite(pose.score) || !in_box(grid, ligand, pose);
+    });
+    return result;
+}
+
 void validate_historical_mappings(const Ligand& ligand, std::span<const HistoricalMapping> mappings) {
     if (mappings.empty() || mappings.size() > historical_mapping_limit)
         throw std::invalid_argument("invalid number of historical mappings");

@@ -2,6 +2,7 @@
 #include "archive_worker.hpp"
 #include "historical_search.hpp"
 #include "pair_field.hpp"
+#include "placement_guide.hpp"
 #include "undertow.hpp"
 #include "pose_ranker.hpp"
 
@@ -24,7 +25,7 @@ namespace {
 constexpr std::string_view usage =
     "usage: docking-pose-archive --receptor FILE --ligand FILE --center X Y Z --size X Y Z "
     "[--chain ID] [--search-budget full|half|quarter|eighth|sixteenth|thirtysecond] [--seed N] [--threads N] [--fragment-beam] [--pose-ranker FDPOSE1 | --training] "
-    "[--pair-field FDPAIR1 | --undertow FILE] [--pair-strength N] [--spacing A] "
+    "[--pair-field FDPAIR1 | --undertow FILE] [--pair-strength N] [--spacing A] [--proposals FILE] "
     "[--historical-guide FDHMAP1 --historical-output FDHIST1 [--historical-arms both|free|release]]\n"
     "       docking-pose-archive --worker --receptor FILE --center X Y Z --size X Y Z "
     "[--chain ID] [--search-budget full|half|quarter|eighth|sixteenth|thirtysecond] [--threads N] [--fragment-beam] --pose-ranker FDPOSE1";
@@ -33,7 +34,7 @@ constexpr std::uint32_t ranked_flag = 1, training_flag = 2;
 static_assert(sizeof(float) == 4 && std::numeric_limits<float>::is_iec559);
 
 struct Options {
-    std::filesystem::path receptor, ligand, ranker;
+    std::filesystem::path receptor, ligand, ranker, proposals;
     std::filesystem::path historical_guide, historical_output, site_field, pair_field;
     float site_strength = 1.6f;
     float pair_strength = 1.0f;
@@ -85,6 +86,10 @@ Options parse(int argc, char** argv) {
             else if (budget != "full") throw std::runtime_error("Unknown search budget");
         }
         else if (name == "--chain") options.chain = value();
+        else if (name == "--proposals") {
+            options.proposals = value();
+            if (options.proposals.empty()) throw std::runtime_error("empty proposals path");
+        }
         else if (name == "--site-field") options.site_field = value();
         else if (name == "--site-strength") options.site_strength = coordinate(value());
         else if (name == "--site-extra") options.site_extra = true;
@@ -145,6 +150,12 @@ Options parse(int argc, char** argv) {
     if (!options.pair_field.empty() && (options.worker || !(options.pair_strength > 0)
                                        || options.pair_strength > dock::pair_field::strength_limit))
         throw std::runtime_error("pair field requires a single archive request and strength in (0, 8]");
+    if (!options.proposals.empty() && (options.training || options.worker || !options.ranker.empty() ||
+        !options.pair_field.empty() || options.pocket_triplets || options.fragment_beam ||
+        !options.site_field.empty() || seen.contains("--search-budget") ||
+        seen.contains("--historical-guide") || seen.contains("--historical-output") ||
+        seen.contains("--historical-arms")))
+        throw std::runtime_error("proposals require standalone refinement");
     if (options.training && !options.ranker.empty())
         throw std::runtime_error("--training and --pose-ranker are mutually exclusive");
     if ((seen.contains("--spacing") || options.undertow) && (options.training || options.worker || !options.ranker.empty()))
@@ -504,6 +515,29 @@ std::vector<dock::ContactTriplet> pocket_triplets(const dock::Grid& grid,
     return result;
 }
 
+std::vector<std::vector<dock::Vec>> read_proposals(const std::filesystem::path& file,
+                                                   const dock::Ligand& ligand) {
+    std::ifstream input(file);
+    std::string word;
+    unsigned count{}, atoms{};
+    if (!(input >> word >> count >> atoms) || word != "PROPOSALS1" || !count || count > 1152 ||
+        atoms != ligand.heavy_atoms.size() || atoms < 3 || std::uint64_t{count} * atoms > 1000000)
+        throw std::runtime_error("invalid proposal dimensions");
+    for (const auto atom : ligand.heavy_atoms)
+        if (!(input >> word) || word != ligand.names.at(atom))
+            throw std::runtime_error("proposal atom names differ from the ligand");
+    std::vector<std::vector<dock::Vec>> proposals(count, std::vector<dock::Vec>(atoms));
+    for (auto& points : proposals) {
+        for (auto& p : points) {
+            if (!(input >> p.x >> p.y >> p.z) || !std::isfinite(p.x) || !std::isfinite(p.y) ||
+                !std::isfinite(p.z) || std::max({std::abs(p.x), std::abs(p.y), std::abs(p.z)}) > 10000.f)
+                throw std::runtime_error("invalid coordinates in proposal");
+        }
+    }
+    if (input >> word || !input.eof()) throw std::runtime_error("trailing proposal data");
+    return proposals;
+}
+
 std::string build_archive(const Options& options, std::span<const dock::Atom> receptor,
                           const dock::Ligand& ligand, const dock::PoseRanker* ranker,
                           PocketGrid& grids) {
@@ -558,7 +592,18 @@ std::string build_archive(const Options& options, std::span<const dock::Atom> re
             search.conformers /= 2;
         }
     }
-    auto baseline = dock::search(paired ? *paired : grid, box, ligand, search, &pool);
+    std::vector<dock::Result> baseline;
+    if (options.proposals.empty()) {
+        baseline = dock::search(paired ? *paired : grid, box, ligand, search, &pool);
+    } else {
+        const auto points = read_proposals(options.proposals, ligand);
+        pool = dock::refine_proposals(grid, ligand, search, points);
+        if (!pool.empty()) {
+            baseline.push_back(*std::min_element(pool.begin(), pool.end(), [](const auto& a, const auto& b) {
+                return a.score < b.score;
+            }));
+        }
+    }
     // Both fields change sampling only. Restore native energies for every
     // archived pose and selected baseline mode, including the internal strain.
     const auto restore = [&](dock::Result& pose, const dock::Grid& biased) {

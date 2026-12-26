@@ -274,6 +274,19 @@ python -m benchmarks.plumbline.membership "$models/membership.csv.gz" \
   --source "$cache" --mixed
 ```
 
+### Flexible search
+
+Marlinspike and Gimbal start from the same two search grids as the Cove control. Gimbal rotates one side of a bond in a high-scoring pose. Marlinspike takes that branch from a different candidate pose of the same query and aligns the bond axes. The native optimizer fits the resulting trial to a conformer of the query, then minimizes its energy without an alignment restraint. Neither operation requires a bound ligand.
+
+The control adds an independent search on a 0.45 Å grid. Each additional search allows up to 576 starts. A rigid molecule may offer no torsion moves, in which case the two-grid result stands. The combined arm uses all three extra pools and has a larger budget. The script records the number of starts and returned poses separately. Every arm uses the same score, force field and output settings. Only after all predictions does the evaluator use experimental coordinates to compute RMSD. The outputs here measure geometry before output guards or physical checks.
+
+```bash
+python -m benchmarks.plumbline.marlinspike "$R/mizzen" "$R/corpus" "$W/cove.json" \
+  "$W/force.json" "$R/flexible-search.json" --offset 10000 --count 1600 --workers 16
+python -m benchmarks.plumbline.resolution marlinspike --source "$R/flexible-search.json" \
+  --file "$R/flexible.bins.csv.gz"
+```
+
 ### Surface response and force calibration
 
 Use the 10,000-entry cache from the preceding section to test changes in the contact areas. All three versions use the same 15 measurements of mechanical constraint as Stays. The 48 new coefficients describe the response of the solvent and contact surfaces to a force step (`surge`) or variation among neighboring poses before (`seiche`) and after (`ripple`) the step.

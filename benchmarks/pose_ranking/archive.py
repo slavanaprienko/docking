@@ -199,7 +199,7 @@ BUDGETS = ("full", "half", "quarter", "eighth", "sixteenth", "thirtysecond")
 def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=None, training=False,
             timeout=120, threads=1, budget="full", site_field=None, site_strength=1.6, site_extra=False,
             pocket_triplets=False, fragment_beam=False, pair_field=None, pair_strength=1.0,
-            spacing=None, undertow=None):
+            spacing=None, undertow=None, proposals=None):
     """Run the native thorough exporter on prepared mmCIF and CCD inputs.
 
     Center and independent box widths are in angstroms. Ranker is an FDPOSE1
@@ -209,12 +209,18 @@ def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=
     Pair field is an optional FDPAIR1 file for interaction-grid sampling.
     Archive energies always use the original native scoring function.
     Optional spacing changes only the unranked search map resolution (angstroms).
+    Proposals supply query coordinates for unconstrained local optimization.
     """
     if budget not in BUDGETS or (training and budget != "full"):
         raise ValueError("Unknown search budget or reduced budget for training")
     if ranker is not None and training:
         raise ValueError("ranker and training are mutually exclusive")
     command, box, seed = _request(binary, receptor, ligand, center, size, chain, seed, timeout)
+    if proposals is not None:
+        if (training or ranker is not None or budget != "full" or site_field is not None or
+                fragment_beam or pocket_triplets or pair_field is not None or undertow is not None):
+            raise ValueError("Use proposals only for standalone refinement")
+        command.extend(("--proposals", os.fspath(proposals)))
     try:
         workers = operator.index(threads)
     except TypeError as error:

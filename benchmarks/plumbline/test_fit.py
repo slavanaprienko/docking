@@ -651,6 +651,39 @@ class Verification(unittest.TestCase):
         for name, hits in (("leeway", 219), ("astrolabe", 275)):
             self.assertEqual(sum(v for _, v in precise[name + "/2/average"].values()), hits)
 
+    def test_clasp_reproduces_both_controls_and_changes_only_the_terms(self):
+        import json
+
+        from .validation import read as decisions
+        from docking.plumbline.clasp import NAMES
+        from docking.plumbline.model import Score
+
+        root = Path(__file__).parent
+        evidence = root / "evidence"
+        earlier = decisions("rigging", evidence / "rigging.csv.gz")
+        repeat = decisions("clasp", evidence / "clasp.csv.gz")
+        shared = earlier.keys() & repeat.keys()
+        self.assertEqual(len(shared), 11)
+        for name in shared:
+            self.assertEqual(earlier[name], repeat[name])
+        weights = root / "weights"
+        a, b = [
+            json.loads((weights / (k + ".run.json")).read_bytes())
+            for k in ("shackle", "clasp")
+        ]
+        # With a zero prior for the extra terms both equations start alike.
+        self.assertEqual(
+            {k for k in a.keys() | b.keys() if a.get(k) != b.get(k)},
+            {"parameters", "total_parameters", "additions", "steps", "loss"},
+        )
+        self.assertEqual(b["additions"], [*a["additions"], "clasp"])
+        base, extended = [
+            Score.load(weights / (k + ".json")).weights for k in ("shackle", "clasp")
+        ]
+        self.assertEqual(len(base), 859)
+        self.assertEqual(set(extended), set(base) | set(NAMES))
+        self.assertEqual(len(extended), 907)
+
     def test_repeated_contact_study_reproduces_every_control_on_validation(self):
         from .validation import read as decisions
 

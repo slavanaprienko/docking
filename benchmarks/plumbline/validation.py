@@ -435,7 +435,7 @@ if __name__ == "__main__":
                 "jib10_start",
             )
         ] + [("pennant10_start", "jib10_start")]
-    elif args.study in {"rigging", "taffrail", "scale_tf", "seiche"}:
+    elif args.study in {"rigging", "clasp", "taffrail", "scale_tf", "seiche"}:
         comparisons = {
             "rigging": (
                 ("tack10", "pennant10"), ("pennant10", "jib10"),
@@ -443,14 +443,17 @@ if __name__ == "__main__":
                 ("jib10", "jibraw"), ("jibraw", "shackle"),
                 ("shackle", "downhaul"), ("jib10", "downhaul"),
             ),
+            "clasp": (("tack10", "shackle"), ("shackle", "clasp")),
             "taffrail": (
                 ("covetack", "spar10"), ("spar10", "taffrail10"),
-                ("taffrail10", "taffrailstart"), ("taffrailstart", "stays10"),
+                ("taffrail10", "taffrailstart"), ("covetack", "taffrailstart"),
+                ("taffrailstart", "stays10"),
                 ("stays10", "vang10"), ("covetack", "vang10"),
             ),
             "scale_tf": (
                 ("covetack", "spar"), ("spar", "taffrail"),
-                ("taffrail", "taffrailraw"), ("taffrailraw", "stays"),
+                ("taffrail", "taffrailraw"), ("covetack", "taffrailraw"),
+                ("taffrailraw", "stays"),
                 ("stays", "vang"), ("covetack", "vang"),
             ),
             "seiche": (

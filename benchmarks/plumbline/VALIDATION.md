@@ -273,6 +273,18 @@ The [repeat](evidence/rigging.csv.gz) reproduced every decision for Tack, Pennan
 
 Fitting Jib on the original contacts reduced recovery before voting by 18 cases. After voting and movement it gained 36 and lost 29 relative to Jib (+0.44 percentage points, 95% interval −0.59 to +1.33). The change from Shackle to Downhaul gained nine and lost nine. These data give little reason to pay the extra cost of the torsion calculation.
 
+### When several atoms compete for the same hydrogen bond
+
+[Clasp](ARCHITECTURE.md#can-several-partners-use-the-same-polar-site) limits the total strength assigned to contacts that share a polar atom. Its 48 additional terms also measure competition with internal bonds and exposure to water. We refit all 907 coefficients on the same 6,002 training examples as Shackle, with the same loss and regularization. Both equations start with the same score. The [validation file](evidence/clasp.csv.gz) reproduces all 11 columns shared with the preceding experiment.
+
+| Equation | Good pose among 128 nominees | First nominee | Cross-docking after selection and movement | Redocking after selection and movement | Combined |
+|---|---:|---:|---:|---:|---:|
+| Tack | 1,261 | 593 | 442 / 1,173 | 214 / 427 | 656 / 1,600 |
+| Shackle | 1,253 | 607 | 475 / 1,173 | 219 / 427 | 694 / 1,600 |
+| Clasp | 1,248 | 583 | 500 / 1,173 | 226 / 427 | **726 / 1,600** |
+
+The initial shortlist lost five recoveries and the first nominee lost 24. The gains came in the second stage, which evaluates the additional contacts on the nominees, applies the mechanical score, combines votes and adjusts the coordinates. Clasp gained 42 cases and lost 10 against Shackle. The difference was +2.00 percentage points (95% interval +1.26 to +2.82). Weighting the 119 protein accessions equally gave +1.78 points (+0.12 to +3.95). These results measure geometry within 2 Å. They do not include the 20 physical checks.
+
 ### Fitting the contact score before or after movement
 
 We repeated the contact experiment with Cove’s solvent and surface measurements. These [1,600 validation cases](evidence/taffrail.csv.gz) use the same two searches as Jib. The original pool contained a good pose in exactly the same 1,348 cases. All new equations trained on the same 6,017 examples drawn from the first 10,000 entries in the roster. Each targets the pose after two force updates. The distinction is where we measure the contacts when fitting the weights.
@@ -303,6 +315,7 @@ python -m benchmarks.plumbline.validation third
 python -m benchmarks.plumbline.validation voting
 python -m benchmarks.plumbline.validation backstay
 python -m benchmarks.plumbline.validation rigging
+python -m benchmarks.plumbline.validation clasp
 python -m benchmarks.plumbline.validation taffrail
 python -m benchmarks.plumbline.validation nominations
 python -m benchmarks.plumbline.validation direct

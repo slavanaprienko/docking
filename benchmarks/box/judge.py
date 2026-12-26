@@ -122,6 +122,15 @@ def judge(opts, panel, rows, sources, single=None):
     return records
 
 
+def schedule(pairs, split_case, batch_case):
+    """Partition scheduling only. All three subsets use the same evaluator."""
+    split = {tuple(v.split("/", 1)) for v in split_case}
+    batch = {tuple(v.split("/", 1)) for v in batch_case}
+    if not (split | batch) <= pairs or split & batch:
+        raise ValueError("Choose one scheduling policy per registered case")
+    return sorted(batch), sorted(split), sorted(pairs - split - batch)
+
+
 def run(opts):
     from docking_benchmarks.poses import make_evaluator
 
@@ -131,21 +140,22 @@ def run(opts):
         raise ValueError("Compare distinct runs on identical cases")
     pairs, roster = sealed[0][2:]
     sources = [(s[0], {"methods": s[1]["methods"]}) for s in sealed]
-    split = {tuple(v.split("/", 1)) for v in opts.split_case}
-    if not split <= pairs:
-        raise ValueError("Split work only for a registered input")
+    batches, split, ordinary = schedule(pairs, opts.split_case, getattr(opts, "batch_case", ()))
     counter = Counter()
     records = []
     opts.output.parent.mkdir(exist_ok=True, parents=True)
     with ProcessPoolExecutor(opts.workers, mp_context=get_context("spawn")) as pool:
         pending = []
-        # Some energy checks take several minutes per pose. Run those blocks
-        # in parallel first, leaving the scoring code and roster unchanged.
-        for panel, key in sorted(split):
+        # PoseBusters caches its reference energy ensemble within a process.
+        # For an expensive ensemble, share that cache across all poses.
+        for panel, key in batches:
+            pending.append(pool.submit(judge, opts, panel, [roster[panel][key]], sources))
+        # For slow pose-specific checks, split distinct poses across workers.
+        for panel, key in split:
             for item in decisions(sources, panel, key, opts.ranks).items():
                 pending.append(pool.submit(judge, opts, panel, [roster[panel][key]], sources, item))
         for panel in ("posex", "posex-added", *(k for k in PANELS if not k.startswith("posex"))):
-            rows = [roster[p][k] for p, k in sorted(pairs - split) if p == panel]
+            rows = [roster[p][k] for p, k in ordinary if p == panel]
             n = min(len(rows), opts.workers)
             for i in range(n):
                 pending.append(pool.submit(judge, opts, panel, rows[i::n], sources))
@@ -188,6 +198,13 @@ if __name__ == "__main__":
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--ranks", type=int, choices=(1, 9), default=1)
     p.add_argument("--pilot", action="store_true")
+    p.add_argument(
+        "--batch-case",
+        default=[],
+        action="append",
+        metavar="PANEL/CASE",
+        help="Start this case early and evaluate all its poses on one worker",
+    )
     p.add_argument(
         "--split-case",
         default=[],

@@ -593,11 +593,13 @@ studies=(first core full skiff rigid flexible caravel mixed rings)
 (cd "$R" && sha256sum -c seal.sha && sha256sum --quiet -c first.sha)
 PYTHONPATH="$B:$PWD" "$SCORE" -m benchmarks.box.judge "$B" "$R/inputs" "$R/scores.csv.gz" \
   "${studies[@]/#/$R/}" \
-  --workers 16 --ranks 1 --split-case wierbowski-added/w1975 --split-case posebusters/8F4J_PHO
+  --workers 16 --ranks 1 --batch-case wierbowski-added/w1975 --split-case posebusters/8F4J_PHO
 python -m benchmarks.plumbline.audit "$R" "${studies[@]}" --out "$R/checks.json"
 python -m benchmarks.plumbline.compare "$R/scores.csv.gz" --out "$R/report.json"
 python -m benchmarks.plumbline.timing "$R/flexible" "$R/scores.csv.gz" --out "$R/latency.json"
 ```
+
+Two expensive cases benefit from different scheduling. A single worker evaluates all poses of `w1975` so PoseBusters can reuse its cached conformer energies. Multiple workers evaluate the poses of `8F4J_PHO` in parallel. Earlier studies split both cases across workers or used the ordinary queue for `w1975`. These options assign jobs after the timer stops. All runs use the same physical checks, RMSD cutoff and case list.
 
 The [comparison](compare.py) pairs the predictions with the same cases in the [CPU control ledger](../trim/evidence/controls.csv.gz). It resamples receptor groups within each benchmark 10,000 times. The confidence intervals describe the variability of paired results across groups. They do not correct for trying multiple methods during development. The timing comparison uses the 2,766 cases with timing records for every CPU control. All 2,772 cases remain in the accuracy denominator.
 

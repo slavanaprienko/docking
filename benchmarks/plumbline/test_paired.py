@@ -48,6 +48,20 @@ class Landfall(unittest.TestCase):
 
 
 class Tandem(unittest.TestCase):
+    def test_scheduling_keeps_the_roster_and_cannot_assign_a_case_twice(self):
+        from benchmarks.box.judge import schedule
+
+        pairs = {("p", "a"), ("p", "c"), ("q", "b"), ("q", "z")}
+        self.assertEqual(schedule(pairs, [], []), ([], [], sorted(pairs)))
+        batch, split, ordinary = schedule(pairs, ["p/c"], ["q/b"])
+        self.assertEqual(batch, [("q", "b")])
+        self.assertEqual(split, [("p", "c")])
+        self.assertEqual(ordinary, [("p", "a"), ("q", "z")])
+        with self.assertRaises(ValueError):
+            schedule(pairs, ["p/a"], ["p/a"])
+        with self.assertRaises(ValueError):
+            schedule(pairs, [], ["p/b"])
+
     def test_shortlist_requires_joint_success_and_exact_file_order(self):
         import csv
         import gzip

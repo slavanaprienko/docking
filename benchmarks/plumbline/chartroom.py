@@ -244,6 +244,36 @@ def summarize(table, scores, cases, *, column):
     return result
 
 
+def contrasts(table, scores, cases, *, column, pair, repeats=20000):
+    """Assess the paired hit difference for cases without a graph match."""
+    from .compare import group_effects
+    from .stability import evaluate
+
+    left, right = pair
+    require(left != right and {left, right} <= scores.keys(), "Unknown comparison")
+    identity, labels = read(table, cases)
+    result = {}
+    for name, eligible in (
+        ("different_graph", set(LEVELS) - {"same_graph"}),
+        ("new_core", {"new_core"}),
+    ):
+        sample = {
+            k: c for k, c in cases.items() if labels[identity[k]][column] in eligible
+        }
+        a, b = ({k: scores[m][k] for k in sample} for m in (left, right))
+        estimate = evaluate(sample, b, {left: a}, repeats=repeats)[left]
+        result[name] = dict(
+            method=left,
+            against=right,
+            n=len(sample),
+            difference_pp=estimate["delta_pp"],
+            interval_pp=estimate["marginal"],
+            repeats=repeats,
+            **group_effects(cases, b, a, sample),
+        )
+    return result
+
+
 def analyze(args):
     from benchmarks.box.report import outcomes, registration
     from benchmarks.pareto.study import read as rows
@@ -264,6 +294,14 @@ def analyze(args):
             data["graphs"],
             *(data["methods"][method]["hits"] for method in args.methods),
         )
+    if args.contrast:
+        differences = contrasts(
+            args.table, controls | scores, cases,
+            column=int(args.including_validation), pair=args.contrast,
+        )
+        for label, data in differences.items():
+            values[label]["contrast"] = data
+            print(label, data["difference_pp"], data["interval_pp"])
     if args.out:
         args.out.write_text(json.dumps(values, sort_keys=True, indent=2) + "\n")
 
@@ -284,6 +322,7 @@ if __name__ == "__main__":
     c.add_argument("scores", type=Path, nargs="+")
     c.add_argument("--table", type=Path, default=HERE / "evidence/chartroom.csv.gz")
     c.add_argument("--including-validation", action="store_true")
+    c.add_argument("--contrast", nargs=2, metavar=("METHOD", "CONTROL"))
     c.add_argument("--methods", nargs="+", default=["lagoon/first", "GNINA default"])
     c.add_argument("--out", type=Path)
     c.set_defaults(fn=analyze)

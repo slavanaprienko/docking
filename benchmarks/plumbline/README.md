@@ -104,7 +104,7 @@ The [pilot](evidence/pilot.csv.gz) compared scores on a shared search. Unmodifie
 
 The [training roster](../box/training/roster.jsonl.gz) excludes all 2,437 benchmark PDB identifiers. The same ligand can still appear in another structure. We [compared the heavy-atom connectivity](PROTOCOL.md#ligand-overlap) of each query with every ligand in the training partition. On the 225 cases with a match, Lagoon and GNINA default tied at 128 hits each. On the 2,547 remaining cases, Lagoon led 1,033 to 935.
 
-We also removed cases where the rings and their connecting chains had the same topology as any ligand in **either training or validation**, even with different elements or bond orders. Among the 781 cyclic cases left, Lagoon led 315 to 267. Giving each of the 249 distinct query graphs equal weight gave 45.1% versus 39.5%. These [subsets](evidence/chartroom.csv.gz) measure overlap with our own data. Related proteins and similar compounds can remain, and GNINA has its own training history.
+We also removed cases where the rings and their connecting chains had the same topology as any ligand in **either training or validation**, even with different elements or bond orders. Among the 781 cyclic cases left, Lagoon led 315 to 267. Giving each of the 249 distinct query graphs equal weight gave 45.1% versus 39.5%. The pooled lead of 6.15 points had a wide 95% interval when we resampled the 169 receptor groups (−2.04 to +12.34). These [subsets](evidence/chartroom.csv.gz) measure overlap with our own data. Related proteins and similar compounds can remain, and GNINA has its own training history.
 
 ## Check the results
 

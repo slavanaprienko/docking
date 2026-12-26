@@ -411,14 +411,17 @@ E=benchmarks/plumbline/evidence
 python -m benchmarks.plumbline.chartroom audit "$R/inputs" "$R/graphs.csv.gz" "$R/reuse.csv.gz"
 cmp <(gzip -cd "$R/reuse.csv.gz") <(gzip -cd "$E/chartroom.csv.gz")
 python -m benchmarks.plumbline.chartroom report "$E"/{headland,wherry}.csv.gz \
-  --methods lagoon/first 'GNINA default' schooner/first launch/first 'AutoDock Vina' --out "$R/training.json"
+  --methods lagoon/first 'GNINA default' schooner/first launch/first 'AutoDock Vina' \
+  --contrast lagoon/first 'GNINA default' --out "$R/training.json"
 python -m benchmarks.plumbline.chartroom report "$E/headland.csv.gz" \
-  --including-validation --out "$R/corpus.json"
+  --including-validation --contrast lagoon/first 'GNINA default' --out "$R/corpus.json"
 ```
 
 The inventory contains 6,628 distinct training graphs and 8,789 across both partitions. The benchmark queries have 977 distinct graphs. We compare the largest connected heavy-atom component using element and connectivity. Bond order, stereochemistry, charge and isotope labels do not affect a match. We remove terminal branches repeatedly to obtain the rings and the chains connecting them. A generic core ignores element types as well.
 
 Each graph gets the first matching category in this order. `same_graph` matches the full graph, `same_core` matches the element-specific core, `generic_core` matches only its topology and `new_core` has no topology match. Acyclic molecules have no core and get a separate category unless their full graph matches. Two summaries combine categories. `different_graph` includes every case without a full match and `different_typed_core` combines `generic_core` with `new_core`. To measure sensitivity to repeated queries, we average hit rates within each graph and then average these rates equally.
+
+The optional contrast uses 20,000 paired resamples of whole receptor groups within each benchmark. The two reported 95% intervals refer to individual comparisons on the chosen subsets. They do not account for the choice of model or subset.
 
 ## Reference ligands in the receptor file
 

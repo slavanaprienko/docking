@@ -1,0 +1,65 @@
+"""Run a measured Plumbline configuration on a new query.
+
+The named settings are ordinary docking arguments. This entry point reads
+the specified input molecules and frozen coefficients only. Its tests match
+each configuration to the corresponding record in the timing study.
+"""
+
+from argparse import ArgumentParser
+from pathlib import Path
+
+from docking.plumbline.__main__ import add_inputs, add_settings, run
+
+WEIGHTS = Path(__file__).resolve().parent / "weights"
+FLEX = ("--basin", "mode", "--flexible")
+DRIFT = (*FLEX, "--drift")
+MIXED = ("--sampling", "mixed")
+HALF = (*MIXED, "--budget", "half")
+GRIDS = (*HALF, "--spacing", "0.60", *DRIFT)
+REACH = (*MIXED, "--basin", "medoid", "--flexible", "--drift")
+
+# Name, contact equation and remaining settings. The common force field, when
+# present, is used for two steps. No per-target choices enter this list.
+PROFILES = {
+    "core": ("core",),
+    "full": ("full",),
+    "skiff": ("skiff", "--basin", "equal"),
+    "rigid": ("wake", "--basin", "mode"),
+    "flexible": ("wake", *FLEX),
+    "rings": ("wake", "--sampling", "rings", *FLEX),
+    "mixed": ("wake", *MIXED, *FLEX),
+    "caravel": ("caravel", *MIXED, *FLEX),
+    "hybrid": ("caravel", *GRIDS),
+    "twin": ("caravel", *HALF, "--shortlist", "128", *DRIFT),
+    "shoal": ("caravel", "--spacing", "0.60", "--shortlist", "384", *DRIFT),
+    "reach": ("caravel", *REACH),
+    "shroud": ("caravel", *MIXED, *FLEX, "--strain-guard"),
+    "tack": ("tack", *GRIDS),
+    "safeguard": ("tack", *GRIDS, "--strain-guard"),
+    "steered": ("tack", *GRIDS, "--current", "shifted"),
+}
+
+
+def settings(name, namespace=None):
+    model, *args = PROFILES[name]
+    flags = ["--weights", str(WEIGHTS / (model + ".json")), *args]
+    if "--flexible" in args or name == "rigid":
+        flags.extend(("--force", str(WEIGHTS / "force.json"), "--steps", "2"))
+    p = ArgumentParser(allow_abbrev=False)
+    add_settings(p)
+    return p.parse_args(flags, namespace=namespace)
+
+
+def main():
+    p = ArgumentParser(description=__doc__, allow_abbrev=False)
+    p.add_argument("profile", choices=sorted(PROFILES))
+    add_inputs(p)
+    args = p.parse_args()
+    try:
+        run(settings(args.profile, args))
+    except (OSError, RuntimeError, ValueError) as exc:
+        p.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

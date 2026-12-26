@@ -63,6 +63,15 @@ python -m benchmarks.plumbline.halyard "$R/corpus" "$P" "$R/tack/full.json" \
 python -m benchmarks.plumbline.contrast "$R/abridge.json" mode/bend2 "$R/bendall.json" mode/bend2
 ```
 
+The [training flags](evidence/membership.csv.gz) identify which rows were eligible for the score and the force field. Every index points to a training row in the registered list. To verify a fit, reconstruct the ordered list of pairs for its prefix and compare the SHA-256 digest and count with the training receipt. For example, the following command verifies both the 7,063-example Cove fit and the 3,280-example force fit.
+
+```bash
+python -m benchmarks.plumbline.membership benchmarks/plumbline/evidence/membership.csv.gz \
+  "$W/cove.run.json" "$W/force.run.json"
+```
+
+After generating all 44,628 pools, use a fresh output filename and add `--source "$P"` to reconstruct the flags from the searches. The score needs at least two poses with a spread in RMSD of at least 0.25 Å and one candidate within 4 Å. The force fit needs a candidate within 3.3 Å.
+
 ## Separate measurements from fitted weights
 
 The [calibration study](calibration.py) freezes all weights before opening the validation cases. Its 16-term equation uses the same signed features as the equal-weight control and is exported as `dory.json`. The 367-term fit uses nested training sets. The [Nacre study](decompose.py) repeats this type of comparison on the larger equation. Each refit sees the same training poses nominated with the same initial equation. At validation, the physical terms alone can score each candidate independently of the other poses and the box. The original search still uses the box to generate those candidates.
@@ -103,6 +112,42 @@ for score in caravel10 direct nacre-initial cove-initial tack nacre cove
 do
   python -m benchmarks.plumbline.halyard "$R/corpus" "$P" "$R/$score/full.json" \
     "$W/force.json" "$R/$score-validation.json" --workers 7 --limit 10000
+done
+```
+
+Scull and Lugsail use subsets of these same measurements. Each equation selects its own difficult training alternatives for a second fit.
+
+```bash
+python -m benchmarks.plumbline.fit "$P" "$R/compact" --kinds scull lugsail --add caravel nacre cove \
+  --limit 10000 --ridge .033 --workers 6 --threads 5
+for kind in scull lugsail
+do
+  python -m benchmarks.plumbline.fit "$P" "$R/$kind" --kinds "$kind" --add caravel nacre cove \
+    --limit 10000 --ridge .018 --marginal .80 --steps 160 --workers 5 --threads 4 \
+    --prior "$R/compact/$kind.json"
+  python -m benchmarks.plumbline.halyard "$R/corpus" "$P" "$R/$kind/$kind.json" \
+    "$W/force.json" "$R/bend-$kind.json" --limit 10000 --workers 7
+done
+```
+
+To test possible water bridges, use solvent exposure and omit agreement between poses from both models. Each refit below uses its own previous score to choose alternatives in the training lists. The validation control in this comparison differs from the public Jetty model, which used a common Nacre prior in the feature study.
+
+```bash
+python -m benchmarks.plumbline.extend "$P" littoral --corpus "$R/corpus" --workers 3 --limit 10000
+for kind in jetty littoral
+do
+  terms=(caravel nacre)
+  if [ "$kind" = littoral ]; then terms+=(littoral); fi
+  python -m benchmarks.plumbline.fit "$P" "$R/${kind}10" --kinds full --add "${terms[@]}" \
+    --limit 10000 --ridge .033 --workers 4 --threads 4
+  python -m benchmarks.plumbline.fit "$P" "$R/${kind}tack" --kinds full --add "${terms[@]}" \
+    --limit 10000 --ridge .018 --marginal .8 --steps 160 --workers 4 --threads 4 \
+    --prior "$R/${kind}10/full.json"
+  for suffix in 10 tack
+  do
+    python -m benchmarks.plumbline.halyard "$R/corpus" "$P" "$R/$kind$suffix/full.json" \
+      "$W/force.json" "$R/bend-$kind$suffix.json" --workers 5 --limit 10000
+  done
 done
 ```
 

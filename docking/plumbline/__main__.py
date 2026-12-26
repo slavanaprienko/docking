@@ -164,8 +164,8 @@ def run(args):
     )
 
 
-def main():
-    p = ArgumentParser(description=__doc__)
+def add_inputs(p):
+    """Arguments that refer to the user's molecules and output only."""
     p.add_argument("--receptor", type=Path, required=True)
     p.add_argument("--ligand", type=Path, required=True)
     p.add_argument("--chain")
@@ -176,6 +176,10 @@ def main():
     )
     p.add_argument("--center", type=float, nargs=3, required=True)
     p.add_argument("--size", type=float, nargs=3, required=True)
+    p.add_argument("--out", type=Path, required=True)
+
+
+def add_settings(p):
     p.add_argument("--budget", choices=BUDGETS, default="full")
     p.add_argument(
         "--spacing",
@@ -206,7 +210,6 @@ def main():
         help="Use the starting ligand, an expanded conformer search or both",
     )
     p.add_argument("--modes", type=int, choices=range(1, 10), default=9)
-    p.add_argument("--out", type=Path, required=True)
     p.add_argument("--force", type=Path, help="Leeway contact-force coefficients")
     p.add_argument(
         "--cofactors",
@@ -241,6 +244,12 @@ def main():
     g.add_argument(
         "--native", action="store_true", help="Only report native energy minima"
     )
+
+
+def main():
+    p = ArgumentParser(description=__doc__)
+    add_inputs(p)
+    add_settings(p)
     args = p.parse_args()
     try:
         run(args)

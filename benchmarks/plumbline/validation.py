@@ -113,6 +113,17 @@ NOMINATIONS = {
     for step in ("available", "raw", "start/mode")
 }
 NOMINATIONS["pool"] = ("testlaunch", "pool")
+COMPACT = {
+    name + "_" + step: (filename, "mode/" + kind)
+    for name, filename in (
+        ("wake", "bend10"),
+        ("scull", "bend-scull"),
+        ("lugsail", "bend-lugsail"),
+        ("tack", "bend10tack"),
+        ("cove", "bend-covetack"),
+    )
+    for step, kind in (("vote", "base"), ("moved", "bend2"))
+}
 CONTOUR = {
     name + "_" + step: (filename, "mode/" + kind)
     for name, filename in (
@@ -125,6 +136,22 @@ CONTOUR = {
         ("mined_both", "cove-tack-ext"),
     )
     for step, kind in (("vote", "base"), ("moved", "bend2"))
+}
+VOLUME = {
+    name + "_" + step: (filename, "mode/" + kind)
+    for name, filename in (
+        ("tack", "abridge"),
+        ("lugsail", "lugsail-ext"),
+        ("cove", "cove-tack-ext"),
+        ("pearl", "pearl-ext"),
+        ("sandbar", "sandbar-ext"),
+    )
+    for step, kind in (("vote", "base"), ("moved", "bend2"))
+}
+COVERAGE = {
+    name + "_" + key: ("diag-" + name, key)
+    for name in ("nacretack", "covetack")
+    for key in ("complete", "first_9", "first_50", "first_128", "pool")
 }
 DECOMPOSE = {
     k: ("decompose", k)
@@ -175,10 +202,16 @@ STUDIES = {
     "water": WATER,
     "backstay": BACKSTAY,
     "nominations": NOMINATIONS,
+    "compact": COMPACT,
+    "volume": VOLUME,
+    "coverage": COVERAGE,
     "contour": CONTOUR,
 }
-LARGE = {"scale", "calibration", "surface", "decompose", "voting", "contour"}
-PREFIX = {"fits", "direct", "water"}
+LARGE = {
+    "scale", "calibration", "surface", "decompose", "voting", "contour",
+    "volume", "coverage",
+}
+PREFIX = {"fits", "direct", "water", "compact"}
 
 
 def cases(name):
@@ -334,6 +367,28 @@ if __name__ == "__main__":
         pairs = [
             ("jetty" + fit + "_" + step, "littoral" + fit + "_" + step)
             for fit in ("10", "tack")
+            for step in ("vote", "moved")
+        ]
+    elif args.study == "coverage":
+        keys = ("complete", "first_9", "first_50", "first_128", "pool")
+        for name in ("nacretack", "covetack"):
+            cols = [observations[name + "_" + key] for key in keys]
+            for pair in cols[0]:
+                values = [col[pair][1] for col in cols]
+                if values != sorted(values):
+                    raise ValueError("A larger shortlist lost a hit")
+        if observations["nacretack_pool"] != observations["covetack_pool"]:
+            raise ValueError("Different validation pools")
+        pairs = [("nacretack_" + key, "covetack_" + key) for key in keys]
+    elif args.study in {"compact", "volume"}:
+        methods = (
+            [("wake", "scull"), ("scull", "lugsail"), ("wake", "lugsail")]
+            if args.study == "compact"
+            else [("pearl", "sandbar"), ("cove", "sandbar")]
+        )
+        pairs = [
+            (a + "_" + step, b + "_" + step)
+            for a, b in (*methods, ("tack", "lugsail"), ("lugsail", "cove"))
             for step in ("vote", "moved")
         ]
     elif args.study in {"direct", "contour"}:

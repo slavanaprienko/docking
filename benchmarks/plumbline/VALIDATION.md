@@ -151,6 +151,37 @@ On the middle row the solvent terms gained 395 cases and lost 296 (+0.83 percent
 
 In the solvent model, scaling up the training data gained 264 cases and lost 243 (+0.18 points, −0.48 to +0.92). The larger fit helped some proteins and hurt others. The evidence for adding solvent exposure was stronger than the evidence for increasing the number of training cases.
 
+### How small can the equation be?
+
+On [the same 2,707 cases](evidence/compact.csv.gz), Lugsail recovered 67 more first poses than Wake with three fewer weights. The difference was already 58 cases before moving any atoms. The scores below use the same search candidates, voting rule and force correction. Their fitting procedures differ, so the comparison measures the complete scoring equations.
+
+| Equation | Score weights | After voting | After two force updates |
+|---|---:|---:|---:|
+| Wake | 413 | 853 | 908 |
+| Scull | 302 | 881 | 936 |
+| Lugsail | 410 | 911 | 975 |
+| Tack | 917 | 894 | 946 |
+| Cove | 893 | 947 | 1,004 |
+
+Scull and Lugsail both measure solvent exposure and the fit between surfaces. Adding one band of 108 chemical contact terms to Scull gained 107 cases and lost 68 (+1.44 percentage points, 95% interval +0.34 to +2.45). Lugsail trailed Cove by 29 recoveries. The interval for Cove's advantage extended from −0.15 to +2.45 points. The comparison with Wake was clearer, at +2.48 points for Lugsail (+1.21 to +4.20).
+
+### Is search or ranking limiting recovery?
+
+We scored every candidate in [11,965 validation cases](evidence/coverage.csv.gz) with the two refitted surface equations. Each count asks whether any candidate in the specified set was within 2 Å, before voting or moving the ligand. Both rows use the same single search.
+
+| Score | First | Top 9 | Top 50 | Top 128 | Entire search |
+|---|---:|---:|---:|---:|---:|
+| Nacre | 3,900 | 6,204 | 7,638 | 8,167 | 8,674 |
+| Cove | 4,000 | 6,250 | 7,696 | 8,218 | 8,674 |
+
+Cove's first choice missed 7,965 cases. In 4,218 of them a good candidate was already in the first 128. Another 456 had one deeper in the search. The remaining 3,291 included four failed searches. The physical validity of these candidates is unknown.
+
+### Can a water molecule bridge a gap?
+
+[Littoral](../../docking/plumbline/littoral.py) searches for a position where a water molecule could connect two polar groups without colliding with their neighbors. It uses no observed water coordinates. We added 48 terms to the 859-term solvent equation that omits agreement between poses. In both conditions we refitted the score.
+
+On [2,707 validation cases](evidence/water.csv.gz), possible water bridges increased recovery from 978 to 987. With training focused on difficult poses, the count rose from 984 to 989. The latter gain consisted of 32 wins and 27 losses (+0.18 points, 95% interval −0.38 to +0.70). We have little evidence that these additional calculations improve pose recovery.
+
 ## Which contacts should the score use?
 
 The same two searches produced all the candidates below. We measured contacts at the original coordinates and again after two force updates. In each column we ranked the poses with a different combination of these measurements. Every prediction still received the force updates and local averaging. The [paired records](evidence/backstay.csv.gz) cover 1,600 cases across 119 protein accessions.
@@ -186,6 +217,9 @@ python -m benchmarks.plumbline.validation backstay
 python -m benchmarks.plumbline.validation nominations
 python -m benchmarks.plumbline.validation direct
 python -m benchmarks.plumbline.validation surface
+python -m benchmarks.plumbline.validation water
+python -m benchmarks.plumbline.validation compact
+python -m benchmarks.plumbline.validation coverage
 ```
 
 The [reader](validation.py) verifies each ordered pair against the registered external validation split. The first cohort contains the validation rows from the first 10,000 entries. The second contains the next 1,600 validation rows. Each column records whether that method met the 2 Å criterion. The pool and top-k columns record whether any candidate in the specified set met it. Those columns are diagnostics and never enter the score. Each interval uses 10,000 paired bootstrap samples over accessions. They describe these data and do not adjust for the number of alternatives tried.

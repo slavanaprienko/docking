@@ -23,6 +23,8 @@ def summary(scores, *, repeats=10000, against=None, subset="all"):
     for k, case in cases.items():
         subsets[case.family].append(k)
         subsets["all"].append(k)
+        subsets["panel/" + k[0]].append(k)
+        subsets["extension" if k[0].endswith("-added") else "original"].append(k)
         if case.family != "PoseBusters":
             subsets["cross-docking"].append(k)
         subsets["source/" + case.site].append(k)

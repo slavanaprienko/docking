@@ -1,0 +1,173 @@
+"""Build the complete Markdown results tables from the verified ledgers."""
+
+from argparse import ArgumentParser
+from pathlib import Path
+
+from benchmarks.pareto.study import require
+from .__main__ import PROFILES
+from .compare import summary
+from .standings import FAMILIES, table
+
+HERE = Path(__file__).parent
+REPORT = HERE / "RESULTS.md"
+
+
+def studies(evidence):
+    return sorted(
+        f.with_name(f.name.removesuffix(".times.csv.gz"))
+        for f in evidence.glob("*.times.csv.gz")
+    )
+
+
+def name(row):
+    key = row["method"]
+    return "`" + key[:-6] + "`" if key.endswith("/first") else key
+
+
+def results(prefixes):
+    standings = table(prefixes, HERE / "weights")
+    files = [p.with_name(p.name + ".csv.gz") for p in prefixes]
+    paired = summary(files, against="GNINA default")
+    cases = paired["results"]
+    differences = {v["method"]: v for v in paired["contrasts"]}
+    require(set(differences) == {k + "/first" for k in PROFILES}, "Missing profile")
+    for row in standings:
+        data = cases[row["method"]]
+        require(
+            data["original"]["n"] == 2094
+            and data["extension"]["n"] == 678
+            and data["original"]["hit"] + data["extension"]["hit"] == row["valid"]
+            and data["cross-docking"]["hit"] == row["cross_docking"]
+            and data["independent"]["hit"] == row["independent"],
+            "Inconsistent partition",
+        )
+    return standings, cases, differences
+
+
+def render():
+    prefixes = studies(HERE / "evidence")
+    rows, cases, differences = results(prefixes)
+    lines = [
+        "# Box-only CPU results",
+        "",
+        "Each row is a complete run on the same 2,772 cases. The first pose must "
+        "fall within 2 Å of the experimental pose and pass all 20 physical checks. "
+        "Failures count as misses. The rows are sorted by valid recoveries, then by time.",
+        "",
+        "Use the name in the first column with [the example command](README.md#run-one-example). "
+        "The five control rows come from the [frozen CPU comparison](../trim/COMPARISON.md).",
+        "",
+        "## Valid first poses",
+        "",
+        "| Method | Hits | Recovery | Mean seconds | Astex 1,112 | PoseX-CD 926 | Wierbowski 356 | Tide 70 | PoseBusters 308 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for row in rows:
+        counts = " | ".join(str(row[k]) for k in FAMILIES)
+        lines.append(
+            f"| {name(row)} | {row['valid']:,} | {100 * row['valid'] / 2772:.2f}% "
+            f"| {row['mean_s']:.2f} | {counts} |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Original and additional cases",
+            "",
+            "The original and added columns sum to the total. The additions comprise 463 "
+            "PoseX-CD, 178 Wierbowski and 37 Tide cases. The other columns describe overlapping "
+            "subsets. The independent pockets use a different ligand to define the box. "
+            "The apo cases use a mapped site and the redocks use the experimental query centroid.",
+            "",
+            "| Method | Original 2,094 | Added 678 | PoseX original 463 | PoseX added 463 | Cross-docks 2,464 | Independent 2,229 | Apo 235 | Redocks 308 |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
+    columns = (
+        "original",
+        "extension",
+        "panel/posex",
+        "panel/posex-added",
+        "cross-docking",
+        "independent",
+        "source/apo",
+        "PoseBusters",
+    )
+    for row in rows:
+        data = cases[row["method"]]
+        values = " | ".join(f"{data[key]['hit']:,}" for key in columns)
+        lines.append(f"| {name(row)} | {values} |")
+    lines.extend(
+        [
+            "",
+            "## Paired comparison with GNINA default",
+            "",
+            "A win means that the method recovered the first pose and GNINA missed it. "
+            "A loss is the reverse. The difference gives each case equal weight. "
+            "The 95% intervals use 10,000 paired bootstrap draws of receptor groups "
+            "within each benchmark. The last column gives each receptor group equal "
+            "weight across the whole panel. All differences are in percentage points.",
+            "",
+            "| Method | Wins | Losses | Difference | 95% interval | Group mean difference |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for row in rows:
+        if row["method"] in differences:
+            d = differences[row["method"]]
+            lo, hi = d["ci95_pp"]
+            lines.append(
+                f"| {name(row)} | {d['wins']} | {d['losses']} | {d['delta_pp']:+.2f} "
+                f"| {lo:+.2f} to {hi:+.2f} | {d['group_mean_pp']:+.2f} |"
+            )
+    lines.extend(
+        [
+            "",
+            "These benchmarks informed development. Intervals describe the observed "
+            "comparisons without adjustment for the number of configurations tried.",
+            "",
+            "## Cost and physical checks",
+            "",
+            "Each job used one CPU thread. Timings cover the complete command on the "
+            "2,766 cases with clocks for all controls. The hosts and concurrent loads "
+            "differed. Compare times with those differences in mind. "
+            "The [parameter count](ARCHITECTURE.md#what-counts-toward-the-limit) includes "
+            "fitted coefficients and numerical decision settings. External controls follow "
+            "their own conventions. The last column counts first poses within 2 Å that "
+            "failed one or more physical checks.",
+            "",
+            "| Method | Parameters | EPYC CPU | Median seconds | 95th percentile | Within 2 Å | Failed checks |",
+            "|---|---:|---|---:|---:|---:|---:|",
+        ]
+    )
+    for row in rows:
+        count = (row["coefficients"] + row["settings"]) or "Control"
+        cpu = row["processor"].split("EPYC ")[-1].split()[0]
+        lines.append(
+            f"| {name(row)} | {count} | {cpu} | {row['median_s']:.2f} "
+            f"| {row['p95_s']:.2f} | {row['near']:,} | {row['invalid_near']} |"
+        )
+    links = " · ".join(f"[{p.name}](evidence/{p.name}.json)" for p in prefixes)
+    lines.extend(
+        [
+            "",
+            "## Reproduce the tables",
+            "",
+            links,
+            "",
+            "Run `python -m benchmarks.plumbline.report --check` from the repository "
+            "root to verify the inputs and compare every table with its [source data](evidence). "
+            "The [protocol](PROTOCOL.md) explains how to rerun the experiments.",
+        ]
+    )
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    content = render()
+    if args.check:
+        require(REPORT.read_text() == content, "Results changed")
+    else:
+        REPORT.write_text(content)

@@ -1,0 +1,118 @@
+# Box-only CPU results
+
+Each row is a complete run on the same 2,772 cases. The first pose must fall within 2 Å of the experimental pose and pass all 20 physical checks. Failures count as misses. The rows are sorted by valid recoveries, then by time.
+
+Use the name in the first column with [the example command](README.md#run-one-example). The five control rows come from the [frozen CPU comparison](../trim/COMPARISON.md).
+
+## Valid first poses
+
+| Method | Hits | Recovery | Mean seconds | Astex 1,112 | PoseX-CD 926 | Wierbowski 356 | Tide 70 | PoseBusters 308 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `safeguard` | 1,102 | 39.75% | 5.49 | 346 | 450 | 90 | 32 | 184 |
+| `steered` | 1,102 | 39.75% | 7.24 | 349 | 460 | 83 | 29 | 181 |
+| `tack` | 1,088 | 39.25% | 5.49 | 344 | 448 | 83 | 30 | 183 |
+| `shroud` | 1,066 | 38.46% | 6.72 | 363 | 413 | 85 | 30 | 175 |
+| GNINA default | 1,063 | 38.35% | 52.78 | 345 | 392 | 96 | 31 | 199 |
+| `reach` | 1,056 | 38.10% | 7.47 | 358 | 414 | 82 | 30 | 172 |
+| `hybrid` | 1,053 | 37.99% | 5.74 | 347 | 416 | 86 | 28 | 176 |
+| `caravel` | 1,040 | 37.52% | 6.89 | 357 | 407 | 76 | 30 | 170 |
+| `rings` | 1,020 | 36.80% | 5.23 | 353 | 389 | 76 | 30 | 172 |
+| `mixed` | 1,014 | 36.58% | 6.82 | 345 | 394 | 72 | 28 | 175 |
+| `twin` | 1,010 | 36.44% | 5.64 | 317 | 412 | 74 | 28 | 179 |
+| `shoal` | 976 | 35.21% | 3.58 | 329 | 367 | 83 | 31 | 166 |
+| GNINA fast | 976 | 35.21% | 36.63 | 299 | 359 | 89 | 30 | 199 |
+| `flexible` | 939 | 33.87% | 3.39 | 322 | 359 | 63 | 30 | 165 |
+| `rigid` | 939 | 33.87% | 3.82 | 319 | 352 | 67 | 29 | 172 |
+| `full` | 893 | 32.22% | 3.23 | 314 | 320 | 62 | 25 | 172 |
+| `skiff` | 832 | 30.01% | 2.93 | 258 | 319 | 66 | 27 | 162 |
+| `core` | 794 | 28.64% | 2.94 | 272 | 268 | 66 | 22 | 166 |
+| smina | 675 | 24.35% | 43.26 | 187 | 244 | 59 | 27 | 158 |
+| AutoDock Vina | 665 | 23.99% | 53.18 | 172 | 258 | 52 | 24 | 159 |
+| QuickVina 2 | 644 | 23.23% | 22.13 | 178 | 246 | 52 | 24 | 144 |
+
+## Original and additional cases
+
+The original and added columns sum to the total. The additions comprise 463 PoseX-CD, 178 Wierbowski and 37 Tide cases. The other columns describe overlapping subsets. The independent pockets use a different ligand to define the box. The apo cases use a mapped site and the redocks use the experimental query centroid.
+
+| Method | Original 2,094 | Added 678 | PoseX original 463 | PoseX added 463 | Cross-docks 2,464 | Independent 2,229 | Apo 235 | Redocks 308 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `safeguard` | 791 | 311 | 209 | 241 | 918 | 877 | 41 | 184 |
+| `steered` | 792 | 310 | 211 | 249 | 921 | 881 | 40 | 181 |
+| `tack` | 781 | 307 | 207 | 241 | 905 | 865 | 40 | 183 |
+| `shroud` | 798 | 268 | 209 | 204 | 891 | 847 | 44 | 175 |
+| GNINA default | 800 | 263 | 200 | 192 | 864 | 816 | 48 | 199 |
+| `reach` | 785 | 271 | 207 | 207 | 884 | 842 | 42 | 172 |
+| `hybrid` | 771 | 282 | 198 | 218 | 877 | 837 | 40 | 176 |
+| `caravel` | 781 | 259 | 206 | 201 | 870 | 828 | 42 | 170 |
+| `rings` | 769 | 251 | 194 | 195 | 848 | 811 | 37 | 172 |
+| `mixed` | 766 | 248 | 197 | 197 | 839 | 807 | 32 | 175 |
+| `twin` | 739 | 271 | 198 | 214 | 831 | 791 | 40 | 179 |
+| `shoal` | 735 | 241 | 185 | 182 | 810 | 771 | 39 | 166 |
+| GNINA fast | 744 | 232 | 192 | 167 | 777 | 741 | 36 | 199 |
+| `flexible` | 722 | 217 | 188 | 171 | 774 | 738 | 36 | 165 |
+| `rigid` | 723 | 216 | 185 | 167 | 767 | 730 | 37 | 172 |
+| `full` | 686 | 207 | 155 | 165 | 721 | 684 | 37 | 172 |
+| `skiff` | 618 | 214 | 149 | 170 | 670 | 644 | 26 | 162 |
+| `core` | 621 | 173 | 132 | 136 | 628 | 601 | 27 | 166 |
+| smina | 514 | 161 | 125 | 119 | 517 | 504 | 13 | 158 |
+| AutoDock Vina | 501 | 164 | 134 | 124 | 506 | 493 | 13 | 159 |
+| QuickVina 2 | 482 | 162 | 126 | 120 | 500 | 488 | 12 | 144 |
+
+## Paired comparison with GNINA default
+
+A win means that the method recovered the first pose and GNINA missed it. A loss is the reverse. The difference gives each case equal weight. The 95% intervals use 10,000 paired bootstrap draws of receptor groups within each benchmark. The last column gives each receptor group equal weight across the whole panel. All differences are in percentage points.
+
+| Method | Wins | Losses | Difference | 95% interval | Group mean difference |
+|---|---:|---:|---:|---:|---:|
+| `safeguard` | 386 | 347 | +1.41 | -2.03 to +4.74 | -1.86 |
+| `steered` | 380 | 341 | +1.41 | -2.16 to +4.83 | -3.18 |
+| `tack` | 380 | 355 | +0.90 | -2.52 to +4.23 | -2.78 |
+| `shroud` | 365 | 362 | +0.11 | -3.51 to +3.48 | -3.91 |
+| `reach` | 361 | 368 | -0.25 | -3.80 to +3.04 | -4.80 |
+| `hybrid` | 366 | 376 | -0.36 | -3.89 to +2.82 | -4.43 |
+| `caravel` | 352 | 375 | -0.83 | -4.47 to +2.49 | -5.55 |
+| `rings` | 372 | 415 | -1.55 | -5.40 to +1.94 | -5.80 |
+| `mixed` | 348 | 397 | -1.77 | -5.16 to +1.37 | -5.75 |
+| `twin` | 365 | 418 | -1.91 | -5.48 to +1.20 | -4.90 |
+| `shoal` | 321 | 408 | -3.14 | -6.66 to -0.04 | -6.37 |
+| `flexible` | 313 | 437 | -4.47 | -8.29 to -1.13 | -8.60 |
+| `rigid` | 318 | 442 | -4.47 | -8.21 to -1.22 | -7.57 |
+| `full` | 296 | 466 | -6.13 | -10.82 to -2.08 | -8.87 |
+| `skiff` | 246 | 477 | -8.33 | -11.89 to -4.98 | -10.11 |
+| `core` | 236 | 505 | -9.70 | -13.35 to -6.35 | -10.38 |
+
+These benchmarks informed development. Intervals describe the observed comparisons without adjustment for the number of configurations tried.
+
+## Cost and physical checks
+
+Each job used one CPU thread. Timings cover the complete command on the 2,766 cases with clocks for all controls. The hosts and concurrent loads differed. Compare times with those differences in mind. The [parameter count](ARCHITECTURE.md#what-counts-toward-the-limit) includes fitted coefficients and numerical decision settings. External controls follow their own conventions. The last column counts first poses within 2 Å that failed one or more physical checks.
+
+| Method | Parameters | EPYC CPU | Median seconds | 95th percentile | Within 2 Å | Failed checks |
+|---|---:|---|---:|---:|---:|---:|
+| `safeguard` | 997 | 7702P | 5.10 | 9.49 | 1,157 | 55 |
+| `steered` | 999 | 7702P | 6.82 | 12.13 | 1,162 | 60 |
+| `tack` | 996 | 7702P | 5.10 | 9.31 | 1,157 | 69 |
+| `shroud` | 992 | 7702P | 6.42 | 11.15 | 1,121 | 55 |
+| GNINA default | Control | 9575F | 45.41 | 108.94 | 1,131 | 68 |
+| `reach` | 996 | 7713 | 7.15 | 12.35 | 1,130 | 74 |
+| `hybrid` | 996 | 7713 | 5.33 | 9.68 | 1,115 | 62 |
+| `caravel` | 991 | 7713 | 6.59 | 11.30 | 1,121 | 81 |
+| `rings` | 487 | 7713 | 4.86 | 8.94 | 1,083 | 63 |
+| `mixed` | 487 | 7713 | 6.53 | 11.22 | 1,072 | 58 |
+| `twin` | 997 | 7713 | 5.25 | 9.48 | 1,072 | 62 |
+| `shoal` | 997 | 7713 | 3.48 | 5.08 | 1,052 | 76 |
+| GNINA fast | Control | 9575F | 29.05 | 90.93 | 1,035 | 59 |
+| `flexible` | 487 | 7702P | 3.30 | 4.82 | 1,011 | 72 |
+| `rigid` | 487 | 7702P | 3.72 | 5.42 | 992 | 53 |
+| `full` | 367 | 7702P | 3.15 | 4.51 | 927 | 34 |
+| `skiff` | 100 | 7702P | 2.87 | 4.03 | 856 | 24 |
+| `core` | 89 | 7702P | 2.88 | 4.03 | 813 | 19 |
+| smina | Control | 9575F | 30.58 | 134.74 | 690 | 15 |
+| AutoDock Vina | Control | 9575F | 29.40 | 210.01 | 691 | 26 |
+| QuickVina 2 | Control | 9575F | 18.91 | 55.43 | 674 | 30 |
+
+## Reproduce the tables
+
+[clock](evidence/clock.json) · [compass](evidence/compass.json) · [fairway](evidence/fairway.json) · [guard](evidence/guard.json)
+
+Run `python -m benchmarks.plumbline.report --check` from the repository root to verify the inputs and compare every table with its [source data](evidence). The [protocol](PROTOCOL.md) explains how to rerun the experiments.

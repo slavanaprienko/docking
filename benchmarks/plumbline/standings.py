@@ -54,9 +54,9 @@ def record(cases, decisions, method, times, processor, coefficients, settings):
         "independent": hits["independent"],
         **{label: hits[label] for label in FAMILIES},
         "group_percent": round(100.0 * fmean(map(fmean, groups.values())), 2),
-        "mean_s": round(times["mean"], 3),
-        "median_s": round(times["median"], 3),
-        "p95_s": round(times["p95"], 3),
+        "mean_s": times["mean"],
+        "median_s": times["median"],
+        "p95_s": times["p95"],
         "processor": processor,
         "coefficients": coefficients,
         "settings": settings,
@@ -114,4 +114,7 @@ if __name__ == "__main__":
         lineterminator="\n",
     )
     output.writeheader()
-    output.writerows(rows)
+    for row in rows:
+        for k in ("mean_s", "median_s", "p95_s"):
+            row[k] = round(row[k], 3)
+        output.writerow(row)

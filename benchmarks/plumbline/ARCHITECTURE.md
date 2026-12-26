@@ -50,6 +50,15 @@ Reach uses the **same 985 fitted coefficients** as Caravel and the same search. 
 
 Shoal runs one search at a grid spacing of 0.60 Å. It uses the search, box, shape and pair terms to shortlist 384 candidates. Only these candidates need the more expensive packing and chemical measurements. The final equation reuses the same coefficients. The shortlist size costs one setting. Twin uses the same approach with two half searches, both at 0.375 Å, and a shortlist of 128.
 
+## What made the difference on the public panels?
+
+Tack uses the same 917 terms as Caravel. It fits the weights on 7,063 cases and uses its first fit to select difficult alternatives for a second pass. In the [two-grid comparison](RESULTS.md), the original equation recovered 1,053 valid first poses. Changing the weights raised this to 1,088. The same force field and neighborhood rules apply to both.
+
+Two changes brought Tack to 1,102. Each is a separate configuration.
+
+* **Safeguard** uses [Shroud](../../docking/plumbline/shroud.py) after ranking. When the ligand is severely strained, a restrained UFF minimization adjusts its internal geometry. We check stereochemistry and can translate or rotate the ligand to resolve clashes. This step leaves the receptor fixed. The [paired audit](protection.py) found no rank changes in 2,772 cases. It takes one decision setting, bringing the count to 997.
+* **Steered** adds a search at 0.45 Å spacing with a different seed. [Undertow](../../docking/plumbline/undertow.py) uses the radial part of the 68-coefficient force field to bias the search grid. It adds three settings for seed offset, spacing and force strength. The total is 999. No ligand strain minimization runs in this configuration.
+
 ## Surface fit and mechanical constraints
 
 [Cove](../../docking/plumbline/cove.py) asks whether the exposed patches on the ligand and protein fit together. We sample each atom's van der Waals surface at 64 points. For each point exposed to the opposite binding partner, we measure the gap, how well the two surfaces face each other and how much they overlap. The contact weight falls to zero at a gap of 1.6 Å. The full Cove equation includes Nacre's separate measurements of solvent exposure. The two sets of surface terms replace the two outermost bands of distance measurements.

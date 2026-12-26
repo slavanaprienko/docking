@@ -264,6 +264,120 @@ class Fit(unittest.TestCase):
 
 
 class Verification(unittest.TestCase):
+    def test_fit_receipts_reconstruct_training_only_digests(self):
+        import json
+
+        from .membership import eligible, selection, verify
+
+        root = Path(__file__).parent
+        chosen = selection(
+            root / "evidence/membership.csv.gz", mixed=False, limit=44628
+        )
+        self.assertEqual(len(chosen["energy"]), 31658)
+        self.assertEqual(len(chosen["force"]), 30748)
+        receipts = sorted((root / "weights").glob("*.run.json"))
+        self.assertGreaterEqual(len(receipts), 20)
+        for file in receipts:
+            receipt = json.loads(file.read_bytes())
+            if "criterion" in receipt:
+                continue
+            with self.subTest(file=file.name):
+                method, count = verify(chosen, receipt)
+                self.assertEqual(count, receipt["train"])
+                with self.assertRaises(ValueError):
+                    verify(dict(chosen, **{method: chosen[method][1:]}), receipt)
+        with self.assertRaises(ValueError):
+            eligible({"split": "valid"}, root=root)
+
+    def test_after_ranking_guard_cannot_explain_a_candidate_change(self):
+        from .protection import changed, check_case
+
+        config = dict(identity=dict(weights="one", forces="two"))
+        guard = dict(config, strain_guard=True)
+        wall = dict(config, wall={"contact": 0.75})
+        self.assertEqual(changed(config, guard), "strain")
+        self.assertEqual(changed(config, wall), "cofactor")
+        with self.assertRaises(ValueError):
+            changed(config, dict(guard, spacing=0.5))
+        with self.assertRaises(ValueError):
+            changed(config, dict(wall, strain_guard=True))
+
+        row = dict(
+            status=0,
+            candidates=2,
+            structural_atoms=0,
+            strain_adjusted_ranks=[],
+            methods={"first": dict(selected=[0, 1], pose="first")},
+        )
+        repaired = dict(
+            row,
+            strain_adjusted_ranks=[1],
+            methods={"first": dict(selected=[0, 1], pose="changed")},
+        )
+        self.assertEqual(check_case(row, repaired, "strain")["changed_first_pose"], 1)
+        with self.assertRaises(ValueError):
+            check_case(row, dict(repaired, strain_adjusted_ranks=[2]), "strain")
+        swapped = dict(row, methods={"first": dict(selected=[1, 0], pose="second")})
+        for policy in ("strain", "cofactor"):
+            with self.assertRaises(ValueError):
+                check_case(row, swapped, policy)
+        result = check_case(row, dict(swapped, structural_atoms=1), "cofactor")
+        self.assertEqual(result["changed_first_id"], 1)
+
+    def test_short_commands_reproduce_complete_clocked_configurations(self):
+        import json
+
+        from benchmarks.pareto.stage import sha
+        from docking.plumbline.bollard import Wall
+        from docking.plumbline.rank import rule
+        from docking.plumbline.spindrift import Drift
+        from docking.plumbline.undertow import CURRENTS
+        from .__main__ import PROFILES, WEIGHTS, settings
+        from .audit import verify_identity
+
+        evidence = Path(__file__).parent / "evidence"
+        found = set()
+        for timings in sorted(evidence.glob("*.times.csv.gz")):
+            meta = timings.with_name(
+                timings.name.removesuffix(".times.csv.gz") + ".json"
+            )
+            for key, record in json.loads(meta.read_bytes())["protocols"].items():
+                name = key.removesuffix("/first")
+                self.assertNotIn(name, found)
+                found.add(name)
+                config = settings(name)
+                for attr in (
+                    "budget",
+                    "sampling",
+                    "seed",
+                    "modes",
+                    "spacing",
+                    "shortlist",
+                    "fraction",
+                    "steps",
+                    "flexible",
+                    "strain_guard",
+                ):
+                    self.assertEqual(
+                        getattr(config, attr), record.get(attr), (key, attr)
+                    )
+                for attr, expected in {
+                    "basin": vars(rule(config.basin)) if config.basin else None,
+                    "drift": vars(Drift()) if config.drift else None,
+                    "wall": vars(Wall()) if config.cofactors else None,
+                    "current": vars(CURRENTS[config.current])
+                    if config.current
+                    else None,
+                }.items():
+                    self.assertEqual(expected, record.get(attr), (key, attr))
+                self.assertEqual(sha(config.weights), record["identity"]["weights"])
+                self.assertEqual(
+                    sha(config.force) if config.force else None,
+                    record["identity"]["forces"],
+                )
+                self.assertLess(verify_identity(record, WEIGHTS), 1000)
+        self.assertEqual(found, set(PROFILES))
+
     def test_physical_failures_against_a_frozen_control(self):
         from .changes import paired
 
@@ -325,6 +439,27 @@ class Verification(unittest.TestCase):
                 "GNINA fast": 976,
             },
         )
+
+    def test_original_and_extension_results_stay_separate(self):
+        from .compare import summary
+
+        evidence = Path(__file__).parent / "evidence"
+        report = summary(
+            [evidence / "guard.csv.gz"], against="GNINA default", repeats=50
+        )
+        for method, original, added, human, extension in (
+            ("safeguard/first", 791, 311, 209, 241),
+            ("GNINA default", 800, 263, 200, 192),
+        ):
+            r = report["results"][method]
+            self.assertEqual(r["original"]["n"], 2094)
+            self.assertEqual(r["extension"]["n"], 678)
+            self.assertEqual(r["original"]["hit"], original)
+            self.assertEqual(r["extension"]["hit"], added)
+            self.assertEqual(r["all"]["hit"], original + added)
+            self.assertEqual(r["panel/posex"]["hit"], human)
+            self.assertEqual(r["panel/posex-added"]["hit"], extension)
+            self.assertEqual(r["PoseX-CD"]["hit"], human + extension)
 
     def test_paired_denominator_and_grouping(self):
         left = {i: ({"family": int(i >= 3)}, i == 3) for i in range(4)}

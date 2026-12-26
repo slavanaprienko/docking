@@ -2,6 +2,17 @@
 
 [Trim CPU engine](../docking/refine/README.md) · [Mooring GPU engine](../docking/gpu/README.md) · [Benchmark results](../benchmarks/trim/COMPARISON.md) · [Reproduce the comparison](../benchmarks/trim/README.md)
 
+## Plumbline
+
+Plumbline ranks poses with a weighted sum of contact, surface and geometry measurements. The fitted equation and the coordinate adjustments use no decision trees or neural networks. The native search supplies the candidates. The model can combine evidence from neighboring poses before it selects the winner.
+
+| Question | Where to look |
+|---|---|
+| Which coefficients selected a pose? | [Run with `--explain`](workflows.md#plumbline-cpu-docking) |
+| What counts toward the parameter budget? | [Equations, motion and settings](../benchmarks/plumbline/ARCHITECTURE.md#what-counts-toward-the-limit) |
+| How much comes from fitting? | [Comparisons on the same coordinates](../benchmarks/plumbline/VALIDATION.md#physics-and-fitting) |
+| What data entered each fit? | [Training protocol](../benchmarks/plumbline/PROTOCOL.md#independent-structures-for-fitting) and [fit records](../benchmarks/plumbline/weights/) |
+
 ## Trim
 
 The C++ search proposes ligand conformations and placements in a known binding pocket. A learned native score ranks the candidate poses. Sprint uses that ranking with an optional adjustment for a reference ligand. The other profiles rescore candidates and compare competing poses. All four use [Fender](../docking/refine/fender.py) by default to repair severe clashes and internal strain.

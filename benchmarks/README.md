@@ -4,6 +4,8 @@ This directory holds evaluation code, test fixtures, model inputs and archived s
 
 | Question | Evidence |
 | --- | --- |
+| How far can a box-only CPU engine go with fewer than 1,000 parameters? | [Plumbline results](plumbline/README.md), [architecture](plumbline/ARCHITECTURE.md) and [experiments](plumbline/VALIDATION.md) |
+| How do I check the release tables? | [Reproduce the CPU measurements](plumbline/PROTOCOL.md) or check the saved results with `python -m benchmarks.plumbline.publication --check` |
 | How does Trim compare with other engines? | [CPU comparison](trim/COMPARISON.md) and [input checks](trim/README.md) |
 | Which profile should I choose? | [Profiles and search budgets](trim/COMPARISON.md) · [How Trim ranks poses](../docking/refine/README.md) |
 | What did the box-only models learn from? | [Training pairs, exclusions and model checks](box/README.md) |
@@ -11,7 +13,7 @@ This directory holds evaluation code, test fixtures, model inputs and archived s
 | How were the CPU and GPU poses selected? | [CPU studies](cpu/README.md), [Mooring and Lodestar](independent/README.md), [AlignDockBench](aligndock/README.md) |
 | What were the controls and the evaluation rules? | [Common protocol](https://github.com/slavanaprienko/docking-benchmarks/blob/main/docs/protocol.md), [archived results](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/ARCHIVE.md), [corrections](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/CORRECTIONS.md) |
 
-For the current release, see the [Trim CPU comparison](trim/COMPARISON.md) and [Mooring GPU results](independent/README.md). The experiments below document earlier versions and use their own datasets, settings and endpoints.
+For the current release, see the [Plumbline comparison](plumbline/RESULTS.md), [Trim CPU comparison](trim/COMPARISON.md) and [Mooring GPU results](independent/README.md). The experiments below document earlier versions and use their own datasets, settings and endpoints.
 
 ## Native development harness
 

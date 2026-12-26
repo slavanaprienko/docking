@@ -1,43 +1,40 @@
-# Docking 0.17.0
+# Docking 0.18.0
 
-Trim now ranks up to 24 candidate poses together when the pocket is defined by a search box alone. If you have a co-crystal structure with a different ligand in the same pocket, Trim can also use that ligand’s bound pose. We measured both modes with the same boxes.
+Plumbline docks one molecule in a known protein pocket on one CPU thread. Supply the protein, a query molecule and a box. A physics-inspired search generates candidate poses. A fitted equation ranks their contacts with the protein and strain within the ligand. You can inspect the contribution of each term to the winning pose.
 
-On 2,229 cross-docks with the same search boxes, **Trim Deep recovered 1,098 valid first poses (49.3%) with the reference ligand and 857 (38.4%) with the box alone**. That’s 241 additional recoveries.
+## Box-only docking
 
-Across all 2,772 cases, box-only Trim Deep recovered **39.2%** in **3.44 seconds** per case on average. GNINA default recovered 38.3% in 52.78 seconds.
+| CPU method | Counted parameters | Valid first poses | Mean seconds | AMD EPYC |
+|---|---:|---:|---:|---:|
+| Plumbline Lanyard | 969 | 1,209 / 2,772 (43.6%) | 7.95 | 7713 |
+| Plumbline Lugwall | 498 | 1,190 / 2,772 (42.9%) | 7.68 | 7713 |
+| GNINA default | External | 1,063 / 2,772 (38.3%) | 52.78 | 9575F |
+| GNINA fast | External | 976 / 2,772 (35.2%) | 36.63 | 9575F |
+| Plumbline Sprit | 100 | 971 / 2,772 (35.0%) | 4.92 | 7713 |
+| AutoDock Vina | External | 665 / 2,772 (24.0%) | 53.18 | 9575F |
 
-Using a reference ligand wherever one was available raised Trim Deep’s result across the full suite to **1,329 (47.9%)**, with a mean time of **4.67 seconds** per case.
+The box-only runs share the same receptor, query conformer and pocket definition. Each first pose must be within 2 Å of the experimental pose and pass all 20 PoseBusters checks before separate relaxation. Failures count as misses. Timings cover 2,766 shared cases. The machines and concurrent loads differ.
 
-## Four profiles, two pocket inputs
+Lanyard led GNINA default on four of five benchmarks. GNINA led by seven cases on Wierbowski. At 1 Å with the same checks, the overall counts were 371 and 370. The public benchmarks informed development. They measure performance on these cases, with no claim of an independent test on new protein families.
 
-| Trim profile | Box only | Mean s | Reference | Mean s |
-| --- | ---: | ---: | ---: | ---: |
-| Deep | 1,088 (39.2%) | 3.44 | 1,329 (47.9%) | 4.67 |
-| Cruise | 1,060 (38.2%) | 2.10 | 1,237 (44.6%) | 2.10 |
-| Scout | 901 (32.5%) | 1.72 | 1,105 (39.9%) | 1.80 |
-| Sprint | 439 (15.8%) | 1.21 | 774 (27.9%) | 1.24 |
+The [README](../README.md) covers the five benchmarks, Trim with and without a reference ligand, the separate Mooring GPU study and the limits of pose recovery as a measure of virtual screening. The [Plumbline study](../benchmarks/plumbline/README.md) includes all 41 measured configurations, the [parameter counts](../benchmarks/plumbline/ARCHITECTURE.md) and [controlled experiments](../benchmarks/plumbline/VALIDATION.md).
 
-Times are means for complete single-threaded commands on the same 2,766 cases. Six other cases failed preparation for at least one program before timing began. We requested up to nine poses and scored the first. A hit requires symmetry-aware heavy-atom RMSD ≤2 Å and all 20 PoseBusters checks before separate relaxation. Failures count as misses.
+## Try the new command
 
-The benchmark includes 2,464 cross-docks and 308 redocks. The reference column uses a different co-crystallized ligand on 2,229 cases and the box alone on the other 543.
-
-Box-only Deep recovered 25 more first poses than GNINA default. The 95% interval for the difference spans zero (−2.4 to +4.3 percentage points). Trim ran on an AMD EPYC 9654. The other engines ran separately on an AMD EPYC 9575F. The times reflect both the programs and the machines.
-
-## What changed
-
-- Scout, Cruise and Deep have a new box-only ranker, Passage. A tree model scores contacts and agreement across poses. A graph network estimates which ligand atoms fit well.
-- Cruise and Deep also predict small changes in position and torsion angles. The neural ensemble scores poses after those corrections. Sprint uses the native score.
-- The profile browser compares 12 settings per input mode. You can filter by benchmark, choose a mean time limit or inspect the speed–accuracy frontier for each mode. The [interactive chart](https://github.com/slavanaprienko/docking/releases/download/v0.17.0/docking-0.17.0-cpu.html) works offline.
-- The release includes the [training roster and exclusions](https://github.com/slavanaprienko/docking/tree/v0.17.0/benchmarks/box), [per-case measurements](https://github.com/slavanaprienko/docking/tree/v0.17.0/benchmarks/trim/evidence) and a [reproduction guide](https://github.com/slavanaprienko/docking/tree/v0.17.0/benchmarks/trim). The new training roster excludes all 2,437 benchmark PDB identifiers. We used the benchmarks to compare design choices. The results describe this suite.
+After [installation](installation.md), run the following example from the unpacked folder.
 
 ```sh
-./bin/docking profiles --box-only --frontier
-./bin/docking profiles --reference-guided --panel occupied
-./bin/docking profiles --max-mean 3
+./bin/docking plumbline lanyard \
+  --receptor benchmarks/structures/3PTB.cif --chain A \
+  --ligand benchmarks/components/BEN.cif \
+  --center -1.759 14.461 16.916 --size 20 20 20 \
+  --out build/lanyard.sdf --explain > build/decision.json
 ```
 
-## Download
+Use `lugwall` or `sprit` in place of `lanyard` for a smaller equation. Give each run new output paths. Trim remains available through `./bin/docking cpu` for library and reference-guided workflows. Mooring runs through `./bin/docking gpu` with the [CUDA environment](installation.md#set-up-cuda-for-mooring).
 
-Use the [Linux x86-64 package](https://github.com/slavanaprienko/docking/releases/download/v0.17.0/docking-0.17.0-Linux-x86_64.tar.gz) or [Apple Silicon package](https://github.com/slavanaprienko/docking/releases/download/v0.17.0/docking-0.17.0-Darwin-arm64.tar.gz) for Trim. Both contain the Python front end, native binaries, trained weights and examples. Follow the [installation guide](https://github.com/slavanaprienko/docking/blob/v0.17.0/docs/installation.md) for the five Python dependencies. The smaller native-only archives contain the C++ tools. This release updates CPU docking. Mooring’s CUDA workflow is unchanged.
+## Downloads
 
-[CPU results and paired comparisons](https://github.com/slavanaprienko/docking/blob/v0.17.0/benchmarks/trim/COMPARISON.md) · [All settings as CSV](https://github.com/slavanaprienko/docking/releases/download/v0.17.0/docking-0.17.0-cpu.csv) · [SHA256 checksums](https://github.com/slavanaprienko/docking/releases/download/v0.17.0/SHA256SUMS) · [Release history](https://github.com/slavanaprienko/docking/releases)
+For the full command-line tools, choose `docking-0.18.0-Linux-x86_64.tar.gz` or `docking-0.18.0-Darwin-arm64.tar.gz`. Both include source, models, examples and native binaries. The `docking-native` archives contain only the standalone C++ tools and their example data. Use `SHA256SUMS` to check the files.
+
+Open `docking-0.18.0-cpu.html` locally to compare the programs and explore tradeoffs by dataset, cutoff and model size. The CSV contains all measured Plumbline profiles and the external controls. The [Trim tables](../benchmarks/trim/COMPARISON.md) give the reference-guided comparison.

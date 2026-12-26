@@ -2,6 +2,18 @@
 
 Follow [installation](../docs/installation.md) and run from the source root with its Python environment activated. Each command writes to a new directory.
 
+## Plumbline CPU
+
+```sh
+./bin/docking plumbline sprit \
+  --receptor benchmarks/structures/3PTB.cif --chain A \
+  --ligand benchmarks/components/BEN.cif \
+  --center -1.759 14.461 16.916 --size 20 20 20 \
+  --out build/sprit.sdf --explain > build/sprit.json
+```
+
+This uses the 100-parameter profile. [Try another profile](../docs/workflows.md#plumbline-cpu-docking) with the same box and a fresh output path. Read the ordered poses from the SDF and inspect the decision in the JSON.
+
 ## Trim CPU
 
 ```sh

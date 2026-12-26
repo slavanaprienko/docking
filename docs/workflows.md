@@ -4,6 +4,7 @@ Run the examples from the checkout after [installation](installation.md). Use a 
 
 | Inputs | Workflow |
 | --- | --- |
+| One query and a numerical box, with a score you can inspect | [Plumbline CPU](#plumbline-cpu-docking) |
 | One receptor and a known pocket center, residues or co-crystal | [Trim CPU](#trim-cpu-docking) |
 | A receptor, NVIDIA GPU and an independently positioned site ligand | [Mooring GPU](#mooring-gpu-docking) |
 | Earlier co-crystals and a new ligand | [Calibrate a pocket for Trim](preparation.md#calibrate-a-pocket-for-precision-ranking) |
@@ -12,6 +13,20 @@ Run the examples from the checkout after [installation](installation.md). Use a 
 | No known ligand or pocket | [Predict a pocket and dock](#dock-without-known-ligands) |
 | Known binders, or measured assay controls | [Ligand-based screening](#rank-with-known-binders) or [held-out assay ranking](#rank-an-unlabeled-library-with-measured-controls) |
 | Co-crystals and measured active and inactive controls | [Qualify a campaign](#fit-and-qualify-a-pocket-campaign) |
+
+## Plumbline CPU docking
+
+Choose [Plumbline](../benchmarks/plumbline/README.md) when you have a single query and a search box. Lanyard, Lugwall and Sprit use 969, 498 and 100 parameters respectively. All three read the same files. This example creates a one-record SMILES file from the bundled library.
+
+```sh
+head -n 1 examples/ligands.smi > build/one.smi
+./bin/docking plumbline lugwall \
+  --receptor benchmarks/structures/3PTB.cif --chain A --ligand build/one.smi \
+  --center -1.759 14.461 16.916 --size 20 20 20 --modes 1 \
+  --out build/lugwall.sdf --explain > build/lugwall.json
+```
+
+Open the SDF alongside the receptor. Inspect `explanation.winner`, `explanation.gap` and `explanation.terms` in the JSON. The [explanation](../benchmarks/plumbline/ARCHITECTURE.md#inspect-one-decision) describes the selection before final coordinate corrections. To compare profiles, give each the same input file and choose new output paths. Use Trim for a multi-record library or to supply a reference ligand directly.
 
 <a id="spend-more-cpu-time-on-pose-accuracy"></a>
 

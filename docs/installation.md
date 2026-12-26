@@ -4,19 +4,19 @@ Each CPU download includes the Docking source, fitted weights, examples, benchma
 
 ## Use a prebuilt CPU package
 
-Choose one package and download [SHA256SUMS](https://github.com/slavanaprienko/docking/releases/download/v0.17.0/SHA256SUMS).
+Choose one package and download [SHA256SUMS](https://github.com/slavanaprienko/docking/releases/download/v0.18.0/SHA256SUMS).
 
 | Platform | Complete download | Requirements |
 |---|---|---|
-| Linux x86-64 | [docking-0.17.0-Linux-x86_64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.17.0/docking-0.17.0-Linux-x86_64.tar.gz) | Tested on Ubuntu 24.04. The binaries reference symbols up to GLIBC_2.35 and GLIBCXX_3.4.32. |
-| macOS on Apple Silicon | [docking-0.17.0-Darwin-arm64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.17.0/docking-0.17.0-Darwin-arm64.tar.gz) | macOS 14 or later. Apple has not notarized this build. |
+| Linux x86-64 | [docking-0.18.0-Linux-x86_64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.18.0/docking-0.18.0-Linux-x86_64.tar.gz) | Tested on Ubuntu 24.04. The binaries reference symbols up to GLIBC_2.35 and GLIBCXX_3.4.32. |
+| macOS on Apple Silicon | [docking-0.18.0-Darwin-arm64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.18.0/docking-0.18.0-Darwin-arm64.tar.gz) | macOS 14 or later. Apple has not notarized this build. |
 
-The [CPU comparison](../benchmarks/trim/COMPARISON.md) uses the Linux binaries in this release. A local build can produce different poses because of compiler and CPU differences.
+The [Plumbline results](../benchmarks/plumbline/RESULTS.md) and [Trim results](../benchmarks/trim/COMPARISON.md) record the hardware and settings used in each study. The Trim study used the 0.17 release. Compiler, dependency and processor differences can affect candidate generation.
 
 In the download directory, verify the file that matches your machine and unpack it.
 
 ```sh
-package="docking-0.17.0-$(uname -s)-$(uname -m)"
+package="docking-0.18.0-$(uname -s)-$(uname -m)"
 grep -F "  $package.tar.gz" SHA256SUMS | shasum -a 256 -c - &&
   tar -xzf "$package.tar.gz" &&
   cd "$package"
@@ -26,10 +26,10 @@ On Linux, `sha256sum -c -` also works in place of `shasum -a 256 -c -`. Continue
 
 ## Build the native engine
 
-For a source build, unpack the [0.17.0 source](https://github.com/slavanaprienko/docking/releases/download/v0.17.0/docking-0.17.0-source.tar.gz) or clone the release.
+For a source build, unpack the [0.18.0 source](https://github.com/slavanaprienko/docking/releases/download/v0.18.0/docking-0.18.0-source.tar.gz) or clone the release.
 
 ```sh
-git clone --branch v0.17.0 --depth 1 https://github.com/slavanaprienko/docking.git
+git clone --branch v0.18.0 --depth 1 https://github.com/slavanaprienko/docking.git
 cd docking
 ```
 
@@ -42,7 +42,7 @@ cmake --build build --parallel
 build/docking --version
 ```
 
-The first switch builds the `docking-rigid` library and `docking-pose-archive`. Trim uses both artifacts. Mooring uses the library, and [co-crystal workflows](preparation.md) use the archive exporter. To build just the archive exporter, use `-DDOCKING_BUILD_POSE_ARCHIVE=ON` instead. The second switch enables native regression tests. Ordinary docking and the built-in ranker need neither switch.
+The first switch builds the `docking-rigid` library and `docking-pose-archive`. Plumbline and Trim use both artifacts. Mooring uses the library, and [co-crystal workflows](preparation.md) use the archive exporter. To build just the archive exporter, use `-DDOCKING_BUILD_POSE_ARCHIVE=ON` instead. The second switch enables native regression tests. Ordinary docking and the built-in ranker need neither switch.
 
 - `cmake --build build --target docking-pose-terms` builds the feature exporter for [coefficient fitting](../benchmarks/results/transfer/README.md#reproduce-the-coefficient-fit).
 - Configure with `-DDOCKING_BUILD_PARALLEL_REFINE=ON` for the additional Apple Clang ARM64 refinement executable.
@@ -50,7 +50,7 @@ The first switch builds the `docking-rigid` library and `docking-pose-archive`. 
 
 ## Install the Python tools
 
-Use Python 3.12 from the source directory. The CPU requirements install Gemmi, NumPy, RDKit, SciPy and threadpoolctl. The trained weights are in `benchmarks/weights/refinement/`. Trim reads the packaged tree and neural models directly.
+Use Python 3.12 from the source directory. The CPU requirements install Gemmi, NumPy, RDKit, SciPy and threadpoolctl. Plumbline reads the fitted equations in `benchmarks/plumbline/weights/`. Trim reads the packaged tree and neural models in `benchmarks/weights/refinement/`.
 
 ```sh
 python3.12 -m venv build/.venv
@@ -60,6 +60,7 @@ python -m pip check
 ./bin/docking --version
 build/docking --version
 ./bin/docking profiles
+./bin/docking plumbline --help
 ./bin/docking cpu --help
 ```
 
@@ -88,7 +89,7 @@ The trained models are supplied under `benchmarks/weights/`. See the [GPU guide]
 
 ## Run your first docking
 
-See the [Trim CPU example](workflows.md#trim-cpu-docking) or [Mooring GPU example](workflows.md#mooring-gpu-docking). Each uses six small molecules and a bundled trypsin structure. You can also [prepare your own pocket](preparation.md).
+[Dock one molecule with Plumbline](workflows.md#plumbline-cpu-docking) and inspect the winning terms. The [Trim CPU](workflows.md#trim-cpu-docking) and [Mooring GPU](workflows.md#mooring-gpu-docking) examples use six small molecules and a bundled trypsin structure. You can also [prepare your own pocket](preparation.md).
 
 ## Verify
 
@@ -99,12 +100,15 @@ ctest --test-dir build --output-on-failure
 python -m unittest discover -s benchmarks/trim -t .
 python -m unittest benchmarks.box.test_clock benchmarks.box.test_audit
 python -m benchmarks.plumbline.report --check
+python -m benchmarks.plumbline.publication --check
+python -m unittest discover -s docking/plumbline -t .
+python -m unittest discover -s benchmarks/plumbline -t .
 ./bin/docking profiles --all
 python -m unittest discover -s tests -p 'test_*.py'
 python -m unittest discover -s docking/refine -t . -p 'test_*.py'
 ```
 
-To verify the historical Trim tables, run `python -m benchmarks.trim --check` in a clean checkout of `v0.17.0`. The verifier compares the source tree with the exact code used for those measurements. The Plumbline branch adds a new scorer and search options that change the source digest. See [how to check the release separately](../benchmarks/plumbline/PROTOCOL.md#verify-the-trim-baseline).
+To verify the historical Trim tables, run `python -m benchmarks.trim --check` in a clean checkout of `v0.17.0`. The verifier compares the source tree with the exact code used for those measurements. Docking 0.18 adds a new scorer and search options that change the source digest. See [how to check the release separately](../benchmarks/plumbline/PROTOCOL.md#verify-the-trim-baseline).
 
 For training, custom checkpoint experiments and parity tests against PyTorch and LightGBM, create a separate environment from the repository root. Some older research scripts need additional datasets.
 
@@ -141,14 +145,14 @@ cpack --config build-distribution/CPackConfig.cmake -B build-distribution/dist
 
 ## Build a combined CPU archive
 
-The [release](https://github.com/slavanaprienko/docking/releases/tag/v0.17.0) also provides small native-only downloads for the [standalone C++ examples](native-package.md). For a full Trim download, the packaging tool combines the corresponding native archive and a Git snapshot. It checks the platform headers and version, compares the three packaged native models and installs only the four required binaries under `build/`. Run these commands at the release tag after building the native archive.
+The [release](https://github.com/slavanaprienko/docking/releases/tag/v0.18.0) also provides small native-only downloads for the [standalone C++ examples](native-package.md). For a complete CPU download, the packaging tool combines the corresponding native archive and a Git snapshot. It checks the platform headers and version, compares the three packaged native models and installs only the four required binaries under `build/`. Run these commands at the release tag after building the native archive.
 
 ```sh
 dist=build-distribution/dist
-git archive --format=tar.gz --prefix=docking-0.17.0-source/ \
-  -o "$dist/docking-0.17.0-source.tar.gz" v0.17.0
-python3 cmake/bundle.py "$dist/docking-0.17.0-source.tar.gz" \
-  "$dist/docking-native-0.17.0-$(uname -s)-$(uname -m).tar.gz" "$dist"
+git archive --format=tar.gz --prefix=docking-0.18.0-source/ \
+  -o "$dist/docking-0.18.0-source.tar.gz" v0.18.0
+python3 cmake/bundle.py "$dist/docking-0.18.0-source.tar.gz" \
+  "$dist/docking-native-0.18.0-$(uname -s)-$(uname -m).tar.gz" "$dist"
 ```
 
 Use the native download for the same platform and release version. Rebuilding with host-specific compiler options can change run time and individual predictions.

@@ -1,4 +1,4 @@
-# Python 3.12. All packaged Trim CPU profiles use this environment.
+# Python 3.12. All packaged Plumbline and Trim CPU profiles use this environment.
 gemmi==0.7.5
 numpy==1.26.4
 rdkit==2023.9.5

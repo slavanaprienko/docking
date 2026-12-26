@@ -66,12 +66,12 @@ query=(--receptor benchmarks/structures/3PTB.cif --chain A
        --ligand benchmarks/components/BEN.cif
        --center -1.759 14.461 16.916 --size 20 20 20)
 
-python -m benchmarks.plumbline sprit "${query[@]}" --out build/sprit.sdf
-python -m benchmarks.plumbline lugwall "${query[@]}" --out build/lugwall.sdf
-python -m benchmarks.plumbline lanyard "${query[@]}" --out build/lanyard.sdf
+./bin/docking plumbline sprit "${query[@]}" --out build/sprit.sdf
+./bin/docking plumbline lugwall "${query[@]}" --out build/lugwall.sdf
+./bin/docking plumbline lanyard "${query[@]}" --out build/lanyard.sdf
 ```
 
-The SDF contains up to nine ranked poses. The command reports the candidate count, selected indices and parameter count. Sprit runs a single search. Lugwall and Lanyard pool three searches before ranking. Run `python -m benchmarks.plumbline --help` to list all the [measured configurations](__main__.py). The [protocol](PROTOCOL.md) gives the underlying commands.
+The SDF contains up to nine ranked poses. The command reports the candidate count, selected indices and parameter count. Sprit runs a single search. Lugwall and Lanyard pool three searches before ranking. Run `./bin/docking plumbline --help` to list all the [measured configurations](__main__.py). The [protocol](PROTOCOL.md) gives the underlying commands.
 
 To see [why a pose won](ARCHITECTURE.md#inspect-one-decision), add `--explain`. The smallest equation, Dory, has just 16 terms. The following example prints the contributions with the largest differences between the first pose and its closest scoring competitor.
 

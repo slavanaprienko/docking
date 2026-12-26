@@ -1,8 +1,29 @@
 # Command reference
 
+## Plumbline
+
+```sh
+./bin/docking plumbline lanyard --receptor protein.pdb --ligand query.sdf \
+  --center 12.5 -4.0 8.0 --size 22 20 24 --out poses.sdf --explain > decision.json
+```
+
+Supply exactly one molecule. [Run a bundled example](workflows.md#plumbline-cpu-docking) or list all measured profiles with `./bin/docking plumbline --help`. The profile fixes the search, coefficients and correction rules. The command runs on one CPU thread.
+
+| Argument | Meaning |
+|---|---|
+| `PROFILE` | Positional name. Start with `lanyard`, `lugwall` or `sprit`. |
+| `--receptor`, `--chain` | Protein file and optional chain. Use PDB or mmCIF. |
+| `--ligand` | One query, for example a SMILES record, SDF or CCD component. |
+| `--center X Y Z`, `--size DX DY DZ` | Required center and full edge lengths in ångströms in the receptor frame. |
+| `--out` | New SDF path. Each pose has a one-based `rank` and a `plumbline_score`. |
+| `--modes` | Maximum number of poses to report, from 1 to 9. The default is 9. |
+| `--explain` | Add the winner, competing pose and per-term contributions to the JSON written to standard output. |
+
+The raw candidate indices in the JSON start at zero. The SDF starts with the top-ranked pose. Compare scores within one query. The fitted score is on an arbitrary scale. [Research options and training](../benchmarks/plumbline/PROTOCOL.md)
+
 ## Compare CPU profiles
 
-Run these commands in a checkout or an unpacked download with Python 3.11 or later. They read the [packaged CPU results](../benchmarks/trim/COMPARISON.md) offline.
+Run these commands in a checkout or an unpacked download with Python 3.11 or later. They read the [packaged Trim results](../benchmarks/trim/COMPARISON.md) offline. For Plumbline, see the [CPU comparison](../benchmarks/plumbline/RESULTS.md).
 
 ```sh
 ./bin/docking --version

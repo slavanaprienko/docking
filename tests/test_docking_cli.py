@@ -44,6 +44,23 @@ class DockingCommandTests(unittest.TestCase):
         self.assertIn("usage: docking cpu", output.getvalue())
         self.assertIn("--site", output.getvalue())
 
+    def test_plumbline_help_and_profile(self):
+        with redirect_stdout(StringIO()) as text, self.assertRaises(SystemExit) as error:
+            main(["plumbline", "--help"])
+        self.assertEqual(error.exception.code, 0)
+        self.assertIn("usage: docking plumbline", text.getvalue())
+        self.assertIn("lugwall", text.getvalue())
+        self.assertNotIn("--site", text.getvalue())
+        with patch("benchmarks.plumbline.__main__.run") as run:
+            main(["plumbline", "lanyard", "--receptor", "r.pdb", "--ligand", "q.sdf",
+                  "--center", "0", "1", "-2", "--size", "20", "21", "22",
+                  "--modes", "1", "--out", "poses.sdf", "--explain"])
+        args = run.call_args.args[0]
+        self.assertEqual(args.modes, 1)
+        self.assertEqual(args.center, [0, 1, -2])
+        self.assertEqual(args.weights.name, "lanyard.json")
+        self.assertTrue(args.explain and args.cofactors and args.strain_guard)
+
     def test_cpu_forwards_precision_options(self):
         with patch("docking.refine.__main__.run", return_value=1) as run:
             status = main(["cpu", "--receptor", "protein.cif", "--smiles", "CCO", "--center", "1", "2", "3",

@@ -79,11 +79,29 @@ def settings(name, namespace=None):
     return p.parse_args(flags, namespace=namespace)
 
 
-def main():
-    p = ArgumentParser(description=__doc__, allow_abbrev=False)
-    p.add_argument("profile", choices=sorted(PROFILES))
+def main(argv=None, *, prog=None):
+    p = ArgumentParser(
+        prog=prog,
+        description="Dock one query in a numerical search box on one CPU thread. "
+        "Supply a receptor, a ligand and the center and dimensions in ångströms.",
+        epilog="All measured profiles include " + ", ".join(sorted(PROFILES)) + ".",
+        allow_abbrev=False,
+    )
+    p.add_argument(
+        "profile",
+        metavar="PROFILE",
+        choices=sorted(PROFILES),
+        help="Start with lanyard (969 parameters), lugwall (498) or sprit (100)",
+    )
+    p.add_argument(
+        "--modes",
+        type=int,
+        choices=range(1, 10),
+        default=9,
+        help="Maximum poses to write in rank order (default 9)",
+    )
     add_inputs(p)
-    args = p.parse_args()
+    args = p.parse_args(argv)
     try:
         run(settings(args.profile, args))
     except (OSError, RuntimeError, ValueError) as exc:

@@ -13,8 +13,8 @@ from .standings import FAMILIES, table
 HERE = Path(__file__).parent
 REPORT = HERE / "RESULTS.md"
 README = HERE / "README.md"
-FEATURED = ("lagoon", "schooner", "launch", "skiff")
-SELECTED = ("nacre", "safeguard", "sail", "dory", "shoal")
+FEATURED = ("lanyard", "lugwall", "sprit")
+SELECTED = ("jibwall", "sound", "safeguard", "shoal", "skiff", "dory")
 
 
 def studies(evidence):

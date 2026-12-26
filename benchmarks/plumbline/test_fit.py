@@ -412,6 +412,54 @@ class Fit(unittest.TestCase):
 
 
 class Verification(unittest.TestCase):
+    def test_every_affected_cofactor_profile_was_replayed_on_both_inputs(self):
+        import json
+        from benchmarks.box.report import outcomes
+        from benchmarks.pareto.stage import sha
+        from docking.plumbline.bollard import BOX_POLICY
+        from .report import studies
+
+        root = Path(__file__).parent / "evidence"
+        report = json.loads((root / "clearance/report.json").read_bytes())
+        scores = root / "clearance/scores.csv.gz"
+        self.assertEqual(report["scores"], sha(scores))
+        self.assertEqual(report["policy"], BOX_POLICY)
+        self.assertRegex(report["seal"], r"^[0-9a-f]{64}$")
+        affected = {(x["panel"], x["case"]) for x in report["inputs"]}
+        flagged = json.loads((root / "site-overlap.json").read_bytes())["overlaps"]
+        fad = {
+            (x["panel"], x["case"])
+            for x in flagged
+            if any(name.startswith("HETATM FAD ") for name in x["residues"])
+        }
+        self.assertEqual(len(affected), 2)
+        self.assertEqual(affected, fad)
+        observed = outcomes([scores], dict.fromkeys(affected))
+        wanted = {}
+        for prefix in studies(root):
+            protocols = json.loads(prefix.with_suffix(".json").read_bytes())[
+                "protocols"
+            ]
+            old = [
+                name
+                for name, v in protocols.items()
+                if v.get("wall") and v.get("box_policy") is None
+            ]
+            if not old:
+                continue
+            original = outcomes([prefix.with_suffix(".csv.gz")], registration())
+            for name in old:
+                wanted[name] = {k: original[name][k] for k in affected}
+        self.assertEqual(observed.keys(), wanted.keys())
+        for key, items in [("original_hits", wanted), ("hits", observed)]:
+            counts = {
+                m.removesuffix("/first"): sum(r.hit for r in v.values())
+                for m, v in items.items()
+            }
+            self.assertEqual(report[key], counts)
+            self.assertEqual(sum(counts.values()), 0)
+            self.assertFalse(any(r.failed for v in items.values() for r in v.values()))
+
     def test_ligand_overlap_ignores_protonation_and_distinguishes_frameworks(self):
         from rdkit import Chem
         from .chartroom import category, keys
@@ -650,6 +698,19 @@ class Verification(unittest.TestCase):
         precise = validation(study, "precision", 1.0)
         for name, hits in (("leeway", 219), ("astrolabe", 275)):
             self.assertEqual(sum(v for _, v in precise[name + "/2/average"].values()), hits)
+
+    def test_latch_preserves_controls_and_muting_cannot_change_the_shortlist(self):
+        from .validation import read as decisions
+
+        base = Path(__file__).parent / "evidence"
+        prior = decisions("clasp", base / "clasp.csv.gz")
+        repeat = decisions("latch", base / "latch.csv.gz")
+        self.assertEqual(len(prior), 16)
+        self.assertEqual(prior, {key: repeat[key] for key in prior})
+        for key in ("raw", "available"):
+            self.assertEqual(repeat["clasp_" + key], repeat["muted_" + key])
+        for trial, n in (("clasp", 726), ("latch", 724), ("muted", 679)):
+            self.assertEqual(sum(x for _, x in repeat[trial + "_start"].values()), n)
 
     def test_clasp_reproduces_both_controls_and_changes_only_the_terms(self):
         import json

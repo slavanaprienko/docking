@@ -281,9 +281,15 @@ Fitting Jib on the original contacts reduced recovery before voting by 18 cases.
 |---|---:|---:|---:|---:|---:|
 | Tack | 1,261 | 593 | 442 / 1,173 | 214 / 427 | 656 / 1,600 |
 | Shackle | 1,253 | 607 | 475 / 1,173 | 219 / 427 | 694 / 1,600 |
+| Clasp with 48 weights set to zero | 1,248 | 583 | 460 / 1,173 | 219 / 427 | 679 / 1,600 |
+| Latch | 1,248 | 585 | 498 / 1,173 | 226 / 427 | 724 / 1,600 |
 | Clasp | 1,248 | 583 | 500 / 1,173 | 226 / 427 | **726 / 1,600** |
 
 The initial shortlist lost five recoveries and the first nominee lost 24. The gains came in the second stage, which evaluates the additional contacts on the nominees, applies the mechanical score, combines votes and adjusts the coordinates. Clasp gained 42 cases and lost 10 against Shackle. The difference was +2.00 percentage points (95% interval +1.26 to +2.82). Weighting the 119 protein accessions equally gave +1.78 points (+0.12 to +3.95). These results measure geometry within 2 Å. They do not include the 20 physical checks.
+
+We tested two explanations for the gain in a [second run](evidence/latch.csv.gz). With the candidates and 859 other weights fixed, turning on the 48 polar terms gained 59 cases and lost 12 (+2.94 points, 95% interval +1.91 to +3.82). This measures how much the fitted equation relies on those terms. The comparison with Shackle measures what happens when the other weights can adapt to their absence.
+
+Latch limits polar contacts independently at each end of a bond. Clasp assigns both ends the same share. They recovered 724 and 726 cases respectively, with nine gains and seven losses for Clasp (+0.13 points, −0.36 to +0.66). Both rules helped. These data give little reason to prefer one way of sharing contact strength.
 
 ### Fitting the contact score before or after movement
 
@@ -327,6 +333,7 @@ python -m benchmarks.plumbline.validation voting
 python -m benchmarks.plumbline.validation backstay
 python -m benchmarks.plumbline.validation rigging
 python -m benchmarks.plumbline.validation clasp
+python -m benchmarks.plumbline.validation latch
 python -m benchmarks.plumbline.validation taffrail
 python -m benchmarks.plumbline.validation nominations
 python -m benchmarks.plumbline.validation direct

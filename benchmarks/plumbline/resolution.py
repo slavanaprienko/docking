@@ -13,6 +13,7 @@ from benchmarks.box.report import outcomes, registration
 from benchmarks.pareto.study import read, require
 from benchmarks.trim.ledger import load_controls
 from .astrolabe import FIELDS
+from .archipelago import METHODS as REPEATS
 from .compare import CONTROLS
 from .contrast import compare
 from .marlinspike import MEASURES, METHODS
@@ -23,6 +24,7 @@ CUTOFFS = (0.5, 1.0, 1.5, 2.0, 2.5, 3.0)
 STUDIES = {
     "marlinspike": tuple(f"{arm}/{measure}" for arm in METHODS for measure in MEASURES),
     "outrigger": tuple(f"vote/{name}" for name in VOTES),
+    "archipelago": REPEATS,
     "sandbar": ("mode/base", "mode/bend1", "mode/bend2", "mode/bend3"),
     "precision": ("raw", "average")
     + tuple(

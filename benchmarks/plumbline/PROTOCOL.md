@@ -310,6 +310,19 @@ python -m benchmarks.plumbline.resolution outrigger --source "$R/flexible-search
 
 The optional [voting experiment](outrigger.py) uses exactly the same 128 finalists from the three-grid control. It checks that the original vote recovers the same first pose to within 10⁻⁸ Å before evaluating any alternative. Outrigger gives credit for agreement on part of a molecule. It computes an overlap for each atom and keeps a single symmetry mapping for the whole molecule. Crosswind rewards agreement between the first two searches and the third. Starboard combines the two rules. The other comparisons move the vote to the updated coordinates, use a spherical tolerance for displacement, or reduce the influence of outlying atoms during the final averaging step.
 
+### Independent searches of the same box
+
+[Archipelago](../../docking/plumbline/archipelago.py) asks how much accuracy another search buys when we keep every fitted coefficient fixed. Each of three rounds uses Nacre, its original three grid spacings and fresh conformer and search seeds. The control uses seed 17. The script records each individual result and checks that integrating one round reproduces the control. All comparisons here use force updates and local averaging without cofactor or output guards. The first comparison is the mixture of three rounds versus the first round on 1,600 validation cases.
+
+Within each round the best 128 candidates share one unit of voting mass. The mixture averages their support for each location and orientation across rounds. The recurrence variant takes the square root of each support, averages and then squares. It favors a mode found repeatedly. The adaptive variant stops at half the voting mass in the winning neighborhood or when two consecutive independent winners agree to within 1.4 Å. Validation always finishes all three rounds so the adaptive comparison measures how many rounds it would take. This calculation does not measure end-to-end speed.
+
+```bash
+python -m benchmarks.plumbline.archipelago "$R/mizzen" "$R/corpus" "$W/nacre.json" \
+  "$W/force.json" "$R/repeat.json" --offset 10000 --count 1600 --workers 16
+python -m benchmarks.plumbline.resolution archipelago --source "$R/repeat.json" \
+  --file "$R/repeat.bins.csv.gz" --against original
+```
+
 ### Surface response and force calibration
 
 Use the 10,000-entry cache from the preceding section to test changes in the contact areas. All three versions use the same 15 measurements of mechanical constraint as Stays. The 48 new coefficients describe the response of the solvent and contact surfaces to a force step (`surge`) or variation among neighboring poses before (`seiche`) and after (`ripple`) the step.

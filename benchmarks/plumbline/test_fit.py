@@ -558,19 +558,35 @@ class Verification(unittest.TestCase):
         )
         self.assertEqual(len(chosen["energy"]), 31658)
         self.assertEqual(len(chosen["force"]), 30748)
+        nominated = selection(
+            root / "evidence/rigging-membership.csv.gz", mixed=True, limit=10000
+        )
+        self.assertEqual(len(nominated["margin"]), 6002)
         receipts = sorted((root / "weights").glob("*.run.json"))
         self.assertGreaterEqual(len(receipts), 20)
         for file in receipts:
             receipt = json.loads(file.read_bytes())
-            if "criterion" in receipt:
-                continue
+            choices = nominated if "criterion" in receipt else chosen
             with self.subTest(file=file.name):
-                method, count = verify(chosen, receipt)
+                method, count = verify(choices, receipt)
                 self.assertEqual(count, receipt["train"])
                 with self.assertRaises(ValueError):
-                    verify(dict(chosen, **{method: chosen[method][1:]}), receipt)
+                    verify(dict(choices, **{method: choices[method][1:]}), receipt)
+                with self.assertRaises(ValueError):
+                    verify(choices, dict(receipt, criterion="unregistered"))
         with self.assertRaises(ValueError):
             eligible({"split": "valid"}, root=root)
+
+    def test_repeated_contact_study_reproduces_every_control_on_validation(self):
+        from .validation import read as decisions
+
+        evidence = Path(__file__).parent / "evidence"
+        earlier = decisions("backstay", evidence / "backstay.csv.gz")
+        repeat = decisions("rigging", evidence / "rigging.csv.gz")
+        shared = earlier.keys() & repeat.keys()
+        self.assertEqual(len(shared), 9)
+        for name in shared:
+            self.assertEqual(earlier[name], repeat[name])
 
     def test_after_ranking_guard_cannot_explain_a_candidate_change(self):
         from .protection import changed, check_case

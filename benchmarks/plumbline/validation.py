@@ -439,6 +439,7 @@ if __name__ == "__main__":
         comparisons = {
             "rigging": (
                 ("tack10", "pennant10"), ("pennant10", "jib10"),
+                ("tack10", "jibraw"), ("pennant10", "jibraw"),
                 ("jib10", "jibraw"), ("jibraw", "shackle"),
                 ("shackle", "downhaul"), ("jib10", "downhaul"),
             ),

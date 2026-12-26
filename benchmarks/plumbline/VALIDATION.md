@@ -242,6 +242,19 @@ Pennant and Jib trained on the same 6,002 examples containing both a correct pos
 
 The [search diagnostics](evidence/nominations.csv.gz) locate the gain. The raw search contained a candidate within 2 Å in 1,348 cases. Tack kept one in its 128 candidates 1,261 times and Jib 1,255 times. Before voting and coordinate updates, the first candidates succeeded 593 and 603 times respectively. Jib made more successful final choices despite the slightly smaller number of cases with a good candidate on its shortlist.
 
+### Do internal rotations help identify the correct pose?
+
+The [repeat](evidence/rigging.csv.gz) reproduced every decision for Tack, Pennant and Jib under each of the three rules for scoring contacts. The [training flags](evidence/rigging-membership.csv.gz) reproduce the ordered list of 6,002 examples used to fit both Pennant and Jib. We then tried three changes. The initial selection uses the contact terms alone. The final selection adds mechanical terms and voting, then returns the adjusted coordinates.
+
+| Equation | Within 2 Å among 128 | First by contacts | First after voting and movement |
+|---|---:|---:|---:|
+| Jib | 1,255 | 603 | 694 |
+| Jib fitted on original contacts | 1,260 | 585 | **701** |
+| Shackle, remove agreement with other poses | 1,253 | 607 | 694 |
+| Downhaul, add 42 terms for internal rotation | 1,252 | 607 | 694 |
+
+Fitting Jib on the original contacts reduced recovery before voting by 18 cases. After voting and movement it gained 36 and lost 29 relative to Jib (+0.44 percentage points, 95% interval −0.59 to +1.33). The change from Shackle to Downhaul gained nine and lost nine. These data give little reason to pay the extra cost of the torsion calculation.
+
 ### Fitting the contact score before or after movement
 
 We repeated the contact experiment with Cove’s solvent and surface measurements. These [1,600 validation cases](evidence/taffrail.csv.gz) use the same two searches as Jib. The original pool contained a good pose in exactly the same 1,348 cases. All new equations trained on the same 6,017 examples drawn from the first 10,000 entries in the roster. Each targets the pose after two force updates. The distinction is where we measure the contacts when fitting the weights.
@@ -271,6 +284,7 @@ python -m benchmarks.plumbline.validation current
 python -m benchmarks.plumbline.validation third
 python -m benchmarks.plumbline.validation voting
 python -m benchmarks.plumbline.validation backstay
+python -m benchmarks.plumbline.validation rigging
 python -m benchmarks.plumbline.validation taffrail
 python -m benchmarks.plumbline.validation nominations
 python -m benchmarks.plumbline.validation direct

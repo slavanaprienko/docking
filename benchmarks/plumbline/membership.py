@@ -101,7 +101,10 @@ def verify(choices, receipt):
     if receipt.get("registered", receipt.get("roster")) != ROSTER:
         raise ValueError("Different training roster")
     if "criterion" in receipt:
-        label = "margin" if receipt["criterion"] == "pennant" else "nominated"
+        targets = {"pennant": "margin", "vote_after_two_flexible_updates": "nominated"}
+        if receipt["criterion"] not in targets:
+            raise ValueError("Unknown nomination criterion")
+        label = targets[receipt["criterion"]]
     else:
         rigid = set(receipt) == RIGID_RECEIPT and receipt["parameters"] == 68
         label = "force" if rigid or "projection" in receipt else "energy"

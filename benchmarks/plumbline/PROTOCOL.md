@@ -242,6 +242,23 @@ cp "$W/tack.json" "$R/tack10/full.json"
 
 The validation command reruns search for every example. Pennant and Jib share the same fitting criterion. Both used the average of the original and updated contacts in training. Validation evaluated all three fractions for each fitted equation.
 
+For [Rigging](evidence/rigging.csv.gz), use a fresh cache and add `--vang --retain-xyz` to the preparation command. Repeat the two fits for Pennant and Jib with this cache. Use the same directory for the following three fits. Here `fit_contacts` reads the value of `cache` in the current shell.
+
+```bash
+fit_contacts jibraw 0 .15 --pennant --mechanics --marginal .9
+fit_contacts shackle 0 .15 --pennant --mechanics --marginal .9 --no-wake
+fit_contacts downhaul 0 .15 --pennant --mechanics --marginal .9 --vang
+"${backstay[@]}" validate "$cache" "$W/force.json" "$R/corpus" "$R/rigging.json" \
+  "$R"/{tack10,pennant10,jib10,jibraw,shackle,downhaul}/full.json \
+  --workers 16 --offset 10000 --count 1600
+python -m benchmarks.plumbline.membership "$R/rigging.csv.gz" \
+  "$R"/{pennant10,jib10,jibraw,shackle,downhaul}/full.run.json \
+  --source "$cache" --mixed --limit 10000 --workers 5
+python -m benchmarks.plumbline.membership benchmarks/plumbline/evidence/rigging-membership.csv.gz \
+  "$W"/{pennant,jib}.run.json --mixed --limit 10000
+python -m benchmarks.plumbline.validation rigging --source "$R" --file "$R/decisions.csv.gz"
+```
+
 ### Compare rigid and internal rotations
 
 Use a fresh cache with the Cove score. Preparing with `--vang` also saves the internal rotation measurements. The controls read the same cache and ignore those columns. Use a limit of 10,000 for the smaller experiment and 44,628 for the full roster. Choose a separate output directory for each fit. Both experiments use the same validation cases.

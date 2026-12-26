@@ -139,6 +139,21 @@ class DecodeTests(TestCase):
 
 class PredictTests(TestCase):
     @patch.object(archive.subprocess, "run")
+    def test_spacing_is_opt_in_for_unranked_poses(self, run):
+        run.return_value = subprocess.CompletedProcess([], 0, wire(seed=7), b"")
+        args = ("binary", "receptor", "ligand", BOX[:3], BOX[3:])
+        archive.predict(*args, seed=7)
+        self.assertNotIn("--spacing", run.call_args.args[0])
+        archive.predict(*args, seed=7, spacing=0.60)
+        self.assertEqual(run.call_args.args[0][-2:], ["--spacing", "0.6"])
+        run.reset_mock()
+        for options in ({"spacing": float("nan")}, {"spacing": 0.1}, {"spacing": 1.1},
+                        {"spacing": 0.60, "training": True}, {"spacing": 0.60, "ranker": "file"}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                archive.predict(*args, **options)
+        run.assert_not_called()
+
+    @patch.object(archive.subprocess, "run")
     def test_calls_native_exporter_with_independent_box_axes_and_settings(self, run):
         run.return_value = subprocess.CompletedProcess([], 0, wire(flags=1, seed=2**64 - 1), b"")
         result = archive.predict("exporter", "a receptor.cif", "ligand.cif", BOX[:3], BOX[3:],

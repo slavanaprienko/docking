@@ -1,0 +1,42 @@
+{
+  "registered": "be6db59bbd274d5ca6d31f46276e3c4cd6eb3bba72c1384ffe38b83712e3275d",
+  "hard_negative_prior": "2aa6e49f221383015d5dcca9a7915a33a44802d7c439bc29bd6f00b717cf8d64",
+  "limit": 44628,
+  "additions": [
+    "wake",
+    "caravel"
+  ],
+  "train": 31658,
+  "skipped": {
+    "uninformative": 996,
+    "absent": 9
+  },
+  "families": 697,
+  "selection": "bdd40856e237bf56fb29a6d31dbecf6914838684a27fb0cbdbc84a1a30052d00",
+  "seconds": 158.8397340560332,
+  "stages": [
+    {
+      "marginal": 0.0,
+      "cost": 4.814401346223021,
+      "steps": 87,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+    },
+    {
+      "marginal": 0.8,
+      "cost": 4.36160122603551,
+      "steps": 61,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+    }
+  ],
+  "parameters": 917,
+  "count": 96,
+  "options": {
+    "ridge": 0.018,
+    "balance": 0.45,
+    "width": 1.6,
+    "marginal": 0.8,
+    "steps": 160,
+    "use_box": true,
+    "constrained": true
+  }
+}

@@ -1,0 +1,284 @@
+"""Audit external validation records independently of the benchmark outcomes."""
+
+from argparse import ArgumentParser
+import csv
+import gzip
+import io
+from pathlib import Path
+
+from .contrast import compare, load
+from .generate import roster
+
+# Every column here is a 2 Å geometry decision on the registered validation
+# split. Misses include failed requests. The pool columns are oracle diagnostics.
+FITS = {
+    "native": ("diag-p10", "native"),
+    "pool": ("diag-p10", "pool"),
+    "energy": ("diag-p10", "complete"),
+    "without_radial": ("diag-p10", "omit_distance"),
+    "without_packing": ("diag-p10", "omit_contacts"),
+    "wake": ("diag-wake10", "complete"),
+    "wake_top9": ("diag-wake10", "first_9"),
+    "wake_top128": ("diag-wake10", "first_128"),
+    "vote": ("bend10", "mode/base"),
+    "flexible": ("bend10", "mode/bend2"),
+    "shells": ("bend10caravel", "mode/bend2"),
+    "mined": ("bend10tack", "mode/bend2"),
+    "vote_fit": ("bend10regatta", "mode/bend2"),
+}
+SEARCH = {
+    "standard": ("trial", "ordinary/mode/force"),
+    "extra_seed": ("trial", "twice/mode/force"),
+    "extra_starts": ("trial", "paired/mode/force"),
+    "mixed": ("trial", "mixed/mode/force"),
+    "mixed_motion": ("third", "original/mode/mean"),
+    "fine": ("shoal", "fine/mean"),
+    "fine_pool": ("shoal", "fine/pool"),
+    "coarse": ("shoal", "coarse/mean"),
+    "split": ("shoal", "split/mean"),
+    "hybrid": ("shoal", "hybrid/mean"),
+    "hybrid_pool": ("shoal", "hybrid/pool"),
+    "hybrid_first": ("shoal", "hybrid/first"),
+    "hybrid_top9": ("shoal", "hybrid/top9"),
+    "hybrid_top50": ("shoal", "hybrid/top50"),
+    "hybrid_top128": ("shoal", "hybrid/top128"),
+    "hybrid_vote": ("shoal", "hybrid/vote"),
+}
+SCALE = {
+    "tack_vote": ("abridge", "mode/base"),
+    "tack": ("abridge", "mode/bend2"),
+    "all_vote": ("bendall", "mode/base"),
+    "all_rigid": ("bendall", "mode/rigid2"),
+    "all": ("bendall", "mode/bend2"),
+}
+CURRENT = {
+    method + "_" + measurement: ("crosswind", method + "/" + measurement)
+    for method in ("hybrid", "triple", "guided", "current")
+    for measurement in ("pool", "first", "vote", "mean")
+}
+THIRD = {
+    method + "_" + measurement: ("crosswind", method + "/" + measurement)
+    for method in ("hybrid", "triple", "guided", "current")
+    for measurement in ("top9", "top128", "raw_vote")
+}
+VOTING = {
+    name: ("foresail", name) for name in ("mode", "medoid", "soft", "decisive", "sharp")
+}
+SURFACE = {
+    method + "_" + choice: (filename, "mode/" + step)
+    for method, filename in (
+        ("shell", "caravel-base-ext"),
+        ("solvent", "nacre-base-ext"),
+        ("mined_shell", "abridge"),
+        ("mined_solvent", "nacre-tack-ext"),
+        ("large_shell", "bendall"),
+        ("large_solvent", "pearl-ext"),
+    )
+    for choice, step in (("vote", "base"), ("moved", "bend2"))
+}
+DECOMPOSE = {
+    k: ("decompose", k)
+    for k in (
+        "native",
+        "context",
+        "contact",
+        "contact_surface",
+        "contact_shell",
+        "physical",
+        "no_surface",
+        "no_vote_signal",
+        "no_box_signal",
+        "all",
+        "pool",
+    )
+}
+CALIBRATION = {
+    key: ("calibration", key)
+    for key in (
+        "native",
+        "energy_only",
+        "directions",
+        "equal16",
+        "fitted16",
+        "shape_and_search",
+        "chemistry",
+        "fit64",
+        "fit256",
+        "fit1024",
+        "fit4096",
+        "fit7063",
+        "full",
+        "pool",
+    )
+}
+STUDIES = {
+    "fits": FITS,
+    "search": SEARCH,
+    "scale": SCALE,
+    "current": CURRENT,
+    "voting": VOTING,
+    "third": THIRD,
+    "calibration": CALIBRATION,
+    "decompose": DECOMPOSE,
+    "surface": SURFACE,
+}
+LARGE = {"scale", "calibration", "surface", "decompose", "voting"}
+
+
+def cases(name):
+    if name not in STUDIES:
+        raise ValueError("Unknown validation study")
+    records = roster()
+    if name == "fits":
+        records = records[:10000]
+    elif name not in LARGE:
+        records = records[10000:]
+    rows = [r for r in records if r["split"] == "valid"]
+    if name not in LARGE and name != "fits":
+        rows = rows[:1600]
+    size = 11965 if name in LARGE else (2707 if name == "fits" else 1600)
+    if len(rows) != size:
+        raise ValueError("Unexpected cohort size")
+    return rows
+
+
+def export(name, directory, destination):
+    spec = STUDIES[name]
+    rows = cases(name)
+    expected = {r["pair"]: r for r in rows}
+    results = {}
+    for key, (file, rule) in spec.items():
+        series = load(directory / (file + ".json"), rule)
+        if {k: r for k, (r, _) in series.items()} != expected:
+            raise ValueError("Validation roster changed")
+        results[key] = series
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(["pair", *spec])
+    for pair in expected:
+        writer.writerow([pair, *(int(results[k][pair][1]) for k in spec)])
+    with destination.open("xb") as f:
+        f.write(gzip.compress(out.getvalue().encode(), mtime=0))
+
+
+def read(name, file):
+    rows = cases(name)
+    spec = STUDIES[name]
+    result = {k: {} for k in spec}
+    with gzip.open(file, "rt", newline="") as f:
+        data = csv.DictReader(f)
+        if data.fieldnames != ["pair", *spec]:
+            raise ValueError("Validation table columns changed")
+        for r, record in zip(rows, data, strict=True):
+            key = r["pair"]
+            if key != record["pair"] or None in record:
+                raise ValueError("Validation table order changed")
+            for label, series in result.items():
+                value = record[label]
+                if value not in ("0", "1"):
+                    raise ValueError("Missing validation decision")
+                series[key] = (r, value == "1")
+    return result
+
+
+def partition(values):
+    """Decompose changes by whether a raw candidate was already close."""
+    counts = {
+        name: [0, 0, 0] for name in ("neither", "hybrid_only", "fine_only", "both")
+    }
+    for key, (_, before) in values["fine"].items():
+        after = values["hybrid"][key][1]
+        bits = 2 * int(values["fine_pool"][key][1]) + int(values["hybrid_pool"][key][1])
+        row = counts[tuple(counts)[bits]]
+        row[0] += 1
+        row[1] += int(after and not before)
+        row[2] += int(before and not after)
+    return counts
+
+
+if __name__ == "__main__":
+    p = ArgumentParser(description=__doc__)
+    p.add_argument("study", choices=tuple(STUDIES))
+    p.add_argument("--source", type=Path)
+    p.add_argument("--file", type=Path)
+    args = p.parse_args()
+    output = args.file or Path(__file__).parent / "evidence" / (args.study + ".csv.gz")
+    if args.source:
+        export(args.study, args.source, output)
+    observations = read(args.study, output)
+    for label, series in observations.items():
+        print(label, sum(v for _, v in series.values()), len(series))
+    if args.study == "search":
+        print("Raw candidate overlap", partition(observations))
+        pairs = [
+            ("standard", "mixed"),
+            ("fine", "coarse"),
+            ("fine", "hybrid"),
+            ("hybrid_vote", "hybrid"),
+        ]
+    elif args.study == "calibration":
+        pairs = [
+            ("equal16", "fitted16"),
+            ("native", "full"),
+            ("chemistry", "full"),
+            ("shape_and_search", "full"),
+            ("fit1024", "full"),
+            ("fit7063", "full"),
+        ]
+    elif args.study == "scale":
+        pairs = [("tack_vote", "all_vote"), ("tack", "all"), ("all_rigid", "all")]
+    elif args.study == "current":
+        pairs = [
+            ("hybrid_pool", "triple_pool"),
+            ("hybrid_mean", "triple_mean"),
+            ("triple_mean", "guided_mean"),
+            ("hybrid_mean", "guided_mean"),
+            ("hybrid_mean", "current_mean"),
+        ]
+    elif args.study == "voting":
+        pairs = [("mode", b) for b in VOTING if b != "mode"]
+    elif args.study == "third":
+        pairs = [
+            ("hybrid_top128", "triple_top128"),
+            ("hybrid_raw_vote", "triple_raw_vote"),
+            ("triple_raw_vote", "guided_raw_vote"),
+        ]
+    elif args.study == "decompose":
+        pairs = [
+            ("context", "all"),
+            ("contact", "contact_surface"),
+            ("contact_shell", "physical"),
+            ("physical", "all"),
+            ("no_surface", "all"),
+            ("no_box_signal", "all"),
+            ("no_vote_signal", "all"),
+        ]
+    elif args.study == "surface":
+        pairs = [
+            (a + "_" + step, b + "_" + step)
+            for a, b in (
+                ("shell", "solvent"),
+                ("mined_shell", "mined_solvent"),
+                ("large_shell", "large_solvent"),
+                ("mined_solvent", "large_solvent"),
+            )
+            for step in ("vote", "moved")
+        ]
+    else:
+        pairs = [
+            ("energy", "wake"),
+            ("wake", "vote"),
+            ("vote", "flexible"),
+            ("flexible", "mined"),
+            ("mined", "vote_fit"),
+        ]
+    for a, b in pairs:
+        delta = compare(observations[a], observations[b])
+        print(
+            a,
+            b,
+            *[
+                delta[k]
+                for k in ("gain", "lost", "pp", "ci", "mean_group_pp", "group_ci")
+            ],
+        )

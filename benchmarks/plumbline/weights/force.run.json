@@ -1,0 +1,10 @@
+{
+  "parameters": 68,
+  "ridge": 0.05,
+  "roster": "be6db59bbd274d5ca6d31f46276e3c4cd6eb3bba72c1384ffe38b83712e3275d",
+  "limit": 4800,
+  "train": 3280,
+  "poses": 29730,
+  "skipped": 218,
+  "selection": "f3a34d089fc908c6f17dba77f1124466660b7ce382dd0c142fbae510b683b112"
+}

@@ -198,7 +198,8 @@ BUDGETS = ("full", "half", "quarter", "eighth", "sixteenth", "thirtysecond")
 
 def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=None, training=False,
             timeout=120, threads=1, budget="full", site_field=None, site_strength=1.6, site_extra=False,
-            pocket_triplets=False, fragment_beam=False, pair_field=None, pair_strength=1.0):
+            pocket_triplets=False, fragment_beam=False, pair_field=None, pair_strength=1.0,
+            spacing=None, undertow=None):
     """Run the native thorough exporter on prepared mmCIF and CCD inputs.
 
     Center and independent box widths are in angstroms. Ranker is an FDPOSE1
@@ -207,6 +208,7 @@ def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=
 
     Pair field is an optional FDPAIR1 file for interaction-grid sampling.
     Archive energies always use the original native scoring function.
+    Optional spacing changes only the unranked search map resolution (angstroms).
     """
     if budget not in BUDGETS or (training and budget != "full"):
         raise ValueError("Unknown search budget or reduced budget for training")
@@ -221,6 +223,10 @@ def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=
         raise ValueError("threads must be an integer from 1 to 256")
     if budget != "full":
         command.extend(("--search-budget", budget))
+    if spacing is not None:
+        if ranker is not None or training or not np.isfinite(spacing) or not 0.25 <= spacing <= 1.0:
+            raise ValueError("Use 0.25–1.0 Å spacing for unranked single archives only")
+        command.extend(("--spacing", str(float(spacing))))
     if site_field is not None:
         if training or ranker is None or not np.isfinite(site_strength) or not 0 < site_strength <= 8:
             raise ValueError("Site field requires ranked inference and strength in (0, 8]")
@@ -229,6 +235,12 @@ def predict(binary, receptor, ligand, center, size, *, chain="", seed=1, ranker=
             command.append("--site-extra")
     elif site_extra:
         raise ValueError("Additional site search requires a marker")
+    if undertow is not None:
+        if ranker is not None or training or pair_field is not None:
+            raise ValueError("Undertow requires an unranked archive and no other pair field")
+        if not np.isfinite(pair_strength) or not 0 < pair_strength <= 8:
+            raise ValueError("Undertow strength must be in (0, 8]")
+        command.extend(("--undertow", os.fspath(undertow), "--pair-strength", str(pair_strength)))
     if pair_field is not None:
         if not np.isfinite(pair_strength) or not 0 < pair_strength <= 8:
             raise ValueError("Pair field strength must be in (0, 8]")

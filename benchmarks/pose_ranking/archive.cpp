@@ -2,6 +2,7 @@
 #include "archive_worker.hpp"
 #include "historical_search.hpp"
 #include "pair_field.hpp"
+#include "undertow.hpp"
 #include "pose_ranker.hpp"
 
 #include <algorithm>
@@ -23,7 +24,7 @@ namespace {
 constexpr std::string_view usage =
     "usage: docking-pose-archive --receptor FILE --ligand FILE --center X Y Z --size X Y Z "
     "[--chain ID] [--search-budget full|half|quarter|eighth|sixteenth|thirtysecond] [--seed N] [--threads N] [--fragment-beam] [--pose-ranker FDPOSE1 | --training] "
-    "[--pair-field FDPAIR1 [--pair-strength N]] "
+    "[--pair-field FDPAIR1 | --undertow FILE] [--pair-strength N] [--spacing A] "
     "[--historical-guide FDHMAP1 --historical-output FDHIST1 [--historical-arms both|free|release]]\n"
     "       docking-pose-archive --worker --receptor FILE --center X Y Z --size X Y Z "
     "[--chain ID] [--search-budget full|half|quarter|eighth|sixteenth|thirtysecond] [--threads N] [--fragment-beam] --pose-ranker FDPOSE1";
@@ -36,6 +37,8 @@ struct Options {
     std::filesystem::path historical_guide, historical_output, site_field, pair_field;
     float site_strength = 1.6f;
     float pair_strength = 1.0f;
+    float spacing = 0.375f;
+    bool undertow = false;
     bool site_extra = false;
     bool pocket_triplets = false;
     bool fragment_beam = false;
@@ -85,13 +88,20 @@ Options parse(int argc, char** argv) {
         else if (name == "--site-field") options.site_field = value();
         else if (name == "--site-strength") options.site_strength = coordinate(value());
         else if (name == "--site-extra") options.site_extra = true;
-        else if (name == "--pair-field") {
+        else if (name == "--pair-field" || name == "--undertow") {
+            if (!options.pair_field.empty()) throw std::runtime_error("provide only one search field");
+            options.undertow = name == "--undertow";
             options.pair_field = value();
             if (options.pair_field.empty()) throw std::runtime_error("--pair-field requires a file");
         }
         else if (name == "--pair-strength") options.pair_strength = coordinate(value());
         else if (name == "--pocket-triplets") options.pocket_triplets = true;
         else if (name == "--fragment-beam") options.fragment_beam = true;
+        else if (name == "--spacing") {
+            options.spacing = coordinate(value());
+            if (options.spacing < 0.25f || options.spacing > 1.0f)
+                throw std::runtime_error("--spacing must be between 0.25 and 1.0 angstroms");
+        }
         else if (name == "--historical-guide") options.historical_guide = value();
         else if (name == "--historical-output") options.historical_output = value();
         else if (name == "--historical-arms") {
@@ -137,6 +147,8 @@ Options parse(int argc, char** argv) {
         throw std::runtime_error("pair field requires a single archive request and strength in (0, 8]");
     if (options.training && !options.ranker.empty())
         throw std::runtime_error("--training and --pose-ranker are mutually exclusive");
+    if ((seen.contains("--spacing") || options.undertow) && (options.training || options.worker || !options.ranker.empty()))
+        throw std::runtime_error("custom spacing and Undertow require an unranked single archive");
     if (seen.contains("--historical-guide") || seen.contains("--historical-output") || seen.contains("--historical-arms")) {
         if (options.historical_guide.empty() || options.historical_output.empty() || options.ranker.empty())
             throw std::runtime_error("historical search requires --historical-guide, --historical-output and --pose-ranker");
@@ -320,6 +332,7 @@ class PocketGrid {
     std::span<const dock::Atom> receptor_;
     dock::Box box_;
     unsigned threads_;
+    float spacing_;
     std::unique_ptr<dock::Grid> grid_;
     std::unique_ptr<dock::Grid> guided_;
     std::vector<dock::SiteMarker> marker_;
@@ -335,8 +348,8 @@ class PocketGrid {
     }
 
 public:
-    PocketGrid(std::span<const dock::Atom> receptor, dock::Box box, unsigned threads)
-        : receptor_(receptor), box_(box), threads_(threads) {}
+    PocketGrid(std::span<const dock::Atom> receptor, dock::Box box, unsigned threads, float spacing = 0.375f)
+        : receptor_(receptor), box_(box), threads_(threads), spacing_(spacing) {}
 
     const dock::Grid& prepare(const dock::Ligand& ligand) {
         static_assert(dock::type_count <= 64);
@@ -364,7 +377,7 @@ public:
         }
 
         reset();
-        auto grid = std::make_unique<dock::Grid>(receptor_, std::span(&ligand, 1), box_, 0.375f, threads_);
+        auto grid = std::make_unique<dock::Grid>(receptor_, std::span(&ligand, 1), box_, spacing_, threads_);
         incremental_ = grid->permits_incremental_archive_maps(std::popcount(needed), threads_);
         resident_ = needed;
         grid_ = std::move(grid);
@@ -508,7 +521,8 @@ std::string build_archive(const Options& options, std::span<const dock::Atom> re
     std::vector<dock::HistoricalMapping> mappings;
     if (!options.historical_guide.empty()) mappings = read_historical_guide(options.historical_guide, ligand);
     std::vector<float> coefficients;
-    if (!options.pair_field.empty()) coefficients = dock::pair_field::read(options.pair_field);
+    if (options.undertow) coefficients = dock::undertow::table(options.pair_field);
+    else if (!options.pair_field.empty()) coefficients = dock::pair_field::read(options.pair_field);
     const dock::Box box{*options.center, *options.size};
     const auto& grid = grids.prepare(ligand);
     const bool guided = !options.site_field.empty();
@@ -669,7 +683,7 @@ std::string build_once(const Options& options) {
     const auto ligand = dock::read_ligand(options.ligand);
     std::optional<dock::PoseRanker> ranker;
     if (!options.ranker.empty()) ranker.emplace(options.ranker);
-    PocketGrid grids(receptor, {*options.center, *options.size}, options.threads);
+    PocketGrid grids(receptor, {*options.center, *options.size}, options.threads, options.spacing);
     return build_archive(options, receptor, ligand, ranker ? &*ranker : nullptr, grids);
 }
 

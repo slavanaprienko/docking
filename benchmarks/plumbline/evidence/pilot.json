@@ -1,0 +1,23 @@
+{
+  "decisions": {
+    "first": {
+      "core": 2772,
+      "full": 2772,
+      "lean": 2772,
+      "native": 2772
+    }
+  },
+  "panels": {
+    "astex": "83171112a000ca7915fb3d13f8eb85ae278cfac54734206b449af72e209cd6b1",
+    "posebusters": "176d81f561ec5de6d3f8dad68f5d8379fd5104aebab578b056ec3a867a05c20f",
+    "posex": "d9202e212898391e1c608f725d98e1b6d25be820882862c65ab080f42dc40d14",
+    "posex-added": "d10ea9c2415dfc2923c05d3a4bb3f1de47da46f48d18724c0b321a63de6b5979",
+    "tide": "a2780268e99727ee457bba818eb28c082953d3ba8e82d2fb830ae1afb29254f7",
+    "tide-added": "5fe6730fca46644f55878f34f3142eb28246049bb933d3775b6c097e65915829",
+    "wierbowski": "819db286d56c36cf4d21a2722710463e337b58b83e54ae462e51e7dfa6c8210b",
+    "wierbowski-added": "0458dbb0dd6a1bf7bc81a348f8097a992ece1c142bdae521def46bb072566cad"
+  },
+  "prediction_files": 13862,
+  "prediction_seal": "7d7446dc056932e6e821b143a87d5c6f08299f391872b9dfbc8905fee1d7724c",
+  "scores": "fa74d65ca5aa671c1d4f2cd90d2391c9e1c7fba5356893d3edb4262e645a4bc8"
+}

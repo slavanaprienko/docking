@@ -1,0 +1,36 @@
+{
+  "registered": "be6db59bbd274d5ca6d31f46276e3c4cd6eb3bba72c1384ffe38b83712e3275d",
+  "limit": 2000,
+  "train": 1391,
+  "skipped": {
+    "uninformative": 47
+  },
+  "families": 301,
+  "selection": "19e770894650cc7580d868497bc317630ce388e4665772111195cafe2578476e",
+  "seconds": 1.3193924752995372,
+  "stages": [
+    {
+      "marginal": 0.0,
+      "cost": 5.351937814287168,
+      "steps": 19,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+    },
+    {
+      "marginal": 0.55,
+      "cost": 5.096724319623904,
+      "steps": 14,
+      "message": "CONVERGENCE: REL_REDUCTION_OF_F_<=_FACTR*EPSMCH"
+    }
+  ],
+  "parameters": 45,
+  "count": 96,
+  "options": {
+    "ridge": 0.085,
+    "balance": 0.45,
+    "width": 1.6,
+    "marginal": 0.55,
+    "steps": 95,
+    "use_box": true,
+    "constrained": true
+  }
+}

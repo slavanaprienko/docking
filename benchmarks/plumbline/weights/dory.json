@@ -1,0 +1,23 @@
+{
+  "version": "plumbline-1",
+  "family": "dory",
+  "use_box": true,
+  "weights": {
+    "native.energy": -0.552670780839671,
+    "box.centroid": -0.4255944230572169,
+    "peak.max_vdw_overlap_A": -0.3920701008541716,
+    "local.soft_overlap_A2": 0.0,
+    "local.metal_coordination_max": 16.566783289053696,
+    "local.available_buried_receptor_polar_max": 10.717978698745247,
+    "local.uncompensated_polar_occlusion_mass": -5.1878676447692715,
+    "local.salt_contact_max": 0.0,
+    "local.same_charge_contact_mass": -0.7042315087657003,
+    "local.aromatic_ring_face_max": 0.9411007309184912,
+    "site.unique_hbond": 0.0,
+    "site.buried_hbond": 14.894216000931774,
+    "site.buried_unsatisfied": 0.0,
+    "site.buried_charge": -0.49452606003785277,
+    "site.hydrophobic_enclosure": 7.249351197243806,
+    "site.internal_overlap": -11.061854162921666
+  }
+}

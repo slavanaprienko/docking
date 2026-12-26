@@ -1,0 +1,214 @@
+"""Check sealed predictions, model identities, and the corresponding physical decisions."""
+
+from argparse import ArgumentParser
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from benchmarks.box.report import outcomes, registration
+from benchmarks.pareto.run import molecule
+from benchmarks.pareto.stage import PANELS, sha
+from benchmarks.pareto.study import require
+from docking.plumbline.engine import SAMPLING
+from docking.plumbline.leeway import Leeway
+from docking.plumbline.model import Score
+from docking.plumbline.rank import RULES, parameter_count
+from docking.plumbline.spindrift import Drift
+from docking.plumbline.undertow import CURRENTS
+from docking.plumbline.bollard import Wall
+
+
+def verify_identity(study, weights):
+    """Recount every fitted term, including inactive terms, from the sealed weights."""
+    files = {sha(p): p for p in weights.glob("*.json")}
+    ident = study["identity"]
+    require(ident["weights"] in files, "No matching energy file")
+    energy = Score.load(files[ident["weights"]])
+    require(len(energy.weights) == study["coefficients"], "Mismatched score size")
+    force = None
+    if ident["forces"] is not None:
+        require(ident["forces"] in files, "No matching force field")
+        force = Leeway.load(files[ident["forces"]])
+    require(
+        (len(force.weights) if force else 0) == study["forces"],
+        "Mismatched contact force size",
+    )
+    require(
+        study["steps"] in (1, 2, 3)
+        and (force or (study["steps"] == 1 and not study["flexible"])),
+        "Invalid update settings",
+    )
+    selected = None
+    if study["basin"] is not None:
+        matches = [k for k, v in RULES.items() if vars(v) == study["basin"]]
+        require(len(matches) == 1, "Unrecognized voting rule")
+        selected = matches[0]
+    drift = study.get("drift")
+    require(drift is None or drift == vars(Drift()), "Unrecognized displacement rule")
+    require(study.get("sampling", "standard") in SAMPLING, "Unrecognized search")
+    step = study.get("spacing")
+    require(step is None or 0.25 <= step <= 1.0, "Unrecognized grid spacing")
+    current = None
+    if study.get("current") is not None:
+        names = [
+            name
+            for name, policy in CURRENTS.items()
+            if study["current"] == vars(policy)
+        ]
+        require(
+            len(names) == 1 and study["sampling"] == "mixed", "Unrecognized third pass"
+        )
+        current = names[0]
+    if study.get("fraction") is not None:
+        require(study["steps"] == 2 and study["flexible"], "Invalid path update")
+    if study.get("wall") is not None:
+        require(study["wall"] == vars(Wall()), "Invalid cofactor wall")
+    total = parameter_count(
+        energy,
+        basin=selected,
+        force=force,
+        drift=drift is not None,
+        shortlist=study.get("shortlist"),
+        current=current,
+        fraction=study.get("fraction"),
+        strain_guard=study.get("strain_guard", False),
+        cofactors=study.get("wall") is not None,
+    )
+    require(
+        total == study["total_parameters"],
+        "Parameter count does not match energy files and settings",
+    )
+    return total
+
+
+def verify_run(directory, scores, panel_hashes=None):
+    cases = registration()
+    study = json.loads((directory / "study.json").read_bytes())
+    require(
+        study["seed"] == 17
+        and study["budget"] in ("full", "half")
+        and study["modes"] == 9,
+        "Unexpected seed, search budget or output count",
+    )
+    require(
+        len(study["rows"]) == len(cases) == int((directory / "finished").read_text())
+        and set(map(tuple, study["rows"])) == set(cases),
+        "Prediction roster changed",
+    )
+    require(set(study["panels"]) == set(PANELS), "Different panels")
+    if panel_hashes is not None:
+        require(study["panels"] == panel_hashes, "Panel hashes changed")
+    methods = study["methods"]
+    if "identity" in study:
+        verify_identity(study, directory.parent / "energy")
+    counts = {m: 0 for m in methods}
+    if len(counts) != len(methods) or not methods:
+        raise ValueError("No methods or repeated names")
+    for key in cases:
+        panel, case = key
+        row = json.loads((directory / panel / (case + ".json")).read_text())
+        require(key == (row["panel"], row["case"]), "Mismatched prediction")
+        if row.get("error"):
+            require(
+                all(
+                    not scores[directory.name + "/" + name][key].pose
+                    for name in methods
+                ),
+                "A failed launch has an evaluated pose",
+            )
+            continue
+        require(set(row["methods"]) == set(methods), "Missing result")
+        for name in methods:
+            receipt = row["methods"][name]
+            path = directory / panel / name / (case + ".sdf")
+            require(sha(path) == receipt["sha256"], "Prediction file changed")
+            text = path.read_text().split("$$$$\n")
+            ids = receipt["selected"]
+            require(
+                1 <= len(ids) == len(set(ids)) == len(text) - 1 <= study["modes"]
+                and not text[-1].strip()
+                and all(0 <= i < row["candidates"] for i in ids),
+                "Unexpected candidate IDs",
+            )
+            for i, block in enumerate(text[:-1], 1):
+                require(
+                    f">  <rank>\n{i}\n" in block, "Rank does not match the SDF order"
+                )
+            digest = sha256(molecule(text[0] + "$$$$\n").encode()).hexdigest()
+            require(
+                scores[directory.name + "/" + name][key].pose == digest,
+                "Another pose was scored",
+            )
+            counts[name] += 1
+    return dict(
+        predictions=counts,
+        panels=study["panels"],
+        methods=methods,
+        weights=study.get("weights"),
+    )
+
+
+def bundle(folder, studies):
+    paths = (folder / "first.sha", folder / "scores.csv.gz")
+    require(
+        sha(paths[0]) == (folder / "seal.sha").read_text().split()[0],
+        "Broken prediction seal",
+    )
+    if (folder.parent / "prediction.sha").is_file():
+        require(
+            (folder / "seal.sha").read_text().strip()
+            == (folder.parent / "prediction.sha").read_text().splitlines()[-1],
+            "The scorer saw a different seal",
+        )
+    seen = set()
+    for record in paths[0].read_text().splitlines():
+        digest, name = record.split("  ", 1)
+        p = Path(name)
+        require(
+            not p.is_absolute()
+            and ".." not in p.parts
+            and p.parts[0] in studies
+            and p not in seen,
+            "Invalid or repeated archived file",
+        )
+        require(sha(folder / p) == digest, "Sealed file changed")
+        seen.add(p)
+    expected = {
+        p.relative_to(folder)
+        for s in studies
+        for p in (folder / s).rglob("*")
+        if p.is_file()
+    }
+    require(expected == seen, "Unsealed predictions")
+    scores = outcomes([paths[1]], registration())
+    panels, names, reports = None, set(), {}
+    for name in studies:
+        report = verify_run(folder / name, scores, panels)
+        panels = report["panels"]
+        names.update(name + "/" + m for m in report["methods"])
+        reports[name] = report["predictions"]
+        if report["weights"] and (folder / "p2k").is_dir():
+            for key, digest in report["weights"].items():
+                weights = folder / "p2k" / (key + ".json")
+                require(sha(weights) == digest, "Unexpected pilot weights")
+                Score.load(weights)
+    require(names == scores.keys(), "Unmatched predictions or scores")
+    return dict(
+        prediction_files=len(seen),
+        prediction_seal=sha(paths[0]),
+        scores=sha(paths[1]),
+        decisions=reports,
+        panels=panels,
+    )
+
+
+if __name__ == "__main__":
+    p = ArgumentParser(description=__doc__)
+    p.add_argument("folder", type=Path)
+    p.add_argument("studies", nargs="+")
+    p.add_argument("--out", type=Path)
+    args = p.parse_args()
+    report = bundle(args.folder, args.studies)
+    if args.out:
+        args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    print(report["prediction_files"], report["decisions"], report["scores"])

@@ -176,7 +176,8 @@ if(DOCKING_BUILD_POSE_REFINER)
                 src/refinement/coverage.cpp src/refinement/directions.cpp src/refinement/typing.cpp
                 src/refinement/atom_contacts.cpp src/refinement/choice_forest.cpp
                 src/refinement/contest_contacts.cpp src/refinement/contest_relief.cpp
-                src/refinement/physics/basis.cpp
+                src/refinement/physics/basis.cpp src/refinement/physics/nacre.cpp
+                src/refinement/physics/littoral.cpp
                 src/structure.cpp src/chemistry.cpp src/ring.cpp src/hydrogen.cpp)
     target_link_libraries(docking-rigid PRIVATE Threads::Threads)
     target_include_directories(docking-rigid PRIVATE src)

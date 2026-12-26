@@ -1,0 +1,165 @@
+# Reproduce the Plumbline experiments
+
+The experiments answer two questions. Does a physical score pick better poses from a fixed set? How well does the complete docking command perform, including ligand preparation and search? Only the second experiment gives a per-method runtime.
+
+Use Python 3.12, the [CPU dependencies](../requirements-cpu.txt) and a [release build](../../docs/installation.md) with `DOCKING_BUILD_POSE_REFINER=ON`. Work from the repository root. Set these variables in each prediction and training shell.
+
+```bash
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 BLIS_NUM_THREADS=1
+export CUDA_VISIBLE_DEVICES=''
+W=benchmarks/plumbline/weights
+R="$PWD/build/plumbline-repeat"
+mkdir -p "$R"
+```
+
+## Independent structures for fitting
+
+The [pair list](../box/training/roster.jsonl.gz) has 44,628 examples from 10,587 PDB entries. It assigns 32,663 examples to training and 11,965 to validation. The two partitions have disjoint protein accessions. The [overlap audit](../box/audit.py) excludes 2,437 benchmark PDB identifiers. Related proteins and ligands can still occur across datasets. Public benchmark results have informed development.
+
+Prepare the [external corpus](../cpu/frontier/README.md) under `$R/corpus`, following the source datasets’ terms. Each pair specifies a query and a receptor. The [box generator](../box/generate.py) varies the center and dimensions during training. The engine receives only the six resulting numbers, the receptor and an independently prepared conformer. Training uses aligned crystal coordinates to label poses **after** the search. The validation runs report symmetry-aware RMSD alone.
+
+```bash
+P="$R/pools"
+python -m benchmarks.plumbline.generate "$R/corpus" "$P" --workers 16 --limit 10000
+python -m benchmarks.plumbline.encode "$R/corpus" "$P" --workers 8 --limit 10000
+python -m benchmarks.plumbline.extend "$P" wake --workers 4 --limit 10000
+python -m benchmarks.plumbline.extend "$P" caravel --corpus "$R/corpus" --workers 4 --limit 10000
+
+python -m benchmarks.plumbline.fit "$P" "$R/pilot" --kinds lean core full --limit 2000 --ridge .085
+python -m benchmarks.plumbline.fit "$P" "$R/small" --kinds skiff --limit 10000 --ridge .033
+python -m benchmarks.plumbline.fit "$P" "$R/wake" --kinds full --add wake --limit 10000 --ridge .033
+python -m benchmarks.plumbline.fit "$P" "$R/caravel" --kinds full --add wake caravel --limit 4800 --ridge .075
+python -m benchmarks.plumbline.fit "$P" "$R/caravel10" --kinds full --add wake caravel --limit 10000 --ridge .033
+python -m benchmarks.plumbline.fit "$P" "$R/tack" --kinds full --add wake caravel --limit 10000 \
+  --ridge .018 --marginal .8 --steps 160 --prior "$R/caravel10/full.json"
+python -m benchmarks.plumbline.forces "$R/corpus" "$P" "$R/leeway" --workers 8 --limit 4800
+```
+
+Here `--limit` selects the first rows of the registered list **before** partitioning. Each fitting command uses training rows only. The estimator learns one coefficient per named term, with regularization and sign constraints. It fits a distribution over poses within each complex. Each list retains up to 96 poses, including a random subset weighted to represent the remaining candidates. The [fitting records](weights/) give the number actually used, settings and a digest of the ordered training IDs. The force fit instead solves a linear least-squares problem for translations and rotations. No benchmark results enter either objective.
+
+The validation commands include all poses, count missing predictions as misses and report the average by protein as well as the pooled count.
+
+```bash
+python -m benchmarks.plumbline.basins "$P" "$R/wake/full.json" "$R/basin.json" --limit 10000 --add wake
+python -m benchmarks.plumbline.halyard "$R/corpus" "$P" "$R/wake/full.json" "$R/leeway/force.json" "$R/force.json" --limit 10000 --workers 4
+python -m benchmarks.plumbline.windrose "$R/corpus" "$W/wake.json" "$W/force.json" "$R/search.json" --offset 10000 --count 1600 --workers 16
+python -m benchmarks.plumbline.shoal "$R/corpus" "$W/caravel.json" "$W/force.json" \
+  "$R/shoal.json" build/docking-pose-archive --offset 10000 --count 1600 --workers 16
+python -m benchmarks.plumbline.shoal "$R/corpus" "$R/tack/full.json" "$W/force.json" \
+  "$R/crosswind.json" build/docking-pose-archive --offset 10000 --count 1600 --workers 8 --undertow
+```
+
+Tack repeats the fit with a focus on plausible errors. It retains poses ranked highly by the previous equation in the training lists and gives more weight to the probability of at least one good pose. Only the final set of coefficients is needed for docking. The full-data comparison repeats the first four corpus commands with `--limit 44628`, then runs the following commands.
+
+```bash
+python -m benchmarks.plumbline.fit "$P" "$R/all" --kinds full --add wake caravel --limit 44628 \
+  --ridge .018 --marginal .8 --steps 160 --prior "$R/tack/full.json" --workers 9 --threads 4
+python -m benchmarks.plumbline.forces "$R/corpus" "$P" "$R/forces-all" --workers 8 --limit 44628
+python -m benchmarks.plumbline.halyard "$R/corpus" "$P" "$R/all/full.json" \
+  "$R/forces-all/force.json" "$R/bendall.json" --workers 8 --limit 44628
+python -m benchmarks.plumbline.halyard "$R/corpus" "$P" "$R/tack/full.json" \
+  "$W/force.json" "$R/abridge.json" --workers 8 --limit 44628
+python -m benchmarks.plumbline.contrast "$R/abridge.json" mode/bend2 "$R/bendall.json" mode/bend2
+```
+
+## Separate measurements from fitted weights
+
+The [calibration study](calibration.py) freezes all weights before opening the validation cases. Its 16-term equation uses the same signed features as the equal-weight control and is exported as `dory.json`. The 367-term fit uses nested training sets. The [Nacre study](decompose.py) repeats this type of comparison on the larger equation. Each refit sees the same training poses nominated with the same initial equation. At validation, the physical terms alone can score each candidate independently of the other poses and the box. The original search still uses the box to generate those candidates.
+
+```bash
+python -m benchmarks.plumbline.calibration "$P" "$R/curves" --workers 8 --threads 4
+python -m benchmarks.plumbline.extend "$P" nacre --corpus "$R/corpus" --workers 8 --limit 44628
+python -m benchmarks.plumbline.fit "$P" "$R/nacre-initial" --kinds full --add wake caravel nacre \
+  --limit 10000 --ridge .033 --workers 5 --threads 5
+python -m benchmarks.plumbline.fit "$P" "$R/nacre" --kinds full --add wake caravel nacre \
+  --limit 10000 --ridge .018 --marginal .8 --steps 160 --workers 5 --threads 5 \
+  --prior "$R/nacre-initial/full.json"
+python -m benchmarks.plumbline.decompose "$P" "$R/nacre-initial/full.json" \
+  "$R/nacre/full.json" "$R/refits" --threads 5 --workers 5
+python -m benchmarks.plumbline.foresail "$P" "$R/tack/full.json" "$R/foresail.json" \
+  --workers 8 --limit 10000 --end 44628
+python -m benchmarks.plumbline.fit "$P" "$R/pearl" --kinds full --add wake caravel nacre \
+  --limit 44628 --ridge .018 --marginal .8 --steps 160 --prior "$R/nacre/full.json" \
+  --workers 12 --threads 6
+```
+
+Use the `halyard` command above to compare Nacre with Tack. The original 10,000-row fits use `$W/force.json`. Both full-data fits use the same `$R/forces-all/force.json`. Compare `mode/base` for voting alone and `mode/bend2` after two force adjustments.
+
+## Benchmark inputs and inference
+
+Use the [benchmark suite at the recorded revision](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docs/suite.md) to prepare all panels. Keep the answers on a separate machine. Copy only `work/inputs/` to `$R/inputs/` on the prediction worker. Each problem supplies `protein.pdb`, `query.sdf` and `box.json`. The 2,772 cases include the original and expanded cross-docking panels and the PoseBusters redocking control.
+
+For the shared-search pilot, the four outputs have one common candidate set. Use a fresh directory for every run. Keep a copy of the exact energy and force files under `$R/energy` for verification.
+
+```bash
+mkdir -p "$R/energy"
+cp "$W"/*.json "$R/energy/"
+python -m benchmarks.plumbline.panel "$R/inputs" "$R/first" \
+  "$W/lean.json" "$W/core.json" "$W/full.json" --native --workers 16 --modes 9
+```
+
+For end-to-end timings on Linux, each worker pins every fresh invocation to one logical CPU. Lower `--workers` if fewer CPUs are available. Each timer starts before Python launches and ends after the program writes the ranked SDF. The records include wall time, CPU time and the first pose’s digest.
+
+```bash
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/core" "$W/core.json" --workers 16
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/full" "$W/full.json" --workers 16
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/skiff" "$W/skiff.json" --basin equal --workers 16
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/rigid" "$W/wake.json" --basin mode --force "$W/force.json" --steps 2 --workers 16
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/flexible" "$W/wake.json" --basin mode --force "$W/force.json" --steps 2 --flexible --workers 16
+```
+
+To reproduce the two-search comparison, run these commands on the same prepared inputs. Both `mixed` and `caravel` pool the ordinary search and the additional conformer search before ranking. The `rings` run uses only the latter. Every run uses the same 68 force coefficients.
+
+```bash
+adjust=(--basin mode --force "$W/force.json" --steps 2 --flexible --workers 16)
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/caravel" "$W/caravel.json" --sampling mixed "${adjust[@]}"
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/mixed" "$W/wake.json" --sampling mixed "${adjust[@]}"
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/rings" "$W/wake.json" --sampling rings "${adjust[@]}"
+```
+
+For the grid and shortlist comparison, `--spacing` changes only the second grid in a mixed search. The first stays at 0.375 Å. A half budget applies to each search. The shortlist first evaluates the pair potentials on all poses, then calculates the remaining measurements only for the selected candidates.
+
+```bash
+grids=(--sampling mixed --budget half --spacing 0.60 --drift)
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/hybrid" "$W/caravel.json" "${adjust[@]}" "${grids[@]}"
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/shoal" "$W/caravel.json" "${adjust[@]}" --spacing 0.60 --shortlist 384 --drift
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/twin" "$W/caravel.json" "${adjust[@]}" \
+  --sampling mixed --budget half --drift --shortlist 128
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/reach" "$W/caravel.json" --sampling mixed --basin medoid \
+  --force "$W/force.json" --steps 2 --flexible --drift --workers 16
+```
+
+The next groups vary the score, the third search and the treatment of strain. `--current unbiased` adds a third placement search at 0.45 Å with seed 71, reusing the extra conformers. `shifted` also feeds the learned pair forces into the grid. The optional `--cofactors` flag penalizes overlap with selected structural cofactors and metals present in the supplied receptor. The optional `--strain-guard` step uses restrained ligand-only UFF minimization on severely strained outputs. The clock includes these steps whenever enabled.
+
+```bash
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/shroud" "$W/caravel.json" \
+  "${adjust[@]}" --sampling mixed --strain-guard
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/tack-run" "$W/tack.json" "${adjust[@]}" "${grids[@]}"
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/safeguard" "$W/tack.json" "${adjust[@]}" "${grids[@]}" --strain-guard
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/steered" "$W/tack.json" "${adjust[@]}" "${grids[@]}" --current shifted
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/mantle" "$W/nacre.json" "${adjust[@]}" "${grids[@]}"
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/nacre-run" "$W/nacre.json" "${adjust[@]}" "${grids[@]}" --current unbiased
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/reef" "$W/nacre.json" "${adjust[@]}" "${grids[@]}" --current unbiased --cofactors
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/lagoon" "$W/nacre.json" "${adjust[@]}" "${grids[@]}" --current unbiased --cofactors --strain-guard
+```
+
+## Scoring
+
+Record the prediction hashes before making the answer files available. Adapt the directory list to the arms in the run. Use the benchmark repository as `B` and its pinned evaluation interpreter as `SCORE`. The scorer checks rank one only. A hit requires aligned, symmetry-aware heavy-atom RMSD ≤ 2 Å **and** all 20 physical checks on that pose. A missing or unreadable output counts as a miss. No external relaxation follows inference.
+
+```bash
+studies=(first core full skiff rigid flexible caravel mixed rings)
+(cd "$R" && find "${studies[@]}" -type f -print0 | \
+  LC_ALL=C sort -z | xargs -0 sha256sum > first.sha && sha256sum first.sha > seal.sha)
+# On the scoring machine, verify the transferred files and use the same input tree.
+(cd "$R" && sha256sum -c seal.sha && sha256sum --quiet -c first.sha)
+PYTHONPATH="$B:$PWD" "$SCORE" -m benchmarks.box.judge "$B" "$R/inputs" "$R/scores.csv.gz" \
+  "${studies[@]/#/$R/}" \
+  --workers 16 --ranks 1 --split-case wierbowski-added/w1975 --split-case posebusters/8F4J_PHO
+python -m benchmarks.plumbline.audit "$R" "${studies[@]}" --out "$R/checks.json"
+python -m benchmarks.plumbline.compare "$R/scores.csv.gz" --out "$R/report.json"
+python -m benchmarks.plumbline.timing "$R/flexible" "$R/scores.csv.gz" --out "$R/latency.json"
+```
+
+The [comparison](compare.py) pairs the predictions with the same cases in the [CPU control ledger](../trim/evidence/controls.csv.gz). It resamples receptor groups within each benchmark 10,000 times. The confidence intervals describe the variability of paired results across groups. They do not correct for trying multiple methods during development. The timing comparison uses the 2,766 cases with timing records for every CPU control. All 2,772 cases remain in the accuracy denominator.

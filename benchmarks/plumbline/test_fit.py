@@ -574,7 +574,7 @@ class Verification(unittest.TestCase):
     def test_fit_receipts_reconstruct_training_only_digests(self):
         import json
 
-        from .membership import eligible, selection, verify
+        from .membership import eligible, field_selection, selection, verify
 
         root = Path(__file__).parent
         chosen = selection(
@@ -586,11 +586,15 @@ class Verification(unittest.TestCase):
             root / "evidence/rigging-membership.csv.gz", mixed=True, limit=10000
         )
         self.assertEqual(len(nominated["margin"]), 6002)
+        forces = field_selection(root / "evidence/astrolabe-membership.txt", 10000)
+        self.assertEqual(len(forces["force"]), 6857)
         receipts = sorted((root / "weights").glob("*.run.json"))
         self.assertGreaterEqual(len(receipts), 20)
         for file in receipts:
             receipt = json.loads(file.read_bytes())
             choices = nominated if "criterion" in receipt else chosen
+            if "field" in receipt:
+                choices = forces
             with self.subTest(file=file.name):
                 method, count = verify(choices, receipt)
                 self.assertEqual(count, receipt["train"])
@@ -600,6 +604,24 @@ class Verification(unittest.TestCase):
                     verify(choices, dict(receipt, criterion="unregistered"))
         with self.assertRaises(ValueError):
             eligible({"split": "valid"}, root=root)
+
+    def test_motion_control_matches_all_previous_cove_decisions(self):
+        from benchmarks.pareto.stage import sha
+        from .resolution import validation
+        from .validation import read as decisions
+        import json
+
+        root = Path(__file__).parent
+        study = root / "evidence/precision.bins.csv.gz"
+        prior = decisions("taffrail", root / "evidence/taffrail.csv.gz")
+        new = validation(study, "precision", 2.0)
+        self.assertEqual(prior["covetack_start"], new["leeway/2/average"])
+        receipt = json.loads((root / "weights/astrolabe-force.run.json").read_bytes())
+        self.assertEqual(receipt["prior"], sha(root / "weights/force.json"))
+        self.assertEqual(receipt["energy"], sha(root / "weights/tack.json"))
+        precise = validation(study, "precision", 1.0)
+        for name, hits in (("leeway", 219), ("astrolabe", 275)):
+            self.assertEqual(sum(v for _, v in precise[name + "/2/average"].values()), hits)
 
     def test_repeated_contact_study_reproduces_every_control_on_validation(self):
         from .validation import read as decisions

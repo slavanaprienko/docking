@@ -390,6 +390,10 @@ python -m benchmarks.plumbline.astrolabe validate "$cache" "$R/corpus" "$W/cove.
   "$W/force.json" "$R/fields" "$R/precision.json" --workers 16 --offset 10000 --count 1600
 python -m benchmarks.plumbline.resolution precision --cutoff 1 --against leeway/2/average \
   --source "$R/precision.json" --file "$R/precision.csv.gz"
+python -m benchmarks.plumbline.membership "$R/fields/membership.txt" \
+  "$R/fields"/{pendulum,binnacle,sextant,astrolabe}.run.json --field --limit 10000
+python -m benchmarks.plumbline.membership benchmarks/plumbline/evidence/astrolabe-membership.txt \
+  "$W/astrolabe-force.run.json" --field --limit 10000
 ```
 
 ## Ligand overlap

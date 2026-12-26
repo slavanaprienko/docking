@@ -205,6 +205,24 @@ The [first force update](evidence/sandbar.bins.csv.gz) helped at every tolerance
 
 At 2 Å, the second step gained 69 cases and lost 55 (+0.12 points, 95% interval −0.16 to +0.37). At 1 Å it gained 66 and lost 156 (−0.75 points, −1.14 to −0.40). These 11,965 cases measure geometry alone. The [public table](RESULTS.md#how-close-is-the-first-pose) applies the 20 physical checks at each tolerance.
 
+### Can we improve placement without changing the selected pose?
+
+On [1,600 external cases](evidence/precision.bins.csv.gz) we locked the candidate order from Cove. Each row applies the specified force updates and the same local averaging procedure. The two-step Leeway control reproduced the earlier Cove decisions on all 1,600 cases at 2 Å. All five fields have 68 coefficients each.
+
+| Motion after selection | Within 0.5 Å | Within 1 Å | Within 1.5 Å | Within 2 Å |
+|---|---:|---:|---:|---:|
+| Local averaging alone | 31 | 252 | 503 | 677 |
+| Leeway, one step | 26 | 256 | 524 | 689 |
+| Leeway, two steps | 15 | 219 | 502 | **695** |
+| Pendulum, two steps | 27 | 253 | 518 | 691 |
+| Binnacle, two steps | 35 | 262 | 525 | 693 |
+| Sextant, two steps | 37 | 274 | **528** | 691 |
+| Astrolabe, two steps | **40** | **275** | 527 | 690 |
+
+Pendulum refits the field on the new candidate lists. Binnacle gives greater weight to poses near the experimental coordinates. Sextant also learns from the error remaining after one Leeway step. [Astrolabe](astrolabe.py) adds a restoring force objective. We displaced each training ligand in opposite directions and trained the field to push it back. We also penalized movement at the experimental coordinates. The [training record](weights/astrolabe-force.run.json) covers 6,857 complexes. A prediction uses only the new [68 weights](weights/astrolabe-force.json) for motion.
+
+At 1 Å, Astrolabe gained 62 and lost six relative to two Leeway steps (+3.50 percentage points, 95% interval +2.08 to +5.25). Taking one Leeway step instead of two already gained 37 hits on net. Against that stronger control at 1 Å, Astrolabe gained 23 and lost four (+1.19 points, +0.51 to +2.01). Sextant came within one hit of Astrolabe. The specific contribution of the synthetic displacements remains uncertain. At 2 Å Astrolabe gained seven and lost 12 compared with two Leeway steps (−0.31 points, −0.83 to +0.30). These comparisons use geometry alone.
+
 ### Is search or ranking limiting recovery?
 
 We scored every candidate in [11,965 validation cases](evidence/coverage.csv.gz) with the two refitted surface equations. Each count asks whether any candidate in the specified set was within 2 Å, before voting or moving the ligand. Both rows use the same single search.
@@ -299,6 +317,8 @@ python -m benchmarks.plumbline.validation small
 python -m benchmarks.plumbline.validation balance
 python -m benchmarks.plumbline.resolution sandbar --cutoff 1 --against mode/bend1
 python -m benchmarks.plumbline.resolution sandbar --cutoff 2 --against mode/bend1
+python -m benchmarks.plumbline.resolution precision --cutoff 1 --against leeway/2/average
+python -m benchmarks.plumbline.resolution precision --cutoff 2 --against leeway/2/average
 ```
 
 The [reader](validation.py) verifies each ordered pair against the registered external validation split. The first cohort contains the validation rows from the first 10,000 entries. The second contains the next 1,600 validation rows. Each column records whether that method met the 2 Å criterion. The pool and top-k columns record whether any candidate in the specified set met it. Those columns are diagnostics and never enter the score. Each interval uses 10,000 paired bootstrap samples over accessions. They describe these data and do not adjust for the number of alternatives tried.

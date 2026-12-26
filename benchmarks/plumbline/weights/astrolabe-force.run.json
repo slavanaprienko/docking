@@ -1,0 +1,13 @@
+{
+  "roster": "be6db59bbd274d5ca6d31f46276e3c4cd6eb3bba72c1384ffe38b83712e3275d",
+  "limit": 10000,
+  "train": 6857,
+  "parameters": 68,
+  "projection": "flexible",
+  "field": "astrolabe",
+  "poses": 246195,
+  "ridge": 0.05,
+  "prior": "a3dd65baa1b71ed75494993a3fd557e65a9e90b0f999d46e152fc3c090dce5ee",
+  "energy": "2aa6e49f221383015d5dcca9a7915a33a44802d7c439bc29bd6f00b717cf8d64",
+  "selection": "bb31794f5c793808ee538305f43dda2c09bb79e36125dbe2c4065f55091b21c1"
+}

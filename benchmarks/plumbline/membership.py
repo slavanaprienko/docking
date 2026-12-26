@@ -97,6 +97,20 @@ def selection(path, *, mixed, limit):
     return choices
 
 
+def field_selection(path, limit):
+    """Read one inclusion bit per training row of the force experiment."""
+    bits = path.read_text(encoding="ascii").removesuffix("\n")
+    if not bits or set(bits) - {"0", "1"}:
+        raise ValueError("Expected one bit per training example")
+    return {
+        "force": [
+            (i, r["pair"])
+            for (i, r), flag in zip(training(limit), bits, strict=True)
+            if flag == "1"
+        ]
+    }
+
+
 def verify(choices, receipt):
     if receipt.get("registered", receipt.get("roster")) != ROSTER:
         raise ValueError("Different training roster")
@@ -126,10 +140,14 @@ if __name__ == "__main__":
     p.add_argument("file", type=Path)
     p.add_argument("receipts", nargs="*", type=Path)
     p.add_argument("--source", type=Path)
-    p.add_argument("--mixed", action="store_true")
+    panel = p.add_mutually_exclusive_group()
+    panel.add_argument("--mixed", action="store_true")
+    panel.add_argument("--field", action="store_true", help="Read the Astrolabe membership bits")
     p.add_argument("--limit", type=int, default=44628)
     p.add_argument("--workers", type=int, default=2)
     args = p.parse_args()
+    if args.source is not None and args.field:
+        p.error("The field fit records its own membership during optimization")
     if args.source is not None:
         export(
             args.file,
@@ -138,7 +156,11 @@ if __name__ == "__main__":
             mixed=args.mixed,
             workers=args.workers,
         )
-    entries = selection(args.file, mixed=args.mixed, limit=args.limit)
+    entries = (
+        field_selection(args.file, args.limit)
+        if args.field
+        else selection(args.file, mixed=args.mixed, limit=args.limit)
+    )
     for key, pairs in entries.items():
         print(key, len(pairs))
     for filename in args.receipts:

@@ -87,14 +87,20 @@ The 847-term starting score measures radial contacts, solvent exposure and direc
 
 ## What counts toward the limit?
 
-| Model | Score weights | Force weights | Voting settings | Total |
+| Model | Score weights | Force weights | Other settings | Total |
 |---|---:|---:|---:|---:|
 | Dory | 16 | 0 | 0 | 16 |
 | Plumbline 89 | 89 | 0 | 0 | 89 |
-| Skiff | 94 | 0 | 6 | 100 |
+| Sail | 16 | 68 | 14 | 98 |
+| Skiff and Launch | 94 | 0 | 6 | 100 |
 | Plumbline 367 | 367 | 0 | 0 | 367 |
 | Wake with force correction | 413 | 68 | 6 | 487 |
+| Schooner | 413 | 68 | 14 | 495 |
 | Caravel with force correction | 917 | 68 | 6 | 991 |
+| Safeguard | 917 | 68 | 12 | 997 |
+| Harbor | 917 | 68 | 14 | 999 |
+
+For Schooner, the 14 settings comprise six for voting, five for averaging nearby poses, two for avoiding structural cofactors and one for correcting severe ligand strain. Sail uses the same settings, force coefficients and search. Only the pose equation changes. Launch retains Skiff’s score and voting settings and changes the search.
 
 [Nacre](../../docking/plumbline/nacre.py) replaces 108 of Caravel's long-range distance terms with 96 measurements of how much surface each partner exposes to solvent and how much of it the other partner covers. We sample 64 points per atom on spheres expanded by a 1.4 Å solvent probe. The calculation also distinguishes neighboring surfaces within a 0.5 Å margin. Nacre has 905 score coefficients. With the 68 force coefficients, six voting settings, two solvent settings and five settings for averaging nearby poses it uses 986 parameters. A third grid adds three more. Excluding clashes with structural cofactors costs two settings and protecting against high ligand strain costs one.
 

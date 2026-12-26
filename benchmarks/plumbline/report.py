@@ -11,6 +11,9 @@ from .standings import FAMILIES, table
 
 HERE = Path(__file__).parent
 REPORT = HERE / "RESULTS.md"
+README = HERE / "README.md"
+FEATURED = ("safeguard", "schooner", "launch", "skiff")
+SELECTED = ("steered", "harbor", "sail", "dory", "shoal")
 
 
 def studies(evidence):
@@ -45,9 +48,35 @@ def results(prefixes):
     return standings, cases, differences
 
 
-def render():
+def overview(text, rows):
+    """Keep the short table in the README tied to the verified ledger too."""
+    start = text.index("| CPU method |")
+    stop = text.index("\n\n", start)
+    lines = text[start:stop].splitlines()[:2]
+    chosen = {*FEATURED, *SELECTED}
+    require(chosen.issubset(PROFILES), "Unmeasured profile in overview")
+    for row in rows:
+        method = row["method"]
+        if method.endswith("/first"):
+            key = method.removesuffix("/first")
+            if key not in chosen:
+                continue
+            method = key.capitalize()
+            if key in FEATURED:
+                method = f"**{method}**"
+        parameters = row["coefficients"] + row["settings"] or "Control"
+        counts = " | ".join(f"{row[k]:,}" for k in FAMILIES)
+        lines.append(
+            f"| {method} | {parameters} | {row['valid']:,} "
+            f"({100 * row['valid'] / 2772:.1f}%) | {row['mean_s']:.2f} | {counts} |"
+        )
+    require(len(lines) == len(chosen) + 7, "Missing overview row")
+    return text[:start] + "\n".join(lines) + text[stop:]
+
+
+def render(records=None):
     prefixes = studies(HERE / "evidence")
-    rows, cases, differences = results(prefixes)
+    rows, cases, differences = records if records is not None else results(prefixes)
     lines = [
         "# Box-only CPU results",
         "",
@@ -186,8 +215,14 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    content = render()
+    records = results(studies(HERE / "evidence"))
+    content = render(records)
+    previous = README.read_text()
+    brief = overview(previous, records[0])
     if args.check:
         require(REPORT.read_text() == content, "Results changed")
+        require(previous == brief, "README results changed")
     else:
         REPORT.write_text(content)
+        if previous != brief:
+            README.write_text(brief)

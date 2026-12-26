@@ -2,7 +2,7 @@
 
 Plumbline docks a small molecule in a known protein pocket on one CPU thread. Give it a protein, a starting conformer of the query and the center and dimensions of a search box. Its scoring functions use fitted equations with named physical and geometric terms. No neural networks, decision trees or reference ligands are needed.
 
-**Safeguard recovered 1,102 valid first poses in 2,772 cases** across five benchmarks. GNINA default recovered 1,063. Safeguard averaged 5.49 seconds per ligand and GNINA averaged 52.78 on different CPU hosts. A smaller equation, Skiff, recovered 832 poses with just 94 fitted coefficients and six voting settings.
+**Schooner recovered 1,086 valid first poses in 2,772 cases with 481 fitted coefficients and 14 settings.** GNINA default recovered 1,063. The two methods effectively tied when each receptor group counted equally. The strongest overall count was 1,102 for Safeguard and Steered.
 
 ## Box-only results
 
@@ -10,17 +10,20 @@ A hit requires the first pose to be within 2 Å of the experimental pose and pas
 
 | CPU method | Parameters¹ | All 2,772 | Seconds | Astex 1,112 | PoseX-CD 926 | Wierbowski 356 | Tide 70 | PoseBusters 308 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Safeguard** | 997 | **1,102 (39.8%)** | 5.49 | 346 | 450 | 90 | 32 | 184 |
+| **Safeguard** | 997 | 1,102 (39.8%) | 5.49 | 346 | 450 | 90 | 32 | 184 |
 | Steered | 999 | 1,102 (39.8%) | 7.24 | 349 | 460 | 83 | 29 | 181 |
-| Tack | 996 | 1,088 (39.2%) | 5.49 | 344 | 448 | 83 | 30 | 183 |
-| GNINA default | | 1,063 (38.3%) | 52.78 | 345 | 392 | 96 | 31 | 199 |
-| Wake, extra conformers | 487 | 1,020 (36.8%) | 5.23 | 353 | 389 | 76 | 30 | 172 |
-| **Shoal** | 997 | **976 (35.2%)** | **3.58** | 329 | 367 | 83 | 31 | 166 |
-| GNINA fast | | 976 (35.2%) | 36.63 | 299 | 359 | 89 | 30 | 199 |
-| **Skiff** | 100 | **832 (30.0%)** | 2.93 | 258 | 319 | 66 | 27 | 162 |
-| smina | | 675 (24.4%) | 43.26 | 187 | 244 | 59 | 27 | 158 |
-| AutoDock Vina | | 665 (24.0%) | 53.18 | 172 | 258 | 52 | 24 | 159 |
-| QuickVina 2 | | 644 (23.2%) | 22.13 | 178 | 246 | 52 | 24 | 144 |
+| Harbor | 999 | 1,093 (39.4%) | 7.44 | 364 | 417 | 86 | 30 | 196 |
+| **Schooner** | 495 | 1,086 (39.2%) | 5.62 | 367 | 401 | 85 | 30 | 203 |
+| GNINA default | Control | 1,063 (38.3%) | 52.78 | 345 | 392 | 96 | 31 | 199 |
+| Shoal | 997 | 976 (35.2%) | 3.58 | 329 | 367 | 83 | 31 | 166 |
+| GNINA fast | Control | 976 (35.2%) | 36.63 | 299 | 359 | 89 | 30 | 199 |
+| **Launch** | 100 | 945 (34.1%) | 4.66 | 296 | 378 | 70 | 26 | 175 |
+| Sail | 98 | 882 (31.8%) | 5.58 | 307 | 308 | 63 | 27 | 177 |
+| **Skiff** | 100 | 832 (30.0%) | 2.93 | 258 | 319 | 66 | 27 | 162 |
+| smina | Control | 675 (24.4%) | 43.26 | 187 | 244 | 59 | 27 | 158 |
+| AutoDock Vina | Control | 665 (24.0%) | 53.18 | 172 | 258 | 52 | 24 | 159 |
+| QuickVina 2 | Control | 644 (23.2%) | 22.13 | 178 | 246 | 52 | 24 | 144 |
+| Dory | 16 | 608 (21.9%) | 2.95 | 230 | 197 | 47 | 18 | 116 |
 
 ¹ We count our fitted coefficients, including zeros, and numerical settings for voting and optional pose corrections. [Architecture and accounting](ARCHITECTURE.md) explains the scope. The five external engines have their own parameter conventions.
 
@@ -30,9 +33,13 @@ The paired difference was +1.41 percentage points. Resampling receptor groups wi
 
 **What changed?** Tack uses two searches and a fitted contact equation. Safeguard adds a restrained ligand-only correction for severe strain. It adjusted 296 first poses, gained 15 hits and lost one, with no changes in candidate order. Steered reached the same total with a third search that uses the fitted forces to guide placement. It never runs the strain correction.
 
+**How much does the search matter?** Skiff and Launch use the same 94 fitted coefficients and six voting settings. Launch adds ring conformers, pocket contact starts and fragment placement, and uses a different seed. It gained 255 hits and lost 142. That is a net gain of 4.08 points (95% interval +2.37 to +5.89). Launch beat Vina by 10.10 points (+6.36 to +14.26).
+
+**How much does the equation matter?** Sail and Schooner run the same search, force updates and protections against clashes and strain. Replacing Sail’s 16-term ranking equation with Schooner’s 413 terms gained 340 hits and lost 136. The gain was 7.36 points (+4.63 to +10.09). Against GNINA default, Schooner gained 0.83 points (−2.92 to +4.37). These intervals describe individual comparisons and do not adjust for model selection.
+
 Each program requested up to nine poses. We scored rank one with [symmetry-aware heavy-atom RMSD and PoseBusters 0.4.4](../box/judge.py) before any separate relaxation. The [timers](timing.py) cover 2,766 shared cases, including timeouts. Six inputs failed preparation for at least one control before timing began. Each command includes startup, internal preparation, search, ranking and output. External conversions and benchmark evaluation are outside the timer.
 
-The [single-search](evidence/clock.json) and [strain and third-grid](evidence/guard.json) comparisons ran on an AMD EPYC 7702P. The [conformer](evidence/compass.json) and [grid comparisons](evidence/fairway.json) ran on an EPYC 7713. Both hosts used 16 simultaneous single-threaded jobs. The [external controls](../trim/COMPARISON.md) ran on an EPYC 9575F with 32 jobs. These times describe the tested machines. They cannot establish a speed ratio at matched hardware and load.
+The [single-search](evidence/clock.json) and [strain and third-grid](evidence/guard.json) comparisons ran on an AMD EPYC 7702P. The [conformer](evidence/compass.json), [grid](evidence/fairway.json) and [compact score](evidence/wherry.json) comparisons ran on an EPYC 7713. All used 16 simultaneous single-threaded jobs. The [external controls](../trim/COMPARISON.md) ran on an EPYC 9575F with 32 jobs. These times describe the tested machines. They cannot establish a speed ratio at matched hardware and load.
 
 ## Run one example
 
@@ -44,6 +51,8 @@ query=(--receptor benchmarks/structures/3PTB.cif --chain A
        --center -1.759 14.461 16.916 --size 20 20 20)
 
 python -m benchmarks.plumbline skiff "${query[@]}" --out build/skiff.sdf
+python -m benchmarks.plumbline launch "${query[@]}" --out build/launch.sdf
+python -m benchmarks.plumbline schooner "${query[@]}" --out build/schooner.sdf
 python -m benchmarks.plumbline safeguard "${query[@]}" --out build/safeguard.sdf
 python -m benchmarks.plumbline shoal "${query[@]}" --out build/shoal.sdf
 ```

@@ -17,6 +17,7 @@ MIXED = ("--sampling", "mixed")
 HALF = (*MIXED, "--budget", "half")
 GRIDS = (*HALF, "--spacing", "0.60", *DRIFT)
 REACH = (*MIXED, "--basin", "medoid", "--flexible", "--drift")
+PROTECT = ("--cofactors", "--strain-guard")
 
 # Name, contact equation and remaining settings. The common force field, when
 # present, is used for two steps. No per-target choices enter this list.
@@ -37,6 +38,11 @@ PROFILES = {
     "tack": ("tack", *GRIDS),
     "safeguard": ("tack", *GRIDS, "--strain-guard"),
     "steered": ("tack", *GRIDS, "--current", "shifted"),
+    "dory": ("dory",),
+    "sail": ("dory", "--sampling", "rings", *DRIFT, *PROTECT),
+    "launch": ("skiff", "--sampling", "rings", "--basin", "equal"),
+    "schooner": ("wake", "--sampling", "rings", *DRIFT, *PROTECT),
+    "harbor": ("caravel", *REACH, *PROTECT),
 }
 
 

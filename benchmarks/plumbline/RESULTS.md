@@ -10,7 +10,9 @@ Use the name in the first column with [the example command](README.md#run-one-ex
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `safeguard` | 1,102 | 39.75% | 5.49 | 346 | 450 | 90 | 32 | 184 |
 | `steered` | 1,102 | 39.75% | 7.24 | 349 | 460 | 83 | 29 | 181 |
+| `harbor` | 1,093 | 39.43% | 7.44 | 364 | 417 | 86 | 30 | 196 |
 | `tack` | 1,088 | 39.25% | 5.49 | 344 | 448 | 83 | 30 | 183 |
+| `schooner` | 1,086 | 39.18% | 5.62 | 367 | 401 | 85 | 30 | 203 |
 | `shroud` | 1,066 | 38.46% | 6.72 | 363 | 413 | 85 | 30 | 175 |
 | GNINA default | 1,063 | 38.35% | 52.78 | 345 | 392 | 96 | 31 | 199 |
 | `reach` | 1,056 | 38.10% | 7.47 | 358 | 414 | 82 | 30 | 172 |
@@ -21,14 +23,17 @@ Use the name in the first column with [the example command](README.md#run-one-ex
 | `twin` | 1,010 | 36.44% | 5.64 | 317 | 412 | 74 | 28 | 179 |
 | `shoal` | 976 | 35.21% | 3.58 | 329 | 367 | 83 | 31 | 166 |
 | GNINA fast | 976 | 35.21% | 36.63 | 299 | 359 | 89 | 30 | 199 |
+| `launch` | 945 | 34.09% | 4.66 | 296 | 378 | 70 | 26 | 175 |
 | `flexible` | 939 | 33.87% | 3.39 | 322 | 359 | 63 | 30 | 165 |
 | `rigid` | 939 | 33.87% | 3.82 | 319 | 352 | 67 | 29 | 172 |
 | `full` | 893 | 32.22% | 3.23 | 314 | 320 | 62 | 25 | 172 |
+| `sail` | 882 | 31.82% | 5.58 | 307 | 308 | 63 | 27 | 177 |
 | `skiff` | 832 | 30.01% | 2.93 | 258 | 319 | 66 | 27 | 162 |
 | `core` | 794 | 28.64% | 2.94 | 272 | 268 | 66 | 22 | 166 |
 | smina | 675 | 24.35% | 43.26 | 187 | 244 | 59 | 27 | 158 |
 | AutoDock Vina | 665 | 23.99% | 53.18 | 172 | 258 | 52 | 24 | 159 |
 | QuickVina 2 | 644 | 23.23% | 22.13 | 178 | 246 | 52 | 24 | 144 |
+| `dory` | 608 | 21.93% | 2.95 | 230 | 197 | 47 | 18 | 116 |
 
 ## Original and additional cases
 
@@ -38,7 +43,9 @@ The original and added columns sum to the total. The additions comprise 463 Pose
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `safeguard` | 791 | 311 | 209 | 241 | 918 | 877 | 41 | 184 |
 | `steered` | 792 | 310 | 211 | 249 | 921 | 881 | 40 | 181 |
+| `harbor` | 818 | 275 | 208 | 209 | 897 | 854 | 43 | 196 |
 | `tack` | 781 | 307 | 207 | 241 | 905 | 865 | 40 | 183 |
+| `schooner` | 828 | 258 | 202 | 199 | 883 | 841 | 42 | 203 |
 | `shroud` | 798 | 268 | 209 | 204 | 891 | 847 | 44 | 175 |
 | GNINA default | 800 | 263 | 200 | 192 | 864 | 816 | 48 | 199 |
 | `reach` | 785 | 271 | 207 | 207 | 884 | 842 | 42 | 172 |
@@ -49,14 +56,17 @@ The original and added columns sum to the total. The additions comprise 463 Pose
 | `twin` | 739 | 271 | 198 | 214 | 831 | 791 | 40 | 179 |
 | `shoal` | 735 | 241 | 185 | 182 | 810 | 771 | 39 | 166 |
 | GNINA fast | 744 | 232 | 192 | 167 | 777 | 741 | 36 | 199 |
+| `launch` | 703 | 242 | 183 | 195 | 770 | 745 | 25 | 175 |
 | `flexible` | 722 | 217 | 188 | 171 | 774 | 738 | 36 | 165 |
 | `rigid` | 723 | 216 | 185 | 167 | 767 | 730 | 37 | 172 |
 | `full` | 686 | 207 | 155 | 165 | 721 | 684 | 37 | 172 |
+| `sail` | 677 | 205 | 151 | 157 | 705 | 671 | 34 | 177 |
 | `skiff` | 618 | 214 | 149 | 170 | 670 | 644 | 26 | 162 |
 | `core` | 621 | 173 | 132 | 136 | 628 | 601 | 27 | 166 |
 | smina | 514 | 161 | 125 | 119 | 517 | 504 | 13 | 158 |
 | AutoDock Vina | 501 | 164 | 134 | 124 | 506 | 493 | 13 | 159 |
 | QuickVina 2 | 482 | 162 | 126 | 120 | 500 | 488 | 12 | 144 |
+| `dory` | 485 | 123 | 102 | 95 | 492 | 470 | 22 | 116 |
 
 ## How close is the first pose?
 
@@ -66,7 +76,9 @@ Every column uses the same first pose, the same 20 physical checks and the same 
 |---|---:|---:|---:|---:|---:|---:|
 | `safeguard` | 28 | 311 | 729 | 1,102 | 1,341 | 1,482 |
 | `steered` | 27 | 307 | 734 | 1,102 | 1,354 | 1,492 |
+| `harbor` | 23 | 313 | 756 | 1,093 | 1,342 | 1,496 |
 | `tack` | 27 | 310 | 725 | 1,088 | 1,315 | 1,448 |
+| `schooner` | 35 | 286 | 715 | 1,086 | 1,314 | 1,441 |
 | `shroud` | 27 | 295 | 703 | 1,066 | 1,318 | 1,468 |
 | GNINA default | 70 | 370 | 702 | 1,063 | 1,322 | 1,497 |
 | `reach` | 24 | 311 | 735 | 1,056 | 1,293 | 1,440 |
@@ -77,14 +89,17 @@ Every column uses the same first pose, the same 20 physical checks and the same 
 | `twin` | 28 | 283 | 681 | 1,010 | 1,223 | 1,364 |
 | `shoal` | 21 | 238 | 639 | 976 | 1,214 | 1,372 |
 | GNINA fast | 64 | 365 | 679 | 976 | 1,154 | 1,275 |
+| `launch` | 28 | 241 | 607 | 945 | 1,156 | 1,276 |
 | `flexible` | 17 | 243 | 607 | 939 | 1,150 | 1,301 |
 | `rigid` | 14 | 240 | 607 | 939 | 1,170 | 1,329 |
 | `full` | 18 | 222 | 584 | 893 | 1,122 | 1,307 |
+| `sail` | 20 | 222 | 563 | 882 | 1,066 | 1,187 |
 | `skiff` | 16 | 202 | 525 | 832 | 1,077 | 1,228 |
 | `core` | 18 | 199 | 514 | 794 | 1,007 | 1,181 |
 | smina | 55 | 249 | 466 | 675 | 847 | 983 |
 | AutoDock Vina | 61 | 264 | 478 | 665 | 846 | 963 |
 | QuickVina 2 | 52 | 253 | 459 | 644 | 824 | 936 |
+| `dory` | 8 | 110 | 384 | 608 | 824 | 954 |
 
 ## Paired comparison with GNINA default
 
@@ -94,7 +109,9 @@ A win means that the method recovered the first pose and GNINA missed it. A loss
 |---|---:|---:|---:|---:|---:|
 | `safeguard` | 386 | 347 | +1.41 | -2.03 to +4.74 | -1.86 |
 | `steered` | 380 | 341 | +1.41 | -2.16 to +4.83 | -3.18 |
+| `harbor` | 379 | 349 | +1.08 | -2.48 to +4.43 | -0.24 |
 | `tack` | 380 | 355 | +0.90 | -2.52 to +4.23 | -2.78 |
+| `schooner` | 402 | 379 | +0.83 | -2.92 to +4.37 | +0.03 |
 | `shroud` | 365 | 362 | +0.11 | -3.51 to +3.48 | -3.91 |
 | `reach` | 361 | 368 | -0.25 | -3.80 to +3.04 | -4.80 |
 | `hybrid` | 366 | 376 | -0.36 | -3.89 to +2.82 | -4.43 |
@@ -103,11 +120,14 @@ A win means that the method recovered the first pose and GNINA missed it. A loss
 | `mixed` | 348 | 397 | -1.77 | -5.16 to +1.37 | -5.75 |
 | `twin` | 365 | 418 | -1.91 | -5.48 to +1.20 | -4.90 |
 | `shoal` | 321 | 408 | -3.14 | -6.66 to -0.04 | -6.37 |
+| `launch` | 331 | 449 | -4.26 | -8.11 to -0.60 | -6.79 |
 | `flexible` | 313 | 437 | -4.47 | -8.29 to -1.13 | -8.60 |
 | `rigid` | 318 | 442 | -4.47 | -8.21 to -1.22 | -7.57 |
 | `full` | 296 | 466 | -6.13 | -10.82 to -2.08 | -8.87 |
+| `sail` | 312 | 493 | -6.53 | -9.69 to -3.28 | -6.97 |
 | `skiff` | 246 | 477 | -8.33 | -11.89 to -4.98 | -10.11 |
 | `core` | 236 | 505 | -9.70 | -13.35 to -6.35 | -10.38 |
+| `dory` | 194 | 649 | -16.41 | -20.35 to -12.92 | -21.99 |
 
 These benchmarks informed development. Intervals describe the observed comparisons without adjustment for the number of configurations tried.
 
@@ -119,7 +139,9 @@ Each job used one CPU thread. Timings cover the complete command on the 2,766 ca
 |---|---:|---|---:|---:|---:|---:|
 | `safeguard` | 997 | 7702P | 5.10 | 9.49 | 1,157 | 55 |
 | `steered` | 999 | 7702P | 6.82 | 12.13 | 1,162 | 60 |
+| `harbor` | 999 | 7713 | 7.10 | 12.37 | 1,133 | 40 |
 | `tack` | 996 | 7702P | 5.10 | 9.31 | 1,157 | 69 |
+| `schooner` | 495 | 7713 | 5.24 | 9.67 | 1,117 | 31 |
 | `shroud` | 992 | 7702P | 6.42 | 11.15 | 1,121 | 55 |
 | GNINA default | Control | 9575F | 45.41 | 108.94 | 1,131 | 68 |
 | `reach` | 996 | 7713 | 7.15 | 12.35 | 1,130 | 74 |
@@ -130,17 +152,20 @@ Each job used one CPU thread. Timings cover the complete command on the 2,766 ca
 | `twin` | 997 | 7713 | 5.25 | 9.48 | 1,072 | 62 |
 | `shoal` | 997 | 7713 | 3.48 | 5.08 | 1,052 | 76 |
 | GNINA fast | Control | 9575F | 29.05 | 90.93 | 1,035 | 59 |
+| `launch` | 100 | 7713 | 4.28 | 8.17 | 974 | 29 |
 | `flexible` | 487 | 7702P | 3.30 | 4.82 | 1,011 | 72 |
 | `rigid` | 487 | 7702P | 3.72 | 5.42 | 992 | 53 |
 | `full` | 367 | 7702P | 3.15 | 4.51 | 927 | 34 |
+| `sail` | 98 | 7713 | 5.17 | 9.64 | 902 | 20 |
 | `skiff` | 100 | 7702P | 2.87 | 4.03 | 856 | 24 |
 | `core` | 89 | 7702P | 2.88 | 4.03 | 813 | 19 |
 | smina | Control | 9575F | 30.58 | 134.74 | 690 | 15 |
 | AutoDock Vina | Control | 9575F | 29.40 | 210.01 | 691 | 26 |
 | QuickVina 2 | Control | 9575F | 18.91 | 55.43 | 674 | 30 |
+| `dory` | 16 | 7713 | 2.89 | 4.04 | 629 | 21 |
 
 ## Reproduce the tables
 
-[clock](evidence/clock.json) · [compass](evidence/compass.json) · [fairway](evidence/fairway.json) · [guard](evidence/guard.json)
+[clock](evidence/clock.json) · [compass](evidence/compass.json) · [fairway](evidence/fairway.json) · [guard](evidence/guard.json) · [wherry](evidence/wherry.json)
 
 Run `python -m benchmarks.plumbline.report --check` from the repository root to verify the inputs and compare every table with its [source data](evidence). The [protocol](PROTOCOL.md) explains how to rerun the experiments.

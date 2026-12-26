@@ -90,6 +90,80 @@ def evaluate(cases, baseline, methods, *, repeats=200000, seed=17):
     return result
 
 
+def across_controls(cases, controls, profiles, *, repeats=200000, seed=17):
+    """Account for choosing a profile, comparator and benchmark together.
+
+    All contrasts on a given draw share the same resampled receptor groups.
+    Store only one draw matrix for the current benchmark, the pooled totals
+    and the per-draw maxima. The size stays linear in the number of methods.
+    """
+    require(
+        bool(controls) and bool(profiles) and profiles.keys().isdisjoint(controls),
+        "Need distinct profile and control names",
+    )
+    columns = {**profiles, **controls}
+    design = matrices(cases, next(iter(controls.values())), columns)
+    n = len(profiles)
+    rng = np.random.default_rng(seed)
+    peak = np.zeros(repeats)
+    totals = np.zeros(len(columns))
+    pooled = np.zeros((repeats, len(columns)))
+    effects = {}
+
+    def include(label, obs, draws):
+        region = np.zeros(len(draws))
+        effects[label] = {}
+        for i, ref in enumerate(controls, start=n):
+            point = obs[:n] - obs[i]
+            diff = draws[:, :n] - draws[:, i : i + 1]
+            se = diff.std(axis=0, ddof=1)
+            diff -= point
+            np.abs(diff, out=diff)
+            diff /= np.where(se > 1e-10, se, np.inf)
+            np.maximum(region, np.max(diff, axis=1), out=region)
+            effects[label][ref] = (point, se)
+        np.maximum(peak, region, out=peak)
+        return float(np.quantile(region, 0.95))
+
+    for family, data in design.items():
+        counts = data.sum(0)
+        observed = 100 * counts[1:] / counts[0]
+        sampled = resample({family: data}, repeats, seed=rng)
+        size = counts[0] / len(cases)
+        totals += size * observed
+        pooled += size * sampled
+        include(family, observed, sampled)
+        del sampled
+    pooled_factor = include("all", totals, pooled)
+    broad_factor = float(np.quantile(peak, 0.95))
+    result = defaultdict(dict)
+    for label, refs in effects.items():
+        for control, (deltas, errors) in refs.items():
+            result[label][control] = {}
+            for profile, delta, error in zip(profiles, deltas, errors, strict=True):
+
+                def bounds(factor):
+                    return np.round(
+                        [delta - factor * error, delta + factor * error], 4
+                    ).tolist()
+
+                record = dict(
+                    delta_pp=round(float(delta), 4), broad=bounds(broad_factor)
+                )
+                if label == "all":
+                    record["pooled"] = bounds(pooled_factor)
+                result[label][control][profile] = record
+    return dict(
+        profiles=n,
+        controls=len(controls),
+        draws=repeats,
+        seed=seed,
+        pooled_comparisons=n * len(controls),
+        broad_comparisons=n * len(controls) * len(effects),
+        results=dict(result),
+    )
+
+
 def run(against, *, repeats, seed, suites=None):
     cases = registration()
     controls = load_controls(read(CONTROLS), cases)
@@ -99,6 +173,9 @@ def run(against, *, repeats, seed, suites=None):
         require(len(paths) == len(suites) > 0, "Unknown or repeated study")
     files = [p.with_suffix(".csv.gz") for p in paths]
     scores = outcomes(files, cases)
+    if against is None:
+        report = across_controls(cases, controls, scores, repeats=repeats, seed=seed)
+        return dict(studies=[p.name for p in paths], **report)
     require(against in controls, "Use a frozen CPU control")
     report = evaluate(cases, controls[against], scores, repeats=repeats, seed=seed)
     return dict(
@@ -118,14 +195,32 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=17)
     p.add_argument("--out", type=Path)
     p.add_argument("--studies", nargs="+")
+    p.add_argument("--all-controls", action="store_true")
     args = p.parse_args()
     values = run(
-        args.against, repeats=args.repeats, seed=args.seed, suites=args.studies
+        None if args.all_controls else args.against,
+        repeats=args.repeats,
+        seed=args.seed,
+        suites=args.studies,
     )
-    print(values["control"], values["comparisons"], values["draws"])
-    for name, data in sorted(values["results"].items(), key=lambda p: -p[1]["hits"]):
+    if args.all_controls:
         print(
-            name, data["hits"], data["delta_pp"], data["marginal"], data["simultaneous"]
+            values["pooled_comparisons"], values["broad_comparisons"], values["draws"]
         )
+        for ref, results in sorted(values["results"]["all"].items()):
+            wins = [k for k, v in results.items() if v["pooled"][0] > 0]
+            print(ref, len(wins), "positive pooled intervals")
+    else:
+        print(values["control"], values["comparisons"], values["draws"])
+        for name, data in sorted(
+            values["results"].items(), key=lambda p: -p[1]["hits"]
+        ):
+            print(
+                name,
+                data["hits"],
+                data["delta_pp"],
+                data["marginal"],
+                data["simultaneous"],
+            )
     if args.out:
         args.out.write_text(json.dumps(values, indent=2, sort_keys=True) + "\n")

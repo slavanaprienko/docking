@@ -514,8 +514,11 @@ The [comparison](compare.py) pairs the predictions with the same cases in the [C
 
 The [stability check](stability.py) repeats the paired comparison with 200,000 draws and reports the effect of dropping each benchmark. For simultaneous intervals it estimates each profile’s standard error from its bootstrap replicates. On each draw it takes the largest absolute departure from the observed gain in units of the corresponding standard error. The 95th percentile of those maxima sets a common multiplier for the intervals. The calculation uses the same resampled groups for every profile and keeps each benchmark’s weight fixed. It covers the listed profiles against one frozen control. It cannot account for unrecorded development choices or guarantee performance on unseen data.
 
+The optional `--all-controls` analysis uses the same draws for every method. The `pooled` interval accounts for selecting a profile and any of the five controls in the combined result. The wider `broad` interval also covers all five individual benchmarks, so it accounts for choosing which one to highlight. Neither interval covers other cutoffs or subgroups.
+
 ```bash
 python -m benchmarks.plumbline.stability --studies clock compass fairway guard headland wherry
+python -m benchmarks.plumbline.stability --all-controls --out "$R/intervals.json"
 python -m benchmarks.plumbline.protection "$R/nacre-run" "$R/reef"
 python -m benchmarks.plumbline.protection "$R/reef" "$R/lagoon"
 ```

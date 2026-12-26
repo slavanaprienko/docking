@@ -59,7 +59,7 @@ class Fit(unittest.TestCase):
 
     def test_paired_resampling_holds_benchmark_weight_and_shared_cases_fixed(self):
         from types import SimpleNamespace
-        from .stability import matrices, resample, evaluate
+        from .stability import matrices, resample, evaluate, across_controls
 
         # A small benchmark with two groups, and another with four cases
         # but just two groups. One contrast is identical in every resample.
@@ -80,6 +80,19 @@ class Fit(unittest.TestCase):
         self.assertEqual(data["a"]["omit"][0], dict(n=2, gain=-2))
         self.assertEqual(data["a"]["omit"][1], dict(n=4, gain=4))
         self.assertEqual(data["b"], data["c"])
+        all_methods = across_controls(panel, {"control": baseline}, models, repeats=2183)
+        self.assertEqual(all_methods["broad_comparisons"], 9)
+        self.assertEqual(all_methods["pooled_comparisons"], 3)
+        pooled = all_methods["results"]["all"]["control"]
+        for key in models:
+            self.assertEqual(pooled[key]["pooled"], data[key]["simultaneous"])
+            self.assertLessEqual(pooled[key]["broad"][0], pooled[key]["pooled"][0])
+            self.assertGreaterEqual(pooled[key]["broad"][1], pooled[key]["pooled"][1])
+        controls = {"control": baseline, "replica": baseline}
+        expanded = across_controls(panel, controls, models, repeats=2183)
+        for label, records in expanded["results"].items():
+            self.assertEqual(records["replica"], records["control"])
+            self.assertEqual(records["control"], all_methods["results"][label]["control"])
         del models["b"][2]
         with self.assertRaises(ValueError):
             matrices(panel, baseline, models)

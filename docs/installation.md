@@ -98,11 +98,13 @@ For a source build, enable both CMake switches above. Skip CTest with prebuilt b
 ctest --test-dir build --output-on-failure
 python -m unittest discover -s benchmarks/trim -t .
 python -m unittest benchmarks.box.test_clock benchmarks.box.test_audit
-python -m benchmarks.trim --check
+python -m benchmarks.plumbline.report --check
 ./bin/docking profiles --all
 python -m unittest discover -s tests -p 'test_*.py'
 python -m unittest discover -s docking/refine -t . -p 'test_*.py'
 ```
+
+To verify the historical Trim tables, run `python -m benchmarks.trim --check` in a clean checkout of `v0.17.0`. The verifier compares the source tree with the exact code used for those measurements. The Plumbline branch adds a new scorer and search options that change the source digest. See [how to check the release separately](../benchmarks/plumbline/PROTOCOL.md#verify-the-trim-baseline).
 
 For training, custom checkpoint experiments and parity tests against PyTorch and LightGBM, create a separate environment from the repository root. Some older research scripts need additional datasets.
 

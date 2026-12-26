@@ -639,6 +639,23 @@ python -m benchmarks.plumbline.compare "$E/guard.csv.gz" "$E/wherry.csv.gz" \
   --against 'GNINA default' --subset 'rotors/8+'
 ```
 
+### Verify the Trim baseline
+
+The 0.17 checker verifies the code and trained models that produced the published Trim results. Run it against that version, then join its recorded first poses to the new ones by case ID. The following commands use a new directory under the run folder and leave the current source tree intact.
+
+```bash
+release=038128fddb52b49a122aa8d88fe8995bc79ab20f
+test "$(git rev-parse 'v0.17.0^{commit}')" = "$release"
+git diff --exit-code "$release" -- benchmarks/trim/evidence
+mkdir "$R/trim-release"
+git archive "$release" | tar -xf - -C "$R/trim-release"
+(cd "$R/trim-release" && python -m benchmarks.trim --check)
+python -m benchmarks.plumbline.compare benchmarks/trim/evidence/verified.csv.gz \
+  benchmarks/plumbline/evidence/headland.csv.gz --against w1-box/first
+```
+
+`w1-box/first` is Trim Deep with the numerical box alone. The timing rows in this comparison come from different processors. The new [paired timing study](#timing-a-control-on-the-same-cpu) runs GNINA with the selected Plumbline profiles on a shared machine.
+
 ## Scoring
 
 Record the prediction hashes before making the answer files available. Adapt the directory list to the arms in the run. Use the benchmark repository as `B` and its pinned evaluation interpreter as `SCORE`. The scorer checks rank one only. A hit requires aligned, symmetry-aware heavy-atom RMSD ≤ 2 Å **and** all 20 physical checks on that pose. A missing or unreadable output counts as a miss. No external relaxation follows inference.

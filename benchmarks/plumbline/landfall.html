@@ -23,6 +23,7 @@ p{color:var(--muted);max-width:91ch}
 #intro{font-size:16px}
 .filters{display:grid;grid-template-columns:1fr 1.35fr 1.2fr .8fr;gap:16px;align-items:end;margin:23px 0 18px}
 label{display:block;font-weight:650;font-size:13px}
+[hidden]{display:none!important}
 select,button{font:inherit;color:inherit;cursor:pointer}
 select{border-radius:6px;padding:9px 28px 9px 10px;width:100%;border:1px solid #b7cac4;background:#fff;display:block;margin-top:5px;font-size:14px;font-weight:500;text-overflow:ellipsis}
 button{border:0;background:none;padding:0;font-weight:650;color:var(--accent)}
@@ -67,6 +68,15 @@ td button{display:flex;align-items:center;gap:9px;color:var(--ink)}
 .track{display:inline-block;height:7px;width:95px;border-radius:2px;overflow:hidden;background:#edf2f0;flex-shrink:0}
 .fill{display:block;height:100%;background:var(--accent)}
 .fill.control{background:var(--orange)}
+#workshop{padding:22px clamp(14px,3vw,28px);margin:26px 0 4px}
+#workshop h2{margin:4px 0 12px}
+#workshop .filters{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin:12px 0}
+#bars{margin:18px 0 14px;display:grid;gap:12px}
+.result{display:grid;align-items:center;grid-template-columns:minmax(196px,28%) 1fr 158px;gap:12px;font-size:14px}
+.result strong{text-align:right}.result span{display:block;background:#ecf2ef;height:10px;border-radius:2px;overflow:hidden}
+.result i{display:block;background:var(--accent);height:100%}
+.result i.miss{background:var(--orange)}
+@media(max-width:690px){.result{grid-template-columns:1fr auto;gap:5px;font-size:13px}.result span{grid-column:1/-1;grid-row:2}}
 #foot{display:grid;grid-template-columns:1fr 1fr;gap:22px 32px;margin:25px 2px;font-size:14px}
 #foot p{margin-top:5px}
 @media(max-width:950px){main{padding:20px}.filters{grid-template-columns:1fr 1fr;gap:10px 16px}.overview{grid-template-columns:minmax(0,1fr) 275px}.chart{padding:18px}.track{display:none}#detail{padding:19px}th,td{padding:10px}}
@@ -117,6 +127,18 @@ td button{display:flex;align-items:center;gap:9px;color:var(--ink)}
 <tbody id="body"></tbody>
 </table>
 </div>
+<section id="workshop" class="card" hidden>
+<div class="kicker">Controlled comparisons</div>
+<h2>Where does recovery change?</h2>
+<div class="filters">
+<label>Experiment<select id="experiment"></select></label>
+<label>Cases in this experiment<select id="subset"></select></label>
+<label id="outcomeLabel">Measure<select id="outcome"></select></label>
+</div>
+<p id="explain"></p>
+<div id="bars" aria-live="polite"></div>
+<p id="barNote" class="caption"></p>
+</section>
 <div id="foot">
 <section><h3>How to read the comparison</h3><p>Gained and lost count cases where only one method succeeded. Choose a comparison method in the chart. With equal group weight, the percentages average receptor groups and the counts still show individual cases. Every failed prediction counts as a miss.</p></section>
 <section><h3>What the models use</h3><p>Plumbline uses physical search and fitted scoring equations. Its parameter budget includes score and motion coefficients plus decision settings. It excludes fixed constants in the search and chemistry libraries. The other engines remain visible at every budget. The four Trim profiles use the sealed 0.17 box-only results.</p></section>
@@ -125,6 +147,7 @@ td button{display:flex;align-items:center;gap:9px;color:var(--ink)}
 </div>
 </main>
 <script id="observations" type="application/json">@@OBSERVATIONS@@</script>
+<script id="explorations" type="application/json">@@EXPERIMENTS@@</script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -268,6 +291,69 @@ $('against').onchange=()=>{baseline=$('against').value;draw(true)};
 $('method').onchange=()=>choose($('method').value);
 $('reset').onclick=()=>{baseline=standard;for(const id of ['panel','metric','budget','study','sort']) $(id).selectedIndex=0;draw()};
 window.addEventListener('resize',chart);draw();
+const experiments=JSON.parse($('explorations').textContent);
+const menus={};
+function addTest(title,source,info,rows,measures=['Valid within 2 Å','Valid within 1 Å','Within 2 Å']) {
+  if(experiments[source]) menus[title]={data:experiments[source],source,info,rows,measures};
+}
+addTest('What fitting changes','scores','All four rules choose a single unmodified pose from the same search. The middle two use the same 16 terms. Only their weights change.',[
+  ['minimum','Lowest search energy'],['equal16','16 terms, equal after scaling'],['fitted16','16 terms, fitted'],['all','905 terms, fitted']]);
+addTest('Which measurements help?','scores','Each equation was fitted separately on the same training examples. Each picks the highest scoring pose directly.',[
+  ['context','Search, shape, box and agreement'],['contact','Local contacts'],['physical','Contacts, shells and exposure'],['no_surface','Full score without surface terms'],['no_box_signal','Full score without box terms'],['all','Full score']]);
+addTest('How the surface is measured','scores','The three scores use different descriptions of the molecular surface. The last three rows also use voting, coordinate refinement and physical checks during docking.',[
+  ['all','Nacre score'],['direct','Cove score'],['compact','Lugsail score'],['lagoon','Lagoon · Nacre'],['sound','Sound · Cove'],['lugwall','Lugwall · Lugsail']]);
+addTest('What happens after ranking?','scores','Follow the same scoring equation from direct selection to the final first pose. Refinement moves atoms. The last step also accounts for cofactors during selection.',[
+  ['all','Best individual score'],['vote','Pose voting'],['force','Add coordinate correction'],['average','Average similar poses'],['nacre','Check receptor clashes'],['lagoon','Protect ligand and cofactor geometry']]);
+addTest('What if we remove box terms?','scores','Every search still needs the box center and dimensions. Here we change which measurements the fitted score can use. All rows keep voting and refinement.',[
+  ['context_out','Search, shape, box and agreement'],['physical_out','Contacts, shells and exposure'],['no_box_out','Full score without box terms'],['lagoon','Full score']]);
+addTest('How much to move the pose','scores','The first five runs use the Nacre score. The final two use Lugsail. Within each set, the only difference is the coordinate correction before averaging and physical checks.',[
+  ['local_only','Nacre · no correction'],['leeway_one','Nacre · Leeway × 1'],['lagoon','Nacre · Leeway × 2'],['astrolabe_one','Nacre · Astrolabe × 1'],['azimuth','Nacre · Astrolabe × 2'],['lugwall','Lugsail · Leeway × 2'],['meridian','Lugsail · Astrolabe × 2']]);
+addTest('Where candidates get lost','pool','Lugwall search on the four benchmarks with a fixed coordinate frame. The first row counts final successes. The remaining rows divide its misses according to what was available before refinement.',[
+  ['final_valid','Final pose valid within 2 Å'],['missed_despite_valid_nominee','Valid hit among the first 128'],['missed_unusable_nominees','First 128 had only invalid near poses'],['missed_below_cutoff','Near pose below rank 128'],['missed_no_near_pose','No candidate within 2 Å']],[]);
+addTest('One pose or nine?','ranks','These are the actual ranked outputs of the timed commands. A case counts once if at least one pose within the selected depth passes the criterion.',[],['Valid within 2 Å','Within 2 Å']);
+function plotExperiment(){
+  const {data,source,info,rows}=menus[$('experiment').value];
+  const key=$('subset').value, result=data[key], metric=$('outcome').value;
+  const bars=$('bars');bars.replaceChildren();
+  $('explain').textContent=info;
+  function drawBar(title,hits,n,miss=false) {
+    const row=document.createElement('div'),track=document.createElement('span'),fill=document.createElement('i'),score=document.createElement('strong');
+    row.className='result';fill.className=miss?'miss':'';
+    fill.style.width=100*hits/n+'%';track.append(fill);
+    score.textContent=fmt(hits)+' / '+fmt(n)+' · '+pct(100*hits/n);
+    row.append(document.createTextNode(title),track,score);bars.append(row);
+  }
+  if(source==='ranks'){
+    for(const [name,cohorts] of Object.entries(data)) {
+      const item=cohorts[key], label=name.split('/')[0];
+      const display=label==='gnina'?'GNINA default':label.charAt(0).toUpperCase()+label.slice(1);
+      for(const k of [1,3,5,9]) drawBar(display+' · top '+k,item[metric==='Within 2 Å'?'near':'hit'][k],item.n);
+    }
+    $('barNote').textContent='Missing poses count as misses. Top nine measures the quality of the shortlist and uses the answer only to evaluate each pose.';
+  }else if(source==='pool'){
+    for(const [k,name] of rows) drawBar(name,result[k],result.n,k!=='final_valid');
+    $('barNote').textContent=fmt(result.geometry_in_pool)+' cases contained a pose within 2 Å anywhere in the pool. Physical validity was evaluated for near poses within the first 128 until the first valid hit. PoseX-CD needs per-pose alignment and is excluded here.';
+  }else{
+    const i=metric==='Valid within 1 Å'?0:metric==='Within 2 Å'?2:1;
+    for(const [k,name] of rows) drawBar(name,result.counts[k][i],result.n);
+    $('barNote').textContent='The same three searches supply every row. Valid poses pass all 20 physical checks on the same pose. These controls have no separate timing.';
+  }
+}
+function selectTest(){
+  const {data,source,measures}=menus[$('experiment').value];
+  const keys=source==='ranks'?Object.keys(Object.values(data)[0]):Object.keys(data);
+  options('subset',keys,$('subset').value);
+  options('outcome',measures,$('outcome').value);
+  $('outcomeLabel').hidden=!measures.length;
+  plotExperiment();
+}
+if(Object.keys(menus).length){
+  $('workshop').hidden=false;
+  options('experiment',Object.keys(menus));
+  $('experiment').onchange=selectTest;
+  $('subset').onchange=$('outcome').onchange=plotExperiment;
+  selectTest();
+}
 </script>
 </body>
 </html>

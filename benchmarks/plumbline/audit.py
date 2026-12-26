@@ -18,6 +18,19 @@ from docking.plumbline.undertow import CURRENTS
 from docking.plumbline.bollard import Wall
 
 
+def supplement(path):
+    """Tie the extra ranks or raw candidates to the study that produced them."""
+    require(path.name in {"seabed.csv.gz", "nine.csv.gz"}, "Unknown comparison")
+    prefix = path.name.split(".", 1)[0]
+    manifest = path.with_name(prefix + ".sha256")
+    expected = [path.with_name("study.json"), path]
+    require(
+        manifest.read_text(encoding="ascii").splitlines()
+        == [f"{sha(file)}  {file.name}" for file in expected],
+        "Changed supplemental results or parent study",
+    )
+
+
 def verify_identity(study, weights):
     """Recount every fitted term, including inactive terms, from the sealed weights."""
     files = {sha(p): p for p in weights.glob("*.json")}

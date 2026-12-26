@@ -235,19 +235,72 @@ def build():
     return result
 
 
-def render(data):
+def diagnostic_panels(evidence=EVIDENCE):
+    """Independent studies have different denominators and no timings."""
+    from . import seabed, shortlist, waterline
+    from .audit import supplement
+
+    output = {}
+    pool = evidence / "waterline"
+    if (pool / "study.json").exists():
+        results = waterline.analyze(pool)
+        cases = registration()
+        rows = defaultdict(dict)
+        with gzip.open(pool / "scores.csv.gz", "rt") as stream:
+            for record in csv.DictReader(stream):
+                key = record["panel"], record["case"]
+                method = record["method"].removeprefix("waterline/")
+                vote = decision(record)
+                rows[method][key] = Record(
+                    vote.hit, vote.hit and float(record["rmsd"]) <= 1, vote.near, None
+                )
+        require(set(rows) == set(waterline.METHODS), "Unexpected score experiments")
+        output["scores"] = {
+            group: {
+                "n": len(keys),
+                "counts": {
+                    name: [
+                        sum(getattr(data[k], field) for k in keys)
+                        for field in ("precise", "valid", "near")
+                    ]
+                    for name, data in rows.items()
+                },
+            }
+            for group, keys in cohorts(cases).items()
+        }
+        for name, values in results["results"].items():
+            full = output["scores"]["All cases"]["counts"][name]
+            require(full[1:] == [values["hit"], values["near"]], "Changed stage counts")
+        if (pool / "seabed.csv.gz").exists():
+            supplement(pool / "seabed.csv.gz")
+            output["pool"] = seabed.summarize(pool)
+    tandem = evidence / "tandem"
+    if (tandem / "nine.csv.gz").exists():
+        supplement(tandem / "nine.csv.gz")
+        output["ranks"] = shortlist.summary(
+            tandem / "nine.csv.gz", original=tandem / "scores.csv.gz"
+        )
+    return output
+
+
+def render(data, experiments=None):
     source = (HERE / "landfall.html").read_text(encoding="utf-8")
-    payload = json.dumps(data, allow_nan=False, separators=(",", ":")).replace(
-        "<", "\\u003c"
-    )
-    require(source.count("@@OBSERVATIONS@@") == 1, "Missing data slot")
-    return source.replace("@@OBSERVATIONS@@", payload)
+    for token, obj in (
+        ("@@OBSERVATIONS@@", data),
+        ("@@EXPERIMENTS@@", experiments or {}),
+    ):
+        payload = json.dumps(obj, allow_nan=False, separators=(",", ":")).replace(
+            "<", "\\u003c"
+        )
+        require(source.count(token) == 1, "Missing data slot")
+        source = source.replace(token, payload)
+    return source
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     path = parser.parse_args().output
-    report = render(build())
+    report = render(build(), diagnostic_panels())
     with path.open("x", encoding="utf-8") as dest:
         dest.write(report)

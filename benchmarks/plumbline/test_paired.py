@@ -12,6 +12,26 @@ from .paired import ratios, verify_pair
 
 
 class Reproduction(unittest.TestCase):
+    def test_supplement_binds_both_files(self):
+        from benchmarks.pareto.stage import sha
+        from .audit import supplement
+
+        with TemporaryDirectory() as d:
+            study = Path(d) / "study.json"
+            table = Path(d) / "seabed.csv.gz"
+            study.write_text("{}")
+            table.write_bytes(b"results")
+            (Path(d) / "seabed.sha256").write_text(
+                f"{sha(study)}  study.json\n{sha(table)}  seabed.csv.gz\n"
+            )
+            supplement(table)
+            for path in (study, table):
+                before = path.read_bytes()
+                path.write_bytes(b"changed")
+                with self.assertRaises(ValueError):
+                    supplement(table)
+                path.write_bytes(before)
+
     def test_compare_like_digests_and_count_missing_predictions(self):
         from benchmarks.box.report import Score
         from .paired import agreement
@@ -136,9 +156,11 @@ class Landfall(unittest.TestCase):
     def test_report_data_cannot_close_the_script_element(self):
         from .landfall import render
 
-        html = render(["</script><script>"])
+        html = render(["</script><script>"], {"scores": ["</script><script>"]})
         self.assertNotIn("</script><script>", html)
         self.assertNotIn("@@OBSERVATIONS@@", html)
+        self.assertNotIn("@@EXPERIMENTS@@", html)
+        self.assertEqual(html.count(r"\u003c/script>\u003cscript>"), 2)
 
 
 class Tandem(unittest.TestCase):

@@ -294,6 +294,7 @@ def describe(scores, final, keys):
 
 def summarize(folder, predictions=None):
     from benchmarks.box.report import outcomes, registration
+    from . import flexibility
     from .waterline import integrity
 
     cases = registration()
@@ -336,6 +337,10 @@ def summarize(folder, predictions=None):
     for panel in sorted(parts):
         keys = [k for k, c in subset.items() if c.family == panel]
         result[panel] = describe(data, final, keys)
+    rotors = flexibility.load()
+    for band in flexibility.BANDS:
+        keys = [k for k in subset if flexibility.band(rotors[k]) == band]
+        result[band + " rotatable bonds"] = describe(data, final, keys)
     return result
 
 

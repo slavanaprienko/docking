@@ -419,6 +419,24 @@ python -m benchmarks.plumbline.resolution outrigger --source "$R/flexible-search
 
 The optional [voting experiment](outrigger.py) uses exactly the same 128 finalists from the three-grid control. It checks that the original vote recovers the same first pose to within 10⁻⁸ Å before evaluating any alternative. Outrigger gives credit for agreement on part of a molecule. It computes an overlap for each atom and keeps a single symmetry mapping for the whole molecule. Crosswind rewards agreement between the first two searches and the third. Starboard combines the two rules. The other comparisons move the vote to the updated coordinates, use a spherical tolerance for displacement, or reduce the influence of outlying atoms during the final averaging step.
 
+### Can flexible proposals crowd the shortlist?
+
+[Weir](../../docking/plumbline/weir.py) scores every pose before deciding which 128 can vote. The control takes the highest scores. Weir visits poses in the same order and defers poses within 0.6 Å of a previous choice. If fewer than 128 distinct poses remain, it fills the empty slots in score order. Each distance uses the same graph symmetries as the vote. Neither procedure aligns one pose to another.
+
+Compass Rose keeps each vote's first choice. Each subsequent pose maximizes the additional vote mass covered by the set of poses chosen so far. A voter contributes only its largest Gaussian overlap with any selected pose. The comparison reuses the 1.4 Å overlap width, the 0.6 Å duplicate scale and the original 1 Å minimum separation between outputs. The control uses the original atom order for separation. Compass Rose also checks equivalent atom orderings.
+
+The three-grid and flexible searches use the same starts as Marlinspike. Each score chooses its own parents for the flexible proposals. Compare the two nomination rules on a fixed pool and the two output rules on a fixed set of voters. Use the raw candidate coordinates for the full pool and 128-pose measurements. The outputs include force correction and averaging. They precede the final physical checks.
+
+```bash
+for score in lanyard cove
+do
+  python -m benchmarks.plumbline.weir "$R/weir" "$R/corpus" \
+    "$W/$score.json" "$W/force.json" "$R/weir-$score.json" --count 1600 --workers 16
+  python -m benchmarks.plumbline.resolution "weir-$score" --source "$R/weir-$score.json" \
+    --file "$R/weir-$score.bins.csv.gz"
+done
+```
+
 ### Independent searches of the same box
 
 [Archipelago](../../docking/plumbline/archipelago.py) asks how much accuracy another search buys when we keep every fitted coefficient fixed. Each of three rounds uses Nacre, its original three grid spacings and fresh conformer and search seeds. The control uses seed 17. The script records each individual result and checks that integrating one round reproduces the control. All comparisons here use force updates and local averaging without cofactor or output guards. The first comparison is the mixture of three rounds versus the first round on 1,600 validation cases.
@@ -594,6 +612,21 @@ do
 done
 python -m benchmarks.plumbline.clock "$R/inputs" "$R/sandbar-run" "$W/sandbar.json" "${grids[@]}" --current unbiased \
   --force "$W/voyage-force.json" --steps 2 --flexible --basin mode --workers 16 --cofactors --strain-guard
+guarded=(--cofactors --strain-guard)
+for method in shackle clasp
+do
+  python -m benchmarks.plumbline.clock "$R/inputs" "$R/$method" "$W/$method.json" \
+    "${triple[@]}" --fraction 0 "${guarded[@]}"
+done
+for pair in azimuth:nacre meridian:lugsail octant:lanyard
+do
+  python -m benchmarks.plumbline.clock "$R/inputs" "$R/${pair%:*}" "$W/${pair#*:}.json" \
+    "${grids[@]}" --current unbiased --force "$W/astrolabe-force.json" --steps 2 \
+    --flexible --basin mode --workers 16 "${guarded[@]}"
+done
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/cutter" "$W/lugsail.json" "${grids[@]}" "${adjust[@]}" "${guarded[@]}"
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/yawl" "$W/lugsail.json" --sampling rings --drift "${adjust[@]}" "${guarded[@]}"
+python -m benchmarks.plumbline.clock "$R/inputs" "$R/braid" "$W/lanyard.json" "${grids[@]}" "${adjust[@]}" "${guarded[@]}"
 ```
 
 ### Timing a control on the same CPU
@@ -604,7 +637,7 @@ The case order is a deterministic shuffle of the registration. Within each case 
 
 ```bash
 python -m benchmarks.plumbline.tandem "$R/inputs" "$R/paired" "$W" \
-  "$R/launch.py" "$R/tools" safeguard --workers 16 --libraries "$R"/cuda/nvidia/*/lib
+  "$R/launch.py" "$R/tools" lanyard lugwall sprit --workers 16 --libraries "$R"/cuda/nvidia/*/lib
 ```
 
 For the paired run use its output directory as the root of the prediction seal. Include `gnina` and the selected profile names in `studies`. After separate scoring, put the coefficients in `paired/energy` and use `python -m benchmarks.plumbline.paired "$R/paired-evidence" --export "$R/paired"`. The verifier checks each command's start time, CPU number, duration, status and first-pose digest. It also checks that GNINA's output order was preserved.
@@ -620,6 +653,8 @@ Run the same `benchmarks.box.judge` command on the sealed outputs with `--ranks 
 ```bash
 python -m benchmarks.plumbline.shortlist "$R/nine.csv.gz" \
   --predictions "$R/paired" --original "$R/paired/scores.csv.gz"
+cp "$R/nine.csv.gz" "$R/paired-evidence/"
+(cd "$R/paired-evidence" && shasum -a 256 study.json nine.csv.gz > nine.sha256)
 ```
 
 A top-nine hit needs the geometry threshold and all 20 physical checks on the **same** pose. The denominator includes cases with fewer than nine poses and failed commands. The gap between top nine and top one counts how many cases a perfect choice from the saved shortlist could rescue. It says nothing about candidates the search discarded.
@@ -653,6 +688,7 @@ PYTHONPATH="$B:$PWD" "$SCORE" -m benchmarks.plumbline.seabed run "$B" "$R/inputs
   "$R/waterline" "$R/seabed-raw" "$R/seabed.csv.gz" --workers 7
 cp "$R/seabed.csv.gz" "$R/verified/"
 python -m benchmarks.plumbline.seabed report "$R/verified" --predictions "$R"
+(cd "$R/verified" && shasum -a 256 study.json seabed.csv.gz > seabed.sha256)
 ```
 
 We record the rank of the first pose within 2 Å under three orderings. They use search energy, Lugwall’s 410-term contact score, and the same score with the cofactor penalty. Each ordering contains the entire pool. The distance between the two heavy-atom centroids bounds RMSD from below for any atom permutation. We skip a pose only if this distance exceeds 2.001 Å for every reference, allowing for coordinate rounding. The remaining poses use the pinned PoseBusters symmetry calculation. The energy and contact winners must reproduce the geometry decisions of the normal verifier.

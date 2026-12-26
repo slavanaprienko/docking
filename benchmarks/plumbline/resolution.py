@@ -19,9 +19,11 @@ from .contrast import compare
 from .marlinspike import MEASURES, METHODS
 from .outrigger import METHODS as VOTES
 from .validation import cases
+from .weir import METHODS as WEIR, SCORERS
 
 CUTOFFS = (0.5, 1.0, 1.5, 2.0, 2.5, 3.0)
 STUDIES = {
+    **{"weir-" + name: WEIR for name in SCORERS},
     "marlinspike": tuple(f"{arm}/{measure}" for arm in METHODS for measure in MEASURES),
     "outrigger": tuple(f"vote/{name}" for name in VOTES),
     "archipelago": REPEATS,

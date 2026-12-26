@@ -182,6 +182,7 @@ def adjust(
     drift,
     shortlist=None,
     logbook=None,
+    population=None,
 ):
     """Rank unmodified coordinates and apply corrections once to the chosen modes."""
     from .engine import diverse
@@ -237,6 +238,14 @@ def adjust(
         keep = neighborhood.ids
         neighbors = xyz[keep]
         support = values[keep]
+        if population is not None:
+            population.update(
+                ids=kept[keep],
+                positions=neighborhood.xyz,
+                corrected=neighbors,
+                values=support,
+                policy=policy,
+            )
         positions = {idx: j for j, idx in enumerate(keep)}
         for idx in ids:
             if idx in positions:

@@ -23,13 +23,14 @@ from docking.refine import kestrel
 
 from .backstay import SEARCH, reference, request, signature
 from .generate import ROSTER, roster
+from . import outrigger
 from .validate import metric
 
 METHODS = ("base", "third", "gimbal", "marlinspike", "combined")
 MEASURES = ("first", "start", "nine", "available", "pool")
 
 
-def choose(case, pool, energy, force):
+def choose(case, pool, energy, force, *, population=None):
     xyz, ids, scores, _ = adjust(
         case,
         pool,
@@ -40,6 +41,7 @@ def choose(case, pool, energy, force):
         steps=2,
         flexible=True,
         drift=True,
+        population=population,
     )
     return scores, {
         "first": xyz[ids[:1]],
@@ -50,7 +52,7 @@ def choose(case, pool, energy, force):
     }
 
 
-def predict(case, energy, force):
+def predict(case, energy, force, *, trial=False):
     """The donor here is another pose of this query in the same receptor."""
     base = case.search(**SEARCH)
     scores, first = choose(case, base, energy, force)
@@ -70,7 +72,15 @@ def predict(case, energy, force):
         )
         counts["third"] = len(current["poses_A"])
         triple = combine_pools(base, current)
-        out["third"] = choose(case, triple, energy, force)[1]
+        population = {} if trial else None
+        out["third"] = choose(case, triple, energy, force, population=population)[1]
+        if trial:
+            ballots = outrigger.proposals(case.graph, counts["base"], **population)
+            if not np.allclose(
+                ballots["mode"], out["third"]["first"], rtol=0.0, atol=1e-8
+            ):
+                raise AssertionError("Control differs from original vote")
+            out["vote"] = ballots
         combined = triple
         for mode in ("gimbal", "marlinspike"):
             trials = propose(case.graph, base["poses_A"], scores, mode)
@@ -92,14 +102,14 @@ def predict(case, energy, force):
     return out, counts
 
 
-def check(row, *, root, corpus, energy, force):
+def check(row, *, root, corpus, energy, force, trial=False):
     if row["split"] != "valid":
         raise ValueError("Only validation rows are allowed")
     rotors = None
     try:
         case, original = request(row, corpus, root)
         rotors = rdMolDescriptors.CalcNumRotatableBonds(case.graph)
-        proposals, counts = predict(case, energy, force)
+        proposals, counts = predict(case, energy, force, trial=trial)
     except (OSError, RuntimeError, ValueError) as e:
         return row, None, {"rotors": rotors}, str(e)
     ref = reference(row, original, corpus)
@@ -108,6 +118,13 @@ def check(row, *, root, corpus, energy, force):
         for mode in METHODS
         for key in MEASURES
     }
+    if trial:
+        results.update(
+            {
+                f"vote/{name}": float(label_rmsd(xyz, ref, original).min())
+                for name, xyz in proposals["vote"].items()
+            }
+        )
     return row, results, dict(rotors=rotors, **counts), None
 
 
@@ -124,7 +141,12 @@ def validate(args):
         raise ValueError("Insufficient validation cases")
     (args.root / "ligands").mkdir(exist_ok=True, parents=True)
     operation = partial(
-        check, root=args.root, corpus=args.corpus, energy=energy, force=force
+        check,
+        root=args.root,
+        corpus=args.corpus,
+        energy=energy,
+        force=force,
+        trial=args.outrigger,
     )
     results, stats = [], []
     start = perf_counter()
@@ -137,6 +159,8 @@ def validate(args):
             if i <= 3 or i == len(rows) or i % 50 == 0:
                 print(i, round(perf_counter() - start, 1), flush=True)
     methods = [f"{mode}/{key}" for mode in METHODS for key in MEASURES]
+    if args.outrigger:
+        methods.extend(f"vote/{name}" for name in outrigger.METHODS)
     report = dict(
         rows=results,
         stats=stats,
@@ -171,4 +195,5 @@ if __name__ == "__main__":
     parser.add_argument("--offset", type=int, default=10000)
     parser.add_argument("--count", type=int, default=1600)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--outrigger", action="store_true")
     validate(parser.parse_args())

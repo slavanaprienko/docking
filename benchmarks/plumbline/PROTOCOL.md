@@ -301,10 +301,14 @@ The control adds an independent search on a 0.45 Å grid. Each additional search
 
 ```bash
 python -m benchmarks.plumbline.marlinspike "$R/mizzen" "$R/corpus" "$W/cove.json" \
-  "$W/force.json" "$R/flexible-search.json" --offset 10000 --count 1600 --workers 16
+  "$W/force.json" "$R/flexible-search.json" --offset 10000 --count 1600 --workers 16 --outrigger
 python -m benchmarks.plumbline.resolution marlinspike --source "$R/flexible-search.json" \
   --file "$R/flexible.bins.csv.gz"
+python -m benchmarks.plumbline.resolution outrigger --source "$R/flexible-search.json" \
+  --file "$R/vote.bins.csv.gz" --against vote/mode
 ```
+
+The optional [voting experiment](outrigger.py) uses exactly the same 128 finalists from the three-grid control. It checks that the original vote recovers the same first pose to within 10⁻⁸ Å before evaluating any alternative. Outrigger gives credit for agreement on part of a molecule. It computes an overlap for each atom and keeps a single symmetry mapping for the whole molecule. Crosswind rewards agreement between the first two searches and the third. Starboard combines the two rules. The other comparisons move the vote to the updated coordinates, use a spherical tolerance for displacement, or reduce the influence of outlying atoms during the final averaging step.
 
 ### Surface response and force calibration
 

@@ -29,6 +29,44 @@ def name(row):
     return "`" + key[:-6] + "`" if key.endswith("/first") else key
 
 
+def receptor_groups(rows, cases, contrasts):
+    leader = next(row for row in rows if row["method"] in contrasts)
+    key = leader["method"]
+    label = name(leader)
+    ref = "GNINA default"
+    lines = [
+        "### How much does the size of each receptor group matter?",
+        "",
+        f"For {label}, the profile with the most hits overall, the first difference "
+        f"gives every case equal weight. The second averages differences in recovery "
+        f"rates across receptor groups. Both compare with {ref} in percentage points. "
+        "Group wins and losses count groups with more or fewer valid first poses. "
+        "The last three rows overlap.",
+        "",
+        f"| Subset | Cases | {label} | GNINA | Per case | Per group | Groups | Won | Lost | Tied |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    change = contrasts[key]
+    for subset in (*FAMILIES, "independent", "cross-docking", "all"):
+        ours, theirs = cases[key][subset], cases[ref][subset]
+        data = change if subset == "all" else change["by_stratum"][subset]
+        n = ours["n"]
+        win, lost = data["positive_groups"], data["negative_groups"]
+        groups = data["groups"]
+        delta = (ours["hit"] - theirs["hit"]) * 100 / n
+        title = {
+            "independent": "Independent pockets",
+            "cross-docking": "All cross-docks",
+            "all": "All cases",
+        }.get(subset, subset)
+        lines.append(
+            f"| {title} | {n:,} | {ours['hit']:,} | {theirs['hit']:,} "
+            f"| {delta:+.2f} | {data['group_mean_pp']:+.2f} "
+            f"| {groups} | {win} | {lost} | {groups - win - lost} |"
+        )
+    return lines
+
+
 def results(prefixes):
     standings = table(prefixes, HERE / "weights")
     files = [p.with_name(p.name + ".csv.gz") for p in prefixes]
@@ -200,6 +238,8 @@ def render(records=None):
             "",
             "These benchmarks informed development. Intervals describe the observed "
             "comparisons without adjustment for the number of configurations tried.",
+            "",
+            *receptor_groups(rows, cases, differences),
             "",
             "## Cost and physical checks",
             "",

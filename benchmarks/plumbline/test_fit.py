@@ -375,6 +375,22 @@ class Fit(unittest.TestCase):
 
 
 class Verification(unittest.TestCase):
+    def test_receptor_effects_separate_equal_labels_in_different_benchmarks(self):
+        from types import SimpleNamespace
+        from .compare import group_effects
+
+        panel = {
+            i: SimpleNamespace(family="a" if i < 5 else "b", group="one")
+            for i in range(6)
+        }
+        old = {i: SimpleNamespace(hit=i == 5) for i in panel}
+        new = {i: SimpleNamespace(hit=i != 5) for i in panel}
+        self.assertEqual(
+            group_effects(panel, old, new, panel),
+            dict(groups=2, group_mean_pp=0.0, positive_groups=1, negative_groups=1),
+        )
+        self.assertEqual(group_effects(panel, old, new, [5])["group_mean_pp"], -100)
+
     def test_validation_search_does_not_depend_on_contact_score(self):
         from .validation import read as decisions
 

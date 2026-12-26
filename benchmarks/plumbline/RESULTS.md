@@ -189,6 +189,21 @@ A win means that the method recovered the first pose and GNINA missed it. A loss
 
 These benchmarks informed development. Intervals describe the observed comparisons without adjustment for the number of configurations tried.
 
+### How much does the size of each receptor group matter?
+
+For `lagoon`, the profile with the most hits overall, the first difference gives every case equal weight. The second averages differences in recovery rates across receptor groups. Both compare with GNINA default in percentage points. Group wins and losses count groups with more or fewer valid first poses. The last three rows overlap.
+
+| Subset | Cases | `lagoon` | GNINA | Per case | Per group | Groups | Won | Lost | Tied |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Astex | 1,112 | 374 | 345 | +2.61 | +0.55 | 65 | 22 | 22 | 21 |
+| PoseX-CD | 926 | 464 | 392 | +7.78 | +10.43 | 83 | 35 | 18 | 30 |
+| Wierbowski | 356 | 85 | 96 | -3.09 | -6.81 | 86 | 15 | 25 | 46 |
+| Tide | 70 | 30 | 31 | -1.43 | -3.91 | 49 | 7 | 9 | 33 |
+| PoseBusters | 308 | 208 | 199 | +2.92 | +3.01 | 293 | 51 | 44 | 198 |
+| Independent pockets | 2,229 | 900 | 816 | +3.77 | +0.14 | 276 | 76 | 72 | 128 |
+| All cross-docks | 2,464 | 953 | 864 | +3.61 | +0.44 | 283 | 79 | 74 | 130 |
+| All cases | 2,772 | 1,161 | 1,063 | +3.54 | +1.75 | 576 | 130 | 118 | 328 |
+
 ## Cost and physical checks
 
 Each job used one CPU thread. Timings cover the complete command on the 2,766 cases with clocks for all controls. The hosts and concurrent loads differed. Compare times with those differences in mind. The [parameter count](ARCHITECTURE.md#what-counts-toward-the-limit) includes fitted coefficients and numerical decision settings. External controls follow their own conventions. The last column counts first poses within 2 Å that failed one or more physical checks.

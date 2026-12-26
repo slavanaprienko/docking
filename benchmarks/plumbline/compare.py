@@ -14,6 +14,21 @@ from . import flexibility
 CONTROLS = Path(__file__).parents[1] / "trim" / "evidence" / "controls.csv.gz"
 
 
+def group_effects(cases, left, right, keys):
+    """Compare methods after giving every receptor group the same weight."""
+    by_group = defaultdict(list)
+    for k in keys:
+        case = cases[k]
+        by_group[case.family, case.group].append(int(right[k].hit) - int(left[k].hit))
+    means = [sum(values) / len(values) for values in by_group.values()]
+    return dict(
+        groups=len(means),
+        group_mean_pp=100.0 * sum(means) / len(means),
+        positive_groups=sum(value > 0.0 for value in means),
+        negative_groups=sum(value < 0.0 for value in means),
+    )
+
+
 def summary(scores, *, repeats=10000, against=None, subset="all", rotors=False):
     cases = registration()
     baselines = load_controls(read(CONTROLS), cases)
@@ -70,12 +85,7 @@ def summary(scores, *, repeats=10000, against=None, subset="all", rotors=False):
         left, right = all_methods[a], measured[b]
         wins = sum(right[k].hit and not left[k].hit for k in sample)
         losses = sum(left[k].hit and not right[k].hit for k in sample)
-        by_group = defaultdict(list)
-        for k, case in sample.items():
-            by_group[case.family, case.group].append(
-                int(right[k].hit) - int(left[k].hit)
-            )
-        group_means = [sum(v) / len(v) for v in by_group.values()]
+        strata = {"independent", "cross-docking", *(c.family for c in cases.values())}
         contrasts.append(
             dict(
                 control=a,
@@ -84,10 +94,13 @@ def summary(scores, *, repeats=10000, against=None, subset="all", rotors=False):
                 losses=losses,
                 delta_pp=100.0 * (wins - losses) / len(sample),
                 ci95_pp=interval,
-                groups=len(by_group),
-                group_mean_pp=100.0 * sum(group_means) / len(group_means),
-                positive_groups=sum(v > 0.0 for v in group_means),
-                negative_groups=sum(v < 0.0 for v in group_means),
+                **group_effects(cases, left, right, sample),
+                by_stratum={
+                    label: group_effects(cases, left, right, subsets[label])
+                    for label in sorted(strata)
+                }
+                if subset == "all"
+                else {},
             )
         )
     return dict(

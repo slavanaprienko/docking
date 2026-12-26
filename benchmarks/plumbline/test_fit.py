@@ -388,6 +388,65 @@ class Fit(unittest.TestCase):
 
 
 class Verification(unittest.TestCase):
+    def test_ligand_overlap_ignores_protonation_and_distinguishes_frameworks(self):
+        from rdkit import Chem
+        from .chartroom import category, keys
+
+        def graph(smiles):
+            return keys(Chem.MolFromSmiles(smiles))
+
+        self.assertEqual(
+            graph("CC[C@H](N)C(=O)O"),
+            graph("O=C([O-])[C@H]([NH3+])CC.[Na+]"),
+        )
+        a = graph("c1ccccc1")
+        pool = tuple({h} for h in a)
+        self.assertEqual(category(graph("C1CCCCC1"), pool), "same_graph")
+        self.assertEqual(category(graph("CC(O)c1ccccc1"), pool), "same_core")
+        self.assertEqual(category(graph("c1cnccc1"), pool), "generic_core")
+        self.assertEqual(category(graph("c1ccoc1"), pool), "new_core")
+        self.assertEqual(category(graph("CCCCCC"), pool), "acyclic")
+        self.assertNotEqual(graph("c1ccccc1CCc2ccccc2")[1],
+                            graph("c1ccccc1Cc2ccccc2")[1])
+
+    def test_average_per_query_is_independent_of_receptor_repetition(self):
+        import gzip
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        from .chartroom import summarize
+
+        with TemporaryDirectory() as d:
+            table = Path(d) / "query.csv.gz"
+            cases = {("p", str(i)): None for i in range(5)}
+            scores = {k: SimpleNamespace(hit=k[1] != "4") for k in cases}
+            header = "panel,case,graph,training,corpus\n"
+            rows = "".join(f"p,{i},{i//4},new_core,same_core\n" for i in range(5))
+            table.write_bytes(gzip.compress((header + rows).encode()))
+            a = summarize(table, {"trial": scores}, cases, column=0)
+            group = a["different_typed_core"]
+            self.assertEqual((group["n"], group["graphs"]), (5, 2))
+            self.assertEqual(group["methods"]["trial"]["equal_graph_percent"], 50)
+            self.assertEqual(group["methods"]["trial"]["hits"], 4)
+            b = summarize(table, {"trial": scores}, cases, column=1)
+            self.assertNotIn("different_typed_core", b)
+            table.write_bytes(gzip.compress((header + rows.replace(
+                "new_core", "same_graph", 1)).encode()))
+            with self.assertRaises(ValueError):
+                summarize(table, {"trial": scores}, cases, column=1)
+
+    def test_ligand_overlap_obeys_partition_and_preserves_denominator(self):
+        from collections import Counter
+        from .chartroom import members, read as read_chart
+
+        self.assertEqual(Counter(k for k, _ in members()), {"train": 8499, "valid": 3226})
+        table = Path(__file__).parent / "evidence/chartroom.csv.gz"
+        identities, labels = read_chart(table, registration())
+        self.assertEqual((len(identities), len(labels)), (2772, 977))
+        for column, matches, absent in ((0, 225, 850), (1, 283, 781)):
+            groups = Counter(labels[k][column] for k in identities.values())
+            self.assertEqual(groups["same_graph"], matches)
+            self.assertEqual(groups["new_core"], absent)
+
     def test_waterline_equations_reuse_frozen_columns_and_weights(self):
         import json
         from docking.plumbline.basis import Terms

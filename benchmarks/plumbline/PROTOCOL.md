@@ -351,6 +351,30 @@ python -m benchmarks.plumbline.resolution precision --cutoff 1 --against leeway/
   --source "$R/precision.json" --file "$R/precision.csv.gz"
 ```
 
+## Ligand overlap
+
+Run [Chartroom](chartroom.py) in two stages with RDKit 2023.09.5. First, on the training machine, compute a graph inventory from both endpoints of each pair. Count all 8,499 training and 3,226 validation ligand files, including pairs that failed or were never used for fitting.
+
+```bash
+python -m benchmarks.plumbline.chartroom inventory "$R/corpus" "$R/graphs.csv.gz"
+```
+
+Copy just the inventory to the analysis machine. The audit checks the ordered IDs against the roster and all 2,772 prepared queries against the input manifests. It uses no experimental coordinates. The report reads results only after each query has a group.
+
+```bash
+E=benchmarks/plumbline/evidence
+python -m benchmarks.plumbline.chartroom audit "$R/inputs" "$R/graphs.csv.gz" "$R/reuse.csv.gz"
+cmp <(gzip -cd "$R/reuse.csv.gz") <(gzip -cd "$E/chartroom.csv.gz")
+python -m benchmarks.plumbline.chartroom report "$E"/{headland,wherry}.csv.gz \
+  --methods lagoon/first 'GNINA default' schooner/first launch/first 'AutoDock Vina' --out "$R/training.json"
+python -m benchmarks.plumbline.chartroom report "$E/headland.csv.gz" \
+  --including-validation --out "$R/corpus.json"
+```
+
+The inventory contains 6,628 distinct training graphs and 8,789 across both partitions. The benchmark queries have 977 distinct graphs. We compare the largest connected heavy-atom component using element and connectivity. Bond order, stereochemistry, charge and isotope labels do not affect a match. We remove terminal branches repeatedly to obtain the rings and the chains connecting them. A generic core ignores element types as well.
+
+Each graph gets the first matching category in this order. `same_graph` matches the full graph, `same_core` matches the element-specific core, `generic_core` matches only its topology and `new_core` has no topology match. Acyclic molecules have no core and get a separate category unless their full graph matches. Two summaries combine categories. `different_graph` includes every case without a full match and `different_typed_core` combines `generic_core` with `new_core`. To measure sensitivity to repeated queries, we average hit rates within each graph and then average these rates equally.
+
 ## Reference ligands in the receptor file
 
 Receptor files can retain part or all of the reference ligand used to define the box. The [audit](clearance.py) checks the 2,229 available reference structures after prediction. Run it on the analysis machine only. It verifies the reference manifest and all input files. A match is a reference heavy atom within 0.4 Å of an occupied nonwater heavy atom in the supplied receptor, in the original coordinate frame. A single match suffices to flag a case. It need not be the same molecule. This check never opens the experimental pose of the query.

@@ -98,7 +98,13 @@ The [receptor audit](evidence/site-overlap.json) found 12 cases where at least o
 
 On the same search candidates, with all coordinates fixed, fitting just 16 weights increased geometric recovery from 1,784 to 2,549 on 11,965 external validation cases. The 367-term equation reached 3,610. [The controlled comparisons](VALIDATION.md) separate the effects of chemistry, data volume, search and pose selection. Validation measures geometry alone.
 
-The [training roster](../box/training/roster.jsonl.gz) excludes all 2,437 distinct PDB identifiers in the public benchmarks. Related proteins and ligands can occur in other structures. The [pilot](evidence/pilot.csv.gz) compared scores on a shared search. Unmodified search order recovered 434 valid first poses, the 45-coefficient equation 693, the 89-coefficient equation 794 and the 367-coefficient equation 893. The fitted commands also protect against severe clashes. The timed reruns of the latter two equations reproduced all 5,544 first-pose digests and decisions.
+The [pilot](evidence/pilot.csv.gz) compared scores on a shared search. Unmodified search order recovered 434 valid first poses, the 45-coefficient equation 693, the 89-coefficient equation 794 and the 367-coefficient equation 893. The fitted commands also protect against severe clashes. The timed reruns of the latter two equations reproduced all 5,544 first-pose digests and decisions.
+
+## Does the lead depend on seeing the same ligands in training?
+
+The [training roster](../box/training/roster.jsonl.gz) excludes all 2,437 benchmark PDB identifiers. The same ligand can still appear in another structure. We [compared the heavy-atom connectivity](PROTOCOL.md#ligand-overlap) of each query with every ligand in the training partition. On the 225 cases with a match, Lagoon and GNINA default tied at 128 hits each. On the 2,547 remaining cases, Lagoon led 1,033 to 935.
+
+We also removed cases where the rings and their connecting chains had the same topology as any ligand in **either training or validation**, even with different elements or bond orders. Among the 781 cyclic cases left, Lagoon led 315 to 267. Giving each of the 249 distinct query graphs equal weight gave 45.1% versus 39.5%. These [subsets](evidence/chartroom.csv.gz) measure overlap with our own data. Related proteins and similar compounds can remain, and GNINA has its own training history.
 
 ## Check the results
 

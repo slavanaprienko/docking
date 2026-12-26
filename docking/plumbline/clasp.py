@@ -26,24 +26,51 @@ GROUPS = (
 OBSERVABLES = ("pair", "shared", "exchange", "concentration", "dry", "protected")
 NAMES = tuple(f"clasp.{a}.{b}" for a in GROUPS for b in OBSERVABLES)
 LATCH = tuple(f"latch.{a}.{b}" for a in GROUPS for b in OBSERVABLES)
+CINCH = tuple(f"cinch.{a}.{b}" for a in ("neutral", "ion") for b in OBSERVABLES)
 
 
 def active(model):
-    return any(k.startswith(("clasp.", "latch.")) for k in model.weights)
+    return any(k.startswith(("clasp.", "latch.", "cinch.")) for k in model.weights)
+
+
+def compressed(model):
+    return any(k.startswith("cinch.") for k in model.weights)
 
 
 def independent(model):
     return any(k.startswith("latch.") for k in model.weights)
 
 
-def attach(terms, values, *, latch=False):
+def contract(values):
+    """Share a coefficient across neutral sites and one across charged sites.
+
+    A matched contact appears once at each end. Assign one half to each.
+    This keeps one unit of total strength when the partners have the same
+    type and divides the credit equally for mixed contacts.
+    """
+    values = np.asarray(values)
+    if (
+        values.ndim != 2
+        or values.shape[1] != len(NAMES)
+        or not np.isfinite(values).all()
+    ):
+        raise ValueError("Invalid terms for Cinch")
+    sites = values.reshape(len(values), len(GROUPS), len(OBSERVABLES))
+    ion = np.array([name.endswith("_ion") for name in GROUPS])
+    return 0.5 * np.column_stack([sites[:, mask].sum(1) for mask in (~ion, ion)])
+
+
+def attach(terms, values, *, latch=False, cinch=False):
     names = LATCH if latch else NAMES
     if (
         values.shape != (len(terms.matrix), len(names))
-        or set(terms.names).intersection(NAMES + LATCH)
+        or set(terms.names).intersection(NAMES + LATCH + CINCH)
+        or (latch and cinch)
         or not np.isfinite(values).all()
     ):
         raise ValueError("Invalid Clasp terms")
+    if cinch:
+        values, names = contract(values), CINCH
     return Terms(terms.names + names, np.column_stack([terms.matrix, values]))
 
 

@@ -45,6 +45,20 @@ class ClaspTests(TestCase):
         )
         return clasp.contacts(encoded, self.g, latch=latch)
 
+    def test_cinch_preserves_total_capacity_without_counting_both_ends_twice(self):
+        raw = self.measure(self.x, self.r)
+        compact = clasp.contract(raw)
+        self.assertEqual(compact.shape, (3, 12))
+        self.assertAlmostEqual(compact[0, 1], 1.0)
+        self.assertFalse(compact[:, 6:].any())
+        values = np.zeros_like(raw)
+        values[:, clasp.NAMES.index("clasp.ligand_ion.shared")] = 1
+        values[:, clasp.NAMES.index("clasp.backbone_acceptor.shared")] = 1
+        mixed = clasp.contract(values)
+        np.testing.assert_array_equal(mixed[:, [1, 7]], np.full((3, 2), 0.5))
+        with self.assertRaises(ValueError):
+            clasp.contract(raw[:, :-1])
+
     def test_equal_size_control_shares_only_at_one_end(self):
         # Both receptors compete for the same donor. Each acceptor has
         # only that partner and would assign it full occupancy in Latch.

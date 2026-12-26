@@ -130,6 +130,7 @@ RIGGING = competing_poses(
 CLASP = competing_poses("clasp", ("tack10", "shackle", "clasp"))
 LATCH = competing_poses("trials", ("tack10", "shackle", "clasp", "latch", "muted"))
 GRAPNEL = competing_poses("trials", ("covetack", "stays10", "grapnel"))
+CINCH = competing_poses("trials", ("lanyard", "sling", "cinch"))
 PILOT_TF = competing_poses(
     "pilot-tf",
     ("covetack", "spar10", "taffrail10", "taffrailstart", "stays10", "vang10"),
@@ -278,6 +279,7 @@ STUDIES = {
     "clasp": CLASP,
     "latch": LATCH,
     "grapnel": GRAPNEL,
+    "cinch": CINCH,
     "taffrail": PILOT_TF,
     "scale_tf": FULL_TF,
     "seiche": SEICHE,
@@ -450,6 +452,7 @@ if __name__ == "__main__":
         "clasp",
         "latch",
         "grapnel",
+        "cinch",
         "taffrail",
         "scale_tf",
         "seiche",
@@ -477,6 +480,7 @@ if __name__ == "__main__":
                 ("muted", "clasp"),
             ),
             "grapnel": (("covetack", "stays10"), ("stays10", "grapnel")),
+            "cinch": (("lanyard", "sling"), ("sling", "cinch"), ("lanyard", "cinch")),
             "taffrail": (
                 ("covetack", "spar10"),
                 ("spar10", "taffrail10"),

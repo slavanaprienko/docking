@@ -91,6 +91,7 @@ def prior(
     response=None,
     competition=False,
     latch=False,
+    cinch=False,
 ):
     kept, extra = layout(model.weights, articulated=articulated, no_wake=no_wake)
     if response:
@@ -99,10 +100,12 @@ def prior(
                 "Surface response needs both surfaces and the Stays control"
             )
         extra += seiche.names(response)
-    if competition or latch:
+    if cinch and (competition or latch):
+        raise ValueError("Choose one representation of polar contacts")
+    if competition or latch or cinch:
         if not no_wake or articulated or response:
             raise ValueError("Clasp requires a mechanical score without Wake")
-        extra += clasp.LATCH if latch else clasp.NAMES
+        extra += clasp.CINCH if cinch else (clasp.LATCH if latch else clasp.NAMES)
     values = {k: model.weights[k] for k in kept}
     return Score("full", True, values | dict.fromkeys(extra, 0.0))
 
@@ -120,7 +123,10 @@ def select(terms, model):
     if clasp.active(model):
         if not no_wake(model) or articulated(model) or response:
             raise ValueError("Incompatible Clasp score")
-        extra += clasp.LATCH if clasp.independent(model) else clasp.NAMES
+        if clasp.compressed(model):
+            extra += clasp.CINCH
+        else:
+            extra += clasp.LATCH if clasp.independent(model) else clasp.NAMES
     if set(model.weights) != set(keys + extra + seiche.names(response)):
         raise ValueError("Incompatible mechanical score")
     weights = np.array([model.weights.get(n, 0.0) for n in terms.names])

@@ -369,9 +369,37 @@ python -m benchmarks.plumbline.backstay prepare "$cache" "$W/force.json" "$W/cov
 python -m benchmarks.plumbline.backstay fit "$cache" "$W/force.json" "$W/cove.json" \
   "$models/grapnel" --limit 10000 --fraction 0 --ridge .15 --pennant --marginal .90 \
   --mechanics --no-wake --clasp-corpus "$R/corpus" --steps 100 --workers 7 --threads 6
+python -m benchmarks.plumbline.membership "$models/membership.csv.gz" \
+  "$models"/{stays10,grapnel}/full.run.json --mixed --limit 10000 --source "$cache" --workers 5
 python -m benchmarks.plumbline.backstay validate "$cache" "$W/force.json" "$R/corpus" \
   "$models/trials.json" "$models"/{covetack,stays10,grapnel}/full.json --offset 10000 --count 1600 --workers 9
 python -m benchmarks.plumbline.validation grapnel --source "$models" --file "$models/hits.csv.gz"
+```
+
+### Internal strain and polar contacts
+
+The [Cinch comparison](cinch.py) reuses the nominations and coordinates in the Grapnel cache. The training program checks the search settings and the 847 contact columns shared by Cove and Lanyard. It measures the 34 internal terms on the original poses. Sling and Cinch both start from Lanyard and add 15 mechanical terms. Cinch also adds 12 polar terms. Each new weight starts at zero. Both fits must recover the exact training membership of Stays.
+
+In validation, each model ranks the whole search again and selects its own 128 candidates. We use the score on the original contacts, the mechanical terms after two force steps and the same local averaging rule. The main comparison uses `start/mode`. The other contact and voting settings let us check sensitivity to that choice.
+
+```bash
+cache="$R/grapnel-cache"
+models="$R/cinch-study"
+mkdir -p "$models/lanyard"
+cp "$W/lanyard.json" "$models/lanyard/full.json"
+for name in sling cinch
+do
+  opts=()
+  if [ "$name" = cinch ]; then opts+=(--polar); fi
+  python -m benchmarks.plumbline.cinch "$cache" "$R/corpus" "$W/force.json" \
+    "$W/cove.json" "$W/lanyard.json" "$models/$name" --workers 7 --threads 5 "${opts[@]}"
+done
+python -m benchmarks.plumbline.membership "$R/grapnel-study/membership.csv.gz" \
+  "$models"/{sling,cinch}/full.run.json --mixed --limit 10000
+python -m benchmarks.plumbline.backstay validate "$cache" "$W/force.json" "$R/corpus" \
+  "$models/trials.json" "$models"/{lanyard,sling,cinch}/full.json \
+  --offset 10000 --count 1600 --workers 7
+python -m benchmarks.plumbline.validation cinch --source "$models" --file "$models/hits.csv.gz"
 ```
 
 ### Flexible search
@@ -474,6 +502,8 @@ python -m benchmarks.plumbline.clearance sensitivity
 ```
 
 The 12 [flagged receptors](evidence/site-overlap.json) include six standard amino acid residues and six hetero groups. Only two hetero groups match the [cofactor list](../../docking/plumbline/bollard.py). In both cases the receptor contains the same FAD that defined the box. Earlier runs counted it as excluded volume. The current cofactor policy skips a multi-atom cofactor if its heavy-atom centroid or bounding-box midpoint matches the search center to 0.001 Å in each coordinate. It uses just the supplied receptor and numerical box. It preserves individual metal ions. Earlier receipts and their timings remain unchanged.
+
+We [replayed every affected configuration](evidence/clearance/report.json) on those two cases. Removing FAD reduced the number of cofactor atoms from 55 to two in each receptor. All 26 predictions were misses before and after exclusion. The [replay scores](evidence/clearance/scores.csv.gz) preserve individual decisions. The sensitivity analysis above also omits the other ten flagged cases.
 
 ## Benchmark inputs and inference
 

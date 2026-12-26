@@ -6,6 +6,17 @@ Both choices matter. On [11,965 validation cases](VALIDATION.md), giving 16 phys
 
 The search and the scoring equation have different jobs. The search tries many orientations, locations and conformations. The equation decides which merit a closer look. Nearby candidates then vote for a binding mode, and a second set of coefficients can make small adjustments to the ligand.
 
+## Inside the 969-parameter model
+
+Lanyard asks how well a ligand fits **both the pocket and its own chemical structure**. A pose can make excellent contacts with the protein by folding the ligand into a strained conformation. [Catenary](../../docking/plumbline/catenary.py) measures that cost while each candidate is still competing for first place. The later strain check can adjust the selected pose but cannot change which candidate won.
+
+The [scoring equation](weights/lanyard.json) has 881 coefficients. Its 847 measures of contacts, packing, surface fit and search geometry also appear in Cove. Lanyard replaces Cove’s 46 measures of agreement among poses with 34 intramolecular terms. It refits all the weights on 7,063 training examples. The [controlled comparison](VALIDATION.md#what-do-the-two-surfaces-have-in-common) also tested the common 847 terms on their own.
+
+* **16 torsional terms** measure four periodic components of the dihedral angle in four bond environments. We average over the heavy substituents on both sides of a bond so that atom numbering does not decide which angle counts.
+* **18 internal contact terms** distinguish atom pairs three, four or more than four bonds apart. They measure clashes, attractive contacts and, for the two more distant groups, polar contacts, charge and crowding.
+
+The three searches, voting rule, 68 motion coefficients and 20 settings are the same as in Lugwall. The two models use different ranking equations.
+
 ## Inside the 498-parameter model
 
 Lugwall uses the [Lugsail equation](weights/lugsail.json) to score each pose. It adds a penalty for collisions with structural cofactors and checks the ligand for severe internal strain after placement. The `lugsail` and `lugwall` commands let you measure the effect of these two changes while holding the search, fitted weights and voting rule fixed.
@@ -110,6 +121,8 @@ The Latch control also fits 48 coefficients. It calculates occupancy independent
 
 On the bundled 3PTB example, Clasp considered 1,728 candidates and evaluated competition on 128. The winning pose ranked second before voting. Relative to the strongest rival, the fitted terms gave it a deficit of 0.0351, and support from neighboring poses added 0.0693. The resulting margin was +0.0342. The program wrote five distinct poses. Asking for nine sets a maximum.
 
+The [Cinch study](cinch.py) tests whether the same interaction can help a score that already measures ligand strain. Sling starts from Lanyard, adds 15 mechanical terms and refits the equation. Cinch adds 12 polar terms to that design. It uses one coefficient per measurement for neutral sites and another for charged sites. Each end contributes half the measured strength, so a bond between a charged and a neutral site divides its contribution between the two groups. Both fits use the same training candidates and start from the same score.
+
 ### Which chemical groups face one another?
 
 Two poses can bury the same amount of polar surface and still make different contacts. A buried donor can face an acceptor in one pose and a nonpolar group in the other. [Meniscus](../../docking/plumbline/cove.py) assigns each exposed patch of the ligand to the nearest opposing atom, then repeats the calculation from the protein side. A patch counts most when the two surfaces are close and face one another. Each direction contributes half the area, weighted by the distance taper and the squared cosine of the facing angle.
@@ -126,10 +139,12 @@ The 847-term starting score measures radial contacts, solvent exposure and direc
 | Plumbline 89 | 89 | 0 | 0 | 89 |
 | Sail | 16 | 68 | 14 | 98 |
 | Skiff and Launch | 94 | 0 | 6 | 100 |
+| Sprit | 94 | 0 | 6 | 100 |
 | Plumbline 367 | 367 | 0 | 0 | 367 |
 | Wake with force correction | 413 | 68 | 6 | 487 |
 | Schooner | 413 | 68 | 14 | 495 |
 | Lugwall | 410 | 68 | 20 | 498 |
+| Lanyard | 881 | 68 | 20 | 969 |
 | Sound | 893 | 68 | 20 | 981 |
 | Caravel with force correction | 917 | 68 | 6 | 991 |
 | Jibwall | 905 | 68 | 18 | 991 |

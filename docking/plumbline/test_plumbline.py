@@ -859,6 +859,81 @@ class AnalyticalTerms(unittest.TestCase):
         with self.assertRaises(ValueError):
             capstan.prior(model)
 
+    def test_cinch_uses_the_same_strain_geometry_in_training_and_prediction(self):
+        from unittest.mock import patch
+        from benchmarks.plumbline import cinch
+        from . import capstan
+        from .backstay import path
+        from .rank import rule
+
+        weights = ROOT / "benchmarks/plumbline/weights"
+        force = Leeway.load(weights / "force.json")
+        cove = Score.load(weights / "cove.json")
+        lanyard = Score.load(weights / "lanyard.json")
+        case = Input(RECEPTOR, "A", LIGAND, self.graph, self.center, np.full(3, 20.0))
+        cache = path(case, self.pool, cove, force, limit=128)
+        spec = dict(names=cache.start.names, signature=cache.start.signature)
+        row = dict(pair="test", split="train")
+        n = len(cache.ids)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "candidates").mkdir()
+            np.savez(
+                root / "candidates/test.npz",
+                pair="test",
+                signature=spec["signature"],
+                xyz=cache.original,
+                start=cache.start.matrix,
+                finish=cache.finish.matrix,
+                distances=Basins(
+                    cache.original, -np.arange(n), graph=self.graph, limit=n
+                ).distance2,
+                constraints=capstan.measure(case, cache.corrected),
+                labels=np.tile(np.linspace(0.5, 3.0, n), (2, 1)),
+            )
+            for polar, budget in ((False, 985), (True, 997)):
+                model = capstan.prior(lanyard, no_wake=True, cinch=polar)
+                count = parameter_count(
+                    model,
+                    basin="mode",
+                    force=force,
+                    drift=True,
+                    fraction=0,
+                    current="unbiased",
+                    cofactors=True,
+                    strain_guard=True,
+                )
+                self.assertEqual(count, budget)
+                # Match the training nominations exactly before comparing each column.
+                scores = np.empty(n)
+                scores[cache.ids] = -np.arange(n)
+                state = path(case, self.pool, model, force, limit=128, scores=scores)
+                self.assertEqual(tuple(model.weights), state.start.names)
+                np.testing.assert_array_equal(state.ids, cache.ids)
+                kw = dict(
+                    root=root,
+                    corpus=root,
+                    spec=spec,
+                    rule=rule("mode"),
+                    polar=polar,
+                    names=tuple(model.weights),
+                )
+                with patch.object(cinch.backstay, "request", return_value=(case, None)):
+                    _, design, *_ = cinch.sample(row, **kw)
+                np.testing.assert_allclose(
+                    design, state.start.matrix, rtol=1e-6, atol=1e-7
+                )
+                moved = strain(case.graph, state.corrected)
+                keys = [state.finish.names.index(k) for k in moved.names]
+                np.testing.assert_allclose(state.finish.matrix[:, keys], moved.matrix)
+                fresh = path(case, self.pool, model, force, limit=128)
+                result, ids, _, _ = fresh.choose(
+                    case.graph, model, fraction=0, basin="mode", drift=True
+                )
+                self.assertTrue(len(ids) == 1 and np.isfinite(result).all())
+                with self.assertRaises(ValueError):
+                    cinch.sample(dict(row, split="valid"), **kw)
+
     def test_trajectory_response_matches_the_training_matrix(self):
         from benchmarks.plumbline.backstay import sample
         from . import capstan, seiche

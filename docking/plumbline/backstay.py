@@ -114,6 +114,10 @@ def path(case, pool, energy, force, *, limit, terms=None, scores=None):
         poses_A=y, ccd_names=pool["ccd_names"], native_energy=pool["native_energy"][ids]
     )
     updated = case.features(current, energy)
+    # The strain terms depend on the actual torsion angles. A flexible
+    # update can change them, even with a fixed receptor and bond graph.
+    if any(k.startswith(("self.", "torsion.")) for k in energy.weights):
+        updated = expanded(updated, energy, case.graph, current)
     if terms.names[: len(updated.names)] != updated.names or any(
         not name.startswith("wake.") for name in terms.names[len(updated.names) :]
     ):
@@ -135,8 +139,9 @@ def path(case, pool, energy, force, *, limit, terms=None, scores=None):
             # Bond competition is a property of the initial search minimum.
             latch = clasp.independent(energy)
             occupancy = clasp.measure(case, x, latch=latch)
-            original = clasp.attach(original, occupancy, latch=latch)
-            final = clasp.attach(final, occupancy, latch=latch)
+            cinch = clasp.compressed(energy)
+            original = clasp.attach(original, occupancy, latch=latch, cinch=cinch)
+            final = clasp.attach(final, occupancy, latch=latch, cinch=cinch)
     penalty = obstacles.penalty(case.graph, y) if obstacles is not None else None
     return Trajectory(ids, x, y, original, final, penalty)
 

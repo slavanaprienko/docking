@@ -11,6 +11,42 @@ from . import tandem
 from .paired import ratios, verify_pair
 
 
+class Landfall(unittest.TestCase):
+    def test_chart_counts_use_all_cases_and_shared_clocks(self):
+        from types import SimpleNamespace
+        from .landfall import GNINA, Record, summarize
+
+        cases = {i: SimpleNamespace(family="a", group=int(i == 2)) for i in range(3)}
+        scores = {
+            GNINA: {
+                0: Record(False, False, False, 10),
+                1: Record(True, False, True, 12),
+                2: Record(False, False, False, None),
+            },
+            "X": {
+                0: Record(True, True, True, 2),
+                1: Record(False, False, True, 4),
+                2: Record(True, False, True, 90),
+            },
+        }
+        data = summarize(cases, list(cases), scores, {GNINA: {}, "X": {}})
+        self.assertEqual((data["timed"], data["n"], data["groups"]), (2, 3, 2))
+        a, b = data["methods"]
+        self.assertEqual((a["seconds"], b["seconds"]), (11, 3))
+        self.assertEqual((a["groups"], b["groups"]), (25, 75))
+        self.assertEqual(b["valid"], [2, 2, 1])
+        self.assertEqual(b["precise"], [1, 1, 0])
+        self.assertEqual(b["near"], [3, 2, 0])
+        with self.assertRaises(ValueError):
+            Record(False, True, False, 1.0)
+
+    def test_report_data_cannot_close_the_script_element(self):
+        from .landfall import render
+        html = render(["</script><script>"])
+        self.assertNotIn("</script><script>", html)
+        self.assertNotIn("@@OBSERVATIONS@@", html)
+
+
 class Tandem(unittest.TestCase):
     def test_shortlist_requires_joint_success_and_exact_file_order(self):
         import csv

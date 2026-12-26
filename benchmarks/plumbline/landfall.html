@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Plumbline · Box-only CPU docking</title>
+<style>
+:root{--ink:#142d30;--muted:#526669;--accent:#066d63;--orange:#b24a25;--rule:#d6e0dc;--pale:#eff5f1;--card:#fff;--paper:#f6f8f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1220px;padding:32px 32px 54px;margin:auto}
+header,.row,.legend,.identity,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding:0 0 20px;border-bottom:1px solid var(--rule)}
+.identity,.kicker{font-size:12px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase}
+.identity{font-size:14px;letter-spacing:2px}.kicker{color:var(--accent)}
+header span{font-size:13px;color:var(--muted)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,4vw,46px);letter-spacing:-1.8px;line-height:1.12;font-weight:660;margin:23px 0 9px}
+h2{font-size:21px;letter-spacing:-.55px;line-height:1.2}
+h3{font-size:17px;letter-spacing:-.3px}
+p{color:var(--muted);max-width:91ch}
+#intro{font-size:16px}
+.filters{display:grid;grid-template-columns:1fr 1.35fr 1.2fr .8fr;gap:16px;align-items:end;margin:23px 0 18px}
+label{display:block;font-weight:650;font-size:13px}
+select,button{font:inherit;color:inherit;cursor:pointer}
+select{border-radius:6px;padding:9px 28px 9px 10px;width:100%;border:1px solid #b7cac4;background:#fff;display:block;margin-top:5px;font-size:14px;font-weight:500;text-overflow:ellipsis}
+button{border:0;background:none;padding:0;font-weight:650;color:var(--accent)}
+button:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #1575ba;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.overview{display:grid;grid-template-columns:minmax(0,1fr) 320px}
+.chart{padding:23px 24px 16px}
+.legend,.caption{color:var(--muted);font-size:13px}
+.legend{gap:18px}.legend span{display:flex;align-items:center;gap:6px}
+.dot{display:inline-block;border-radius:50%;width:10px;height:10px;background:var(--accent)}
+.dot.control{background:var(--orange);border-radius:2px}
+#plot{width:100%;display:block;margin:14px 0 0;height:326px;overflow:visible}
+#plot text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--muted)}
+#plot .label{font-size:13px;fill:var(--ink);font-weight:650;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
+#plot [data-id]{cursor:pointer}
+#plot [data-id]:hover{stroke:#163436;stroke-width:2}
+#detail{background:#e8f1ed;border-left:1px solid var(--rule);padding:24px;display:flex;flex-direction:column}
+#detail select{color:var(--ink);font-size:20px;letter-spacing:-.5px;font-weight:650;background:transparent;border:none;padding:0;margin-top:7px}
+#detail .kicker{font-size:11px}
+#rate{font-size:49px;font-weight:620;letter-spacing:-2px;line-height:1.05;margin:14px 0 4px}
+#hits{font-size:14px}
+dl{margin:15px 0 12px}
+dl div{display:flex;justify-content:space-between;gap:4px;padding:7px 0;border-top:1px solid #ccdcd6;font-size:14px}
+dt{color:var(--muted)}dd{font-weight:620;margin:0;text-align:right}
+#delta{font-size:14px;line-height:1.45;color:var(--ink);margin-top:auto}
+#notice{font-size:13px;line-height:1.5;margin:12px 2px 28px;max-width:108ch}
+.listhead{margin:0 0 14px}.tools select{width:auto;margin:0;font-size:13px;padding-top:7px;padding-bottom:7px}
+.tablewrap{overflow:auto;max-height:580px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;text-align:right;white-space:nowrap}
+th,td{padding:10px 14px;border-bottom:1px solid #e3ebe8}
+th{position:sticky;top:0;color:#40595a;background:#eef3f1;font-size:12px;z-index:3}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0}
+th:first-child{z-index:4}
+td:first-child{background:white;z-index:1}
+tr:last-child td{border-bottom:0}
+tr.selected td,tr:hover td{background:#e6f4ef}
+tr.selected td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+td button{display:flex;align-items:center;gap:9px;color:var(--ink)}
+.cell{display:flex;align-items:center;justify-content:flex-end;gap:12px;font-weight:640}
+.track{display:inline-block;height:7px;width:95px;border-radius:2px;overflow:hidden;background:#edf2f0;flex-shrink:0}
+.fill{display:block;height:100%;background:var(--accent)}
+.fill.control{background:var(--orange)}
+#foot{display:grid;grid-template-columns:1fr 1fr;gap:22px 32px;margin:25px 2px;font-size:14px}
+#foot p{margin-top:5px}
+@media(max-width:950px){main{padding:20px}.filters{grid-template-columns:1fr 1fr;gap:10px 16px}.overview{grid-template-columns:minmax(0,1fr) 275px}.chart{padding:18px}.track{display:none}#detail{padding:19px}th,td{padding:10px}}
+@media(max-width:740px){main{padding:15px}.overview{display:block}#plot{height:280px}#detail{border-left:0;border-top:1px solid var(--rule)}.filters{gap:12px}.filters label{min-width:0}select{font-size:13px;padding-left:6px;padding-right:18px}#intro{font-size:15px}#foot{grid-template-columns:1fr}.chart{padding:16px}.legend{gap:14px}#rate{font-size:42px}.tools{justify-content:space-between;width:100%}#notice{margin-bottom:22px}header{padding:0 0 12px}.identity{font-size:12px}.listhead h2{font-size:20px}}
+@media print{main{padding:0}body{background:white}.tablewrap{overflow:visible;max-height:none}th,td,.cell{font-size:11px;padding:4px}.track,.tools{display:none}.overview{grid-template-columns:minmax(0,1fr) 245px}tr{break-inside:avoid}th,td:first-child{position:static}#foot{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="identity"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><g stroke="#066d63" stroke-width="2"><path d="M1 3h30M16 3v14M4 17h24M9 17l7 12 7-12z"/><circle cx="16" cy="10" r="2.5" fill="#066d63"/></g></svg>Plumbline</div>
+<span>Landfall &nbsp; / &nbsp; CPU benchmark results</span>
+</header>
+<h1>Box-only molecular docking</h1>
+<p id="intro">Each engine receives the receptor, a query conformer and a search box. A successful first pose falls within 2 Å of the experimental pose and passes all 20 physical checks.</p>
+<div class="filters">
+<label>Timing study<select id="study"></select></label>
+<label>Cases<select id="panel"></select></label>
+<label>Measure<select id="metric">
+<option value="valid">Valid pose within 2 Å</option>
+<option value="precise">Valid pose within 1 Å</option>
+<option value="near">Within 2 Å, geometry only</option>
+<option value="groups">Valid at 2 Å, equal group weight</option>
+</select></label>
+<label>Plumbline budget<select id="budget"><option value="999">Up to 999</option><option value="500">Up to 500</option><option value="100">Up to 100</option></select></label>
+</div>
+<section class="overview card">
+<div class="chart">
+<div class="row"><h2>Recovery vs. time</h2><div class="legend"><span><i class="dot"></i>Plumbline</span><span><i class="dot control"></i>Other engines</span></div></div>
+<svg id="plot" role="img" aria-label="Mean wall time and first-pose recovery. Values appear in the table below."></svg>
+<p id="caption" class="caption"></p>
+</div>
+<aside id="detail" aria-live="polite">
+<label class="kicker">Inspect a method<select id="method"></select></label>
+<div id="rate"></div><p id="hits"></p>
+<dl><div><dt>Mean per case</dt><dd id="time"></dd></div><div><dt>CPU</dt><dd id="cpu"></dd></div><div><dt>Fitted weights</dt><dd id="fit"></dd></div><div><dt>Other settings</dt><dd id="settings"></dd></div></dl>
+<p id="delta"></p>
+</aside>
+</section>
+<p id="notice"></p>
+<div class="row listhead">
+<h2 id="heading">Results</h2><div class="tools"><button id="reset">Reset filters</button><select id="sort" aria-label="Sort results"><option value="rate">Highest recovery</option><option value="seconds">Shortest time</option><option value="count">Fewest parameters</option></select></div>
+</div>
+<div class="card tablewrap" tabindex="0" role="region" aria-label="Per-method results">
+<table>
+<thead><tr><th scope="col">Method</th><th scope="col">Recovery</th><th scope="col" id="countTitle">Hits</th><th scope="col">Mean time</th><th scope="col">EPYC CPU</th><th scope="col">Parameters</th><th scope="col" title="Hits missed by GNINA default">Gained</th><th scope="col" title="Misses recovered by GNINA default">Lost</th></tr></thead>
+<tbody id="body"></tbody>
+</table>
+</div>
+<div id="foot">
+<section><h3>How to read the comparison</h3><p>Gained and lost count differences from GNINA default on the same cases. With equal group weight, the percentages average receptor groups and the counts still show individual cases. Every failed prediction counts as a miss.</p></section>
+<section><h3>What the models use</h3><p>Plumbline uses physical search and fitted scoring equations. Its parameter budget includes score and motion coefficients plus decision settings. It excludes fixed constants in the search and chemistry libraries. The budget filter leaves the other engines visible.</p></section>
+<section><h3>Which cases overlap?</h3><p>The original and added cases partition the full panel. The other filters overlap. Independent pockets use boxes derived from another ligand. Apo receptors have no bound ligand at the site. PoseBusters is a redocking control with boxes centered on the query.</p></section>
+<section><h3>Which ligands are new?</h3><p>“Different query graph” excludes heavy-atom graphs found in the Plumbline training partition. “New ring topology” keeps cyclic queries whose rings and connecting chains have a topology absent from training and validation. Related proteins can remain. These benchmarks informed development.</p></section>
+</div>
+</main>
+<script id="observations" type="application/json">@@OBSERVATIONS@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const studies=JSON.parse($('observations').textContent);
+const baseline='GNINA default';
+const fmt=n=>n.toLocaleString('en-US');
+const pct=n=>n.toFixed(1)+'%';
+const sec=n=>n.toFixed(2)+' s';
+function options(id,values,select) {
+  $(id).replaceChildren(...values.map(x=>new Option(x,x)));
+  if(select && values.includes(select)) $(id).value=select;
+}
+function svg(parent,tag,attrs,text) {
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,v);
+  if(text!==undefined) node.textContent=text;
+  parent.appendChild(node);
+  return node;
+}
+let visible=[],selected;
+function chart() {
+  if(!visible.length) return;
+  const g=$('plot'), w=g.clientWidth, h=g.clientHeight;
+  if(!w) return;
+  g.replaceChildren();
+  const x0=43,x1=w-16,y0=11,y1=h-55;
+  const ts=visible.map(d=>d.seconds), rates=visible.map(d=>d.rate);
+  const lo=Math.log(Math.min(...ts))-.12,hi=Math.log(Math.max(...ts))+.12;
+  const step=Math.max(...rates)-Math.min(...rates)>36?10:5;
+  const low=Math.max(0,step*Math.floor((Math.min(...rates)-2)/step));
+  const high=Math.min(100,step*Math.ceil((Math.max(...rates)+2)/step));
+  const X=t=>x0+(Math.log(t)-lo)/(hi-lo)*(x1-x0);
+  const Y=p=>y1-(p-low)/(high-low)*(y1-y0);
+  for(let p=low;p<=high;p+=step) {
+    svg(g,'line',{x1:x0,x2:x1,y1:Y(p),y2:Y(p),stroke:'#dce4e1'});
+    svg(g,'text',{x:x0-8,y:Y(p)+4,'text-anchor':'end'},p+'%');
+  }
+  let last=-100;
+  for(const t of [.25,.5,1,1.5,2,3,4,5,6,8,10,15,20,30,40,50,60,80,100,150,200,250,300]) {
+    const x=X(t);
+    if(x<x0||x>x1||x-last<(w<450?36:44)) continue;
+    last=x;
+    svg(g,'text',{x,y:y1+20,'text-anchor':'middle'},t);
+  }
+  svg(g,'text',{x:(x0+x1)/2,y:h-6,'text-anchor':'middle'},'Mean seconds per case · log scale');
+  const dots=visible.map(d=>({x:X(d.seconds),y:Y(d.rate),d}));
+  const occupied=[];
+  dots.sort((a,b)=>(a.d.name===selected)-(b.d.name===selected));
+  for (const {x,y,d} of dots) {
+    const focus=selected===d.name, color=d.count?'#066d63':'#b24a25';
+    if(focus) svg(g,'circle',{cx:x,cy:y,r:10,stroke:color,'stroke-width':1.5,fill:'#fff'});
+    const r=focus?6:4.6;
+    const shape=d.count?{cx:x,cy:y,r}:{x:x-r,y:y-r,width:2*r,height:2*r,rx:1.5};
+    const n=svg(g,d.count?'circle':'rect',{...shape,fill:color,'data-id':d.name,opacity:focus?1:.85,stroke:'#fff','stroke-width':.8});
+    svg(n,'title',{},d.name+' · '+pct(d.rate)+' · '+sec(d.seconds));
+    n.addEventListener('click',()=>choose(d.name));
+  }
+  const rows=[selected,baseline,visible[0].name,...visible.filter(d=>!d.count).map(d=>d.name)];
+  for (const k of new Set(rows)) {
+    const m=dots.find(d=>d.d.name===k);
+    if(!m || (w<410 && k!==selected && k!==baseline)) continue;
+    const {x,y}=m;
+    const width=k.length*7.9+4;
+    const centered=Math.max(x0,Math.min(w-width-2,x-width/2));
+    const positions=[[x+11,y],[x-width-11,y],[centered,y-21],[centered,y+22]];
+    let shown=false;
+    for (const [left,center] of positions) {
+      if(left<x0 || left+width>w-2 || center<8 || center>y1+2) continue;
+      if(occupied.some(([l,r,c])=>Math.abs(c-center)<17 && l<left+width && r>left)) continue;
+      if(dots.some(o=>Math.abs(o.y-center)<11 && o.x>left-5 && o.x<left+width+5 && o!==m)) continue;
+      svg(g,'text',{x:left,y:center+4,class:'label','pointer-events':'none'},k);
+      occupied.push([left,left+width,center]);shown=true;break;
+    }
+    if(k===selected&&!shown) svg(g,'text',{x:Math.min(x1-width,Math.max(x0,x+9)),y:Math.max(15,y-13),class:'label','pointer-events':'none'},k);
+  }
+}
+function choose(name) {
+  const d=visible.find(r=>r.name===name), ref=visible.find(r=>r.name===baseline);
+  selected=name;$('method').value=name;
+  $('rate').textContent=pct(d.rate);
+  $('hits').textContent=fmt(d.hits)+' of '+fmt(active().n)+' first poses';
+  $('time').textContent=sec(d.seconds);
+  $('cpu').textContent='EPYC '+d.cpu;
+  $('fit').textContent=d.count?d.fit:'External';
+  $('settings').textContent=d.count?d.count-d.fit:'External';
+  const delta=d.rate-ref.rate;
+  $('delta').textContent=d.name===baseline?'GNINA default is the reference for all paired counts.':(delta>0?'+':'')+delta.toFixed(2)+' points vs. GNINA default. '+fmt(d.wins)+' gained and '+fmt(d.losses)+' lost.';
+  for(const r of $('body').children) r.classList.toggle('selected',r.dataset.id===name);
+  chart();
+}
+function active() {return studies[$('study').value][$('panel').value]}
+function draw(preserve=false) {
+  const s=active(), metric=$('metric').value, attr=metric==='groups'?'valid':metric;
+  const limit=Number($('budget').value);
+  visible=s.methods.filter(d=>!d.count||d.count<=limit).map(d=>{
+    const [hits,wins,losses]=d[attr];
+    return {...d,hits,wins,losses,rate:metric==='groups'?d.groups:100*hits/s.n};
+  }).sort((a,b)=>b.rate-a.rate || a.seconds-b.seconds);
+  const target=preserve&&visible.some(x=>x.name===selected)?selected:visible[0].name;
+  options('method',visible.map(d=>d.name),target);
+  const sorted=visible.slice();
+  if($('sort').value==='seconds') sorted.sort((a,b)=>a.seconds-b.seconds);
+  if($('sort').value==='count') sorted.sort((a,b)=>(a.count??Infinity)-(b.count??Infinity));
+  $('caption').textContent=fmt(s.n)+' cases · '+fmt(s.groups)+' receptor groups · '+fmt(s.timed)+' shared timings per method';
+  $('heading').textContent=visible.length+' methods on '+fmt(s.n)+' cases';
+  $('countTitle').textContent='Hits / '+fmt(s.n);
+  $('notice').textContent=$('study').value==='All CPU studies'
+    ?'The runs used different CPUs and loads. Plumbline ran 16 single-threaded jobs at a time and the external engines ran 32. The times describe those machines.'+(Object.keys(studies).length>1?' Choose “Same CPU and load” for a direct timing comparison.':'')
+    :'Each case ran on one CPU core, with the order of the commands rotated across cases. All methods used the same host and load. Times include failed commands and a 300-second timeout.';
+  $('body').replaceChildren();
+  for (const d of sorted) {
+    const r=$('body').insertRow();r.dataset.id=d.name;
+    const type=d.count?'':' control';
+    const btn=document.createElement('button');
+    btn.addEventListener('click',()=>choose(d.name));
+    const marker=document.createElement('i');marker.className='dot'+type;
+    btn.append(marker,document.createTextNode(d.name));r.insertCell().append(btn);
+    const cell=document.createElement('div');cell.className='cell';
+    const track=document.createElement('span');track.className='track';
+    const bar=document.createElement('span');bar.className='fill'+type;bar.style.width=d.rate+'%';
+    track.append(bar);cell.append(track,document.createTextNode(pct(d.rate)));
+    r.insertCell().append(cell);
+    for (const value of [fmt(d.hits),sec(d.seconds),d.cpu,d.count||'External',d.name===baseline?'Ref.':fmt(d.wins),d.name===baseline?'Ref.':fmt(d.losses)]) r.insertCell().textContent=value;
+  }
+  document.querySelector('.tablewrap').scrollTop=0;
+  choose(target);
+}
+options('study',Object.keys(studies));
+options('panel',Object.keys(studies[$('study').value]));
+for (const id of ['panel','metric','budget','study']) $(id).onchange=()=>draw();
+$('sort').onchange=()=>draw(true);
+$('method').onchange=()=>choose($('method').value);
+$('reset').onclick=()=>{for(const id of ['panel','metric','budget','study','sort']) $(id).selectedIndex=0;draw()};
+window.addEventListener('resize',chart);draw();
+</script>
+</body>
+</html>

@@ -9,18 +9,22 @@ from benchmarks.box.report import outcomes, registration
 from benchmarks.pareto.analysis import intervals
 from benchmarks.pareto.study import read
 from benchmarks.trim.ledger import load_controls
+from . import flexibility
 
 CONTROLS = Path(__file__).parents[1] / "trim" / "evidence" / "controls.csv.gz"
 
 
-def summary(scores, *, repeats=10000, against=None, subset="all"):
+def summary(scores, *, repeats=10000, against=None, subset="all", rotors=False):
     cases = registration()
     baselines = load_controls(read(CONTROLS), cases)
     measured = outcomes(scores, cases)
     if set(measured).intersection(baselines):
         raise ValueError("A measured method shadows a frozen baseline")
     subsets = defaultdict(list)
+    counts = flexibility.load() if rotors or subset.startswith("rotors/") else {}
     for k, case in cases.items():
+        if counts:
+            subsets["rotors/" + flexibility.band(counts[k])].append(k)
         subsets[case.family].append(k)
         subsets["all"].append(k)
         subsets["panel/" + k[0]].append(k)

@@ -68,6 +68,39 @@ The original and added columns sum to the total. The additions comprise 463 Pose
 | QuickVina 2 | 482 | 162 | 126 | 120 | 500 | 488 | 12 | 144 |
 | `dory` | 485 | 123 | 102 | 95 | 492 | 470 | 22 | 116 |
 
+## Ligand flexibility
+
+The groups use the [strict RDKit count of rotatable bonds](flexibility.py) in each starting conformer. Each entry gives valid first poses and the corresponding percentage. These groups also differ in ligand size, target mix and task difficulty. Differences between columns do not isolate the effect of flexibility.
+
+| Method | 0–3 bonds (941) | 4–7 bonds (1,392) | 8+ bonds (439) |
+|---|---:|---:|---:|
+| `safeguard` | 367 (39.0%) | 641 (46.0%) | 94 (21.4%) |
+| `steered` | 364 (38.7%) | 645 (46.3%) | 93 (21.2%) |
+| `harbor` | 375 (39.9%) | 634 (45.5%) | 84 (19.1%) |
+| `tack` | 365 (38.8%) | 632 (45.4%) | 91 (20.7%) |
+| `schooner` | 357 (37.9%) | 634 (45.5%) | 95 (21.6%) |
+| `shroud` | 365 (38.8%) | 622 (44.7%) | 79 (18.0%) |
+| GNINA default | 371 (39.4%) | 573 (41.2%) | 119 (27.1%) |
+| `reach` | 363 (38.6%) | 617 (44.3%) | 76 (17.3%) |
+| `hybrid` | 354 (37.6%) | 609 (43.8%) | 90 (20.5%) |
+| `caravel` | 362 (38.5%) | 605 (43.5%) | 73 (16.6%) |
+| `rings` | 340 (36.1%) | 600 (43.1%) | 80 (18.2%) |
+| `mixed` | 342 (36.3%) | 598 (43.0%) | 74 (16.9%) |
+| `twin` | 337 (35.8%) | 592 (42.5%) | 81 (18.5%) |
+| `shoal` | 336 (35.7%) | 565 (40.6%) | 75 (17.1%) |
+| GNINA fast | 350 (37.2%) | 522 (37.5%) | 104 (23.7%) |
+| `launch` | 313 (33.3%) | 567 (40.7%) | 65 (14.8%) |
+| `flexible` | 319 (33.9%) | 557 (40.0%) | 63 (14.4%) |
+| `rigid` | 317 (33.7%) | 564 (40.5%) | 58 (13.2%) |
+| `full` | 299 (31.8%) | 543 (39.0%) | 51 (11.6%) |
+| `sail` | 308 (32.7%) | 507 (36.4%) | 67 (15.3%) |
+| `skiff` | 287 (30.5%) | 489 (35.1%) | 56 (12.8%) |
+| `core` | 292 (31.0%) | 456 (32.8%) | 46 (10.5%) |
+| smina | 238 (25.3%) | 370 (26.6%) | 67 (15.3%) |
+| AutoDock Vina | 246 (26.1%) | 352 (25.3%) | 67 (15.3%) |
+| QuickVina 2 | 236 (25.1%) | 342 (24.6%) | 66 (15.0%) |
+| `dory` | 227 (24.1%) | 354 (25.4%) | 27 (6.2%) |
+
 ## How close is the first pose?
 
 Every column uses the same first pose, the same 20 physical checks and the same 2,772 cases. Only the RMSD threshold changes. The primary endpoint remains 2 Å. A tighter tolerance can give a different ordering.

@@ -41,6 +41,8 @@ Each program requested up to nine poses. We scored rank one with [symmetry-aware
 
 The [single-search](evidence/clock.json) and [strain and third-grid](evidence/guard.json) comparisons ran on an AMD EPYC 7702P. The [conformer](evidence/compass.json), [grid](evidence/fairway.json) and [compact score](evidence/wherry.json) comparisons ran on an EPYC 7713. All used 16 simultaneous single-threaded jobs. The [external controls](../trim/COMPARISON.md) ran on an EPYC 9575F with 32 jobs. These times describe the tested machines. They cannot establish a speed ratio at matched hardware and load.
 
+The [breakdown by rotatable bonds](RESULTS.md#ligand-flexibility) shows a weakness shared by Safeguard and Schooner. With four to seven rotatable bonds, they recovered 641 and 634 of 1,392 poses, compared with 573 for GNINA default. With eight or more bonds, they recovered 94 and 95 of 439, compared with 119 for GNINA. These groups also differ in receptor composition and ligand size.
+
 ## Run one example
 
 Use a [source build](../../docs/installation.md) with `DOCKING_BUILD_POSE_REFINER=ON` and the [CPU dependencies](../requirements-cpu.txt). From the repository root, choose a fresh output path for each command.

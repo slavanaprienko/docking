@@ -419,6 +419,18 @@ python -m benchmarks.plumbline.tandem "$R/inputs" "$R/paired" "$W" \
 
 For the paired run use its output directory as the root of the prediction seal. Include `gnina` and the selected profile names in `studies`. After separate scoring, put the coefficients in `paired/energy` and use `python -m benchmarks.plumbline.paired "$R/paired-evidence" --export "$R/paired"`. The verifier checks each command's start time, CPU number, duration, status and first-pose digest. It also checks that GNINA's output order was preserved.
 
+### Report results by ligand flexibility
+
+Use RDKit's strict count of rotatable bonds on the prepared query SDF. The reporting script checks the SHA-256 of each panel manifest and every query. No pose coordinates from a prediction or experimental answer enter the grouping. These are exploratory subgroups. The docking commands use one fixed profile for every case.
+
+```bash
+E=benchmarks/plumbline/evidence
+python -m benchmarks.plumbline.flexibility --inputs "$R/inputs" --file "$R/rotors.csv.gz"
+cmp <(gzip -dc "$R/rotors.csv.gz") <(gzip -dc "$E/rotors.csv.gz")
+python -m benchmarks.plumbline.compare "$E/guard.csv.gz" "$E/wherry.csv.gz" \
+  --against 'GNINA default' --subset 'rotors/8+'
+```
+
 ## Scoring
 
 Record the prediction hashes before making the answer files available. Adapt the directory list to the arms in the run. Use the benchmark repository as `B` and its pinned evaluation interpreter as `SCORE`. The scorer checks rank one only. A hit requires aligned, symmetry-aware heavy-atom RMSD ≤ 2 Å **and** all 20 physical checks on that pose. A missing or unreadable output counts as a miss. No external relaxation follows inference.

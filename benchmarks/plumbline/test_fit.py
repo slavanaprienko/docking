@@ -324,6 +324,28 @@ class Verification(unittest.TestCase):
         self.assertEqual(values["GNINA default"], (70, 370, 702, 1063, 1322, 1497))
         self.assertEqual(values["safeguard/first"], (28, 311, 729, 1102, 1341, 1482))
 
+    def test_rotor_partitions_cover_the_full_paired_panel(self):
+        from collections import Counter
+        from .flexibility import band, load
+        from .compare import summary
+
+        self.assertEqual(
+            [band(n) for n in (0, 3, 4, 7, 8)], ["0–3", "0–3", "4–7", "4–7", "8+"]
+        )
+        with self.assertRaises(ValueError):
+            band(-1)
+        self.assertEqual(
+            Counter(band(n) for n in load().values()),
+            {"0–3": 941, "4–7": 1392, "8+": 439},
+        )
+        path = Path(__file__).parent / "evidence/guard.csv.gz"
+        comparison = summary(
+            [path], against="GNINA default", subset="rotors/8+", repeats=50
+        )
+        rows = comparison["results"]
+        self.assertEqual(rows["GNINA default"]["rotors/8+"]["hit"], 119)
+        self.assertEqual(rows["safeguard/first"]["rotors/8+"]["hit"], 94)
+
     def test_fit_receipts_reconstruct_training_only_digests(self):
         import json
 

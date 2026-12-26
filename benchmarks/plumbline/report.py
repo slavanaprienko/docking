@@ -6,6 +6,7 @@ from pathlib import Path
 from benchmarks.pareto.study import require
 from .__main__ import PROFILES
 from .compare import summary
+from .flexibility import BANDS
 from .resolution import CUTOFFS, thresholds
 from .standings import FAMILIES, table
 
@@ -31,7 +32,7 @@ def name(row):
 def results(prefixes):
     standings = table(prefixes, HERE / "weights")
     files = [p.with_name(p.name + ".csv.gz") for p in prefixes]
-    paired = summary(files, against="GNINA default")
+    paired = summary(files, against="GNINA default", rotors=True)
     cases = paired["results"]
     differences = {v["method"]: v for v in paired["contrasts"]}
     require(set(differences) == {k + "/first" for k in PROFILES}, "Missing profile")
@@ -126,6 +127,32 @@ def render(records=None):
         data = cases[row["method"]]
         values = " | ".join(f"{data[key]['hit']:,}" for key in columns)
         lines.append(f"| {name(row)} | {values} |")
+    lines.extend(
+        [
+            "",
+            "## Ligand flexibility",
+            "",
+            "The groups use the [strict RDKit count of rotatable bonds](flexibility.py) "
+            "in each starting conformer. Each entry gives valid first poses and the "
+            "corresponding percentage. These groups also differ in ligand size, target mix "
+            "and task difficulty. Differences between columns do not isolate the effect of flexibility.",
+            "",
+            "| Method | 0–3 bonds (941) | 4–7 bonds (1,392) | 8+ bonds (439) |",
+            "|---|---:|---:|---:|",
+        ]
+    )
+    for row in rows:
+        data = cases[row["method"]]
+        bins = [data["rotors/" + k] for k in BANDS]
+        require(
+            [v["n"] for v in bins] == [941, 1392, 439]
+            and sum(v["hit"] for v in bins) == row["valid"],
+            "Incorrect flexibility breakdown",
+        )
+        cells = " | ".join(
+            f"{v['hit']:,} ({100 * v['hit'] / v['n']:.1f}%)" for v in bins
+        )
+        lines.append(f"| {name(row)} | {cells} |")
     counts = thresholds([p.with_name(p.name + ".csv.gz") for p in prefixes])
     lines.extend(
         [

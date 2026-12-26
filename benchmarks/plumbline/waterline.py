@@ -50,7 +50,10 @@ FINISH = {
     "lagoon": "all",
 }
 STAGES = ("vote", "force", "average", "nacre")
-METHODS = ("minimum", *EQUATIONS, *STAGES, *FINISH)
+MOTION = ("local_only", "leeway_one", "astrolabe_one", "azimuth")
+PROTECTED = (*FINISH, *MOTION)
+METHODS = ("minimum", *EQUATIONS, *STAGES, *PROTECTED)
+FILES = ("force", "astrolabe-force", "nacre", "dory")
 COMPARISONS = (
     ("minimum", "equal16"),
     ("equal16", "fitted16"),
@@ -65,6 +68,12 @@ COMPARISONS = (
     ("force", "average"),
     ("average", "nacre"),
     ("nacre", "lagoon"),
+    ("local_only", "leeway_one"),
+    ("leeway_one", "lagoon"),
+    ("leeway_one", "astrolabe_one"),
+    ("astrolabe_one", "azimuth"),
+    ("leeway_one", "azimuth"),
+    ("lagoon", "azimuth"),
     *[(control, "lagoon") for control in FINISH if control != "lagoon"],
 )
 
@@ -157,18 +166,22 @@ def evaluate(terms, equations):
     return result
 
 
-def moves(case, xyz, values, force):
+def moves(case, xyz, values, force, *, steps=2):
     policy = rule("mode")
     voters = Basins(xyz, values, graph=case.graph, limit=policy.limit)
     chosen = int(np.argmax(voters.free_energy(policy)))
     members = voters.ids
     position = int(np.flatnonzero(members == chosen)[0])
-    corrected = case.correct(xyz, np.sort(members), force, steps=2, flexible=True)
+    corrected = (
+        case.correct(xyz, np.sort(members), force, steps=steps, flexible=True)
+        if steps
+        else xyz
+    )
     average = move(case.graph, corrected[members], values[members], position)
     return chosen, corrected[chosen], average
 
 
-def measure(case, pool, force, weights, nacre, save):
+def measure(case, pool, force, weights, nacre, save, astrolabe):
     """Every proposal starts with the same candidate coordinates and ordering."""
     xyz = pool["poses_A"]
     terms = expanded(case.features(pool, nacre), nacre, case.graph, pool)
@@ -188,9 +201,17 @@ def measure(case, pool, force, weights, nacre, save):
     for key, family in FINISH.items():
         idx, _, position = moves(case, xyz, scores[family] - wall, force)
         save(key, idx, position, guard=True, protect=True)
+    for name, model, steps in (
+        ("local_only", None, 0),
+        ("leeway_one", force, 1),
+        ("astrolabe_one", astrolabe, 1),
+        ("azimuth", astrolabe, 2),
+    ):
+        idx, _, position = moves(case, xyz, scores["all"] - wall, model, steps=steps)
+        save(name, idx, position, guard=True, protect=True)
 
 
-def trial(row, *, args, weights, nacre, force):
+def trial(row, *, args, weights, nacre, force, astrolabe):
     panel, key, source = row
     folder = args.output / panel
     record = dict(panel=panel, case=key, methods={})
@@ -213,8 +234,8 @@ def trial(row, *, args, weights, nacre, force):
             require(
                 name not in record["methods"]
                 and name in METHODS
-                and guard == (name in FINISH or name == "nacre")
-                and protect == (name in FINISH),
+                and guard == (name in PROTECTED or name == "nacre")
+                and protect == (name in PROTECTED),
                 "Wrong output treatment",
             )
             path = folder / name / (key + ".sdf")
@@ -228,7 +249,7 @@ def trial(row, *, args, weights, nacre, force):
                 strain=bool(adjusted),
             )
 
-        measure(case, pool, force, weights, nacre, save)
+        measure(case, pool, force, weights, nacre, save, astrolabe)
         require(set(record["methods"]) == set(METHODS), "Missing arm")
         require(record["pool"] == sha256(xyz.tobytes()).hexdigest(), "Mutated pool")
     (folder / (key + ".json")).write_text(json.dumps(record, sort_keys=True))
@@ -240,6 +261,7 @@ def run(args):
     weights = equations(args.weights, args.weights / "equations.json")
     nacre = Score.load(args.weights / "nacre.json")
     force = Leeway.load(args.weights / "force.json")
+    astrolabe = Leeway.load(args.weights / "astrolabe-force.json")
     args.output.mkdir(parents=True, exist_ok=False)
     for panel in PANELS:
         for name in METHODS:
@@ -255,7 +277,9 @@ def run(args):
         weights=input_hashes(args.weights),
     )
     (args.output / "study.json").write_text(json.dumps(spec, sort_keys=True))
-    op = partial(trial, args=args, weights=weights, nacre=nacre, force=force)
+    op = partial(
+        trial, args=args, weights=weights, nacre=nacre, force=force, astrolabe=astrolabe
+    )
     start, poses = perf_counter(), 0
     with ProcessPoolExecutor(args.workers) as workers:
         for i, count in enumerate(workers.map(op, rows), 1):
@@ -263,12 +287,13 @@ def run(args):
             if i <= 4 or i % 100 == 0 or i == len(rows):
                 print(i, round(perf_counter() - start, 2), "poses", poses, flush=True)
     require(rows == problems(args.inputs, PANELS, args.limit), "Changed input files")
+    require(spec["weights"] == input_hashes(args.weights), "Changed study coefficients")
     (args.output / "finished").write_text(str(len(rows)))
 
 
 def input_hashes(folder):
     return {
-        k: sha(folder / (k + ".json")) for k in ("force", "nacre", "dory", "equations")
+        k: sha(folder / (k + ".json")) for k in (*FILES, "equations")
     }
 
 
@@ -329,7 +354,7 @@ def integrity(folder, cases):
         weights
         == {
             "equations": sha(EVIDENCE / "equations.json"),
-            **{k: sha(WEIGHTS / (k + ".json")) for k in ("nacre", "dory", "force")},
+            **{k: sha(WEIGHTS / (k + ".json")) for k in FILES},
         },
         "Different equations",
     )
@@ -351,16 +376,59 @@ def integrity(folder, cases):
             ids = {k: int(row[k]) for k in METHODS}
             require(
                 all(0 <= i < int(row["n"]) for i in ids.values())
-                and len({ids[k] for k in STAGES}) == 1,
+                and len({ids[k] for k in STAGES}) == 1
+                and all(ids[k] == ids["lagoon"] for k in MOTION),
                 "Candidate changed during displacement",
             )
             result[pair] = ids
     return result
 
 
+def paired_changes(cases, data, *, repeats, ids=None):
+    from benchmarks.pareto.analysis import intervals
+
+    pairs = [(a, b) for a, b in COMPARISONS if a in data and b in data]
+    bounds = intervals(cases, [(data[a], data[b]) for a, b in pairs], repeats=repeats)
+    result = []
+    for (a, b), ci in zip(pairs, bounds, strict=True):
+        change = dict(
+            before=a,
+            after=b,
+            wins=sum(data[b][k].hit and not data[a][k].hit for k in cases),
+            losses=sum(data[a][k].hit and not data[b][k].hit for k in cases),
+            ci_pp=[round(x, 3) for x in ci],
+        )
+        if ids is not None:
+            change["different"] = sum(ids[k][a] != ids[k][b] for k in cases)
+        result.append(change)
+    return result
+
+
+def precision(filename, cases, *, repeats=10000):
+    """Compare positions within 1 Å while retaining the same 20 validity checks."""
+    from benchmarks.box.report import read
+
+    methods = {"waterline/" + k: k for k in ("lagoon", *MOTION)}
+    records = {key: {} for key in methods.values()}
+    with gzip.open(filename, "rt", newline="") as stream:
+        for row in csv.DictReader(stream):
+            if row["rank"] != "1" or row["method"] not in methods:
+                continue
+            key = row["panel"], row["case"]
+            table = records[methods[row["method"]]]
+            require(key in cases and key not in table, "Missing or repeated case")
+            decision = read(row)
+            near = decision.near and float(row["rmsd"]) <= 1.0
+            table[key] = replace(decision, near=near, hit=decision.hit and near)
+    require(all(s.keys() == cases.keys() for s in records.values()), "Incomplete study")
+    return dict(
+        hits={k: sum(r.hit for r in rows.values()) for k, rows in records.items()},
+        contrasts=paired_changes(cases, records, repeats=repeats),
+    )
+
+
 def analyze(folder, *, repeats=10000):
     from benchmarks.box.report import registration, outcomes
-    from benchmarks.pareto.analysis import intervals
 
     cases = registration()
     ids = integrity(folder, cases)
@@ -377,9 +445,6 @@ def analyze(folder, *, repeats=10000):
                 by_id.setdefault(index, outcome) == outcome,
                 "Coordinates changed between raw scores",
             )
-    bounds = intervals(
-        cases, [(data[a], data[b]) for a, b in COMPARISONS], repeats=repeats
-    )
     results = {}
     for name, rows in data.items():
         results[name] = dict(
@@ -387,19 +452,13 @@ def analyze(folder, *, repeats=10000):
             hit=sum(r.hit for r in rows.values()),
             errors=sum(r.failed for r in rows.values()),
         )
-    contrasts = []
-    for (a, b), ci in zip(COMPARISONS, bounds, strict=True):
-        contrasts.append(
-            dict(
-                before=a,
-                after=b,
-                different=sum(ids[k][a] != ids[k][b] for k in cases),
-                wins=sum(data[b][k].hit and not data[a][k].hit for k in cases),
-                losses=sum(data[a][k].hit and not data[b][k].hit for k in cases),
-                ci_pp=[round(x, 3) for x in ci],
-            )
-        )
-    return dict(results=results, contrasts=contrasts)
+    contrasts = paired_changes(cases, data, repeats=repeats, ids=ids)
+    tight = precision(folder / "scores.csv.gz", cases, repeats=repeats)
+    require(
+        all(v <= results[k]["hit"] for k, v in tight["hits"].items()),
+        "A 1 Å hit must also pass at 2 Å",
+    )
+    return dict(results=results, contrasts=contrasts, precision=tight)
 
 
 def verify(args):
@@ -408,6 +467,7 @@ def verify(args):
     values = analyze(args.evidence)
     for k, v in values["results"].items():
         print(k, v["near"], v["hit"], v["errors"])
+    print("Within 1 Å and valid", values["precision"]["hits"])
     if args.out:
         args.out.write_text(json.dumps(values, indent=2) + "\n")
 

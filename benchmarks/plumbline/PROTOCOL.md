@@ -555,12 +555,14 @@ A top-nine hit needs the geometry threshold and all 20 physical checks on the **
 
 ```bash
 mkdir -p "$R/energy"
-cp "$W"/{dory,nacre,force}.json "$R/energy/"
+cp "$W"/{dory,nacre,force,astrolabe-force}.json "$R/energy/"
 cp benchmarks/plumbline/evidence/waterline/equations.json "$R/energy/"
 python -m benchmarks.plumbline.waterline run "$R/inputs" "$R/energy" "$R/waterline" --workers 16
 ```
 
 Seal the `waterline` directory and run the same rank-one evaluator as above. After scoring, run `python -m benchmarks.plumbline.waterline verify --predictions "$R" --evidence "$R/verified"` on the analysis machine. It verifies the seal saved before scoring as `prediction.sha` in the parent directory, checks the hashes of the pose files and exports an index for every selected candidate. It also checks that two scores choosing the same original candidate give the same verdict and that the force and guard steps preserve the chosen index.
+
+Five outputs use the full score, cofactor penalty, local average, clash repair and strain check. `local_only` skips the force update. `leeway_one` and `lagoon` apply one and two Leeway steps. `astrolabe_one` and `azimuth` apply one and two Astrolabe steps. All five must start from the same candidate in every case. Each uses at most one set of 68 motion coefficients.
 
 The minimum-energy row uses the lowest native energy among all three searches. The equal-weight control uses fixed signs and measurements scaled by their variation in training pools. It uses no outcome labels to set the weights. The other raw equations use fitted coefficients. No raw row moves any atoms. The output comparisons keep the same voting, movement and physical checks across equations. Even when the ranking equation uses only physical contacts, the numerical box guides the search and contributes two terms to the displacement field.
 

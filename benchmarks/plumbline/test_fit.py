@@ -471,6 +471,34 @@ class Verification(unittest.TestCase):
             self.assertEqual(groups["same_graph"], matches)
             self.assertEqual(groups["new_core"], absent)
 
+    def test_waterline_precision_requires_the_same_valid_pose_and_every_case(self):
+        import csv
+        import gzip
+        from tempfile import TemporaryDirectory
+        from benchmarks.box.judge import COLUMNS
+        from benchmarks.box.report import Case
+        from .waterline import MOTION, precision
+
+        cases = {("p", str(i)): Case("X", str(i), "apo") for i in range(4)}
+        with TemporaryDirectory() as d:
+            path = Path(d) / "scores.csv.gz"
+            with gzip.open(path, "wt", newline="") as f:
+                writer = csv.writer(f)
+                writer.writerow(COLUMNS)
+                for label in ("lagoon", *MOTION):
+                    method = "waterline/" + label
+                    for i, distance in enumerate((1, 1.0001, 0.8)):
+                        flags = "1" * 19 + ("0" if i == 2 else "1")
+                        writer.writerow(
+                            ["p", i, method, 1, "b" * 64, distance, flags, 1, flags[-1], ""]
+                        )
+                    writer.writerow(["p", 3, method, 1, "", "", "", 0, 0, "inference"])
+            report = precision(path, cases, repeats=20)
+            self.assertEqual(set(report["hits"].values()), {1})
+            self.assertTrue(all(x["wins"] == 0 for x in report["contrasts"]))
+            with self.assertRaises(ValueError):
+                precision(path, {**cases, ("p", "4"): Case("X", "4", "apo")}, repeats=20)
+
     def test_waterline_equations_reuse_frozen_columns_and_weights(self):
         import json
         from docking.plumbline.basis import Terms

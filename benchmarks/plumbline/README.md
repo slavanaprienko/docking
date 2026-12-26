@@ -25,7 +25,7 @@ A hit requires the first pose to be within 2 Å of the experimental pose and pas
 | QuickVina 2 | Control | 644 (23.2%) | 22.13 | 178 | 246 | 52 | 24 | 144 |
 | Dory | 16 | 608 (21.9%) | 2.95 | 230 | 197 | 47 | 18 | 116 |
 
-¹ We count our fitted coefficients, including zeros, and numerical settings for voting and optional pose corrections. [Architecture and accounting](ARCHITECTURE.md) explains the scope. The five external engines have their own parameter conventions.
+¹ We count our fitted coefficients, including zeros, and numerical settings for voting and optional pose corrections. [Architecture and accounting](ARCHITECTURE.md) explains the scope. The four external engines use their own parameter conventions. We tested GNINA in two configurations.
 
 **Where is the difference?** Lagoon recovered 953 of 2,464 cross-docks against GNINA default’s 864. On the 308 redocks the counts were 208 and 199. Lagoon led by 54 on the original 2,094 cases and by 44 on the 678 additions. PoseX-CD accounted for 72 of the 98 extra hits. GNINA led on Wierbowski and Tide. It also recovered more first poses at a tighter 1 Å cutoff, 370 to 350.
 

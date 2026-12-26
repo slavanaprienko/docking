@@ -25,20 +25,26 @@ GROUPS = (
 )
 OBSERVABLES = ("pair", "shared", "exchange", "concentration", "dry", "protected")
 NAMES = tuple(f"clasp.{a}.{b}" for a in GROUPS for b in OBSERVABLES)
+LATCH = tuple(f"latch.{a}.{b}" for a in GROUPS for b in OBSERVABLES)
 
 
 def active(model):
-    return any(k.startswith("clasp.") for k in model.weights)
+    return any(k.startswith(("clasp.", "latch.")) for k in model.weights)
 
 
-def attach(terms, values):
+def independent(model):
+    return any(k.startswith("latch.") for k in model.weights)
+
+
+def attach(terms, values, *, latch=False):
+    names = LATCH if latch else NAMES
     if (
-        values.shape != (len(terms.matrix), len(NAMES))
-        or set(terms.names).intersection(NAMES)
+        values.shape != (len(terms.matrix), len(names))
+        or set(terms.names).intersection(NAMES + LATCH)
         or not np.isfinite(values).all()
     ):
         raise ValueError("Invalid Clasp terms")
-    return Terms(terms.names + NAMES, np.column_stack([terms.matrix, values]))
+    return Terms(terms.names + names, np.column_stack([terms.matrix, values]))
 
 
 def affinity(a, b):
@@ -127,7 +133,7 @@ def _side(out, edges, groups, pose, own, water, raw, mass, lost):
     np.add.at(out, (pose[polar], groups[polar]), features[polar])
 
 
-def contacts(encoded, graph):
+def contacts(encoded, graph, *, latch=False):
     """Evaluate each pose independently. Only nearby protein sites need storage."""
     xyz, rec = encoded.ligand, encoded.protein
     poses, n, channels = xyz.shape
@@ -150,7 +156,13 @@ def contacts(encoded, graph):
     site = ids % len(rec)
     left, right = intramolecular(xyz, rec, graph, encoded.residues)
     raw = affinity(x[i], rec[j])
-    mass = share(i, idx, raw)
+    # Latch is an equal-size control. Each side has unit capacity, but
+    # only the shared rule couples both ends of a hydrogen bond.
+    if latch:
+        ligand_mass = raw / np.maximum(1.0, np.bincount(i, weights=raw)[i])
+        protein_mass = raw / np.maximum(1.0, np.bincount(idx, weights=raw)[idx])
+    else:
+        ligand_mass = protein_mass = share(i, idx, raw)
     lost = 1 - (1 - left[i]) * (1 - right[j])
     donor, acceptor = x[:, 8] > 0, x[:, 9] > 0
     lg = np.select(
@@ -174,7 +186,7 @@ def contacts(encoded, graph):
         left,
         occupied(i, len(x), x[i], rec[j]),
         raw,
-        mass,
+        ligand_mass,
         lost,
     )
     _side(
@@ -185,17 +197,17 @@ def contacts(encoded, graph):
         right[site],
         occupied(idx, len(site), rec[j], x[i]),
         raw,
-        mass,
+        protein_mass,
         lost,
     )
     return (out.reshape(poses, -1) / np.sqrt(n)).astype(np.float32)
 
 
-def measure(case, xyz):
+def measure(case, xyz, *, latch=False):
     from docking.refine import physics
     from docking.refine.rigid._native import library
 
     encoded = physics.encode(
         case.receptor, case.ligand, case.names, xyz, native=library(), chain=case.chain
     )
-    return contacts(encoded, case.graph)
+    return contacts(encoded, case.graph, latch=latch)

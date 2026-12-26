@@ -83,6 +83,10 @@ Vang computes seven quantities for each of six contact types, including hydropho
 
 For each of eight chemical environments, six coefficients describe raw strength, shared strength, competition with internal bonds, concentration of the shared strength, and the blocked solvent site with or without internal protection. We compute all 48 quantities on the original poses. This approximation treats even a multi-hydrogen donor as one site. It leaves protonation and the receptor coordinates fixed.
 
+The Latch control also fits 48 coefficients. It calculates occupancy independently at each end of the bond. If a ligand donor faces two equally strong acceptors, it can split its credit evenly while each acceptor still counts a full bond. Clasp assigns half a bond to each acceptor in that example. Comparing the two tests whether both ends must agree on how much of the bond is available.
+
+On the bundled 3PTB example, Clasp considered 1,728 candidates and evaluated competition on 128. The winning pose ranked second before voting. Relative to the strongest rival, the fitted terms gave it a deficit of 0.0351, and support from neighboring poses added 0.0693. The resulting margin was +0.0342. The program wrote five distinct poses. Asking for nine sets a maximum.
+
 ### Which chemical groups face one another?
 
 Two poses can bury the same amount of polar surface and still make different contacts. A buried donor can face an acceptor in one pose and a nonpolar group in the other. [Meniscus](../../docking/plumbline/cove.py) assigns each exposed patch of the ligand to the nearest opposing atom, then repeats the calculation from the protein side. A patch counts most when the two surfaces are close and face one another. Each direction contributes half the area, weighted by the distance taper and the squared cosine of the facing angle.

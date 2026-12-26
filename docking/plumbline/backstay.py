@@ -133,9 +133,10 @@ def path(case, pool, energy, force, *, limit, terms=None, scores=None):
         final = capstan.attach(final, field, articulated=torsions, no_wake=omit)
         if clasp.active(energy):
             # Bond competition is a property of the initial search minimum.
-            occupancy = clasp.measure(case, x)
-            original = clasp.attach(original, occupancy)
-            final = clasp.attach(final, occupancy)
+            latch = clasp.independent(energy)
+            occupancy = clasp.measure(case, x, latch=latch)
+            original = clasp.attach(original, occupancy, latch=latch)
+            final = clasp.attach(final, occupancy, latch=latch)
     penalty = obstacles.penalty(case.graph, y) if obstacles is not None else None
     return Trajectory(ids, x, y, original, final, penalty)
 

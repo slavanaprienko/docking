@@ -128,16 +128,16 @@ RIGGING = competing_poses(
     "rigging", ("tack10", "pennant10", "jib10", "jibraw", "shackle", "downhaul")
 )
 CLASP = competing_poses("clasp", ("tack10", "shackle", "clasp"))
+LATCH = competing_poses("trials", ("tack10", "shackle", "clasp", "latch", "muted"))
 GRAPNEL = competing_poses("trials", ("covetack", "stays10", "grapnel"))
 PILOT_TF = competing_poses(
-    "pilot-tf", ("covetack", "spar10", "taffrail10", "taffrailstart", "stays10", "vang10")
+    "pilot-tf",
+    ("covetack", "spar10", "taffrail10", "taffrailstart", "stays10", "vang10"),
 )
 FULL_TF = competing_poses(
     "test-tf", ("covetack", "spar", "taffrail", "taffrailraw", "stays", "vang")
 )
-SEICHE = competing_poses(
-    "trials", ("covetack", "stays10", "surge", "seiche", "ripple")
-)
+SEICHE = competing_poses("trials", ("covetack", "stays10", "surge", "seiche", "ripple"))
 NOMINATIONS = {
     name + "_" + step: ("testlaunch", name + "/" + step)
     for name in ("tack10", "pennant10", "jib10")
@@ -276,14 +276,22 @@ STUDIES = {
     "balance": BALANCE,
     "rigging": RIGGING,
     "clasp": CLASP,
+    "latch": LATCH,
     "grapnel": GRAPNEL,
     "taffrail": PILOT_TF,
     "scale_tf": FULL_TF,
     "seiche": SEICHE,
 }
 LARGE = {
-    "scale", "calibration", "surface", "decompose", "voting", "contour",
-    "volume", "coverage", "balance",
+    "scale",
+    "calibration",
+    "surface",
+    "decompose",
+    "voting",
+    "contour",
+    "volume",
+    "coverage",
+    "balance",
 }
 PREFIX = {"fits", "direct", "water", "compact", "substitutions", "small"}
 
@@ -437,31 +445,61 @@ if __name__ == "__main__":
                 "jib10_start",
             )
         ] + [("pennant10_start", "jib10_start")]
-    elif args.study in {"rigging", "clasp", "grapnel", "taffrail", "scale_tf", "seiche"}:
+    elif args.study in {
+        "rigging",
+        "clasp",
+        "latch",
+        "grapnel",
+        "taffrail",
+        "scale_tf",
+        "seiche",
+    }:
+        if args.study == "latch":
+            for step in ("raw", "available"):
+                if observations["clasp_" + step] != observations["muted_" + step]:
+                    raise ValueError("Suppressing the 48 terms changed the nominees")
         comparisons = {
             "rigging": (
-                ("tack10", "pennant10"), ("pennant10", "jib10"),
-                ("tack10", "jibraw"), ("pennant10", "jibraw"),
-                ("jib10", "jibraw"), ("jibraw", "shackle"),
-                ("shackle", "downhaul"), ("jib10", "downhaul"),
+                ("tack10", "pennant10"),
+                ("pennant10", "jib10"),
+                ("tack10", "jibraw"),
+                ("pennant10", "jibraw"),
+                ("jib10", "jibraw"),
+                ("jibraw", "shackle"),
+                ("shackle", "downhaul"),
+                ("jib10", "downhaul"),
             ),
             "clasp": (("tack10", "shackle"), ("shackle", "clasp")),
+            "latch": (
+                ("shackle", "latch"),
+                ("latch", "clasp"),
+                ("shackle", "muted"),
+                ("muted", "clasp"),
+            ),
             "grapnel": (("covetack", "stays10"), ("stays10", "grapnel")),
             "taffrail": (
-                ("covetack", "spar10"), ("spar10", "taffrail10"),
-                ("taffrail10", "taffrailstart"), ("covetack", "taffrailstart"),
+                ("covetack", "spar10"),
+                ("spar10", "taffrail10"),
+                ("taffrail10", "taffrailstart"),
+                ("covetack", "taffrailstart"),
                 ("taffrailstart", "stays10"),
-                ("stays10", "vang10"), ("covetack", "vang10"),
+                ("stays10", "vang10"),
+                ("covetack", "vang10"),
             ),
             "scale_tf": (
-                ("covetack", "spar"), ("spar", "taffrail"),
-                ("taffrail", "taffrailraw"), ("covetack", "taffrailraw"),
+                ("covetack", "spar"),
+                ("spar", "taffrail"),
+                ("taffrail", "taffrailraw"),
+                ("covetack", "taffrailraw"),
                 ("taffrailraw", "stays"),
-                ("stays", "vang"), ("covetack", "vang"),
+                ("stays", "vang"),
+                ("covetack", "vang"),
             ),
             "seiche": (
-                ("stays10", "surge"), ("stays10", "seiche"),
-                ("stays10", "ripple"), ("seiche", "ripple"),
+                ("stays10", "surge"),
+                ("stays10", "seiche"),
+                ("stays10", "ripple"),
+                ("seiche", "ripple"),
             ),
         }[args.study]
         for key in observations["pool"]:

@@ -334,6 +334,28 @@ python -m benchmarks.plumbline.backstay validate "$cache" "$W/force.json" "$R/co
   "$R/clasp.json" "$cp_model"/{tack10,shackle,clasp}/full.json --offset 10000 --count 1600 --workers 6
 ```
 
+The Latch control fits the same number of weights on the same poses and changes how much credit each endpoint can claim. A second control sets the 48 fitted Clasp weights to zero while holding the other 859 fixed. This preserves the initial shortlist because the 48 polar measurements enter only in the second round.
+
+```bash
+"${clasp_fit[@]}" "$cp_model/latch" "${flags[@]}" --clasp-corpus "$R/corpus" --latch
+mkdir -p "$cp_model/muted"
+python - "$cp_model" <<'PY'
+from pathlib import Path
+import sys
+from docking.plumbline import clasp
+from docking.plumbline.model import Score
+
+root = Path(sys.argv[1])
+score = Score.load(root / "clasp/full.json")
+muted = score.weights | dict.fromkeys(clasp.NAMES, 0.0)
+Score(score.family, score.use_box, muted).save(root / "muted/full.json")
+PY
+python -m benchmarks.plumbline.backstay validate "$cache" "$W/force.json" "$R/corpus" \
+  "$cp_model/trials.json" "$cp_model"/{tack10,shackle,clasp,latch,muted}/full.json \
+  --offset 10000 --count 1600 --workers 7
+python -m benchmarks.plumbline.validation latch --source "$cp_model" --file "$cp_model/hits.csv.gz"
+```
+
 Grapnel repeats the same experiment with the two surface measurements in Cove. Its control is Stays. The preliminary search and the 6,017 eligible training cases must match the Stays pilot. The extra archive retains coordinates so the polar contact calculation can use the original receptor atoms.
 
 ```bash

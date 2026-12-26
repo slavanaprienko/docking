@@ -205,6 +205,7 @@ def sample(
     no_wake=False,
     response=None,
     clasp_corpus=None,
+    latch=False,
 ):
     if row["split"] != "train":
         raise ValueError("Nontraining row")
@@ -240,7 +241,9 @@ def sample(
                         "Clasp needs retained coordinates and no surface response"
                     )
                 case, _ = request(row, clasp_corpus, root)
-                terms = clasp.attach(terms, clasp.measure(case, z["xyz"]))
+                terms = clasp.attach(
+                    terms, clasp.measure(case, z["xyz"], latch=latch), latch=latch
+                )
             if response:
                 columns = seiche.measure(response, spec["names"], start, finish, kernel)
                 terms = seiche.append(terms, response, columns)
@@ -257,6 +260,8 @@ def sample(
 
 def fit(args):
     initial, force = Score.load(args.model), Leeway.load(args.force)
+    if args.latch and not args.clasp_corpus:
+        raise ValueError("Latch needs the original coordinates and receptor")
     if (args.vang or args.no_wake) and not args.mechanics:
         raise ValueError("Vang and its control require a mechanical score")
     if args.response and (not args.no_wake or args.vang):
@@ -284,13 +289,14 @@ def fit(args):
         kept, extra = capstan.layout(names, articulated=args.vang, no_wake=args.no_wake)
         names = kept + extra + seiche.names(args.response)
         if args.clasp_corpus:
-            names += clasp.NAMES
+            names += clasp.LATCH if args.latch else clasp.NAMES
         initial = capstan.prior(
             initial,
             articulated=args.vang,
             no_wake=args.no_wake,
             response=args.response,
             competition=bool(args.clasp_corpus),
+            latch=args.latch,
         )
     rule = RULES[args.basin]
     total = parameter_count(initial, force=force, basin=args.basin, drift=True) + 1
@@ -311,6 +317,7 @@ def fit(args):
         no_wake=args.no_wake,
         response=args.response,
         clasp_corpus=args.clasp_corpus,
+        latch=args.latch,
     )
     if args.vang or args.no_wake:
         additions = [k for k in additions if k != "wake"]
@@ -320,7 +327,7 @@ def fit(args):
     if args.response:
         args.add.append(args.response)
     if args.clasp_corpus:
-        args.add.append("clasp")
+        args.add.append("latch" if args.latch else "clasp")
     optimize(
         args,
         initial,
@@ -439,6 +446,11 @@ if __name__ == "__main__":
         if name in ("fit", "validate"):
             q.add_argument("out", type=Path)
         if name == "fit":
+            q.add_argument(
+                "--latch",
+                action="store_true",
+                help="Fit equal-size independent capacities for the two polar sites",
+            )
             q.add_argument("--basin", choices=tuple(RULES), default="mode")
             q.add_argument(
                 "--fraction", type=float, choices=(0.0, 0.5, 1.0), default=0.5
@@ -446,7 +458,8 @@ if __name__ == "__main__":
             objectives = q.add_mutually_exclusive_group()
             objectives.add_argument("--pennant", action="store_true")
             objectives.add_argument(
-                "--vernier", action="store_true",
+                "--vernier",
+                action="store_true",
                 help="Fit the margin at 1, 1.5 and 2 Å on the Pennant training lists",
             )
             q.add_argument("--mechanics", action="store_true")

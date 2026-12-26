@@ -36,14 +36,30 @@ class ClaspTests(TestCase):
         )
         self.r = np.array([polar([2.9, 0.0, 0.0], [-1.0, 0.0, 0.0], False)])
 
-    def measure(self, ligand, protein):
+    def measure(self, ligand, protein, *, latch=False):
         encoded = SimpleNamespace(
             ligand=ligand,
             protein=protein,
             atom_info=[{"name": "O"}] * len(protein),
             residues=np.arange(len(protein)),
         )
-        return clasp.contacts(encoded, self.g)
+        return clasp.contacts(encoded, self.g, latch=latch)
+
+    def test_equal_size_control_shares_only_at_one_end(self):
+        # Both receptors compete for the same donor. Each acceptor has
+        # only that partner and would assign it full occupancy in Latch.
+        both = np.repeat(self.r, 2, axis=0)
+        together = self.measure(self.x, both)
+        separate = self.measure(self.x, both, latch=True)
+        self.assertEqual(len(clasp.LATCH), len(clasp.NAMES))
+        self.assertTrue(set(clasp.LATCH).isdisjoint(clasp.NAMES))
+        np.testing.assert_allclose(together[:, :6], separate[:, :6])
+        idx = clasp.NAMES.index("clasp.backbone_acceptor.shared")
+        self.assertAlmostEqual(together[0, idx], 1)
+        self.assertAlmostEqual(separate[0, idx], 2)
+        np.testing.assert_array_equal(
+            self.measure(self.x, self.r), self.measure(self.x, self.r, latch=True)
+        )
 
     def test_orientation_and_repeated_partners(self):
         expected = self.measure(self.x, self.r)

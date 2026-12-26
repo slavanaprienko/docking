@@ -8,9 +8,13 @@ Use the name in the first column with [the example command](README.md#run-one-ex
 
 | Method | Hits | Recovery | Mean seconds | Astex 1,112 | PoseX-CD 926 | Wierbowski 356 | Tide 70 | PoseBusters 308 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `lanyard` | 1,209 | 43.61% | 7.95 | 396 | 478 | 89 | 34 | 212 |
 | `lugwall` | 1,190 | 42.93% | 7.68 | 392 | 460 | 89 | 34 | 215 |
+| `meniscus` | 1,190 | 42.93% | 8.61 | 383 | 477 | 88 | 34 | 208 |
 | `sound` | 1,187 | 42.82% | 7.72 | 384 | 473 | 86 | 34 | 210 |
 | `jibwall` | 1,183 | 42.68% | 7.18 | 385 | 471 | 95 | 29 | 203 |
+| `barque` | 1,171 | 42.24% | 7.16 | 383 | 471 | 87 | 36 | 194 |
+| `sandbar` | 1,170 | 42.21% | 8.48 | 360 | 475 | 94 | 31 | 210 |
 | `lugsail` | 1,163 | 41.96% | 7.63 | 389 | 459 | 87 | 33 | 195 |
 | `lagoon` | 1,161 | 41.88% | 7.93 | 374 | 464 | 85 | 30 | 208 |
 | `reef` | 1,156 | 41.70% | 7.52 | 375 | 463 | 82 | 29 | 207 |
@@ -37,9 +41,11 @@ Use the name in the first column with [the example command](README.md#run-one-ex
 | `twin` | 1,010 | 36.44% | 5.64 | 317 | 412 | 74 | 28 | 179 |
 | `shoal` | 976 | 35.21% | 3.58 | 329 | 367 | 83 | 31 | 166 |
 | GNINA fast | 976 | 35.21% | 36.63 | 299 | 359 | 89 | 30 | 199 |
+| `sprit` | 971 | 35.03% | 4.92 | 304 | 388 | 77 | 25 | 177 |
 | `launch` | 945 | 34.09% | 4.66 | 296 | 378 | 70 | 26 | 175 |
 | `flexible` | 939 | 33.87% | 3.39 | 322 | 359 | 63 | 30 | 165 |
 | `rigid` | 939 | 33.87% | 3.82 | 319 | 352 | 67 | 29 | 172 |
+| `davit` | 939 | 33.87% | 6.21 | 307 | 340 | 76 | 27 | 189 |
 | `full` | 893 | 32.22% | 3.23 | 314 | 320 | 62 | 25 | 172 |
 | `sail` | 882 | 31.82% | 5.58 | 307 | 308 | 63 | 27 | 177 |
 | `skiff` | 832 | 30.01% | 2.93 | 258 | 319 | 66 | 27 | 162 |
@@ -55,9 +61,13 @@ The original and added columns sum to the total. The additions comprise 463 Pose
 
 | Method | Original 2,094 | Added 678 | PoseX original 463 | PoseX added 463 | Cross-docks 2,464 | Independent 2,229 | Apo 235 | Redocks 308 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `lanyard` | 884 | 325 | 223 | 255 | 997 | 945 | 52 | 212 |
 | `lugwall` | 883 | 307 | 217 | 243 | 975 | 920 | 55 | 215 |
+| `meniscus` | 866 | 324 | 226 | 251 | 982 | 929 | 53 | 208 |
 | `sound` | 865 | 322 | 220 | 253 | 977 | 928 | 49 | 210 |
 | `jibwall` | 876 | 307 | 233 | 238 | 980 | 935 | 45 | 203 |
+| `barque` | 854 | 317 | 224 | 247 | 977 | 927 | 50 | 194 |
+| `sandbar` | 851 | 319 | 228 | 247 | 960 | 917 | 43 | 210 |
 | `lugsail` | 859 | 304 | 217 | 242 | 968 | 914 | 54 | 195 |
 | `lagoon` | 854 | 307 | 222 | 242 | 953 | 900 | 53 | 208 |
 | `reef` | 853 | 303 | 222 | 241 | 949 | 896 | 53 | 207 |
@@ -84,9 +94,11 @@ The original and added columns sum to the total. The additions comprise 463 Pose
 | `twin` | 739 | 271 | 198 | 214 | 831 | 791 | 40 | 179 |
 | `shoal` | 735 | 241 | 185 | 182 | 810 | 771 | 39 | 166 |
 | GNINA fast | 744 | 232 | 192 | 167 | 777 | 741 | 36 | 199 |
+| `sprit` | 720 | 251 | 188 | 200 | 794 | 763 | 31 | 177 |
 | `launch` | 703 | 242 | 183 | 195 | 770 | 745 | 25 | 175 |
 | `flexible` | 722 | 217 | 188 | 171 | 774 | 738 | 36 | 165 |
 | `rigid` | 723 | 216 | 185 | 167 | 767 | 730 | 37 | 172 |
+| `davit` | 701 | 238 | 154 | 186 | 750 | 723 | 27 | 189 |
 | `full` | 686 | 207 | 155 | 165 | 721 | 684 | 37 | 172 |
 | `sail` | 677 | 205 | 151 | 157 | 705 | 671 | 34 | 177 |
 | `skiff` | 618 | 214 | 149 | 170 | 670 | 644 | 26 | 162 |
@@ -102,9 +114,13 @@ The groups use the [strict RDKit count of rotatable bonds](flexibility.py) in ea
 
 | Method | 0–3 bonds (941) | 4–7 bonds (1,392) | 8+ bonds (439) |
 |---|---:|---:|---:|
+| `lanyard` | 396 (42.1%) | 710 (51.0%) | 103 (23.5%) |
 | `lugwall` | 400 (42.5%) | 679 (48.8%) | 111 (25.3%) |
+| `meniscus` | 400 (42.5%) | 692 (49.7%) | 98 (22.3%) |
 | `sound` | 387 (41.1%) | 697 (50.1%) | 103 (23.5%) |
 | `jibwall` | 380 (40.4%) | 697 (50.1%) | 106 (24.1%) |
+| `barque` | 388 (41.2%) | 689 (49.5%) | 94 (21.4%) |
+| `sandbar` | 372 (39.5%) | 689 (49.5%) | 109 (24.8%) |
 | `lugsail` | 387 (41.1%) | 671 (48.2%) | 105 (23.9%) |
 | `lagoon` | 399 (42.4%) | 662 (47.6%) | 100 (22.8%) |
 | `reef` | 398 (42.3%) | 659 (47.3%) | 99 (22.6%) |
@@ -131,9 +147,11 @@ The groups use the [strict RDKit count of rotatable bonds](flexibility.py) in ea
 | `twin` | 337 (35.8%) | 592 (42.5%) | 81 (18.5%) |
 | `shoal` | 336 (35.7%) | 565 (40.6%) | 75 (17.1%) |
 | GNINA fast | 350 (37.2%) | 522 (37.5%) | 104 (23.7%) |
+| `sprit` | 325 (34.5%) | 579 (41.6%) | 67 (15.3%) |
 | `launch` | 313 (33.3%) | 567 (40.7%) | 65 (14.8%) |
 | `flexible` | 319 (33.9%) | 557 (40.0%) | 63 (14.4%) |
 | `rigid` | 317 (33.7%) | 564 (40.5%) | 58 (13.2%) |
+| `davit` | 306 (32.5%) | 540 (38.8%) | 93 (21.2%) |
 | `full` | 299 (31.8%) | 543 (39.0%) | 51 (11.6%) |
 | `sail` | 308 (32.7%) | 507 (36.4%) | 67 (15.3%) |
 | `skiff` | 287 (30.5%) | 489 (35.1%) | 56 (12.8%) |
@@ -149,9 +167,13 @@ Every column uses the same first pose, the same 20 physical checks and the same 
 
 | Method | ≤ 0.5 Å | ≤ 1 Å | ≤ 1.5 Å | ≤ 2 Å | ≤ 2.5 Å | ≤ 3 Å |
 |---|---:|---:|---:|---:|---:|---:|
+| `lanyard` | 43 | 371 | 833 | 1,209 | 1,435 | 1,561 |
 | `lugwall` | 39 | 340 | 797 | 1,190 | 1,414 | 1,534 |
+| `meniscus` | 41 | 357 | 805 | 1,190 | 1,421 | 1,544 |
 | `sound` | 44 | 356 | 797 | 1,187 | 1,414 | 1,528 |
 | `jibwall` | 34 | 347 | 791 | 1,183 | 1,418 | 1,549 |
+| `barque` | 36 | 339 | 800 | 1,171 | 1,395 | 1,520 |
+| `sandbar` | 46 | 356 | 791 | 1,170 | 1,398 | 1,520 |
 | `lugsail` | 36 | 331 | 774 | 1,163 | 1,377 | 1,491 |
 | `lagoon` | 34 | 350 | 783 | 1,161 | 1,398 | 1,523 |
 | `reef` | 33 | 350 | 781 | 1,156 | 1,385 | 1,502 |
@@ -178,9 +200,11 @@ Every column uses the same first pose, the same 20 physical checks and the same 
 | `twin` | 28 | 283 | 681 | 1,010 | 1,223 | 1,364 |
 | `shoal` | 21 | 238 | 639 | 976 | 1,214 | 1,372 |
 | GNINA fast | 64 | 365 | 679 | 976 | 1,154 | 1,275 |
+| `sprit` | 32 | 256 | 623 | 971 | 1,190 | 1,320 |
 | `launch` | 28 | 241 | 607 | 945 | 1,156 | 1,276 |
 | `flexible` | 17 | 243 | 607 | 939 | 1,150 | 1,301 |
 | `rigid` | 14 | 240 | 607 | 939 | 1,170 | 1,329 |
+| `davit` | 25 | 265 | 621 | 939 | 1,166 | 1,303 |
 | `full` | 18 | 222 | 584 | 893 | 1,122 | 1,307 |
 | `sail` | 20 | 222 | 563 | 882 | 1,066 | 1,187 |
 | `skiff` | 16 | 202 | 525 | 832 | 1,077 | 1,228 |
@@ -196,9 +220,13 @@ A win means that the method recovered the first pose and GNINA missed it. A loss
 
 | Method | Wins | Losses | Difference | 95% interval | Group mean difference |
 |---|---:|---:|---:|---:|---:|
+| `lanyard` | 440 | 294 | +5.27 | +1.05 to +9.53 | +4.21 |
 | `lugwall` | 422 | 295 | +4.58 | +0.87 to +8.33 | +3.82 |
+| `meniscus` | 426 | 299 | +4.58 | +0.79 to +8.47 | +2.66 |
 | `sound` | 421 | 297 | +4.47 | +0.32 to +8.70 | +3.58 |
 | `jibwall` | 421 | 301 | +4.33 | +0.52 to +8.01 | +1.90 |
+| `barque` | 420 | 312 | +3.90 | +0.11 to +7.77 | +0.66 |
+| `sandbar` | 412 | 305 | +3.86 | +0.07 to +7.52 | +2.88 |
 | `lugsail` | 416 | 316 | +3.61 | -0.09 to +7.36 | +0.05 |
 | `lagoon` | 405 | 307 | +3.54 | +0.05 to +7.04 | +1.75 |
 | `reef` | 404 | 311 | +3.35 | -0.12 to +6.83 | +1.36 |
@@ -223,9 +251,11 @@ A win means that the method recovered the first pose and GNINA missed it. A loss
 | `mixed` | 348 | 397 | -1.77 | -5.16 to +1.37 | -5.75 |
 | `twin` | 365 | 418 | -1.91 | -5.48 to +1.20 | -4.90 |
 | `shoal` | 321 | 408 | -3.14 | -6.66 to -0.04 | -6.37 |
+| `sprit` | 334 | 426 | -3.32 | -7.17 to +0.36 | -5.65 |
 | `launch` | 331 | 449 | -4.26 | -8.11 to -0.60 | -6.79 |
 | `flexible` | 313 | 437 | -4.47 | -8.29 to -1.13 | -8.60 |
 | `rigid` | 318 | 442 | -4.47 | -8.21 to -1.22 | -7.57 |
+| `davit` | 313 | 437 | -4.47 | -7.48 to -1.33 | -4.26 |
 | `full` | 296 | 466 | -6.13 | -10.82 to -2.08 | -8.87 |
 | `sail` | 312 | 493 | -6.53 | -9.69 to -3.28 | -6.97 |
 | `skiff` | 246 | 477 | -8.33 | -11.89 to -4.98 | -10.11 |
@@ -236,18 +266,18 @@ These benchmarks informed development. Intervals describe the observed compariso
 
 ### How much does the size of each receptor group matter?
 
-For `lugwall`, the profile with the most hits overall, the first difference gives every case equal weight. The second averages differences in recovery rates across receptor groups. Both compare with GNINA default in percentage points. Group wins and losses count groups with more or fewer valid first poses. The last three rows overlap.
+For `lanyard`, the profile with the most hits overall, the first difference gives every case equal weight. The second averages differences in recovery rates across receptor groups. Both compare with GNINA default in percentage points. Group wins and losses count groups with more or fewer valid first poses. The last three rows overlap.
 
-| Subset | Cases | `lugwall` | GNINA | Per case | Per group | Groups | Won | Lost | Tied |
+| Subset | Cases | `lanyard` | GNINA | Per case | Per group | Groups | Won | Lost | Tied |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Astex | 1,112 | 392 | 345 | +4.23 | +2.60 | 65 | 22 | 19 | 24 |
-| PoseX-CD | 926 | 460 | 392 | +7.34 | +11.66 | 83 | 35 | 15 | 33 |
-| Wierbowski | 356 | 89 | 96 | -1.97 | -7.04 | 86 | 13 | 22 | 51 |
-| Tide | 70 | 34 | 31 | +4.29 | +1.70 | 49 | 8 | 6 | 35 |
-| PoseBusters | 308 | 215 | 199 | +5.19 | +5.40 | 293 | 58 | 43 | 192 |
-| Independent pockets | 2,229 | 920 | 816 | +4.67 | +1.80 | 276 | 77 | 61 | 138 |
-| All cross-docks | 2,464 | 975 | 864 | +4.50 | +2.17 | 283 | 78 | 62 | 143 |
-| All cases | 2,772 | 1,190 | 1,063 | +4.58 | +3.82 | 576 | 136 | 105 | 335 |
+| Astex | 1,112 | 396 | 345 | +4.59 | +2.31 | 65 | 23 | 21 | 21 |
+| PoseX-CD | 926 | 478 | 392 | +9.29 | +14.02 | 83 | 36 | 14 | 33 |
+| Wierbowski | 356 | 89 | 96 | -1.97 | -3.75 | 86 | 17 | 22 | 47 |
+| Tide | 70 | 34 | 31 | +4.29 | +4.08 | 49 | 11 | 8 | 30 |
+| PoseBusters | 308 | 212 | 199 | +4.22 | +4.21 | 293 | 57 | 46 | 190 |
+| Independent pockets | 2,229 | 945 | 816 | +5.79 | +4.16 | 276 | 85 | 63 | 128 |
+| All cross-docks | 2,464 | 997 | 864 | +5.40 | +4.21 | 283 | 87 | 65 | 131 |
+| All cases | 2,772 | 1,209 | 1,063 | +5.27 | +4.21 | 576 | 144 | 111 | 321 |
 
 ## Cost and physical checks
 
@@ -255,9 +285,13 @@ Each job used one CPU thread. Timings cover the complete command on the 2,766 ca
 
 | Method | Parameters | EPYC CPU | Median seconds | 95th percentile | Within 2 Å | Failed checks |
 |---|---:|---|---:|---:|---:|---:|
+| `lanyard` | 969 | 7713 | 7.58 | 12.92 | 1,239 | 30 |
 | `lugwall` | 498 | 7713 | 7.35 | 12.54 | 1,227 | 37 |
+| `meniscus` | 999 | 7713 | 8.21 | 14.06 | 1,226 | 36 |
 | `sound` | 981 | 7713 | 7.42 | 12.57 | 1,232 | 45 |
 | `jibwall` | 991 | 7713 | 6.82 | 11.50 | 1,219 | 36 |
+| `barque` | 996 | 7713 | 6.75 | 11.97 | 1,213 | 42 |
+| `sandbar` | 981 | 7713 | 8.06 | 13.86 | 1,218 | 48 |
 | `lugsail` | 495 | 7713 | 7.31 | 12.33 | 1,230 | 67 |
 | `lagoon` | 992 | 7713 | 7.51 | 13.13 | 1,203 | 42 |
 | `reef` | 991 | 7713 | 7.16 | 12.21 | 1,204 | 48 |
@@ -284,9 +318,11 @@ Each job used one CPU thread. Timings cover the complete command on the 2,766 ca
 | `twin` | 997 | 7713 | 5.25 | 9.48 | 1,072 | 62 |
 | `shoal` | 997 | 7713 | 3.48 | 5.08 | 1,052 | 76 |
 | GNINA fast | Control | 9575F | 29.05 | 90.93 | 1,035 | 59 |
+| `sprit` | 100 | 7713 | 4.51 | 8.66 | 996 | 25 |
 | `launch` | 100 | 7713 | 4.28 | 8.17 | 974 | 29 |
 | `flexible` | 487 | 7702P | 3.30 | 4.82 | 1,011 | 72 |
 | `rigid` | 487 | 7702P | 3.72 | 5.42 | 992 | 53 |
+| `davit` | 100 | 7713 | 5.83 | 10.59 | 955 | 16 |
 | `full` | 367 | 7702P | 3.15 | 4.51 | 927 | 34 |
 | `sail` | 98 | 7713 | 5.17 | 9.64 | 902 | 20 |
 | `skiff` | 100 | 7702P | 2.87 | 4.03 | 856 | 24 |
@@ -298,6 +334,6 @@ Each job used one CPU thread. Timings cover the complete command on the 2,766 ca
 
 ## Reproduce the tables
 
-[clock](evidence/clock.json) · [compass](evidence/compass.json) · [estuary](evidence/estuary.json) · [fairway](evidence/fairway.json) · [guard](evidence/guard.json) · [headland](evidence/headland.json) · [wherry](evidence/wherry.json)
+[breakwater](evidence/breakwater.json) · [clock](evidence/clock.json) · [compass](evidence/compass.json) · [estuary](evidence/estuary.json) · [fairway](evidence/fairway.json) · [guard](evidence/guard.json) · [headland](evidence/headland.json) · [wherry](evidence/wherry.json)
 
 Run `python -m benchmarks.plumbline.report --check` from the repository root to verify the inputs and compare every table with its [source data](evidence). The [protocol](PROTOCOL.md) explains how to rerun the experiments.

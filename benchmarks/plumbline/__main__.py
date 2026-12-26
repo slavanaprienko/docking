@@ -59,6 +59,12 @@ PROFILES = {
     "jibwall": ("jib", *THREE, *MECHANICS, *PROTECT),
     "lugsail": ("lugsail", *THREE),
     "lugwall": ("lugsail", *THREE, *PROTECT),
+    "sprit": ("sprit", "--sampling", "rings", "--basin", "mode"),
+    "davit": ("davit", "--sampling", "rings", "--basin", "mode", *PROTECT),
+    "barque": ("meniscus", *GRIDS, *PROTECT),
+    "meniscus": ("meniscus", *THREE, *PROTECT),
+    "lanyard": ("lanyard", *THREE, *PROTECT),
+    "sandbar": ("sandbar", *THREE, *PROTECT),
 }
 
 
@@ -66,7 +72,8 @@ def settings(name, namespace=None):
     model, *args = PROFILES[name]
     flags = ["--weights", str(WEIGHTS / (model + ".json")), *args]
     if "--flexible" in args or name == "rigid":
-        flags.extend(("--force", str(WEIGHTS / "force.json"), "--steps", "2"))
+        force = "voyage-force.json" if name == "sandbar" else "force.json"
+        flags.extend(("--force", str(WEIGHTS / force), "--steps", "2"))
     p = ArgumentParser(allow_abbrev=False)
     add_settings(p)
     return p.parse_args(flags, namespace=namespace)

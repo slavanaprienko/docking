@@ -1,0 +1,49 @@
+{
+  "hits": {
+    "barque": 0,
+    "davit": 0,
+    "harbor": 0,
+    "jibwall": 0,
+    "lagoon": 0,
+    "lanyard": 0,
+    "lugwall": 0,
+    "meniscus": 0,
+    "reef": 0,
+    "sail": 0,
+    "sandbar": 0,
+    "schooner": 0,
+    "sound": 0
+  },
+  "inputs": [
+    {
+      "after": 2,
+      "before": 55,
+      "case": "8CCM_U8O",
+      "panel": "posex-added"
+    },
+    {
+      "after": 2,
+      "before": 55,
+      "case": "8CCL_U9C",
+      "panel": "posex-added"
+    }
+  ],
+  "original_hits": {
+    "barque": 0,
+    "davit": 0,
+    "harbor": 0,
+    "jibwall": 0,
+    "lagoon": 0,
+    "lanyard": 0,
+    "lugwall": 0,
+    "meniscus": 0,
+    "reef": 0,
+    "sail": 0,
+    "sandbar": 0,
+    "schooner": 0,
+    "sound": 0
+  },
+  "policy": "exclude-centred-cofactor-v1",
+  "scores": "8e148c0c05b02779ad6ce9244aecc7840d11f125529f801e05d003be454fb969",
+  "seal": "ccfa042058174067f3282d467edb43f80346623dc5bce26ef07167d233d638bd"
+}

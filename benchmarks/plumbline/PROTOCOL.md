@@ -480,6 +480,21 @@ python -m benchmarks.plumbline.shortlist "$R/nine.csv.gz" \
 
 A top-nine hit needs the geometry threshold and all 20 physical checks on the **same** pose. The denominator includes cases with fewer than nine poses and failed commands. The gap between top nine and top one counts how many cases a perfect choice from the saved shortlist could rescue. It says nothing about candidates the search discarded.
 
+### Waterline comparison on a fixed pool
+
+[Waterline](waterline.py) runs the three searches used by Lagoon once per case and saves one prediction for each comparison. The [alternative weights](evidence/waterline/equations.json) come from the earlier calibration and feature comparisons on external data. To extract them again, run `python -m benchmarks.plumbline.waterline freeze "$R/curves/fits.json" "$R/refits/fits.json" "$R/equations.json"` on the training machine. The hashes in that archive identify the exact fit records including their timings. Compare the weights and training membership when repeating the fits.
+
+```bash
+mkdir -p "$R/energy"
+cp "$W"/{dory,nacre,force}.json "$R/energy/"
+cp benchmarks/plumbline/evidence/waterline/equations.json "$R/energy/"
+python -m benchmarks.plumbline.waterline run "$R/inputs" "$R/energy" "$R/waterline" --workers 16
+```
+
+Seal the `waterline` directory and run the same rank-one evaluator as above. After scoring, run `python -m benchmarks.plumbline.waterline verify --predictions "$R" --evidence "$R/verified"` on the analysis machine. It verifies the seal saved before scoring as `prediction.sha` in the parent directory, checks the hashes of the pose files and exports an index for every selected candidate. It also checks that two scores choosing the same original candidate give the same verdict and that the force and guard steps preserve the chosen index.
+
+The minimum-energy row uses the lowest native energy among all three searches. The equal-weight control uses fixed signs and measurements scaled by their variation in training pools. It uses no outcome labels to set the weights. The other raw equations use fitted coefficients. No raw row moves any atoms. The output comparisons keep the same voting, movement and physical checks across equations. Even when the ranking equation uses only physical contacts, the numerical box guides the search and contributes two terms to the displacement field.
+
 ### Report results by ligand flexibility
 
 Use RDKit's strict count of rotatable bonds on the prepared query SDF. The reporting script checks the SHA-256 of each panel manifest and every query. No pose coordinates from a prediction or experimental answer enter the grouping. These are exploratory subgroups. The docking commands use one fixed profile for every case.

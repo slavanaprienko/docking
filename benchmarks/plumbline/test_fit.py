@@ -388,6 +388,43 @@ class Fit(unittest.TestCase):
 
 
 class Verification(unittest.TestCase):
+    def test_waterline_equations_reuse_frozen_columns_and_weights(self):
+        import json
+        from docking.plumbline.basis import Terms
+        from docking.plumbline.model import Score
+        from .waterline import EVIDENCE, WEIGHTS, equations, evaluate
+
+        archive = EVIDENCE / "equations.json"
+        source = json.loads(archive.read_bytes())
+        weights = equations(WEIGHTS, archive)
+        for source_key, label in (("contacts", "nacre"), ("small", "dory")):
+            receipt = json.loads((WEIGHTS / (label + ".run.json")).read_bytes())
+            self.assertEqual(source[source_key], receipt["selection"])
+        self.assertEqual(set(weights["equal16"]), set(weights["fitted16"]))
+        self.assertEqual(len(weights["physical"]), 847)
+        self.assertEqual(len(weights["context"]), 58)
+        self.assertFalse(weights["physical"].keys() & weights["context"].keys())
+        self.assertEqual(
+            weights["physical"].keys() | weights["context"].keys(),
+            weights["all"].keys(),
+        )
+        rng = np.random.default_rng(77)
+        x = rng.normal(size=(7, 905)).astype(np.float32)
+        names = tuple(weights["all"])
+        base = Terms(names, x)
+        scores = evaluate(base, weights)
+        for name, label in (("all", "nacre"), ("fitted16", "dory")):
+            model = Score.load(WEIGHTS / (label + ".json"))
+            np.testing.assert_allclose(scores[name], model(base), atol=1e-10)
+        changed = x.copy()
+        changed[:, names.index("box.centroid")] += 8
+        updated = evaluate(Terms(names, changed), weights)
+        for name in ("physical", "contact", "no_box_signal"):
+            np.testing.assert_array_equal(scores[name], updated[name])
+        self.assertFalse(np.allclose(scores["all"], updated["all"]))
+        with self.assertRaises(ValueError):
+            evaluate(Terms(names[:-1], x[:, :-1]), weights)
+
     def test_receptor_effects_separate_equal_labels_in_different_benchmarks(self):
         from types import SimpleNamespace
         from .compare import group_effects

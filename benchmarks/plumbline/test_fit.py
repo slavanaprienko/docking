@@ -230,14 +230,37 @@ class Fit(unittest.TestCase):
             inputs(batch, 2, PANEL)
         self.assertEqual(len(inputs(batch, 1, PANEL)), 1)
 
+    def test_vernier_counts_a_complex_once_and_keeps_padding_masked(self):
+        from .regatta import Vernier, duel, pennant
+
+        y = np.array([[1, 1.5, 2, 2.1], [1.5, 2, 3, np.inf], [2, 3, np.inf, np.inf]])
+        kernel = np.repeat(np.eye(4)[None], 3, axis=0)
+        score = np.array([[1.1, 1.3, 1.7, 1.9], [0.1, 0.4, 0.8, 50], [1, 2, 50, 50]])
+        loss, change = Vernier.prepare(y, kernel).evaluate(score)
+        value, gradient = duel(score, pennant(y, kernel))
+        self.assertEqual(loss[2], value[2])
+        np.testing.assert_array_equal(change[2], gradient[2])
+        np.testing.assert_array_equal(change[~np.isfinite(y)], 0.0)
+        np.testing.assert_allclose(change.sum(axis=1), 0.0, atol=1e-12)
+        for i in range(3):
+            results = []
+            for cutoff in (1.0, 1.5, 2.0, 2.0):
+                scale = 2.0 / cutoff if y[i].min() <= cutoff else 1.0
+                targets = pennant(scale * y[i:i+1], kernel[i:i+1])
+                results.append(duel(score[i:i+1], targets))
+            self.assertAlmostEqual(loss[i], np.mean([r[0] for r in results]))
+            np.testing.assert_allclose(change[i], np.mean([r[1][0] for r in results], axis=0))
+        with self.assertRaises(ValueError):
+            Vernier.prepare(y + 2, kernel)
+
     def test_regatta_matches_runtime_basin_vote_and_gradient(self):
         from docking.plumbline.basins import Basins
         from docking.plumbline.rank import RULES
-        from .regatta import voted, pennant
+        from .regatta import Vernier, voted, pennant
         from scipy.special import softmax
 
         rng = np.random.default_rng(7)
-        rmsd = np.array([[0.5, 2.1, 3.0, 4.0], [1.0, 2.4, np.inf, np.inf]])
+        rmsd = np.array([[0.5, 1.1, 1.7, 4.0], [1.6, 2.4, np.inf, np.inf]])
         logp, influence, mask = target(rmsd, ["A", "B"], 0.5, 1.6)
         x = rng.normal(size=(8, 4))
         prior = rng.normal(size=4)
@@ -267,6 +290,7 @@ class Fit(unittest.TestCase):
             (0.7, None),
             (0.95, None),
             (0.90, pennant(rmsd, kernel)),
+            (0.90, Vernier.prepare(rmsd, kernel)),
         ):
 
             def value(v):

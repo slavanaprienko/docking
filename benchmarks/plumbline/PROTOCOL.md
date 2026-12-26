@@ -291,6 +291,30 @@ python -m benchmarks.plumbline.membership "$models/membership.csv.gz" \
   --source "$cache" --mixed
 ```
 
+### Fitting for precision at several tolerances
+
+[Vernier](regatta.py) changes only the training objective. Each training complex has at least one hit and one miss at 2 Å. Half of the margin loss compares these groups. Another quarter compares hits and misses at 1.5 Å and the final quarter uses 1 Å. If no candidate reaches a tighter tolerance, its quarter goes back to the 2 Å comparison. The weights for each complex still sum to one. Both fits keep the same 10% contribution from the smooth error target.
+
+Reuse the 10,000-entry Cove cache prepared with `--vang`. Give the two control files the directory names below so that the reader can check their labels. Both fits use original contacts with the same mechanical terms. The measured errors come from the positions after two force updates.
+
+```bash
+cache="$R/vang-cache"
+models="$R/fit-10000"
+mkdir -p "$models"/{covetack,taffrailstart}
+cp "$W/cove.json" "$models/covetack/full.json"
+cp "$models/taffrailraw/full.json" "$models/taffrailstart/full.json"
+python -m benchmarks.plumbline.backstay fit "$cache" "$W/force.json" "$W/cove.json" \
+  "$models/vernier" --workers 6 --threads 6 --limit 10000 --fraction 0 --ridge .15 \
+  --vernier --marginal .90 --mechanics --steps 100
+python -m benchmarks.plumbline.backstay validate "$cache" "$W/force.json" "$R/corpus" \
+  "$models/trials.json" "$models"/{covetack,taffrailstart,vernier}/full.json \
+  --workers 6 --offset 10000 --count 1600
+python -m benchmarks.plumbline.resolution vernier --source "$models/trials.json" \
+  --file "$models/vernier.csv.gz" --cutoff 2 --against taffrailstart/start/mode
+python -m benchmarks.plumbline.resolution vernier --file "$models/vernier.csv.gz" \
+  --cutoff 1 --against taffrailstart/start/mode
+```
+
 ### Competition for polar contacts
 
 The [Clasp calculation](../../docking/plumbline/clasp.py) uses the positions of the 128 candidates chosen in the first search stage. Run the Tack nomination once with coordinate retention. Fit the same 859 coefficients with and without 48 additional terms for polar contacts. Compare initial-contact scoring with the same force updates, voting and averaging.

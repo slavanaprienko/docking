@@ -101,7 +101,11 @@ def verify(choices, receipt):
     if receipt.get("registered", receipt.get("roster")) != ROSTER:
         raise ValueError("Different training roster")
     if "criterion" in receipt:
-        targets = {"pennant": "margin", "vote_after_two_flexible_updates": "nominated"}
+        targets = {
+            "pennant": "margin",
+            "vernier": "margin",
+            "vote_after_two_flexible_updates": "nominated",
+        }
         if receipt["criterion"] not in targets:
             raise ValueError("Unknown nomination criterion")
         label = targets[receipt["criterion"]]

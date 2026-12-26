@@ -8,6 +8,7 @@ new coefficients fully replace the starting vector.
 
 from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
 from functools import partial
 from hashlib import sha256
 import json
@@ -83,6 +84,44 @@ def duel(score, targets):
     return np.logaddexp(0.0, difference), gradient
 
 
+@dataclass(frozen=True)
+class Vernier:
+    """Use finer tolerances where the same training list can support them.
+
+    Each optional comparison receives a quarter of the margin loss. Its
+    weight stays on the 2 Å comparison if no pose reaches that tolerance.
+    The cohort, total weight per example and the prediction rule stay fixed.
+    """
+
+    primary: tuple
+    closer: tuple
+
+    @classmethod
+    def prepare(cls, errors, kernel):
+        y = np.asarray(errors)
+        primary = pennant(y, kernel)
+        density = np.maximum(*primary)
+        closer = []
+        for cutoff in (1.0, 1.5):
+            rows = np.flatnonzero(y.min(axis=1) <= cutoff)
+            if len(rows):
+                hit = y[rows] <= cutoff
+                positive = np.where(hit, density[rows], -np.inf)
+                negative = np.where(hit, -np.inf, density[rows])
+                closer.append((rows, (positive, negative)))
+        return cls(primary, tuple(closer))
+
+    def evaluate(self, score):
+        value, gradient = duel(score, self.primary)
+        loss = value.copy()
+        derivative = gradient.copy()
+        for rows, targets in self.closer:
+            extra, change = duel(score[rows], targets)
+            loss[rows] += 0.25 * (extra - value[rows])
+            derivative[rows] += 0.25 * (change - gradient[rows])
+        return loss, derivative
+
+
 def voted(
     z,
     *,
@@ -119,6 +158,8 @@ def voted(
         quality = logsumexp(score + logp, axis=1)
         recovery = lse - quality
         delta = prediction - np.exp(score + logp - quality[:, None])
+    elif isinstance(targets, Vernier):
+        recovery, delta = targets.evaluate(score)
     else:
         recovery, delta = duel(score, targets)
     cost = influence @ ((1.0 - marginal) * cross + marginal * recovery)
@@ -168,7 +209,8 @@ def optimize(args, initial, total, rule, rows, job, names, **metadata):
         raise ValueError("Training terms do not match the starting score")
     if args.ridge <= 0 or not 0 <= args.marginal < 1 or not 0 < total < 1000:
         raise ValueError("Invalid penalty, loss mixture or parameter budget")
-    margin = getattr(args, "pennant", False)
+    precise = getattr(args, "vernier", False)
+    margin = precise or getattr(args, "pennant", False)
     n, k, d = len(rows), rule.limit, len(names)
     x = np.zeros((n, k, d), dtype=np.float32)
     y = np.full((n, k), np.inf, dtype=np.float32)
@@ -210,11 +252,12 @@ def optimize(args, initial, total, rule, rows, job, names, **metadata):
     )
     design /= scale
     prior = scale * np.array([initial.weights[n] for n in names])
+    objective = Vernier.prepare if precise else pennant
     loss = partial(
         voted,
         x=design,
         kernel=kernel[:j],
-        targets=pennant(y[:j], kernel[:j]) if margin else None,
+        targets=objective(y[:j], kernel[:j]) if margin else None,
         duplicates=duplicates[:j],
         mask=mask,
         influence=influence,
@@ -260,7 +303,7 @@ def optimize(args, initial, total, rule, rows, job, names, **metadata):
         ridge=args.ridge,
         marginal=args.marginal,
         steps=result.nit,
-        criterion="pennant" if margin else "vote_after_two_flexible_updates",
+        criterion=("vernier" if precise else "pennant") if margin else "vote_after_two_flexible_updates",
         initial_loss=float(baseline),
         loss=float(result.fun),
         stop=str(result.message),

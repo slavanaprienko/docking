@@ -443,7 +443,12 @@ if __name__ == "__main__":
             q.add_argument(
                 "--fraction", type=float, choices=(0.0, 0.5, 1.0), default=0.5
             )
-            q.add_argument("--pennant", action="store_true")
+            objectives = q.add_mutually_exclusive_group()
+            objectives.add_argument("--pennant", action="store_true")
+            objectives.add_argument(
+                "--vernier", action="store_true",
+                help="Fit the margin at 1, 1.5 and 2 Å on the Pennant training lists",
+            )
             q.add_argument("--mechanics", action="store_true")
             q.add_argument("--no-wake", action="store_true")
             q.add_argument("--response", choices=seiche.KINDS)

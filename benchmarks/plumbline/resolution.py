@@ -25,6 +25,11 @@ STUDIES = {
     "marlinspike": tuple(f"{arm}/{measure}" for arm in METHODS for measure in MEASURES),
     "outrigger": tuple(f"vote/{name}" for name in VOTES),
     "archipelago": REPEATS,
+    "vernier": tuple(
+        f"{arm}/{choice}"
+        for arm in ("covetack", "taffrailstart", "vernier")
+        for choice in ("raw", "available", "start/mode")
+    ),
     "sandbar": ("mode/base", "mode/bend1", "mode/bend2", "mode/bend3"),
     "precision": ("raw", "average")
     + tuple(

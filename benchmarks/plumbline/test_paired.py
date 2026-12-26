@@ -11,11 +11,36 @@ from . import tandem
 from .paired import ratios, verify_pair
 
 
+class Reproduction(unittest.TestCase):
+    def test_compare_like_digests_and_count_missing_predictions(self):
+        from benchmarks.box.report import Score
+        from .paired import agreement
+
+        miss = Score("pose", False, False, False)
+        hit = Score("pose", True, True, False)
+        failure = Score("", False, False, True)
+        old = {1: Score("sdf", True, True, False), 2: hit, 3: miss, 4: failure}
+        new = {1: hit, 2: failure, 3: hit, 4: hit}
+        hashes = {1: "sdf", 2: "", 3: "pose", 4: "new"}
+        report = agreement(old, new, hashes)
+        self.assertEqual(report["predictions_in_both"], 2)
+        self.assertEqual(report["identical"], 2)
+        self.assertEqual(report["different_verdict_same_output"], 1)
+        self.assertEqual((report["gained"], report["lost"]), (2, 1))
+        self.assertEqual((report["previous"], report["current"]), (2, 3))
+        with self.assertRaises(ValueError):
+            agreement(old, new, {1: "sdf"})
+
+
 class Seabed(unittest.TestCase):
     def test_pool_ranks_preserve_order_and_require_the_same_valid_pose(self):
         from .seabed import first_hits, validate
 
-        orders = {"minimum": [3, 0, 1, 2], "compact": [2, 0, 1, 3], "wall": [0, 2, 1, 3]}
+        orders = {
+            "minimum": [3, 0, 1, 2],
+            "compact": [2, 0, 1, 3],
+            "wall": [0, 2, 1, 3],
+        }
         checked = []
 
         def physical(i):
@@ -38,11 +63,15 @@ class Seabed(unittest.TestCase):
 
         n = LIMIT + 1
         ranks, trace = first_hits(
-            {k: range(n) for k in ORDERS}, [True] * n,
-            lambda i: i == LIMIT, lambda i: self.fail("Below cutoff"),
+            {k: range(n) for k in ORDERS},
+            [True] * n,
+            lambda i: i == LIMIT,
+            lambda i: self.fail("Below cutoff"),
         )
         result = validate(dict(n=n, failed=0, trace=json.dumps(trace), **ranks))
-        self.assertEqual((result["compact"], result["joint"], result["checked"]), (n, 0, 0))
+        self.assertEqual(
+            (result["compact"], result["joint"], result["checked"]), (n, 0, 0)
+        )
 
     def test_centroid_filter_uses_every_reference_and_allows_for_output_rounding(self):
         import numpy as np
@@ -94,12 +123,19 @@ class Landfall(unittest.TestCase):
             name: sum(r.valid for r in rows.values())
             for name, _, rows in trim_box(registration())
         }
-        self.assertEqual(totals, {
-            "Trim Deep": 1088, "Trim Cruise": 1060, "Trim Scout": 901, "Trim Sprint": 439,
-        })
+        self.assertEqual(
+            totals,
+            {
+                "Trim Deep": 1088,
+                "Trim Cruise": 1060,
+                "Trim Scout": 901,
+                "Trim Sprint": 439,
+            },
+        )
 
     def test_report_data_cannot_close_the_script_element(self):
         from .landfall import render
+
         html = render(["</script><script>"])
         self.assertNotIn("</script><script>", html)
         self.assertNotIn("@@OBSERVATIONS@@", html)

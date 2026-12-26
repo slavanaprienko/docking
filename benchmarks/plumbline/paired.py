@@ -9,6 +9,7 @@ import io
 import json
 import math
 from pathlib import Path
+import re
 from shutil import copyfile
 
 import numpy as np
@@ -26,6 +27,7 @@ COLUMNS = (
     "case",
     "method",
     "pose",
+    "sdf",
     "cpu",
     "started",
     "seconds",
@@ -64,7 +66,9 @@ def export(folder, dest):
             row = json.loads((base / panel / (case + ".json")).read_bytes())
             record = {k: row[k] for k in COLUMNS if k in row}
             record["method"] = name
-            record["pose"] = row["methods"].get("first", {}).get("pose", "")
+            first = row["methods"].get("first", {})
+            record["pose"] = first.get("pose", "")
+            record["sdf"] = first.get("sha256", "")
             sink.writerow(record)
     require(
         list(map(tuple, control["rows"])) == case_order(registration()),
@@ -206,6 +210,12 @@ def check(folder, weights):
                 outcome.pose == row["pose"] and (not row["error"] or outcome.failed),
                 "Timing does not match the evaluated pose",
             )
+            require(
+                re.fullmatch("[0-9a-f]{64}", row["sdf"])
+                if outcome.pose
+                else not row["sdf"],
+                "Missing or unexpected output digest",
+            )
             records[key][name] = row
     for i, key in enumerate(case_order(cases)):
         verify_pair(records[key], orders[i % len(orders)], lanes)
@@ -238,12 +248,104 @@ def check(folder, weights):
     return result
 
 
+def agreement(previous, current, digests):
+    """Compare equivalent output bytes and report any change of verdict."""
+    require(
+        previous.keys() == current.keys() == digests.keys() and bool(current),
+        "Reproduction requires the complete case list",
+    )
+    both = [k for k, v in previous.items() if v.pose and digests[k]]
+    same = [k for k in both if previous[k].pose == digests[k]]
+    return dict(
+        cases=len(current),
+        previous=sum(r.hit for r in previous.values()),
+        current=sum(r.hit for r in current.values()),
+        predictions_in_both=len(both),
+        identical=len(same),
+        different_verdict_same_output=sum(
+            (previous[k].near, previous[k].hit) != (current[k].near, current[k].hit)
+            for k in same
+        ),
+        gained=sum(v.hit and not previous[k].hit for k, v in current.items()),
+        lost=sum(previous[k].hit and not v.hit for k, v in current.items()),
+    )
+
+
+def reproduce(folder, evidence):
+    """Compare the paired run to the original results after calling check()."""
+    from benchmarks.pareto.study import read
+    from benchmarks.trim.ledger import load_controls
+    from .compare import CONTROLS
+    from .ledger import META, paths
+    from .report import studies
+
+    cases = registration()
+    fresh = outcomes([folder / "scores.csv.gz"], cases)
+    control = load_controls(read(CONTROLS), cases)["GNINA default"]
+    # The external study hashes GNINA's full SDF. Our other ledgers hash
+    # the normalized first molecule without the title or property fields.
+    with gzip.open(folder / "times.csv.gz", "rt", newline="") as stream:
+        sdf = {
+            (r["panel"], r["case"]): r["sdf"]
+            for r in csv.DictReader(stream)
+            if r["method"] == "gnina"
+        }
+    result = dict(gnina=agreement(control, fresh["gnina/first"], sdf))
+    result["gnina"]["compared"] = "all output bytes"
+    doc = json.loads((folder / "study.json").read_bytes())
+    for prefix in studies(evidence):
+        meta, table, _ = paths(prefix)
+        reference = json.loads(meta.read_bytes())
+        common = fresh.keys() & reference["protocols"].keys()
+        if not common:
+            continue
+        require(
+            reference["scores"] == sha(table) and doc["panels"] == reference["panels"],
+            "Original scores or prediction inputs changed",
+        )
+        original = outcomes([table], cases)
+        for key in common:
+            name = key.removesuffix("/first")
+            require(name not in result, "Duplicate original profile")
+            a, b = reference["protocols"][key], doc["protocols"][name]
+            fields = set(META) - {"identity", "processor", "python"}
+            require(
+                all(a.get(f) == b.get(f) for f in fields), "Docking settings changed"
+            )
+            require(
+                all(
+                    a["identity"][f] == b["identity"][f] for f in ("weights", "forces")
+                ),
+                "Fitted equations changed",
+            )
+            result[name] = agreement(
+                original[key], fresh[key], {k: v.pose for k, v in fresh[key].items()}
+            )
+            result[name].update(
+                compared="first molecular block",
+                box_policy_changed=a.get("box_policy") != b.get("box_policy"),
+                binary_changed=any(
+                    a["identity"][f] != b["identity"][f] for f in ("search", "library")
+                ),
+            )
+    require(result.keys() == doc["protocols"].keys(), "Missing original results")
+    return result
+
+
 if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("--export", type=Path, help="Original sealed predictions")
     p.add_argument("--weights", type=Path, default=Path(__file__).parent / "weights")
+    p.add_argument(
+        "--compare-original",
+        action="store_true",
+        help="Audit the paired run, then compare with the original CPU studies",
+    )
     args = p.parse_args()
     if args.export:
         export(args.export, args.folder)
-    print(json.dumps(check(args.folder, args.weights), indent=2))
+    report = check(args.folder, args.weights)
+    if args.compare_original:
+        report = reproduce(args.folder, Path(__file__).parent / "evidence")
+    print(json.dumps(report, indent=2, sort_keys=True))

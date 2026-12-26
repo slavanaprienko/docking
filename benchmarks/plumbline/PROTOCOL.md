@@ -560,7 +560,8 @@ A top-nine hit needs the geometry threshold and all 20 physical checks on the **
 mkdir -p "$R/energy"
 cp "$W"/{dory,nacre,force,astrolabe-force}.json "$R/energy/"
 cp benchmarks/plumbline/evidence/waterline/equations.json "$R/energy/"
-python -m benchmarks.plumbline.waterline run "$R/inputs" "$R/energy" "$R/waterline" --workers 16
+python -m benchmarks.plumbline.waterline run "$R/inputs" "$R/energy" "$R/waterline" \
+  --workers 16 --archive "$R/seabed-raw"
 ```
 
 Seal the `waterline` directory and run the same rank-one evaluator as above. After scoring, run `python -m benchmarks.plumbline.waterline verify --predictions "$R" --evidence "$R/verified"` on the analysis machine. It verifies the seal saved before scoring as `prediction.sha` in the parent directory, checks the hashes of the pose files and exports an index for every selected candidate. It also checks that two scores choosing the same original candidate give the same verdict and that the force and guard steps preserve the chosen index.
@@ -568,6 +569,23 @@ Seal the `waterline` directory and run the same rank-one evaluator as above. Aft
 Five outputs use the full score, cofactor penalty, local average, clash repair and strain check. `local_only` skips the force update. `leeway_one` and `lagoon` apply one and two Leeway steps. `astrolabe_one` and `azimuth` apply one and two Astrolabe steps. All five must start from the same candidate in every case. Each uses at most one set of 68 motion coefficients.
 
 The minimum-energy row uses the lowest native energy among all three searches. The equal-weight control uses fixed signs and measurements scaled by their variation in training pools. It uses no outcome labels to set the weights. The other raw equations use fitted coefficients. No raw row moves any atoms. The output comparisons keep the same voting, movement and physical checks across equations. Even when the ranking equation uses only physical contacts, the numerical box guides the search and contributes two terms to the displacement field.
+
+### How much of the raw search pool is usable?
+
+The optional `--archive` flag saves the original poses before voting or displacement. Each sealed case receipt contains the digest of its archive. [Seabed](seabed.py) examines 1,846 cases where all predictions share the reference frame. PoseX-CD requires a separate protein alignment for each pose. Its 926 cases are omitted from this diagnostic and included in the main results.
+
+Run the first command in the scoring environment once predictions are sealed. Run the second on the analysis machine after the Waterline verification above.
+
+```bash
+PYTHONPATH="$B:$PWD" "$SCORE" -m benchmarks.plumbline.seabed run "$B" "$R/inputs" \
+  "$R/waterline" "$R/seabed-raw" "$R/seabed.csv.gz" --workers 7
+cp "$R/seabed.csv.gz" "$R/verified/"
+python -m benchmarks.plumbline.seabed report "$R/verified" --predictions "$R"
+```
+
+We record the rank of the first pose within 2 Å under three orderings. They use search energy, the 905-term contact score, and the same score with the cofactor penalty. Each ordering contains the entire pool. The distance between the two heavy-atom centroids bounds RMSD from below for any atom permutation. We skip a pose only if this distance exceeds 2.001 Å for every reference, allowing for coordinate rounding. The remaining poses use the pinned PoseBusters symmetry calculation. The energy and contact winners must reproduce the geometry decisions of the normal verifier.
+
+For the cofactor-adjusted order we also ask which of the first 128 candidates is the earliest to meet both criteria. We send geometrically eligible predictions to the full physical verifier in order until the first success. The reported rank is zero if there is no success. The table keeps the checked ranks and their 20 flags. These are **unmodified candidates**. Voting, coordinate updates and clash repair can recover poses that none of the original candidates supplied.
 
 ### Report results by ligand flexibility
 

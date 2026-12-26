@@ -209,6 +209,7 @@ def measure(case, pool, force, weights, nacre, save, astrolabe):
     ):
         idx, _, position = moves(case, xyz, scores["all"] - wall, model, steps=steps)
         save(name, idx, position, guard=True, protect=True)
+    return scores["all"], wall
 
 
 def trial(row, *, args, weights, nacre, force, astrolabe):
@@ -249,7 +250,14 @@ def trial(row, *, args, weights, nacre, force, astrolabe):
                 strain=bool(adjusted),
             )
 
-        measure(case, pool, force, weights, nacre, save, astrolabe)
+        values, wall = measure(case, pool, force, weights, nacre, save, astrolabe)
+        archive = getattr(args, "archive", None)
+        if archive and not panel.startswith("posex"):
+            from .seabed import preserve
+
+            record["archive"] = preserve(
+                case, pool, values, wall, archive / panel / (key + ".npz")
+            )
         require(set(record["methods"]) == set(METHODS), "Missing arm")
         require(record["pool"] == sha256(xyz.tobytes()).hexdigest(), "Mutated pool")
     (folder / (key + ".json")).write_text(json.dumps(record, sort_keys=True))
@@ -263,7 +271,11 @@ def run(args):
     force = Leeway.load(args.weights / "force.json")
     astrolabe = Leeway.load(args.weights / "astrolabe-force.json")
     args.output.mkdir(parents=True, exist_ok=False)
+    if args.archive:
+        args.archive.mkdir(parents=True, exist_ok=False)
     for panel in PANELS:
+        if args.archive and not panel.startswith("posex"):
+            (args.archive / panel).mkdir()
         for name in METHODS:
             (args.output / panel / name).mkdir(parents=True)
     spec = dict(
@@ -485,6 +497,7 @@ if __name__ == "__main__":
         p.add_argument(option, type=Path)
     p.add_argument("--workers", type=int, default=1)
     p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--archive", type=Path, help="Keep unmodified poses for Seabed")
     p.set_defaults(fn=run)
     p = commands.add_parser("verify")
     p.add_argument("--predictions", type=Path)

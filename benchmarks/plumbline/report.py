@@ -6,6 +6,7 @@ from pathlib import Path
 from benchmarks.pareto.study import require
 from .__main__ import PROFILES
 from .compare import summary
+from .resolution import CUTOFFS, thresholds
 from .standings import FAMILIES, table
 
 HERE = Path(__file__).parent
@@ -96,6 +97,25 @@ def render():
         data = cases[row["method"]]
         values = " | ".join(f"{data[key]['hit']:,}" for key in columns)
         lines.append(f"| {name(row)} | {values} |")
+    counts = thresholds([p.with_name(p.name + ".csv.gz") for p in prefixes])
+    lines.extend(
+        [
+            "",
+            "## How close is the first pose?",
+            "",
+            "Every column uses the same first pose, the same 20 physical checks and the "
+            "same 2,772 cases. Only the RMSD threshold changes. The primary endpoint "
+            "remains 2 Å. A tighter tolerance can give a different ordering.",
+            "",
+            "| Method | " + " | ".join(f"≤ {t:g} Å" for t in CUTOFFS) + " |",
+            "|---|" + "---:|" * len(CUTOFFS),
+        ]
+    )
+    for row in rows:
+        values = counts[row["method"]]
+        require(values[CUTOFFS.index(2.0)] == row["valid"], "Inconsistent RMSD table")
+        cells = " | ".join(f"{v:,}" for v in values)
+        lines.append(f"| {name(row)} | {cells} |")
     lines.extend(
         [
             "",

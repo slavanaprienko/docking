@@ -274,6 +274,34 @@ python -m benchmarks.plumbline.membership "$models/membership.csv.gz" \
   --source "$cache" --mixed
 ```
 
+### Surface response and force calibration
+
+Use the 10,000-entry cache from the preceding section to test changes in the contact areas. All three versions use the same 15 measurements of mechanical constraint as Stays. The 48 new coefficients describe the response of the solvent and contact surfaces to a force step (`surge`) or variation among neighboring poses before (`seiche`) and after (`ripple`) the step.
+
+```bash
+for method in surge seiche ripple
+do
+  fit_mechanics "$method" 0 --mechanics --no-wake --response "$method"
+done
+python -m benchmarks.plumbline.backstay validate "$cache" "$W/force.json" "$R/corpus" \
+  "$models/changes.json" "$models"/{cove,stays,surge,seiche,ripple}/full.json \
+  --workers 16 --offset 10000 --count 1600
+```
+
+The force experiment starts with a separate training cache. Retain the coordinates of the poses selected by Tack. Fit on those poses, then test on the validation examples using Cove to select the single candidate whose coordinates each field adjusts. No scoring weights change during that comparison.
+
+```bash
+cache="$R/astrolabe-cache"
+python -m benchmarks.plumbline.backstay prepare "$cache" "$W/force.json" "$W/tack.json" \
+  "$R/corpus" --workers 16 --limit 10000 --vang --retain-xyz
+python -m benchmarks.plumbline.astrolabe fit "$cache" "$R/corpus" "$W/tack.json" \
+  "$W/force.json" "$R/fields" --workers 14 --limit 10000
+python -m benchmarks.plumbline.astrolabe validate "$cache" "$R/corpus" "$W/cove.json" \
+  "$W/force.json" "$R/fields" "$R/precision.json" --workers 16 --offset 10000 --count 1600
+python -m benchmarks.plumbline.resolution precision --cutoff 1 --against leeway/2/average \
+  --source "$R/precision.json" --file "$R/precision.csv.gz"
+```
+
 ## Benchmark inputs and inference
 
 Use the [benchmark suite at the recorded revision](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docs/suite.md) to prepare all panels. Keep the answers on a separate machine. Copy only `work/inputs/` to `$R/inputs/` on the prediction worker. Each problem supplies `protein.pdb`, `query.sdf` and `box.json`. The 2,772 cases include the original and expanded cross-docking panels and the PoseBusters redocking control.

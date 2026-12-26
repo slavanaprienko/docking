@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import capstan
+from . import capstan, seiche
 from .basins import Basins
 from .basis import Terms
 from .rank import expanded, parameter_count, rule
@@ -37,14 +37,31 @@ class Trajectory:
             (1 - fraction) * self.start.matrix + fraction * self.finish.matrix,
         )
 
+    def measurements(self, graph, energy, fraction, policy):
+        terms = self.blend(fraction)
+        response = seiche.active(energy)
+        if response is None:
+            return terms
+        kernel = None
+        if response != "surge":
+            # Preserve nomination order when measuring the geometry kernel.
+            n = len(self.original)
+            bank = Basins(self.original, -np.arange(n), graph=graph, limit=n)
+            d2 = bank.distance2.astype(np.float32).astype(float)
+            kernel = np.exp(-0.5 * d2 / policy.width**2)
+        change = seiche.measure(
+            response, self.start.names, self.start.matrix, self.finish.matrix, kernel
+        )
+        return seiche.append(terms, response, change)
+
     def choose(self, graph, energy, *, fraction, basin, drift, modes=1, logbook=None):
         from .engine import diverse
 
-        terms = self.blend(fraction)
+        policy = rule(basin)
+        terms = self.measurements(graph, energy, fraction, policy)
         values = energy(terms)
         if self.penalty is not None:
             values -= self.penalty
-        policy = rule(basin)
         # Positions in the original search define the population. Overlapping
         # solutions remain different if their final forces happened to coincide.
         bank = Basins(self.original, values, graph=graph, limit=policy.limit)

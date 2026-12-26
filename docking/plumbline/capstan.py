@@ -11,7 +11,7 @@ from scipy.spatial import cKDTree
 
 from docking.refine import physics
 from docking.refine.rigid._native import library
-from . import vang
+from . import seiche, vang
 from .basis import Terms
 from .model import Score
 
@@ -83,8 +83,12 @@ def no_wake(model):
     return not any(k.startswith("wake.") for k in model.weights)
 
 
-def prior(model, *, articulated=False, no_wake=False):
+def prior(model, *, articulated=False, no_wake=False, response=None):
     kept, extra = layout(model.weights, articulated=articulated, no_wake=no_wake)
+    if response:
+        if not no_wake or articulated or extra != TAFFRAIL:
+            raise ValueError("Surface response needs both surfaces and the Stays control")
+        extra += seiche.names(response)
     values = {k: model.weights[k] for k in kept}
     return Score("full", True, values | dict.fromkeys(extra, 0.0))
 
@@ -96,7 +100,10 @@ def select(terms, model):
     keys, extra = layout(
         terms.names, articulated=articulated(model), no_wake=no_wake(model)
     )
-    if set(model.weights) != set(keys + extra):
+    response = seiche.active(model)
+    if response and (extra != TAFFRAIL or not no_wake(model)):
+        raise ValueError("Incorrect bases for surface response")
+    if set(model.weights) != set(keys + extra + seiche.names(response)):
         raise ValueError("Incompatible mechanical score")
     weights = np.array([model.weights.get(n, 0.0) for n in terms.names])
     values = np.einsum("ij,j->i", terms.matrix, weights)

@@ -19,6 +19,52 @@ from .population import batch
 
 
 class Fit(unittest.TestCase):
+    def test_displacement_fit_normalizes_per_query(self):
+        from .astrolabe import gram, sample
+        from docking.plumbline.leeway import NAMES
+
+        rng = np.random.default_rng(19)
+        design = rng.normal(size=(8, 15, len(NAMES)))
+        residual = rng.normal(size=(8, 5, 3))
+        weights = rng.uniform(0.1, 1.0, len(design))
+        coefficients = rng.normal(size=len(NAMES))
+        data = gram(design, residual, weights)
+        vector = np.r_[coefficients, -1.0]
+        delta = (design @ coefficients).reshape(residual.shape) - residual
+        expect = np.average(np.square(delta).sum(2).mean(1), weights=weights)
+        self.assertAlmostEqual(float(vector @ data @ vector), float(expect))
+        np.testing.assert_allclose(data, gram(design, residual, 5 * weights))
+        with self.assertRaises(ValueError):
+            gram(design, residual, -weights)
+        with self.assertRaises(ValueError):
+            sample({"split": "valid"}, root=None, prior=None, corpus=None)
+
+    def test_local_force_training_keeps_stereochemistry_and_bonds(self):
+        from .astrolabe import perturbations
+        from rdkit import Chem
+        from rdkit.Chem import AllChem
+
+        mol = Chem.AddHs(Chem.MolFromSmiles("CCC[C@H](N)C(=O)O"))
+        self.assertEqual(AllChem.EmbedMolecule(mol, randomSeed=17), 0)
+        mol = Chem.RemoveHs(mol)
+        x = mol.GetConformer().GetPositions()
+        samples = perturbations(mol, x, "example")
+        np.testing.assert_array_equal(samples, perturbations(mol, x, "example"))
+        self.assertEqual(samples.shape, (16, len(x), 3))
+        for bond in mol.GetBonds():
+            a, b = bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()
+            np.testing.assert_allclose(
+                np.linalg.norm(samples[:, a] - samples[:, b], axis=1),
+                np.linalg.norm(x[a] - x[b]),
+                atol=1e-8,
+            )
+        for y in samples:
+            copy = Chem.Mol(mol)
+            for index, point in enumerate(y):
+                copy.GetConformer().SetAtomPosition(index, point)
+            Chem.AssignStereochemistryFrom3D(copy, replaceExistingTags=True)
+            self.assertEqual(Chem.MolToSmiles(copy), Chem.MolToSmiles(mol))
+
     def test_physical_equation_is_separate_from_search_context(self):
         from docking.plumbline.model import Score
         from .decompose import partitions
@@ -264,6 +310,20 @@ class Fit(unittest.TestCase):
 
 
 class Verification(unittest.TestCase):
+    def test_physical_checks_hold_at_every_resolution(self):
+        from .resolution import bin_index, CUTOFFS, thresholds
+
+        self.assertEqual(bin_index(None, False), len(CUTOFFS))
+        self.assertEqual(bin_index(0.0, False), len(CUTOFFS))
+        for i, t in enumerate(CUTOFFS):
+            self.assertEqual(bin_index(t, True), i)
+            self.assertEqual(bin_index(np.nextafter(t, np.inf), True), i + 1)
+        with self.assertRaises(ValueError):
+            bin_index(np.nan, True)
+        values = thresholds([Path(__file__).parent / "evidence/guard.csv.gz"])
+        self.assertEqual(values["GNINA default"], (70, 370, 702, 1063, 1322, 1497))
+        self.assertEqual(values["safeguard/first"], (28, 311, 729, 1102, 1341, 1482))
+
     def test_fit_receipts_reconstruct_training_only_digests(self):
         import json
 

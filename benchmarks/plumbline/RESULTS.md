@@ -58,6 +58,34 @@ The original and added columns sum to the total. The additions comprise 463 Pose
 | AutoDock Vina | 501 | 164 | 134 | 124 | 506 | 493 | 13 | 159 |
 | QuickVina 2 | 482 | 162 | 126 | 120 | 500 | 488 | 12 | 144 |
 
+## How close is the first pose?
+
+Every column uses the same first pose, the same 20 physical checks and the same 2,772 cases. Only the RMSD threshold changes. The primary endpoint remains 2 Å. A tighter tolerance can give a different ordering.
+
+| Method | ≤ 0.5 Å | ≤ 1 Å | ≤ 1.5 Å | ≤ 2 Å | ≤ 2.5 Å | ≤ 3 Å |
+|---|---:|---:|---:|---:|---:|---:|
+| `safeguard` | 28 | 311 | 729 | 1,102 | 1,341 | 1,482 |
+| `steered` | 27 | 307 | 734 | 1,102 | 1,354 | 1,492 |
+| `tack` | 27 | 310 | 725 | 1,088 | 1,315 | 1,448 |
+| `shroud` | 27 | 295 | 703 | 1,066 | 1,318 | 1,468 |
+| GNINA default | 70 | 370 | 702 | 1,063 | 1,322 | 1,497 |
+| `reach` | 24 | 311 | 735 | 1,056 | 1,293 | 1,440 |
+| `hybrid` | 24 | 302 | 699 | 1,053 | 1,278 | 1,425 |
+| `caravel` | 27 | 290 | 688 | 1,040 | 1,280 | 1,420 |
+| `rings` | 26 | 272 | 688 | 1,020 | 1,260 | 1,374 |
+| `mixed` | 24 | 292 | 685 | 1,014 | 1,248 | 1,369 |
+| `twin` | 28 | 283 | 681 | 1,010 | 1,223 | 1,364 |
+| `shoal` | 21 | 238 | 639 | 976 | 1,214 | 1,372 |
+| GNINA fast | 64 | 365 | 679 | 976 | 1,154 | 1,275 |
+| `flexible` | 17 | 243 | 607 | 939 | 1,150 | 1,301 |
+| `rigid` | 14 | 240 | 607 | 939 | 1,170 | 1,329 |
+| `full` | 18 | 222 | 584 | 893 | 1,122 | 1,307 |
+| `skiff` | 16 | 202 | 525 | 832 | 1,077 | 1,228 |
+| `core` | 18 | 199 | 514 | 794 | 1,007 | 1,181 |
+| smina | 55 | 249 | 466 | 675 | 847 | 983 |
+| AutoDock Vina | 61 | 264 | 478 | 665 | 846 | 963 |
+| QuickVina 2 | 52 | 253 | 459 | 644 | 824 | 936 |
+
 ## Paired comparison with GNINA default
 
 A win means that the method recovered the first pose and GNINA missed it. A loss is the reverse. The difference gives each case equal weight. The 95% intervals use 10,000 paired bootstrap draws of receptor groups within each benchmark. The last column gives each receptor group equal weight across the whole panel. All differences are in percentage points.

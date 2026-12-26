@@ -192,6 +192,19 @@ Sprit refits Skiff's 94 weights using the mistakes of the initial fit. On the [s
 
 We held the candidates, starting coefficients and training examples fixed. [Before voting or coordinate updates](evidence/balance.csv.gz), equal weighting per example gave 4,019 hits on 11,965 validation cases. The usual partial correction for protein frequency gave 4,000 and the stronger capped correction gave 3,955. The 19-case gain for equal weighting corresponds to +0.16 points (−0.13 to +0.46). We kept the usual weighting.
 
+### Does moving a pose twice improve precision?
+
+The [first force update](evidence/sandbar.bins.csv.gz) helped at every tolerance. The second update traded precision for a small gain near 2 Å. Sandbar used the same winning candidate throughout this experiment, before any averaging of nearby poses.
+
+| Flexible force updates | Within 0.5 Å | Within 1 Å | Within 1.5 Å | Within 2 Å |
+|---|---:|---:|---:|---:|
+| None | 76 | 1,098 | 2,736 | 4,187 |
+| One | **116** | **1,296** | **2,987** | 4,396 |
+| Two | 93 | 1,206 | 2,967 | **4,410** |
+| Three | 66 | 1,092 | 2,883 | 4,384 |
+
+At 2 Å, the second step gained 69 cases and lost 55 (+0.12 points, 95% interval −0.16 to +0.37). At 1 Å it gained 66 and lost 156 (−0.75 points, −1.14 to −0.40). These 11,965 cases measure geometry alone. The [public table](RESULTS.md#how-close-is-the-first-pose) applies the 20 physical checks at each tolerance.
+
 ### Is search or ranking limiting recovery?
 
 We scored every candidate in [11,965 validation cases](evidence/coverage.csv.gz) with the two refitted surface equations. Each count asks whether any candidate in the specified set was within 2 Å, before voting or moving the ligand. Both rows use the same single search.
@@ -252,6 +265,8 @@ python -m benchmarks.plumbline.validation volume
 python -m benchmarks.plumbline.validation substitutions
 python -m benchmarks.plumbline.validation small
 python -m benchmarks.plumbline.validation balance
+python -m benchmarks.plumbline.resolution sandbar --cutoff 1 --against mode/bend1
+python -m benchmarks.plumbline.resolution sandbar --cutoff 2 --against mode/bend1
 ```
 
 The [reader](validation.py) verifies each ordered pair against the registered external validation split. The first cohort contains the validation rows from the first 10,000 entries. The second contains the next 1,600 validation rows. Each column records whether that method met the 2 Å criterion. The pool and top-k columns record whether any candidate in the specified set met it. Those columns are diagnostics and never enter the score. Each interval uses 10,000 paired bootstrap samples over accessions. They describe these data and do not adjust for the number of alternatives tried.

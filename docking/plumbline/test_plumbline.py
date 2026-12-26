@@ -37,6 +37,42 @@ LIGAND = ROOT / "benchmarks/components/BEN.cif"
 
 
 class Contract(unittest.TestCase):
+    def test_surface_response_matches_explicit_area_changes(self):
+        from . import nacre, cove, seiche
+
+        order = nacre.NAMES + cove.NAMES
+        x = np.random.default_rng(52).uniform(0, 1, (9, len(order)))
+        y = np.roll(x, 1, axis=0)
+        k = np.exp(-np.subtract.outer(np.arange(9), np.arange(9)) ** 2 / 2.0)
+        before = seiche.measure("seiche", order, x, y, k)
+        after = seiche.measure("ripple", order, x, y, k)
+        response = seiche.measure("surge", order, x, y, None)
+        np.testing.assert_allclose(
+            response, -seiche.measure("surge", order, y, x, None)
+        )
+        for raw, measured in ((x, before), (y, after)):
+            direct = np.square(raw[None, :] - raw[:, None])
+            expected = (direct * k[:, :, None]).sum(1) / k.sum(1, keepdims=True)
+            expected = expected.reshape(9, 2, 2, 8, 6)
+            actual = measured.reshape(9, 2, 2, 2, 6)
+            for j, s in enumerate((slice(2), slice(2, 8))):
+                np.testing.assert_allclose(
+                    actual[:, :, :, j], np.sqrt(expected[:, :, :, s].sum(3)),
+                    rtol=1e-6, atol=1e-7,
+                )
+            perm = np.arange(8, -1, -1)
+            shuffled = seiche.measure(
+                "seiche", order, raw[perm], raw[perm], k[perm][:, perm]
+            )
+            np.testing.assert_allclose(measured[perm], shuffled, atol=1e-7)
+        np.testing.assert_array_equal(
+            seiche.measure("seiche", order, x[:1], y[:1], k[:1, :1]), 0.0
+        )
+        with self.assertRaises(ValueError):
+            seiche.measure("ripple", order, x, y, k[1:])
+        with self.assertRaises(ValueError):
+            seiche.measure("seiche", order[1:], x[:, 1:], y[:, 1:], k)
+
     def test_vang_matches_explicit_contact_jacobian(self):
         from . import vang
         from docking.refine import shearwater
@@ -803,6 +839,72 @@ class AnalyticalTerms(unittest.TestCase):
                 )
         with self.assertRaises(ValueError):
             capstan.prior(model)
+
+    def test_trajectory_response_matches_the_training_matrix(self):
+        from benchmarks.plumbline.backstay import sample
+        from . import capstan, seiche
+        from .backstay import path
+        from .rank import rule
+
+        root = ROOT / "benchmarks/plumbline/weights"
+        force = Leeway.load(root / "force.json")
+        initial = Score.load(root / "cove.json")
+        case = Input(RECEPTOR, "A", LIGAND, self.graph, self.center, np.full(3, 20.0))
+        policy = rule("mode")
+        reference = path(case, self.pool, initial, force, limit=policy.limit)
+        n = len(reference.ids)
+        distances = Basins(
+            reference.original, -np.arange(n), graph=case.graph, limit=n
+        ).distance2
+        field = capstan.measure(case, reference.corrected)
+        spec = dict(names=reference.start.names, signature=reference.start.signature)
+        row = {"pair": "example", "split": "train"}
+        with TemporaryDirectory() as tmp:
+            d = Path(tmp) / "candidates"
+            d.mkdir()
+            np.savez(
+                d / "example.npz", pair="example", signature=spec["signature"],
+                start=reference.start.matrix, finish=reference.finish.matrix,
+                distances=distances.astype(np.float32), constraints=field,
+                labels=np.tile(np.linspace(0.5, 3.0, n), (2, 1)),
+            )
+            for kind in seiche.KINDS:
+                initial_control = capstan.prior(initial, no_wake=True, response=kind)
+                self.assertEqual(
+                    parameter_count(
+                        initial_control, basin="mode", force=force, drift=True,
+                        fraction=0, current="unbiased", cofactors=True, strain_guard=True,
+                    ), 999,
+                )
+                model = replace(
+                    initial_control,
+                    weights=initial_control.weights | dict.fromkeys(seiche.names(kind), 0.5),
+                )
+                state = path(case, self.pool, model, force, limit=policy.limit)
+                # Compare both paths on identical coordinates. A model can
+                # change the nominated 128 by leaving out the agreement terms.
+                shared = replace(
+                    state,
+                    ids=reference.ids,
+                    original=reference.original,
+                    corrected=reference.corrected,
+                    start=capstan.attach(reference.start, field, no_wake=True),
+                    finish=capstan.attach(reference.finish, field, no_wake=True),
+                )
+                _, design, *_ = sample(
+                    row, root=Path(tmp), spec=spec, rule=policy, fraction=0,
+                    mechanics=True, no_wake=True, response=kind,
+                )
+                measured = shared.measurements(case.graph, model, 0, policy)
+                np.testing.assert_allclose(design, measured.matrix, rtol=1e-6, atol=1e-7)
+                self.assertEqual(set(model.weights), set(measured.names))
+                coords, ids, scores, _ = state.choose(
+                    case.graph, model, fraction=0, basin="mode", drift=True
+                )
+                self.assertEqual(len(ids), 1)
+                self.assertTrue(np.isfinite(scores).all() and np.isfinite(coords).all())
+        with self.assertRaises(ValueError):
+            capstan.prior(initial, response="surge")
 
     def test_vang_scoring_agrees_with_cached_fit_terms(self):
         from . import capstan

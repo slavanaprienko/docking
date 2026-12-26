@@ -107,6 +107,35 @@ BACKSTAY = {
     )
     for step in ("start", "average", "finish")
 }
+
+
+def competing_poses(filename, names):
+    """Record whether the pool, shortlist and final choice contained a hit."""
+    return {"pool": (filename, "pool")} | {
+        name + "_" + label: (filename, name + "/" + key)
+        for name in names
+        for label, key in (
+            ("available", "available"),
+            ("raw", "raw"),
+            ("start", "start/mode"),
+            ("average", "average/mode"),
+            ("finish", "finish/mode"),
+        )
+    }
+
+
+RIGGING = competing_poses(
+    "rigging", ("tack10", "pennant10", "jib10", "jibraw", "shackle", "downhaul")
+)
+PILOT_TF = competing_poses(
+    "pilot-tf", ("covetack", "spar10", "taffrail10", "taffrailstart", "stays10", "vang10")
+)
+FULL_TF = competing_poses(
+    "test-tf", ("covetack", "spar", "taffrail", "taffrailraw", "stays", "vang")
+)
+SEICHE = competing_poses(
+    "trials", ("covetack", "stays10", "surge", "seiche", "ripple")
+)
 NOMINATIONS = {
     name + "_" + step: ("testlaunch", name + "/" + step)
     for name in ("tack10", "pennant10", "jib10")
@@ -243,6 +272,10 @@ STUDIES = {
     "substitutions": SUBSTITUTIONS,
     "small": SMALL,
     "balance": BALANCE,
+    "rigging": RIGGING,
+    "taffrail": PILOT_TF,
+    "scale_tf": FULL_TF,
+    "seiche": SEICHE,
 }
 LARGE = {
     "scale", "calibration", "surface", "decompose", "voting", "contour",
@@ -400,6 +433,41 @@ if __name__ == "__main__":
                 "jib10_start",
             )
         ] + [("pennant10_start", "jib10_start")]
+    elif args.study in {"rigging", "taffrail", "scale_tf", "seiche"}:
+        comparisons = {
+            "rigging": (
+                ("tack10", "pennant10"), ("pennant10", "jib10"),
+                ("jib10", "jibraw"), ("jibraw", "shackle"),
+                ("shackle", "downhaul"), ("jib10", "downhaul"),
+            ),
+            "taffrail": (
+                ("covetack", "spar10"), ("spar10", "taffrail10"),
+                ("taffrail10", "taffrailstart"), ("taffrailstart", "stays10"),
+                ("stays10", "vang10"), ("covetack", "vang10"),
+            ),
+            "scale_tf": (
+                ("covetack", "spar"), ("spar", "taffrail"),
+                ("taffrail", "taffrailraw"), ("taffrailraw", "stays"),
+                ("stays", "vang"), ("covetack", "vang"),
+            ),
+            "seiche": (
+                ("stays10", "surge"), ("stays10", "seiche"),
+                ("stays10", "ripple"), ("seiche", "ripple"),
+            ),
+        }[args.study]
+        for key in observations["pool"]:
+            for model in {m for pair in comparisons for m in pair}:
+                if not (
+                    observations[model + "_raw"][key][1]
+                    <= observations[model + "_available"][key][1]
+                    <= observations["pool"][key][1]
+                ):
+                    raise ValueError("First pose or shortlist inconsistent with pool")
+        pairs = [
+            (a + "_" + step, b + "_" + step)
+            for a, b in comparisons
+            for step in ("available", "raw", "start")
+        ]
     elif args.study == "water":
         pairs = [
             ("jetty" + fit + "_" + step, "littoral" + fit + "_" + step)

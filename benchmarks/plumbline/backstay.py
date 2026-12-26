@@ -19,7 +19,7 @@ from rdkit import RDLogger
 
 from benchmarks.box.generate import target, train_box
 from benchmarks.cpu.frontier.generate_sieve import independent_ligand, label_rmsd
-from docking.plumbline import capstan
+from docking.plumbline import capstan, seiche
 from docking.plumbline.backstay import path
 from docking.plumbline.basins import Basins
 from docking.plumbline.basis import Terms
@@ -78,12 +78,16 @@ def reference(row, original, corpus):
     return target(corpus, query, donor, original, elements)
 
 
-def nominate(row, *, corpus, root, energy, force, articulated=False):
+def nominate(row, *, corpus, root, energy, force, articulated=False, retain_xyz=False):
     if row["split"] != "train":
         raise ValueError("Validation pairs cannot enter the fit")
     key = row["pair"]
     dest = root / "candidates" / (key + ".npz")
     if dest.exists():
+        if retain_xyz:
+            with np.load(dest) as data:
+                if "xyz" not in data:
+                    raise ValueError("Archived candidates do not contain coordinates")
         return key, "cached"
     try:
         case, original = request(row, corpus, root)
@@ -109,6 +113,7 @@ def nominate(row, *, corpus, root, energy, force, articulated=False):
             constraints=constraints,
             distances=bank.distance2.astype(np.float32),
             labels=dist.reshape(2, m),
+            **({"xyz": state.original} if retain_xyz else {}),
         )
         spec = root / "terms.json"
         if not spec.exists():
@@ -159,6 +164,7 @@ def prepare(args):
         energy=energy,
         force=force,
         articulated=args.vang,
+        retain_xyz=args.retain_xyz,
     )
     start = perf_counter()
     counts = Counter()
@@ -197,6 +203,7 @@ def sample(
     mechanics=False,
     articulated=False,
     no_wake=False,
+    response=None,
 ):
     if row["split"] != "train":
         raise ValueError("Nontraining row")
@@ -211,24 +218,31 @@ def sample(
         if len(y) < 2 or np.ptp(y) < 0.25 or y.min() > 4:
             return None
         d2 = z["distances"].astype(float)
-        matrix = (1 - fraction) * z["start"] + fraction * z["finish"]
+        kernel = np.exp(-0.5 * d2 / rule.width**2)
+        start, finish = z["start"], z["finish"]
+        matrix = (1 - fraction) * start + fraction * finish
+        if response and (not mechanics or not no_wake or articulated):
+            raise ValueError("Expected the Stays control for a surface response")
         if mechanics:
             field = z["constraints"]
             if not articulated:
                 field = field[:, : len(capstan.NAMES)]
-            matrix = capstan.attach(
+            terms = capstan.attach(
                 Terms(tuple(spec["names"]), matrix),
                 field,
                 articulated=articulated,
                 no_wake=no_wake,
-            ).matrix
+            )
+            if response:
+                columns = seiche.measure(response, spec["names"], start, finish, kernel)
+                terms = seiche.append(terms, response, columns)
+            matrix = terms.matrix
     if (
         not np.isfinite(matrix).all()
         or not np.isfinite(y).all()
         or not np.isfinite(d2).all()
     ):
         raise ValueError("Non-finite training values")
-    kernel = np.exp(-0.5 * d2 / rule.width**2)
     repeated = np.exp(-0.5 * d2 / rule.duplicate**2).sum(0) ** rule.attenuation
     return row, matrix, y, kernel.astype(np.float32), repeated
 
@@ -237,6 +251,8 @@ def fit(args):
     initial, force = Score.load(args.model), Leeway.load(args.force)
     if (args.vang or args.no_wake) and not args.mechanics:
         raise ValueError("Vang and its control require a mechanical score")
+    if args.response and (not args.no_wake or args.vang):
+        raise ValueError("A surface response uses --mechanics --no-wake without Vang")
     config = json.loads((args.root / "setup.json").read_bytes())
     recipe = settings(args.model, args.force, articulated="vang" in config)
     if config != recipe or (args.vang and "vang" not in recipe):
@@ -254,8 +270,10 @@ def fit(args):
     ]
     if args.mechanics:
         kept, extra = capstan.layout(names, articulated=args.vang, no_wake=args.no_wake)
-        names = kept + extra
-        initial = capstan.prior(initial, articulated=args.vang, no_wake=args.no_wake)
+        names = kept + extra + seiche.names(args.response)
+        initial = capstan.prior(
+            initial, articulated=args.vang, no_wake=args.no_wake, response=args.response
+        )
     rule = RULES[args.basin]
     total = parameter_count(initial, force=force, basin=args.basin, drift=True) + 1
     rows = [r for r in roster()[: args.limit] if r["split"] == "train"]
@@ -273,12 +291,15 @@ def fit(args):
         mechanics=args.mechanics,
         articulated=args.vang,
         no_wake=args.no_wake,
+        response=args.response,
     )
     if args.vang or args.no_wake:
         additions = [k for k in additions if k != "wake"]
     args.add = additions + (["capstan"] if args.mechanics else [])
     if args.vang:
         args.add.append("vang")
+    if args.response:
+        args.add.append(args.response)
     optimize(
         args,
         initial,
@@ -392,6 +413,8 @@ if __name__ == "__main__":
             q.add_argument("--limit", type=int, default=10000)
         if name in ("prepare", "validate"):
             q.add_argument("corpus", type=Path)
+        if name == "prepare":
+            q.add_argument("--retain-xyz", action="store_true")
         if name in ("fit", "validate"):
             q.add_argument("out", type=Path)
         if name == "fit":
@@ -402,6 +425,7 @@ if __name__ == "__main__":
             q.add_argument("--pennant", action="store_true")
             q.add_argument("--mechanics", action="store_true")
             q.add_argument("--no-wake", action="store_true")
+            q.add_argument("--response", choices=seiche.KINDS)
             q.add_argument("--ridge", type=float, default=0.075)
             q.add_argument("--marginal", type=float, default=0.70)
             q.add_argument("--steps", type=int, default=100)

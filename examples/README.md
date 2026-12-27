@@ -4,6 +4,18 @@ Follow [installation](../docs/installation.md) and run from the source root with
 
 ## Plumbline CPU
 
+Dock benzamidine in a known trypsin pocket with Leyden. The protein and the query are separate inputs. The box dimensions are full lengths in ångströms.
+
+```sh
+./bin/docking plumbline leyden \
+  --receptor benchmarks/structures/3PTB.cif --chain A \
+  --ligand benchmarks/components/BEN.cif \
+  --center -1.759 14.461 16.916 --size 20 20 20 \
+  --out build/leyden.sdf --explain > build/leyden.json
+```
+
+[Prepare the receptor once](../benchmarks/plumbline/galvani/README.md#reuse-a-receptor) if you plan to dock more queries. To compare against Sprit, keep the same inputs and change the profile.
+
 ```sh
 ./bin/docking plumbline sprit \
   --receptor benchmarks/structures/3PTB.cif --chain A \

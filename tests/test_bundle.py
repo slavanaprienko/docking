@@ -55,6 +55,28 @@ class BundleTests(unittest.TestCase):
         replica = module.bundle(self.source, self.native, self.root / "repeat")
         self.assertEqual(packaged.read_bytes(), replica.read_bytes())
 
+    def test_leyden_tool_requires_target_platform_and_notices(self):
+        reduce = self.root / "reduce"
+        reduce.write_bytes(self.built["bin/docking"] + b"reduce")
+        with self.assertRaisesRegex(ValueError, "third-party"):
+            module.bundle(self.source, self.native, self.output, reduce)
+        for name in ("reduce/LICENSE", "reduce/NOTICE", "reduce/libpdb/LICENSE.txt",
+                     "reduce/toolclasses/LICENSE.txt", "reduce/reduce_src/LICENSE.txt",
+                     "pdb2pqr/AMBER.DAT", "pdb2pqr/COPYING"):
+            self.src["third_party/" + name] = b"test"
+        archive(self.source, self.src)
+        bad = self.root / "foreign"
+        bad.write_bytes(bytes.fromhex("cf fa ed fe 0c 00 00 01"))
+        with self.assertRaisesRegex(ValueError, "Wrong Reduce executable"):
+            module.bundle(self.source, self.native, self.output, bad)
+        packaged = module.bundle(self.source, self.native, self.output, reduce)
+        with tarfile.open(packaged) as result:
+            entries = module.files(result, packaged.name.removesuffix(".tar.gz"))
+            item = entries["build/reduce"]
+            self.assertEqual(item.mode, 0o755)
+            self.assertEqual(item.mtime, 45)
+            self.assertEqual(module.data(result, item), reduce.read_bytes())
+
     def test_mismatched_model_platform_and_extra_payload(self):
         for name in ("share/docking/weights/pose-pool.fdpose", "bin/docking", "../stale-data"):
             archive(self.native, {**self.built, name: b"unexpected"})

@@ -7,6 +7,7 @@ each configuration to the corresponding record in the timing study.
 
 from argparse import ArgumentParser
 from pathlib import Path
+import sys
 
 from docking.plumbline.__main__ import add_inputs, add_settings, run
 
@@ -66,6 +67,8 @@ PROFILES = {
     "lanyard": ("lanyard", *THREE, *PROTECT),
     "sandbar": ("sandbar", *THREE, *PROTECT),
 }
+# Leyden also needs a receptor field cache and a separate nomination equation.
+MEASURED = (*PROFILES, "leyden")
 
 
 def settings(name, namespace=None):
@@ -80,18 +83,24 @@ def settings(name, namespace=None):
 
 
 def main(argv=None, *, prog=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in ("leyden", "prepare"):
+        from docking.plumbline.leyden import main as leyden
+
+        return leyden(argv, prog=prog)
     p = ArgumentParser(
         prog=prog,
         description="Dock one query in a numerical search box on one CPU thread. "
         "Supply a receptor, a ligand and the center and dimensions in ångströms.",
-        epilog="All measured profiles include " + ", ".join(sorted(PROFILES)) + ".",
+        epilog="Run 'plumbline prepare --help' to reuse a receptor with Leyden. "
+        "Other profiles include " + ", ".join(sorted(PROFILES)) + ".",
         allow_abbrev=False,
     )
     p.add_argument(
         "profile",
         metavar="PROFILE",
         choices=sorted(PROFILES),
-        help="Start with lanyard (969 parameters), lugwall (498) or sprit (100)",
+        help="Start with leyden for accuracy, lugwall for speed or sprit for a small score",
     )
     p.add_argument(
         "--modes",

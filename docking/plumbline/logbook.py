@@ -15,17 +15,27 @@ def explain(model, terms, kept, ids, values, scores, *, policy=None, fraction=No
     blending or pooling. The reported gap is independent of additive shifts
     in the voted scores. Later geometry changes do not affect this decision.
     """
-    order = np.argsort(-values, kind="stable")
-    first = int(ids[0])
-    if first != int(np.argmax(scores)):
-        raise ValueError("First pose does not maximize the decision score")
-    selected = [first, *(int(j) for j in order[:2] if j != first)][:2]
+    selected = rivals(ids, values, scores)
     x = project(Terms(terms.names, terms.matrix[selected]), model.family, model.use_box)
     if set(x.names) != set(model.weights):
         raise ValueError("Decision measurements differ from model inputs")
     weights = np.array([model.weights[k] for k in x.names], dtype=float)
-    products = x.matrix * weights
     linear = model(Terms(terms.names, terms.matrix[selected]))
+    return report(x, weights, linear, selected, kept, values, scores, policy, fraction)
+
+
+def rivals(ids, values, scores):
+    order = np.argsort(-values, kind="stable")
+    first = int(ids[0])
+    if first != int(np.argmax(scores)):
+        raise ValueError("First pose does not maximize the decision score")
+    return [first, *(int(j) for j in order[:2] if j != first)][:2]
+
+
+def report(x, weights, linear, selected, kept, values, scores, policy, fraction=None):
+    """Check the term totals and separate contact, cofactor and vote effects."""
+    order = np.argsort(-values, kind="stable")
+    products = x.matrix * weights
     poses = []
     for j, i in enumerate(selected):
         total = float(linear[j])

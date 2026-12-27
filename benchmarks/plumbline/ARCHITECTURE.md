@@ -6,6 +6,12 @@ Both choices matter. On [11,965 validation cases](VALIDATION.md), giving 16 phys
 
 The search and the scoring equation have different jobs. The search tries many orientations, locations and conformations. The equation decides which merit a closer look. Nearby candidates then vote for a binding mode, and a second set of coefficients can make small adjustments to the ligand.
 
+## How Leyden ranks a shortlist
+
+[Leyden](galvani/README.md) uses the three-grid search described below. The 410-coefficient Lugsail equation selects up to 128 candidates after applying the cofactor penalty. The second equation changes the contact weights on those candidates and adds 10 electrostatic and 13 polar contact terms. The vote uses the new scores on the original coordinates. Leyden applies two bounded force updates using the [Astrolabe coefficients](weights/astrolabe-force.json) and averages the local motion of related poses before writing each selected mode.
+
+For a pose with contact measurements $x$, electrostatic and hydrogen measurements $z$ and cofactor penalty $c$, the shortlist score is $s = w^T x - c$. The score before voting is $s + d^T x + b^T z$. The first stage still needs $w$ on its own. The [parameter count](../../docking/plumbline/leyden.py) therefore includes both $w$ and $d$, even though they multiply the same measurements. The explanation reports these contributions separately.
+
 ## Inside the 969-parameter model
 
 Lanyard asks how well a ligand fits **both the pocket and its own chemical structure**. A pose can make excellent contacts with the protein by folding the ligand into a strained conformation. [Catenary](../../docking/plumbline/catenary.py) measures that cost while each candidate is still competing for first place. The later strain check can adjust the selected pose but cannot change which candidate won.
@@ -161,6 +167,7 @@ The 847-term starting score measures radial contacts, solvent exposure and direc
 | Schooner | 413 | 68 | 14 | 495 |
 | Lugwall | 410 | 68 | 20 | 498 |
 | Flotilla | 410 | 68 | 24 | 502 |
+| Leyden | 410 + 433 | 68 | 20 | 931 |
 | Lanyard | 881 | 68 | 20 | 969 |
 | Compass Rose | 881 | 68 | 22 | 971 |
 | Convoy, Fleet and Regulus | 881 | 68 | 24 | 973 |

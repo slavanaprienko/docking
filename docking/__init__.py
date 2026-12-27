@@ -1,3 +1,3 @@
 """Input preparation and command-line interface for the Docking engine."""
 
-__version__ = "0.18.0"
+__version__ = "0.19.0"

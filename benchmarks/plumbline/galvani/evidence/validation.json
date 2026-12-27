@@ -1,0 +1,28 @@
+{
+  "data": "b65c97d6d5edd1406e3fd0b801de0fe13ad4033b59f0c77c57638616378dca11",
+  "export": "dc818419e234cf5abbf734b083f1f05df44482549a520e3366a50b4041fa0bec",
+  "fitted": "8abaf5bd38279909f3a0aa8cfd9939a834761829da3663dc9d0f431be90cfb25",
+  "methods": [
+    "meridian",
+    "ions",
+    "amber",
+    "titrate",
+    "built",
+    "oriented",
+    "flipped",
+    "network",
+    "combined",
+    "separate",
+    "recalibrated",
+    "recalibrated_network",
+    "recalibrated_combined",
+    "fixed_charges",
+    "no_flips",
+    "initial_h",
+    "initial_both"
+  ],
+  "model": "009e83ad09bcd898c6cdc7fbd802b5e7d8b06e9086bc963a15fdcffc10b4d4e0",
+  "roster": "be6db59bbd274d5ca6d31f46276e3c4cd6eb3bba72c1384ffe38b83712e3275d",
+  "rows": 11965,
+  "seal": "9f674834a76b199163a558308e5f8851707b35ae6d98e1d7fd83cf60e707f209"
+}

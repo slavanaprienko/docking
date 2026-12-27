@@ -862,7 +862,7 @@ class Verification(unittest.TestCase):
         from docking.plumbline.rank import rule
         from docking.plumbline.spindrift import Drift
         from docking.plumbline.undertow import CURRENTS
-        from .__main__ import PROFILES, WEIGHTS, settings
+        from .__main__ import MEASURED, WEIGHTS, settings
         from .audit import verify_identity
 
         evidence = Path(__file__).parent / "evidence"
@@ -875,6 +875,9 @@ class Verification(unittest.TestCase):
                 name = key.removesuffix("/first")
                 self.assertNotIn(name, found)
                 found.add(name)
+                if name == "leyden":
+                    self.assertEqual(verify_identity(record, WEIGHTS), 931)
+                    continue
                 config = settings(name)
                 for attr in (
                     "budget",
@@ -913,7 +916,7 @@ class Verification(unittest.TestCase):
                     record["identity"]["forces"],
                 )
                 self.assertLess(verify_identity(record, WEIGHTS), 1000)
-        self.assertEqual(found, set(PROFILES))
+        self.assertEqual(found, set(MEASURED))
 
     def test_cofactor_exclusion_policy_requires_the_matching_wall(self):
         import json

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>Plumbline · Box-only CPU docking</title>
+<title>Docking 0.19 · Box-only CPU docking</title>
 <style>
 :root{--ink:#142d30;--muted:#526669;--accent:#066d63;--orange:#b24a25;--rule:#d6e0dc;--pale:#eff5f1;--card:#fff;--paper:#f6f8f6}
 *{box-sizing:border-box}
@@ -88,10 +88,10 @@ td button{display:flex;align-items:center;gap:9px;color:var(--ink)}
 <main>
 <header>
 <div class="identity"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><g stroke="#066d63" stroke-width="2"><path d="M1 3h30M16 3v14M4 17h24M9 17l7 12 7-12z"/><circle cx="16" cy="10" r="2.5" fill="#066d63"/></g></svg>Plumbline</div>
-<span>Landfall &nbsp; / &nbsp; CPU benchmark results</span>
+<span>Landfall &nbsp; / &nbsp; Docking 0.19</span>
 </header>
 <h1>Box-only molecular docking</h1>
-<p id="intro">Each engine receives the receptor, a query conformer and a search box. A successful first pose falls within 2 Å of the experimental pose and passes all 20 physical checks.</p>
+<p id="intro">Each engine receives a receptor, a query conformer and a search box. For valid poses, all 20 physical checks and the selected RMSD cutoff apply to the first pose. Choose 1 Å to compare the most precise recoveries.</p>
 <div class="filters">
 <label>Timing study<select id="study"></select></label>
 <label>Cases<select id="panel"></select></label>
@@ -141,7 +141,7 @@ td button{display:flex;align-items:center;gap:9px;color:var(--ink)}
 </section>
 <div id="foot">
 <section><h3>How to read the comparison</h3><p>Gained and lost count cases where only one method succeeded. Choose a comparison method in the chart. With equal group weight, the percentages average receptor groups and the counts still show individual cases. Every failed prediction counts as a miss.</p></section>
-<section><h3>What the models use</h3><p>Plumbline uses physical search and fitted scoring equations. Its parameter budget includes score and motion coefficients plus decision settings. It excludes fixed constants in the search and chemistry libraries. The other engines remain visible at every budget. The four Trim profiles use the sealed 0.17 box-only results.</p></section>
+<section><h3>What the models use</h3><p>Plumbline uses physical search and fitted scoring equations. The count includes scoring and motion coefficients plus decision settings. Leyden uses 410 weights to select its shortlist, 433 for rescoring, 68 for motion and 20 other settings. It excludes fixed constants in the search and chemistry libraries. The other engines remain visible at every budget. The four Trim profiles use the sealed 0.17 box-only results.</p></section>
 <section><h3>Which cases overlap?</h3><p>The original and added cases partition the full panel. The other filters overlap. Independent pockets use boxes derived from another ligand. Apo receptors have no bound ligand at the site. PoseBusters is a redocking control with boxes centered on the query.</p></section>
 <section><h3>Which ligands are new?</h3><p>“Different query graph” excludes heavy-atom graphs found in the Plumbline training partition. “New ring topology” keeps cyclic queries whose rings and connecting chains have a topology absent from training and validation. Related proteins can remain. These benchmarks informed development.</p></section>
 </div>
@@ -232,8 +232,8 @@ function choose(name) {
   $('hits').textContent=fmt(d.hits)+' of '+fmt(active().n)+' first poses';
   $('time').textContent=sec(d.seconds);
   $('cpu').textContent='EPYC '+d.cpu;
-  $('fit').textContent=d.count?d.fit:'External';
-  $('settings').textContent=d.count?d.count-d.fit:'External';
+  $('fit').textContent=d.count?d.fit:'Other model';
+  $('settings').textContent=d.count?d.count-d.fit:'Other model';
   const delta=d.rate-ref.rate;
   $('delta').textContent=d.name===baseline?'Select another method to see the paired difference.':(delta>0?'+':'')+delta.toFixed(2)+' points · '+fmt(d.wins)+' gained and '+fmt(d.losses)+' lost.';
   for(const r of $('body').children) r.classList.toggle('selected',r.dataset.id===name);
@@ -278,7 +278,7 @@ function draw(preserve=false) {
     const bar=document.createElement('span');bar.className='fill'+type;bar.style.width=d.rate+'%';
     track.append(bar);cell.append(track,document.createTextNode(pct(d.rate)));
     r.insertCell().append(cell);
-    for (const value of [fmt(d.hits),sec(d.seconds),d.cpu,d.count||'External',d.name===baseline?'Ref.':fmt(d.wins),d.name===baseline?'Ref.':fmt(d.losses)]) r.insertCell().textContent=value;
+    for (const value of [fmt(d.hits),sec(d.seconds),d.cpu,d.count||'Other model',d.name===baseline?'Ref.':fmt(d.wins),d.name===baseline?'Ref.':fmt(d.losses)]) r.insertCell().textContent=value;
   }
   document.querySelector('.tablewrap').scrollTop=0;
   choose(target);

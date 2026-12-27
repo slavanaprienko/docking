@@ -4,7 +4,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 
 from benchmarks.pareto.study import require
-from .__main__ import PROFILES
+from .__main__ import MEASURED
 from .compare import summary
 from .flexibility import BANDS
 from .resolution import CUTOFFS, thresholds
@@ -13,8 +13,8 @@ from .standings import FAMILIES, table
 HERE = Path(__file__).parent
 REPORT = HERE / "RESULTS.md"
 README = HERE / "README.md"
-FEATURED = ("lanyard", "lugwall", "sprit")
-SELECTED = ("jibwall", "sound", "safeguard", "shoal", "skiff", "dory")
+FEATURED = ("leyden", "lugwall", "sprit")
+SELECTED = ("lanyard", "jibwall", "sound", "safeguard", "shoal", "skiff", "dory")
 
 
 def studies(evidence):
@@ -73,7 +73,7 @@ def results(prefixes):
     paired = summary(files, against="GNINA default", rotors=True)
     cases = paired["results"]
     differences = {v["method"]: v for v in paired["contrasts"]}
-    require(set(differences) == {k + "/first" for k in PROFILES}, "Missing profile")
+    require(set(differences) == {k + "/first" for k in MEASURED}, "Missing profile")
     for row in standings:
         data = cases[row["method"]]
         require(
@@ -93,7 +93,7 @@ def overview(text, rows):
     stop = text.index("\n\n", start)
     lines = text[start:stop].splitlines()[:2]
     chosen = {*FEATURED, *SELECTED}
-    require(chosen.issubset(PROFILES), "Unmeasured profile in overview")
+    require(chosen.issubset(MEASURED), "Unmeasured profile in overview")
     for row in rows:
         method = row["method"]
         if method.endswith("/first"):

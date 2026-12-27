@@ -1,0 +1,24 @@
+panel,valid,rmsd_A,control,method,cases,groups,seeds,before,after,gained,lost,delta_pp,equal_groups_pp,lower_pp,upper_pp
+all,True,2,Lanyard,Leyden,2772,576,1,1209,1247,145,107,1.37085,1.36063,-0.01356,2.76246
+all,True,2,GNINA default,Leyden,2772,576,1,1063,1247,443,259,6.63781,5.56936,2.48755,10.89135
+all,True,2,meridian,Leyden,2772,576,1,1217,1247,95,65,1.08225,0.6795,-0.01491,2.32615
+all,True,2,recalibrated,Leyden,2772,576,1,1208,1247,80,41,1.40693,1.25489,0.49772,2.56247
+all,True,2,recalibrated_combined,Leyden,2772,576,1,1251,1247,5,9,-0.1443,-0.34616,-0.4292,0.10772
+all,True,1,Lanyard,Leyden,2772,576,1,371,483,183,71,4.0404,3.2097,2.59818,5.71471
+all,True,1,GNINA default,Leyden,2772,576,1,370,483,275,162,4.07648,5.02704,1.25398,6.95228
+all,True,1,meridian,Leyden,2772,576,1,447,483,78,42,1.2987,0.60393,0.49358,2.25922
+all,True,1,recalibrated,Leyden,2772,576,1,454,483,53,24,1.04618,0.60711,0.39331,1.7509
+all,True,1,recalibrated_combined,Leyden,2772,576,1,486,483,4,7,-0.10823,0.12282,-0.39999,0.13056
+independent,True,2,Lanyard,Leyden,2229,276,1,945,974,112,83,1.30103,0.07924,-0.31699,2.89329
+independent,True,2,GNINA default,Leyden,2229,276,1,816,974,360,202,7.08838,4.24062,2.60673,11.63449
+independent,True,2,meridian,Leyden,2229,276,1,942,974,78,46,1.43562,1.96358,0.26824,2.79078
+independent,True,2,recalibrated,Leyden,2229,276,1,946,974,60,32,1.25617,1.55384,0.26782,2.53453
+independent,True,2,recalibrated_combined,Leyden,2229,276,1,977,974,4,7,-0.13459,-0.35956,-0.44701,0.14925
+independent,True,1,Lanyard,Leyden,2229,276,1,247,351,148,44,4.66577,3.46617,3.03847,6.67334
+independent,True,1,GNINA default,Leyden,2229,276,1,255,351,210,114,4.30686,4.51588,1.32099,7.40155
+independent,True,1,meridian,Leyden,2229,276,1,321,351,60,30,1.3459,0.78882,0.44177,2.35419
+independent,True,1,recalibrated,Leyden,2229,276,1,331,351,37,17,0.89726,0.18753,0.21021,1.61447
+independent,True,1,recalibrated_combined,Leyden,2229,276,1,355,351,1,5,-0.17945,-0.10599,-0.47934,0.03869
+validation,False,2,meridian,recalibrated_network,11965,181,1,5181,5364,480,297,1.52946,2.05836,0.90281,2.1563
+validation,False,2,recalibrated,recalibrated_network,11965,181,1,5280,5364,229,145,0.70205,0.96884,0.31865,1.06931
+validation,False,2,recalibrated_network,recalibrated_combined,11965,181,1,5364,5363,23,24,-0.00836,0.01296,-0.11996,0.11417

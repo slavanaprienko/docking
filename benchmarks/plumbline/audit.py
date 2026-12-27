@@ -41,7 +41,12 @@ def verify_identity(study, weights):
     ident = study["identity"]
     require(ident["weights"] in files, "No matching energy file")
     energy = Score.load(files[ident["weights"]])
-    require(len(energy.weights) == study["coefficients"], "Mismatched score size")
+    adjustment = 0
+    if "calibration" in ident:
+        from .galvani.receipts import verify_profile
+
+        adjustment = verify_profile(study, weights)
+    require(len(energy.weights) + adjustment == study["coefficients"], "Mismatched score size")
     force = None
     if ident["forces"] is not None:
         require(ident["forces"] in files, "No matching force field")
@@ -123,10 +128,10 @@ def verify_identity(study, weights):
         coverage=coverage,
     )
     require(
-        total == study["total_parameters"],
+        total + adjustment == study["total_parameters"],
         "Parameter count does not match energy files and settings",
     )
-    return total
+    return total + adjustment
 
 
 def verify_rounds(study, row):

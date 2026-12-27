@@ -5,6 +5,7 @@ This directory holds evaluation code, test fixtures, model inputs and archived s
 | Question | Evidence |
 | --- | --- |
 | How far can a box-only CPU engine go with fewer than 1,000 parameters? | [Plumbline results](plumbline/README.md), [architecture](plumbline/ARCHITECTURE.md) and [experiments](plumbline/VALIDATION.md) |
+| How much do partial charges and polar hydrogen positions help? | [Leyden and the matched scoring comparison](plumbline/galvani/README.md) |
 | How do I check the release tables? | [Reproduce the CPU measurements](plumbline/PROTOCOL.md) or check the saved results with `python -m benchmarks.plumbline.publication --check` |
 | How does Trim compare with other engines? | [CPU comparison](trim/COMPARISON.md) and [input checks](trim/README.md) |
 | Which profile should I choose? | [Profiles and search budgets](trim/COMPARISON.md) · [How Trim ranks poses](../docking/refine/README.md) |

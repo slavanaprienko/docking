@@ -1,10 +1,12 @@
 # Docking
 
-Predict how a small molecule binds in a known protein pocket. If you know the coordinates of the pocket, give the engine a receptor, a query ligand and a search box. If you have a co-crystal structure with a different ligand bound there, you can also use that **reference ligand** to guide the search.
+Docking predicts how a small molecule binds in a known protein pocket. Give it a receptor, a query ligand and a search box. If you have a co-crystal structure with a different ligand in the pocket, Trim can also use that **reference ligand** to guide the search.
 
-**Docking 0.18 adds [Plumbline](benchmarks/plumbline/README.md), a CPU engine that uses only the box to locate the pocket.** Its most accurate profile, Lanyard, recovered **1,209 valid first poses in 2,772 cases (43.6%)**, compared with **1,063 (38.3%) for GNINA default**. Lanyard has 949 fitted coefficients and 20 settings. It uses no neural networks or decision trees.
+**Docking 0.19 introduces [Leyden](benchmarks/plumbline/galvani/README.md), a box-only CPU profile for Plumbline.** Across 2,772 cases, Leyden recovered **1,247 physically valid first poses within 2 Å** of the experimental pose. GNINA default recovered 1,063. Leyden had more hits on all five benchmarks.
 
-[Download 0.18.0](https://github.com/slavanaprienko/docking/releases/tag/v0.18.0) · [Run an example](#install-and-run) · [Interactive CPU results](https://github.com/slavanaprienko/docking/releases/download/v0.18.0/docking-0.18.0-cpu.html) · [Results CSV](https://github.com/slavanaprienko/docking/releases/download/v0.18.0/docking-0.18.0-cpu.csv) · [Research guide](#research-guide)
+The biggest change was at **1 Å**. Leyden recovered **483** valid first poses at that distance, up from **371** with Lanyard, the previous best Plumbline profile. Both run on one CPU thread without neural networks.
+
+[Download 0.19.0](https://github.com/slavanaprienko/docking/releases/tag/v0.19.0) · [Run an example](#install-and-run) · [Interactive CPU results](https://github.com/slavanaprienko/docking/releases/download/v0.19.0/docking-0.19.0-cpu.html) · [Results CSV](https://github.com/slavanaprienko/docking/releases/download/v0.19.0/docking-0.19.0-cpu.csv) · [Research guide](#research-guide)
 
 ## How well can we dock with just a box?
 
@@ -12,35 +14,36 @@ For each case, all engines started with the same receptor, query conformer and b
 
 <!-- timing -->
 
-| Box-only CPU method | Valid first poses | Recovery | Mean s | Median s | AMD EPYC |
+| Box-only CPU method | Valid ≤2 Å | Valid ≤1 Å | Mean s | Median s | AMD EPYC |
 |---|---:|---:|---:|---:|---:|
-| Plumbline Lanyard | 1,209 | 43.6% | 7.95 | 7.58 | 7713 |
-| Plumbline Lugwall | 1,190 | 42.9% | 7.68 | 7.35 | 7713 |
-| Trim Deep | 1,088 | 39.2% | 3.44 | 3.38 | 9654 |
-| GNINA default | 1,063 | 38.3% | 52.78 | 45.41 | 9575F |
-| Trim Cruise | 1,060 | 38.2% | 2.10 | 2.02 | 9654 |
-| Plumbline Shoal | 976 | 35.2% | 3.58 | 3.48 | 7713 |
-| GNINA fast | 976 | 35.2% | 36.63 | 29.05 | 9575F |
-| Plumbline Sprit | 971 | 35.0% | 4.92 | 4.51 | 7713 |
-| Trim Scout | 901 | 32.5% | 1.72 | 1.65 | 9654 |
-| smina | 675 | 24.4% | 43.26 | 30.58 | 9575F |
-| AutoDock Vina | 665 | 24.0% | 53.18 | 29.40 | 9575F |
-| QuickVina 2 | 644 | 23.2% | 22.13 | 18.91 | 9575F |
-| Trim Sprint | 439 | 15.8% | 1.21 | 1.15 | 9654 |
+| **Plumbline Leyden** | 1,247 (45.0%) | 483 (17.4%) | 8.32 | 7.98 | 7713 |
+| Plumbline Lanyard | 1,209 (43.6%) | 371 (13.4%) | 7.95 | 7.58 | 7713 |
+| Plumbline Lugwall | 1,190 (42.9%) | 340 (12.3%) | 7.68 | 7.35 | 7713 |
+| Trim Deep | 1,088 (39.2%) | 349 (12.6%) | 3.44 | 3.38 | 9654 |
+| GNINA default | 1,063 (38.3%) | 370 (13.3%) | 52.78 | 45.41 | 9575F |
+| Trim Cruise | 1,060 (38.2%) | 326 (11.8%) | 2.10 | 2.02 | 9654 |
+| Plumbline Shoal | 976 (35.2%) | 238 (8.6%) | 3.58 | 3.48 | 7713 |
+| GNINA fast | 976 (35.2%) | 365 (13.2%) | 36.63 | 29.05 | 9575F |
+| Plumbline Sprit | 971 (35.0%) | 256 (9.2%) | 4.92 | 4.51 | 7713 |
+| Trim Scout | 901 (32.5%) | 241 (8.7%) | 1.72 | 1.65 | 9654 |
+| smina | 675 (24.4%) | 249 (9.0%) | 43.26 | 30.58 | 9575F |
+| AutoDock Vina | 665 (24.0%) | 264 (9.5%) | 53.18 | 29.40 | 9575F |
+| QuickVina 2 | 644 (23.2%) | 253 (9.1%) | 22.13 | 18.91 | 9575F |
+| Trim Sprint | 439 (15.8%) | 100 (3.6%) | 1.21 | 1.15 | 9654 |
 
 <!-- /timing -->
 
 Each command used one CPU thread. The clock includes startup, internal preparation, search, ranking and writing the poses. It excludes external input conversion and evaluation. We timed the 2,766 cases that reached the timer for every program. All 2,772 count toward accuracy. Plumbline and Trim ran 16 commands concurrently, the external engines 32. The last column identifies the processor. Hardware and load differed, so the times describe the runs we measured. [Timing protocol](benchmarks/plumbline/README.md#how-we-measured-performance)
 
-**Where the advantage came from.** Lanyard placed 1,239 first poses within 2 Å, compared with GNINA’s 1,131. The physical checks rejected 30 of those Lanyard poses and 68 of GNINA’s. That accounts for the 146 extra successes. At the tighter cutoff of 1 Å with the same checks, they were nearly tied at 371 and 370.
+Leyden placed 1,272 first poses within 2 Å. The physical checks rejected 25 of them. For GNINA default, the corresponding counts were 1,131 and 68. On the **2,229 cross-docks where a different ligand defined the box**, Leyden recovered 974 valid first poses and GNINA recovered 816.
 
-The table shows selected Plumbline profiles and the four standard Trim profiles. The [complete CPU results](benchmarks/plumbline/RESULTS.md) cover all 41 measured Plumbline configurations. The [interactive comparison](https://github.com/slavanaprienko/docking/releases/download/v0.18.0/docking-0.18.0-cpu.html) runs offline in a browser. Choose a benchmark, compare two profiles and see how many cases each recovered that the other missed.
+The [complete Plumbline results](benchmarks/plumbline/RESULTS.md) cover 42 profiles. The [offline viewer](https://github.com/slavanaprienko/docking/releases/download/v0.19.0/docking-0.19.0-cpu.html) lets you choose a benchmark, change the RMSD threshold and see how many cases one method recovered and the other missed. [How the boxes were defined](#what-information-did-the-engines-receive) · [How to interpret these development results](#how-much-confidence-should-we-place-in-the-lead)
 
 ## Which engine should I use?
 
 | What you have or want to learn | Where to start |
 |---|---|
-| One query, a box and a CPU | `./bin/docking plumbline lanyard` for the highest observed box-only recovery |
+| One query, a box and a CPU | `./bin/docking plumbline leyden` for the highest measured box-only recovery |
 | An equation small enough to inspect term by term | `./bin/docking plumbline sprit` for 100 parameters, or `lugwall` for 498. Add `--explain` to inspect a decision. |
 | A ligand library and a box | `./bin/docking cpu --profile cruise` for Trim’s library workflow |
 | A reference ligand in the receptor’s coordinate frame | `./bin/docking cpu --profile deep --site reference.sdf` for reference-guided Trim |
@@ -49,7 +52,7 @@ The table shows selected Plumbline profiles and the four standard Trim profiles.
 
 ## Install and run
 
-Download the complete package for [Linux x86-64](https://github.com/slavanaprienko/docking/releases/download/v0.18.0/docking-0.18.0-Linux-x86_64.tar.gz) or [macOS on Apple Silicon](https://github.com/slavanaprienko/docking/releases/download/v0.18.0/docking-0.18.0-Darwin-arm64.tar.gz). [Verify and unpack the archive or build from source](docs/installation.md). Then run these commands in the package directory. Both CPU engines use the same Python environment.
+Download the complete package for [Linux x86-64](https://github.com/slavanaprienko/docking/releases/download/v0.19.0/docking-0.19.0-Linux-x86_64.tar.gz) or [macOS on Apple Silicon](https://github.com/slavanaprienko/docking/releases/download/v0.19.0/docking-0.19.0-Darwin-arm64.tar.gz). [Verify and unpack the archive or build from source](docs/installation.md). Then run these commands in the package directory. Both CPU engines use the same Python environment.
 
 ```sh
 python3.12 -m venv build/.venv
@@ -63,14 +66,14 @@ python -m pip install -r benchmarks/requirements-cpu.txt
 The example places benzamidine in a 20 Å box in trypsin. The receptor and a separate ligand definition are included. This is an installation check.
 
 ```sh
-./bin/docking plumbline lanyard \
+./bin/docking plumbline leyden \
   --receptor benchmarks/structures/3PTB.cif --chain A \
   --ligand benchmarks/components/BEN.cif \
   --center -1.759 14.461 16.916 --size 20 20 20 \
-  --out build/lanyard.sdf --explain > build/decision.json
+  --out build/leyden.sdf --explain > build/decision.json
 ```
 
-Open `build/lanyard.sdf` in a molecular viewer alongside `benchmarks/structures/3PTB.cif`. The SDF contains up to nine poses in rank order. To write just the winner, use `--modes 1` and a fresh output path.
+Open `build/leyden.sdf` in a molecular viewer alongside `benchmarks/structures/3PTB.cif`. The SDF contains up to nine poses in rank order. To write just the winner, use `--modes 1` and a fresh output path.
 
 `build/decision.json` records the search settings, candidate count, selected indices and parameter count. The explanation compares the winner with its strongest rival before voting. Print the five terms that contributed most to the score difference.
 
@@ -86,6 +89,21 @@ PY
 ```
 
 For your own query, use a PDB or mmCIF receptor and a single ligand, for example one SMILES record or one molecule in an SDF. The three values after `--center` are Cartesian coordinates in the receptor frame. The three values after `--size` are the full edge lengths in ångströms. Use a starting conformer prepared independently of the experimental pose you want to predict.
+
+### Reuse a receptor with Leyden
+
+Leyden assigns fixed charges and orients polar hydrogens before it reads the query. You can save that calculation when several ligands share a receptor. The cache also stores the chain selection. Supply the box with each query.
+
+```sh
+./bin/docking plumbline prepare --receptor benchmarks/structures/3PTB.cif \
+  --chain A --out build/trypsin
+./bin/docking plumbline leyden --receptor build/trypsin \
+  --ligand benchmarks/components/BEN.cif \
+  --center -1.759 14.461 16.916 --size 20 20 20 \
+  --out build/cached.sdf
+```
+
+The two commands above should give the same poses as the direct example. The benchmark times include fresh preparation for every query. [Cache contents and scoring details](benchmarks/plumbline/galvani/README.md) · [Third-party software and charge data](third_party/README.md)
 
 ### Dock a library with Trim
 
@@ -122,21 +140,22 @@ Here are three ways to specify the pocket for your own library. Replace the coor
 
 ### Can a small scoring equation compete with a neural ranker?
 
-Plumbline separates two problems. A physics-inspired search explores where the ligand could fit. A supervised linear model learns which contacts and conformations tend to distinguish the experimental pose from other candidates for that same molecule.
+Plumbline searches for plausible poses using a physics-inspired energy function. We fitted linear equations to distinguish poses that match the experimental structure from other poses of the same molecule. You can inspect each term with `--explain`.
 
-| Plumbline profile | Pose coefficients | Motion coefficients | Settings | Total | Valid first poses |
+| Plumbline profile | Pose coefficients | Motion coefficients | Settings | Total | Valid first poses ≤2 Å |
 |---|---:|---:|---:|---:|---:|
+| Leyden | 410 + 433 | 68 | 20 | 931 | 1,247 |
 | Lanyard | 881 | 68 | 20 | 969 | 1,209 |
 | Lugwall | 410 | 68 | 20 | 498 | 1,190 |
 | Sprit | 94 | 0 | 6 | 100 | 971 |
 
-**Lugwall recovered only 19 fewer poses than Lanyard.** Both use the same search, voting rule and coordinate updates. Lugwall shares weights across chemical environments. Sprit runs a single search and skips the learned coordinate updates. Its 100 parameters recovered 306 more poses than AutoDock Vina and five fewer than GNINA fast.
+**What changed in Leyden?** A hydrogen bond depends on the direction of the hydrogen as well as the distance between heavy atoms. Leyden places polar hydrogens on the receptor with [Reduce](third_party/README.md) and assigns fixed AMBER charges. These calculations use the protein alone. The receptor’s heavy atoms stay fixed.
 
-Lanyard runs three searches with different grid spacings and starting conditions. It scores the combined pool for protein–ligand contacts, solvent exposure, surface fit and internal strain. A ligand can make attractive contacts by twisting into a strained conformation. Sixteen torsion terms and 18 internal contact terms let the ranker account for that cost before it chooses a pose.
+Three searches produce a shared pool of poses. A 410-coefficient contact score selects up to 128 candidates. On this shortlist, Leyden adjusts the 410 contact weights and adds 10 electrostatic terms and 13 terms for polar contacts. Poses vote for a binding mode, with less weight given to near-duplicates. A separate equation adjusts position, orientation and rotatable bonds. The final checks can repair severe clashes and internal strain.
 
-Up to 128 high-scoring candidates vote for a binding mode. The vote discounts near-duplicates and accounts for symmetry-equivalent atoms. A second equation makes small corrections to position, orientation and rotatable bonds. The output checks can repair severe clashes and strain. The receptor stays fixed.
+The **521** count for the final model includes 433 scoring terms, 68 motion coefficients and 20 settings. We also count the 410 fitted weights used to select the shortlist, for **931** in the full pipeline. Counts exclude fixed chemical tables and constants in the shared search. [Scoring equations](benchmarks/plumbline/galvani/README.md) · [Architecture](benchmarks/plumbline/ARCHITECTURE.md) · [Weights](benchmarks/plumbline/weights/)
 
-The parameter counts include every fitted coefficient, even zero weights, and the listed numerical settings for voting and corrections. They exclude implementation constants in the shared search and chemical definitions. The [architecture](benchmarks/plumbline/ARCHITECTURE.md) describes the accounting and the [weights](benchmarks/plumbline/weights/) give the value of each term.
+**How much did the polar terms help?** On the [same 128 candidates per case](benchmarks/plumbline/galvani/README.md#what-the-polar-terms-contributed), adding charges and hydrogen geometry to a refitted contact score raised valid recovery from 1,208 to 1,247. On 11,965 separate validation pairs, the same change raised geometric recovery from 5,280 to 5,364. Estimating pKa and allowing side-chain flips gave 5,363. The validation comparison measured geometry alone at 2 Å.
 
 ### How much comes from the physics and how much from fitting?
 
@@ -198,6 +217,7 @@ A cross-dock predicts a ligand’s pose in a receptor structure determined witho
 
 | Box-only CPU method | Astex 1,112 | PoseX-CD 926 | Wierbowski 356 | Tide 70 | PoseBusters 308 |
 |---|---:|---:|---:|---:|---:|
+| **Plumbline Leyden** | 409 | 484 | 99 | 34 | 221 |
 | Plumbline Lanyard | 396 | 478 | 89 | 34 | 212 |
 | Plumbline Lugwall | 392 | 460 | 89 | 34 | 215 |
 | Trim Deep | 349 | 427 | 94 | 36 | 182 |
@@ -214,7 +234,7 @@ A cross-dock predicts a ligand’s pose in a receptor structure determined witho
 
 <!-- /panels -->
 
-Lanyard led GNINA default on four of the five panels. The largest difference was on PoseX-CD, with 86 additional successes. GNINA led on Wierbowski by seven. Across all panels, GNINA also led 119 to 103 for ligands with at least eight rotatable bonds. [Breakdown by ligand flexibility](benchmarks/plumbline/RESULTS.md#ligand-flexibility)
+Leyden’s largest gain over GNINA default was on PoseX-CD, with **92 additional successes**. Its leads on Wierbowski and Tide were three cases each. Flexible ligands remain difficult. For queries with at least eight rotatable bonds, GNINA recovered 119 of 439 and Leyden recovered 115. [Breakdown by ligand flexibility](benchmarks/plumbline/RESULTS.md#ligand-flexibility)
 
 ### What information did the engines receive?
 
@@ -226,25 +246,26 @@ Every workflow starts from the same molecular inputs and pocket definition for a
 | 235 Astex apo cross-docks | Map binding-site residues identified around the experimental query onto the apo receptor. Center a 24 Å cube on those residues. |
 | 308 PoseBusters v2 redocks | Center a 24 Å cube on the experimental query’s heavy-atom centroid. |
 
-The last two groups use the query’s experimental structure to locate the site during benchmark setup. No engine receives that pose as the query conformer. On the 2,229 cases whose boxes come from another ligand, box-only Lanyard recovered 945 valid first poses and GNINA default recovered 816. [Input rules](benchmarks/trim/README.md#what-changes-between-modes) · [Receptor audit](benchmarks/plumbline/PROTOCOL.md#reference-ligands-in-the-receptor-file) · [External commands](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docking_benchmarks/cpu/launch.py)
+The last two groups use the query’s experimental structure to locate the site during benchmark setup. No engine receives that pose as the query conformer. In the 2,229 independent pockets, the query’s experimental pose played no role in defining the box. At 1 Å with all 20 checks, Leyden recovered 351 poses, Lanyard 247 and GNINA default 255. [Input rules](benchmarks/trim/README.md#what-changes-between-modes) · [Receptor audit](benchmarks/plumbline/PROTOCOL.md#reference-ligands-in-the-receptor-file) · [External commands](https://github.com/slavanaprienko/docking-benchmarks/blob/22d906913bda78f3acb4683bff71ac641838d981/docking_benchmarks/cpu/launch.py)
 
 ### How much confidence should we place in the lead?
 
 We excluded all 2,437 benchmark PDB identifiers from the external training roster and separated training from validation by protein accession. We also used the public benchmarks repeatedly to evaluate design choices. **These are development results.** A small equation makes the scoring rules easier to audit. It cannot eliminate selection bias.
 
-Against GNINA default, Lanyard gained 440 cases and lost 294. Resampling receptor groups within each benchmark gives a 95% interval of **+1.05 to +9.53 percentage points** for the observed 5.27-point lead. A simultaneous interval covering all 41 Plumbline profiles against that control spans **−0.60 to +11.13 points**. The latter accounts for comparing those profiles. It cannot account for every design choice made along the way.
+Against GNINA default, Leyden gained 443 cases and lost 259. Resampling receptor groups within each benchmark gives a 95% interval of **+2.49 to +10.89 percentage points** for the observed 6.64-point lead. A simultaneous 95% interval covering all 42 Plumbline comparisons with GNINA default spans +0.76 to +12.51 points for Leyden. It accounts for those comparisons. Other design choices made during development can still affect the result.
 
-The lead persisted on the 781 cyclic cases whose ring and linker topology was absent from both training and validation. Lanyard recovered 339, GNINA 267. Related receptors can still occur across datasets. [Ligand overlap](benchmarks/plumbline/README.md#does-the-lead-depend-on-seeing-the-same-ligands-in-training) · [Uncertainty calculations](benchmarks/plumbline/stability.py)
+Against Lanyard, the difference at **2 Å** was +1.37 points (95% interval −0.01 to +2.76). At **1 Å** it was +4.04 points (+2.60 to +5.71). These two intervals describe individual comparisons. [Paired results](benchmarks/plumbline/galvani/evidence/paired.csv) · [Ligand overlap](benchmarks/plumbline/README.md#does-the-lead-depend-on-seeing-the-same-ligands-in-training) · [Uncertainty across profiles](benchmarks/plumbline/stability.py)
 
 ### Expanded datasets and reproducibility
 
-We expanded PoseX-CD, Wierbowski and Tide from 674 to 1,352 cross-docks. The independent [docking-benchmarks repository](https://github.com/slavanaprienko/docking-benchmarks) publishes the 678 additions alongside all 2,094 original cases, with preparation scripts, input rules, the evaluator and external engine results. Lanyard’s lead over GNINA default was 84 hits on the original cases and 62 on the additions.
+We expanded PoseX-CD, Wierbowski and Tide from 674 to 1,352 cross-docks. The independent [docking-benchmarks repository](https://github.com/slavanaprienko/docking-benchmarks) publishes the 678 additions alongside all 2,094 original cases, with preparation scripts, input rules, the evaluator and external engine results. Leyden’s lead over GNINA default was 125 hits on the original cases and 59 on the additions.
 
 To check the saved results and build the offline viewer from a checkout, run the following commands in the CPU environment. A separate benchmark checkout is only needed to repeat the underlying experiments.
 
 ```sh
 python -m benchmarks.plumbline.report --check
 python -m benchmarks.plumbline.publication --check
+python -m benchmarks.plumbline.galvani.comparison --check
 python -m benchmarks.plumbline.landfall build/landfall.html
 ```
 

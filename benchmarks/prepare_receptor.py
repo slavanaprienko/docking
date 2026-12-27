@@ -15,9 +15,6 @@ from time import perf_counter
 import gemmi
 import numpy as np
 
-from propka.run import single
-
-
 MOLECULAR = 'ALA ARG ASN ASP CYS GLN GLU GLY HIS ILE LEU LYS MET PHE PRO SER THR TRP TYR VAL'.split()
 HISTIDINES = {'HIS', 'HID', 'HIE', 'HIP', 'HSD', 'HSE', 'HSP'}
 METALS = {'MG', 'MN', 'ZN', 'CA', 'FE', 'CU', 'CO', 'NI', 'NA', 'K'}
@@ -131,6 +128,8 @@ def provider_pdb(atoms):
 
 
 def provider(atoms):
+    from propka.run import single
+
     pdb, reverse, skipped = provider_pdb(atoms)
     start = perf_counter()
     prot = single('protein-only.pdb', optargs=('--log-level', 'ERROR'), stream=StringIO(pdb), write_pka=False)

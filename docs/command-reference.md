@@ -3,7 +3,7 @@
 ## Plumbline
 
 ```sh
-./bin/docking plumbline lanyard --receptor protein.pdb --ligand query.sdf \
+./bin/docking plumbline leyden --receptor protein.pdb --ligand query.sdf \
   --center 12.5 -4.0 8.0 --size 22 20 24 --out poses.sdf --explain > decision.json
 ```
 
@@ -11,15 +11,27 @@ Supply exactly one molecule. [Run a bundled example](workflows.md#plumbline-cpu-
 
 | Argument | Meaning |
 |---|---|
-| `PROFILE` | Positional name. Start with `lanyard`, `lugwall` or `sprit`. |
-| `--receptor`, `--chain` | Protein file and optional chain. Use PDB or mmCIF. |
+| `PROFILE` | Positional name. Use `leyden` for accuracy or `lugwall` and `sprit` for smaller equations. |
+| `--receptor`, `--chain` | Use a PDB or mmCIF receptor and an optional chain. Leyden also accepts a prepared receptor directory. |
 | `--ligand` | One query, for example a SMILES record, SDF or CCD component. |
 | `--center X Y Z`, `--size DX DY DZ` | Required center and full edge lengths in ångströms in the receptor frame. |
-| `--out` | New SDF path. Each pose has a one-based `rank` and a `plumbline_score`. |
+| `--out` | New SDF path. All poses have a one-based `rank`. Leyden writes decision scores in rank order in the JSON `scores` list. Other profiles also write `plumbline_score` in the SDF. |
 | `--modes` | Maximum number of poses to report, from 1 to 9. The default is 9. |
 | `--explain` | Add the winner, competing pose and per-term contributions to the JSON written to standard output. |
 
 The raw candidate indices in the JSON start at zero. The SDF starts with the top-ranked pose. Compare scores within one query. The fitted score is on an arbitrary scale. [Research options and training](../benchmarks/plumbline/PROTOCOL.md)
+
+### Prepare a Leyden receptor
+
+```sh
+./bin/docking plumbline prepare --receptor protein.pdb --out prepared
+./bin/docking plumbline leyden --receptor prepared --ligand query.sdf \
+  --center 12.5 -4.0 8.0 --size 22 20 24 --out poses.sdf
+```
+
+Use a new directory for `prepare`. The cache contains the receptor, `fields.npz` and `report.json`. If you need one chain, supply `--chain` during preparation. Docking reuses that selection. Prepare a new cache for a different selection or a changed structure.
+
+Use `--reduce PATH` with `prepare` or with `leyden` on an uncached structure to specify the executable. The complete downloads include it. [Source installation](installation.md#build-reduce-for-leyden) · [Charges, hydrogen positions and ranking](../benchmarks/plumbline/galvani/README.md)
 
 ## Compare CPU profiles
 

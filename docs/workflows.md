@@ -16,14 +16,14 @@ Run the examples from the checkout after [installation](installation.md). Use a 
 
 ## Plumbline CPU docking
 
-Choose [Plumbline](../benchmarks/plumbline/README.md) when you have a single query and a search box. Lanyard, Lugwall and Sprit use 969, 498 and 100 parameters respectively. All three read the same files. This example creates a one-record SMILES file from the bundled library.
+Choose [Plumbline](../benchmarks/plumbline/README.md) when you have a single query and a search box. Start with [Leyden](../benchmarks/plumbline/galvani/README.md) for accuracy. It uses fixed protein charges and oriented polar hydrogens. The full downloads include Reduce. If you have several queries, [prepare the receptor once](command-reference.md#prepare-a-leyden-receptor). Lugwall and Sprit run without Reduce. This example creates a one-record SMILES file from the bundled library.
 
 ```sh
 head -n 1 examples/ligands.smi > build/one.smi
-./bin/docking plumbline lugwall \
+./bin/docking plumbline leyden \
   --receptor benchmarks/structures/3PTB.cif --chain A --ligand build/one.smi \
   --center -1.759 14.461 16.916 --size 20 20 20 --modes 1 \
-  --out build/lugwall.sdf --explain > build/lugwall.json
+  --out build/leyden.sdf --explain > build/leyden.json
 ```
 
 Open the SDF alongside the receptor. Inspect `explanation.winner`, `explanation.gap` and `explanation.terms` in the JSON. The [explanation](../benchmarks/plumbline/ARCHITECTURE.md#inspect-one-decision) describes the selection before final coordinate corrections. To compare profiles, give each the same input file and choose new output paths. Use Trim for a multi-record library or to supply a reference ligand directly.

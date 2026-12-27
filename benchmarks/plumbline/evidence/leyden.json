@@ -1,0 +1,81 @@
+{
+  "cases": 2772,
+  "clocks": "d5778552f934db5fd82f24433d554a6f87768424772c727a8d6f29b5a0a87535",
+  "evaluation": "a2b0b6bccc9609da92c6fb43802a18f4a26f6a222b0abe0948640854e4167144",
+  "first_pose_seal": "77e49216dc91f3861332d12565dacf7b587e29f13b8c5e83c5d5757e6c853a84",
+  "identical_first_records": 2772,
+  "panels": {
+    "astex": "83171112a000ca7915fb3d13f8eb85ae278cfac54734206b449af72e209cd6b1",
+    "posebusters": "176d81f561ec5de6d3f8dad68f5d8379fd5104aebab578b056ec3a867a05c20f",
+    "posex": "d9202e212898391e1c608f725d98e1b6d25be820882862c65ab080f42dc40d14",
+    "posex-added": "d10ea9c2415dfc2923c05d3a4bb3f1de47da46f48d18724c0b321a63de6b5979",
+    "tide": "a2780268e99727ee457bba818eb28c082953d3ba8e82d2fb830ae1afb29254f7",
+    "tide-added": "5fe6730fca46644f55878f34f3142eb28246049bb933d3775b6c097e65915829",
+    "wierbowski": "819db286d56c36cf4d21a2722710463e337b58b83e54ae462e51e7dfa6c8210b",
+    "wierbowski-added": "0458dbb0dd6a1bf7bc81a348f8097a992ece1c142bdae521def46bb072566cad"
+  },
+  "protocols": {
+    "leyden/first": {
+      "basin": {
+        "attenuation": 0.5,
+        "duplicate": 0.6,
+        "fraction": 0.85,
+        "limit": 128,
+        "temperature": 1.0,
+        "width": 1.4
+      },
+      "box_policy": "exclude-centred-cofactor-v1",
+      "budget": "half",
+      "calibration": "8abaf5bd38279909f3a0aa8cfd9939a834761829da3663dc9d0f431be90cfb25",
+      "coefficients": 843,
+      "current": {
+        "seed_offset": 54,
+        "spacing": 0.45,
+        "strength": 0.0
+      },
+      "drift": {
+        "clash_slack": 0.025,
+        "max_motion": 0.6,
+        "max_turn": 0.2,
+        "stiffness": 8.0,
+        "width": 1.5
+      },
+      "equation": "recalibrated_network",
+      "final": 521,
+      "flexible": true,
+      "forces": 68,
+      "fraction": null,
+      "identity": {
+        "amber": "bed91fdc2f3555bcdccf9040ce6fe3d1638e39f038ba3dae9b678b3cc94ccf38",
+        "calibration": "8abaf5bd38279909f3a0aa8cfd9939a834761829da3663dc9d0f431be90cfb25",
+        "forces": "e462bc8e51233498f3bfd7cb9c7c5f6ff5e6b9b31bea97b2ab78c18d474b823c",
+        "library": "3f0fcd4b857cbbe1e5d35b64d8ffdd5a665d9750361e60f892b77d11c0018ee3",
+        "reduce": "674babe8f3b8a5f71039637b88f6ed16050920fee09ffbf73d32f0002ca781f1",
+        "search": "c7c7a809c40df1382f556e7eed56f1e42cf50e004bca51ea763e5e08d51018dd",
+        "sources": "1e98204f4c301cc2b241d7c335e558a671882770024a1b45252e8fcda7a67c1c",
+        "weights": "b669a2ecd26a095dcf3b576bfbc2db0803f0034ff35994dca2174d447f6e75f2"
+      },
+      "modes": 9,
+      "nomination": 410,
+      "platform": "Linux",
+      "processor": "AMD EPYC 7713 64-Core Processor",
+      "python": "3.12.16",
+      "sampling": "mixed",
+      "seed": 17,
+      "shortlist": null,
+      "spacing": 0.6,
+      "steps": 2,
+      "strain_guard": true,
+      "threads": 1,
+      "timeout": 300,
+      "total_parameters": 931,
+      "wall": {
+        "contact": 0.75,
+        "stiffness": 20.0
+      },
+      "workers": 16
+    }
+  },
+  "reference_receipts": "e47ae0f767e15b4c4f6edeaff780bf0cdce50eda2016bb02727f1383a2d20f77",
+  "scores": "b01e187c0ca9795ec93966db4bef3e78600dd30ad8e77d1c1b9f86774975ed77"
+}

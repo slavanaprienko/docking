@@ -8,6 +8,7 @@ Use the name in the first column with [the example command](README.md#run-one-ex
 
 | Method | Hits | Recovery | Mean seconds | Astex 1,112 | PoseX-CD 926 | Wierbowski 356 | Tide 70 | PoseBusters 308 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `leyden` | 1,247 | 44.99% | 8.32 | 409 | 484 | 99 | 34 | 221 |
 | `lanyard` | 1,209 | 43.61% | 7.95 | 396 | 478 | 89 | 34 | 212 |
 | `lugwall` | 1,190 | 42.93% | 7.68 | 392 | 460 | 89 | 34 | 215 |
 | `meniscus` | 1,190 | 42.93% | 8.61 | 383 | 477 | 88 | 34 | 208 |
@@ -61,6 +62,7 @@ The original and added columns sum to the total. The additions comprise 463 Pose
 
 | Method | Original 2,094 | Added 678 | PoseX original 463 | PoseX added 463 | Cross-docks 2,464 | Independent 2,229 | Apo 235 | Redocks 308 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `leyden` | 925 | 322 | 230 | 254 | 1,026 | 974 | 52 | 221 |
 | `lanyard` | 884 | 325 | 223 | 255 | 997 | 945 | 52 | 212 |
 | `lugwall` | 883 | 307 | 217 | 243 | 975 | 920 | 55 | 215 |
 | `meniscus` | 866 | 324 | 226 | 251 | 982 | 929 | 53 | 208 |
@@ -114,6 +116,7 @@ The groups use the [strict RDKit count of rotatable bonds](flexibility.py) in ea
 
 | Method | 0–3 bonds (941) | 4–7 bonds (1,392) | 8+ bonds (439) |
 |---|---:|---:|---:|
+| `leyden` | 413 (43.9%) | 719 (51.7%) | 115 (26.2%) |
 | `lanyard` | 396 (42.1%) | 710 (51.0%) | 103 (23.5%) |
 | `lugwall` | 400 (42.5%) | 679 (48.8%) | 111 (25.3%) |
 | `meniscus` | 400 (42.5%) | 692 (49.7%) | 98 (22.3%) |
@@ -167,6 +170,7 @@ Every column uses the same first pose, the same 20 physical checks and the same 
 
 | Method | ≤ 0.5 Å | ≤ 1 Å | ≤ 1.5 Å | ≤ 2 Å | ≤ 2.5 Å | ≤ 3 Å |
 |---|---:|---:|---:|---:|---:|---:|
+| `leyden` | 79 | 483 | 905 | 1,247 | 1,448 | 1,559 |
 | `lanyard` | 43 | 371 | 833 | 1,209 | 1,435 | 1,561 |
 | `lugwall` | 39 | 340 | 797 | 1,190 | 1,414 | 1,534 |
 | `meniscus` | 41 | 357 | 805 | 1,190 | 1,421 | 1,544 |
@@ -220,6 +224,7 @@ A win means that the method recovered the first pose and GNINA missed it. A loss
 
 | Method | Wins | Losses | Difference | 95% interval | Group mean difference |
 |---|---:|---:|---:|---:|---:|
+| `leyden` | 443 | 259 | +6.64 | +2.51 to +10.89 | +5.57 |
 | `lanyard` | 440 | 294 | +5.27 | +1.05 to +9.53 | +4.21 |
 | `lugwall` | 422 | 295 | +4.58 | +0.87 to +8.33 | +3.82 |
 | `meniscus` | 426 | 299 | +4.58 | +0.79 to +8.47 | +2.66 |
@@ -266,18 +271,18 @@ These benchmarks informed development. Intervals describe the observed compariso
 
 ### How much does the size of each receptor group matter?
 
-For `lanyard`, the profile with the most hits overall, the first difference gives every case equal weight. The second averages differences in recovery rates across receptor groups. Both compare with GNINA default in percentage points. Group wins and losses count groups with more or fewer valid first poses. The last three rows overlap.
+For `leyden`, the profile with the most hits overall, the first difference gives every case equal weight. The second averages differences in recovery rates across receptor groups. Both compare with GNINA default in percentage points. Group wins and losses count groups with more or fewer valid first poses. The last three rows overlap.
 
-| Subset | Cases | `lanyard` | GNINA | Per case | Per group | Groups | Won | Lost | Tied |
+| Subset | Cases | `leyden` | GNINA | Per case | Per group | Groups | Won | Lost | Tied |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Astex | 1,112 | 396 | 345 | +4.59 | +2.31 | 65 | 23 | 21 | 21 |
-| PoseX-CD | 926 | 478 | 392 | +9.29 | +14.02 | 83 | 36 | 14 | 33 |
-| Wierbowski | 356 | 89 | 96 | -1.97 | -3.75 | 86 | 17 | 22 | 47 |
-| Tide | 70 | 34 | 31 | +4.29 | +4.08 | 49 | 11 | 8 | 30 |
-| PoseBusters | 308 | 212 | 199 | +4.22 | +4.21 | 293 | 57 | 46 | 190 |
-| Independent pockets | 2,229 | 945 | 816 | +5.79 | +4.16 | 276 | 85 | 63 | 128 |
-| All cross-docks | 2,464 | 997 | 864 | +5.40 | +4.21 | 283 | 87 | 65 | 131 |
-| All cases | 2,772 | 1,209 | 1,063 | +5.27 | +4.21 | 576 | 144 | 111 | 321 |
+| Astex | 1,112 | 409 | 345 | +5.76 | +1.68 | 65 | 25 | 19 | 21 |
+| PoseX-CD | 926 | 484 | 392 | +9.94 | +13.82 | 83 | 38 | 17 | 28 |
+| Wierbowski | 356 | 99 | 96 | +0.84 | -2.70 | 86 | 18 | 19 | 49 |
+| Tide | 70 | 34 | 31 | +4.29 | +2.72 | 49 | 10 | 7 | 32 |
+| PoseBusters | 308 | 221 | 199 | +7.14 | +7.00 | 293 | 58 | 37 | 198 |
+| Independent pockets | 2,229 | 974 | 816 | +7.09 | +4.24 | 276 | 90 | 60 | 126 |
+| All cross-docks | 2,464 | 1,026 | 864 | +6.57 | +4.09 | 283 | 91 | 62 | 130 |
+| All cases | 2,772 | 1,247 | 1,063 | +6.64 | +5.57 | 576 | 149 | 99 | 328 |
 
 ## Cost and physical checks
 
@@ -285,6 +290,7 @@ Each job used one CPU thread. Timings cover the complete command on the 2,766 ca
 
 | Method | Parameters | EPYC CPU | Median seconds | 95th percentile | Within 2 Å | Failed checks |
 |---|---:|---|---:|---:|---:|---:|
+| `leyden` | 931 | 7713 | 7.98 | 13.15 | 1,272 | 25 |
 | `lanyard` | 969 | 7713 | 7.58 | 12.92 | 1,239 | 30 |
 | `lugwall` | 498 | 7713 | 7.35 | 12.54 | 1,227 | 37 |
 | `meniscus` | 999 | 7713 | 8.21 | 14.06 | 1,226 | 36 |
@@ -334,6 +340,6 @@ Each job used one CPU thread. Timings cover the complete command on the 2,766 ca
 
 ## Reproduce the tables
 
-[breakwater](evidence/breakwater.json) · [clock](evidence/clock.json) · [compass](evidence/compass.json) · [estuary](evidence/estuary.json) · [fairway](evidence/fairway.json) · [guard](evidence/guard.json) · [headland](evidence/headland.json) · [wherry](evidence/wherry.json)
+[breakwater](evidence/breakwater.json) · [clock](evidence/clock.json) · [compass](evidence/compass.json) · [estuary](evidence/estuary.json) · [fairway](evidence/fairway.json) · [guard](evidence/guard.json) · [headland](evidence/headland.json) · [leyden](evidence/leyden.json) · [wherry](evidence/wherry.json)
 
 Run `python -m benchmarks.plumbline.report --check` from the repository root to verify the inputs and compare every table with its [source data](evidence). The [protocol](PROTOCOL.md) explains how to rerun the experiments.

@@ -74,13 +74,24 @@ def payload(source, native, filename):
     return f"docking-{version}-{platform}", int(src["CMakeLists.txt"].mtime), result
 
 
-def bundle(source, native, output):
+def bundle(source, native, output, reduce=None):
     output.mkdir(exist_ok=True, parents=True)
     with ExitStack() as stack:
         src = stack.enter_context(tarfile.open(source, "r:gz"))
         built = stack.enter_context(tarfile.open(native, "r:gz"))
         # Bind the platform and version to the CPack filename and check both archive roots.
         prefix, epoch, items = payload(src, built, native.name)
+        if reduce is not None:
+            for name in ("reduce/LICENSE", "reduce/NOTICE", "reduce/libpdb/LICENSE.txt",
+                         "reduce/toolclasses/LICENSE.txt", "reduce/reduce_src/LICENSE.txt",
+                         "pdb2pqr/AMBER.DAT", "pdb2pqr/COPYING"):
+                if "third_party/" + name not in items:
+                    raise ValueError(f"Missing third-party file {name}")
+            tool = stack.enter_context(reduce.open("rb"))
+            platform = prefix.split("-", 2)[2]
+            if not matches(platform, tool.read(20)):
+                raise ValueError(f"Wrong Reduce executable for {platform}")
+            tool.seek(0)
         target = output / (prefix + ".tar.gz")
         if target.exists():
             raise FileExistsError(target)
@@ -95,6 +106,12 @@ def bundle(source, native, output):
                 record.size = item.size
                 with archive.extractfile(item) as content:
                     out.addfile(record, content)
+            if reduce is not None:
+                record = tarfile.TarInfo(prefix + "/build/reduce")
+                record.mtime = epoch
+                record.mode = 0o755
+                record.size = reduce.stat().st_size
+                out.addfile(record, tool)
         tmp.rename(target)
     return target
 
@@ -104,5 +121,6 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path)
     parser.add_argument("native", type=Path)
     parser.add_argument("output", type=Path, help="Directory for the combined .tar.gz")
+    parser.add_argument("--reduce", type=Path, help="Reduce executable for the target platform")
     args = parser.parse_args()
-    print(bundle(args.source, args.native, args.output))
+    print(bundle(args.source, args.native, args.output, args.reduce))

@@ -1,5 +1,7 @@
 # Reproduce the Plumbline experiments
 
+For the current release start with [Leyden](galvani/README.md#reproduce-the-release). It adds a receptor-only calculation and a second scoring equation after the shortlist. That page shows how to reproduce the timed command, check the paired results and fit the additional coefficients.
+
 The experiments answer two questions. Does a physical score pick better poses from a fixed set? How well does the complete docking command perform, including ligand preparation and search? Only the second experiment gives a per-method runtime.
 
 Use Python 3.12, the [CPU dependencies](../requirements-cpu.txt) and a [release build](../../docs/installation.md) with `DOCKING_BUILD_POSE_REFINER=ON`. Work from the repository root. Set these variables in each prediction and training shell.

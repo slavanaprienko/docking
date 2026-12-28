@@ -10,7 +10,7 @@ from docking.rapids import brim, cairn
 from research.tributary import flint, training
 from research.tributary.kit import Training, digest, load, sha, write
 from research.tributary.sample import read_case, read_jobs, numeric_save, run_jobs
-from . import current, grotto
+from . import current
 
 TRIALS = (
     "control",
@@ -37,6 +37,8 @@ def prepare(job):
 
 
 def cache(kit, root, dest, workers=4):
+    from . import grotto
+
     with Training(kit) as t:
         raw = root.with_name(root.name + "-grotto")
         pool = load(root / "manifest.json")

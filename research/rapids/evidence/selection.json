@@ -1,0 +1,60 @@
+{
+  "cases": 3521,
+  "coefficients": 679,
+  "comparison": "jade",
+  "control": 1604,
+  "coordinates": [
+    "d10a7ea89382edd9e934ba82708580744f09f90cb7df7d3564022d51036beeb1",
+    "6d5ed670c5f3a2932785012e8e42978a34873f0afda0378433d16c8aed7ba209"
+  ],
+  "force_budget": {
+    "breadth": 128,
+    "limit": 96,
+    "rounds": 4,
+    "seed": 17,
+    "spacing": 0.58
+  },
+  "force_ridge": 0.02,
+  "force_search": "first",
+  "hits": 1846,
+  "hydrogens": true,
+  "improvement": 0.09579818786500122,
+  "parity": "a2a9d496e4f06ecbcdbb4a311f06b9efd2856ddf38b6449cad5a1010af40652d",
+  "policy": "local",
+  "rank_budget": [
+    {
+      "breadth": 256,
+      "limit": 192,
+      "rounds": 8,
+      "seed": 71,
+      "spacing": 0.45
+    }
+  ],
+  "rank_searches": [
+    "reach"
+  ],
+  "ranking": [
+    "reduced",
+    "raw",
+    0.03,
+    "registered"
+  ],
+  "scorecard": "e4e1c6e023995f15eb3fb71691f12bd3ac75c12004a11ccc0bb97e8d3e4bb052",
+  "search": [
+    {
+      "breadth": 128,
+      "limit": 96,
+      "rounds": 4,
+      "seed": 17,
+      "spacing": 0.58
+    },
+    {
+      "breadth": 256,
+      "limit": 192,
+      "rounds": 8,
+      "seed": 71,
+      "spacing": 0.45
+    }
+  ],
+  "training": "71b17218f0abfe70f62306ca74de6b47dc6937e039a487217acf891f2521bc69"
+}

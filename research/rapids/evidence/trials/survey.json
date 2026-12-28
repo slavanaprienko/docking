@@ -1,0 +1,162 @@
+{
+  "counts": {
+    "braid": 1,
+    "cairn": 216,
+    "cove": 5,
+    "cove-alt": 5,
+    "current": 180,
+    "ford": 11,
+    "ford-both": 11,
+    "ford-braid": 11,
+    "ford-deep": 11,
+    "ford-deepplus": 11,
+    "ford-max": 11,
+    "ford-mix": 11,
+    "ford-plus": 11,
+    "ford-repeat": 11,
+    "ford-three": 11,
+    "jade": 3,
+    "jade-roll": 12,
+    "large-cairn": 120,
+    "loom": 5,
+    "r-current": 60,
+    "sluice": 9,
+    "sounding": 16,
+    "spate": 4
+  },
+  "inputs": {
+    "braid": "e33896d36962cfdf118dbee4d60a4af8fc1e2514539bd3678f0ed65c676c5511",
+    "cairn": "dcf9a80f9eee7599521cc3ed2a4986ab96f2b7d00017ecbd910fc5e18449d117",
+    "cove": {
+      "measurements": "91bd726a8a91bb09824fea7286ed142cf4e452d5e2db575d630110bc38f9b8d3",
+      "report": "0fb15ffb29050e15d10a08f039fdb88b213d8c83b521b70bc05eb7e556bdc2fc",
+      "search": "d529102d4235514546513596660489d33f5a6cc511f0c78f0ec044ea0464e7c8"
+    },
+    "cove-alt": {
+      "measurements": "16584fa20693816b600333b0ff40c201021f1fe99bac8415a08682f74e5e779f",
+      "report": "b2e7d3d45729458c224ee453d51074b38bd05b03b6b7a15ac9cf4f61920550d8",
+      "search": "0f128f6ea5ab2c9ac08463493b8915f120809955f87b5a98c461db77d071d54c"
+    },
+    "current": "1fd07260ecf4705108eac8f1dfa5c418296326f3982c5c811faf0fbc76bf17b5",
+    "ford": {
+      "measurements": "3eb4e45d2953eb0bd93efa5405c662f839d67cb819b28a37e5d6baa62c874044",
+      "report": "2bf9cca1d130b9855d547c62b7721e31ac83057b2297c807c00a753d046a2dba",
+      "search": "0087b68de68a4c926c40d186feab1a89c98eae105eb4c95a354a1a7819d12d5a"
+    },
+    "ford-both": {
+      "measurements": "7acfdedf93129add6a9a8df520be1fa25ffdf71597b6cff362347c3eeeaf4a26",
+      "report": "f89710320ffe94f07bb6c55730ed6a74fdc63798de05be413b66af2753b4af08",
+      "search": "c4e04c07f40de4d174393cfcd1f2f1a71bb3ecf05f530254d93e49f0e678a552"
+    },
+    "ford-braid": {
+      "measurements": "0df2cc10d75f2b87d7998db7d46b4080f70c3d54d3c872336c38365d35927aac",
+      "report": "3ae50ca44d1dbb8a1041a6cbad4162c48fac08cf6bc5968339742261d8e0bbdb",
+      "search": "b53cb468ecbe996ffc340cad2331ca76740de130760e92cfd39a36d0b0fc2647"
+    },
+    "ford-deep": {
+      "measurements": "197fa3848305147d0eea5697143a9532a66d7749f0ea833288d0f2b805e8a480",
+      "report": "179ca49d8e5ec060bd873e0125a7112be96175ead58f7f49cb362739d8d1f306",
+      "search": "5190914ef0b14c7f94e460b91ad47597173e4d9040aff7fd87ddd2c1fa7147fb"
+    },
+    "ford-deepplus": {
+      "measurements": "4b8e47f424b1cc5373b0d7ba4ad5f4878488d0a7affcc482005e88ae73a0f327",
+      "report": "fd855629f16dd68d1d7cefadff777c42c5fc153dcbc06935c1a53f544246bbb1",
+      "search": "b5070c87b8ac908e29c3f5c0596096805507c9e4934ea9a9f941cde5313a0d35"
+    },
+    "ford-max": {
+      "measurements": "af3a66f43df1f07e86c268f24467208dba18f07a2f30cdefbd9ef8daa23dbe63",
+      "report": "18fa1c120a3b504d4c60ddbed5d4c7be0b52d8a2fd0d95dc5c0a3dd3daa8f419",
+      "search": "02fa09d990196b5c5d82c48ea874ed5b583284da023418ad18df0a5861f04e5f"
+    },
+    "ford-mix": {
+      "measurements": "d78142401b31f7f743be03ef383cbed714cf263e9bafbddb2c898c4cf390638e",
+      "report": "c0f64bda26cf32f42195897f028386bbf5fb8184b6afeeadd233f08cbc028286",
+      "search": "403f71e29a1110daf8c4e02dcd77dc1f39797a1ffb94a2aeeaa7f635d0ccebde"
+    },
+    "ford-plus": {
+      "measurements": "d1d17dae3ec71479b392863cefca8fe1b11b31a6b991a3aa4939f8895b758895",
+      "report": "f20b2d0e8fee8ee5c1593edd34817a2adf12a4840bae22f2061e4754797666d4",
+      "search": "0a251c80d2d42a009edaf2fe0b436295da55b4536acc7416b18520154397a072"
+    },
+    "ford-repeat": {
+      "measurements": "510533b0a9ffc22c2069b8f2a68f9b21dd68e1aeae1ba005b33da232032e5dc0",
+      "report": "826fd67ba2bb908ffd9d27a89510aa4c3a951cd23f0d8be1e383cf0eb96173f2",
+      "search": "bac4e6add0fc4ba31b8a89da82cfaeefa932e5cc936d57d6b7775ab91ac524cc"
+    },
+    "ford-three": {
+      "measurements": "dd9fda0e0f6f76f09564ab15ae2cb39293fdb89066a60a5e3700a412c97ca728",
+      "report": "5fc41667d9067a0902f0dac74b2ea9308022337c56b9a5bd53cb0d2e5701498a",
+      "search": "b64081d061013de22f4c3768ac4f05531284562cb6190f28bb27505cf9e1c0a1"
+    },
+    "jade": "b2c8b80368f324987223030c5d751416af334d7318c747ed05c8096cb394fecd",
+    "jade-roll": {
+      "measurements": "cbcd9fc4505037e2d63aa8114901daf3ae1b109ae406ec983139b5db6e9fa8ab",
+      "report": "92dc38ef0118e7d2b510b96c6c8c64522afeae1056ba3082b2c9d03e172ba596",
+      "search": "528d0fd37a2fe27cb701b3df88dfea3737cfdd20e74aa27afbd04d4ce960a551"
+    },
+    "large-cairn": "88927a99052a61d7f6f12dea8b6eafedd63afec07f0a9dc60d72204b3e9f9ca6",
+    "loom": "3abd00168e2713aff5dfd67c618c1c58876da9e247908fe584bf43a014b5c8e7",
+    "r-current": "ecf4e8c31247b8874661e245df415d2b989f632b4f390f8d2e1505620ff89958",
+    "sluice": {
+      "measurements": "e835fb57ed2dc936a18b562c6bd6e3c1e442cc013260b2016e467cbbb0813087",
+      "report": "8d3817ebe68dee7936e8a42aaeb467880b75da3b8c195860de5f35b6817b2708",
+      "search": "dc80752dc6b495c7ef801698d651b397c959874ec2c2327476591f819e426a2c"
+    },
+    "sounding": "90893a92f800eb7682d08f1b3a7f487ff1d7ef907be81f1bf43ac10776595780",
+    "spate": "f46e0bea49c47adf49f8d3b11ad9d82c1512942af15b3f021b51d114dd86722b"
+  },
+  "source": "9d02d5edf40736cd989d45fb7380c23b21612a7ed7d5d9dfcce561f5ff45e36d",
+  "tables": {
+    "ranking.csv": "989104c419b1784c03586e37b94936b60a36dc31f5c903d5597b83d354c736c5",
+    "screen.csv": "9caf95320656efc33d6c3c6a7d6def2320f1edbef004fa85d046cbbb93551715"
+  },
+  "training": {
+    "cases": 4469,
+    "files": {
+      "folds.csv": "92e1902335694200dc5ec003757973ec8f579c6f624bf7e95309896f486f4909",
+      "reader.py": "cef9e94a8d5e22e47d46a853b297c02aa10d57d58e0ad6718e00c0b5736489b2",
+      "targets.py": "8849faf5beca8a1e17ddeb18cd4305c8815359cc9f8a4cbf4e1221b41142701d",
+      "training.zip": "8cd7ee7c80dcb1729c0a33eb7efad0ac17dc0a364ec9b397820f67deb4cfa3be"
+    },
+    "folds": [
+      {
+        "check": 915,
+        "check_sha256": "808745a9d0845f71b47f755d1ab0a572337c7a9fb902129282d357bf4b61b3e6",
+        "fit": 3552,
+        "fit_sha256": "4d2939efbd9761517f4bfd33cf19b9eb5c3eacb2adea054e45b4ab10a41cccaf",
+        "purge": 2
+      },
+      {
+        "check": 916,
+        "check_sha256": "00f0bbdb0c97c74d5b9523249c945e94c80f066f3e58becd6b10f752dafe94ba",
+        "fit": 3517,
+        "fit_sha256": "c1015f5a83195a5ce1658e690ffc39016fad41a705597e02464e096cf71205d1",
+        "purge": 36
+      },
+      {
+        "check": 895,
+        "check_sha256": "563a5c9fbfc779854033592b80d58e7772e1c56a336a992b1af29859e2e0dd0c",
+        "fit": 3567,
+        "fit_sha256": "83957ede8a833c7d37f6b8ed491dcb9f825d85d27b90a92fa1576150c6e082cb",
+        "purge": 7
+      },
+      {
+        "check": 852,
+        "check_sha256": "65aa420ca25f2bca3146e89af3d766a995c0d071778eb18a108d88a34d43aaf2",
+        "fit": 3606,
+        "fit_sha256": "7a5e1aa1646679e9104cada4dfad11b7ee01af369f67d95f927255d1b2f6f454",
+        "purge": 11
+      },
+      {
+        "check": 891,
+        "check_sha256": "003add69f881edc4e38ba6bd9748cc43b7ff3b47f463d9cd7af124e735b2e104",
+        "fit": 3554,
+        "fit_sha256": "ff40e7478880cc0d83c93d71ed467f698d304e220c7d4bec6cd1df112abf0d14",
+        "purge": 24
+      }
+    ],
+    "role": "train",
+    "suite": "bc1d315902ae4caef67ed0b11ab57e1c795e4d9db3906d08d08d50fe04bbf10a",
+    "train_ids_sha256": "5708829261ad4f45f2e8796fc4619dcc18e12816ed9d39b0cdf9dc61e3d7a59a"
+  }
+}

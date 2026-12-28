@@ -258,4 +258,3 @@ PYBIND11_MODULE(_grotto,m) {
     m.def("names",&names);
     m.def("atom_channels",&atom_channels);
 }
-

@@ -1,7 +1,7 @@
 """Audit joint endpoints from purged predictions. Export aggregates, never input IDs."""
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 import json
 
@@ -81,6 +81,7 @@ def interval(rates):
 
 def group_counts(t, hits):
     counts = {}
+    profiles = {}
     for task in TASKS:
         bins = defaultdict(list)
         for i, row in t.data.rows.items():
@@ -90,7 +91,11 @@ def group_counts(t, hits):
             [len(ids)] + [sum(h[i] for i in ids) for h in hits.values()]
             for _, ids in sorted(bins.items())
         ]
-    return dict(columns=["cases", *hits], **counts)
+        profiles[task] = [
+            dict(Counter("".join(str(int(h[i])) for h in hits.values()) for i in ids))
+            for _, ids in sorted(bins.items())
+        ]
+    return dict(columns=["cases", *hits], profiles=profiles, **counts)
 
 
 def run(kit, previous, dest, proposals):

@@ -109,4 +109,3 @@ Matrix calculate(const Matrix& box,const Matrix& protein,const Matrix& ligand,co
 }
 } // namespace
 PYBIND11_MODULE(_facet,m) { m.def("measure",calculate); }
-

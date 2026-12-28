@@ -50,6 +50,14 @@ Removing the two aggregate energy values had little effect. Many detailed featur
 
 **Negative control.** We permuted the pose labels within each training case and refit Flint ten times. Group-average cross-docking recovery fell to 4.0–9.1%, compared with an expected 7.8% for uniform random selection. This supports an association between the measurements and pose quality. It cannot rule out every source of leakage.
 
+## Why the two RMSD counts differ
+
+The fast training calculation compares the poses on a graph with aromatic bonds. Headwaters 1.0.0 uses the pinned PoseBusters loader, which reads explicit alternating single and double bonds without reassigning aromaticity. Two geometrically equivalent placements of an aromatic ring can then admit different atom correspondences. This affects distance even before the 20 physical checks.
+
+We found the difference **after freezing the models** and tested the explanation on training cases only. Holding the coordinates fixed, we repeated just the distance calculation on copies with aromaticity assigned. Across 17,876 comparisons (four variants on 4,469 cases), the registered and training calculations disagreed at 2 Å on 243 predictions from 110 distinct cases. On the aromatic copies all 243 disagreements disappeared. The largest remaining RMSD difference was below 0.000032 Å.
+
+For example, the fast calculation put 1,408 Rill cross-docks within 2 Å. The registered calculation counted 1,367, of which 1,350 passed the physical checks. It would be incorrect to attribute all 58 lost hits to physical failures. All validation results use the registered procedure unchanged. See the [correspondence check](correspondence.py) and [counts by method](evidence/correspondence.json).
+
 ## Validation decision
 
 Use the first full training fit, standard search, fixed seed 17, and one top prediction per case. Rill uses no fitted coefficients. Flint uses its linear score and one Eddy step. Canopy uses the equal mixture of Flint and the 256-tree model with the same Eddy step. No shared postprocessing or rescoring follows. Each engine sees one case at a time.

@@ -161,3 +161,14 @@ python -B -m research.tributary.derivatives.check "$KIT" "$WORK/integrity" "$WOR
 ```
 
 The probe compiles into its own extension. It measures how much a two-sided finite difference changes when either endpoint crosses a knot in the radial energy table. It does not change the energy, weights, search, or predictions.
+
+### Check atom correspondence
+
+For this training diagnostic only, add `docking_benchmarks/aromatic.py` from the same Headwaters tag to `$SCORER_SOURCE`. The script checks the module hash and reproduces the registered RMSD calculation before changing the aromatic representation on copies.
+
+```sh
+PYTHONPATH="$SCORER_SOURCE" "$SCORER_PYTHON" -B -m research.tributary.correspondence \
+    "$KIT" "$WORK" "$WORK/aromatic" --workers 9
+```
+
+Compare `$WORK/aromatic/manifest.json` with [the recorded sensitivity analysis](evidence/correspondence.json). The deployment program and validation judge do not import this diagnostic.

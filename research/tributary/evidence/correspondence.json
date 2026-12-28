@@ -1,0 +1,101 @@
+{
+  "counts": {
+    "cross": {
+      "canopy": {
+        "aromatic_2A": 1744,
+        "aromatic_different_distances_1e_3": 0,
+        "aromatic_disagreements": 0,
+        "aromatic_max_absolute_delta": 2.4364226189454996e-05,
+        "cases": 3521,
+        "different_distances_1e_3": 499,
+        "registered_2A": 1692,
+        "registered_disagreements": 52,
+        "training_2A": 1744
+      },
+      "flint": {
+        "aromatic_2A": 1721,
+        "aromatic_different_distances_1e_3": 0,
+        "aromatic_disagreements": 0,
+        "aromatic_max_absolute_delta": 2.4364226189454996e-05,
+        "cases": 3521,
+        "different_distances_1e_3": 506,
+        "registered_2A": 1673,
+        "registered_disagreements": 48,
+        "training_2A": 1721
+      },
+      "flint_raw": {
+        "aromatic_2A": 1680,
+        "aromatic_different_distances_1e_3": 0,
+        "aromatic_disagreements": 0,
+        "aromatic_max_absolute_delta": 3.168309253354096e-05,
+        "cases": 3521,
+        "different_distances_1e_3": 507,
+        "registered_2A": 1635,
+        "registered_disagreements": 45,
+        "training_2A": 1680
+      },
+      "rill": {
+        "aromatic_2A": 1408,
+        "aromatic_different_distances_1e_3": 0,
+        "aromatic_disagreements": 0,
+        "aromatic_max_absolute_delta": 2.19927715376933e-05,
+        "cases": 3521,
+        "different_distances_1e_3": 531,
+        "registered_2A": 1367,
+        "registered_disagreements": 41,
+        "training_2A": 1408
+      }
+    },
+    "redock": {
+      "canopy": {
+        "aromatic_2A": 626,
+        "aromatic_different_distances_1e_3": 0,
+        "aromatic_disagreements": 0,
+        "aromatic_max_absolute_delta": 1.9180536608320864e-05,
+        "cases": 948,
+        "different_distances_1e_3": 143,
+        "registered_2A": 610,
+        "registered_disagreements": 16,
+        "training_2A": 626
+      },
+      "flint": {
+        "aromatic_2A": 584,
+        "aromatic_different_distances_1e_3": 0,
+        "aromatic_disagreements": 0,
+        "aromatic_max_absolute_delta": 2.6090805519629612e-05,
+        "cases": 948,
+        "different_distances_1e_3": 148,
+        "registered_2A": 569,
+        "registered_disagreements": 15,
+        "training_2A": 584
+      },
+      "flint_raw": {
+        "aromatic_2A": 570,
+        "aromatic_different_distances_1e_3": 0,
+        "aromatic_disagreements": 0,
+        "aromatic_max_absolute_delta": 2.0748333781739348e-05,
+        "cases": 948,
+        "different_distances_1e_3": 146,
+        "registered_2A": 557,
+        "registered_disagreements": 13,
+        "training_2A": 570
+      },
+      "rill": {
+        "aromatic_2A": 434,
+        "aromatic_different_distances_1e_3": 0,
+        "aromatic_disagreements": 0,
+        "aromatic_max_absolute_delta": 2.0738949891185854e-05,
+        "cases": 948,
+        "different_distances_1e_3": 144,
+        "registered_2A": 421,
+        "registered_disagreements": 13,
+        "training_2A": 434
+      }
+    }
+  },
+  "diagnostic": "e182fd39021af520794cef080e37c6855666f4c40c1591780c2fc838332a007c",
+  "jobs_sha256": "f1560926ac3f6c75dc9ab92fa383becc62acfa506e957d87ba70a388496e7d56",
+  "pose_table": "07524611d0e2023f18f6d020cdf2e29f48d27dc9aae922b4afa32c17ac1eb4d0",
+  "role": "train",
+  "source": "9ef0dcfbf20dba298eaf35641a77d34feb0181cb2de5597c2842f27c709215ab"
+}

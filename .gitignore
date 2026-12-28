@@ -5,3 +5,5 @@ __pycache__/
 /benchmarks/datasets/*.zip
 /benchmarks/datasets/*.tar.gz
 /benchmarks/datasets/*.part
+
+/docking/tributary/_rill*.so

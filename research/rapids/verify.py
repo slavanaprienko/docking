@@ -162,6 +162,21 @@ def diagnostics(folder, training, proof):
         )
 
 
+def controls(folder, selection):
+    extra = load(folder / "controls.json")
+    folds(extra)
+    shared = set(extra["metrics"]).intersection(selection["metrics"])
+    check(
+        {"rank", "pooled", "jade"} <= shared
+        and all(
+            selection[table][key] == extra[table][key]
+            for table in ("metrics", "evidence")
+            for key in shared
+        ),
+        "control results",
+    )
+
+
 def model(root, folder):
     recipe = load(folder / "selection.json")
     scorecard = load(folder / "folds.json")
@@ -235,6 +250,18 @@ def validation(folder, candidate):
     )
     check(freeze["files"] == {f: sha(ROOT / f) for f in FILES}, "frozen runtime")
     earlier = load(ROOT / "research/tributary/evidence/validation.json")
+    calls = report["timing_seconds"]
+    for task, size in (("cross", 366), ("redock", 241), ("all", 607)):
+        t = calls[task]
+        check(
+            t["n"] == size
+            and t["status"] == {"ok": size}
+            and 0 < t["median"] <= t["p90"] <= TIMEOUT
+            and 0 < t["mean"] <= TIMEOUT,
+            "call counts or elapsed times",
+        )
+    expected_time = sum(calls[k]["mean"] * n for k, (n, _) in COHORTS.items())
+    check(abs(expected_time / 607 - calls["all"]["mean"]) <= 1e-6, "mean latency")
     columns = report["groups"]["columns"]
     for task, (count, ngroups) in COHORTS.items():
         rows = [dict(zip(columns, r, strict=True)) for r in report["groups"][task]]
@@ -249,6 +276,18 @@ def validation(folder, candidate):
         )
         rate, macro, ci, mc = rates(vals)
         metrics = result["tasks"][task]
+        diag = report["diagnostics"][task]
+        nvalid = diag["valid"]
+        ngeo = diag["geometric_2A"]
+        misses = ngeo - metrics["valid_2A"]
+        reasons = list(diag["rejected_near_native_checks"].values())
+        check(
+            metrics["valid_2A"] <= min(nvalid, ngeo) <= max(nvalid, ngeo) <= count
+            and misses + nvalid <= count
+            and max(reasons, default=0) <= misses <= sum(reasons)
+            and all(j > 0 for j in reasons),
+            "near-native checks",
+        )
         check(
             metrics["cases"] == count
             and metrics["groups"] == ngroups
@@ -309,8 +348,10 @@ def main():
         "--folds", type=Path, help="Check a training-only aggregate before freezing."
     )
     args = p.parse_args()
-    folds(load(args.folds or EVIDENCE / "folds.json"))
+    selected = load(args.folds or EVIDENCE / "folds.json")
+    folds(selected)
     if not args.folds:
+        controls(EVIDENCE, selected)
         candidate = model(ROOT, EVIDENCE)
         validation(EVIDENCE, candidate)
     print("Verified paired outcomes and protein-group bootstrap intervals.")

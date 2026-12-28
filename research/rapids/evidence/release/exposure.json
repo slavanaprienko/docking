@@ -1,0 +1,9 @@
+{
+  "inventories": 6,
+  "unique_entries": 30280,
+  "shared_entries": {
+    "train": 911,
+    "validation": 225,
+    "test": 0
+  }
+}

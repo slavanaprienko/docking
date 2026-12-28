@@ -1,0 +1,29 @@
+Mon Dec 28 08:26:58 UTC 2026
+Using CPython 3.12.3 interpreter at: /usr/bin/python3
+Creating virtual environment at: /opt/model
+Activate with: source /opt/model/bin/activate
+Using Python 3.12.3 environment at: /opt/model
+Resolved 4 packages in 238ms
+Downloading numpy (17.1MiB)
+Downloading pillow (6.3MiB)
+Downloading rdkit (32.7MiB)
+ Downloaded pillow
+ Downloaded numpy
+ Downloaded rdkit
+Prepared 4 packages in 742ms
+Installed 4 packages in 222ms
+ + numpy==1.26.4
+ + pillow==11.3.0
+ + pybind11==2.13.6
+ + rdkit==2024.9.6
+50c39d1872d622ac5ea07d8d95c60ebb38e8ff4ed718f299d40a30c1ac1504f7  isolated
+b663858885183d3021acf702feee6bfaad97aa8ba337d095bc2884bb97e98689  docking/tributary/_rill.cpython-312-x86_64-linux-gnu.so
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Python 3.12.3
+3,5,38,65,71,76,82,94,99,101,134,161,167,172,178,190
+model name	: AMD EPYC 9655P 96-Core Processor
+Mon Dec 28 08:27:06 UTC 2026
+Denied other case data and network sockets
+validation returned 607/607 outputs
+Mon Dec 28 08:28:10 UTC 2026
+INFERENCE_FINISHED

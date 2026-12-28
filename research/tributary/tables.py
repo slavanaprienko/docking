@@ -25,8 +25,8 @@ def interval(values, signed=False):
     return f"{fmt(values[0])} to {fmt(values[1])}"
 
 
-def engine_table(record, task, brief=False):
-    rows = {k: record["methods"][k] for k in MODELS}
+def engine_table(record, task, brief=False, *, models=MODELS):
+    rows = {k: record["methods"][k] for k in models}
 
     def result(name):
         return rows[name]["result"]["tasks"][task]
@@ -40,7 +40,7 @@ def engine_table(record, task, brief=False):
         columns.extend(["Within 2 Å", "All checks passed", "Median s"])
     columns.append("Mean s")
     lines = ["| " + " | ".join(columns) + " |", "|---|" + "---:|" * (len(columns) - 1)]
-    for m in sorted(MODELS, key=lambda k: -result(k)["family_macro_2A"]):
+    for m in sorted(models, key=lambda k: -result(k)["family_macro_2A"]):
         x = result(m)
         y = rows[m]["diagnostics"][task]
         t = rows[m]["timing_seconds"][task]
@@ -64,7 +64,7 @@ def engine_table(record, task, brief=False):
     return "\n".join(lines)
 
 
-def paired_table(record):
+def paired_table(record, *, comparisons=None):
     lines = [
         "| Change in method | Cross-docking wins | Losses | Difference in group means, points | Redocking difference, points |",
         "|---|---:|---:|---:|---:|",
@@ -78,7 +78,9 @@ def paired_table(record):
             + ")"
         )
 
-    for a, b in combinations(MODELS, 2):
+    if comparisons is None:
+        comparisons = combinations(MODELS, 2)
+    for a, b in comparisons:
         p = record["paired"][f"{a} to {b}"]
         c = p["cross"]
         lines.append(

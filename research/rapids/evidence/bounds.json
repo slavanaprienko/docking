@@ -1,0 +1,180 @@
+{
+  "data": {
+    "cases": 4469,
+    "files": {
+      "folds.csv": "92e1902335694200dc5ec003757973ec8f579c6f624bf7e95309896f486f4909",
+      "reader.py": "cef9e94a8d5e22e47d46a853b297c02aa10d57d58e0ad6718e00c0b5736489b2",
+      "targets.py": "8849faf5beca8a1e17ddeb18cd4305c8815359cc9f8a4cbf4e1221b41142701d",
+      "training.zip": "8cd7ee7c80dcb1729c0a33eb7efad0ac17dc0a364ec9b397820f67deb4cfa3be"
+    },
+    "folds": [
+      {
+        "check": 915,
+        "check_sha256": "808745a9d0845f71b47f755d1ab0a572337c7a9fb902129282d357bf4b61b3e6",
+        "fit": 3552,
+        "fit_sha256": "4d2939efbd9761517f4bfd33cf19b9eb5c3eacb2adea054e45b4ab10a41cccaf",
+        "purge": 2
+      },
+      {
+        "check": 916,
+        "check_sha256": "00f0bbdb0c97c74d5b9523249c945e94c80f066f3e58becd6b10f752dafe94ba",
+        "fit": 3517,
+        "fit_sha256": "c1015f5a83195a5ce1658e690ffc39016fad41a705597e02464e096cf71205d1",
+        "purge": 36
+      },
+      {
+        "check": 895,
+        "check_sha256": "563a5c9fbfc779854033592b80d58e7772e1c56a336a992b1af29859e2e0dd0c",
+        "fit": 3567,
+        "fit_sha256": "83957ede8a833c7d37f6b8ed491dcb9f825d85d27b90a92fa1576150c6e082cb",
+        "purge": 7
+      },
+      {
+        "check": 852,
+        "check_sha256": "65aa420ca25f2bca3146e89af3d766a995c0d071778eb18a108d88a34d43aaf2",
+        "fit": 3606,
+        "fit_sha256": "7a5e1aa1646679e9104cada4dfad11b7ee01af369f67d95f927255d1b2f6f454",
+        "purge": 11
+      },
+      {
+        "check": 891,
+        "check_sha256": "003add69f881edc4e38ba6bd9748cc43b7ff3b47f463d9cd7af124e735b2e104",
+        "fit": 3554,
+        "fit_sha256": "ff40e7478880cc0d83c93d71ed467f698d304e220c7d4bec6cd1df112abf0d14",
+        "purge": 24
+      }
+    ],
+    "role": "train",
+    "suite": "bc1d315902ae4caef67ed0b11ab57e1c795e4d9db3906d08d08d50fe04bbf10a",
+    "train_ids_sha256": "5708829261ad4f45f2e8796fc4619dcc18e12816ed9d39b0cdf9dc61e3d7a59a"
+  },
+  "input": "86ccdbb876421045e5514609699c6f3414779138995b4c12130c1e500b2ad1b6",
+  "inputs": {
+    "first": {
+      "labels": "2e7143ee274a3179b94c7917c75714c15b70d232a89a8bd66240ee1fdbf0aba9",
+      "pool": "d4463d8df7b9284ba0f5abcbc587d676f77ac3a7584f98485f8eb8eb66df03a5"
+    },
+    "gorge": {
+      "labels": "e039de6bdb7d47a48ebb7ee680a4528d95c3609171f3364051deb35e94dfd4a6",
+      "pool": "9c9dc9cfef54646c36a4f6532287e88507c57c9f762a577431cf021f4995c5c6"
+    },
+    "reach": {
+      "labels": "e61c0638335e8008fa00302133c8071518e3e20add5639812f3a95f271d11ae0",
+      "pool": "a4715b46c16c903a46e97c3829fe95c7ec047622712d5c31a2c45e6c26b1e9c2"
+    },
+    "runoff": {
+      "labels": "2cf5f911530c17e9cf58b5c0ba695705fcba2906d9cdfaa7250a59a738a90c45",
+      "pool": "c020f54516dd2d9dd8b6d9132c07dfb97dcb5c82f818954038e890247aa1b028"
+    }
+  },
+  "judge": "f482a238b092d74d19a254cb7c5aba66eb0cdb22d101050a296fb5c9f68569d0",
+  "results": "2011d48aa50f9d5b2f3acdc3e124b80179dd2c48d729518bd92486c585ce4022",
+  "role": "training_label_oracle",
+  "source": "aabdf2f2e4c0b4bbabd40106529d813548a87f621c87d5e4c40f38333eedeabd",
+  "summary": {
+    "either": {
+      "cross": {
+        "case": 0.897188298778756,
+        "cases": 3521,
+        "failures": {
+          "double_bond_stereochemistry": 1,
+          "internal_energy": 13,
+          "internal_steric_clash": 2,
+          "minimum_distance_to_protein": 102,
+          "volume_overlap_with_protein": 1
+        },
+        "geometry": 3275,
+        "group": 0.8795976846670422,
+        "groups": 92,
+        "hits": 3159,
+        "valid": 3373,
+        "within_1": 2003
+      },
+      "redock": {
+        "case": 0.9029535864978903,
+        "cases": 948,
+        "failures": {
+          "double_bond_stereochemistry": 1,
+          "internal_energy": 2,
+          "minimum_distance_to_protein": 21
+        },
+        "geometry": 879,
+        "group": 0.9074500275398734,
+        "groups": 145,
+        "hits": 856,
+        "valid": 917,
+        "within_1": 603
+      }
+    },
+    "four": {
+      "cross": {
+        "case": 0.8926441351888668,
+        "cases": 3521,
+        "failures": {
+          "double_bond_stereochemistry": 1,
+          "internal_energy": 15,
+          "internal_steric_clash": 4,
+          "minimum_distance_to_protein": 116,
+          "volume_overlap_with_protein": 2
+        },
+        "geometry": 3275,
+        "group": 0.8771755745147797,
+        "groups": 92,
+        "hits": 3143,
+        "valid": 3357,
+        "within_1": 1998
+      },
+      "redock": {
+        "case": 0.8913502109704642,
+        "cases": 948,
+        "failures": {
+          "double_bond_stereochemistry": 1,
+          "internal_energy": 3,
+          "minimum_distance_to_protein": 31
+        },
+        "geometry": 879,
+        "group": 0.8993645507793909,
+        "groups": 145,
+        "hits": 845,
+        "valid": 906,
+        "within_1": 600
+      }
+    },
+    "two": {
+      "cross": {
+        "case": 0.8687872763419483,
+        "cases": 3521,
+        "failures": {
+          "double_bond_stereochemistry": 1,
+          "internal_energy": 14,
+          "internal_steric_clash": 4,
+          "minimum_distance_to_protein": 116,
+          "volume_overlap_with_protein": 1
+        },
+        "geometry": 3191,
+        "group": 0.8431701980303572,
+        "groups": 92,
+        "hits": 3059,
+        "valid": 3350,
+        "within_1": 1751
+      },
+      "redock": {
+        "case": 0.8755274261603375,
+        "cases": 948,
+        "failures": {
+          "double_bond_stereochemistry": 1,
+          "internal_energy": 3,
+          "internal_steric_clash": 1,
+          "minimum_distance_to_protein": 21
+        },
+        "geometry": 855,
+        "group": 0.881375992824556,
+        "groups": 145,
+        "hits": 830,
+        "valid": 912,
+        "within_1": 543
+      }
+    }
+  },
+  "threshold_disagreements": 0
+}

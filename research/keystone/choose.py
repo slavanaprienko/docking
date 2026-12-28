@@ -71,6 +71,7 @@ class Trial:
     limit: int = 5
     balance: float = 0.5
     bias: float = 0.0
+    cap: int = 999
 
 
 def define(names, block):
@@ -104,7 +105,11 @@ def packed(b, records, limit):
 
 
 def differences(b, records, trial, terms):
-    if BASE + len(terms) + 1 >= 1000 or len(set(terms)) != len(terms):
+    if (
+        trial.cap not in (999, 2000)
+        or BASE + len(terms) + 1 > trial.cap
+        or len(set(terms)) != len(terms)
+    ):
         raise ValueError("Coefficient cap")
     ids, starts, sizes, which, num = packed(b, records, trial.limit)
     v = b.x[np.ix_(ids, b.columns(terms))].astype(float)

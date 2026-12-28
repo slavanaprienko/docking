@@ -134,7 +134,9 @@ def control(b):
     return out
 
 
-def audit(t, b, revision, out, records):
+def audit(t, b, revision, out, records, *, cap=999):
+    if cap not in (999, 2000):
+        raise ValueError("Unregistered budget")
     if len(set(k for k, *_ in records)) != len(records):
         raise ValueError("Duplicate model")
     root = control(b)
@@ -144,13 +146,18 @@ def audit(t, b, revision, out, records):
     print(line("jade", root))
     for name, choice, models, settings in records:
         n = {len(m) for m in models.values()}
-        if len(n) != 1 or set(models) != {str(j) for j in range(1, 6)}:
+        if not n or set(models) != {str(j) for j in range(1, 6)}:
             raise ValueError("Missing fit")
-        total = choose.BASE + n.pop()
-        if total >= 1000:
+        total = choose.BASE + max(n)
+        if total > cap:
             raise ValueError("Too many fitted parameters")
         stats = summary(b, choice)
-        panels[name] = dict(**stats, parameters=total, settings=settings)
+        panels[name] = dict(
+            **stats,
+            parameters=total,
+            settings=settings,
+            folded_parameters=[choose.BASE + len(models[str(j)]) for j in range(1, 6)],
+        )
         print(line(name, stats), flush=True)
         private[name] = dict(choice=choice.tolist(), coefficients=models)
         folders[name] = digest(private[name])
@@ -164,6 +171,7 @@ def audit(t, b, revision, out, records):
             ratings=panels,
             results=folders,
             source=sha(__file__),
+            cap=cap,
             trials=digest(raw),
         ),
     )

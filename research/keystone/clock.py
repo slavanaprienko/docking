@@ -46,6 +46,8 @@ def source(root, method):
         return "tandem", method[6:]
     if method.startswith("fanfare-"):
         return "fanfare", method[8:]
+    if method.startswith("crown-"):
+        return "crown", method[6:]
     if method.startswith("cadence-"):
         return "cadence", method[8:]
     raise ValueError("Unknown method")
@@ -94,15 +96,21 @@ def specs(t, root, profiles):
             poses, fit, _ = sight.read(t, root)
             fits[series] = fit["models"]
             stores[series] = (path, dict(m, selected=poses["predictions"]), rows)
-        if series == "fanfare":
+        if series in ("fanfare", "crown"):
             from . import fanfare
 
-            if m["source"] != sha(fanfare.__file__) or m["selections"] != fanfare.FITS:
+            if series == "crown":
+                from . import crown
+
+                runner, panels, fit_dir = crown, crown.METHODS, root
+            else:
+                runner, panels, fit_dir = fanfare, motif.TRIALS, folder
+            if m["source"] != sha(runner.__file__) or m["selections"] != fanfare.FITS:
                 raise ValueError("Different search and selection")
             if series not in fits:
-                fits[series] = fanfare.selectors(t, folder)[0]
+                fits[series] = fanfare.selectors(t, fit_dir)[0]
             raw, rule = which.rsplit("-", 1)
-            key, parts = motif.TRIALS[raw]
+            key, parts = panels[raw]
         if series == "cadence" and series not in fits:
             fit = load(root / "cadence-fit.json")
             if digest(fit) != m["fit"] or fit["data"] != t.provenance():
@@ -116,7 +124,7 @@ def specs(t, root, profiles):
             if series in ("braid", "tandem"):
                 selector = fits[series][which]["coefficients"][str(f)]
                 limit = fits[series][which]["settings"]["limit"]
-            if series == "fanfare":
+            if series in ("fanfare", "crown"):
                 selector, limit = fits[series][f][rule]
             if series == "cadence":
                 chosen = fits[series][which]["folds"][str(f)]

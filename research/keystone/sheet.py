@@ -1,6 +1,7 @@
 """Build an auditable training ledger with distinct distance and joint endpoints."""
 
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import argparse
 import numpy as np
 
@@ -129,7 +130,7 @@ def selectors(t, root, base_folder, cohort, base):
             yield label, name, metric["parameters"], "joint", report, digest(m)
 
 
-def build(kit, baseline, root, out, screens, physical):
+def build(kit, baseline, root, out, screens, physical, orientations=()):
     with Training(kit) as t:
         rows, prior = ledger.baseline(t, baseline)
         if digest(prior) != census.BASE:
@@ -223,6 +224,25 @@ def build(kit, baseline, root, out, screens, physical):
                 )
                 check(info, record)
                 add(stage, key, record["parameters"], "joint", info, entries["score"])
+        if orientations:
+            from . import sight
+
+            for measure in orientations:
+                if measure not in ("optic", "parallax"):
+                    raise ValueError("Unknown orientation assessment")
+                with TemporaryDirectory() as folder:
+                    path = Path(folder) / "verified.json"
+                    sight.report(
+                        kit, baseline, root, path, stability=measure == "parallax"
+                    )
+                    proof = load(path)
+                for key, value in proof["results"].items():
+                    info = {label: value[label] for label in cohort}
+                    add(measure, key, value["parameters"], "joint", info, digest(proof))
+        if len({(r["stage"], r["method"], r["metric"]) for r in results}) != len(
+            results
+        ):
+            raise ValueError("Repeated result in ledger")
         print("Verified", len(results), "rows", flush=True)
         write(
             out,
@@ -254,4 +274,5 @@ if __name__ == "__main__":
         p.add_argument(field, type=Path)
     p.add_argument("--screens", nargs="*", default=[])
     p.add_argument("--physical", nargs="*", default=[])
+    p.add_argument("--orientations", nargs="*", default=[])
     build(**vars(p.parse_args()))

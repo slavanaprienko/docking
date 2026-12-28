@@ -11,7 +11,7 @@ from docking.tributary.build import headers
 
 
 def build(module="key"):
-    if module not in ("key", "skin", "lagoon", "chime", "intaglio"):
+    if module not in ("key", "skin", "lagoon", "chime", "intaglio", "trellis"):
         raise ValueError("Unknown native model")
     here = Path(__file__).resolve().parent
     lib = "_" + module + sysconfig.get_config_var("EXT_SUFFIX")

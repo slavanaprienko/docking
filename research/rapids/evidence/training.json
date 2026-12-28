@@ -1,0 +1,129 @@
+{
+  "candidate": "964fa77530035b43511e509a444980cab7c76afc640d5965613cf5ff00de2cd0",
+  "code": {
+    "docking/rapids/__main__.py": "ee08b03de58b4513c5220408adb5d106744fc62b613abc2cb226fc240cbeb7f8",
+    "docking/rapids/brim.py": "cb60d288bca0d3aac33ea64ca3465e42d9a37ffd5bd3069f1163f5e66cfbdb89",
+    "docking/rapids/cairn.py": "51419ec59c3951ae26fe2a13d76b35dce5d0b689a7f54eef425eda65483479e2",
+    "docking/rapids/ford.py": "7c32b5e3100a3f6ca3d609cd6d70edc00f96d82a75e6c185288ba4aa99070fb2",
+    "docking/rapids/jade.py": "2a16ce288fd039f68d4a6cd06f76d29b9d0b09ec300859d1e7030b2f2c1fa65f",
+    "docking/rapids/sluice.py": "1463dbba1c5c8e398bc2ccf2430e5940eb42f3f25d55a36c3c5f37831ccd24dd",
+    "docking/rapids/sounding.py": "c752184747c9590b8d2973611a8aa94837602b108dbaf7c42227d098fb053765",
+    "docking/rapids/wick.py": "d52b9ac3be4b68a2dff3a2bf354cb9c0409d9b99f4a15790162f38fbd0b83b2c",
+    "docking/tributary/build.py": "ca4018c12e2d08cff57b5b4be62f95f1d879715505a42b07f013773b0349de13",
+    "docking/tributary/chemistry.py": "69bfa3f31954286c70a33240c043a80a60091550b0d249550c9f4b8270673c62",
+    "docking/tributary/eddy.py": "581ad18b0c94348b3189cde2af4f38da5613664f06b33afbce59bde9a9b0fc64",
+    "docking/tributary/observables.py": "99ee392fbf4d8e2fda2dcef09839db6de9dc1cc8c0a23494038199320e3794fb",
+    "docking/tributary/output.py": "f857a7fa23e27d3a41fc1d34bf05499e29770ec2962a8f48492fb1f1e08d6e57",
+    "docking/tributary/sampling.py": "4da0624375adc190c4d0de668f9f77606ad65502c85ec8440375e905920d1a8d",
+    "research/rapids/channel.py": "d99bb865ed1000eb4ad48f429f081535bdd8c5aa49a8b9938dff9a0d7ffb2df9",
+    "research/rapids/current.py": "8ee81ed77e24707dfc7a35fe465c2fd0216d2cff44ad77ffa35b1cb3a4ebf596",
+    "research/rapids/fit.py": "940a467fb17dc95291b2b1c8eba6dff950add99a18e4aab28671525b2316407a",
+    "research/rapids/loom.py": "7e84dfe18b3738dc779586d218b0bd38e393637f1eca6c7b25c2c0bf3d239888",
+    "research/tributary/eddy.py": "af187ab71884eebf8f418b2e1ee7725f2ab5243db20f7ee5f2e9ee2bf6c0b79a",
+    "research/tributary/features.py": "4834ee3e23ad72ed06bffcc6be75490b70d7bd9a35f541e7c51d09c2a2e020cb",
+    "research/tributary/flint.py": "e9b43ef25141c53b635ab3ce10c3ab7d09d45c3e144b21709e9bf89e409fdef2",
+    "research/tributary/kit.py": "2a61e7e490ec198272782a117a6d92b99662185bbfa877af8871736404d27484",
+    "research/tributary/labels.py": "84a95c4014ac8fe95fd4183514c4abb1a483c89011f193fbf3f5131a66019e62",
+    "research/tributary/sample.py": "2ff65c10f08821bc12cf6d6380f2d9090489a2f6251c1ea25bb55d922f6ce43a",
+    "research/tributary/training.py": "6850961db5cd23caa1ce5dd708c81547a7fd70c19bd4e4fef2da2b0725d454dd"
+  },
+  "coefficients": {
+    "force": 306,
+    "score": 373
+  },
+  "decision": "2de2a391d304b3c77744b2fbd4651efdc8909f8eee72959bef3143636cd59a0e",
+  "environment": {
+    "machine": "x86_64",
+    "native_sha256": "b663858885183d3021acf702feee6bfaad97aa8ba337d095bc2884bb97e98689",
+    "numpy": "1.26.4",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "rdkit": "2024.09.6",
+    "source": {
+      "chemistry.py": "69bfa3f31954286c70a33240c043a80a60091550b0d249550c9f4b8270673c62",
+      "native/chemistry.hpp": "88bcb4a41d006adeec80e22d6e1c5a8ce0b16152fec1a1f229f585717e6f5dff",
+      "native/contacts.hpp": "3f05ed4377034473cb46e86747f07fdab7c60eca68da0391f52f39359684c305",
+      "native/field.hpp": "f70307d96397ef2e17be32364630370bc30f20ef37c9eb9e1fd5239d1ede3014",
+      "native/geometry.hpp": "6a79f1937aec149a1bfa38462520afe219ef513075668ec4439e36a462f330a0",
+      "native/minimize.hpp": "4f60607d574033fc36fa4a8ead11bc9dfc46edc09df2e5fafc0adc5ea1dd4db0",
+      "native/module.cpp": "03d57f6d3068443640803e8580a08c55b87b55236f07ed8130dbef227ca317e4",
+      "native/search.hpp": "3fb23cfcd59fe97cf0c8259670afb99dd0219602a5356f71ba9489166148052a"
+    }
+  },
+  "force_examples": 4240,
+  "force_pool": "d4463d8df7b9284ba0f5abcbc587d676f77ac3a7584f98485f8eb8eb66df03a5",
+  "lineage": [
+    {
+      "coordinates": "6d5ed670c5f3a2932785012e8e42978a34873f0afda0378433d16c8aed7ba209",
+      "extra": null,
+      "features": "f2ff290013ccfea5536f863e58158b3f33ff7f4fa2a2f718efcd01225616c517",
+      "labels": "af2ef0d3f5549556270e92091fb4ba18a677301429ee142df4738fa5b3510d5b",
+      "pool": "a4715b46c16c903a46e97c3829fe95c7ec047622712d5c31a2c45e6c26b1e9c2",
+      "registered": "e61c0638335e8008fa00302133c8071518e3e20add5639812f3a95f271d11ae0",
+      "search": {
+        "breadth": 256,
+        "limit": 192,
+        "rounds": 8,
+        "seed": 71,
+        "spacing": 0.45
+      }
+    }
+  ],
+  "rank_examples": 821169,
+  "sha256": "a97e9a3db3dc0d90ce409f1c648a645cf0406f9218453ff2d91ee4cad922e993",
+  "training": {
+    "cases": 4469,
+    "files": {
+      "folds.csv": "92e1902335694200dc5ec003757973ec8f579c6f624bf7e95309896f486f4909",
+      "reader.py": "cef9e94a8d5e22e47d46a853b297c02aa10d57d58e0ad6718e00c0b5736489b2",
+      "targets.py": "8849faf5beca8a1e17ddeb18cd4305c8815359cc9f8a4cbf4e1221b41142701d",
+      "training.zip": "8cd7ee7c80dcb1729c0a33eb7efad0ac17dc0a364ec9b397820f67deb4cfa3be"
+    },
+    "folds": [
+      {
+        "check": 915,
+        "check_sha256": "808745a9d0845f71b47f755d1ab0a572337c7a9fb902129282d357bf4b61b3e6",
+        "fit": 3552,
+        "fit_sha256": "4d2939efbd9761517f4bfd33cf19b9eb5c3eacb2adea054e45b4ab10a41cccaf",
+        "purge": 2
+      },
+      {
+        "check": 916,
+        "check_sha256": "00f0bbdb0c97c74d5b9523249c945e94c80f066f3e58becd6b10f752dafe94ba",
+        "fit": 3517,
+        "fit_sha256": "c1015f5a83195a5ce1658e690ffc39016fad41a705597e02464e096cf71205d1",
+        "purge": 36
+      },
+      {
+        "check": 895,
+        "check_sha256": "563a5c9fbfc779854033592b80d58e7772e1c56a336a992b1af29859e2e0dd0c",
+        "fit": 3567,
+        "fit_sha256": "83957ede8a833c7d37f6b8ed491dcb9f825d85d27b90a92fa1576150c6e082cb",
+        "purge": 7
+      },
+      {
+        "check": 852,
+        "check_sha256": "65aa420ca25f2bca3146e89af3d766a995c0d071778eb18a108d88a34d43aaf2",
+        "fit": 3606,
+        "fit_sha256": "7a5e1aa1646679e9104cada4dfad11b7ee01af369f67d95f927255d1b2f6f454",
+        "purge": 11
+      },
+      {
+        "check": 891,
+        "check_sha256": "003add69f881edc4e38ba6bd9748cc43b7ff3b47f463d9cd7af124e735b2e104",
+        "fit": 3554,
+        "fit_sha256": "ff40e7478880cc0d83c93d71ed467f698d304e220c7d4bec6cd1df112abf0d14",
+        "purge": 24
+      }
+    ],
+    "role": "train",
+    "suite": "bc1d315902ae4caef67ed0b11ab57e1c795e4d9db3906d08d08d50fe04bbf10a",
+    "train_ids_sha256": "5708829261ad4f45f2e8796fc4619dcc18e12816ed9d39b0cdf9dc61e3d7a59a"
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "pybind11": "2.13.6",
+    "rdkit": "2024.9.6",
+    "scipy": "1.13.1"
+  }
+}

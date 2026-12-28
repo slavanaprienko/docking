@@ -98,6 +98,25 @@ class ListLoss(unittest.TestCase):
 
 @unittest.skipUnless(SCIPY and RILL, "requires SciPy and Rill")
 class Predictions(unittest.TestCase):
+    def test_each_search_gets_one_vote(self):
+        from research.quartz.chorus import Chorus
+
+        system = SimpleNamespace(symmetry=[[0, 1, 2]])
+        origin = np.array([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
+        a = np.repeat(origin[None], 20, axis=0)
+        b = np.stack([origin + 8.0])
+        c = np.stack([origin + 8.05])
+        parts = [(x, np.zeros(len(x))) for x in (a, b, c)]
+        voting = Chorus(system, parts)
+        self.assertEqual(voting.support.shape, (22, 3))
+        self.assertAlmostEqual(voting.support[0, 0], 1.0)
+        for method in ("trio", "chorus", "soloists", "accord"):
+            self.assertIn(voting.choose(method), (20, 21))
+        scale = Chorus(system, [(x, score + 7.0) for x, score in parts])
+        np.testing.assert_allclose(voting.support, scale.support)
+        with self.assertRaises(ValueError):
+            Chorus(system, parts[:1])
+
     def test_occupying_the_same_volume_can_reverse_the_ligand(self):
         from research.quartz.gimbal import labels
 

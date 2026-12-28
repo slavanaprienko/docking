@@ -15,7 +15,7 @@ import numpy as np
 from docking.tributary import chemistry, output
 from research.tributary.kit import Training, digest, load, sha, write
 from research.tributary.sample import read_case, read_jobs, machine
-from . import budgets, pose
+from . import budgets, chorus, pose
 
 THREADS = ("OMP", "OPENBLAS", "MKL", "BLIS", "NUMEXPR", "VECLIB_MAXIMUM")
 INPUTS = ("protein.pdb", "query.sdf", "box.json")
@@ -31,24 +31,65 @@ def panel(t):
     return dict(groups=sorted(by_group.values()), random=sample)
 
 
-def stage(t, root, folder):
-    requests, lineage = budgets.verified(t, root)
-    src = root / "budgets"
+def predictions(t, root, method, name, profiles):
+    requests, lineage = method.verified(t, root)
+    src = root / name
     meta = load(src / "manifest.json")
     rows = read_jobs(src)
     if (
         meta["jobs_sha256"] != digest(rows)
-        or meta["source"] != sha(budgets.__file__)
-        or meta["settings"] != budgets.SEARCH
-        or tuple(meta["names"]) != budgets.PROFILES
+        or meta["source"] != sha(method.__file__)
+        or meta["settings"] != method.SEARCH
+        or tuple(meta["names"]) != profiles
         or any(meta[k] != v for k, v in lineage.items())
     ):
         raise ValueError("Unregistered predictions")
+    return requests, rows, digest(meta)
+
+
+def stage(t, root, folder, expanded=False):
+    requests, rows, stamp = predictions(t, root, budgets, "budgets", budgets.PROFILES)
+    stamps = {"budgets": stamp}
+    profiles = budgets.PROFILES
+    if expanded:
+        from . import selector
+
+        extended, extra, stamp = predictions(t, root, chorus, "chorus", chorus.METHODS)
+        stamps["chorus"] = stamp
+        header = load(root / "choose/manifest.json")
+        choices = read_jobs(root / "choose")
+        fits = load(root / "choose/models.json")
+        if not (
+            header["data"] == t.provenance()
+            and header["source"] == sha(selector.__file__)
+            and header["jobs_sha256"] == digest(choices)
+            and header["models"] == digest(fits)
+            and tuple(header["names"]) == ("jade", *pose.SELECTORS)
+        ):
+            raise ValueError("Unverified selector records")
+        stamps["choose"] = digest(header)
+        for fold, (fit, check) in enumerate(t.folds, 1):
+            f = fits[str(fold)]
+            if (
+                f["fit"] != digest(fit)
+                or f["check"] != digest(check)
+                or set(f["models"]) != set(pose.SELECTORS)
+            ):
+                raise ValueError("Incorrect selector fold")
+        profiles = pose.PROFILES
+        for a, b, c, d in zip(requests, extended, extra, choices, strict=True):
+            if not (
+                a.fold == b.fold == c["fold"] == d["fold"]
+                and a.key == b.key == c["id"] == d["id"]
+                and np.array_equal(a.rank, b.rank)
+                and np.array_equal(a.force, b.force)
+            ):
+                raise ValueError("Different fits for matched inputs")
     groups = panel(t)
     sample = set().union(*groups.values())
     models = {}
     commands = []
-    for r, row in zip(requests, rows, strict=True):
+    for idx, (r, row) in enumerate(zip(requests, rows, strict=True)):
         if row["id"] != r.key or row["fold"] != r.fold:
             raise ValueError("Training assignments changed")
         if r.key not in sample:
@@ -58,6 +99,12 @@ def stage(t, root, folder):
         if r.fold not in models:
             write(path, weights)
             models[r.fold] = digest(weights)
+            if expanded:
+                for name, rec in fits[str(r.fold)]["models"].items():
+                    write(
+                        folder / f"{name}-{r.fold}.json",
+                        dict(**weights, selector=rec["coefficients"]),
+                    )
         if digest(weights) != models[r.fold]:
             raise ValueError("Multiple fits for a fold")
         base = folder / str(len(commands))
@@ -67,8 +114,18 @@ def stage(t, root, folder):
         files = [base / name for name in INPUTS]
         for f, blob in zip(files, data, strict=True):
             f.write_bytes(blob)
-        expected = read_case(src, row)["xyz"]
-        for name, pt in zip(budgets.PROFILES, expected, strict=True):
+        expected = read_case(root / "budgets", row)["xyz"]
+        if expanded:
+            comparison = read_case(root / "chorus", extra[idx])["xyz"]
+            if not np.array_equal(
+                expected[budgets.PROFILES.index("jade")], comparison[0]
+            ):
+                raise ValueError("Mismatched baseline")
+            selected = read_case(root / "choose", choices[idx])["xyz"]
+            if not np.array_equal(comparison[0], selected[0]):
+                raise ValueError("Changed orientation control")
+            expected = np.concatenate([expected, comparison[1:], selected[1:]])
+        for name, pt in zip(profiles, expected, strict=True):
             out = base / (name + ".sdf")
             cmd = [
                 sys.executable,
@@ -76,16 +133,16 @@ def stage(t, root, folder):
                 "-m",
                 "research.quartz.pose",
                 name,
-                path,
+                folder / f"{name}-{r.fold}.json" if name in pose.SELECTORS else path,
                 *files,
                 out,
             ]
             commands.append((r.key, name, cmd, output.as_sdf(mol, pt, engine="jade")))
-    if len(commands) != len(budgets.PROFILES) * len(sample):
+    if len(commands) != len(profiles) * len(sample):
         raise ValueError("Incomplete replay panel")
     # Mix all methods and inputs so no method is reserved for an idle machine.
     commands.sort(key=lambda x: digest(["Quartz/order", x[0], x[1]]))
-    return commands, groups, digest(meta), models
+    return commands, groups, stamps, models, profiles
 
 
 def one(job, env):
@@ -129,7 +186,7 @@ def summarize(results, groups, profiles):
     return table
 
 
-def run(kit, root, out, workers, smoke):
+def run(kit, root, out, workers, smoke, expanded=False):
     env = {
         k: v
         for k, v in os.environ.items()
@@ -144,7 +201,9 @@ def run(kit, root, out, workers, smoke):
     env["OMP_WAIT_POLICY"] = "PASSIVE"
     with TemporaryDirectory() as work:
         with Training(kit) as t:
-            jobs, groups, source, models = stage(t, root, Path(work))
+            jobs, groups, source, models, profiles = stage(
+                t, root, Path(work), expanded
+            )
             data = t.provenance()
         if smoke:
             chosen = jobs[0][0]
@@ -157,7 +216,7 @@ def run(kit, root, out, workers, smoke):
                 results.append(row)
                 if n % 100 == 0:
                     print(n, len(jobs), round(perf_counter() - start, 2), flush=True)
-    summary = summarize(results, groups, budgets.PROFILES)
+    summary = summarize(results, groups, profiles)
     cpus = Path("/proc/cpuinfo")
     cpu = platform.processor()
     if cpus.exists():
@@ -200,4 +259,5 @@ if __name__ == "__main__":
         p.add_argument(k, type=Path)
     p.add_argument("--workers", type=int, default=10)
     p.add_argument("--smoke", action="store_true")
+    p.add_argument("--expanded", action="store_true")
     run(**vars(p.parse_args()))

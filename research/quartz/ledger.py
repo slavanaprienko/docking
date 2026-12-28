@@ -126,8 +126,18 @@ def ledger(t, root, folders):
             )
             metrics[method] = stats
     counts = compare.group_counts(t, hits)
-    # Counts are sufficient to recompute group means and paired intervals.
+    # Record the fold of each anonymous group, in the same order as the counts.
     counts.pop("profiles")
+    membership = {i: k for k, (_, check) in enumerate(t.folds, 1) for i in check}
+    counts["folds"] = {}
+    for task in TASKS:
+        assigned = {}
+        for key, r in t.data.rows.items():
+            if r["task"] == task:
+                group = r["group"]
+                if assigned.setdefault(group, membership[key]) != membership[key]:
+                    raise ValueError("Protein group spans multiple folds")
+        counts["folds"][task] = [assigned[k] for k in sorted(assigned)]
     return dict(
         training=t.provenance(),
         measurements=evidence,
@@ -219,8 +229,19 @@ def availability(t, root):
             distinct_only=int(np.count_nonzero(r["mode9"] & ~r["9"])),
             ranked_only=int(np.count_nonzero(r["9"] & ~r["mode9"])),
         )
+    alignment = load(root / "bearing.json")
+    require(
+        alignment["source"] == sha(Path(__file__).with_name("bearing.py"))
+        and alignment["data"] == t.provenance()
+        and alignment["baseline"] == digest(baseline_record)
+        and alignment["funnel"] == digest(diagnostic)
+        and alignment["records"] == digest(load(root / "bearing.private.json")),
+        "alignment diagnostics",
+    )
     return dict(
         training=t.provenance(),
+        alignment=alignment["aggregate"],
+        registration=digest(alignment),
         raw=digest(diagnostic),
         refined=digest(final),
         rank_bounds=diagnostic["metrics"],
@@ -254,15 +275,48 @@ def screens(t, root, folders):
     return report
 
 
+def speed(t, root):
+    from . import clock, pose
+
+    evidence = load(root / "run-times.json")
+    raw = load(root / "run-times.private.json")
+    sample = clock.panel(t)
+    require(
+        evidence["data"] == t.provenance()
+        and evidence["source"] == sha(clock.__file__)
+        and evidence["program"] == sha(pose.__file__)
+        and evidence["pool"] == digest(sample)
+        and evidence["predictions"]
+        == {
+            k: digest(load(root / k / "manifest.json"))
+            for k in ("budgets", "chorus", "choose")
+        }
+        and evidence["observations"] == digest(raw)
+        and evidence["threads"] == 1
+        and evidence["matched_sdf"] == evidence["commands"] == len(raw),
+        "unmatched speed panel",
+    )
+    summary = clock.summarize(raw, sample, pose.PROFILES)
+    for arm, methods in summary.items():
+        for name, row in methods.items():
+            for key, x in row.items():
+                np.testing.assert_allclose(
+                    x, evidence["seconds"][arm][name][key], rtol=1.0e-10
+                )
+    return evidence
+
+
 def run(kit, root, out, full, diagnostics):
     with Training(kit) as t:
         results = ledger(t, root, full)
         summary = availability(t, root)
         screen = screens(t, root, diagnostics)
+        timing = speed(t, root)
         out.mkdir(exist_ok=False)
         write(out / "folds.json", results)
         write(out / "coverage.json", summary)
         write(out / "distances.json", screen)
+        write(out / "timing.json", timing)
 
 
 if __name__ == "__main__":

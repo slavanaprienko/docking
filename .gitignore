@@ -7,5 +7,6 @@ __pycache__/
 /benchmarks/datasets/*.part
 
 /docking/tributary/_rill*.so
+/docking/rapids/_grotto*.so
 /research/tributary/facet/_facet*.so
 /research/tributary/derivatives/_slopes*.so

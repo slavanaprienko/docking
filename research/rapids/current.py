@@ -148,7 +148,9 @@ def train(kit, root, out, fast=False):
             eq = fold_equations(t, sample, width)
             ridges = (0.01, 0.03, 0.10)
             b = {
-                k: np.concatenate([flint.solve_score(g, l) for l in ridges], axis=1)
+                k: np.concatenate(
+                    [flint.solve_score(g, ridge) for ridge in ridges], axis=1
+                )
                 for k, g in eq.items()
             }
             values = assess(t, design, r, b)

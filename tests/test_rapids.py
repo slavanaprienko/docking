@@ -64,3 +64,91 @@ class StericTests(unittest.TestCase):
         )
         s.protein[:, :3] += 50.0
         np.testing.assert_array_equal(Clearance(s).retract(x), x)
+
+
+class GrottoTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        try:
+            from docking.rapids import _grotto
+            from docking.tributary import _rill
+        except ImportError as exc:
+            raise unittest.SkipTest("Native extensions have not been built") from exc
+        cls.module = _grotto
+        cls.kernel = _rill
+
+    def test_rotation_and_bounded_measures(self):
+        from docking.rapids import cairn
+        from docking.tributary.observables import measure
+        from research.rapids.cairn import TRIALS
+
+        system = chemistry.prepare(*sample())
+        pocket = system.native()
+        pool = pocket.search(seed=17, breadth=14, rounds=2, limit=7, spacing=0.65)
+        poses = pool["xyz"]
+        left = self.module.atom_channels(
+            system.box, system.protein, system.ligand, system.edges, poses
+        )
+        self.assertEqual(len(self.module.names()), len(set(self.module.names())))
+        self.assertEqual(left.shape, (len(poses), len(system.ligand), 104))
+        spin = eddy.rotation(np.array([0.1, -0.26, -0.42]))
+        protein = system.protein.copy()
+        protein[:, :3] = protein[:, :3] @ spin
+        right = self.module.atom_channels(
+            system.box, protein, system.ligand, system.edges, poses @ spin
+        )
+        np.testing.assert_allclose(left, right, atol=2e-9)
+        x, _ = measure(pocket, pool)
+        extra = cairn.aggregate(left.astype("f"), system.ligand[:, 3].astype(int))
+        for method in TRIALS:
+            columns = cairn.transform(x, extra, method)
+            self.assertEqual(len(columns), len(poses))
+            self.assertLess(columns.shape[1] + eddy.WIDTH, 1000)
+            self.assertTrue(np.isfinite(columns).all())
+
+    def test_invalid_indices(self):
+        s = chemistry.prepare(*sample())
+        xyz = s.ligand[None, :, :3]
+        bad = [*s.edges, []]
+        with self.assertRaises(ValueError):
+            self.module.atom_channels(s.box, s.protein, s.ligand, bad, xyz)
+        with self.assertRaises(ValueError):
+            self.module.atom_channels(
+                s.box, s.protein, s.ligand, [[-1], *s.edges[1:]], xyz
+            )
+        with self.assertRaises(ValueError):
+            self.module.atom_channels(
+                s.box, s.protein, s.ligand, s.edges, xyz[:, :, :2]
+            )
+
+    def test_training_sufficient_statistics_skip_purge(self):
+        from research.rapids.current import fold_equations
+        from types import SimpleNamespace
+
+        rows = SimpleNamespace(
+            ids="abcdef",
+            folds=[
+                ("bcde", "a"),
+                ("acde", "b"),
+                ("abde", "c"),
+                ("abce", "d"),
+                ("abc", "ef"),
+            ],
+        )
+
+        def sample_one(i):
+            v = float(ord(i) - ord("a") + 1)
+            return np.array([[v, 1]]), np.array([[v]]), np.ones(1), 1.0
+
+        vals = fold_equations(rows, sample_one, 2)
+        for k, (fit, _) in enumerate(rows.folds, 1):
+            x = np.concatenate([sample_one(i)[0] for i in fit])
+            np.testing.assert_allclose(vals[k][0], x.T @ x / len(x))
+            np.testing.assert_allclose(vals[k][1], x.T @ x[:, :1] / len(x))
+
+        def shifted(i):
+            return sample_one("f" if i == "a" else i)
+
+        other = fold_equations(rows, shifted, 2)
+        np.testing.assert_array_equal(other[1][0], vals[1][0])
+        self.assertFalse(np.array_equal(other[3][0], vals[3][0]))

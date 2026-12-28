@@ -16,3 +16,4 @@ __pycache__/
 /docking/keystone/_skin*.so
 /docking/keystone/_lagoon*.so
 /docking/keystone/_chime*.so
+/docking/keystone/_intaglio*.so

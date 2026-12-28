@@ -11,19 +11,22 @@ import numpy as np
 
 from docking.rapids import cairn, ford, sluice, wick
 from docking.tributary import chemistry, eddy, observables, output
-from . import studio, folio, origami
+from . import studio, folio, origami, canopy
+
+SEARCH = {**studio.CONFIG, **canopy.CONFIG}
 
 TRIPLE = ("first", "reach", "folio")
 
 
 def decode(model):
-    if set(model) != {"branches", "columns", "score", "force", "selector"}:
+    required = {"branches", "columns", "score", "force", "selector"}
+    if set(model) not in (required, required | {"limit"}):
         raise ValueError("Expected search branches and a coefficient set")
     branches = tuple(model["branches"])
     if (
         not branches
         or len(set(branches)) != len(branches)
-        or set(branches) - set(studio.CONFIG)
+        or set(branches) - set(SEARCH)
     ):
         raise ValueError("Unknown or repeated search")
     cols = np.array(model["columns"])
@@ -52,27 +55,34 @@ def decode(model):
         or len(v) + len(motion) + len(selector) > 2000
     ):
         raise ValueError("Wrong selector or parameter budget")
-    if (width > 609 or selector) and branches != TRIPLE:
+    if (
+        width > 609 or any(k.startswith("witness.") for k in selector)
+    ) and branches != TRIPLE:
         raise ValueError("Unmatched search protocol")
-    if selector and (width != 609 or "switch" not in selector):
+    if selector and (
+        width != 609 or "switch" not in selector or model.get("limit") not in (5, 9)
+    ):
         raise ValueError("Invalid second-stage score")
+    if not selector and "limit" in model:
+        raise ValueError("Orientation cap requires a selector")
     return branches, score, motion, selector
 
 
 def shapes(system, branches):
-    if "spare" in branches:
+    names = {SEARCH[b][0] for b in branches}
+    if "spare" in names:
         return origami.choose(system)[0]
     xyz = {"input": system.ligand[:, :3]}
-    if "folio" in branches:
+    if "folio" in names:
         xyz["folio"] = folio.choose(system)[0].ligand[:, :3]
-    if "polish" in branches:
+    if "polish" in names:
         xyz["polish"] = origami.polished(system)[0]
     return xyz
 
 
 def calculate(system, model):
     branches, rank, motion, selector = decode(model)
-    cfg = {k: studio.CONFIG[k] for k in branches}
+    cfg = {k: SEARCH[k] for k in branches}
     q = shapes(system, branches)
     if len(rank) == 373:
         xyz = []
@@ -96,19 +106,25 @@ def calculate(system, model):
     g = sluice.Clearance(system)
     f = eddy.Field(system)
     if selector:
-        from . import tandem
+        from . import tandem, dovetail, filament
 
-        poses, data, terms = tandem.table(
-            system, system.native(), f, g, xyz, x, origin, rank, motion
-        )
-        if set(selector) - {"switch", *terms}:
-            raise ValueError("Missing orientation features")
-        weights = np.array([selector.get(k, 0.0) for k in terms])
-        shifts = (data.astype(float) - data[0].astype(float)) @ weights
-        shifts[1:] += selector["switch"]
-        if not np.isfinite(shifts).all():
-            raise ValueError("Invalid margins")
-        return poses[int(shifts.argmax())]
+        if any(k.startswith("witness.") for k in selector):
+            poses, data, terms = tandem.table(
+                system, system.native(), f, g, xyz, x, origin, rank, motion
+            )
+        else:
+            poses, data, terms, _, _ = dovetail.table(
+                system,
+                system.native(),
+                f,
+                g,
+                xyz,
+                x,
+                rank,
+                motion,
+                limit=model["limit"],
+            )
+        return poses[filament.pick(data, terms, selector, model["limit"])]
     modes = ford.Modes.select(system, xyz, x @ rank)
     winner = int(modes.expected(1.05, 2.5).argmax())
     x0 = modes.mean(system, winner, 1.25, 2.0)

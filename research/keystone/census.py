@@ -73,6 +73,10 @@ def collect(t, root, series, base):
         from . import splice
 
         rows, proof = splice.checked(t, root)
+    elif series == "fanfare":
+        from . import reprise
+
+        rows, proof = reprise.checked(t, root)
     else:
         rows, proof = compare.checked(t, root / (series + "-pb"), path)
         if proof["source"] != sha(physical.__file__):

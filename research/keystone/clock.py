@@ -42,6 +42,10 @@ def source(root, method):
         return "motif", method
     if method.startswith("braid-"):
         return "braid", method[6:]
+    if method.startswith("optic-"):
+        return "tandem", method[6:]
+    if method.startswith("fanfare-"):
+        return "fanfare", method[8:]
     if method.startswith("cadence-"):
         return "cadence", method[8:]
     raise ValueError("Unknown method")
@@ -75,7 +79,7 @@ def specs(t, root, profiles):
                 raise ValueError("Incorrect timing control")
             stores[series] = (path, m, rows)
         path, m, rows = stores[series]
-        at = m["names"].index(which)
+        at = m["names"].index(which) if series != "tandem" else None
         key, parts = BASE.get(method, motif.TRIALS.get(method, ("shell-tight", TRIPLE)))
         if series == "motif" and (key, parts) != motif.TRIALS[which]:
             raise ValueError("Wrong timing source")
@@ -84,6 +88,21 @@ def specs(t, root, profiles):
             if digest(fit) != m["models"] or fit["train"] != t.provenance():
                 raise ValueError("Different orientation models")
             fits[series] = fit["models"]
+        if series == "tandem" and series not in fits:
+            from . import sight
+
+            poses, fit, _ = sight.read(t, root)
+            fits[series] = fit["models"]
+            stores[series] = (path, dict(m, selected=poses["predictions"]), rows)
+        if series == "fanfare":
+            from . import fanfare
+
+            if m["source"] != sha(fanfare.__file__) or m["selections"] != fanfare.FITS:
+                raise ValueError("Different search and selection")
+            if series not in fits:
+                fits[series] = fanfare.selectors(t, folder)[0]
+            raw, rule = which.rsplit("-", 1)
+            key, parts = motif.TRIALS[raw]
         if series == "cadence" and series not in fits:
             fit = load(root / "cadence-fit.json")
             if digest(fit) != m["fit"] or fit["data"] != t.provenance():
@@ -94,8 +113,11 @@ def specs(t, root, profiles):
             cols = list(range(373)) if key == "jade" else scores[key]["columns"]
             rank = energy[key][cols].tolist()
             selector = {}
-            if series == "braid":
+            if series in ("braid", "tandem"):
                 selector = fits[series][which]["coefficients"][str(f)]
+                limit = fits[series][which]["settings"]["limit"]
+            if series == "fanfare":
+                selector, limit = fits[series][f][rule]
             if series == "cadence":
                 chosen = fits[series][which]["folds"][str(f)]
                 if chosen["fit"] != digest(train) or chosen["check"] != digest(test):
@@ -109,6 +131,8 @@ def specs(t, root, profiles):
                 force=force.tolist(),
                 selector=selector,
             )
+            if selector:
+                model["limit"] = limit
             lantern.decode(model)
             models[method, f] = model
         lineage[method] = dict(stage=series, name=which, at=at, pool=digest(m))
@@ -141,8 +165,13 @@ def stage(t, root, profiles, tmp, smoke):
             path.write_bytes(content)
         for j, method in enumerate(profiles):
             info = origin[method]
-            folder, _, rows = stores[info["stage"]]
-            xyz = read_case(folder, rows[idx])["xyz"][info["at"]]
+            folder, meta, rows = stores[info["stage"]]
+            saved = read_case(folder, rows[idx])
+            if info["stage"] == "tandem":
+                selected = meta["selected"][info["name"]]["choice"][idx]
+                xyz = saved["xyz"][saved["outer"] == assigned[i]][selected]
+            else:
+                xyz = saved["xyz"][info["at"]]
             expect = output.as_sdf(mol, xyz, engine="keystone")
             command = [
                 sys.executable,

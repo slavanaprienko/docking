@@ -109,9 +109,13 @@ def truth(t, root, model, start, size, d):
     )
 
 
-def report(kit, baseline, root, out):
+def report(kit, baseline, root, out, stability=False):
     with Training(kit) as t:
         data, model, proof = read(t, root)
+        if stability:
+            from . import parallax
+
+            data, model, proof = parallax.sealed(t, root, data, model, proof)
         prior, base_proof = ledger.baseline(t, baseline)
         if digest(base_proof) != census.BASE:
             raise ValueError("Wrong Jade baseline")
@@ -198,4 +202,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for k in ("kit", "baseline", "root", "out"):
         p.add_argument(k, type=Path)
+    p.add_argument("--stability", action="store_true")
     report(**vars(p.parse_args()))

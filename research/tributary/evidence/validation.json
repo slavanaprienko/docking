@@ -1,0 +1,414 @@
+{
+  "archive": "0cf8ba0b0134d8446ef77220c7d3ba04f72ea8572d4915841d5ce7434c68088a",
+  "freeze": "bf5b82067d7b7230988b026659125e2a7e1f634e07d9ff462c24d7bdb0d48740",
+  "methods": {
+    "canopy": {
+      "diagnostics": {
+        "cross": {
+          "geometric_2A": 199,
+          "rejected_near_native_checks": {
+            "internal_energy": 3,
+            "minimum_distance_to_protein": 6
+          },
+          "valid": 349
+        },
+        "redock": {
+          "geometric_2A": 159,
+          "rejected_near_native_checks": {
+            "internal_energy": 2,
+            "minimum_distance_to_protein": 2
+          },
+          "valid": 230
+        }
+      },
+      "result": {
+        "evaluator": "6625a9a19ba7e2e264e11c95ede8c1b48ff91140ad1ed3537f50babbf65d0933",
+        "measured": "2026-12-28T07:17:21+00:00",
+        "per_case_sha256": "d97d939098c47ca8d9a3dbd1785467c08d95669130272c12fea4f1c68fc4ffad",
+        "role": "validation",
+        "seal": "a2fafc09dd55ceea63ec0aa085658a3a6008984f03e3dd95e01957e4aeb5a29a",
+        "suite": "bc1d315902ae4caef67ed0b11ab57e1c795e4d9db3906d08d08d50fe04bbf10a",
+        "tasks": {
+          "cross": {
+            "cases": 366,
+            "family_macro_2A": 0.557547,
+            "family_macro_95": [
+              0.408043,
+              0.703937
+            ],
+            "group_bootstrap_95": [
+              0.40407,
+              0.620843
+            ],
+            "groups": 22,
+            "status": {
+              "scored": 366
+            },
+            "valid_1A": 77,
+            "valid_2A": 190,
+            "valid_2A_rate": 0.519126
+          },
+          "redock": {
+            "cases": 241,
+            "family_macro_2A": 0.615269,
+            "family_macro_95": [
+              0.506497,
+              0.720191
+            ],
+            "group_bootstrap_95": [
+              0.552419,
+              0.731801
+            ],
+            "groups": 41,
+            "status": {
+              "scored": 241
+            },
+            "valid_1A": 80,
+            "valid_2A": 155,
+            "valid_2A_rate": 0.643154
+          }
+        }
+      },
+      "sealed": "2026-12-28T06:58:10+00:00",
+      "timing_seconds": {
+        "all": {
+          "mean": 0.663954,
+          "median": 0.666021,
+          "n": 607,
+          "p90": 0.817267,
+          "status": {
+            "ok": 607
+          }
+        },
+        "cross": {
+          "mean": 0.659984,
+          "median": 0.665919,
+          "n": 366,
+          "p90": 0.816276,
+          "status": {
+            "ok": 366
+          }
+        },
+        "redock": {
+          "mean": 0.669984,
+          "median": 0.666283,
+          "n": 241,
+          "p90": 0.818561,
+          "status": {
+            "ok": 241
+          }
+        }
+      },
+      "verified": {
+        "calls": "18e5b8ff74a8689bf0e35e03b077160628178d8441613371fb3537afe71558c8",
+        "settings": "e9a23a9b7744f3c605c711c81cd0ee3452a83cf4441d2d5a889cbd4cba530a2e"
+      }
+    },
+    "flint": {
+      "diagnostics": {
+        "cross": {
+          "geometric_2A": 205,
+          "rejected_near_native_checks": {
+            "minimum_distance_to_protein": 4
+          },
+          "valid": 352
+        },
+        "redock": {
+          "geometric_2A": 154,
+          "rejected_near_native_checks": {
+            "internal_energy": 2,
+            "minimum_distance_to_protein": 2
+          },
+          "valid": 228
+        }
+      },
+      "result": {
+        "evaluator": "6625a9a19ba7e2e264e11c95ede8c1b48ff91140ad1ed3537f50babbf65d0933",
+        "measured": "2026-12-28T07:11:35+00:00",
+        "per_case_sha256": "bde581c85a9a37c4938eb6af39c6772481ebfd68265ec2c4f2a238a2930234fc",
+        "role": "validation",
+        "seal": "6497fbb1f9718c2d3329fc5bfb2a041800d02fd8e453ee395c35545ee9418076",
+        "suite": "bc1d315902ae4caef67ed0b11ab57e1c795e4d9db3906d08d08d50fe04bbf10a",
+        "tasks": {
+          "cross": {
+            "cases": 366,
+            "family_macro_2A": 0.507632,
+            "family_macro_95": [
+              0.352955,
+              0.657676
+            ],
+            "group_bootstrap_95": [
+              0.401662,
+              0.658291
+            ],
+            "groups": 22,
+            "status": {
+              "scored": 366
+            },
+            "valid_1A": 81,
+            "valid_2A": 201,
+            "valid_2A_rate": 0.54918
+          },
+          "redock": {
+            "cases": 241,
+            "family_macro_2A": 0.611738,
+            "family_macro_95": [
+              0.500632,
+              0.718305
+            ],
+            "group_bootstrap_95": [
+              0.531579,
+              0.714286
+            ],
+            "groups": 41,
+            "status": {
+              "scored": 241
+            },
+            "valid_1A": 79,
+            "valid_2A": 150,
+            "valid_2A_rate": 0.622407
+          }
+        }
+      },
+      "sealed": "2026-12-28T06:58:10+00:00",
+      "timing_seconds": {
+        "all": {
+          "mean": 0.646258,
+          "median": 0.665034,
+          "n": 607,
+          "p90": 0.816193,
+          "status": {
+            "ok": 607
+          }
+        },
+        "cross": {
+          "mean": 0.642654,
+          "median": 0.664974,
+          "n": 366,
+          "p90": 0.81525,
+          "status": {
+            "ok": 366
+          }
+        },
+        "redock": {
+          "mean": 0.651733,
+          "median": 0.665117,
+          "n": 241,
+          "p90": 0.817626,
+          "status": {
+            "ok": 241
+          }
+        }
+      },
+      "verified": {
+        "calls": "f6a3c80588d6f61f8ff30e30be79cf8aec0778a683bd9bc8a8db2895ff4b5428",
+        "settings": "e6908d993600922c09215de722555c933ddd723587c0829b76601aebaddbf354"
+      }
+    },
+    "rill": {
+      "diagnostics": {
+        "cross": {
+          "geometric_2A": 168,
+          "rejected_near_native_checks": {
+            "minimum_distance_to_protein": 1
+          },
+          "valid": 357
+        },
+        "redock": {
+          "geometric_2A": 127,
+          "rejected_near_native_checks": {
+            "internal_energy": 1,
+            "minimum_distance_to_protein": 1
+          },
+          "valid": 237
+        }
+      },
+      "result": {
+        "evaluator": "6625a9a19ba7e2e264e11c95ede8c1b48ff91140ad1ed3537f50babbf65d0933",
+        "measured": "2026-12-28T07:05:33+00:00",
+        "per_case_sha256": "c817050fda48c0ec0b45e8efbb2097acb8aa43b31524e4ead9efd70b06d593a6",
+        "role": "validation",
+        "seal": "c0889085a7c3a8a34940853ac2b14ca8e63057f0e22d4e1850208dfbcb903ee9",
+        "suite": "bc1d315902ae4caef67ed0b11ab57e1c795e4d9db3906d08d08d50fe04bbf10a",
+        "tasks": {
+          "cross": {
+            "cases": 366,
+            "family_macro_2A": 0.393163,
+            "family_macro_95": [
+              0.249632,
+              0.542009
+            ],
+            "group_bootstrap_95": [
+              0.308707,
+              0.550481
+            ],
+            "groups": 22,
+            "status": {
+              "scored": 366
+            },
+            "valid_1A": 64,
+            "valid_2A": 167,
+            "valid_2A_rate": 0.456284
+          },
+          "redock": {
+            "cases": 241,
+            "family_macro_2A": 0.433991,
+            "family_macro_95": [
+              0.317371,
+              0.550928
+            ],
+            "group_bootstrap_95": [
+              0.410256,
+              0.611511
+            ],
+            "groups": 41,
+            "status": {
+              "scored": 241
+            },
+            "valid_1A": 61,
+            "valid_2A": 125,
+            "valid_2A_rate": 0.518672
+          }
+        }
+      },
+      "sealed": "2026-12-28T06:58:09+00:00",
+      "timing_seconds": {
+        "all": {
+          "mean": 0.614435,
+          "median": 0.615174,
+          "n": 607,
+          "p90": 0.765915,
+          "status": {
+            "ok": 607
+          }
+        },
+        "cross": {
+          "mean": 0.613367,
+          "median": 0.615133,
+          "n": 366,
+          "p90": 0.7652,
+          "status": {
+            "ok": 366
+          }
+        },
+        "redock": {
+          "mean": 0.616057,
+          "median": 0.615244,
+          "n": 241,
+          "p90": 0.768278,
+          "status": {
+            "ok": 241
+          }
+        }
+      },
+      "verified": {
+        "calls": "2737c8492679d03bedbcab2caf85e2177d7ec0b98b77730de58c8a11a53bc1d2",
+        "settings": "987a3efd8598b9ffbe5b7473349ddf3ad6e96cbdeaf83c909321951eb42b5e2c"
+      }
+    }
+  },
+  "paired": {
+    "flint to canopy": {
+      "cross": {
+        "cases": 366,
+        "delta_case_rate": -0.030055,
+        "delta_case_rate_95": [
+          -0.064516,
+          0.022321
+        ],
+        "delta_family_macro": 0.049914,
+        "delta_family_macro_95": [
+          -0.040184,
+          0.168721
+        ],
+        "gained": 15,
+        "groups": 22,
+        "lost": 26
+      },
+      "redock": {
+        "cases": 241,
+        "delta_case_rate": 0.020747,
+        "delta_case_rate_95": [
+          -0.012346,
+          0.058824
+        ],
+        "delta_family_macro": 0.003532,
+        "delta_family_macro_95": [
+          -0.028381,
+          0.033613
+        ],
+        "gained": 11,
+        "groups": 41,
+        "lost": 6
+      }
+    },
+    "rill to canopy": {
+      "cross": {
+        "cases": 366,
+        "delta_case_rate": 0.062842,
+        "delta_case_rate_95": [
+          0.00907,
+          0.164251
+        ],
+        "delta_family_macro": 0.164383,
+        "delta_family_macro_95": [
+          0.054995,
+          0.293038
+        ],
+        "gained": 50,
+        "groups": 22,
+        "lost": 27
+      },
+      "redock": {
+        "cases": 241,
+        "delta_case_rate": 0.124481,
+        "delta_case_rate_95": [
+          0.061033,
+          0.211207
+        ],
+        "delta_family_macro": 0.181279,
+        "delta_family_macro_95": [
+          0.075225,
+          0.287397
+        ],
+        "gained": 39,
+        "groups": 41,
+        "lost": 9
+      }
+    },
+    "rill to flint": {
+      "cross": {
+        "cases": 366,
+        "delta_case_rate": 0.092896,
+        "delta_case_rate_95": [
+          0.022831,
+          0.196491
+        ],
+        "delta_family_macro": 0.114469,
+        "delta_family_macro_95": [
+          0.025192,
+          0.205325
+        ],
+        "gained": 54,
+        "groups": 22,
+        "lost": 20
+      },
+      "redock": {
+        "cases": 241,
+        "delta_case_rate": 0.103734,
+        "delta_case_rate_95": [
+          0.045714,
+          0.190476
+        ],
+        "delta_family_macro": 0.177747,
+        "delta_family_macro_95": [
+          0.068949,
+          0.290044
+        ],
+        "gained": 37,
+        "groups": 41,
+        "lost": 12
+      }
+    }
+  }
+}

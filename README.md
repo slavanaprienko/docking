@@ -2,6 +2,24 @@
 
 Docking predicts how a small molecule binds in a known protein pocket. Give it a receptor, a query ligand and a search box. If you have a co-crystal structure with a different ligand in the pocket, Trim can also use that **reference ligand** to guide the search.
 
+## Headwaters CPU study
+
+We rebuilt three **box-only CPU engines** and trained the fitted scores from scratch on [Headwaters 1.0.0](https://github.com/slavanaprienko/docking-benchmarks/tree/headwaters-v1.0.0). Rill ranks poses by a hand-written potential. Flint uses 934 fitted coefficients for ranking and coordinate refinement. Canopy adds 256 decision trees. All three search the same poses with no reference ligand.
+
+On **validation**, Flint recovered **34 more cross-docks than Rill**. Giving each protein group equal weight, the improvement was **11.4 percentage points** (paired 95% interval +2.5 to +20.5). Canopy led on the group average. Flint had the most correct poses across all 366 cases.
+
+| Headwaters cross-docking · 366 cases | Mean over 22 groups | Valid ≤2 Å | Valid ≤1 Å | Mean s |
+|---|---:|---:|---:|---:|
+| Canopy | 55.8% | 190 (51.9%) | 77 | 0.66 |
+| Flint | 50.8% | 201 (54.9%) | 81 | 0.64 |
+| Rill | 39.3% | 167 (45.6%) | 64 | 0.61 |
+
+A hit requires the first pose to pass all 20 PoseBusters checks and fall within the indicated distance of the experimental pose. Each invocation used one CPU thread on an AMD EPYC 9655P, with 12 cases running concurrently. The release test is still sealed. The study and the released software below use different datasets.
+
+[Dock with the new engines from source](research/tributary/README.md#dock-a-molecule) · [Full validation results and timings](research/tributary/README.md#headwaters-validation) · [Training folds and controls](research/tributary/SELECTION.md) · [Reproduce the study](research/tributary/REPRODUCE.md)
+
+## Released software
+
 **Docking 0.19 introduces [Leyden](benchmarks/plumbline/galvani/README.md), a box-only CPU profile for Plumbline.** Across 2,772 cases, Leyden recovered **1,247 physically valid first poses within 2 Å** of the experimental pose. GNINA default recovered 1,063. Leyden had more hits on all five benchmarks.
 
 The biggest change was at **1 Å**. Leyden recovered **483** valid first poses at that distance, up from **371** with Lanyard, the previous best Plumbline profile. Both run on one CPU thread without neural networks.

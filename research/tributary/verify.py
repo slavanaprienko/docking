@@ -6,6 +6,8 @@ original submissions and key is still needed to evaluate any molecular pose.
 """
 
 import csv
+from datetime import datetime
+import math
 from itertools import combinations
 from pathlib import Path
 import random
@@ -19,6 +21,10 @@ ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = Path(__file__).with_name("evidence")
 SUITE = "bc1d315902ae4caef67ed0b11ab57e1c795e4d9db3906d08d08d50fe04bbf10a"
 TRAINING = "8cd7ee7c80dcb1729c0a33eb7efad0ac17dc0a364ec9b397820f67deb4cfa3be"
+
+
+EVALUATOR = "6625a9a19ba7e2e264e11c95ede8c1b48ff91140ad1ed3537f50babbf65d0933"
+COHORTS = {"cross": (366, 22), "redock": (241, 41)}
 
 
 def check(ok, message):
@@ -168,10 +174,99 @@ def models(root, evidence):
     return candidate
 
 
+def evidence(record):
+    """Verify count identities and timing scope in aggregate judge records."""
+    methods = record["methods"]
+    check(set(methods) == set(MODELS), "frozen model set")
+    check(
+        max(datetime.fromisoformat(r["sealed"]) for r in methods.values())
+        <= min(
+            datetime.fromisoformat(r["result"]["measured"]) for r in methods.values()
+        ),
+        "late seal",
+    )
+    for name, x in methods.items():
+        r = x["result"]
+        check(
+            r["suite"] == SUITE
+            and r["role"] == "validation"
+            and r["evaluator"] == EVALUATOR,
+            "validation protocol",
+        )
+        check(set(r["tasks"]) == set(COHORTS), "task roster")
+        seconds = 0.0
+        for task, (size, groups) in COHORTS.items():
+            score = r["tasks"][task]
+            check(
+                (score["cases"], score["groups"]) == (size, groups), "validation roster"
+            )
+            # All registered commands returned a prediction and were scored.
+            check(score["status"] == {"scored": size}, "scoring status")
+            diag = x["diagnostics"][task]
+            geo, valid, hits = diag["geometric_2A"], diag["valid"], score["valid_2A"]
+            failed = list(diag["rejected_near_native_checks"].values())
+            check(
+                0 <= hits <= min(geo, valid)
+                and geo + valid - hits <= size
+                and max(failed, default=0) <= geo - hits <= sum(failed)
+                and all(f > 0 for f in failed),
+                f"invalid proximity counts for {name}",
+            )
+            seconds += size * x["timing_seconds"][task]["mean"]
+        for task, size in [("cross", 366), ("redock", 241), ("all", 607)]:
+            t = x["timing_seconds"][task]
+            check(
+                t["n"] == size
+                and t["status"] == {"ok": size}
+                and 0 < t["median"] <= t["p90"] <= TIMEOUT
+                and 0 < t["mean"] <= TIMEOUT,
+                "call records",
+            )
+        check(
+            math.isclose(
+                seconds / 607,
+                x["timing_seconds"]["all"]["mean"],
+                rel_tol=0.0,
+                abs_tol=1.1e-6,
+            ),
+            "elapsed time",
+        )
+
+
+def training_controls(audit):
+    """The registered geometric and joint estimates must have the same denominators."""
+    row = audit["physical"]["first"]
+    counts = row["scores"]
+    check(set(counts) == {"rill", "flint_raw", "flint", "canopy"}, "training controls")
+    for task, n, groups in [("cross", 3521, 92), ("redock", 948, 145)]:
+        for m, cells in counts.items():
+            x = cells[task]
+            check(
+                (x["cases"], x["groups"]) == (n, groups)
+                and 0
+                <= x["within_1"]
+                <= x["hits"]
+                <= min(x["geometry"], x["valid"])
+                <= n
+                and x["case"] == x["hits"] / n,
+                m,
+            )
+        for label, delta in row["differences"][task].items():
+            a, b = (counts[k][task] for k in label.split(" to "))
+            check(
+                b["hits"] - a["hits"] == delta["gains"] - delta["losses"]
+                and math.isclose(
+                    b["group"] - a["group"], delta["group_difference"], abs_tol=1e-14
+                ),
+                f"{task} change from {label}",
+            )
+
+
 def main():
     key = models(ROOT, EVIDENCE)
     fit = load(EVIDENCE / "training.json")["training"]
     audit = load(EVIDENCE / "folds/audit.json")
+    training_controls(audit)
     check(audit["protocol"] == fit["data"], "fold audit")
     for name, field in (
         ("first", "pool"),
@@ -230,12 +325,7 @@ def main():
         sum(row["cases"] for rows in table.values() for row in rows) == 607,
         "case count",
     )
-    evaluators = set()
-    for m in MODELS:
-        r = record["methods"][m]["result"]
-        check(r["suite"] == SUITE and r["role"] == "validation", "validation protocol")
-        evaluators.add(r["evaluator"])
-    check(len(evaluators) == 1, "common evaluator")
+    evidence(record)
     for name, rows in table.items():
         recount(rows, name, record)
         print(

@@ -63,6 +63,32 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(verify.rates([(-2, 4)]), (-0.5, -0.5, None, None))
 
     @unittest.skipUnless(
+        (verify.EVIDENCE / "validation.json").exists(), "Study summary absent"
+    )
+    def test_three_issued_commands_and_report(self):
+        from research.tributary.tables import tables
+
+        record = verify.load(verify.EVIDENCE / "validation.json")
+        verify.evidence(record)
+        self.assertIn(
+            tables(record), (verify.EVIDENCE.parent / "README.md").read_text()
+        )
+        self.assertIn(
+            tables(record, brief=True), (verify.ROOT / "README.md").read_text()
+        )
+        row = record["methods"]["flint"]
+        row["sealed"] = "2100-01-01T00:00:00+00:00"
+        with self.assertRaisesRegex(ValueError, "late seal"):
+            verify.evidence(record)
+
+    def test_detect_mismatched_fold_counts(self):
+        record = verify.load(verify.EVIDENCE / "folds/audit.json")
+        verify.training_controls(record)
+        record["physical"]["first"]["scores"]["flint"]["cross"]["hits"] += 1
+        with self.assertRaises(ValueError):
+            verify.training_controls(record)
+
+    @unittest.skipUnless(
         (verify.EVIDENCE / "training.json").exists(), "Training package absent"
     )
     def test_full_training_package(self):

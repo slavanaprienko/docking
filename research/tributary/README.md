@@ -2,7 +2,7 @@
 
 Three CPU docking engines predict a ligand’s binding pose in a known protein pocket. **Rill** uses a hand-written potential. **Flint** adds a linear ranker and a coordinate correction with 934 fitted coefficients in all. **Canopy** combines Flint’s ranker with 256 decision trees and applies the same correction. All three search the same poses.
 
-We rebuilt the search and fit the models from scratch on [Headwaters 1.0.0](https://github.com/slavanaprienko/docking-benchmarks/tree/headwaters-v1.0.0). This study uses no previous engine’s weights, pose predictions, or training caches. It has no reference-ligand mode. The separate release evaluation remains reserved.
+We rebuilt the search and fit the models from scratch on [Headwaters 1.0.0](https://github.com/slavanaprienko/docking-benchmarks/tree/headwaters-v1.0.0). This study uses no previous engine’s weights, pose predictions, or training caches. It has no reference-ligand mode. We stopped these three models at validation. [Jade](../rapids/README.md) builds on their search and is the only model we evaluated on the release test.
 
 ## Headwaters validation
 

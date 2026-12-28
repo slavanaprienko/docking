@@ -4,19 +4,22 @@ Docking predicts how a small molecule binds in a known protein pocket. Give it a
 
 ## Headwaters CPU study
 
-We rebuilt three **box-only CPU engines** and trained the fitted scores from scratch on [Headwaters 1.0.0](https://github.com/slavanaprienko/docking-benchmarks/tree/headwaters-v1.0.0). Rill ranks poses by a hand-written potential. Flint uses 934 fitted coefficients for ranking and coordinate refinement. Canopy adds 256 decision trees. All three search the same poses with no reference ligand.
+**[Jade](research/rapids/README.md) recovered 302 of 600 cross-docks on the held-out Headwaters test.** Each prediction took 2.10 seconds on average on one CPU thread. Jade needs only the receptor, a starting conformer and the search box. Two linear models with **679 fitted coefficients** select a binding orientation and adjust the ligand while avoiding clashes. The search and scoring run without neural networks or a reference ligand.
 
-On **validation**, Flint recovered **34 more cross-docks than Rill**. Giving each protein group equal weight, the improvement was **11.4 percentage points** (paired 95% interval +2.5 to +20.5). Canopy led on the group average. Flint had the most correct poses across all 366 cases.
+One protein group supplied 424 of the 600 test cases. Giving each of the 33 groups equal weight, Jade recovered **57.3%** (95% interval 44.3–69.7%). Counting each case equally gives **50.3%**. A recovery requires the first pose to pass all 20 physical checks and fall within 2 Å of the experimental pose, before any separate relaxation.
+
+We fitted the models on [Headwaters 1.0.0](https://github.com/slavanaprienko/docking-benchmarks/tree/headwaters-v1.0.0) and froze Jade before validation. On the **validation** set below, Jade recovered 31 more cross-docks than Canopy. The difference in protein-group averages was +6.6 percentage points (paired 95% interval +2.8 to +11.1). Only Jade ran on the test set.
 
 | Headwaters cross-docking · 366 cases | Mean over 22 groups | Valid ≤2 Å | Valid ≤1 Å | Mean s |
 |---|---:|---:|---:|---:|
+| Jade | 62.3% | 221 (60.4%) | 94 | 1.24 |
 | Canopy | 55.8% | 190 (51.9%) | 77 | 0.66 |
 | Flint | 50.8% | 201 (54.9%) | 81 | 0.64 |
 | Rill | 39.3% | 167 (45.6%) | 64 | 0.61 |
 
-A hit requires the first pose to pass all 20 PoseBusters checks and fall within the indicated distance of the experimental pose. Each invocation used one CPU thread on an AMD EPYC 9655P, with 12 cases running concurrently. The release test is still sealed. The study and the released software below use different datasets.
+Times include preparation, search, refinement and writing the pose. We ran 12 cases concurrently on AMD EPYC 9655P CPUs for validation and an EPYC 9754 for the test. The released software below used different datasets.
 
-[Dock with the new engines from source](research/tributary/README.md#dock-a-molecule) · [Full validation results and timings](research/tributary/README.md#headwaters-validation) · [Training folds and controls](research/tributary/SELECTION.md) · [Reproduce the study](research/tributary/REPRODUCE.md)
+[Run Jade from source](research/rapids/README.md#dock-a-molecule) · [Test and validation results](research/rapids/README.md) · [Training folds and controls](research/rapids/TRAINING.md) · [Reproduce the study](research/rapids/REPRODUCE.md)
 
 ## Released software
 

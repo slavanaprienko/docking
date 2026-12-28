@@ -67,3 +67,13 @@ class Study(unittest.TestCase):
         verify.validation(E, candidate)
         with self.assertRaisesRegex(ValueError, "validation command"):
             verify.validation(E, "a different fit")
+
+    def test_reported_results(self):
+        from research.rapids.tables import release_table, tables
+
+        verify.release(E)
+        overview = (ROOT / "README.md").read_text()
+        guide = (E.parent / "README.md").read_text()
+        self.assertIn(tables(brief=True), overview)
+        self.assertIn(tables(), guide)
+        self.assertIn(release_table(), guide)

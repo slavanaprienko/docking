@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+"""Dock one conformer in a receptor and a search box on one CPU thread."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import sys
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="truss", description=__doc__)
+    parser.add_argument("protein", type=Path, help="Protein structure (PDB)")
+    parser.add_argument("query", type=Path, help="Single input conformer (SDF)")
+    parser.add_argument("box", type=Path, help="Search box (JSON)")
+    parser.add_argument(
+        "output", type=Path, help="New file for the predicted pose (SDF)"
+    )
+    a = parser.parse_args()
+    if a.output.exists():
+        parser.error("Output file already exists")
+    for var in (
+        "OPENBLAS_NUM_THREADS",
+        "MKL_NUM_THREADS",
+        "BLIS_NUM_THREADS",
+        "OMP_NUM_THREADS",
+        "VECLIB_MAXIMUM_THREADS",
+    ):
+        os.environ[var] = "1"
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root))
+    try:
+        from docking.keystone.truss import predict
+    except ImportError as exc:
+        parser.error(
+            f"{exc}. Build the CPU extensions with python -m docking.tributary.build "
+            "and python -m docking.keystone.build key skin trellis"
+        )
+    try:
+        pose = predict(
+            a.protein.read_bytes(),
+            a.query.read_bytes(),
+            a.box.read_bytes(),
+            json.loads((root / "docking/keystone/truss.json").read_bytes()),
+        )
+        with a.output.open("x", encoding="utf-8") as f:
+            f.write(pose)
+    except (OSError, ValueError, KeyError, RuntimeError) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()

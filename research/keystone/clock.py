@@ -50,6 +50,8 @@ def source(root, method):
         return "crown", method[6:]
     if method.startswith("cadence-"):
         return "cadence", method[8:]
+    if method == "truss":
+        return "truss", "truss"
     raise ValueError("Unknown method")
 
 
@@ -82,6 +84,32 @@ def specs(t, root, profiles):
             stores[series] = (path, m, rows)
         path, m, rows = stores[series]
         at = m["names"].index(which) if series != "tandem" else None
+        if series == "truss":
+            from . import truss
+
+            file = root / "truss-fit.json"
+            terms = load(file)["terms"]
+            _, fitted, evidence = truss.models(t, root, file)
+            if (
+                m["models"] != evidence
+                or m["source"] != sha(truss.__file__)
+                or m["parameters"] != {"truss": 999}
+            ):
+                raise ValueError("Unmatched Truss run")
+            for fold, (energy, force, selector) in fitted.items():
+                models[method, fold] = dict(
+                    energy=dict(zip(terms, energy, strict=True)),
+                    force=force.tolist(),
+                    selector=selector,
+                )
+            lineage[method] = dict(
+                stage=series,
+                name=which,
+                at=at,
+                pool=digest(m),
+                launcher=sha(Path(lantern.__file__).with_name("__main__.py")),
+            )
+            continue
         key, parts = BASE.get(method, motif.TRIALS.get(method, ("shell-tight", TRIPLE)))
         if series == "motif" and (key, parts) != motif.TRIALS[which]:
             raise ValueError("Wrong timing source")
@@ -185,7 +213,7 @@ def stage(t, root, profiles, tmp, smoke):
                 sys.executable,
                 "-B",
                 "-m",
-                "docking.keystone.lantern",
+                "docking.keystone" if method == "truss" else "docking.keystone.lantern",
                 files[method, assigned[i]],
                 *inputs,
                 base / f"{j}.sdf",

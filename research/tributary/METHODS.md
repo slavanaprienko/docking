@@ -58,3 +58,13 @@ Flint has **934 fitted coefficients** in total, 628 for ranking and 306 for move
 * The box is informative. It enters candidate generation, several ranking terms, and the displacement field. We assess docking at a known site. The study does not measure blind pocket finding, binding affinity, or enrichment in a virtual screen.
 * A predicted pose can be plausible and still differ from the one deposited structure used as the label. The endpoint measures recovery of that structure.
 * The models only saw the training part of the Headwaters 1.0.0 distribution. The development protocol, trial results, and validation results describe the evidence for generalization. A separate release evaluation remains reserved.
+
+## Did search distort the ligand?
+
+We compared all 420,213 retained training poses with their starting conformers before SDF rounding. Across 12,905,501 bond lengths and 18,375,224 distances spanning two bonds, the largest absolute change was below 3 × 10⁻¹² Å. None of 3,997,280 signed volume checks inverted. The volume check uses the first three neighbors of each nonplanar center with at least three neighbors. These checks measure preservation of the input geometry. They cannot establish that the input itself had the correct stereochemistry, bond lengths, or strain.
+
+We also checked 49,779 rigid and torsional derivatives on a fixed, perturbed pose for each training input. For the grid diagnostic at 0.60 Å spacing, the largest difference between the analytic derivative and the two-sided difference at a step of 10⁻⁶ was 3.11 × 10⁻⁶.
+
+The direct potential interpolates linearly between samples in squared distance. Its derivative jumps at each boundary. In 1,811 components the finite difference disagreed with the local derivative by more than 10⁻⁴. Every one crossed at least one interpolation boundary. The [probe](derivatives/probe.cpp) computes the contribution of changing segments by extrapolating the active segment to each endpoint. After subtracting that contribution, the largest residual was 2.33 × 10⁻⁶. This explains the discrepancy. An optimizer can still encounter those changes of slope.
+
+[Geometry and derivative measurements](evidence/numerics.json)

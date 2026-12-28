@@ -8,3 +8,4 @@ __pycache__/
 
 /docking/tributary/_rill*.so
 /research/tributary/facet/_facet*.so
+/research/tributary/derivatives/_slopes*.so

@@ -1,0 +1,60 @@
+{
+  "interpolation": {
+    "integrity": "fc95dfe3ca9098788641404d02c91bbb77db30079afb9f82b641a4b0ae814fde",
+    "job_digest": "88161e4ed3be177f657321fcdb4c2bd77d8b8f0f7c71ccd443ff259368d57cec",
+    "probe": "a3a600deed20d3eeeb75a8b9b1cc3a1b10c715459fa6c2042f7245233acd7b8b",
+    "role": "train",
+    "summary": {
+      "components": 49779,
+      "corrected_discrepancy": 0,
+      "crossings": 15097,
+      "discrepancy": 1811,
+      "discrepancy_without_crossing": 0,
+      "max_abs_original": 0.4046176981005658,
+      "max_abs_residual": 2.324910784778922e-06,
+      "p99_abs_residual": 4.891120771994415e-07
+    },
+    "threshold": 0.0001
+  },
+  "search": {
+    "cases": 4469,
+    "derivatives": {
+      "direct": {
+        "above_1e_2": 311,
+        "above_1e_4": 1811,
+        "components": 49779,
+        "max_abs": 0.4046176981005658,
+        "median_abs": 7.134272550501919e-08,
+        "p99_abs": 0.004057547269656801
+      },
+      "grid": {
+        "above_1e_2": 0,
+        "above_1e_4": 0,
+        "components": 49779,
+        "max_abs": 3.105306738859781e-06,
+        "median_abs": 7.374871913157222e-08,
+        "p99_abs": 9.445601466495647e-07
+      }
+    },
+    "geometry": {
+      "bond": {
+        "max_abs_A": 2.956079825366942e-12,
+        "measured": 12905501
+      },
+      "local_volume": {
+        "inversions": 0,
+        "measured": 3997280
+      },
+      "two_bonds": {
+        "max_abs_A": 2.722266856380884e-12,
+        "measured": 18375224
+      }
+    },
+    "jobs_sha256": "bb5e8e549fd42828fa34c99f5302ed1a36371178fc28477cd5cbcad59271024f",
+    "pool": "2a12680e5e930462127193dace971042802d9e0e3917294ee7ec11e21933ac10",
+    "poses": 420213,
+    "role": "train",
+    "source": "ec7911d846e46ea8bb49f47bef2790f79d0a51bbfb54eec66c4281d11ff21e17",
+    "step": 1e-06
+  }
+}

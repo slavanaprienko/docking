@@ -1,0 +1,63 @@
+Mon Dec 28 08:40:45 UTC 2026
+Using CPython 3.12.3 interpreter at: /usr/bin/python3
+Creating virtual environment at: /opt/model
+Activate with: source /opt/model/bin/activate
+Using Python 3.12.3 environment at: /opt/model
+Resolved 4 packages in 433ms
+Downloading numpy (17.1MiB)
+Downloading pillow (6.3MiB)
+Downloading rdkit (32.7MiB)
+ Downloaded pillow
+ Downloaded numpy
+ Downloaded rdkit
+Prepared 4 packages in 1.47s
+Installed 4 packages in 680ms
+ + numpy==1.26.4
+ + pillow==11.3.0
+ + pybind11==2.13.6
+ + rdkit==2024.9.6
+isolated: OK
+docking/tributary/_rill.cpython-312-x86_64-linux-gnu.so: OK
+50c39d1872d622ac5ea07d8d95c60ebb38e8ff4ed718f299d40a30c1ac1504f7  isolated
+b663858885183d3021acf702feee6bfaad97aa8ba337d095bc2884bb97e98689  docking/tributary/_rill.cpython-312-x86_64-linux-gnu.so
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Python 3.12.3
+Cpus_allowed_list:	34,39,46,56,68,80,94,105,162,167,174,184,196,208,222,233
+model name	: AMD EPYC 9754 128-Core Processor
+Mon Dec 28 08:40:57 UTC 2026
+READY
+Mon Dec 28 08:43:44 UTC 2026
+Denied other case data and network sockets
+100 {'ok': 100} 16.8
+200 {'ok': 200} 33.1
+300 {'ok': 299, 'error': 1} 47.1
+400 {'ok': 399, 'error': 1} 62.1
+500 {'ok': 499, 'error': 1} 78.1
+600 {'ok': 599, 'error': 1} 93.9
+700 {'ok': 699, 'error': 1} 109.8
+800 {'ok': 799, 'error': 1} 124.9
+900 {'ok': 899, 'error': 1} 140.4
+1000 {'ok': 999, 'error': 1} 155.7
+1100 {'ok': 1098, 'error': 2} 171.1
+1200 {'ok': 1198, 'error': 2} 187.4
+1300 {'ok': 1297, 'error': 3} 202.5
+1400 {'ok': 1397, 'error': 3} 217.4
+1500 {'ok': 1497, 'error': 3} 231.6
+1600 {'ok': 1597, 'error': 3} 247.8
+1700 {'ok': 1697, 'error': 3} 262.8
+1800 {'ok': 1797, 'error': 3} 277.5
+1900 {'ok': 1897, 'error': 3} 292.4
+2000 {'ok': 1997, 'error': 3} 307.9
+2100 {'ok': 2096, 'error': 4} 322.0
+2200 {'ok': 2196, 'error': 4} 336.4
+2300 {'ok': 2296, 'error': 4} 352.3
+2400 {'ok': 2396, 'error': 4} 367.9
+2500 {'ok': 2496, 'error': 4} 382.1
+2600 {'ok': 2596, 'error': 4} 397.1
+2700 {'ok': 2696, 'error': 4} 413.5
+2800 {'ok': 2796, 'error': 4} 428.2
+2900 {'ok': 2895, 'error': 5} 443.6
+2934 {'ok': 2929, 'error': 5} finished
+Mon Dec 28 08:51:13 UTC 2026
+INFERENCE_FINISHED
+384d3800c31b65fb6983057fba7788c6748778534711f01d3d0c88d0a3b7cce1  /work/results/bench/manifest.json

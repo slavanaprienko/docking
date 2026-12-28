@@ -6,6 +6,14 @@ The [Headwaters 1.0.0 protocol](https://github.com/slavanaprienko/docking-benchm
 
 From the docking checkout, run `python3 -B -m research.rapids.verify` with NumPy installed. This recounts the paired outcomes by protein group, checks the intervals, links the trial records to the selected method and checks the code and weight digests. It needs neither molecular files nor the validation key. Use `--folds research/rapids/evidence/folds.json` to check just the training results.
 
+## Explore the results
+
+From the source root with NumPy installed, create the offline comparison chart. Choose a new file name for the output. Open it in a browser to switch between the five CPU controls and compare case counts with protein-group averages.
+
+```sh
+python3 -B -m research.rapids.external.explorer Jade.html
+```
+
 ## Fit from training inputs
 
 Use a fresh Ubuntu 24.04 x86-64 machine with Python 3.12 and its development headers, a C++17 compiler, `uv`, and micromamba. The experiments used GCC 13.3, 16 vCPUs and 32 GB RAM. Allow 56 GB of scratch space for all four search pools. The two pools used in the final fit take less space.
@@ -113,3 +121,64 @@ PYTHONPATH="$HEADWATERS" python3 -BS -m research.rapids.validation.report \
 ```
 
 The comparison checks each baseline against its original receipt. It verifies all 607 logged outcomes and checks the score for every case against the official summary. Keep per-case data private. Reproduction generates new timestamps, runtimes and digests for these records. These instructions issue no release test inputs.
+
+## Audit the one-time test
+
+We used the [Headwaters release procedure](https://github.com/slavanaprienko/docking-benchmarks/blob/headwaters-v1.0.0/docs/headwaters.md) with the validation archive. The custodian recorded [this procedure](evidence/release/procedure.json) and [issued the test once](evidence/release/issue.json). The worker ran the supplied `worker.py` on the issued packet with `--workers 12 --timeout 300` and the command `/work/frozen/isolated`. The command, seeds, build and network restrictions matched validation. The custodian sealed the prediction directory and sent it to the judge. The judge checked the registry before scoring.
+
+For a public audit, run `python3 -B -m research.rapids.verify`. It checks the release digests, dates, denominators, counts, rates, interval ordering and timing summaries. The official judge supplies the test group means and bootstrap intervals. The public aggregate cannot independently reconstruct those intervals. Only the custodian can reconcile the private execution log and registry with the report. The following command reads existing receipts and predictions. It has no key argument and cannot issue or score a test.
+
+```sh
+PYTHONPATH="$HEADWATERS" python3 -BS -m research.rapids.release \
+    "$RECORDS" "$REGISTRY" frozen/jade.tar audit.json
+cmp audit.json research/rapids/evidence/release/report.json
+```
+
+Here `RECORDS` contains `procedure.json`, `issued` and `final` from the original test. The registry binds the artifact to a single submission. Keep these files private.
+
+## Reproduce the external comparison
+
+The [benchmark instructions](https://github.com/slavanaprienko/docking-benchmarks/blob/headwaters-v1.0.0/docs/reproduce.md) describe the inputs and access terms. Use the corrected, matched CPU inputs for the five original panels and the two companion panels. Keep the experimental structures on a separate judge. On the custodian host set `HEADWATERS` to the absolute benchmark checkout path and `WORK` to an empty directory. Run from this repository.
+
+```sh
+export PYTHONPATH="$HEADWATERS"
+python3 -BS -m research.rapids.external.pack \
+    "$HEADWATERS/build/matched/inputs" "$HEADWATERS/build/companion" "$WORK/staged"
+sha256sum "$WORK/staged/external.zip"
+```
+
+The packer checks all 2,934 frozen input triples against the authorized historical roster. It withholds `order.json`. Transfer only the verified packet, `jade.tar` and [infer.py](external/infer.py) to an otherwise fresh worker. Put the packet at `/work/external.zip`, the script at `/work/infer.py` and the extracted runtime in `/work/frozen`. Set `PACKET_SHA` to the custodian's digest. The inference wrapper denies access to the packet itself during docking, including the inputs of other cases. The final CPU inventory command in the frozen setup script uses cgroup v2. On a v1 host, record the CPU list from `/proc/self/status` and the model from `/proc/cpuinfo` after checking the build.
+
+```sh
+cd /work/frozen
+bash research/rapids/validation/setup.sh
+setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
+    env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3 -B \
+    /work/infer.py /work/external.zip /work/results/bench "$PACKET_SHA"
+```
+
+Return `bench` intact to the custodian's `WORK` directory. From the source checkout with the benchmark checkout on `PYTHONPATH`, seal before handing the predictions to the judge.
+
+```sh
+python3 -BS -m research.rapids.external.submission seal \
+    "$WORK/staged" "$WORK/bench" "$WORK/seal.json"
+```
+
+The judge needs copies of `staged`, `bench` and `seal.json` under its own `WORK`, the pinned benchmark checkout and the scoring environment described above. Under `ANSWERS` place the registered `posex_set.zip` archive and the other six panels’ reference folders, each laid out as `PANEL/CASE/truth.sdf`. The judge verifies every restored input, including the call-to-case mapping, before using the references. It uses the corrected evaluation on the saved first poses and keeps failures.
+
+```sh
+WORKERS=9 SCORER_PYTHON=/opt/score/bin/python \
+    bash research/rapids/external/judge.sh "$HEADWATERS" "$WORK" "$ANSWERS" "$WORK/scores"
+```
+
+Return the score tables to the custodian. The final comparison uses NumPy and the CPU controls in the benchmark repository. The second command independently checks the paired case differences with the benchmark's own comparison program.
+
+```sh
+export PYTHONPATH="$HEADWATERS"
+python3 -B -m research.rapids.external.report "$WORK" "$WORK/summary.json"
+python3 -BS -m docking_benchmarks.compare "$WORK/scores" \
+    --panels astex posex posebusters wierbowski tide astex-reverse redocking \
+    --method jade --against ensemble
+```
+
+[The external report](EXTERNAL.md) gives the results. Run `python3 -B -m research.rapids.external.tables` to regenerate the tables from the archived aggregate. Each comparison uses the same roster for both engines. The clocks come from different CPU hosts.

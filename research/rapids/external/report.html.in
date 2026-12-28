@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Jade · First-pose recovery</title>
+<style>
+:root { --ink:#152e35; --muted:#465e65; --rule:#cddbd7; --green:#006752; --rust:#a34621; --paper:#fbfcf8; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif }
+main { max-width:1170px; margin:auto; padding:2.3rem 3vw 3.3rem }
+header { border-top:4px solid var(--green); padding-top:.75rem }
+h1,h2 { font-family:Georgia,serif; font-weight:500; letter-spacing:-.026em; line-height:1.15 }
+h1 { font-size:clamp(2.25rem,5.5vw,4rem); margin:1.1rem 0 .75rem }
+h2 { font-size:1.82rem; margin:1.8rem 0 .35rem }
+p { max-width:86ch; margin:.65rem 0 1rem }
+.kicker { color:var(--green); text-transform:uppercase; font-weight:650; font-size:.78rem; letter-spacing:.13em }
+.wrap { overflow-x:auto; scrollbar-color:var(--rule) transparent }
+table { border-collapse:collapse; width:100%; white-space:nowrap; font-size:.95rem; font-variant-numeric:tabular-nums }
+th,td { border-bottom:1px solid var(--rule); padding:.61rem .63rem; text-align:right; font-weight:400 }
+th:first-child { text-align:left; padding-left:0; font-weight:600 }
+thead th { color:var(--muted); font-weight:600; font-size:.84rem; border-top:1px solid var(--rule) }
+tbody tr:hover { background:#e8f2ec }
+small,.note { display:block; color:var(--muted); font-size:.84rem }
+small { font-size:.79rem }
+.options { display:flex; gap:.8rem 1.3rem; flex-wrap:wrap; align-items:end; margin:1.2rem 0 1rem }
+label { font-weight:600; font-size:.85rem }
+select { display:block; font:inherit; font-size:.95rem; color:var(--ink); background:white; padding:.55rem .8rem; border:1px solid #88a69e; border-radius:.3rem; margin-top:.3rem }
+:focus-visible { outline:3px solid #086bb6; outline-offset:2px }
+.pos { color:var(--green) }
+.neg { color:var(--rust) }
+.track { width:100%; min-width:12rem; height:1.6rem; position:relative; background:linear-gradient(90deg, transparent calc(50% - .7px),#899e9f calc(50% - .7px),#899e9f calc(50% + .7px),transparent calc(50% + .7px)) }
+.track:before { content:""; position:absolute; left:0; right:0; top:50%; border-top:1px dotted var(--rule) }
+.track i,.track b { position:absolute; top:50%; background:currentColor; height:3px; transform:translateY(-50%) }
+.track b { border-radius:50%; width:.7rem; height:.7rem; transform:translate(-50%,-50%); outline:1.6px solid var(--paper) }
+.scale { display:flex; column-gap:.5rem; justify-content:space-between; font-size:.78rem; font-weight:500 }
+#comparison thead th:nth-child(4) { min-width:15.2rem; width:30% }
+#comparison .sub th { padding-top:1.2rem; text-transform:uppercase; font-size:.74rem; letter-spacing:.115em; color:var(--muted) }
+footer { border-top:1px solid var(--rule); margin-top:1.85rem; padding-top:.65rem; color:var(--muted); font-size:.85rem }
+code { overflow-wrap:anywhere; font-size:.81rem }
+@media(max-width:600px){ main{ padding:1.3rem 1rem } th,td{ padding:.47rem } h2{ font-size:1.58rem } }
+@media print { main{ padding:0 } body{ font-size:13px } section{ break-inside:avoid } .wrap{overflow:visible} table,thead th{font-size:10px} .track{min-width:6rem} #comparison thead th:nth-child(4){min-width:9rem} *{print-color-adjust:exact} }
+</style>
+<main>
+<header>
+<div class="kicker">Jade &nbsp; / &nbsp; CPU docking &nbsp; / &nbsp; 1.0.0</div>
+<h1>Recovering the experimental pose</h1>
+<p>Jade uses a receptor, a starting ligand conformer and a search box. Two linear models with <strong>679 fitted coefficients</strong> select and refine one pose. A hit requires the first pose to pass all 20 physical checks and fall within 2 Å of the experimental pose by symmetry-aware heavy-atom RMSD. Errors count as misses.</p>
+</header>
+<section>
+<h2>Headwaters</h2>
+<p>We froze Jade before validation. On the one-time cross-docking test, one group supplied 424 of the 600 cases. Averaging over groups gives each protein group the same influence.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Headwaters results">
+<table><thead><tr><th>Set and task</th><th>Groups</th><th>Group mean · 95% CI</th><th>Valid ≤2 Å</th><th>Valid ≤1 Å</th><th>Mean time</th></tr></thead>
+<tbody>@@ROWS@@</tbody></table></div>
+<p class="note">One CPU thread per command, 12 simultaneous cases. AMD EPYC 9754 for test, 9655P for validation. Timing includes program startup through writing the first pose. The judge ran separately.</p>
+</section>
+<section>
+<h2>Seven external comparisons</h2>
+<p>Each engine receives the same pocket, receptor and query conformer. Cross-docking uses a different receptor structure. The two redocking controls use a box centered on the experimental ligand in its own receptor. Neither task includes a separate relaxation step.</p>
+<div class="options">
+<label>Compare Jade with<select id="other">@@OPTIONS@@</select></label>
+<label>Give equal weight to<select id="unit"><option value="rate">Each case</option><option value="macro">Each protein group</option></select></label>
+</div>
+<noscript>Enable JavaScript for the external comparisons. The page works offline.</noscript>
+<div class="wrap" tabindex="0" role="region" aria-label="External paired results">
+<table id="comparison"><thead><tr><th>Panel</th><th>Jade</th><th id="label"></th><th id="axis"></th><th>Jade minus control<small>points · 95% CI</small></th><th>Mean seconds<small>Jade / control</small></th></tr></thead>
+<tbody id="out" aria-live="polite"></tbody></table>
+</div>
+<p class="note">The dot shows the difference in recovery. Positive values favor Jade. The line spans the paired 95% bootstrap interval from 10,000 resamples of whole protein groups. Counts always refer to individual cases. These intervals describe one comparison at a time.</p>
+<p class="note">The archived CPU controls ran on an AMD EPYC 9575F with 32 concurrent lanes. Jade ran on an EPYC 9754 with 12. Times use cases where all six commands launched. They exclude shared file conversions. Differences in hardware and load limit speed comparisons.</p>
+</section>
+<footer>Headwaters 1.0.0 · Historical panels can overlap earlier development. Five Jade commands failed on unsupported receptor elements. Every registered case remains in the denominator.<br>
+Frozen source archive SHA-256 &nbsp; <code>@@HASH@@</code></footer>
+</main>
+<script>
+const panels=@@DATA@@;
+const byId=id=>document.getElementById(id);
+const percent=x=>(100*x).toFixed(1)+"%";
+const points=x=>(x>0?"+":x<0?"−":"")+Math.abs(x*100).toFixed(1);
+function refresh(){
+  const choice=byId("other"), i=Number(choice.value), unit=byId("unit").value;
+  const field=unit==="macro"?"delta_macro":"delta", ci=field+"_interval";
+  const max=Math.max(...Object.values(panels).flatMap(p=>p[ci][i].map(Math.abs)));
+  const limit=Math.ceil(max*10)*10;
+  const left=n=>50+n*5000/limit;
+  byId("label").textContent=choice.selectedOptions[0].textContent;
+  byId("axis").innerHTML='<div class="scale"><span>−'+limit+'</span><span>0</span><span>+'+limit+'</span></div>';
+  const rows=[];
+  for (const [name,p] of Object.entries(panels)){
+    if (name==="posex"||name==="posebusters") rows.push('<tr class="sub"><th colspan="6">'+(name==="posex"?"Cross-docking":"Redocking")+'</th></tr>');
+    const [lo,hi]=p[ci][i], d=p[field][i], t=p.timing_common;
+    const style=d>0?"pos":d<0?"neg":"";
+    const result=j=>'<td>'+percent(p[unit][j])+'<small>'+p.hits[j]+'/'+p.cases+' cases</small></td>';
+    const plot='<div aria-hidden="true" class="track '+style+'"><i style="left:'+left(lo)+'%;width:'+(left(hi)-left(lo))+'%"></i><b style="left:'+left(d)+'%"></b></div>';
+    rows.push('<tr><th scope="row">'+p.title+'<small>'+p.groups+' groups</small></th>'+result(0)+result(i)+
+      '<td>'+plot+'</td><td><strong class="'+style+'">'+points(d)+'</strong><small>'+points(lo)+' to '+points(hi)+'</small></td>'+
+      '<td>'+t[0].mean.toFixed(2)+' / '+t[i].mean.toFixed(2)+'<small>'+t[0].n+' timed</small></td></tr>');
+  }
+  byId("out").innerHTML=rows.join("");
+}
+for (const id of ["unit","other"]) byId(id).addEventListener("change",refresh);
+refresh();
+</script>
+</html>

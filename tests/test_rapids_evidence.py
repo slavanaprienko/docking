@@ -77,3 +77,17 @@ class Study(unittest.TestCase):
         self.assertIn(tables(brief=True), overview)
         self.assertIn(tables(), guide)
         self.assertIn(release_table(), guide)
+
+    def test_pool_bound_is_for_the_same_search_and_data(self):
+        scorecard = load(E / "folds.json")
+        coverage = load(E / "coverage.json")
+        record = load(E / "bounds.json")
+        self.assertEqual(
+            verify.bounds(record, coverage, scorecard)["cross"], (1213, 1675)
+        )
+        record["summary"]["two"]["cross"]["geometry"] += 1
+        with self.assertRaisesRegex(ValueError, "candidate coverage"):
+            verify.bounds(record, coverage, scorecard)
+        record["inputs"]["first"]["labels"] = "other"
+        with self.assertRaisesRegex(ValueError, "identity"):
+            verify.bounds(record, coverage, scorecard)

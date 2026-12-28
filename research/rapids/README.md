@@ -17,6 +17,12 @@ We fixed the [model, source and settings](evidence/freeze.json) before validatio
 
 Mean time includes process startup, preparation, both searches, pose selection, refinement and writing the SDF. It excludes the judge. The test host used an AMD EPYC 9754 with 12 concurrent calls. A CPU inventory command expected a newer cgroup interface. We read the same information from cgroup v1 before starting the runner and verified both compiled digests. [Execution log](evidence/release/inference.txt) · [Official results and timing](evidence/release/report.json)
 
+## How does Jade compare with other CPU engines?
+
+On [seven historical benchmarks](EXTERNAL.md), Jade recovered more valid first poses than AutoDock Vina on six panels and QuickVina 2 on all seven. It led GNINA default on both redocking controls, **225 to 199** on PoseBusters v2 and **192 to 169** on PoseX-SD. GNINA default led by case count on all five cross-docking panels. The largest gap was on Astex reverse, where Jade recovered 165 of 488 cases against GNINA’s 199.
+
+Mean times on the shared timed cases ranged from 1.71 to 1.89 seconds per Jade command. The archived controls ran on a different CPU with more concurrent jobs. [Paired differences and uncertainty](EXTERNAL.md#which-cases-did-the-engines-recover) · [All timings](EXTERNAL.md#seconds-per-command) · [Make an offline comparison chart](REPRODUCE.md#explore-the-results)
+
 ## Dock a molecule
 
 Use Python 3.12 and a C++17 compiler. On Linux x86-64, start in the repository root and install the pinned packages in a clean environment.
@@ -73,5 +79,9 @@ Intervals resample whole protein groups 10,000 times. Mean and median times cove
 Projecting the force step away from short contacts recovered 80 previously missed cross-docks on the training folds. Combining two search budgets and averaging nearby poses helped distinguish plausible alternatives. The model improved the training group mean by 9.58 percentage points over linear ranking alone. Some interventions helped only in combination, and several expensive alternatives lost on the group mean.
 
 We developed the model on five purged training folds. Each check group was excluded from fitting, along with chemically conflicting cases. We examined the earlier models’ aggregate validation results before developing Jade. Repeated choices can favor a particular panel even with few fitted coefficients. The test was held back until the final decision. One project operator handled both development and custody, so this is an internal evaluation.
+
+## Where did Jade lose good poses?
+
+In at least **72.4% of missed training cross-docks**, the search had already retained a pose that met both criteria. This [lower bound](TRAINING.md#how-much-room-is-left-in-pose-selection) uses the known answer to evaluate the search. It cannot tell us how often the first score discarded the correct orientation, the neighborhood vote favored a different orientation, or refinement moved a good pose too far. Those are the three decisions to measure on the training folds before increasing the search budget again.
 
 [Training results and comparisons](TRAINING.md) · [Equations and search budgets](METHODS.md) · [Reproduction guide](REPRODUCE.md) · [Inspect all 679 coefficients](../../docking/rapids/jade.json)

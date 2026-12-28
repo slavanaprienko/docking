@@ -19,6 +19,8 @@ We fitted the models on [Headwaters 1.0.0](https://github.com/slavanaprienko/doc
 
 Times include preparation, search, refinement and writing the pose. We ran 12 cases concurrently on AMD EPYC 9655P CPUs for validation and an EPYC 9754 for the test. The released software below used different datasets.
 
+On [seven external CPU benchmarks](research/rapids/EXTERNAL.md), Jade recovered more first poses than Vina on six panels and QuickVina 2 on all seven. Jade led GNINA default on both redocking controls. GNINA default led on all five cross-docking panels by case count.
+
 [Run Jade from source](research/rapids/README.md#dock-a-molecule) · [Test and validation results](research/rapids/README.md) · [Training folds and controls](research/rapids/TRAINING.md) · [Reproduce the study](research/rapids/REPRODUCE.md)
 
 ## Released software

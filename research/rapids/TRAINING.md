@@ -59,6 +59,8 @@ The final fit used 821,169 poses to fit 373 score coefficients. The displacement
 
 ## How much room is left in pose selection?
 
+**At least 1,213 of the 1,675 missed cross-docks (72.4%) already had a usable candidate.** The search retained a verified hit in at least 3,059 training cases. Jade recovered 1,846 cases after ranking and refinement. Even if every success came from a pool with a verified hit, at least 3,059 − 1,846 = 1,213 such pools remain among the misses. Some good candidates may have dropped out of the top 48 before the neighborhood vote. Others may have lost the vote or moved during refinement.
+
 We inspected the closest retained pose to the experimental target in the **training** data. Only this diagnostic can see the answer. For each case, it picks the nearest candidate and runs the full physical checks on that candidate. A different, slightly farther pose might still pass. This gives a lower bound on the fraction of pools with a valid hit. The geometric count gives an upper bound for selection without moving a pose.
 
 | Cross-docking search | Closest pose ≤2 Å | Valid closest pose ≤2 Å | Group mean for the valid closest pose |

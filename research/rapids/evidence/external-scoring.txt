@@ -1,0 +1,120 @@
+Mon Dec 28 08:53:32 UTC 2026
+Verified 2934 registered input triples
+posex
+Mon Dec 28 08:53:37 UTC 2026
+Scored 25/52 cases
+Scored 25/51 cases
+Scored 25/51 cases
+Scored 25/51 cases
+Scored 25/52 cases
+Scored 25/51 cases
+Scored 25/52 cases
+Scored 25/51 cases
+Scored 25/52 cases
+Scored 50/51 cases
+Scored 50/51 cases
+Scored 50/51 cases
+Scored 50/52 cases
+Scored 50/52 cases
+Scored 50/51 cases
+Scored 50/52 cases
+Scored 50/52 cases
+Scored 50/51 cases
+jade  191/463 valid first poses  0 failures
+tide
+Mon Dec 28 08:54:53 UTC 2026
+jade  11/33 valid first poses  0 failures
+wierbowski
+Mon Dec 28 08:55:00 UTC 2026
+jade  42/178 valid first poses  0 failures
+posebusters
+Mon Dec 28 08:55:46 UTC 2026
+Scored 25/34 cases
+Scored 25/35 cases
+Scored 25/34 cases
+Scored 25/35 cases
+Scored 25/34 cases
+Scored 25/34 cases
+Scored 25/34 cases
+Scored 25/34 cases
+[08:56:56] Cannot assign bond directions!
+[08:56:56] Cannot assign bond directions!
+Scored 25/34 cases
+jade  225/308 valid first poses  3 failures
+astex
+Mon Dec 28 08:57:41 UTC 2026
+Scored 25/124 cases
+Scored 25/123 cases
+Scored 25/124 cases
+Scored 25/124 cases
+Scored 25/123 cases
+Scored 25/124 cases
+Scored 25/124 cases
+Scored 50/124 cases
+Scored 25/123 cases
+Scored 25/123 cases
+Scored 50/123 cases
+Scored 75/124 cases
+Scored 50/124 cases
+Scored 50/124 cases
+Scored 50/123 cases
+Scored 50/124 cases
+Scored 50/124 cases
+Scored 50/123 cases
+Scored 50/123 cases
+Scored 75/123 cases
+Scored 100/124 cases
+Scored 75/123 cases
+Scored 75/124 cases
+Scored 75/124 cases
+Scored 75/124 cases
+Scored 75/124 cases
+Scored 75/123 cases
+Scored 75/123 cases
+Scored 100/123 cases
+Scored 100/123 cases
+Scored 100/124 cases
+Scored 100/124 cases
+Scored 100/124 cases
+Scored 100/124 cases
+Scored 100/123 cases
+Scored 100/123 cases
+jade  322/1112 valid first poses  0 failures
+astex-reverse
+Mon Dec 28 08:59:04 UTC 2026
+Scored 25/54 cases
+Scored 25/54 cases
+Scored 25/54 cases
+Scored 25/54 cases
+Scored 25/54 cases
+Scored 25/54 cases
+Scored 25/55 cases
+Scored 25/54 cases
+Scored 25/55 cases
+Scored 50/54 cases
+Scored 50/54 cases
+Scored 50/54 cases
+Scored 50/55 cases
+Scored 50/55 cases
+Scored 50/54 cases
+Scored 50/54 cases
+Scored 50/54 cases
+Scored 50/54 cases
+jade  165/488 valid first poses  0 failures
+redocking
+Mon Dec 28 09:01:34 UTC 2026
+[09:01:34] UFFTYPER: Unrecognized charge state for atom: 7
+Scored 25/39 cases
+Scored 25/39 cases
+[09:02:17] Cannot assign bond directions!
+[09:02:17] Cannot assign bond directions!
+Scored 25/39 cases
+Scored 25/39 cases
+Scored 25/39 cases
+Scored 25/40 cases
+Scored 25/39 cases
+Scored 25/39 cases
+Scored 25/39 cases
+jade  192/352 valid first poses  2 failures
+Mon Dec 28 09:02:56 UTC 2026
+EXTERNAL_SCORED

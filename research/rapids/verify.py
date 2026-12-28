@@ -126,6 +126,53 @@ def folds(report):
             )
 
 
+def bounds(record, coverage, scorecard):
+    inputs = coverage["inputs"]
+    check(
+        record["role"] == "training_label_oracle"
+        and record["source"] == sha(Path(__file__).with_name("bounds.py"))
+        and record["judge"] == sha(Path(__file__).with_name("physical.py"))
+        and record["data"] == coverage["training"] == scorecard["protocol"]
+        and record["threshold_disagreements"] == 0
+        and record["inputs"]
+        == {k: {"pool": v["search"], "labels": v["labels"]} for k, v in inputs.items()},
+        "training diagnostic identity",
+    )
+    out = {}
+    for task in ("cross", "redock"):
+        final = scorecard["metrics"]["jade"][task]
+        n = final["cases"]
+        for k, search in (("two", "first+reach"), ("four", "first+reach+runoff+gorge")):
+            pool = record["summary"][k][task]
+            geom = coverage["measurements"][search]["geometry"][task]["2"]
+            check(
+                pool["groups"] == final["groups"]
+                and pool["cases"] == n
+                and 0
+                <= pool["within_1"]
+                <= pool["hits"]
+                <= pool["geometry"]
+                == geom["hits"]
+                <= n
+                and pool["hits"] <= pool["valid"] <= n
+                and 0 <= pool["group"] <= geom["group"] <= 1,
+                "training candidate coverage",
+            )
+            close(pool["case"], pool["hits"] / n, "training candidate rate")
+        a, b, both = (record["summary"][k][task] for k in ("two", "four", "either"))
+        check(
+            max(a["hits"], b["hits"])
+            <= both["hits"]
+            <= min(a["hits"] + b["hits"], b["geometry"])
+            and max(a["group"], b["group"]) <= both["group"] <= 1,
+            "combined training bounds",
+        )
+        # Even if every first-pose recovery already had a valid retained pose,
+        # the remaining certified pools are cases missed after search.
+        out[task] = (max(0, a["hits"] - final["hits"]), n - final["hits"])
+    return out
+
+
 def diagnostics(folder, training, proof):
     trials = folder / "trials"
     survey = load(trials / "survey.json")
@@ -460,9 +507,19 @@ def main():
     folds(selected)
     if not args.folds:
         controls(EVIDENCE, selected)
+        opportunities = bounds(
+            load(EVIDENCE / "bounds.json"), load(EVIDENCE / "coverage.json"), selected
+        )
+        covered, missed = opportunities["cross"]
+        print(
+            f"At least {covered}/{missed} training cross-docking misses had a valid candidate."
+        )
         candidate = model(ROOT, EVIDENCE)
         validation(EVIDENCE, candidate)
         release(EVIDENCE)
+        from .external.audit import verify
+
+        verify(EVIDENCE)
     print("Verified paired outcomes and protein-group bootstrap intervals.")
 
 

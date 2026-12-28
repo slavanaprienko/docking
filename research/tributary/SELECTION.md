@@ -58,6 +58,21 @@ We found the difference **after freezing the models** and tested the explanation
 
 For example, the fast calculation put 1,408 Rill cross-docks within 2 Å. The registered calculation counted 1,367, of which 1,350 passed the physical checks. It would be incorrect to attribute all 58 lost hits to physical failures. All validation results use the registered procedure unchanged. See the [correspondence check](correspondence.py) and [counts by method](evidence/correspondence.json).
 
+## Which gains survived the physical checks?
+
+We applied the Headwaters distance calculation and all 20 checks to the first pose on each training fold. The controls below use exactly the same candidate pools. The first two rows isolate the contribution of Flint’s 628 ranking coefficients. The next two are the fitted engines we froze for validation.
+
+| Method | Cross-docking, mean over 92 groups | Cross within 2 Å | Valid cross ≤2 Å | Valid cross ≤1 Å | Redocking, mean over 145 groups | Valid redock ≤2 Å |
+|---|---:|---:|---:|---:|---:|---:|
+| Rill | 34.34% | 1,367 | 1,350 | 500 | 39.77% | 416 |
+| Flint ranking alone | 47.18% | 1,635 | 1,604 | 602 | 53.62% | 551 |
+| Flint with Eddy | 47.12% | 1,673 | 1,582 | 642 | 51.94% | 531 |
+| Canopy with Eddy | 47.69% | 1,692 | 1,603 | 658 | 55.90% | 567 |
+
+**The linear ranker accounted for most of the gain.** Among 3,521 cross-docks, replacing Rill’s energy ranking with the linear score rescued 489 cases and lost 235. The group-average improvement was 12.84 percentage points, with a paired 95% interval of +7.99 to +18.11. With the same correction on both engines, Canopy gained 192 cases and lost 171 against Flint. Its advantage of 0.57 points has an interval of −1.53 to +2.88.
+
+**Eddy moved more poses close to the target but often moved them too close to the protein.** With Flint it raised the valid 1 Å count by 40. At 2 Å it gained 48 valid hits and lost 70, a group-average change of −0.06 points (−3.45 to +3.30). Of the poses within 2 Å, 84 failed the protein distance check after correction, up from 24. We finished the physical audit after freezing the designs. The ranking-only configuration remains a training control. To test a change to the correction, we would start with the training folds again.
+
 ## Validation decision
 
 Use the first full training fit, standard search, fixed seed 17, and one top prediction per case. Rill uses no fitted coefficients. Flint uses its linear score and one Eddy step. Canopy uses the equal mixture of Flint and the 256-tree model with the same Eddy step. No shared postprocessing or rescoring follows. Each engine sees one case at a time.

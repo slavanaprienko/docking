@@ -11,10 +11,10 @@ from research.tributary.audit import FLINT, TASKS, require, roster
 from research.tributary.diagnose import paired
 from research.tributary.kit import Training, digest, load, write, sha
 from research.tributary.physical import summarize
-from . import physical
+from . import physical, delta
 
 
-def checked(t, scored, source, expected=None):
+def checked(t, scored, source, expected=None, priors=None):
     proof = load(scored / "manifest.json")
     if expected is not None:
         require(digest(proof) == expected, scored)
@@ -23,7 +23,7 @@ def checked(t, scored, source, expected=None):
         require(
             meta["data"] == proof["data"] == t.provenance()
             and digest(meta) == proof["input"]
-            and proof["source"] == sha(physical.__file__),
+            and proof["source"] in (sha(physical.__file__), sha(delta.__file__)),
             scored,
         )
         rows = roster(t, source, meta)
@@ -36,6 +36,7 @@ def checked(t, scored, source, expected=None):
             "prediction fold",
         )
         require(set(proof["metrics"]) <= set(meta["names"]), "different predictions")
+        changed = {r["id"]: r.get("changed") for r in rows}
     if "scores" in proof:
         rows = load(scored / "scores.json")
         require(
@@ -43,6 +44,23 @@ def checked(t, scored, source, expected=None):
         )
     else:
         rows = roster(t, scored, proof)
+    if expected is None and proof["source"] == sha(delta.__file__):
+        require(priors and proof["parent"] in priors, "need original full assessment")
+        before, raw = priors[proof["parent"]]
+        require(
+            raw["input"] == meta["parent"]
+            and proof["judge"] == raw["source"] == sha(physical.__file__)
+            and proof["reused"] == len(rows) - meta["changed"]
+            and all(type(v) is bool for v in changed.values())
+            and sum(changed.values()) == meta["changed"],
+            "wrong parent or coordinates",
+        )
+        for new, prev in zip(rows, before, strict=True):
+            if not changed[new["id"]]:
+                require(
+                    new["evaluations"]["wick"] == prev["evaluations"][meta["method"]],
+                    "reused measurement",
+                )
     for r in rows:
         require(set(r["evaluations"]) == set(proof["metrics"]), "score keys")
         for v in r["evaluations"].values():
@@ -92,11 +110,13 @@ def run(kit, previous, dest, proposals):
         hits = {}
         evidence = {}
         cache = {}
+        priors = {}
         for tag, (scored, source, method, receipt) in origins.items():
             key = (scored, source, receipt)
             if key not in cache:
-                cache[key] = checked(t, scored, source, receipt)
+                cache[key] = checked(t, scored, source, receipt, priors)
             rows, proof = cache[key]
+            priors[digest(proof)] = (rows, proof)
             evidence[tag] = dict(
                 method=method, manifest=digest(proof), entry=proof.get("input")
             )

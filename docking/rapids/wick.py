@@ -2,7 +2,10 @@
 
 The docking search uses heavy atoms. A change of torsions can leave enough
 room for the heavy atoms but put their attached hydrogens on top of each
-other. Treat a hydrogen as part of the rigid unit containing its parent.
+other. Keep hydrogens with two or more heavy neighbors at the parent in
+their local valence geometry. For a terminal group use a sampled envelope
+around the chemical bond. It avoids an arbitrary global azimuth for methyl
+or hydroxyl hydrogens. The virtual sites are never written to the output.
 """
 
 import numpy as np
@@ -20,31 +23,88 @@ class Hydrogens:
         self.n = self.mol.GetNumAtoms()
         all_atoms = Chem.AddHs(self.mol)
         # RDKit appends hydrogens after the original graph.
+        self.explicit = all_atoms.GetNumAtoms()
+        self.terminal = []
+        keep = list(range(self.n))
+        seen = set()
+        for h in range(self.n, self.explicit):
+            a = all_atoms.GetAtomWithIdx(h).GetNeighbors()[0].GetIdx()
+            atom = self.mol.GetAtomWithIdx(a)
+            if atom.GetDegree() >= 2:
+                keep.append(h)
+                continue
+            if a in seen or atom.GetDegree() != 1:
+                continue
+            seen.add(a)
+            b = system.edges[a][0]
+            if atom.GetHybridization() == Chem.HybridizationType.SP:
+                # A terminal alkynyl H lies on the bond axis.
+                self.terminal.append((len(keep), a, b, None, 1.0, 1.06))
+                keep.append(h)
+                continue
+            if (
+                self.mol.GetAtomWithIdx(b).GetHybridization()
+                == Chem.HybridizationType.SP
+            ):
+                continue
+            # Orient the quadrature by an adjacent heavy bond. Six sites
+            # sample the two limiting orientations of a methyl group.
+            other = [j for j in system.edges[b] if j != a]
+            if not other:
+                continue
+            c = max(other, key=lambda j: len(system.edges[j]))
+            cos = (
+                0.5
+                if atom.GetHybridization() == Chem.HybridizationType.SP2
+                else 1.0 / 3.0
+            )
+            length = {6: 1.09, 7: 1.01, 8: 0.98, 16: 1.34}.get(
+                atom.GetAtomicNum(), 1.05
+            )
+            self.terminal.append((len(keep), a, b, c, cos, length))
+            keep.extend([h] * 6)
+        self.keep = np.array(keep, dtype=int)
         self.parent = np.array(
             [
                 all_atoms.GetAtomWithIdx(i).GetNeighbors()[0].GetIdx()
-                for i in range(self.n, all_atoms.GetNumAtoms())
+                for i in keep[self.n :]
             ],
             dtype=int,
         )
-        i, j = np.triu_indices(all_atoms.GetNumAtoms(), 1)
-        keep = (j >= self.n) & (Chem.GetDistanceMatrix(all_atoms)[i, j] >= 4)
-        self.i, self.j = i[keep], j[keep]
-        radii = Chem.GetPeriodicTable()
-        r = np.array([radii.GetRvdw(a.GetAtomicNum()) for a in all_atoms.GetAtoms()])
+        i, j = np.triu_indices(len(keep), 1)
+        graph = Chem.GetDistanceMatrix(all_atoms)
+        use = (j >= self.n) & (graph[self.keep[i], self.keep[j]] >= 4)
+        self.i, self.j = i[use], j[use]
+        table = Chem.GetPeriodicTable()
+        r = np.array([table.GetRvdw(a.GetAtomicNum()) for a in all_atoms.GetAtoms()])[
+            self.keep
+        ]
         self.scale = r[self.i] + r[self.j]
 
     def positions(self, xyz):
-        result = (
+        explicit = (
             Chem.AddHs(positioned(self.mol, xyz), addCoords=True)
             .GetConformer()
             .GetPositions()
         )
-        if (
-            result.shape != (self.n + len(self.parent), 3)
-            or not np.isfinite(result).all()
-        ):
+        if len(explicit) != self.explicit:
             raise ValueError("Missing idealized hydrogen coordinates")
+        result = explicit[self.keep]
+        phi = np.arange(6)[:, None] * (np.pi / 3.0)
+        for offset, a, b, c, cosine, length in self.terminal:
+            axis = eddy.unit(xyz[a] - xyz[b])
+            if c is None:
+                result[offset] = xyz[a] + length * axis
+                continue
+            ref = xyz[c] - xyz[b]
+            u = eddy.unit(ref - (ref @ axis) * axis)
+            v = np.cross(axis, u)
+            ring = np.cos(phi) * u + np.sin(phi) * v
+            result[offset : offset + 6] = xyz[a] + length * (
+                axis * cosine + np.sqrt(1.0 - cosine**2) * ring
+            )
+        if not np.isfinite(result).all():
+            raise ValueError("Invalid hydrogen geometry")
         return result
 
     def minimum(self, points):
@@ -75,7 +135,7 @@ def inequalities(points, jac, i, j, limit):
     return axes, (limit - dist)[mask]
 
 
-def ease(system, xyz, guard=None, *, threshold=0.55, clearance=0.65):
+def ease(system, xyz, guard=None, *, threshold=0.50, clearance=0.62):
     if not 0 < threshold <= clearance <= 1.0:
         raise ValueError("Invalid distances")
     if not system.hinges:

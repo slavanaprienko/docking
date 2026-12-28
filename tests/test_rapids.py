@@ -152,3 +152,69 @@ class GrottoTests(unittest.TestCase):
         other = fold_equations(rows, shifted, 2)
         np.testing.assert_array_equal(other[1][0], vals[1][0])
         self.assertFalse(np.array_equal(other[3][0], vals[3][0]))
+
+
+class AgreementTests(unittest.TestCase):
+    def test_identity_and_symmetry(self):
+        from docking.rapids.ford import Modes, closest, pair_distances
+
+        s = chemistry.prepare(*sample())
+        x = s.ligand[:, :3]
+        poses = np.stack(
+            [x, x + np.array([0.2, 0.0, 0.3]), x + np.array([0.8, 0.5, 3.0]), x[::-1]]
+        )
+        perms = [list(range(len(x))), list(reversed(range(len(x))))]
+        d = pair_distances(poses, perms)
+        self.assertAlmostEqual(d[0, 3], 0.0)
+        self.assertAlmostEqual(d[0, 1], 0.13)
+        np.testing.assert_allclose(d, d.T, atol=1e-8)
+        for j, p in enumerate(poses):
+            _, trial = closest(p, poses, perms)
+            np.testing.assert_allclose(trial, d[j], atol=1e-8)
+        m = Modes.select(s, poses, np.array([1.0, 3.0, 2.0, 0.4]))
+        self.assertEqual(m.indices[0], 1)
+        self.assertAlmostEqual(m.weights().sum(), 1.0)
+        with self.assertRaises(ValueError):
+            Modes.select(s, poses, np.ones(3))
+        one = Modes.select(s, poses[:1], np.array([0.3]))
+        np.testing.assert_allclose(one.mean(s, 0), poses[0], atol=1e-9)
+
+    def test_chain_retraction_preserves_local_distances(self):
+        from docking.rapids.ford import Modes
+
+        s = chemistry.prepare(*sample())
+        x = s.ligand[:, :3]
+        poses = np.stack([x, x @ eddy.rotation(np.array([0.15, -0.23, 0.4]))])
+        m = Modes.select(s, poses, np.array([1.0, 0.95]))
+        moved = m.mean(s, 0)
+        pair_distance = Chem.GetDistanceMatrix(s.mol)
+
+        def lengths(v):
+            return np.linalg.norm(v[:, None] - v[None, :], axis=2)[pair_distance <= 2]
+
+        np.testing.assert_allclose(lengths(moved), lengths(x), atol=1.0e-9)
+
+    def test_model_guards(self):
+        from research.rapids.loom import check_modes, checked_fits
+        from types import SimpleNamespace
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        import json
+
+        terms = ["control-rarity-0.1-registered"]
+        self.assertEqual(len(check_modes(terms)), 1)
+        for bad in [
+            [],
+            terms * 2,
+            ["reduced-hallucination-0.2-smooth"],
+            ["reduced-raw-nan-mixed"],
+        ]:
+            with self.assertRaises(ValueError):
+                check_modes(bad)
+        with TemporaryDirectory() as root:
+            folder = Path(root)
+            training = SimpleNamespace(provenance=lambda: {"role": "train"})
+            path = folder / "manifest.json"
+            path.write_text(json.dumps(dict(data=training.provenance(), final=True)))
+            with self.assertRaisesRegex(ValueError, "folded"):
+                checked_fits(training, folder, terms)

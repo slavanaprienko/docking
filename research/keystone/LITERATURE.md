@@ -1,0 +1,169 @@
+# Which physical terms could change the first pose?
+
+**The strongest clue is where the current engine fails.** For small ligands we usually generate at least one good orientation and choose the wrong one. For the largest rings we almost never generate one. Forcing every molecule closer to the center of the search box would make the second problem harder to see.
+
+This review covers empirical and statistical scoring functions, physical rescoring and pose benchmarks through December 2026. I searched for docking power, cross-docking, interaction potentials, desolvation, directional contacts, receptor response, ligand strain, conformational entropy and ring sampling. I used full papers where available and indexed abstracts for some publisher-restricted articles. It is a targeted review. No search can establish that every scoring paper has been read. The [reading list](READING.md) gives a source and a design implication for each line of work.
+
+## Start with the miss
+
+All results here come from Headwaters 1.0 **training**. The engine receives a receptor, one unbound query conformer and an axis-aligned search box. It never receives a reference ligand or the experimental pose. Each check example belongs to a protein group excluded from its fit. When we train a second stage, its training predictions also exclude the outer check fold and its purge cases. The original test and benchmark panels play no part in this comparison.
+
+The diagnostic uses Optic, the three-search model for which we have verified the alternatives. Its first pose passes all checks and falls within 2 Å of the experimental pose in 2,098 of 3,521 cross-docks. We work with a fixed list of up to nine refined alternatives. The raw search pool is larger and precedes pose averaging and correction.
+
+| Training cases | Cases | Correct first | Valid alternative among nine, first wrong | No valid pose among nine, raw geometry within 2 Å | Neither |
+|---|---:|---:|---:|---:|---:|
+| All cross-docks | 3,521 | 2,098 | 753 | 412 | 258 |
+| At most 17 heavy atoms | 433 | 211 | 165 | 53 | 4 |
+| 18–25 heavy atoms | 981 | 627 | 220 | 106 | 28 |
+| 26–34 heavy atoms | 1,385 | 886 | 269 | 168 | 62 |
+| 35–45 heavy atoms | 665 | 368 | 93 | 71 | 133 |
+| Over 45 heavy atoms | 57 | 6 | 6 | 14 | 31 |
+| 9–12 movable bonds in the search | 416 | 199 | 74 | 80 | 63 |
+| A ring of at least eight atoms | 49 | 0 | 0 | 1 | 48 |
+
+Only the five atom-count rows partition all examples. The last two rows overlap other rows. The final column includes cases with no near-native raw geometry and no valid refined option. A pose sometimes crosses the 2 Å boundary during refinement. We therefore classify the refined list first. A raw geometric hit can still have a physical defect. [Measurements](faultline.py) and [accounting](soundings.py).
+
+**What to change first.** A better selector could address 165 of 222 small-ligand misses without changing a single coordinate. Another 53 small-ligand misses call for checking which poses survive selection and refinement. Small ligands may fit the same site in several ways. The score should distinguish which end of the ligand makes the right contacts. In contrast, a better selector alone cannot recover any of the 49 large-ring cases from this list.
+
+## Open pockets and off-center poses
+
+The following two diagnostics use experimental positions **after prediction**. Neither value is an input to a fit or a prediction. Centers refer to the arithmetic mean of the ligand's heavy atoms. Exposure means the fraction of those atoms with no receptor atom within 4.5 Å.
+
+| Experimental position | Correct first | Pooled rate | Within-group difference from other cases | Groups with enough examples |
+|---|---:|---:|---:|---:|
+| Center within 1 Å of box center | 695/944 | 73.6% | +10.9 points | 33 |
+| More than 3 Å through 5 Å away | 215/520 | 41.3% | −22.0 points | 30 |
+| More than 5 Å away | 26/66 | 39.4% | −26.2 points | 10 |
+| At most 5% exposed | 1,616/2,490 | 64.9% | +14.8 points | 29 |
+| More than 5% through 20% exposed | 381/776 | 49.1% | −12.8 points | 30 |
+| More than 20% through 40% exposed | 101/245 | 41.2% | −16.3 points | 8 |
+
+The last comparison in each row gives equal weight to protein groups with at least three cases inside and three outside the category. For the 3–5 Å category, the paired group bootstrap interval is −33.0 to −11.2 points. For the 20–40% exposure category, it spans −35.1 to +4.9 points. These are observational comparisons. Ligand size, flexibility, pocket shape and displacement can vary together.
+
+[Leeward](leeward.py) changes six explicit box-position coefficients during ranking. It keeps the input, search, movement and other ranking terms fixed. These tests use the original three-search energy before Optic. All outcomes in this table measure geometry only.
+
+| Multiplier | Within 1 Å of box center, 944 cases | Over 3 Å away, 586 cases | All 3,521 cases | Protein-group mean |
+|---|---:|---:|---:|---:|
+| 0 | 605 | 269 | 2,006 | 56.87% |
+| 0.5 | 674 | 258 | 2,109 | 59.36% |
+| 1 | 694 | 236 | 2,091 | **60.48%** |
+| 1.5 | 691 | 204 | 2,006 | 59.21% |
+
+Removing the direct preference helps off-center poses at the expense of many central poses. The original weight wins on the primary group average. Even with zero explicit ranking weights the box still guides search. A sensible test is to locate the buried part of each *predicted* pose from the protein contacts and see whether it belongs near the box center. We tried this in Trellis. Its placement terms alone reduced six-search geometric recovery from 61.69% to 60.71%.
+
+## What we have already measured
+
+The research code includes more terms than the frozen model. In Truss, 357 coefficients describe the original types of contacts, geometry and strain. Another 144 describe ligand surface contacts, 58 describe polar interactions, 34 estimate local protein response and 16 describe contact pairs. These 609 terms score the candidate poses. A separate local correction uses 306 coefficients. The final comparison of up to five orientations uses 84. The [frozen coefficients](../../docking/keystone/truss.json) list the terms.
+
+We also tested receptor-side surface area, putative water sites, additional force-field strain terms, electrostatic shielding and motion descriptors. Those comparisons remain in the research code. None contributes fitted values to Truss.
+
+| Physical idea | Existing approximation | Missing distinction |
+|---|---|---|
+| Packing and repulsion | [Radial search](../../docking/tributary/native/field.hpp) and [contact score](../../docking/tributary/native/contacts.hpp) with typed distances, steric overlap and local crowding | A wall along one side can make many contacts. Contacts from opposing sides can constrain the pose more tightly. |
+| Polar interactions | [Directional donor and acceptor geometry](../../docking/keystone/key.cpp), competition with intraprotein hydrogen bonds, burial and unsatisfied sites | Two strong pairs can compete for one site. Independent, separated contacts can determine a unique orientation. |
+| Desolvation | [Ligand contact area](../../docking/keystone/skin.cpp), [protein contact area](../../docking/keystone/intaglio.cpp), [putative water sites](../../docking/keystone/lagoon.cpp) and [partial ligand charges](../../docking/keystone/sites.py) | A charge in a dry site should incur a different cost from one at the solvent boundary. Water displacement and retaining a bridging water have different consequences. |
+| Ligand strain | Search torsions, clashes and [heavy-atom MMFF terms](../../docking/keystone/fret.py) | Relative cost of a ring conformation in solution and loss of mobility of a bound side group. |
+| Receptor strain | [Local side-chain rotations](../../docking/keystone/key.cpp) weighted by lost contacts, clashes and displacement | Concerted rotamers, retained waters, protonation coupled to binding and larger protein motion. |
+| Confidence | [Support from nearby poses](../../docking/rapids/ford.py), [local perturbations](../../docking/keystone/resonance.py) and [orientation comparisons](../../docking/keystone/filament.py) | Repeated search visits can reflect the optimizer. They do not measure a thermodynamic population. |
+
+A constant for molecular weight, rotatable-bond count or formal charge adds exactly the same value to all poses of one ligand. It cannot change their order in an additive score. The useful variables depend on **which atoms** are buried, which torsions are pinned and which contact is lost when the ligand moves. This distinction matters when borrowing terms from [LUDI](https://doi.org/10.1007/bf00126743), [ChemScore](https://doi.org/10.1023/A:1007996124545) or other affinity models.
+
+## What we built from the papers
+
+### Multiple contacts and directional enclosure
+
+[Glide XP](https://doi.org/10.1021/jm051256o) describes nonpolar enclosure and polar interactions in enclosed environments. [HYDE](https://doi.org/10.1007/s10822-012-9626-2) links dehydration to hydrogen bonding. [Rosetta's hydrogen-bond potential](https://doi.org/10.1021/ct500864r) distinguishes geometry as well as distance. These ideas motivate tests of nonadditivity. None of the cited results measures the improvement in our pipeline.
+
+[Trellis](../../docking/keystone/trellis.cpp) adds five groups of observables. All have transparent geometric definitions. We refit an empirical score on each fitting fold, then ran its check-side ranking on the same searches. Six searches produced about four million candidates across both tasks. Each comparison below includes the original energy and motion model. The 16-term blocks use 931 fitted values in total. The ranking stage here has no subsequent orientation selector.
+
+| Extra observables | Added values | Geometric hits | Group mean | What they measure |
+|---|---:|---:|---:|---|
+| Control | 0 | 2,128 | 61.69% | Original score refitted |
+| Enclosure | 16 | 2,125 | 61.72% | Directional balance and three-dimensional spread of surrounding contacts |
+| Polar site capacity | 16 | 2,128 | 62.61% | Fractional sharing when several partners compete for a donor or acceptor |
+| Paired anchors | 16 | 2,122 | 62.31% | Separation, direction, shared sites and support from different residues |
+| Site capacity and anchors | 32 | 2,111 | 62.61% | Interaction between competition and orientation |
+| Contacted core and free ends | 16 | 2,124 | 61.41% | Unequal support on opposite sides of a rotatable bond |
+| Location of the buried core | 20 | 2,118 | 60.71% | Distance from the box center to different contact-weighted centroids |
+| All terms | 84 | 2,091 | 60.71% | Combined fit |
+
+The polar competition term divides a proposed bond's weight by the larger fractional demand on its two endpoints when that demand exceeds capacity. This caps total occupancy at either end while allowing weak partial contacts. The paired terms describe how strongly **two independent contacts together** constrain the ligand. The model assigns a penalty or reward from training data. These terms are proxies for geometry rather than energies in kcal/mol.
+
+### Intact rings at matched search effort
+
+[Holcomb and colleagues](https://doi.org/10.1017/qrd.2022.18) allow macrocycles to move using a closure force. Our first test uses intact rings throughout. [Chaplet](../../docking/keystone/chaplet.py) samples the isolated query with [ETKDGv3](https://www.rdkit.org/docs/source/rdkit.Chem.rdDistGeom.html), minimizes the conformers using [RDKit force fields](https://www.rdkit.org/docs/source/rdkit.Chem.rdForceFieldHelpers.html) and selects conformations with different internal distances that the docking engine's rotatable bonds cannot change. The matched control uses the same extra search seeds and number of starts with the original geometry. Failed embeddings stay in the denominator.
+
+| Search on 49 large-ring cross-docks | Best candidate within 2 Å | Median best RMSD | First pose within 2 Å |
+|---|---:|---:|---:|
+| Three original searches | 1 | 3.53 Å | 0 |
+| Additional starts with the same shape | 1 | 3.52 Å | 0 |
+| Additional intact ring shapes | **15** | **2.33 Å** | **3** |
+
+The 49 cases cover only 11 input molecules in two protein groups. The ring threshold includes medium rings. No candidate came within 1 Å. The [physical checks](circlechecks.py) confirmed all three first-pose hits. They were applied to the first pose of every method on every case in this subset. We measured only the geometry of the remaining raw candidates. On the 12 redocks, extra shapes increased candidate coverage within 2 Å from zero to three and valid first poses from zero to one. This experiment used the three-search control. Truss did not use these extra ring shapes. [Generation](chaplet.py) and [evaluation](circlet.py).
+
+### Motion and solvent
+
+A pose may pack closely because it binds well or because the optimizer wedged it into a narrow crevice. [Lee and colleagues](https://doi.org/10.1002/prot.21844) studied conformational freedom in rescoring. [Procacci](https://doi.org/10.1002/jcc.24397) examined entropy approximations for binding. [Bellows](../../docking/keystone/bellows.py) measures how contacts restrict translation, rotation and torsion. It treats contacts as local springs and measures the constrained directions, volume and relief of pressure. The 48 values are dimensionless geometric proxies. They do not measure thermodynamic entropy.
+
+A buried charge can lose favorable interactions with solvent. Both the ligand and receptor pay this cost. [Morreale and colleagues](https://doi.org/10.1002/prot.21269) treat the two sides separately. We made [Tidepool](../../docking/keystone/tidepool.py) to compare direct electrostatics and estimated changes in shielding. It uses heavy-atom neighbors within 10 Å, approximate ligand charges, protein charge proxies and 32 summary values. The descreening integral draws on [Hawkins and colleagues](https://doi.org/10.1016/0009-2614%2895%2901082-K). Its saturation function draws on [Onufriev and colleagues](https://doi.org/10.1002/prot.20033). We used local approximations with fixed radii and scaling. A full MM-GBSA calculation would also require a consistent molecular mechanics force field and a defined surface-area model.
+
+[Loch](loch.py) tests those signals on the same six-search lists. Its outcome is the geometric group mean on the cross-docking training folds. Each column uses the same objective across rows. Pairwise fits compare pairs of poses. The first column compares each challenger only with the incumbent. We varied which terms the selector can use.
+
+| Terms for the selector | Fitted values including the rest of the engine | Challenge first, up to 5 | Pairwise, up to 9 | Ridge, up to 5 |
+|---|---:|---:|---:|---:|
+| Common terms and surface patches | 957 | 61.54% | 61.47% | 61.72% |
+| Add a subset of motion terms | 969 | 61.44% | 62.09% | 61.71% |
+| Replace patches with all motion terms | 995 | 61.63% | 62.25% | 62.30% |
+| Add 16 pair electrostatic terms to the first row | 973 | 60.38% | 61.42% | 61.72% |
+| Add all 32 solvent terms to the first row | 989 | 60.50% | 61.84% | 61.72% |
+| Motion and solvent with the larger surface vocabulary | 1,079 | 62.14% | 61.45% | 61.89% |
+
+Motion helps in some fits. The best group mean here is below the 62.47% obtained by refitting the earlier surface selector on the same type of six-search lists. The charge terms hurt the first-choice comparison and help one pairwise fit. These results give little reason to include this particular solvent approximation in a frozen model. They leave open the possibility that explicit competition between a direct bond and a water bridge would help. [Forli and Olson](https://doi.org/10.1021/jm2005145) and [PlaceWaters](https://doi.org/10.1371/journal.pone.0269072) offer two ways to model that competition. [Nittinger and colleagues](https://doi.org/10.1007/s10822-019-00187-y) found that locating waters and predicting the energy of displacing them can be very different problems.
+
+
+## How much did each change buy?
+
+These are **valid first poses within 2 Å** on the five purged Headwaters training folds. We compared each stage to the preceding row on the same 3,521 cross-docks. Each protein group has equal weight in the main column. The last column resamples the 92 groups in pairs with replacement, 10,000 times. A positive number favors the lower row.
+
+| Change in order of application | Group mean | Hits | Gained | Lost | Change in points, 95% interval |
+|---|---:|---:|---:|---:|---:|
+| Jade, two searches | 56.76% | 1,846 | 0 | 0 | Baseline |
+| Add a third search with a low-energy starting conformation | 57.59% | 1,928 | 155 | 73 | +0.83 [−2.41, +3.69] |
+| Refit the energy with surface, polar and local protein response terms | 60.32% | 2,084 | 256 | 100 | **+2.73 [+0.10, +5.35]** |
+| Compare the first five refined orientations | 61.15% | 2,098 | 36 | 22 | +0.84 [−0.09, +2.19] |
+| Go from three searches to six | 62.08% | 2,137 | 134 | 95 | +0.92 [−1.94, +3.60] |
+| Use paired polar contacts in the compact score | **63.25%** | **2,134** | 46 | 49 | +1.17 [−0.19, +2.97] |
+
+The biggest change was **what the engine measured on the same candidate poses**. Adding a conformer and a search together helped 82 cases on balance. Changing the score while keeping those three searches fixed added another 156. The selector contributed 14 at this stage. With the final paired-contact energy it contributed 19, gaining 33 and losing 14. The effects depend on their order. Repeating an experiment with a different starting score can change its result.
+
+The last step illustrates why we record two averages. Pairs of contacts helped the group average while losing three pooled hits. Eleven groups improved and 13 declined. The rest tied. The interval includes zero. This experiment does not establish a general advantage of that term on its own. Across **all** changes from Jade to Truss, 38 groups improved, 10 declined and 44 tied. The mean rose 6.49 points, with a paired interval of +2.13 to +10.95. Omitting one group at a time left gains of 5.46 to 7.66 points. No interval here accounts for trying many designs on the same folds.
+
+[Graft](graft.py) uses 1,015 coefficients with paired contacts and the orientation selector. [Truss](truss.py) uses 999. For 11 ligand atom classes the buried and exposed counts sum to a constant within one query. Five other columns describe impossible contact types. We verified those identities on every training candidate and fit the smaller equation directly, preserving the quadratic penalty for the retained variables. Truss matched Graft on all 4,469 binary outcomes in a new physical evaluation. The 609 score coefficients, 306 coefficients for a local correction and 84 coefficients for the final selection all count toward the limit. Geometry definitions, atom typing, search budgets, seeds and regularization choices are separate design decisions.
+
+[Paired analysis](impact.py) · [Grouped counts](evidence/impact.json.gz) · [All 840 recorded comparisons](evidence/trials.csv) · [Recount the ledger](verify.py)
+
+## Which failures remain after the changes?
+
+These are overlapping subsets of the same cross-docks. The first four rows use only input properties. The last three use the experimental pose **after** prediction to explain the results. Never use the latter to choose a method for a new case.
+
+| Subset | Protein groups | Jade | Truss | Gains | Losses |
+|---|---:|---:|---:|---:|---:|
+| At most 17 heavy atoms | 24 | 201/433 | 214/433 | 37 | 24 |
+| More than 45 heavy atoms | 7 | 7/57 | 8/57 | 2 | 1 |
+| Ring of eight or more atoms | 2 | 0/49 | 0/49 | 0 | 0 |
+| Positive net formal charge | 8 | 129/183 | 127/183 | 12 | 14 |
+| Center more than 5 Å from box center | 22 | 22/66 | 24/66 | 6 | 4 |
+| More than 20% through 40% exposed | 15 | 67/245 | 100/245 | 36 | 3 |
+| More than 40% exposed | 2 | 0/10 | 0/10 | 0 | 0 |
+
+The small-ligand result is mixed. Its pooled count rose, while its group average fell 1.46 points, with an interval from −12.46 to +7.21. For positively charged ligands the group change was −4.38 [−13.59, +2.42]. Neither establishes a regression for a chemical class. Exposure is more encouraging. The 20–40% subset gained 9.33 points by group [+2.38, +18.00] and still missed 145 cases. Correcting for solvent should reward the right pattern of exposed and buried atoms, without blindly rewarding deeper poses.
+
+## Experiments worth the next CPU budget
+
+1. **Give competing orientations a chemically specific test.** Two ligand orientations can fill the same volume. Compare how well each one satisfies an independently identified set of donor, acceptor and hydrophobic sites in the receptor. Use the best compatible assignment and charge a cost to reuse a site. Fit separate coefficients for the best matched contacts, unused buried sites, orientation errors and the gap between two competing assignments. Start with small ligands. A [fragment hotspot map](https://doi.org/10.1021/acs.jmedchem.5b01980) is a useful precedent. Check a matched control without the map on the same poses.
+2. **Measure the cost of replacing contacts.** Enumerate direct hydrogen bonds, retained intraprotein partners and one plausible bridging water at a time. A donor committed to one alternative cannot simultaneously satisfy another. Compare the best consistent local network with the receptor alone. Fit the changes in buried unsatisfied charge, displaced receptor bonds, retained bridges and distance or angle strain. Test positive, neutral and negative ligands separately. The negative subset is too small for an independent fit. [Hydrogen placement](https://doi.org/10.1186/1758-2946-1-13) and [hydrated docking](https://doi.org/10.1021/jm2005145) motivate this comparison.
+3. **Generate ring shapes first, then rank them.** Make the intact-ring experiment a controlled addition to the six-search method. Compare with equally many starts on the original query. Separate relative solution strain of the ring, strain introduced by placement and the cost of pinning flexible substituents. Report sampling, valid first pose and time. The present ring result is concentrated in very few examples. A larger training sample is needed before fitting ring-specific parameters.
+4. **Make the score less dependent on the box center.** Find candidate subpockets from the receptor alone, then compare an orientation with the nearest chemically compatible subpocket. Reward matching polar and nonpolar sites while allowing a ligand end to point into solution. Include a volume-matched control. Evaluate central and off-center poses after prediction. Reducing all center weights already traded central successes for off-center successes.
+5. **Only add specialized terms where the data support them.** Test [aromatic offset](https://doi.org/10.1111/cbdd.13084), [halogen directionality](https://doi.org/10.1186/s13321-016-0139-1) and [metal coordination](https://doi.org/10.1021/ci500209e) on enough independent protein groups before allocating additional coefficients. The mere presence of a metal or halogen does not demonstrate that a specific bond is missing.
+
+For each change, hold the candidate set fixed for the scoring test. Then spend equal CPU time on a new search and a baseline search. Keep the five purged training folds and repeat all normalizations and fits inside each fold. Count every failure. Freeze a single candidate and its decision rule before validation. These proposals do not change the frozen Truss model.

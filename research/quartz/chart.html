@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quartz · CPU docking on Headwaters</title>
+<style>
+:root{color-scheme:light;--ink:#152f34;--muted:#496269;--paper:#f6f7f2;--teal:#066958;--orange:#b04317;--line:#d5ded9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1200px;padding:35px 30px 56px;margin:auto}
+header{border-top:4px solid var(--ink);padding-top:18px}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--teal)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(34px,5vw,56px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:10px 0 12px}
+h2{font:normal 27px/1.25 Georgia,serif;letter-spacing:-.02em}
+p{max-width:84ch;color:var(--muted)}
+.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px 22px;margin:28px 0 18px}
+label,select{font:inherit;font-size:14px;font-weight:550;color:var(--ink)}
+select{background:white;border:1px solid #90a29e;border-radius:4px;display:block;margin-top:5px;padding:8px}
+input{accent-color:var(--teal)}
+input[type=checkbox]{width:17px;height:17px;margin:0 7px 0 0;vertical-align:text-bottom}
+input:focus-visible,select:focus-visible,button:focus-visible,.node:focus{outline:3px solid #e38760;outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(250px,1fr);gap:22px;align-items:stretch}
+.plot,aside{border:1px solid var(--line);background:#fff;padding:20px;border-radius:8px}
+svg{width:100%;display:block;overflow:visible}
+svg text{font-size:13px;fill:var(--muted)}
+.node{cursor:pointer}.node:hover .halo,.node:focus .halo{opacity:.28}
+.legend{display:flex;flex-wrap:wrap;font-size:13px;gap:18px;color:var(--muted);align-items:center}
+.mark{font-size:15px;color:var(--teal)}.mark.other{color:#73868a}.mark.focus{color:var(--orange)}
+#detail h2{margin:4px 0 10px}
+#detail .value{color:var(--teal);font-size:35px;line-height:1.2;letter-spacing:-.03em;font-weight:600}
+#detail p{font-size:14px;margin:4px 0 10px}
+#detail strong{font-weight:650;color:var(--ink)}
+small,.note{font-size:13px;color:var(--muted)}
+hr{border:none;border-top:1px solid var(--line);margin:16px 0}
+section.report{margin-top:32px}
+.table-scroll{overflow:auto;margin-top:14px}
+table{width:100%;font-size:14px;text-align:right;border-collapse:collapse;white-space:nowrap}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:600;color:var(--muted);white-space:normal}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:600}
+button{background:none;color:inherit;font:inherit;cursor:pointer;border:none;padding:0}
+button:hover{text-decoration:underline}
+tr[aria-current=true]{background:#feeadc}
+tr:hover{background:#e4efe9}
+.pareto{color:var(--teal);font-weight:700}
+footer{margin-top:24px}
+footer p{font-size:14px;max-width:92ch;margin-top:10px}
+@media(max-width:850px){main{padding:22px 14px}.grid{display:block}.plot{padding:12px}aside{margin:14px 0}svg text{font-size:15px}.legend{gap:8px 16px}}
+</style></head>
+<body><main>
+<header>
+<div class="eyebrow">Quartz &nbsp; / &nbsp; Headwaters 1.0 · Training folds only</div>
+<h1>What does another second buy?</h1>
+<p>Each method predicts one pose from a receptor, a query conformer and a box. A hit must be within 2 Å of the experimental pose and pass all 20 physical checks. Compare 3,521 cross-docks across 92 protein groups.</p>
+</header>
+<div class="controls">
+<label>Accuracy<select id="metric"><option value="group">Mean across protein groups</option><option value="case">Fraction of all cases</option></select></label>
+<label>Time per ligand<select id="time"><option value="mean">Mean</option><option value="median">Median</option><option value="p90">90th percentile</option></select></label>
+<label style="padding:7px 0"><input type="checkbox" id="frontier">Show only the Pareto frontier</label>
+</div>
+<div class="grid">
+<div class="plot">
+<svg id="plot" viewBox="0 0 680 382" role="group" aria-label="Seconds per ligand versus valid first pose accuracy"></svg>
+<div class="legend"><span><span class="mark">●</span> Pareto frontier</span><span><span class="mark other">●</span> Other settings</span><span><span class="mark focus">●</span> Selected</span></div>
+</div>
+<aside id="detail" aria-live="polite"></aside>
+</div>
+<section class="report">
+<h2>First-pose results</h2>
+<p class="note">Choose a method to inspect its gains and losses against Jade. The table follows the time setting above.</p>
+<div class="table-scroll">
+<table><thead><tr><th>Method</th><th id="seconds">Mean seconds</th><th>Cross-docking<br>group mean</th><th>Hits<br>≤ 2 Å</th><th>Hits<br>≤ 1 Å</th><th>Redocking<br>group mean</th><th>On frontier</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+<footer>
+<p id="cohort"></p>
+<p>A method is on the frontier if no other measured setting is at least as fast and as accurate, with a strict advantage in one measure. The line uses point estimates. Small differences may reflect sampling or timing noise.</p>
+<p>All methods use five purged training folds. Each prediction uses coefficients fitted without that fold. Model selection used these results. The paired 95% intervals resample whole protein groups and omit selection uncertainty. Redocking covers 948 cases in 145 groups.</p>
+</footer>
+</main>
+<script>
+const data=@@QUARTZ@@;
+
+const $=id=>document.getElementById(id);
+const el=(tag,props,text="")=>{
+  let e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [k,v] of Object.entries(props)) e.setAttribute(k,v);
+  if(text) e.textContent=text;
+  return e;
+};
+const title=s=>s[0].toUpperCase()+s.slice(1);
+const pct=v=>(100*v).toFixed(2)+"%";
+const pp=v=>(v>0?"+":"")+(100*v).toFixed(2);
+const detail={
+  shoal:"A short search with 256 placement attempts.",
+  first:"One search with 768 placement attempts.",
+  duet:"Two short searches on different grid spacings.",
+  relay:"Run the second short search only when the first search has a credible alternative.",
+  tide:"Run the long search only when the first search has a credible alternative.",
+  reach:"One long search with 2,560 placement attempts.",
+  jade:"The control combines one short search with one long search.",
+  trio:"One short search and two long searches. Each has one vote.",
+  stack:"Merge all seven searches and keep the 48 highest scores.",
+  chorus:"Give each of seven searches equal weight.",
+  soloists:"Give one vote to each search’s preferred orientation.",
+  accord:"Favor orientations supported in many independent searches.",
+  support:"Choose among refined orientations by how much other poses agree.",
+  parts:"Also measure agreement on individual ligand atoms.",
+  movement:"Also measure how far each pose moves during refinement.",
+  after:"Also score contacts after refinement.",
+  jasper:"Use all 277 extra terms, including changes in contacts.",
+  shrink:"Fit the full Jasper score with a larger penalty on the coefficients.",
+  tack:"Estimate the net change in recovery if an alternative replaces Jade’s first pose.",
+  duel:"Learn which pose wins when exactly one pose in a pair is correct.",
+  second:"Compare only the first two distinct orientations."
+};
+let current="jade";
+function draw(){
+  const metric=$("metric").value, time=$("time").value;
+  const arm=metric==="group"?"groups":"random";
+  const x=v=>v.timing[arm][time], y=v=>v[metric];
+  const all=[...data].sort((a,b)=>x(a)-x(b)||y(b)-y(a));
+  const best=a=>!all.some(b=>x(b)<=x(a)&&y(b)>=y(a)&&(x(b)<x(a)||y(b)>y(a)));
+  const front=all.filter(best), visible=$("frontier").checked?front:all;
+  let selected=visible.find(r=>r.name===current);
+  if(!selected) selected=front[front.length-1];
+  current=selected.name;
+  const root=$("plot");
+  root.replaceChildren();
+  const start=59, end=656, low=323, high=24;
+  const xmin=Math.max(.05,Math.min(...all.map(x))*.91), xmax=Math.max(...all.map(x))*1.07;
+  const X=value=>start+(end-start)*Math.log(value/xmin)/Math.log(xmax/xmin);
+  const Y=value=>low-(low-high)*(value-.4)/.24;
+  const line=(x1,y1,x2,y2,stroke="#d5ded9")=>root.append(el("line",{x1,y1,x2,y2,stroke}));
+  function text(cx,cy,message,anchor="start"){
+    root.append(el("text",{x:cx,y:cy,"text-anchor":anchor},message));
+  }
+  for(let i=40;i<=64;i+=4){
+    let z=Y(i/100);
+    line(start,z,end,z);
+    text(start-10,z+5,i+"%","end");
+  }
+  const target=metric==="group" ? 0.63 : 1972/3521;
+  const mark=Y(target);
+  root.append(el("line",{x1:start,x2:end,y1:mark,y2:mark,stroke:"#b04317","stroke-dasharray":"5 6"}));
+  text(end-3,mark-5,metric==="group"?"63% target":"1,972 hits","end");
+  let last=-1e3;
+  for(let a of [.3,.4,.5,.6,.7,.8,1,1.25,1.5,2,2.5,3,4,5,6,8,10]){
+    if(a<xmin||a>xmax||X(a)-last<53)continue;
+    text(X(a),low+20,a.toString(),"middle");
+    last=X(a);
+  }
+  text((start+end)/2,372,"Seconds per ligand · log scale","middle");
+  root.append(el("polyline",{points:front.map(f=>X(x(f))+","+Y(y(f))).join(" "),fill:"none",stroke:"#066958","stroke-width":2}));
+  const order=[...visible].sort((a,b)=>Number(best(a))-Number(best(b))||x(a)-x(b)).filter(r=>r!==selected);
+  for(let a of [...order,selected]){
+    const px=X(x(a)),py=Y(y(a)), label=title(a.name),active=a===selected;
+    const color=active?"#b04317":best(a)?"#066958":"#74868a";
+    const hint=label+" · "+pct(y(a))+" · "+x(a).toFixed(3)+" s";
+    const node=el("g",{class:"node",tabindex:0,role:"button","aria-label":hint,"aria-pressed":active});
+    node.append(el("title",{},hint));
+    node.append(el("circle",{class:"halo",cx:px,cy:py,r:14,fill:color,opacity:active ? 0.16 : 0}));
+    node.append(el("circle",{cx:px,cy:py,r:active?7:5,fill:color,stroke:"white","stroke-width":1.4}));
+    node.onclick=()=>{current=a.name;draw()};
+    node.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();node.onclick();root.lastElementChild.focus()}};
+    root.append(node);
+    if(active){
+      const anchor=px>460?"end":"start";
+      const tx=px+(anchor==="end"?-9:9), ty=py-16;
+      const caption=el("text",{x:tx,y:ty,"text-anchor":anchor,"font-weight":700,"paint-order":"stroke",stroke:"#fff","stroke-width":5},label);
+      node.append(caption);
+    }
+  }
+  const r=selected;
+  $("detail").innerHTML=`<div class="eyebrow">${best(r)?"On frontier":"Other setting"}</div>
+    <h2>${title(r.name)}</h2><p>${detail[r.name]}</p>
+    <div class="value">${pct(y(r))}</div><p>${r.n.toLocaleString("en-US")} valid hits out of 3,521</p>
+    <p><strong>${x(r).toFixed(3)} s</strong> · ${$("time").selectedOptions[0].text.toLowerCase()}</p>
+    <hr><p>${r.name==="jade"?"Jade is the reference for every paired comparison.":`Compared with Jade, this method gained <strong>${r.rescued}</strong> cases and lost <strong>${r.lost}</strong>.`}</p>
+    ${r.name==="jade"?"":`<p>Across groups, the difference was <strong>${pp(r.delta)} points</strong>. The 95% interval runs from ${pp(r.interval[0])} to ${pp(r.interval[1])}.</p>`}`;
+  $("cohort").textContent="Times include startup through writing the prediction. "+
+    (arm==="groups"?"We timed one case per protein group on 92 groups.":"We timed a separate sample of 160 cross-docks.")+
+    " Each command used one CPU thread. We ran ten commands concurrently on an AMD EPYC 9B45.";
+  $("seconds").textContent=$("time").selectedOptions[0].text+" seconds";
+  $("rows").replaceChildren();
+  for(let a of visible){
+    const row=document.createElement("tr");
+    row.setAttribute("aria-current",a===selected?"true":"false");
+    row.innerHTML=`<td><button>${title(a.name)}</button></td><td>${x(a).toFixed(3)}</td><td>${pct(a.group)}</td>
+      <td>${a.n.toLocaleString("en-US")}</td><td>${a.one}</td><td>${pct(a.redock)}</td>
+      <td class="${best(a)?"pareto":""}">${best(a)?"Yes":"No"}</td>`;
+    row.onclick=()=>{current=a.name;draw();$("rows").querySelector('[aria-current="true"] button').focus({preventScroll:true})};
+    $("rows").append(row);
+  }
+}
+for(const id of ["metric","time","frontier"])$(id).onchange=draw;
+draw();
+</script></body></html>

@@ -74,6 +74,12 @@ case "$1" in
         screen choose
         judge choose jade support parts movement after jasper shrink
         score quartz.prospect "$WORK" "$WORK/prospect.json"
+        model quartz.duel "$WORK" "$WORK/duel"
+        screen duel
+        judge duel jade tack duel second
+        model quartz.shortlist "$WORK" "$WORK/lists" --workers "$n"
+        score rapids.channel "$WORK/lists" "$WORK/lists/channel"
+        score quartz.witness "$WORK" "$WORK/witness.json"
         ;;
     alternatives)
         model quartz.lode "$WORK" "$WORK/lode" --ridge .01 --workers 5
@@ -112,9 +118,17 @@ case "$1" in
     time)
         model quartz.clock "$WORK" "$WORK/run-times.json" --workers 10 --expanded
         ;;
+    fan)
+        test -d "$WORK/evidence"
+        test ! -e "$WORK/evidence/fan.json"
+        model quartz.replay "$WORK" "$WORK/fan.json" --workers "$n"
+        cp "$WORK/fan.json" "$WORK/evidence/fan.json"
+        python -B -m research.quartz.verify "$WORK/evidence"
+        ;;
     report)
-        model quartz.ledger "$WORK" "$WORK/evidence" --full choose budgets chorus \
-            --diagnostics lodecheck choose mineral budgets prism turn chorus
+        model quartz.ledger "$WORK" "$WORK/evidence" --full choose budgets chorus duel \
+            --diagnostics lodecheck choose mineral budgets prism turn chorus duel
+        model quartz.tally "$WORK" "$WORK/evidence"
         python -B -m research.quartz.verify "$WORK/evidence"
         ;;
     *)

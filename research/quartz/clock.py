@@ -47,40 +47,57 @@ def predictions(t, root, method, name, profiles):
     return requests, rows, digest(meta)
 
 
+def selector_input(t, src, module, profiles):
+    header = load(src / "manifest.json")
+    choices = read_jobs(src)
+    fits = load(src / "models.json")
+    if not (
+        header["data"] == t.provenance()
+        and header["source"] == sha(module.__file__)
+        and header["jobs_sha256"] == digest(choices)
+        and header["models"] == digest(fits)
+        and tuple(header["names"]) == ("jade", *profiles)
+    ):
+        raise ValueError("Unverified selector records")
+    models = {}
+    for fold, (fit, check) in enumerate(t.folds, 1):
+        f = fits[str(fold)]
+        entries = f.get("weights")
+        if entries is None:
+            entries = {n: rec["coefficients"] for n, rec in f["models"].items()}
+        if (
+            f["fit"] != digest(fit)
+            or f["check"] != digest(check)
+            or set(entries) != set(profiles)
+        ):
+            raise ValueError("Incorrect selector fold")
+        models[fold] = entries
+    return choices, models, digest(header)
+
+
 def stage(t, root, folder, expanded=False):
     requests, rows, stamp = predictions(t, root, budgets, "budgets", budgets.PROFILES)
     stamps = {"budgets": stamp}
     profiles = budgets.PROFILES
     if expanded:
-        from . import selector
+        from . import selector, duel
 
-        extended, extra, stamp = predictions(t, root, chorus, "chorus", chorus.METHODS)
-        stamps["chorus"] = stamp
-        header = load(root / "choose/manifest.json")
-        choices = read_jobs(root / "choose")
-        fits = load(root / "choose/models.json")
-        if not (
-            header["data"] == t.provenance()
-            and header["source"] == sha(selector.__file__)
-            and header["jobs_sha256"] == digest(choices)
-            and header["models"] == digest(fits)
-            and tuple(header["names"]) == ("jade", *pose.SELECTORS)
-        ):
-            raise ValueError("Unverified selector records")
-        stamps["choose"] = digest(header)
-        for fold, (fit, check) in enumerate(t.folds, 1):
-            f = fits[str(fold)]
-            if (
-                f["fit"] != digest(fit)
-                or f["check"] != digest(check)
-                or set(f["models"]) != set(pose.SELECTORS)
-            ):
-                raise ValueError("Incorrect selector fold")
+        extended, extra, stamps["chorus"] = predictions(
+            t, root, chorus, "chorus", chorus.METHODS
+        )
+        choices, fits, stamps["choose"] = selector_input(
+            t, root / "choose", selector, pose.MULTI
+        )
+        others, paired, stamps["duel"] = selector_input(
+            t, root / "duel", duel, pose.PAIRED
+        )
         profiles = pose.PROFILES
-        for a, b, c, d in zip(requests, extended, extra, choices, strict=True):
+        for a, b, c, d, e in zip(
+            requests, extended, extra, choices, others, strict=True
+        ):
             if not (
-                a.fold == b.fold == c["fold"] == d["fold"]
-                and a.key == b.key == c["id"] == d["id"]
+                a.fold == b.fold == c["fold"] == d["fold"] == e["fold"]
+                and a.key == b.key == c["id"] == d["id"] == e["id"]
                 and np.array_equal(a.rank, b.rank)
                 and np.array_equal(a.force, b.force)
             ):
@@ -100,10 +117,10 @@ def stage(t, root, folder, expanded=False):
             write(path, weights)
             models[r.fold] = digest(weights)
             if expanded:
-                for name, rec in fits[str(r.fold)]["models"].items():
+                for name, values in {**fits[r.fold], **paired[r.fold]}.items():
                     write(
                         folder / f"{name}-{r.fold}.json",
-                        dict(**weights, selector=rec["coefficients"]),
+                        dict(**weights, selector=values),
                     )
         if digest(weights) != models[r.fold]:
             raise ValueError("Multiple fits for a fold")
@@ -122,9 +139,12 @@ def stage(t, root, folder, expanded=False):
             ):
                 raise ValueError("Mismatched baseline")
             selected = read_case(root / "choose", choices[idx])["xyz"]
-            if not np.array_equal(comparison[0], selected[0]):
+            duels = read_case(root / "duel", others[idx])["xyz"]
+            if not all(np.array_equal(comparison[0], x[0]) for x in (selected, duels)):
                 raise ValueError("Changed orientation control")
-            expected = np.concatenate([expected, comparison[1:], selected[1:]])
+            expected = np.concatenate(
+                [expected, comparison[1:], selected[1:], duels[1:]]
+            )
         for name, pt in zip(profiles, expected, strict=True):
             out = base / (name + ".sdf")
             cmd = [

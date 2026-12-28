@@ -1,6 +1,7 @@
 """Synthetic tests for training-only decisions, diagnostics and replay contracts."""
 
 from importlib.util import find_spec
+from pathlib import Path
 from types import SimpleNamespace
 import unittest
 
@@ -14,6 +15,45 @@ SCIPY = find_spec("scipy") is not None
 
 
 class Shortlists(unittest.TestCase):
+    def test_list_arms_cannot_exchange_first_candidates(self):
+        from research.quartz.witness import lists
+
+        row = dict(
+            poses=8,
+            table={"score": [0, 1, 2, 3], "support": [1, 3, 2, 0], "distinct": [1, 3]},
+        )
+        self.assertEqual(lists(row)["moved_distinct"], [5, 7])
+        for bad in ([1, 1], [1, 4], [0, 1], []):
+            row["table"]["distinct"] = bad
+            with self.assertRaises(ValueError):
+                lists(row)
+
+    def test_release_gate_requires_both_accuracy_measures(self):
+        from research.quartz.verify import qualify
+
+        c = dict(
+            group=0.63,
+            hits=1972,
+            within_1=760,
+            versus_jade={"interval": [0.01, 0.12]},
+            folds=[{"delta": 0.04}] * 4 + [{"delta": -0.02}],
+        )
+        redock = dict(versus_jade={"group_difference": -0.02})
+        self.assertTrue(qualify(dict(cross=c, redock=redock)))
+        for key, value in (
+            ("group", 0.6299),
+            ("hits", 1971),
+            ("within_1", 759),
+            ("versus_jade", {"interval": [0.0, 0.1]}),
+            ("folds", [{"delta": 0.2}] * 3 + [{"delta": 0.0}] * 2),
+        ):
+            self.assertFalse(qualify(dict(cross={**c, key: value}, redock=redock)))
+        self.assertFalse(
+            qualify(
+                dict(cross=c, redock=dict(versus_jade={"group_difference": -0.021}))
+            )
+        )
+
     def test_only_one_representative_per_neighborhood(self):
         x = np.array([0.05, 0, 0.3, 2.30, 3.0, 5.5])
         d = (x[:, None] - x[None, :]) ** 2
@@ -98,6 +138,76 @@ class ListLoss(unittest.TestCase):
 
 @unittest.skipUnless(SCIPY and RILL, "requires SciPy and Rill")
 class Predictions(unittest.TestCase):
+    def test_fan_filters_before_motion_and_reports_rank(self):
+        from research.quartz import fan
+        from docking.rapids import ford
+        from rdkit import Chem
+        import io
+
+        points = np.repeat(np.arange(9, dtype=float).reshape(1, 3, 3), 4, axis=0)
+        points[:, :, 0] += np.array([0.0, 1.0, 2.25, 6.5])[:, None]
+        modes = ford.Modes(
+            points,
+            np.arange(4),
+            np.array([0.0, -4.0, -5.0, -6.0]),
+            ford.pair_distances(points, [[0, 1, 2]]),
+        )
+        self.assertEqual(fan.choices(modes), [0, 2, 3])
+        self.assertEqual(fan.choices(modes, "score", 3), [0, 1, 2])
+        self.assertEqual(fan.choices(modes, "distinct", 1), [0])
+        for n in (True, 0, 10):
+            with self.assertRaises(ValueError):
+                fan.choices(modes, "distinct", n)
+        for na, nb in ((372, 306), (373, 305)):
+            with self.assertRaises(ValueError):
+                fan.Fan(np.zeros(na), np.zeros(nb))
+        mol = Chem.MolFromSmiles("CCO")
+        mol.AddConformer(Chem.Conformer(3))
+        result = fan.records(mol, points)
+        saved = list(Chem.ForwardSDMolSupplier(io.BytesIO(result.encode())))
+        self.assertEqual([m.GetProp("rank") for m in saved], ["1", "2", "3", "4"])
+        self.assertEqual({m.GetProp("engine") for m in saved}, {"fan"})
+        self.assertEqual({Chem.MolToSmiles(m) for m in saved}, {"CCO"})
+
+    def test_fan_reproduces_jade_on_the_same_energy_and_conformer(self):
+        from test_tributary import sample
+        from docking.tributary import chemistry, observables
+        from docking.rapids import jade, cairn
+        from research.quartz import fan
+
+        system = chemistry.prepare(*sample())
+        pocket = system.native()
+        pool = pocket.search(seed=17, breadth=10, rounds=2, limit=12, spacing=0.58)
+        raw, _ = observables.measure(pocket, pool)
+        rng = np.random.default_rng(51)
+        score = rng.normal(size=373) * 0.2
+        force = rng.normal(size=306) * 0.01
+        positions = pool["xyz"]
+        expected, _ = jade.decide(
+            system, positions, raw, score, force, "local", hydrogens=True
+        )
+        model = fan.Fan(score, force)
+        result = model.place(system, positions, cairn.reduce_pairs(raw))
+        np.testing.assert_array_equal(result[0], expected)
+
+    def test_pairwise_challenge_keeps_ties_and_respects_limits(self):
+        from research.quartz.duel import decision, pairs, estimate
+
+        x = np.array([[0.8, 3.0], [0.8, 3.0], [0.6, 4.0]])
+        names = ["clearance", "support"]
+        w = {"intercept": 0.0, "clearance": 0.0, "support": 1.0}
+        self.assertEqual(decision(x, names, w, "second"), 0)
+        self.assertEqual(decision(x, names, w, "tack"), 2)
+        self.assertEqual(decision(x + 10, names, w, "duel"), 2)
+        _, y = pairs(x, np.array([1.0, 2.5, 1.0]), 0)
+        np.testing.assert_array_equal(y, [-1, -1])
+        contrast = np.array([[1.0, -2.0], [1.0, 0.7], [1.0, 0.0]])
+        for model in ("tack", "duel"):
+            fit = estimate(contrast, np.array([-1.0, 1.0, 0.0]), np.ones(3), model)
+            self.assertGreater(fit[1], 0.0)
+        with self.assertRaises(ValueError):
+            estimate(contrast, np.zeros(3), np.ones(3), "second")
+
     def test_each_search_gets_one_vote(self):
         from research.quartz.chorus import Chorus
 
@@ -238,6 +348,40 @@ class Atoms(unittest.TestCase):
         np.testing.assert_allclose(atom.mean(0), 0.0, atol=1.0e-10)
         with self.assertRaises(ValueError):
             mineral.contributions(x, types, beta[:-1])
+
+
+EVIDENCE = Path(__file__).resolve().parents[1] / "research" / "quartz" / "evidence"
+
+
+@unittest.skipUnless((EVIDENCE / "fan.json").is_file(), "Requires the study reports")
+class StudyEvidence(unittest.TestCase):
+    def test_shortlist_pairings_cannot_be_swapped(self):
+        from research.quartz import verify
+
+        folds = verify.load(EVIDENCE / "folds.json")
+        paired = verify.load(EVIDENCE / "paired.json")
+        coverage = verify.load(EVIDENCE / "coverage.json")
+        verify.check_pairs(folds, coverage, paired)
+        counts = paired["counts"]
+        col = counts["columns"].index("moved_score_to_moved_distinct")
+        counts["cross"][0][col] += 1
+        with self.assertRaises(ValueError):
+            verify.check_pairs(folds, coverage, paired)
+
+    def test_replay_requires_all_first_poses_and_a_matched_timing_panel(self):
+        from research.quartz import verify
+
+        timing = verify.load(EVIDENCE / "timing.json")
+        fan = verify.load(EVIDENCE / "fan.json")
+        coverage = verify.load(EVIDENCE / "coverage.json")
+        verify.check_fan(coverage, timing, fan)
+        for replacement in [
+            {"pool": "other"},
+            {"first_identical": 4468},
+            {"matched_sdf": 749},
+        ]:
+            with self.assertRaises(ValueError):
+                verify.check_fan(coverage, timing, fan | replacement)
 
 
 if __name__ == "__main__":

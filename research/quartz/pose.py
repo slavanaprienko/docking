@@ -10,7 +10,9 @@ from docking.rapids import cairn
 from docking.tributary import chemistry, observables, output
 from . import budgets, chorus
 
-SELECTORS = ("support", "parts", "movement", "after", "jasper", "shrink")
+MULTI = ("support", "parts", "movement", "after", "jasper", "shrink")
+PAIRED = ("tack", "duel", "second")
+SELECTORS = MULTI + PAIRED
 PROFILES = tuple(dict.fromkeys((*budgets.PROFILES, *chorus.METHODS, *SELECTORS)))
 
 
@@ -60,7 +62,13 @@ def predict(profile, paths, model):
             force,
             len(a),
         )
-        pose = points[selector.choice(features, names, {"coefficients": fitted})]
+        if profile in PAIRED:
+            from . import duel
+
+            index = duel.decision(features, names, fitted, profile)
+        else:
+            index = selector.choice(features, names, {"coefficients": fitted})
+        pose = points[index]
     else:
         raise ValueError("Unknown profile")
     return output.as_sdf(system.mol, pose, engine="jade")

@@ -16,7 +16,8 @@ Create the source archives from the docking checkout. Replace `HEAD` with the st
 
 ```sh
 bash research/rapids/export-training.sh HEAD training.tar
-git archive -o quartz.tar HEAD research/rapids/compare.py research/quartz/'*.py' research/quartz/study.sh tests/test_quartz.py
+git archive -o quartz.tar HEAD research/rapids/compare.py research/quartz/'*.py' \
+    research/quartz/study.sh research/quartz/chart.html tests/test_quartz.py tests/test_tributary.py
 ```
 
 From a separate checkout of [docking-benchmarks](https://github.com/slavanaprienko/docking-benchmarks), export the training scorer.
@@ -54,6 +55,7 @@ done
 python -B -m unittest discover -s tests -p test_quartz.py
 bash research/quartz/study.sh time
 bash research/quartz/study.sh report
+bash research/quartz/study.sh fan
 ```
 
 Start with an absent `WORK` directory. Stages refuse to overwrite predictions. The [driver](study.sh) orders the same experiments sequentially. The initial study overlapped independent jobs and used different worker counts for some stages. Run the timing stage alone, with ten concurrent commands and a single numerical thread per command. Wall times and files containing them will differ. The two baseline coordinate hashes are fixed. A different native build, architecture or numerical library may prevent an exact replay.
@@ -65,5 +67,9 @@ Start with an absent `WORK` directory. Stages refuse to overwrite predictions. T
 - **Nested training.** The orientation selector needs features from a fitted score. To build a training example from fold B for an outer check on fold A, fit both preceding equations on the intersection of A and B's fitting sets. Generate the actual check features from the outer fit alone. The ten intersections and five outer fits have separate roster hashes.
 - **Accuracy.** Require one written pose to have symmetry-aware heavy-atom RMSD at most 2 Å and pass all 20 checks. Keep failures in the denominator. Report separate results for cross-docking and redocking. Use unrounded counts for every comparison. The 95% paired intervals resample whole protein groups 10,000 times with seed 17. The intervals omit design selection and refitting uncertainty.
 - **Runtime.** The command reads a fold-specific coefficient file, receptor PDB, query SDF and numerical box, prepares the system, searches, scores and writes one SDF. Each invocation starts a fresh Python process. The timer excludes staging inputs and the post-run SDF comparison. The harness rejects any output that differs from the folded prediction. The primary timing sample takes one cross-dock from each of 92 protein groups. The second takes 160 cross-docks by a separate hash ordering. Two cases overlap. We time each unique input once per method, in a deterministic mixed order.
+
+For the matched comparison of three shortlist policies, [Witness](witness.py) checks every list for a successful pose. It can reuse a verified success only if its coordinates exactly match those for the same input. If a list still has no hit, Witness checks the remaining candidates within 2.001 Å, in order of increasing distance, until one passes or none remain. This evaluation order saves work and never changes the list.
+
+The `fan` stage verifies all folded coordinates independently, then repeats the same timing design with the new shortlist command. The three arms return one pose, refine up to nine poses in score order, or refine up to nine distinct orientations. Check `$WORK/fan.json` for the number of SDF matches, first poses preserved and list lengths. The two timing studies run separately.
 
 Keep the work directory private. The `report` stage writes only anonymous aggregates to `$WORK/evidence`. The [verification script](verify.py) checks them without the training kit. The experiment includes several alternative scores screened only by geometry. The corresponding records in `distances.json` cannot be read as physically valid first-pose results.

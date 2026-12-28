@@ -106,8 +106,13 @@ class Panel:
 
 
 def partition(parts, rank):
-    """Calculate each energy on the corresponding search to allow lazy expansion."""
-    return [(y, x @ rank) for y, x in parts]
+    """Keep Jade's exact matrix multiply for the first two searches."""
+    if len(parts) < 2:
+        raise ValueError("Expected both baseline searches")
+    (a, x), (b, y) = parts[:2]
+    control = np.concatenate((x, y)) @ rank
+    out = [(a, control[: len(a)]), (b, control[len(a) :])]
+    return out + [(z, w @ rank) for z, w in parts[2:]]
 
 
 def process(job):

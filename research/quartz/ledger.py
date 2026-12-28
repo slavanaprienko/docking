@@ -1,5 +1,6 @@
 """Summarize paired Headwaters training predictions. Do not export case IDs."""
 
+from collections import Counter
 from pathlib import Path
 import argparse
 import numpy as np
@@ -8,7 +9,7 @@ from research.rapids import compare, physical
 from research.tributary.audit import require, roster
 from research.tributary.diagnose import paired
 from research.tributary.kit import Training, digest, load, sha, write
-from . import funnel
+from . import funnel, witness
 
 TASKS = ("cross", "redock")
 
@@ -74,6 +75,14 @@ def by_task(t, base, hits):
     return report
 
 
+def strict_hits(rows, method):
+    close = {}
+    for r in rows:
+        v = r["evaluations"][method]
+        close[r["id"]] = bool(v["hit"] and v["rmsd"] <= 1.0)
+    return close
+
+
 def profile(t, base, rows, method):
     hits = {r["id"]: r["evaluations"][method]["hit"] for r in rows}
     summary = by_task(t, base, hits)
@@ -99,6 +108,7 @@ def ledger(t, root, folders):
         and metrics["jade"]["redock"]["hits"] == 642,
         "published controls",
     )
+    close = {"jade": strict_hits(controls, "wick")}
     evidence = {"jade": digest(prior)}
     for folder in folders:
         rows, h = compare.checked(t, root / (folder + "-pb"), root / folder)
@@ -125,7 +135,20 @@ def ledger(t, root, folders):
                 "inconsistent summary",
             )
             metrics[method] = stats
+            close[method] = strict_hits(rows, method)
+    for name, c in close.items():
+        report = by_task(t, close["jade"], c)
+        for task in TASKS:
+            require(
+                report[task]["hits"] == metrics[name][task]["within_1"], "strict hits"
+            )
+            metrics[name][task]["strict"] = {
+                k: report[task][k] for k in ("group", "interval", "versus_jade")
+            }
     counts = compare.group_counts(t, hits)
+    strict = compare.group_counts(t, close)
+    require(strict["columns"] == counts["columns"], "changed score order")
+    counts["strict"] = {task: strict[task] for task in TASKS}
     # Record the fold of each anonymous group, in the same order as the counts.
     counts.pop("profiles")
     membership = {i: k for k, (_, check) in enumerate(t.folds, 1) for i in check}
@@ -156,6 +179,37 @@ def availability(t, root):
     diagnostic = load(root / "funnel.json")
     final = load(root / "prospect.json")
     refined = load(root / "prospect.private.json")
+    identified = load(root / "witness.json")
+    receipts = load(root / "witness.private.json")
+    require(
+        identified["data"] == t.provenance()
+        and identified["raw"] == digest(diagnostic)
+        and identified["refined"] == digest(final)
+        and identified["judge"] == sha(physical.__file__)
+        and identified["source"] == sha(witness.__file__)
+        and identified["proof"] == digest(receipts)
+        and identified["input"] == digest(load(root / "lists/manifest.json"))
+        and identified["labels"] == digest(load(root / "lists/channel/manifest.json"))
+        and identified["role"] == "training_label_oracle"
+        and set(receipts) == set(t.ids),
+        "unmatched shortlist witnesses",
+    )
+    records = roster(t, root / "lists", load(root / "lists/manifest.json"))
+    for row in records:
+        outcome = receipts[row["id"]]
+        passed = set(outcome["verified"])
+        require(
+            not passed.intersection(outcome["failed"])
+            and set(outcome["reused"]) <= passed
+            and all(0 <= j < row["poses"] for j in passed)
+            and outcome["success"]
+            == {n: bool(passed.intersection(v)) for n, v in witness.lists(row).items()},
+            "invalid candidate witness",
+        )
+    registered = load(root / "bearing.private.json")
+    require([r["id"] for r in registered] == t.ids, "alignment assignments")
+    bearings = {r["id"]: r for r in registered}
+    groups = {i: t.data.rows[i]["group"] for i in t.ids}
     require(
         diagnostic["source"] == sha(funnel.__file__)
         and diagnostic["data"] == t.provenance() == final["data"]
@@ -182,6 +236,39 @@ def availability(t, root):
             ]
         )
         r = {n: v for n, v in zip(funnel.NAMES, masked.T, strict=True)}
+
+        def certified(label):
+            return dict(zip(ids, r[label].tolist(), strict=True))
+
+        def geometric(label):
+            return {i: scores[i][label]["geometry"] for i in ids}
+
+        comparison = {
+            "conservative": effect(ids, groups, geometric("9"), certified("mode9")),
+            "verified": effect(ids, groups, certified("9"), certified("mode9")),
+            "optimistic": effect(ids, groups, certified("9"), geometric("mode9")),
+        }
+        hit = {k: {i: receipts[i]["success"][k] for i in ids} for k in witness.ORDER}
+        outcomes = {}
+        for name, flags in hit.items():
+            number, group, _ = rate(ids, groups, flags)
+            outcomes[name] = dict(cases=number, group=group)
+        pairs = [
+            ("raw_score", "raw_support"),
+            ("raw_score", "raw_distinct"),
+            ("raw_support", "raw_distinct"),
+            ("moved_score", "moved_distinct"),
+            ("moved_support", "moved_distinct"),
+            ("raw_score", "moved_distinct"),
+        ]
+        pairs += [("raw_" + k, "moved_" + k) for k in witness.NAMES]
+        comparisons = {
+            a + "_to_" + b: effect(ids, groups, hit[a], hit[b]) for a, b in pairs
+        }
+        require(
+            all(hit["moved_distinct"][i] == any(refined[i]["hits"]) for i in ids),
+            "different refined lists",
+        )
         misses = {}
         for label, hit in r.items():
             require(
@@ -190,6 +277,7 @@ def availability(t, root):
             )
             misses[label] = int(hit[~orig].sum())
         more = {}
+        by_error = {}
         for n in (1, 2, 3, 5, 9):
             y = np.array([any(refined[i]["hits"][:n]) for i in ids])
             require(
@@ -198,6 +286,15 @@ def availability(t, root):
                 "wrong refined baseline",
             )
             more[str(n)] = int(y[~orig].sum())
+            by_error[str(n)] = dict(
+                Counter(
+                    bearings[i]["category"]
+                    for i, hit in zip(ids, y, strict=True)
+                    if hit and not base[i]
+                )
+            )
+        rescued = [i for i in ids if not base[i] and any(refined[i]["hits"])]
+        available = {i for i in ids if not base[i] and bearings[i]["available"]}
         hist = np.array(
             [
                 (row["evaluations"]["wick"]["rmsd"] or 0.0)
@@ -225,6 +322,12 @@ def availability(t, root):
             jade_misses=miss_reasons,
             raw_missed_opportunities=misses,
             refined_missed_opportunities=more,
+            recovery_by_error=by_error,
+            recovered_by_either=len(set(rescued) | available),
+            raw_any_witness=len(available),
+            shortlist_difference=comparison,
+            matched_shortlists=outcomes,
+            paired_shortlists=comparisons,
             mean_orientations=float(np.mean([info[i] for i in ids])),
             distinct_only=int(np.count_nonzero(r["mode9"] & ~r["9"])),
             ranked_only=int(np.count_nonzero(r["9"] & ~r["mode9"])),
@@ -235,7 +338,7 @@ def availability(t, root):
         and alignment["data"] == t.provenance()
         and alignment["baseline"] == digest(baseline_record)
         and alignment["funnel"] == digest(diagnostic)
-        and alignment["records"] == digest(load(root / "bearing.private.json")),
+        and alignment["records"] == digest(registered),
         "alignment diagnostics",
     )
     return dict(
@@ -244,6 +347,7 @@ def availability(t, root):
         registration=digest(alignment),
         raw=digest(diagnostic),
         refined=digest(final),
+        matched=digest(identified),
         rank_bounds=diagnostic["metrics"],
         refined_checks=final["metrics"],
         metrics=metrics,
@@ -289,7 +393,7 @@ def speed(t, root):
         and evidence["predictions"]
         == {
             k: digest(load(root / k / "manifest.json"))
-            for k in ("budgets", "chorus", "choose")
+            for k in ("budgets", "chorus", "choose", "duel")
         }
         and evidence["observations"] == digest(raw)
         and evidence["threads"] == 1

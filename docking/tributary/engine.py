@@ -19,7 +19,7 @@ def _artifact(root, name, expected):
 
 
 def _coefficients(source, names):
-    if not source or not set(source).issubset(names):
+    if set(source) != {n for n in names if not n.startswith("residue.")}:
         raise ValueError("Unrecognized scoring vocabulary")
     out = np.asarray([source.get(k, 0.0) for k in names], dtype=np.float64)
     if out.shape != (len(names),) or not np.isfinite(out).all():
@@ -59,10 +59,23 @@ class Engine:
         cfg = json.loads((root / "recipe.json").read_bytes())
         if cfg["format"] != "tributary/1" or cfg["study"] != "headwaters/1.0.0":
             raise ValueError("Incompatible engine recipe")
+        self.candidate = cfg.pop("candidate")
+        serialized = json.dumps(
+            cfg, sort_keys=True, separators=(",", ":"), allow_nan=False
+        ).encode()
+        if hashlib.sha256(serialized).hexdigest() != self.candidate:
+            raise ValueError("The recipe does not match its candidate digest")
+        if cfg["provenance"].get("role") != "train":
+            raise ValueError("Expected a model fitted on Headwaters training data")
         self.settings = cfg["search"]
-        self.candidate = cfg["candidate"]
         self.config = cfg["profiles"][name]
         files = cfg["sha256"]
+        if (
+            self.config.get("updates", 0) not in (0, 1)
+            or not 0 <= self.config.get("scale", 0) <= 1
+            or not 0 <= self.config.get("fraction", 0) <= 1
+        ):
+            raise ValueError("Invalid correction or score settings")
         if name == "rill":
             return
         self.linear = _coefficients(
@@ -93,6 +106,14 @@ class Engine:
             raise ValueError("Non-finite scores")
         return order(scores, d, count), scores, x
 
+    def adjust(self, system, pos):
+        if self.correction is None:
+            return pos
+        field = eddy.Field(system)
+        for _ in range(self.config["updates"]):
+            pos = field.step(pos, self.correction, self.config["scale"])
+        return pos
+
     def predict(self, protein, query, box, *, count=1):
         if not 1 <= count <= 32:
             raise ValueError("Request 1 to 32 poses")
@@ -101,14 +122,10 @@ class Engine:
         settings = sampling.budget(self.settings, len(s.hinges))
         pool = pocket.search(**settings)
         selected, scores, x = self.rank(pocket, pool, count)
-        field = eddy.Field(s) if self.correction is not None else None
         details = []
         records = []
         for rank, i in enumerate(selected, 1):
-            pos = pool["xyz"][i]
-            if field is not None:
-                for _ in range(self.config["updates"]):
-                    pos = field.step(pos, self.correction, self.config["scale"])
+            pos = self.adjust(s, pool["xyz"][i])
             if not np.isfinite(pos).all():
                 raise ValueError("Non-finite output coordinates")
             records.append(

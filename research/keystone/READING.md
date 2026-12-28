@@ -1,6 +1,6 @@
 # What still belongs in a small empirical docking score?
 
-The [bibliography](references.csv) lists 114 papers published between 1985 and 2026. It includes full titles, journals, links and the hypothesis each paper suggests.
+The [bibliography](references.csv) lists 120 papers published between 1985 and 2026. It includes full titles, journals, links and the hypothesis each paper suggests.
 
 An annotated reading list for [the training study](LITERATURE.md). The practical question is whether a term can distinguish two placements of **the same molecule** in one protein. Ranking different molecules by affinity, identifying actives and recovering the experimental pose are different tasks. Here, a useful pose has to pass a physical check as well as a distance threshold.
 
@@ -161,3 +161,14 @@ Two physical reference models informed the local solvent approximation. [Hawkins
 | [Hu (2014), PharmDock](https://doi.org/10.1186/1758-2946-6-14) | Placement and scoring | Separate placing the ligand by matching protein features from the empirical optimization that follows. Test ranking first so a new search cannot obscure the effect. |
 | [Chachulski (2020), LEADS-FRAG](https://doi.org/10.1021/acs.jcim.0c00693) | Fragment redocking | Compare the best available pose to the selected pose for small ligands. The published geometry threshold and the protein preparation differ from this cross-docking task. |
 | [Herbst (2024), Fragment docking](https://doi.org/10.1002/ardp.202400061) | Single-protein study | Even on one protein, fragment recovery varies with ligand properties. Use the small-ligand subset as a diagnostic and report how many distinct protein groups support the result. |
+
+## 9. Water retention and replacement
+
+| Source | Study | Implication for a small pose score |
+|---|---|---|
+| [Verdonk (2005), Water in GOLD](https://doi.org/10.1021/jm050543p) | Explicit water | Treat retention and displacement as alternatives and charge a cost for retaining water. Predicting water occupancy correctly can yield only a small improvement in pose quality. |
+| [Raman (2013), SILCS](https://doi.org/10.1021/ci4005628) | Fragment occupancy | Use separate spatial distributions for polar and apolar probes. Overlap with known functional groups and prediction of binding affinity answer different questions. |
+| [Murphy (2016), WScore](https://doi.org/10.1021/acs.jmedchem.6b00131) | Flexible water | The method changes hydration, receptor ensembles and strain together. Test water on fixed candidates to isolate its contribution and distinguish predicted geometry from measured water thermodynamics. |
+| [Sridhar (2017), WaterDock 2.0](https://doi.org/10.1371/journal.pone.0172743) | Solvent placement | Account for ligand functional groups when checking candidate water sites. A high recovery of water positions can still leave many false positive sites. |
+| [Yoshidome (2020), 3D-RISM hydration](https://doi.org/10.1002/jcc.26406) | Protein-only solvent map | Ask whether a ligand polar atom replaces a well-supported water site or simply buries surface. A cheap spatial proxy omits the solvent distribution computed by 3D-RISM. |
+| [Almena Rodriguez (2025), Frag2Lead](https://doi.org/10.1021/acs.jcim.5c02352) | Fragment cross-docking | The useful solvent model varied by target and docking program. Separate small ligands from larger ones and compare direct contacts with a retained-water alternative. |

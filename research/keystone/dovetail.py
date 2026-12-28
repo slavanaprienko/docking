@@ -7,6 +7,7 @@ import numpy as np
 from docking.keystone import dovetail
 from docking.rapids import sluice
 from docking.tributary import eddy
+from docking.tributary.output import as_sdf
 from research.tributary.kit import Training, digest, load, sha, write
 from research.tributary.sample import run_jobs
 from research.quartz import pools
@@ -124,8 +125,27 @@ def predict(job):
             with np.load(
                 req.root / "jasper" / (req.key + ".npz"), allow_pickle=False
             ) as prior:
-                anchor.verify(fixed, prior["xyz"][prior["outer"] == req.fold])
-    return course.save(g, out, req.key, req.fold, np.stack(seq), choices=choices)
+                original = prior["xyz"][prior["outer"] == req.fold]
+                anchor.verify(fixed[0], original[0])
+                # Compare the actual written control predictions. Near-singular
+                # projections can differ beyond ten decimals between CPUs.
+                delta = float(np.max(np.abs(fixed - original)))
+                if not np.isfinite(delta) or delta > 1.0e-6:
+                    raise ValueError(f"Changed orientation, delta {delta}")
+                serial = all(
+                    as_sdf(s.mol, fixed[i]) == as_sdf(s.mol, original[i])
+                    for i in {0, pick}
+                )
+    return course.save(
+        g,
+        out,
+        req.key,
+        req.fold,
+        np.stack(seq),
+        choices=choices,
+        control_delta=delta,
+        control_sdf=serial,
+    )
 
 
 def run(kit, root, out, workers):
@@ -137,6 +157,10 @@ def run(kit, root, out, workers):
             r["choices"]["jade"] for r in rows
         ] != expected:
             raise ValueError("Changed control choices")
+        if not all(r["control_sdf"] for r in rows):
+            raise ValueError(
+                "An emitted control SDF changed. Re-evaluate it before comparison."
+            )
         names = [n + s for n in CONDITIONS for s in ("", "-select")]
         counts = {
             n + s: (679 if k == "jade" else 915) + offset

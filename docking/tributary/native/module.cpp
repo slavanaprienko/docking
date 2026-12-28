@@ -2,6 +2,7 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 #include "search.hpp"
+#include "contacts.hpp"
 
 namespace py = pybind11;
 namespace rill {
@@ -28,6 +29,7 @@ struct Pocket {
         for(int i=0;i<protein.shape(0);++i) {
             auto p=protein.data(i);
             require(p[4]>=0 && p[4]<=20 && (p[5]==0 || p[5]==1),"Invalid residue");
+            require(p[6]>=0 && p[6]<protein.shape(0),"Invalid residue index");
             atoms.push_back({vec(p),atom_type(p[3]),int(p[4]),int(p[5]),int(p[6]),int(p[7])});
         }
         return {vec(box.data()),vec(box.data(1))*.5,std::move(atoms)};
@@ -75,6 +77,35 @@ struct Pocket {
         d["attempts"]=attempts;
         return d;
     }
+    py::tuple measurements(const Matrix& xyz,const Matrix& energy,const Matrix& angles) const {
+        check(energy,2);
+        int n=int(energy.shape(0)),m=int(mol.types.size()), cols=int(layout().names.size());
+        require(n<=1024 && xyz.ndim()==3 && xyz.shape(0)==n && xyz.shape(1)==m && xyz.shape(2)==3,
+                "Expected one 3D coordinate per atom and pose");
+        require(angles.ndim()==2 && angles.shape(0)==n && angles.shape(1)==int(mol.hinges.size()),
+                "Wrong torsion dimensions");
+        Matrix x({n,cols}), d({n,n});
+        vector<State> pool(n);
+        for(int i=0;i<n;++i) {
+            auto& q=pool[i];
+            q.energy=energy.at(i,0); q.internal=energy.at(i,1);
+            for(int j=0;j<m;++j) {
+                Vec v=vec(xyz.data(i,j));
+                require(v.norm2()<1.e13,"Invalid coordinate");
+                q.xyz.push_back(v);
+            }
+            for(int t=0;t<angles.shape(1);++t) q.angle.push_back(angles.at(i,t));
+            auto v=describe(mol,site,q);
+            std::copy(v.begin(),v.end(),x.mutable_data(i));
+            d.mutable_at(i,i)=0.;
+            for(int j=0;j<i;++j) {
+                double rms=std::sqrt(distance2(q.xyz,pool[j].xyz,mol.symmetry));
+                d.mutable_at(i,j)=d.mutable_at(j,i)=rms;
+            }
+        }
+        return py::make_tuple(x,d);
+    }
+
     // Expose an independent finite-difference test of rigid and torsional
     // gradients at several nonstationary points, without a target pose.
     py::tuple gradients(bool tabulated) const {
@@ -100,9 +131,11 @@ struct Pocket {
 
 PYBIND11_MODULE(_rill,m) {
     using namespace rill;
+    m.def("feature_names",[](){return layout().names;});
     py::class_<Pocket>(m,"Pocket")
         .def(py::init<const Matrix&,const Matrix&,const Matrix&,Graph,const Graph&,Graph>())
         .def("search",&Pocket::search,py::arg("seed")=17,py::arg("breadth")=128,
               py::arg("rounds")=4,py::arg("limit")=96,py::arg("spacing")=.58)
+        .def("measurements",&Pocket::measurements)
         .def("gradients",&Pocket::gradients);
 }

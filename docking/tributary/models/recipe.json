@@ -1,0 +1,42 @@
+{
+  "candidate": "7d8725e98be7895b70517114768a7ab34eff48020f15e38d58e7443b4246fd95",
+  "format": "tributary/1",
+  "profiles": {
+    "canopy": {
+      "fraction": 0.5,
+      "scale": 1.0,
+      "updates": 1
+    },
+    "flint": {
+      "scale": 1.0,
+      "updates": 1
+    },
+    "rill": {}
+  },
+  "provenance": {
+    "accepted": 4469,
+    "displacement_cases": 4240,
+    "files": {
+      "folds.csv": "92e1902335694200dc5ec003757973ec8f579c6f624bf7e95309896f486f4909",
+      "reader.py": "cef9e94a8d5e22e47d46a853b297c02aa10d57d58e0ad6718e00c0b5736489b2",
+      "targets.py": "8849faf5beca8a1e17ddeb18cd4305c8815359cc9f8a4cbf4e1221b41142701d",
+      "training.zip": "8cd7ee7c80dcb1729c0a33eb7efad0ac17dc0a364ec9b397820f67deb4cfa3be"
+    },
+    "fit_ids": "5708829261ad4f45f2e8796fc4619dcc18e12816ed9d39b0cdf9dc61e3d7a59a",
+    "role": "train",
+    "suite": "bc1d315902ae4caef67ed0b11ab57e1c795e4d9db3906d08d08d50fe04bbf10a"
+  },
+  "search": {
+    "breadth": 128,
+    "limit": 96,
+    "rounds": 4,
+    "seed": 17,
+    "spacing": 0.58
+  },
+  "sha256": {
+    "canopy.json": "ce7d1697e8054c6b5e1f8b60f276fc54aeb089d0d4cff405ab3fa2094ea776a3",
+    "eddy.json": "47fcaf2fd92494c3d9bdfd3b2221e5ca6675f218c8c442238b6114eecc7b8977",
+    "flint.json": "c4e2e1e166376c89cab2fdcfcd6a12d566d34a5375a34fd55f4c1b27fc78e896"
+  },
+  "study": "headwaters/1.0.0"
+}

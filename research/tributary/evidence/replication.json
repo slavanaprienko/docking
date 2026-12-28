@@ -1,0 +1,85 @@
+{
+  "adapt": {
+    "distances": {
+      "cases": 4469,
+      "changed_pool_2A": 0,
+      "identical": 4469
+    },
+    "features": {
+      "cases": 4469,
+      "fingerprints": [
+        "bef5f1840a8ef66e0cfc18b0d45a0d2d3e8e5148b173ea2e152df5765e256517",
+        "bef5f1840a8ef66e0cfc18b0d45a0d2d3e8e5148b173ea2e152df5765e256517"
+      ],
+      "identical": 4469
+    },
+    "pools": {
+      "cases": 4469,
+      "fingerprints": [
+        "debaae5fa8643f2e11aadf8930a63b6b34026c2fc07aed1e38c82dd7bb43bfd2",
+        "debaae5fa8643f2e11aadf8930a63b6b34026c2fc07aed1e38c82dd7bb43bfd2"
+      ],
+      "identical": 4469
+    }
+  },
+  "first": {
+    "distances": {
+      "cases": 4469,
+      "changed_pool_2A": 0,
+      "identical": 4469
+    },
+    "features": {
+      "cases": 4469,
+      "fingerprints": [
+        "d0943da024205ce987bd566b9871a7ed8474b9214712e45efea5b17a76e8b037",
+        "d0943da024205ce987bd566b9871a7ed8474b9214712e45efea5b17a76e8b037"
+      ],
+      "identical": 4469
+    },
+    "pools": {
+      "cases": 4469,
+      "fingerprints": [
+        "d10a7ea89382edd9e934ba82708580744f09f90cb7df7d3564022d51036beeb1",
+        "d10a7ea89382edd9e934ba82708580744f09f90cb7df7d3564022d51036beeb1"
+      ],
+      "identical": 4469
+    }
+  },
+  "role": "train",
+  "software": {
+    "candidates": [
+      "7d8725e98be7895b70517114768a7ab34eff48020f15e38d58e7443b4246fd95",
+      "5f36503df5a08f8bff322bb54c32da7b003e56b5012d69d50775de91469ef041"
+    ],
+    "code": "cc4ed9f5c04aafea37dd3a79b26dc49968f8eef5a91c5a1d5cc38fc8df000d02",
+    "match": {
+      "canopy.json": true,
+      "eddy.json": false,
+      "flint.json": false
+    },
+    "max_absolute_delta": {
+      "canopy.json": 0.0,
+      "eddy.json": 7.993605777301127e-15,
+      "flint.json": 1.5442705381119026e-07
+    },
+    "repeated_build": {
+      "machine": "x86_64",
+      "native_sha256": "b663858885183d3021acf702feee6bfaad97aa8ba337d095bc2884bb97e98689",
+      "numpy": "1.26.4",
+      "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+      "python": "3.12.3",
+      "rdkit": "2024.09.6",
+      "source": {
+        "chemistry.py": "69bfa3f31954286c70a33240c043a80a60091550b0d249550c9f4b8270673c62",
+        "native/chemistry.hpp": "88bcb4a41d006adeec80e22d6e1c5a8ce0b16152fec1a1f229f585717e6f5dff",
+        "native/contacts.hpp": "3f05ed4377034473cb46e86747f07fdab7c60eca68da0391f52f39359684c305",
+        "native/field.hpp": "f70307d96397ef2e17be32364630370bc30f20ef37c9eb9e1fd5239d1ede3014",
+        "native/geometry.hpp": "6a79f1937aec149a1bfa38462520afe219ef513075668ec4439e36a462f330a0",
+        "native/minimize.hpp": "4f60607d574033fc36fa4a8ead11bc9dfc46edc09df2e5fafc0adc5ea1dd4db0",
+        "native/module.cpp": "03d57f6d3068443640803e8580a08c55b87b55236f07ed8130dbef227ca317e4",
+        "native/search.hpp": "3fb23cfcd59fe97cf0c8259670afb99dd0219602a5356f71ba9489166148052a"
+      }
+    },
+    "same_nodes": true
+  }
+}

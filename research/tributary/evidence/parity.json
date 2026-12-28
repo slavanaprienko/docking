@@ -1,0 +1,24 @@
+{
+  "candidates": [
+    "7d8725e98be7895b70517114768a7ab34eff48020f15e38d58e7443b4246fd95",
+    "5f36503df5a08f8bff322bb54c32da7b003e56b5012d69d50775de91469ef041"
+  ],
+  "cases": 4469,
+  "jobs_sha256": "4163ad2a374a5170a5c698459767daeea11cc6c129992617c33e5d4ea725485d",
+  "pool": "2a12680e5e930462127193dace971042802d9e0e3917294ee7ec11e21933ac10",
+  "role": "train",
+  "summary": {
+    "canopy": {
+      "max_abs_coordinate": 8.526512829121202e-14,
+      "max_abs_score": 3.170126314788746e-07,
+      "same_record": 4469,
+      "same_selection": 4469
+    },
+    "flint": {
+      "max_abs_coordinate": 8.526512829121202e-14,
+      "max_abs_score": 1.8783973292357814e-06,
+      "same_record": 4469,
+      "same_selection": 4469
+    }
+  }
+}

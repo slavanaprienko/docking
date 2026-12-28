@@ -1,0 +1,160 @@
+{
+  "candidate": "7d8725e98be7895b70517114768a7ab34eff48020f15e38d58e7443b4246fd95",
+  "code": {
+    "docking/tributary/__init__.py": "a6cc86e1eb6e50c2a2fb8e3fd97c0c624faf6988fd67e6116d9255740d6d8ad9",
+    "docking/tributary/build.py": "ca4018c12e2d08cff57b5b4be62f95f1d879715505a42b07f013773b0349de13",
+    "docking/tributary/chemistry.py": "69bfa3f31954286c70a33240c043a80a60091550b0d249550c9f4b8270673c62",
+    "docking/tributary/cli.py": "f246bb7dd4771f064dc52b1d5fcb16293ee6a37422792ee484e14e26147d1ea7",
+    "docking/tributary/eddy.py": "581ad18b0c94348b3189cde2af4f38da5613664f06b33afbce59bde9a9b0fc64",
+    "docking/tributary/engine.py": "c3f5f90a1e96cca54c8ddd611ef728a72cc390e45a4075c174b3e540fe5c3940",
+    "docking/tributary/forest.py": "97991cefb6c884c43f578e46d2f7e63d97d2017994b7ffddbcbc4632b05397a7",
+    "docking/tributary/native/chemistry.hpp": "88bcb4a41d006adeec80e22d6e1c5a8ce0b16152fec1a1f229f585717e6f5dff",
+    "docking/tributary/native/contacts.hpp": "3f05ed4377034473cb46e86747f07fdab7c60eca68da0391f52f39359684c305",
+    "docking/tributary/native/field.hpp": "f70307d96397ef2e17be32364630370bc30f20ef37c9eb9e1fd5239d1ede3014",
+    "docking/tributary/native/geometry.hpp": "6a79f1937aec149a1bfa38462520afe219ef513075668ec4439e36a462f330a0",
+    "docking/tributary/native/minimize.hpp": "4f60607d574033fc36fa4a8ead11bc9dfc46edc09df2e5fafc0adc5ea1dd4db0",
+    "docking/tributary/native/module.cpp": "03d57f6d3068443640803e8580a08c55b87b55236f07ed8130dbef227ca317e4",
+    "docking/tributary/native/search.hpp": "3fb23cfcd59fe97cf0c8259670afb99dd0219602a5356f71ba9489166148052a",
+    "docking/tributary/observables.py": "99ee392fbf4d8e2fda2dcef09839db6de9dc1cc8c0a23494038199320e3794fb",
+    "docking/tributary/output.py": "f857a7fa23e27d3a41fc1d34bf05499e29770ec2962a8f48492fb1f1e08d6e57",
+    "docking/tributary/sampling.py": "4da0624375adc190c4d0de668f9f77606ad65502c85ec8440375e905920d1a8d",
+    "research/tributary/audit.py": "fff12eab96f9d1371ea1ff6bbd0958514e114bd88b70169eba8ab3e6e2e2cc19",
+    "research/tributary/canopy.py": "321e0a22397adf42b050eeace3d3271145a29d9807257b45df5f4dbc1d8e30aa",
+    "research/tributary/check_corrections.py": "d817d99281b7ba895026e248e344056f7a94708975866752be818c6b8b3f8c40",
+    "research/tributary/compare.py": "3c2ec2a180abb14b37d34b2421775bacaea4634b69d396d827b18061d9b53280",
+    "research/tributary/diagnose.py": "28231d15c12a1e3e0244456034afb5addf6c324820d3d1854b6d70809324925c",
+    "research/tributary/eddy.py": "af187ab71884eebf8f418b2e1ee7725f2ab5243db20f7ee5f2e9ee2bf6c0b79a",
+    "research/tributary/features.py": "4834ee3e23ad72ed06bffcc6be75490b70d7bd9a35f541e7c51d09c2a2e020cb",
+    "research/tributary/fit.py": "f0bf4c4a8a8622c607e714a120b233bfeb5e5bbc0017bf340772131262b81c86",
+    "research/tributary/flint.py": "e9b43ef25141c53b635ab3ce10c3ab7d09d45c3e144b21709e9bf89e409fdef2",
+    "research/tributary/kit.py": "2a61e7e490ec198272782a117a6d92b99662185bbfa877af8871736404d27484",
+    "research/tributary/labels.py": "84a95c4014ac8fe95fd4183514c4abb1a483c89011f193fbf3f5131a66019e62",
+    "research/tributary/likelihood.py": "4ea2bf3dd99d44f50af3991dbd61ef0c6678537c1802757695e2395735ff5ef8",
+    "research/tributary/null.py": "33aa43a23acebbca6fb44d4b89a6f3429a1024e92a3dc2f721f40ec9bce045ce",
+    "research/tributary/package.py": "7b821e71470a2006175c3b77c09d1524ef67e768f1c54bf619d32b4950a30cdf",
+    "research/tributary/physical.py": "95d2c6dfb20a9e3df284170971e7142d6c2f46cd846b3bcda6df4e14ac242e86",
+    "research/tributary/replay.py": "311a8b82c2df77ff7420282ec1d5a7d542a5abfb1b72b459bda9d14002eac8c1",
+    "research/tributary/sample.py": "2ff65c10f08821bc12cf6d6380f2d9090489a2f6251c1ea25bb55d922f6ce43a",
+    "research/tributary/training.py": "6850961db5cd23caa1ce5dd708c81547a7fd70c19bd4e4fef2da2b0725d454dd",
+    "research/tributary/validation/freeze.py": "e5e9794c7d94e3b5d7a5f4f10fc0fc2b91023c0a4a029002d028bbff8865d29d",
+    "research/tributary/validation/report.py": "9f0d808a152a3f370f3a4ab4ecbd3549ee17cc20fe1300bb722a79325c8953c5",
+    "research/tributary/validation/runner.py": "059bdfc69bb38881f6b3b2832b180324adc501b2b439807ac8bd6618b5b10ea1"
+  },
+  "displacement_cases": 4240,
+  "environment": {
+    "machine": "x86_64",
+    "native_sha256": "b663858885183d3021acf702feee6bfaad97aa8ba337d095bc2884bb97e98689",
+    "numpy": "1.26.4",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "rdkit": "2024.09.6",
+    "source": {
+      "chemistry.py": "69bfa3f31954286c70a33240c043a80a60091550b0d249550c9f4b8270673c62",
+      "native/chemistry.hpp": "88bcb4a41d006adeec80e22d6e1c5a8ce0b16152fec1a1f229f585717e6f5dff",
+      "native/contacts.hpp": "3f05ed4377034473cb46e86747f07fdab7c60eca68da0391f52f39359684c305",
+      "native/field.hpp": "f70307d96397ef2e17be32364630370bc30f20ef37c9eb9e1fd5239d1ede3014",
+      "native/geometry.hpp": "6a79f1937aec149a1bfa38462520afe219ef513075668ec4439e36a462f330a0",
+      "native/minimize.hpp": "4f60607d574033fc36fa4a8ead11bc9dfc46edc09df2e5fafc0adc5ea1dd4db0",
+      "native/module.cpp": "03d57f6d3068443640803e8580a08c55b87b55236f07ed8130dbef227ca317e4",
+      "native/search.hpp": "3fb23cfcd59fe97cf0c8259670afb99dd0219602a5356f71ba9489166148052a"
+    }
+  },
+  "feature_names": "5b0afd434c8900757851dc52f29160d5582ffe299f0a30a096e25b7d7d44ac81",
+  "motion_coefficients": 306,
+  "rank_coefficients": 628,
+  "recipe": {
+    "canopy": {
+      "iterations": 256,
+      "limit": 40,
+      "power": 0.5,
+      "seed": 17,
+      "workers": 4
+    },
+    "eddy": {
+      "ridge": 0.02,
+      "scale": 1.0
+    },
+    "flint": {
+      "power": 0.5,
+      "ridge": 0.03,
+      "subset": "nores"
+    },
+    "fraction": 0.5
+  },
+  "role": "train",
+  "training": {
+    "data": {
+      "cases": 4469,
+      "files": {
+        "folds.csv": "92e1902335694200dc5ec003757973ec8f579c6f624bf7e95309896f486f4909",
+        "reader.py": "cef9e94a8d5e22e47d46a853b297c02aa10d57d58e0ad6718e00c0b5736489b2",
+        "targets.py": "8849faf5beca8a1e17ddeb18cd4305c8815359cc9f8a4cbf4e1221b41142701d",
+        "training.zip": "8cd7ee7c80dcb1729c0a33eb7efad0ac17dc0a364ec9b397820f67deb4cfa3be"
+      },
+      "folds": [
+        {
+          "check": 915,
+          "check_sha256": "808745a9d0845f71b47f755d1ab0a572337c7a9fb902129282d357bf4b61b3e6",
+          "fit": 3552,
+          "fit_sha256": "4d2939efbd9761517f4bfd33cf19b9eb5c3eacb2adea054e45b4ab10a41cccaf",
+          "purge": 2
+        },
+        {
+          "check": 916,
+          "check_sha256": "00f0bbdb0c97c74d5b9523249c945e94c80f066f3e58becd6b10f752dafe94ba",
+          "fit": 3517,
+          "fit_sha256": "c1015f5a83195a5ce1658e690ffc39016fad41a705597e02464e096cf71205d1",
+          "purge": 36
+        },
+        {
+          "check": 895,
+          "check_sha256": "563a5c9fbfc779854033592b80d58e7772e1c56a336a992b1af29859e2e0dd0c",
+          "fit": 3567,
+          "fit_sha256": "83957ede8a833c7d37f6b8ed491dcb9f825d85d27b90a92fa1576150c6e082cb",
+          "purge": 7
+        },
+        {
+          "check": 852,
+          "check_sha256": "65aa420ca25f2bca3146e89af3d766a995c0d071778eb18a108d88a34d43aaf2",
+          "fit": 3606,
+          "fit_sha256": "7a5e1aa1646679e9104cada4dfad11b7ee01af369f67d95f927255d1b2f6f454",
+          "purge": 11
+        },
+        {
+          "check": 891,
+          "check_sha256": "003add69f881edc4e38ba6bd9748cc43b7ff3b47f463d9cd7af124e735b2e104",
+          "fit": 3554,
+          "fit_sha256": "ff40e7478880cc0d83c93d71ed467f698d304e220c7d4bec6cd1df112abf0d14",
+          "purge": 24
+        }
+      ],
+      "role": "train",
+      "suite": "bc1d315902ae4caef67ed0b11ab57e1c795e4d9db3906d08d08d50fe04bbf10a",
+      "train_ids_sha256": "5708829261ad4f45f2e8796fc4619dcc18e12816ed9d39b0cdf9dc61e3d7a59a"
+    },
+    "features": "3b41ad0035cdec280441e4500bbd22d48d62ff04ea63381c51c8d19d5e90bcff",
+    "labels": "a539112fafcff46eb63eded3d6ae07d481afdc9dbee98d8bfb0933d231f05296",
+    "pool": "2a12680e5e930462127193dace971042802d9e0e3917294ee7ec11e21933ac10",
+    "poses": 420213,
+    "settings": {
+      "breadth": 128,
+      "limit": 96,
+      "rounds": 4,
+      "seed": 17,
+      "spacing": 0.58
+    }
+  },
+  "tree": {
+    "max_error": 9.769962616701378e-15,
+    "nodes": 7424,
+    "trees": 256,
+    "verification_rows": 5381
+  },
+  "versions": {
+    "lightgbm": "4.6.0",
+    "numpy": "1.26.4",
+    "pybind11": "2.13.6",
+    "rdkit": "2024.9.6",
+    "scipy": "1.13.1"
+  }
+}

@@ -144,6 +144,24 @@ The last step illustrates why we record two averages. Pairs of contacts helped t
 
 [Paired analysis](impact.py) · [Grouped counts](evidence/impact.json.gz) · [All 840 recorded comparisons](evidence/trials.csv) · [Recount the ledger](verify.py)
 
+### Which part of the new score helped?
+
+We can separate several terms on the original **two** searches. Each row compares two fits with the same training objective, regularization strength (0.03), searches, selection rule and final correction. Only the available measurements change. Both fits use the same purged training folds. We refit all the retained coefficients. Each row reports the net change in valid first poses and the change in percentage points when protein groups have equal weight.
+
+| Term added | Already present beyond the original score | Cross-docks | Group change, 95% interval | Redocks | Group change, 95% interval |
+|---|---|---:|---:|---:|---:|
+| Polar geometry | None | +57 | −0.34 [−3.44, +2.08] | +3 | −2.10 [−4.94, +0.38] |
+| Local protein response | Polar geometry | +20 | −0.06 [−0.54, +0.40] | +7 | +0.79 [−0.48, +2.53] |
+| Ligand contact surface | Polar geometry | +95 | **+1.06 [+0.25, +1.89]** | 0 | −0.69 [−2.11, +0.55] |
+| Ligand contact surface | Polar geometry and response | +80 | **+1.54 [+0.58, +2.55]** | −6 | −1.59 [−3.92, +0.36] |
+| Local protein response | Polar geometry and surface | +5 | +0.42 [−0.11, +1.13] | +1 | −0.11 [−1.23, +0.89] |
+
+The clearest cross-docking effect came from measuring **which parts of the ligand surface actually touch the protein** when the score could already evaluate polar contacts. In the fourth row, 25 protein groups improved, nine declined and 58 tied. There is little support here for spending most of the next CPU budget on more receptor movement. The smaller redocking differences often ran the other way.
+
+There is a useful limit to this conclusion. The surface-only fit had a geometric screen, with 97 extra hits but a −0.09 point group difference. It did not have a full physical evaluation. The data establish a gain for adding surface information to a polar score on cross-docks. They leave the value of the surface term by itself uncertain.
+
+These are retrospective comparisons of saved [polar](energy.py) and [surface](shoal.py) fits. Run [the contrasts](contrasts.py) with `python3 -B -m research.keystone.contrasts`. The printed differences also include the joint effect of the third search and the refit. Trying multiple related variants makes the intervals descriptive.
+
 ## Which failures remain after the changes?
 
 These are overlapping subsets of the same cross-docks. The first four rows use only input properties. The last three use the experimental pose **after** prediction to explain the results. Never use the latter to choose a method for a new case.

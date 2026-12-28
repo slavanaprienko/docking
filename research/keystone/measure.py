@@ -15,6 +15,10 @@ from . import vault
 
 
 def descriptor(method):
+    if method == "lagoon":
+        from docking.keystone import lagoon
+
+        return lagoon
     if method == "polar":
         return sites
     if method == "skin":

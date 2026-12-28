@@ -17,6 +17,10 @@ from research.tributary import training
 
 
 def source(label):
+    if label == "lagoon":
+        from docking.keystone import lagoon
+
+        return lagoon, ["lagoon.cpp"]
     if label == "polar":
         return sites, ["key.cpp"]
     if label == "skin":

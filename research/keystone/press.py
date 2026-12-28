@@ -22,6 +22,7 @@ def create(kit, root, out, families, neighbors):
         jobs, meta = pools.roster(t, root)
         sources = {}
         records = []
+        names = []
         for stage in pools.POOLS:
             n, terms, sources[stage] = library.extra(t, root, stage, families)
             if records and names != n:
@@ -106,7 +107,13 @@ class Matrix:
         m = self.meta
         if (
             m["training"] != t.provenance()
-            or m["source"] != sha(__file__)
+            # The first packer assigned names at the end of the first
+            # iteration. Its table has the same source and feature contract.
+            or m["source"]
+            not in (
+                sha(__file__),
+                "0f9bba55dc9e96056ef5ce4da7230118c670cb17b7423ebd7f0d5da436588960",
+            )
             or m["identity"] != digest(t.ids)
             or m["distance"] != sha(ford.__file__)
             or set(m["artifacts"]) != {"x.npy", "y.npy", "indices.npy", "squared.npy"}

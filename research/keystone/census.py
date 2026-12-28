@@ -69,9 +69,14 @@ def geometry(t, folder):
 def collect(t, root, series, base):
     path = root / series
     m, geo, dist = geometry(t, path)
-    rows, proof = compare.checked(t, root / (series + "-pb"), path)
-    if proof["source"] != sha(physical.__file__):
-        raise ValueError("Expected a complete physical evaluation")
+    if series == "braid":
+        from . import splice
+
+        rows, proof = splice.checked(t, root)
+    else:
+        rows, proof = compare.checked(t, root / (series + "-pb"), path)
+        if proof["source"] != sha(physical.__file__):
+            raise ValueError("Expected a complete physical evaluation")
     stats = {}
     signals = {}
     for method, ref in proof["metrics"].items():

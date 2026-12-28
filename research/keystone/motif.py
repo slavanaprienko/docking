@@ -54,10 +54,10 @@ TRIALS = {
 }
 
 
-def folds(t, folder):
+def folds(t, folder, *, surface=None):
     rank = folder / "jade" / (pools.JADE + ".json")
     force = folder / "eddy/weights.json"
-    record = load(folder / "shoal-fit.json")
+    record = load(surface if surface is not None else folder / "shoal-fit.json")
     if (
         sha(rank) != anchor.RANK
         or sha(force) != anchor.FORCE

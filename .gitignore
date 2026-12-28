@@ -7,3 +7,4 @@ __pycache__/
 /benchmarks/datasets/*.part
 
 /docking/tributary/_rill*.so
+/research/tributary/facet/_facet*.so

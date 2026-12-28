@@ -13,7 +13,7 @@ def equations(cases, power):
     The normal matrix is several orders of magnitude smaller than the full
     design. Only one fitting fold, in bounded chunks, enters this calculation.
     """
-    p = len(observables.names())
+    p = cases[0].x.shape[1]
     gram = np.zeros((p, p))
     rhs = np.zeros(p)
     w = case_weights(cases, power)

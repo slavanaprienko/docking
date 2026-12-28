@@ -13,6 +13,7 @@ import numpy as np
 from rdkit import rdBase
 
 from docking.tributary import _rill, chemistry
+from docking.tributary.sampling import budget
 from .kit import Training, digest, load, sha, write
 
 
@@ -68,7 +69,7 @@ def generate(job):
     system = chemistry.prepare(*data.inputs(case))
     pocket = system.native()
     built = monotonic()
-    pool = pocket.search(**settings)
+    pool = pocket.search(**budget(settings, len(system.hinges)))
     end = monotonic()
     if len(pool["xyz"]) < 1 or not all(np.isfinite(a).all() for a in pool.values()):
         raise ValueError(f"Bad pose generation for {case}")
@@ -130,6 +131,14 @@ def validate_store(folder, data, *, full=True):
         raise ValueError(
             "Expected a complete, consistent training pool with identical search code"
         )
+    if meta["settings"].get("schedule") and meta.get("budget_sha256") != sha(
+        Path(chemistry.__file__).with_name("sampling.py")
+    ):
+        raise ValueError("Search schedule code changed")
+    for r in jobs:
+        b = budget(meta["settings"], r["bonds"])
+        if r["starts"] != b["breadth"] * (2 + b["rounds"]) or r["poses"] > b["limit"]:
+            raise ValueError("Search effort inconsistent with settings")
     return meta, jobs
 
 
@@ -149,6 +158,8 @@ def main(args):
         limit=args.limit,
         spacing=args.spacing,
     )
+    if args.schedule != "constant":
+        settings["schedule"] = args.schedule
     with Training(args.kit) as data:
         data.data.verify()
         if args.first and not 0 < args.first <= len(data.ids):
@@ -163,6 +174,7 @@ def main(args):
             settings=settings,
             workers=args.workers,
             command_sha256=sha(__file__),
+            budget_sha256=sha(Path(chemistry.__file__).with_name("sampling.py")),
             cases=len(ids),
             fitted=False,
         )
@@ -188,4 +200,7 @@ if __name__ == "__main__":
     parser.add_argument("--rounds", type=int, default=4)
     parser.add_argument("--limit", type=int, default=96)
     parser.add_argument("--spacing", type=float, default=0.58)
+    parser.add_argument(
+        "--schedule", choices=("constant", "adaptive"), default="constant"
+    )
     main(parser.parse_args())

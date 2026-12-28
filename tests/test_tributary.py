@@ -211,6 +211,7 @@ class ControlTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             tree.predict([[np.inf]])
 
+    @unittest.skipIf(_rill is None, "Build Rill for the training pipeline")
     def test_training_target_no_rigid_alignment(self):
         from research.tributary.labels import distances
 

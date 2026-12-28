@@ -237,6 +237,31 @@ def check_pairs(folds, coverage, paired):
             "Shortlist control changed",
         )
         metric = coverage["metrics"][task]
+        categories = coverage["alignment"][task]["all"]["failures"]
+        require(
+            np.array_equal(sum(data[k] for k in categories), n - data["1"]),
+            "Missing first-pose errors",
+        )
+        for k, count in categories.items():
+            require(data[k].sum() == count, "Incorrect first-pose error count")
+            prior = np.zeros_like(n)
+            for length in ("2", "3", "5", "9"):
+                recovered = data[f"{k}_{length}"]
+                require(
+                    np.all((prior <= recovered) & (recovered <= data[k]))
+                    and recovered.sum()
+                    == metric["recovery_by_error"][length].get(k, 0),
+                    "Inconsistent recoveries by error class",
+                )
+                prior = recovered
+        for length in ("2", "3", "5", "9"):
+            require(
+                np.array_equal(
+                    sum(data[f"{k}_{length}"] for k in categories),
+                    data[length] - data["1"],
+                ),
+                "Missing shortlist recoveries by protein group",
+            )
         previous = data["1"]
         for length in ("1", "2", "3", "5", "9"):
             require(np.all(data[length] >= previous), "Shortlist lost earlier hit")

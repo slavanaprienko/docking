@@ -15,6 +15,8 @@ def collect(t, root, evidence):
     moved = load(root / "prospect.private.json")
     proof = load(root / "witness.json")
     prefixes = load(root / "prospect.json")
+    registration = load(root / "bearing.json")
+    errors = load(root / "bearing.private.json")
     coverage = load(evidence / "coverage.json")
     if not (
         proof["data"] == prefixes["data"] == coverage["training"] == t.provenance()
@@ -22,6 +24,9 @@ def collect(t, root, evidence):
         and prefixes["scores"] == digest(moved)
         and coverage["matched"] == digest(proof)
         and coverage["refined"] == digest(prefixes)
+        and coverage["registration"] == digest(registration)
+        and registration["records"] == digest(errors)
+        and [r["id"] for r in errors] == t.ids
         and set(answer) == set(moved) == set(t.ids)
     ):
         raise ValueError("Unregistered shortlist outcomes")
@@ -29,7 +34,14 @@ def collect(t, root, evidence):
     hits = {str(n): {i: any(moved[i]["hits"][:n]) for i in t.ids} for n in PREFIXES}
     if hits["9"] != methods["moved_distinct"]:
         raise ValueError("Inconsistent nine-pose successes")
-    for pair in coverage["metrics"]["cross"]["paired_shortlists"]:
+    wrong = {v["id"]: v["category"] for v in errors}
+    if any((wrong[i] == "hit") != hits["1"][i] for i in t.ids):
+        raise ValueError("Mismatched first-pose diagnostic")
+    for key in sorted(set(wrong.values()) - {"hit"}):
+        hits[key] = {i: wrong[i] == key for i in t.ids}
+        for n in PREFIXES[1:]:
+            hits[f"{key}_{n}"] = {i: hits[key][i] and hits[str(n)][i] for i in t.ids}
+    for pair in sorted(coverage["metrics"]["cross"]["paired_shortlists"]):
         left, right = pair.split("_to_")
         hits[pair] = {i: methods[left][i] and methods[right][i] for i in t.ids}
     summary = group_counts(t, {**methods, **hits})

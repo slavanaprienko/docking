@@ -9,7 +9,10 @@ from research.rapids import compare
 from .. import sight, sheet, impact, faultline
 from . import fit, measure
 
-METHODS = ("optic", "remove", "reuse", "assign", "extended")
+
+def methods_for(study):
+    extra = ("occupancy",) if study == "dewpoint" else ()
+    return ("optic", "remove", *extra, "reuse", "assign", "extended")
 
 
 def recovered(covered, kept, winner, truss, jade):
@@ -31,14 +34,15 @@ def run(kit, root, cache, predictions, out):
         record = load(predictions)
         est = record["predictions"]
         m = load(cache / "measure.json")
+        methods = methods_for(m["study"])
         if (
             record["models"] != digest(est)
-            or set(est) != set(METHODS)
+            or set(est) != set(methods)
             or record["program"] != sha(fit.__file__)
             or record["measure"] != digest(m)
             or record["roster"] != digest(t.ids)
             or record["reference"]["train"] != t.provenance()
-            or m["source"] != measure.program()
+            or m["source"] != measure.program(m["study"])
         ):
             raise ValueError("Different predictions or training data")
         data, model, cert = sight.read(t, root)
@@ -50,7 +54,7 @@ def run(kit, root, cache, predictions, out):
             raise ValueError("Changed historical controls")
         sizes = np.asarray(data["size"])
         start = np.cumsum(np.r_[0, sizes[:-1]])
-        indices = {k: np.asarray(est[k]["choices"]) for k in METHODS}
+        indices = {k: np.asarray(est[k]["choices"]) for k in methods}
         for k, take in indices.items():
             if (
                 len(take) != len(t.ids)
@@ -110,10 +114,10 @@ def run(kit, root, cache, predictions, out):
                 ix = g[mask[idx]]
                 selected = indices["optic"][ids]
                 base = hit["optic"][ids]
-                methods = {}
-                for k in METHODS:
+                stats = {}
+                for k in methods:
                     improve = impact.contrasts(base, hit[k][ids], ix)
-                    methods[k] = dict(
+                    stats[k] = dict(
                         **improve,
                         within_1=int(one[k][ids].sum()),
                         changed=int((selected != indices[k][ids]).sum()),
@@ -122,7 +126,7 @@ def run(kit, root, cache, predictions, out):
                     coverage=recovered(
                         nine[ids], five[ids], base, truss[ids], jade[ids]
                     ),
-                    methods=methods,
+                    methods=stats,
                     primary_vs_reuse=impact.contrasts(
                         hit["reuse"][ids], hit["assign"][ids], ix
                     ),
@@ -132,7 +136,7 @@ def run(kit, root, cache, predictions, out):
                 return np.bincount(g, weights=a[idx]).astype(int)
 
             rows = [fold, np.bincount(g)]
-            for key in METHODS:
+            for key in methods:
                 rows.extend(
                     [
                         count(hit[key]),
@@ -143,7 +147,7 @@ def run(kit, root, cache, predictions, out):
                 )
             result = {
                 k: sheet.stats(groups, hit["optic"], hit[k], one[k])[task]["folds"]
-                for k in METHODS
+                for k in methods
             }
             results[task] = dict(
                 parts=splits, folds=result, counts=np.column_stack(rows).tolist()
@@ -177,12 +181,12 @@ def run(kit, root, cache, predictions, out):
                 "n",
                 *[
                     f"{k}.{s}"
-                    for k in METHODS
+                    for k in methods
                     for s in ("hit", "within_1", "gain", "loss")
                 ],
             ],
-            methods=list(METHODS),
-            parameters={k: est[k]["count"] for k in METHODS},
+            methods=list(methods),
+            parameters={k: est[k]["count"] for k in methods},
             tasks=results,
         )
         write(out, public)

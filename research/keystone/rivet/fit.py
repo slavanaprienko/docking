@@ -6,10 +6,10 @@ import numpy as np
 
 from research.tributary.kit import Training, sha, digest, write, load
 from .. import braid, choose, optic
-from . import contacts, measure
+from . import measure
 
 
-def designs(names):
+def designs(names, study):
     # Keep the upstream score and original duel fixed. The extra terms enter
     # only after the coordinates of all alternatives have been determined.
     original = optic.vocabulary(names)["mixed"]
@@ -19,11 +19,13 @@ def designs(names):
         if n.startswith("skin.facing.") or n in ("skin.pressed.all", "skin.pressed.oil")
     ]
     keep = tuple(n for n in original if n not in drop)
-    local = tuple("reuse." + n for n in contacts.NAMES)
-    fixed = tuple("rivet." + n for n in contacts.NAMES)
+    labels = measure.module(study).NAMES
+    local = tuple("reuse." + n for n in labels)
+    fixed = tuple(study + "." + n for n in labels)
     blocks = {
         "optic": original,
         "remove": keep,
+        **({"occupancy": keep + fixed[:8]} if study == "dewpoint" else {}),
         "reuse": keep + local,
         "assign": keep + fixed,
         "extended": original + fixed,
@@ -33,7 +35,7 @@ def designs(names):
     return blocks, [*names, *local, *fixed]
 
 
-def calculate(t, b, measurements, original):
+def calculate(t, b, measurements, original, study):
     if (
         b.joint.size
         or b.strict.size
@@ -41,7 +43,7 @@ def calculate(t, b, measurements, original):
         or measurements.shape[1:] != (32,)
     ):
         raise ValueError("Only nested features and training distances allowed")
-    blocks, names = designs(b.names)
+    blocks, names = designs(b.names, study)
     b.names = names
     b.x = np.column_stack((b.x, measurements))
     if not np.isfinite(b.x).all() or len(b.names) != len(set(b.names)):
@@ -84,13 +86,14 @@ def run(kit, root, cache, out):
         t.data.verify()
         b, _ = braid.assemble(t, root)
         proof = load(cache / "measure.json")
+        study = proof["study"]
         optic_proof = load(root / "optic/manifest.json")
         earlier = load(root / "optic/outer.private.json")
         matrix = cache / "chemistry.npy"
         if (
             proof["inputs"] != t.provenance()
-            or proof["source"] != measure.program()
-            or proof["columns"] != list(contacts.NAMES)
+            or proof["source"] != measure.program(study)
+            or proof["columns"] != list(measure.module(study).NAMES)
             or proof["upstream"] != b.reference["poses"]
             or proof["matrix"] != sha(matrix)
             or optic_proof["data"] != t.provenance()
@@ -100,7 +103,7 @@ def run(kit, root, cache, out):
             raise ValueError("Changed measurements or upstream data")
         original = np.asarray(earlier["predictions"]["mixed-duel-5"]["choice"])
         x = np.load(matrix, allow_pickle=False)
-        fits = calculate(t, b, x, original)
+        fits = calculate(t, b, x, original, study)
         write(
             out,
             dict(

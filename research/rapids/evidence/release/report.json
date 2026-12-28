@@ -1,0 +1,90 @@
+{
+  "execution": {
+    "calls": "8c1c94ce1c3bccc9a9fe2795f76bab54fdb74331fd9e4f57e7abb57b732e34d3",
+    "settings": "5c58b4512d78296c42712507af35989098c29d1eb9d4a178159c7053d209c020"
+  },
+  "issue": "d3263badd6453848c33cf6f17c9e6008f7e7427a8709c5e4b31184d611388963",
+  "procedure": "c57667377fc2719af6483d6eb50e43f120b741faff7673f4ef7e194009a2c98d",
+  "received": "2026-12-28T08:39:28+00:00",
+  "result": {
+    "artifact": "8cbf47dc38cca68078b6ef81626b9daa55fc73223ac859866a70c78f15d6bc32",
+    "evaluator": "6625a9a19ba7e2e264e11c95ede8c1b48ff91140ad1ed3537f50babbf65d0933",
+    "measured": "2026-12-28T08:47:49+00:00",
+    "release": "320a60ac67ecf53c35802afe20383293298a00c9085227b32ec6de06302b28e0",
+    "role": "test",
+    "seal": "1ce9ef8c516b6e67b83d30055da3068d79a2419bbc8ed33ac010b8934ee3c15c",
+    "suite": "bc1d315902ae4caef67ed0b11ab57e1c795e4d9db3906d08d08d50fe04bbf10a",
+    "tasks": {
+      "cross": {
+        "cases": 600,
+        "family_macro_2A": 0.572628,
+        "family_macro_95": [
+          0.443135,
+          0.697477
+        ],
+        "group_bootstrap_95": [
+          0.452041,
+          0.745098
+        ],
+        "groups": 33,
+        "status": {
+          "scored": 600
+        },
+        "valid_1A": 145,
+        "valid_2A": 302,
+        "valid_2A_rate": 0.503333
+      },
+      "redock": {
+        "cases": 385,
+        "family_macro_2A": 0.637639,
+        "family_macro_95": [
+          0.549696,
+          0.721682
+        ],
+        "group_bootstrap_95": [
+          0.567669,
+          0.711111
+        ],
+        "groups": 94,
+        "status": {
+          "scored": 385
+        },
+        "valid_1A": 136,
+        "valid_2A": 241,
+        "valid_2A_rate": 0.625974
+      }
+    }
+  },
+  "sealed": "2026-12-28T08:39:28+00:00",
+  "timing_seconds": {
+    "all": {
+      "mean": 2.019653,
+      "median": 1.921492,
+      "n": 985,
+      "p90": 2.824085,
+      "status": {
+        "ok": 985
+      }
+    },
+    "cross": {
+      "largest_group": 424,
+      "mean": 2.09559,
+      "median": 2.021286,
+      "n": 600,
+      "p90": 2.870205,
+      "status": {
+        "ok": 600
+      }
+    },
+    "redock": {
+      "largest_group": 155,
+      "mean": 1.90131,
+      "median": 1.818258,
+      "n": 385,
+      "p90": 2.772649,
+      "status": {
+        "ok": 385
+      }
+    }
+  }
+}

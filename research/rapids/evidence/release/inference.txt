@@ -1,0 +1,31 @@
+Mon Dec 28 08:35:59 UTC 2026
+Using CPython 3.12.3 interpreter at: /usr/bin/python3
+Creating virtual environment at: /opt/model
+Activate with: source /opt/model/bin/activate
+Using Python 3.12.3 environment at: /opt/model
+Resolved 4 packages in 459ms
+Downloading pillow (6.3MiB)
+Downloading numpy (17.1MiB)
+Downloading rdkit (32.7MiB)
+ Downloaded pillow
+ Downloaded numpy
+ Downloaded rdkit
+Prepared 4 packages in 1.56s
+Installed 4 packages in 308ms
+ + numpy==1.26.4
+ + pillow==11.3.0
+ + pybind11==2.13.6
+ + rdkit==2024.9.6
+50c39d1872d622ac5ea07d8d95c60ebb38e8ff4ed718f299d40a30c1ac1504f7  isolated
+b663858885183d3021acf702feee6bfaad97aa8ba337d095bc2884bb97e98689  docking/tributary/_rill.cpython-312-x86_64-linux-gnu.so
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Python 3.12.3
+head: cannot open '/sys/fs/cgroup/cpuset.cpus.effective' for reading: No such file or directory
+CPU inventory from cgroup v1, before first prediction
+34,39,46,56,68,80,94,105,162,167,174,184,196,208,222,233
+model name	: AMD EPYC 9754 128-Core Processor
+Mon Dec 28 08:36:28 UTC 2026
+Denied other case data and network sockets
+test returned 985/985 outputs
+Mon Dec 28 08:39:17 UTC 2026
+INFERENCE_FINISHED

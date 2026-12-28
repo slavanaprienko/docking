@@ -4,10 +4,28 @@ import argparse
 from pathlib import Path
 
 from research.tributary.kit import load
-from research.tributary.tables import engine_table, paired_table
+from research.tributary.tables import engine_table, paired_table, percent, interval
 from research.tributary.validation.runner import MODELS
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def release_table():
+    study = load(ROOT / "rapids/evidence/release/report.json")
+    rows = [
+        "| Task | Groups | Mean over groups (95% CI) | Valid ≤2 Å | Case rate (95% CI) | Valid ≤1 Å | Mean s |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for task, label in (("cross", "Cross-docking"), ("redock", "Redocking")):
+        score = study["result"]["tasks"][task]
+        clock = study["timing_seconds"][task]
+        rows.append(
+            f"| {label} | {score['groups']} | {percent(score['family_macro_2A'])} "
+            f"({interval(score['family_macro_95'])}) | {score['valid_2A']}/{score['cases']} | "
+            f"{percent(score['valid_2A_rate'])} ({interval(score['group_bootstrap_95'])}) | "
+            f"{score['valid_1A']} | {clock['mean']:.2f} |"
+        )
+    return "\n".join(rows)
 
 
 def tables(brief=False):
@@ -31,5 +49,8 @@ def tables(brief=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--brief", action="store_true")
-    print(tables(parser.parse_args().brief))
+    which = parser.add_mutually_exclusive_group()
+    which.add_argument("--brief", action="store_true")
+    which.add_argument("--release", action="store_true")
+    args = parser.parse_args()
+    print(release_table() if args.release else tables(args.brief))

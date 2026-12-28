@@ -4,6 +4,8 @@ import argparse
 from collections import Counter
 import csv
 from datetime import datetime
+import hashlib
+import json
 from itertools import combinations
 from pathlib import Path
 
@@ -342,6 +344,112 @@ def validation(folder, candidate):
         )
 
 
+def release(folder):
+    """Check publicly verifiable commitments. The judge keeps individual test outcomes."""
+    base = folder / "release"
+    procedure = load(base / "procedure.json")
+    issue = load(base / "issue.json")
+    exposure = load(base / "exposure.json")
+    record = load(base / "report.json")
+    result = record["result"]
+    freeze = load(folder / "freeze.json")
+    val = load(folder / "validation.json")["result"]
+    check(
+        val["tasks"]["cross"]["family_macro_2A"] >= 0.55
+        and exposure["shared_entries"]["test"] == 0
+        and exposure["inventories"] == 6
+        and exposure["unique_entries"] == 30280,
+        "release eligibility",
+    )
+    check(
+        procedure["protocol"] == "headwaters/from-scratch/1"
+        and procedure["fit"] == "train"
+        and procedure["name"] == issue["name"] == "Jade"
+        and procedure["version"] == issue["version"] == "1.0.0"
+        and procedure["environment_sha256"]
+        == freeze["files"]["research/tributary/validation/infer-linux.lock"]
+        and all(
+            procedure[k] is False
+            for k in ("external_structures", "pretrained_weights", "test_tuning")
+        )
+        and [s["seed"] for s in freeze["search"]] == [procedure["seed"], 71]
+        and procedure["seed"] == 17,
+        "release protocol",
+    )
+    check(
+        record["issue"] == sha(base / "issue.json")
+        and record["procedure"] == issue["procedure"] == sha(base / "procedure.json")
+        and issue["artifact"] == result["artifact"] == freeze["archive_sha256"]
+        and issue["suite"] == result["suite"] == procedure["suite"] == SUITE
+        and issue["evaluator"]
+        == result["evaluator"]
+        == procedure["evaluator"]
+        == EVALUATOR
+        and issue["id"] == result["release"] == digest([issue["artifact"], SUITE]),
+        "test commitment",
+    )
+    settings = issue["settings"]
+    check(
+        settings["role"] == result["role"] == "test"
+        and settings["packet_sha256"] == issue["packet"] != PACKET["validation.zip"]
+        and settings["cases"] == 985
+        and settings["worker_sha256"] == PACKET["worker.py"]
+        and settings["reader_sha256"] == PACKET["reader.py"]
+        and settings["timeout"] == procedure["timeout"] == TIMEOUT
+        and settings["workers"] == procedure["workers"] == WORKERS
+        and [procedure["command"]] == COMMAND
+        and settings["command_sha256"]
+        == hashlib.sha256(json.dumps(COMMAND).encode()).hexdigest(),
+        "test invocation",
+    )
+    times = [
+        datetime.fromisoformat(t)
+        for t in (
+            val["measured"],
+            issue["issued"],
+            record["sealed"],
+            record["received"],
+            result["measured"],
+        )
+    ]
+    check(times == sorted(times), "test chronology")
+    seconds = 0
+    for task, n, g, largest in [("cross", 600, 33, 424), ("redock", 385, 94, 155)]:
+        m = result["tasks"][task]
+        t = record["timing_seconds"][task]
+        check(
+            m["cases"] == t["n"] == n
+            and m["groups"] == g
+            and t["largest_group"] == largest
+            and sum(m["status"].values()) == sum(t["status"].values()) == n
+            and 0 <= m["valid_1A"] <= m["valid_2A"] <= m["status"]["scored"]
+            and m["valid_2A_rate"] == round(m["valid_2A"] / n, 6)
+            and 0 < t["median"] <= t["p90"] <= TIMEOUT
+            and 0 < t["mean"] <= TIMEOUT,
+            "release counts and timing",
+        )
+        for name, score in (
+            ("family_macro_95", "family_macro_2A"),
+            ("group_bootstrap_95", "valid_2A_rate"),
+        ):
+            lower, upper = m[name]
+            check(0 <= lower <= m[score] <= upper <= 1, "release interval")
+        seconds += n * t["mean"]
+        print(
+            "Release",
+            task,
+            m["valid_2A"],
+            "/",
+            n,
+            round(m["family_macro_2A"] * 100, 3),
+            "% over groups",
+        )
+    check(
+        abs(record["timing_seconds"]["all"]["mean"] - seconds / 985) < 1e-6,
+        "test latency",
+    )
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
@@ -354,6 +462,7 @@ def main():
         controls(EVIDENCE, selected)
         candidate = model(ROOT, EVIDENCE)
         validation(EVIDENCE, candidate)
+        release(EVIDENCE)
     print("Verified paired outcomes and protein-group bootstrap intervals.")
 
 

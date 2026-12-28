@@ -56,3 +56,16 @@ Using all four searches together produced 1,870 provisional cross-docking hits a
 We replayed all 4,469 folded pose selections with the inference code. The coordinates and output SDF matched exactly. We also reran the native searches and measurements on 74 prespecified inputs. [Replay receipt](evidence/parity.json)
 
 The final fit used 821,169 poses to fit 373 score coefficients. The displacement fit used 4,240 training cases that had sufficiently close poses from the smaller search. It produced 306 coefficients. Rebuilding the native module and fitting from the same cached training data in a fresh Python environment produced byte-identical model and training files with three workers instead of five. This checks the fit with a shared search cache. [Fit receipt](evidence/training.json) · [Frozen archive](evidence/freeze.json)
+
+## How much room is left in pose selection?
+
+We inspected the closest retained pose to the experimental target in the **training** data. Only this diagnostic can see the answer. For each case, it picks the nearest candidate and runs the full physical checks on that candidate. A different, slightly farther pose might still pass. This gives a lower bound on the fraction of pools with a valid hit. The geometric count gives an upper bound for selection without moving a pose.
+
+| Cross-docking search | Closest pose ≤2 Å | Valid closest pose ≤2 Å | Group mean for the valid closest pose |
+|---|---:|---:|---:|
+| First and Reach, the two Jade searches | 3,191 | 3,059 | 84.32% |
+| All four searches | 3,275 | 3,143 | 87.72% |
+
+For the two searches, the corresponding geometric group mean is 87.86%. Of 3,191 close candidates, 132 failed physical checks. The most common reason was a short protein contact, flagged in 116 cases. The distance screen agreed with the judge at 2 Å on every one of the 8,938 comparisons.
+
+Taking a success from either diagnostic column of candidates across the two budgets raised the lower bound for the four-search pool to 3,159 cases (87.96% over groups). More sampling can still help. The larger gap is the one between the two-search bound and Jade’s actual 56.76% first-pose recovery. Jade can also move a pose after selection, so these bounds describe the original candidates only. [Search coverage](evidence/coverage.json) · [Physical checks on the closest poses](evidence/bounds.json)

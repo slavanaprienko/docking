@@ -1,0 +1,55 @@
+Mon Dec 28 08:39:58 UTC 2026
+[08:44:28] UFFTYPER: Unrecognized charge state for atom: 6
+[08:45:51] UFFTYPER: Unrecognized charge state for atom: 6
+[08:46:21] UFFTYPER: Unrecognized charge state for atom: 14
+{
+  "role": "test",
+  "seal": "1ce9ef8c516b6e67b83d30055da3068d79a2419bbc8ed33ac010b8934ee3c15c",
+  "suite": "bc1d315902ae4caef67ed0b11ab57e1c795e4d9db3906d08d08d50fe04bbf10a",
+  "evaluator": "6625a9a19ba7e2e264e11c95ede8c1b48ff91140ad1ed3537f50babbf65d0933",
+  "measured": "2026-12-28T08:47:49+00:00",
+  "tasks": {
+    "cross": {
+      "cases": 600,
+      "groups": 33,
+      "valid_2A": 302,
+      "valid_1A": 145,
+      "valid_2A_rate": 0.503333,
+      "family_macro_2A": 0.572628,
+      "group_bootstrap_95": [
+        0.452041,
+        0.745098
+      ],
+      "family_macro_95": [
+        0.443135,
+        0.697477
+      ],
+      "status": {
+        "scored": 600
+      }
+    },
+    "redock": {
+      "cases": 385,
+      "groups": 94,
+      "valid_2A": 241,
+      "valid_1A": 136,
+      "valid_2A_rate": 0.625974,
+      "family_macro_2A": 0.637639,
+      "group_bootstrap_95": [
+        0.567669,
+        0.711111
+      ],
+      "family_macro_95": [
+        0.549696,
+        0.721682
+      ],
+      "status": {
+        "scored": 385
+      }
+    }
+  },
+  "release": "320a60ac67ecf53c35802afe20383293298a00c9085227b32ec6de06302b28e0",
+  "artifact": "8cbf47dc38cca68078b6ef81626b9daa55fc73223ac859866a70c78f15d6bc32"
+}
+Mon Dec 28 08:47:49 UTC 2026
+SCORED

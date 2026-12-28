@@ -10,7 +10,7 @@ from time import monotonic
 
 import numpy as np
 
-from docking.rapids import jade, ford
+from docking.rapids import jade, ford, wick
 from docking.tributary import chemistry, observables, output
 from research.tributary import training
 from research.tributary.kit import Training, digest, load, sha, write
@@ -20,7 +20,7 @@ from . import course, ford as study
 
 
 def trial(job):
-    kit, base, dest, entry, k, index, policy, rerun, parts, score, force = job
+    kit, base, dest, entry, k, index, policy, rerun, parts, score, force, use_h = job
     name = entry["id"]
     if entry["fold"] != k:
         raise ValueError("Prediction mismatch")
@@ -42,7 +42,13 @@ def trial(job):
         features.append(x)
     expected = read_case(dest, entry)["xyz"][index]
     actual, _ = jade.decide(
-        system, np.concatenate(coords), np.concatenate(features), score, force, policy
+        system,
+        np.concatenate(coords),
+        np.concatenate(features),
+        score,
+        force,
+        policy,
+        hydrogens=use_h,
     )
     old = output.as_sdf(system.mol, expected, engine="jade")
     new = output.as_sdf(system.mol, actual, engine="jade")
@@ -51,7 +57,7 @@ def trial(job):
     return dict(id=name, fold=k, replayed=rerun, pose=digest(new))
 
 
-def run(kit, base, folder, candidate, policy, out, workers, stride):
+def run(kit, base, folder, candidate, policy, out, workers, stride, hydrogen_dir=None):
     start = monotonic()
     with Training(kit) as t:
         rec = load(candidate / "manifest.json")
@@ -91,6 +97,22 @@ def run(kit, base, folder, candidate, policy, out, workers, stride):
             )
             searches.append(settings)
         j = rec["names"].index(policy)
+        decision = digest(rec)
+        prediction_dir = candidate
+        if hydrogen_dir is not None:
+            post = load(hydrogen_dir / "manifest.json")
+            require(
+                post["parent"] == digest(rec)
+                and post["method"] == policy
+                and post["names"] == ["wick"]
+                and post["inference"] == sha(wick.__file__)
+                and post["data"] == t.provenance(),
+                "other hydrogen program",
+            )
+            j = 0
+            decision = digest(post)
+            prediction_dir = hydrogen_dir
+            rows = roster(t, hydrogen_dir, post)
         jobs = []
         for n, (i, row, parts) in enumerate(
             zip(t.ids, rows, zip(*headers, strict=True), strict=True)
@@ -101,7 +123,7 @@ def run(kit, base, folder, candidate, policy, out, workers, stride):
                 (
                     kit,
                     base,
-                    candidate,
+                    prediction_dir,
                     row,
                     k,
                     j,
@@ -110,6 +132,7 @@ def run(kit, base, folder, candidate, policy, out, workers, stride):
                     parts,
                     coef,
                     weights[k],
+                    hydrogen_dir is not None,
                 )
             )
         out.mkdir(exist_ok=False)
@@ -123,7 +146,11 @@ def run(kit, base, folder, candidate, policy, out, workers, stride):
             policy=policy,
             stride=stride,
             training=t.provenance(),
-            candidate=digest(rec),
+            candidate=decision,
+            hydrogens=hydrogen_dir is not None,
+            initial=digest(rec),
+            rank_fits=rec["selection"],
+            force_fits=rec["eddy"],
             recipe=model["setting"],
             searches=searches,
             method=rec["methods"][0],
@@ -142,6 +169,7 @@ if __name__ == "__main__":
         p.add_argument(n, type=Path)
     p.add_argument("policy", choices=("local", "strong"))
     p.add_argument("out", type=Path)
+    p.add_argument("--hydrogen-dir", type=Path)
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--stride", type=int, default=71)
     a = p.parse_args()

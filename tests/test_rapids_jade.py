@@ -50,6 +50,7 @@ class Jade(unittest.TestCase):
         model = dict(
             format="jade/1",
             policy=policy,
+            hydrogens=False,
             provenance=dict(role="train", cases=4469, scope="complete"),
             search=list(self.settings),
             score=dict(zip(sounding.names(), self.score, strict=True)),

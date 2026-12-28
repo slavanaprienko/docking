@@ -8,7 +8,7 @@ import json
 import numpy as np
 
 from docking.tributary import chemistry, eddy, observables, output, sampling
-from . import cairn, ford, sluice, sounding
+from . import cairn, ford, sluice, sounding, wick
 
 
 def fingerprint(value):
@@ -44,14 +44,16 @@ class Prediction:
     decision: dict
 
 
-def decide(system, xyz, raw, coefficients, force, policy):
+def decide(system, xyz, raw, coefficients, force, policy, *, hydrogens=False):
     design = cairn.reduce_pairs(raw)
     scores = design @ coefficients
     modes = ford.Modes.select(system, xyz, scores)
     j, utility, x = choose(system, modes, policy)
     idx = int(modes.indices[j])
     suggested = eddy.Field(system).step(x, force, 1.0)
-    final = sluice.Clearance(system).retract(suggested, 0.80)
+    guard = sluice.Clearance(system)
+    safe = guard.retract(suggested, 0.80)
+    final = wick.ease(system, safe, guard) if hydrogens else safe
     if not np.isfinite(final).all():
         raise ValueError("Invalid pose")
     terms = {
@@ -73,7 +75,8 @@ def decide(system, xyz, raw, coefficients, force, policy):
         movement_angstrom=dict(
             neighborhood=movement(xyz[idx], x),
             force=movement(x, suggested),
-            clearance=movement(suggested, final),
+            clearance=movement(suggested, safe),
+            hydrogen_contacts=movement(safe, final),
             total=movement(xyz[idx], final),
         ),
         search_energy=float(raw[idx, 0]),
@@ -113,6 +116,9 @@ class Engine:
             or self.search != record["search"]
         ):
             raise ValueError("Expected distinct searches with constant budgets")
+        self.hydrogens = record["hydrogens"]
+        if type(self.hydrogens) is not bool:
+            raise ValueError("Expected a hydrogen correction setting")
         self.policy = record["policy"]
         if self.policy not in ("local", "strong"):
             raise ValueError("Unknown neighborhood policy")
@@ -123,11 +129,20 @@ class Engine:
         pools = [pocket.search(**spec) for spec in self.search]
         raw = np.concatenate([observables.measure(pocket, pool)[0] for pool in pools])
         xyz = np.concatenate([pool["xyz"] for pool in pools])
-        final, detail = decide(system, xyz, raw, self.score, self.force, self.policy)
+        final, detail = decide(
+            system,
+            xyz,
+            raw,
+            self.score,
+            self.force,
+            self.policy,
+            hydrogens=self.hydrogens,
+        )
         detail.update(
             engine="jade",
             candidate=self.candidate,
             policy=self.policy,
+            hydrogens=self.hydrogens,
             atoms=len(system.ligand),
             torsions=len(system.hinges),
             attempts=sum(int(p["attempts"]) for p in pools),

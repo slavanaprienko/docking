@@ -1,0 +1,7 @@
+# Python 3.12 on x86-64 Linux. The validation judge uses its separate Headwaters lock.
+numpy==1.26.4
+rdkit==2024.9.6
+scipy==1.13.1
+pybind11==2.13.6
+lightgbm==4.6.0
+pillow==11.3.0

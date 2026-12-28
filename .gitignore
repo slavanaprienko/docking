@@ -13,3 +13,4 @@ __pycache__/
 /research/tributary/derivatives/_slopes*.so
 
 /docking/keystone/_key*.so
+/docking/keystone/_skin*.so

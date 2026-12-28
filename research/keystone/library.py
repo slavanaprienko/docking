@@ -19,6 +19,10 @@ from research.tributary import training
 def source(label):
     if label == "polar":
         return sites, ["key.cpp"]
+    if label == "skin":
+        from docking.keystone import skin
+
+        return skin, ["skin.cpp"]
     raise ValueError("Unknown feature family")
 
 

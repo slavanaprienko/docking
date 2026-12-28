@@ -17,6 +17,10 @@ from . import vault
 def descriptor(method):
     if method == "polar":
         return sites
+    if method == "skin":
+        from docking.keystone import skin
+
+        return skin
     raise ValueError(method)
 
 

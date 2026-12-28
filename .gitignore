@@ -11,3 +11,5 @@ __pycache__/
 /docking/rapids/_grotto*.so
 /research/tributary/facet/_facet*.so
 /research/tributary/derivatives/_slopes*.so
+
+/docking/keystone/_key*.so

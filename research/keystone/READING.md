@@ -1,6 +1,6 @@
 # What still belongs in a small empirical docking score?
 
-The [bibliography](references.csv) lists 107 papers published between 1994 and 2026. It includes full titles, journals, links and the hypothesis each paper suggests.
+The [bibliography](references.csv) lists 114 papers published between 1985 and 2026. It includes full titles, journals, links and the hypothesis each paper suggests.
 
 An annotated reading list for [the training study](LITERATURE.md). The practical question is whether a term can distinguish two placements of **the same molecule** in one protein. Ranking different molecules by affinity, identifying actives and recovering the experimental pose are different tasks. Here, a useful pose has to pass a physical check as well as a distance threshold.
 
@@ -149,3 +149,15 @@ Two physical reference models informed the local solvent approximation. [Hawkins
 | [Truong (2026), NextTopDocker](https://doi.org/10.1021/acs.jmedchem.6c01143) | Docking power and validity | Judge raw poses and downstream correction separately. Input pose generation can determine the apparent strength of a ranker. |
 | [Suri (2026), Cavity topology](https://doi.org/10.1039/d6ra05440d) | Cross-docking versus redocking | The effect of confinement depends on the system. Stratify by group and exposure before treating an open pocket as intrinsically difficult. |
 | [Herbst (2026), Molecular dynamics](https://doi.org/10.1002/cmdc.70567) | Pose stability | An incorrect pose can remain metastable. Stability is one source of evidence, never a correctness label. |
+
+## 8. Orientation and fragment placement
+
+| Source | Study | Implication for a small pose score |
+|---|---|---|
+| [Goodford (1985), GRID](https://doi.org/10.1021/jm00145a002) | Probe mapping | Map donor, acceptor and hydrophobic probe energies before docking. Compare local energy minima with a fit based on distance alone. |
+| [Deng (2004), SIFt](https://doi.org/10.1021/jm030331x) | Interaction fingerprints | Cluster poses by the protein contacts they make. Similar centroids can conceal reversed orientations. A box-only method must compare its own proposals without a crystal fingerprint. |
+| [Brenke (2009), FTMap](https://doi.org/10.1093/bioinformatics/btp036) | Probe clustering | A site supported by several independent probe types can be more informative than the deepest minimum for a single probe. Test that distinction on the same set of poses. |
+| [Hu (2013), Protein pharmacophores](https://doi.org/10.1021/ci400143r) | Site definition | How the receptor sites are constructed affects which known contacts they recover. Measure contact coverage on the training folds before interpreting an assignment score. |
+| [Hu (2014), PharmDock](https://doi.org/10.1186/1758-2946-6-14) | Placement and scoring | Separate placing the ligand by matching protein features from the empirical optimization that follows. Test ranking first so a new search cannot obscure the effect. |
+| [Chachulski (2020), LEADS-FRAG](https://doi.org/10.1021/acs.jcim.0c00693) | Fragment redocking | Compare the best available pose to the selected pose for small ligands. The published geometry threshold and the protein preparation differ from this cross-docking task. |
+| [Herbst (2024), Fragment docking](https://doi.org/10.1002/ardp.202400061) | Single-protein study | Even on one protein, fragment recovery varies with ligand properties. Use the small-ligand subset as a diagnostic and report how many distinct protein groups support the result. |

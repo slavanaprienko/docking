@@ -2,7 +2,7 @@
 
 **Better scoring made the biggest difference.** On 3,521 training cross-docks, refitting the score with surface contacts, polar geometry and local protein response added 156 correct first poses on balance. A third search with an alternate starting shape had added 82. The [paired comparison](#how-much-did-each-change-buy) separates what changed at each step.
 
-The best next experiment depends on the failure. Among the 222 small ligands that our three-search model missed, 165 had a valid pose in the first nine. Among the 49 large-ring cases, none did. A better ranking rule could recover many of the former. The latter need new coordinates.
+**The next change depends on what went wrong.** For small ligands, Truss often put the right shape in the wrong orientation. For large rings, the predicted shape itself usually missed by more than 2 Å. These conclusions come from a [geometric analysis of Truss](#how-far-can-a-rigid-move-take-us) and an independent check of the candidates saved by an earlier model on the same training cases.
 
 This review covers empirical and statistical scoring functions, physical rescoring and pose benchmarks through December 2026. I searched for docking power, cross-docking, interaction potentials, desolvation, directional contacts, receptor response, ligand strain, conformational entropy and ring sampling. I used full papers where available and indexed abstracts for some publisher-restricted articles. It is a targeted review. No search can establish that every scoring paper has been read. The [reading list](READING.md) gives a source and a design implication for each line of work.
 
@@ -10,7 +10,38 @@ This review covers empirical and statistical scoring functions, physical rescori
 
 All results here come from Headwaters 1.0 **training**. The engine receives a receptor, one unbound query conformer and an axis-aligned search box. It never receives a reference ligand or the experimental pose. Each check example belongs to a protein group excluded from its fit. When we train a second stage, its training predictions also exclude the outer check fold and its purge cases. The original test and benchmark panels play no part in this comparison.
 
-The diagnostic uses Optic, the three-search model for which we have verified the alternatives. Its first pose passes all checks and falls within 2 Å of the experimental pose in 2,098 of 3,521 cross-docks. We work with a fixed list of up to nine refined alternatives. The raw search pool is larger and precedes pose averaging and correction.
+### How far can a rigid move take us?
+
+[Gnomon](gnomon.py) took the first pose Truss had already submitted on each training fold. After recording that prediction, we used the experimental coordinates to answer two questions. Would moving the ligand to the correct center put it within 2 Å? If that failed, would a rotation about the center suffice? Internal coordinates stayed fixed. These are ideal alignments using the answer. They tell us whether the predicted shape can fit. They cannot tell us whether the search found the right placement or whether a transformed pose would pass the physical checks.
+
+| Truss first-pose errors | Groups with misses | Misses | Already within 2 Å but invalid | Translation sufficient | Also needs rotation | Shape still outside 2 Å |
+|---|---:|---:|---:|---:|---:|---:|
+| **All cross-docks** | **63** | **1,387** | **6** | **141** | **737** | **503** |
+| Jade succeeded on the same case | 34 | 137 | 1 | 22 | 86 | 28 |
+| At most 17 heavy atoms | 16 | 219 | 0 | 23 | 196 | 0 |
+| Positive net formal charge | 8 | 56 | 1 | 1 | 44 | 10 |
+| At least nine movable bonds | 26 | 230 | 0 | 26 | 69 | 135 |
+| Over 45 heavy atoms | 6 | 49 | 2 | 5 | 2 | 40 |
+| Ring of at least eight atoms | 2 | 49 | 0 | 1 | 1 | 47 |
+| More than 20% through 40% exposed | 15 | 145 | 0 | 16 | 39 | 90 |
+| More than 3 Å from the box center | 42 | 341 | 1 | 36 | 187 | 117 |
+| **All redocks** | **88** | **242** | **2** | **17** | **111** | **112** |
+
+The categories in each row are exclusive. Rows overlap. Translation removes the squared distance between heavy-atom centroids from the squared symmetry-aware RMSD. We then used RDKit's best proper rigid alignment with equivalent terminal groups and no reflection. All 4,469 poses could be evaluated. The [recount](diagnostics.py) checks the group totals against the original paired training record.
+
+**Orientation is the first priority.** A rigid move alone could put 878 of 1,387 cross-docking misses within 2 Å. Among the groups with misses, the mean fraction was 62.2% with a 95% group bootstrap interval of 53.6–70.5%. For the 137 cases Jade recovered and Truss lost, that fraction rose to 108/137 by count and 77.7% by group [65.7–88.1%]. A control that keeps the incumbent when the new contacts provide little evidence is worth testing.
+
+For small ligands, the median residual after alignment was 0.62 Å. All 219 missed shapes fit within 2 Å, including 186 whose centroids were already within 2 Å of the experimental center. Small molecules are easier to superimpose by construction. The candidate check below provides stronger evidence that many of these placements can also be found without the answer.
+
+**Rings need a different test.** Forty-eight of 49 misses with a large ring came from one protein group. The remaining group had a single example. Both this imbalance and the limited number of distinct ligands make the pooled figure unsuitable as a general estimate for macrocycles. Without restricting the data to rings, 135 of 230 flexible-ligand misses still failed after ideal rigid alignment. The corresponding redocking results also point toward a need for better conformations.
+
+**Check apparent charge effects within proteins.** Among positively charged queries, the predicted pose buried at least 20 Å² more estimated surface than the experimental pose in 24/56 misses and 8/127 hits. That 36.6-point gap shrank to 2.6 points when each of the five groups with both hits and misses counted equally. The direction even reversed for one group. A weaker directional hydrogen-bond score was equally common in misses (46/56) and hits (105/127). Simply increasing charge or hydrogen-bond weights has weak support. Test whether a buried charge has a compatible partner and whether the correct pose can retain a water.
+
+For experimental positions over 3 Å from the center, 223/341 misses moved at least 1 Å closer to the box center, compared with 9/245 hits. The diagnostic shares coordinates with the error measure, so some difference is inevitable. The controlled [box-weight experiment](#open-pockets-and-off-center-poses) below addresses what happens if we turn that preference down.
+
+### Did the search already find a valid alternative?
+
+Optic, an earlier three-search model, saved alternatives we could verify. Its first pose passes all checks and falls within 2 Å of the experimental pose in 2,098 of 3,521 cross-docks. We work with a fixed list of up to nine refined alternatives. The raw search pool is larger and precedes pose averaging and correction. Truss uses six searches, so this table does not measure its candidate recall.
 
 | Training cases | Cases | Correct first | Valid alternative among nine, first wrong | No valid pose among nine, raw geometry within 2 Å | Neither |
 |---|---:|---:|---:|---:|---:|

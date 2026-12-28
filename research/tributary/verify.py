@@ -13,6 +13,7 @@ from pathlib import Path
 import random
 
 from .kit import digest, load, sha
+from .snapshot import snapshot
 from .validation.freeze import FILES
 from .validation.groups import BITS, FIELDS, ONE
 from .validation.runner import MODELS, PACKET, invocation, TIMEOUT, WORKERS
@@ -313,7 +314,7 @@ def main():
         == (TIMEOUT, WORKERS, PACKET),
         "freeze",
     )
-    check(freeze["files"] == {k: sha(ROOT / k) for k in FILES}, "runtime files")
+    snapshot(freeze, FILES)
     record = load(EVIDENCE / "validation.json")
     check(
         record["archive"] == freeze["archive_sha256"]

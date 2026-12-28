@@ -4,9 +4,11 @@ This directory holds evaluation code, test fixtures, model inputs and archived s
 
 | Question | Evidence |
 | --- | --- |
+| How well did Jade recover held-out poses? | [Headwaters evaluation](../research/rapids/README.md) and [seven external comparisons](../research/rapids/EXTERNAL.md) |
+| Which data were available for training? | [Jade training folds](../research/rapids/TRAINING.md) and [split audit](https://github.com/slavanaprienko/docking-benchmarks/blob/headwaters-v1.0.0/datasets/headwaters/AUDIT.md) |
 | How far can a box-only CPU engine go with fewer than 1,000 parameters? | [Plumbline results](plumbline/README.md), [architecture](plumbline/ARCHITECTURE.md) and [experiments](plumbline/VALIDATION.md) |
 | How much do partial charges and polar hydrogen positions help? | [Leyden and the matched scoring comparison](plumbline/galvani/README.md) |
-| How do I check the release tables? | [Reproduce the CPU measurements](plumbline/PROTOCOL.md) or check the saved results with `python -m benchmarks.plumbline.publication --check` |
+| How do I check the release tables? | Run `python -m research.rapids.verify` and `python -m research.rapids.publication --check`. For [Plumbline and Trim](../docs/cpu-comparison.md) run `python -m benchmarks.plumbline.publication --check`. |
 | How does Trim compare with other engines? | [CPU comparison](trim/COMPARISON.md) and [input checks](trim/README.md) |
 | Which profile should I choose? | [Profiles and search budgets](trim/COMPARISON.md) · [How Trim ranks poses](../docking/refine/README.md) |
 | What did the box-only models learn from? | [Training pairs, exclusions and model checks](box/README.md) |
@@ -14,7 +16,7 @@ This directory holds evaluation code, test fixtures, model inputs and archived s
 | How were the CPU and GPU poses selected? | [CPU studies](cpu/README.md), [Mooring and Lodestar](independent/README.md), [AlignDockBench](aligndock/README.md) |
 | What were the controls and the evaluation rules? | [Common protocol](https://github.com/slavanaprienko/docking-benchmarks/blob/main/docs/protocol.md), [archived results](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/ARCHIVE.md), [corrections](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/CORRECTIONS.md) |
 
-For the current release, see the [Plumbline comparison](plumbline/RESULTS.md), [Trim CPU comparison](trim/COMPARISON.md) and [Mooring GPU results](independent/README.md). The experiments below document earlier versions and use their own datasets, settings and endpoints.
+For the current release, see the [Jade study](../research/rapids/README.md). The other engines have separate reports in the [Plumbline comparison](plumbline/RESULTS.md), [Trim CPU comparison](trim/COMPARISON.md) and [Mooring GPU results](independent/README.md). The experiments below document earlier versions and use their own datasets, settings and endpoints.
 
 ## Native development harness
 

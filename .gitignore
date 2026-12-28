@@ -1,4 +1,5 @@
 /build*/
+/.venv-jade/
 .DS_Store
 __pycache__/
 /benchmarks/datasets/dude-z/

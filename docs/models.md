@@ -2,6 +2,12 @@
 
 [Trim CPU engine](../docking/refine/README.md) · [Mooring GPU engine](../docking/gpu/README.md) · [Benchmark results](../benchmarks/trim/COMPARISON.md) · [Reproduce the comparison](../benchmarks/trim/README.md)
 
+## Jade
+
+Jade predicts one pose in a known search box. It starts two independent searches from the same conformer and retains up to 96 poses from one and 192 from the other. The receptor stays rigid. A linear model with 373 fitted coefficients scores the poses. Jade compares the 48 highest-scoring candidates, selects a neighborhood of similar poses and estimates a consensus orientation. A second model with 306 fitted coefficients adjusts the pose. Geometric constraints limit clashes.
+
+The [method](../research/rapids/METHODS.md) explains the measurements and motion coordinates. The [fit](../docking/rapids/jade.json) contains the named coefficients. [Training comparisons](../research/rapids/TRAINING.md) measure what changed when we varied search, ranking and correction. [Headwaters](../research/rapids/README.md) reports validation and the one-time release test.
+
 ## Plumbline
 
 Plumbline ranks poses with a weighted sum of contact, surface and geometry measurements. The fitted equation and the coordinate adjustments use no decision trees or neural networks. The native search supplies the candidates. The model can combine evidence from neighboring poses before it selects the winner.

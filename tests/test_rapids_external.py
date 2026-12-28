@@ -110,3 +110,30 @@ class Aggregates(unittest.TestCase):
             self.assertIn(label, page)
         for label, _, _ in audit.PANELS.values():
             self.assertIn(label, page)
+
+    def test_public_tables_and_csv(self):
+        import csv
+        from research.rapids.publication import comparison, export
+
+        data = load(EVIDENCE / "external.json")
+        overview = (EVIDENCE.parents[2] / "README.md").read_text()
+        self.assertIn(comparison(data), overview)
+        with TemporaryDirectory() as d:
+            target = Path(d) / "results.csv"
+            export(data, target)
+            with target.open(newline="") as src:
+                rows = list(csv.DictReader(src))
+            self.assertEqual(len(rows), 42)
+            self.assertEqual(len({(r["method"], r["panel"]) for r in rows}), 42)
+            self.assertEqual(
+                sum(int(r["cases"]) for r in rows if r["method"] == "Jade"), 2934
+            )
+            for row in rows:
+                n = int(row["cases"])
+                self.assertAlmostEqual(
+                    float(row["case_fraction"]), int(row["valid_2A"]) / n, delta=1e-6
+                )
+                delta = (int(row["jade_only"]) - int(row["other_only"])) / n
+                self.assertAlmostEqual(
+                    delta, float(row["jade_minus_method"]), delta=1e-6
+                )

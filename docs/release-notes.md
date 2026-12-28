@@ -1,47 +1,45 @@
-# Docking 0.19.0
+# Docking 0.20.0
 
-**Leyden** is a new Plumbline profile for box-only CPU docking. It uses fixed receptor charges and the positions of polar hydrogens to rank poses. You can dock directly from a PDB or mmCIF file, or prepare the receptor once and reuse it for multiple queries.
+**Jade** predicts a ligand pose from a receptor, a 3D starting conformer and a search box. It needs one CPU thread and no reference ligand. Two searches generate up to 288 candidate poses. Jade ranks and refines them with 679 fitted coefficients. The optional JSON report shows how each term contributed to the score.
 
-## Box-only first-pose recovery
+## Headwaters test
 
-| Method | Valid ≤2 Å | Valid ≤1 Å | Mean s per query | AMD EPYC |
-|---|---:|---:|---:|---:|
-| **Plumbline Leyden** | **1,247 (45.0%)** | **483 (17.4%)** | 8.32 | 7713 |
-| Plumbline Lanyard | 1,209 (43.6%) | 371 (13.4%) | 7.95 | 7713 |
-| GNINA default | 1,063 (38.3%) | 370 (13.3%) | 52.78 | 9575F |
+On a held-out set of 600 cross-docks, Jade recovered **302 experimental poses** in **2.10 seconds per ligand** on average. One protein group supplied 424 cases, so we chose the average across protein groups as the primary measure before the test.
 
-Leyden recovered 112 more valid first poses than Lanyard at 1 Å and 38 more at 2 Å. The clearest improvement is at 1 Å. The 95% interval for the paired gain was +2.60 to +5.71 percentage points at 1 Å and −0.01 to +2.76 at 2 Å. These are individual comparisons on benchmarks used during development.
+| Task | Valid first poses within 2 Å | Average across protein groups (95% CI) | Mean time |
+|---|---:|---:|---:|
+| Cross-docking | 302/600 (50.3%) | **57.3%** across 33 groups (44.3–69.7%) | 2.10 s |
+| Redocking | 241/385 (62.6%) | **63.8%** across 94 groups (55.0–72.2%) | 1.90 s |
 
-Every workflow started with the same receptor, query conformer and search box. All 2,772 cases count, including failures. We required the same first pose to meet the symmetry-aware RMSD cutoff and pass all 20 physical checks before any separate relaxation. The timer includes startup, internal preparation, docking and output on the 2,766 cases with timings for every method. Each command used one CPU thread. Leyden and Lanyard ran 16 jobs concurrently, GNINA 32. Hardware and load differed.
+A hit required the same pose to pass all 20 PoseBusters checks and meet the symmetry-aware heavy-atom RMSD cutoff before any separate relaxation. Failures count as misses. Times include startup, preparation, docking and output. We ran 12 single-threaded commands concurrently on an AMD EPYC 9754.
 
-We ran the Leyden command on all 2,772 cases in Linux. Every first pose matched the scored study byte for byte, so we reused its RMSD and physical checks. One query used formal charges when Gasteiger charge assignment failed.
+We fitted Jade from scratch on 4,469 Headwaters training cases. We froze the model, settings and code before validation and used the same archive for the one-time test. The project managed the evaluation internally. [Protocol and audit](../research/rapids/RELEASE.md) · [Test report](../research/rapids/README.md) · [Reproduction guide](../research/rapids/REPRODUCE.md)
 
-[Results by benchmark](../README.md#the-five-cpu-benchmarks) · [All Plumbline profiles](../benchmarks/plumbline/RESULTS.md) · [Paired comparisons](../benchmarks/plumbline/galvani/evidence/paired.csv)
+## Comparisons with other CPU engines
 
-## What changed
+Jade recovered more valid first poses than Vina on six of seven panels and QuickVina 2 on all seven. GNINA default led Jade on all five cross-docking panels. Jade led GNINA on both redocking panels, **225 to 199** on PoseBusters v2 and **192 to 169** on PoseX-SD.
 
-Leyden adds 10 electrostatic and 13 polar contact terms to the score on a shortlist of up to 128 candidates. When we kept the candidates fixed, the refit with those terms recovered 1,247 valid poses at 2 Å. Refitting the original contacts alone recovered 1,208.
+These comparisons cover 2,934 cases outside Jade’s fit. We excluded all 678 benchmark additions because 33 entered training. Earlier work on these public benchmarks influenced the design. Each engine received the same receptor geometry, query conformer and box. The archived comparison runs used different hardware and concurrency. [Full results and paired intervals](../research/rapids/EXTERNAL.md)
 
-The full pipeline has **911 fitted coefficients and 20 settings**. The 521 parameters in the final model cover rescoring, movement and settings. The original 410 weights also select the shortlist. Leyden uses no neural network. [How the scoring and preparation work](../benchmarks/plumbline/galvani/README.md)
+## Run Jade
 
-## Try it
-
-After [installation](installation.md), run this example from the package root.
+Choose the full Linux x86-64 or Apple Silicon download, verify it with `SHA256SUMS` and [unpack the package](installation.md#use-a-prebuilt-cpu-package). From the package directory, run the trypsin example with CPython 3.12.
 
 ```sh
-./bin/docking plumbline leyden \
-  --receptor benchmarks/structures/3PTB.cif --chain A \
-  --ligand benchmarks/components/BEN.cif \
-  --center -1.759 14.461 16.916 --size 20 20 20 \
-  --out build/leyden.sdf --explain > build/decision.json
+python3.12 -m venv .venv-jade
+. .venv-jade/bin/activate
+python -m pip install -r docking/rapids/requirements.txt
+./bin/docking jade examples/jade/receptor.pdb examples/jade/query.sdf \
+  examples/jade/box.json pose.sdf --explain decision.json
 ```
 
-The SDF contains the ranked poses. The JSON explains the score difference between the winner and its strongest rival before voting. For repeated use, [cache the receptor](command-reference.md#prepare-a-leyden-receptor). Trim is still available for library and reference-guided docking, and Mooring for CUDA.
+Open `pose.sdf` with the receptor in a molecular viewer. Inspect `decision.json` for the score breakdown and refinement distance. [Use your own inputs](command-reference.md#jade) · [Build Jade from source](installation.md#build-jade-from-source)
 
-## Downloads
+## What to download
 
-Choose `docking-0.19.0-Linux-x86_64.tar.gz` or `docking-0.19.0-Darwin-arm64.tar.gz` for the full package. Both include the models, examples, native binaries, Reduce and the AMBER charge table. Use `SHA256SUMS` to check your download. The `docking-native` archives contain only the standalone C++ tools and their example data.
-
-Open `docking-0.19.0-cpu.html` locally to compare the results by dataset, RMSD cutoff and model size. The CSV covers 42 Plumbline profiles, four Trim profiles and five external CPU configurations.
+- The two full packages include the compiled Jade module, fitted weights, source, examples and native tools. Keep Jade in its own environment because [Trim and Plumbline](installation.md#install-the-python-tools) use a different RDKit version.
+- `docking-0.20.0-jade.html` opens offline in a browser. The companion CSV covers six CPU configurations on each of seven panels.
+- `jade-1.0.0.tar` contains the exact inference source and coefficients used for validation and testing. Jade’s model version is separate from the Docking release number.
+- `docking-0.20.0-source.tar.gz` contains the full source. The smaller `docking-native` archives contain only the standalone C++ tools and their example data.
 
 The full downloads include software developed in the Richardson Lab at Duke University and by the University of California, San Francisco. [Third-party notices](../third_party/README.md)

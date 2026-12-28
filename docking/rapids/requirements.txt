@@ -1,0 +1,5 @@
+# Python 3.12 on Linux x86-64 or macOS arm64.
+numpy==1.26.4
+pillow==11.3.0
+rdkit==2024.9.6
+pybind11==2.13.6

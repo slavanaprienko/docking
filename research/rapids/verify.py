@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from research.tributary.kit import load, digest, sha
+from research.tributary.snapshot import snapshot
 from research.tributary.verify import SUITE, EVALUATOR, COHORTS, rates, check
 from research.tributary.validation.runner import MODELS, PACKET, WORKERS, TIMEOUT
 from .validation.freeze import FILES, verify_input
@@ -297,7 +298,7 @@ def validation(folder, candidate):
         and result["role"] == "validation",
         "validation protocol",
     )
-    check(freeze["files"] == {f: sha(ROOT / f) for f in FILES}, "frozen runtime")
+    snapshot(freeze, FILES)
     earlier = load(ROOT / "research/tributary/evidence/validation.json")
     calls = report["timing_seconds"]
     for task, size in (("cross", 366), ("redock", 241), ("all", 607)):

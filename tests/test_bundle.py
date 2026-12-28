@@ -77,6 +77,31 @@ class BundleTests(unittest.TestCase):
             self.assertEqual(item.mtime, 45)
             self.assertEqual(module.data(result, item), reduce.read_bytes())
 
+    def test_jade_extension_checks_and_location(self):
+        binary = self.root / "_rill.cpython-312-x86_64-linux-gnu.so"
+        valid = self.built["bin/docking"] + b"PyInit__rill"
+        binary.write_bytes(valid)
+        with self.assertRaisesRegex(ValueError, "Missing Jade"):
+            module.bundle(self.source, self.native, self.output, jade_extension=binary)
+        self.src.update({k: b"fixture" for k in ("bin/jade", "docking/rapids/jade.json",
+                        "docking/rapids/requirements.txt", "docking/tributary/native/module.cpp")})
+        archive(self.source, self.src)
+        wrong = self.root / "_rill.cpython-311-x86_64-linux-gnu.so"
+        wrong.write_bytes(valid)
+        with self.assertRaisesRegex(ValueError, "ABI"):
+            module.bundle(self.source, self.native, self.output, jade_extension=wrong)
+        for data in (valid + b"/Users/fixture", b"PyInit__rill", self.built["bin/docking"]):
+            binary.write_bytes(data)
+            with self.assertRaises(ValueError):
+                module.bundle(self.source, self.native, self.output, jade_extension=binary)
+        binary.write_bytes(valid)
+        package = module.bundle(self.source, self.native, self.output, jade_extension=binary)
+        with tarfile.open(package) as check:
+            files = module.files(check, package.name.removesuffix(".tar.gz"))
+            item = files["docking/tributary/" + binary.name]
+            self.assertEqual(module.data(check, item), valid)
+            self.assertEqual((item.mtime, item.mode), (45, 0o755))
+
     def test_mismatched_model_platform_and_extra_payload(self):
         for name in ("share/docking/weights/pose-pool.fdpose", "bin/docking", "../stale-data"):
             archive(self.native, {**self.built, name: b"unexpected"})

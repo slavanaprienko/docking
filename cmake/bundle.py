@@ -74,24 +74,41 @@ def payload(source, native, filename):
     return f"docking-{version}-{platform}", int(src["CMakeLists.txt"].mtime), result
 
 
-def bundle(source, native, output, reduce=None):
+def bundle(source, native, output, reduce=None, jade_extension=None):
     output.mkdir(exist_ok=True, parents=True)
     with ExitStack() as stack:
         src = stack.enter_context(tarfile.open(source, "r:gz"))
         built = stack.enter_context(tarfile.open(native, "r:gz"))
         # Bind the platform and version to the CPack filename and check both archive roots.
         prefix, epoch, items = payload(src, built, native.name)
+        platform = prefix.split("-", 2)[2]
+        extras = {}
+        if jade_extension is not None:
+            abi = "darwin" if platform == "Darwin-arm64" else "x86_64-linux-gnu"
+            module = f"_rill.cpython-312-{abi}.so"
+            name = "docking/tributary/" + module
+            if jade_extension.name != module or name in items:
+                raise ValueError("Unexpected Jade extension name, ABI or duplicate")
+            for required in ("bin/jade", "docking/rapids/jade.json", "docking/rapids/requirements.txt",
+                             "docking/tributary/native/module.cpp"):
+                if required not in items:
+                    raise ValueError(f"Missing Jade runtime file {required}")
+            binary = jade_extension.read_bytes()
+            if not matches(platform, binary[:20]) or b"PyInit__rill" not in binary:
+                raise ValueError("Wrong Jade extension for this platform")
+            if any(path in binary for path in (b"/Users/", b"/home/", b"/private/var/folders/")):
+                raise ValueError("Local paths in Jade extension")
+            extras[name] = jade_extension
         if reduce is not None:
             for name in ("reduce/LICENSE", "reduce/NOTICE", "reduce/libpdb/LICENSE.txt",
                          "reduce/toolclasses/LICENSE.txt", "reduce/reduce_src/LICENSE.txt",
                          "pdb2pqr/AMBER.DAT", "pdb2pqr/COPYING"):
                 if "third_party/" + name not in items:
                     raise ValueError(f"Missing third-party file {name}")
-            tool = stack.enter_context(reduce.open("rb"))
-            platform = prefix.split("-", 2)[2]
-            if not matches(platform, tool.read(20)):
-                raise ValueError(f"Wrong Reduce executable for {platform}")
-            tool.seek(0)
+            with reduce.open("rb") as tool:
+                if not matches(platform, tool.read(20)):
+                    raise ValueError(f"Wrong Reduce executable for {platform}")
+            extras["build/reduce"] = reduce
         target = output / (prefix + ".tar.gz")
         if target.exists():
             raise FileExistsError(target)
@@ -106,12 +123,13 @@ def bundle(source, native, output, reduce=None):
                 record.size = item.size
                 with archive.extractfile(item) as content:
                     out.addfile(record, content)
-            if reduce is not None:
-                record = tarfile.TarInfo(prefix + "/build/reduce")
+            for name, path in sorted(extras.items()):
+                record = tarfile.TarInfo(prefix + "/" + name)
                 record.mtime = epoch
                 record.mode = 0o755
-                record.size = reduce.stat().st_size
-                out.addfile(record, tool)
+                record.size = path.stat().st_size
+                with path.open("rb") as f:
+                    out.addfile(record, f)
         tmp.rename(target)
     return target
 
@@ -122,5 +140,6 @@ if __name__ == "__main__":
     parser.add_argument("native", type=Path)
     parser.add_argument("output", type=Path, help="Directory for the combined .tar.gz")
     parser.add_argument("--reduce", type=Path, help="Reduce executable for the target platform")
+    parser.add_argument("--jade-extension", type=Path, help="CPython 3.12 Rill extension for Jade")
     args = parser.parse_args()
-    print(bundle(args.source, args.native, args.output, args.reduce))
+    print(bundle(args.source, args.native, args.output, args.reduce, args.jade_extension))

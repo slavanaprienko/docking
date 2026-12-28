@@ -4,7 +4,7 @@ This package contains the native CPU engine. The optional CUDA workflow requires
 
 The native package supplies the `docking` executable, a template matcher, two energy profiles, a pose ranker and a redocking example. When built with `-DDOCKING_BUILD_POSE_REFINER=ON` it also supplies the archive exporter and the library for atom scoring, contact geometry and rigid adjustment.
 
-For the primary Trim and Mooring workflows, use a matching source checkout for the Python code and fitted weights. See the [installation guide](https://github.com/slavanaprienko/docking/blob/HEAD/docs/installation.md). The commands below work with the native files alone.
+For Jade, Plumbline, Trim or Mooring, download the full package or use a matching source checkout for the Python code and fitted weights. See the [installation guide](https://github.com/slavanaprienko/docking/blob/HEAD/docs/installation.md). The commands below work with the native files alone.
 
 ## Run the included example
 

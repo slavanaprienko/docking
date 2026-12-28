@@ -190,11 +190,11 @@ if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
     p.add_argument("--check", action="store_true")
     p.add_argument("--csv", type=Path, help="Write all box-only profiles and controls")
-    dest = ROOT / "README.md"
+    dest = ROOT / "docs/cpu-comparison.md"
     args = p.parse_args()
     original = dest.read_text()
     updated = render(original, tables(args.csv))
     if args.check:
-        require(updated == original, "Stale results in README.md")
+        require(updated == original, "Stale results in docs/cpu-comparison.md")
     else:
         dest.write_text(updated)

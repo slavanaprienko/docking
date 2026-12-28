@@ -1,6 +1,8 @@
 """Check the selection, aggregate evidence and inference archive without molecular data."""
 
 from pathlib import Path
+import shutil
+import subprocess
 import tarfile
 from tempfile import TemporaryDirectory
 import unittest
@@ -8,6 +10,7 @@ import unittest
 from research.rapids import verify
 from research.rapids.validation import freeze
 from research.tributary.kit import load
+from research.tributary.snapshot import snapshot
 
 E = verify.EVIDENCE
 ROOT = verify.ROOT
@@ -51,15 +54,39 @@ class Study(unittest.TestCase):
     @unittest.skipUnless((E / "freeze.json").exists(), "No frozen candidate")
     def test_archive_and_digests(self):
         expected = load(E / "freeze.json")
+        data = snapshot(expected, freeze.FILES)
         with TemporaryDirectory() as d:
             path = Path(d) / "artifact"
-            self.assertEqual(freeze.archive(path, expected["commit"]), expected)
+            # The full downloads and shallow checkouts omit the original Git object.
+            if (
+                shutil.which("git")
+                and subprocess.run(
+                    ["git", "cat-file", "-e", expected["commit"] + "^{commit}"],
+                    cwd=ROOT,
+                    capture_output=True,
+                ).returncode
+                == 0
+            ):
+                self.assertEqual(freeze.archive(path, expected["commit"]), expected)
+                self.assertEqual((path / "jade.tar").read_bytes(), data)
+                with self.assertRaises(FileExistsError):
+                    freeze.archive(path, expected["commit"])
+            else:
+                path.mkdir()
+                (path / "jade.tar").write_bytes(data)
             with tarfile.open(path / "jade.tar") as tar:
                 self.assertEqual(tar.getnames(), sorted(freeze.FILES))
                 self.assertTrue(all(m.isfile() for m in tar))
                 self.assertEqual(tar.getmember("bin/jade").mode, 0o755)
-            with self.assertRaises(FileExistsError):
-                freeze.archive(path, expected["commit"])
+
+    def test_frozen_runtime_rejects_any_changed_digest(self):
+        record = load(E / "freeze.json")
+        for k in ("docking/__init__.py", "docking/rapids/jade.json", "bin/jade"):
+            altered = {**record, "files": {**record["files"], k: "0" * 64}}
+            with self.assertRaisesRegex(ValueError, "Changed evaluation file"):
+                snapshot(altered, freeze.FILES)
+        with self.assertRaisesRegex(ValueError, "Reconstructed archive"):
+            snapshot(dict(record, archive_sha256="0" * 64), freeze.FILES)
 
     @unittest.skipUnless((E / "validation.json").exists(), "No validation report")
     def test_validation_recounts(self):

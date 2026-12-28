@@ -2,6 +2,17 @@
 
 Follow [installation](../docs/installation.md) and run from the source root with its Python environment activated. Each command writes to a new directory.
 
+## Jade
+
+Use the [Jade environment](../docs/installation.md#install-jade-in-a-full-download) and run from the project root.
+
+```sh
+./bin/docking jade examples/jade/receptor.pdb examples/jade/query.sdf \
+  examples/jade/box.json pose.sdf --explain decision.json
+```
+
+The [receptor](jade/receptor.pdb) contains chain A protein atoms from the bundled [trypsin structure 3PTB](../benchmarks/structures/3PTB.cif). The [benzamidine conformer](jade/query.sdf) comes from the first SMILES in [ligands.smi](ligands.smi), generated with RDKit ETKDGv3, seed 17, followed by MMFF minimization. The [20 Å box](jade/box.json) is centered on the known site. This example checks the installation. [Inspect the decision](../docs/workflows.md#jade-cpu-docking)
+
 ## Plumbline CPU
 
 Dock benzamidine in a known trypsin pocket with Leyden. The protein and the query are separate inputs. The box dimensions are full lengths in ångströms.

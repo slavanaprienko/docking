@@ -77,7 +77,16 @@ The discarded `fixed_hydrogens` control used the version of `docking/rapids/wick
 
 ## Reconstruct the inference archive
 
-From the docking checkout, reconstruct the committed artifact. Git must have the recorded revision. The archive includes the two search settings, the entire fitted model, the single-command launcher and the environment lock.
+The [Jade 1.0.0 archive](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/jade-1.0.0.tar) contains the two search settings, both fitted equations, the single-command launcher and the environment lock. It has no top-level directory. Extract it into an empty directory. Its command is `./bin/jade`. The full Docking 0.20.0 package adds `./bin/docking jade` as an alternative entry point.
+
+Reconstruct the exact study archive from an unpacked full download without Git. The [reconstruction program](../tributary/snapshot.py) checks every member and the entire tar file against the original digests. It uses the [saved package version](../tributary/evidence/runtime/docking/__init__.py.txt) and the distributed inference source. The original dispatcher is required only for the three earlier controls.
+
+```sh
+python3 -BS -m research.tributary.snapshot jade jade-1.0.0.tar
+shasum -a 256 jade-1.0.0.tar
+```
+
+To reconstruct directly from Git, use a checkout containing the recorded revision.
 
 ```sh
 revision=$(python3 -c 'import json; print(json.load(open("research/rapids/evidence/freeze.json"))["commit"])')

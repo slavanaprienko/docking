@@ -1,5 +1,24 @@
 # Command reference
 
+## Jade
+
+```sh
+./bin/docking jade protein.pdb query.sdf box.json pose.sdf --explain decision.json
+```
+
+Use the [Jade environment](installation.md#install-jade-in-a-full-download). The standalone `./bin/jade` command accepts the same arguments. Each invocation processes one molecule on one CPU thread.
+
+| Argument | Meaning |
+|---|---|
+| `protein.pdb` | Receptor in PDB format, with the query and any pocket-defining ligand removed. The first model supplies the receptor. Water and hydrogen atoms are ignored. |
+| `query.sdf` | One connected ligand with a 3D starting conformer and 3 to 160 heavy atoms. Supply the protonation and stereochemistry you intend to dock. |
+| `box.json` | Two arrays of three numbers, the center and full lengths in Å. For example, `[[11, -3, 9], [20, 20, 20]]`. Each length must be positive and at most 60 Å. |
+| `pose.sdf` | New output file for one heavy-atom pose in the receptor frame. |
+| `--explain PATH` | Optional new JSON file with the candidate counts, neighborhood support, score terms and displacement. |
+| `--model PATH` | Optional path to an independently rebuilt model. Omit it for the distributed coefficients. |
+
+Use different, unused output paths with existing parent directories. Unsupported elements or invalid inputs produce an error. Jade scores poses of the same query. Neither the linear score nor neighborhood support estimates affinity or the probability of binding. [Example](workflows.md#jade-cpu-docking) · [Selection and refinement](../research/rapids/METHODS.md)
+
 ## Plumbline
 
 ```sh

@@ -10,7 +10,7 @@ Leyden is a Plumbline profile for docking into a known pocket on one CPU thread.
 | Lanyard | 1,209 | 371 | 945 | 247 |
 | GNINA default | 1,063 | 370 | 816 | 255 |
 
-On the independent subset, a different bound ligand defined the box. No query crystal coordinates were needed to locate those pockets. The remaining 543 cases used information from the experimental query to define the site during benchmark setup. See the [input policy](../../../README.md#what-information-did-the-engines-receive) and [results by benchmark](../RESULTS.md).
+On the independent subset, a different bound ligand defined the box. No query crystal coordinates were needed to locate those pockets. The remaining 543 cases used information from the experimental query to define the site during benchmark setup. See the [input policy](../../../docs/cpu-comparison.md#what-information-did-the-engines-receive) and [results by benchmark](../RESULTS.md).
 
 ## Dock one molecule
 

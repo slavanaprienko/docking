@@ -24,6 +24,8 @@ class DockingCommandTests(unittest.TestCase):
         result = subprocess.run([sys.executable, "-S", str(ROOT / "bin" / "docking"), "--help"],
                                 cwd=ROOT.parent, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("docking jade --help", result.stdout)
+        self.assertIn("docking plumbline --help", result.stdout)
         self.assertIn("docking cpu --help", result.stdout)
         self.assertIn("docking gpu --help", result.stdout)
 

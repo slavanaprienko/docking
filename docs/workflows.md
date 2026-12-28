@@ -4,6 +4,7 @@ Run the examples from the checkout after [installation](installation.md). Use a 
 
 | Inputs | Workflow |
 | --- | --- |
+| A receptor PDB, one 3D query SDF and a numerical box | [Jade](#jade-cpu-docking) |
 | One query and a numerical box, with a score you can inspect | [Plumbline CPU](#plumbline-cpu-docking) |
 | One receptor and a known pocket center, residues or co-crystal | [Trim CPU](#trim-cpu-docking) |
 | A receptor, NVIDIA GPU and an independently positioned site ligand | [Mooring GPU](#mooring-gpu-docking) |
@@ -13,6 +14,27 @@ Run the examples from the checkout after [installation](installation.md). Use a 
 | No known ligand or pocket | [Predict a pocket and dock](#dock-without-known-ligands) |
 | Known binders, or measured assay controls | [Ligand-based screening](#rank-with-known-binders) or [held-out assay ranking](#rank-an-unlabeled-library-with-measured-controls) |
 | Co-crystals and measured active and inactive controls | [Qualify a campaign](#fit-and-qualify-a-pocket-campaign) |
+
+## Jade CPU docking
+
+Activate the [Jade environment](installation.md#install-jade-in-a-full-download). This example docks benzamidine into trypsin. Use an empty output directory so that the files from the run stay together.
+
+```sh
+mkdir jade-result
+./bin/docking jade examples/jade/receptor.pdb examples/jade/query.sdf \
+  examples/jade/box.json jade-result/pose.sdf --explain jade-result/decision.json
+python - <<'PY'
+import json
+from pathlib import Path
+result = json.loads(Path("jade-result/decision.json").read_text())
+print("Search attempts", result["attempts"])
+print("Retained poses", result["candidates"])
+print("Selected pose rank before refinement", result["candidate_score_rank"])
+print("Movement in angstroms", result["movement_angstrom"])
+PY
+```
+
+Open the receptor PDB and the output SDF together. Jade may select a pose below rank one in the original linear score when several alternatives support a nearby orientation. Its final adjustment can move the ligand again. The score contributions describe the selected candidate before this adjustment. [Inputs and outputs](command-reference.md#jade)
 
 ## Plumbline CPU docking
 

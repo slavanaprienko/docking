@@ -10,11 +10,18 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="docking",
         description="Predict small-molecule binding poses in a known protein pocket.",
-        epilog="Use rill, flint or canopy for the Headwaters CPU study. Run docking cpu --help for Trim, docking gpu --help for Mooring or "
-               "docking plumbline --help for box-only CPU docking. Use docking profiles for Trim measurements.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "  docking jade --help        One pose from a search box on CPU\n"
+            "  docking cpu --help         Trim for libraries or reference-guided docking\n"
+            "  docking plumbline --help   Up to nine ranked poses on CPU\n"
+            "  docking gpu --help         Mooring on NVIDIA GPUs\n"
+            "  docking profiles           Compare Trim profiles\n\n"
+            "Headwaters controls include rill, flint and canopy."
+        ),
     )
     parser.add_argument("--version", action="version", version="%(prog)s " + __version__)
-    parser.add_argument("engine", choices=("rill", "flint", "canopy", "plumbline", "cpu", "gpu", "profiles"),
+    parser.add_argument("engine", choices=("jade", "cpu", "plumbline", "gpu", "profiles", "rill", "flint", "canopy"),
                         help="Choose a docking engine or compare Trim profiles")
     parser.add_argument("options", nargs=argparse.REMAINDER, metavar="...")
     args = list(sys.argv[1:] if argv is None else argv)
@@ -23,6 +30,9 @@ def main(argv=None):
         return 0
     command = parser.parse_args(args)
     try:
+        if command.engine == "jade":
+            from docking.rapids.__main__ import main as jade
+            return jade(command.options)
         if command.engine in ("rill", "flint", "canopy"):
             from docking.tributary.cli import main as study
             return study(command.options, engine=command.engine)

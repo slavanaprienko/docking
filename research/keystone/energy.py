@@ -15,7 +15,7 @@ from research.quartz import pools
 from research.tributary import flint
 from research.tributary.kit import Training, digest, load, sha, write
 from research.tributary.sample import run_jobs
-from . import library
+from . import anchor, library
 
 
 def designs(names, group):
@@ -189,15 +189,14 @@ def predict(job):
     # Compare against the original nested control to catch any change to the search.
     prior = req.root / "jasper" / (req.key + ".npz")
     with np.load(prior, allow_pickle=False) as f:
-        if not np.array_equal(baseline, f["xyz"][f["outer"] == req.fold][0]):
-            raise ValueError("Unmatched Jade baseline")
+        anchor.verify(baseline, f["xyz"][f["outer"] == req.fold][0])
     points = [baseline] + [decide(combined[:, idx] @ v) for idx, v in weights.values()]
     return course.save(guard, out, req.key, req.fold, np.stack(points))
 
 
 def run(kit, root, archive, out, workers):
     with Training(kit) as t:
-        requests, meta = pools.roster(t, root)
+        requests, meta = anchor.roster(t, root)
         weights, parts, added = verified(t, root, archive)
         out.mkdir(exist_ok=False)
         jobs = [

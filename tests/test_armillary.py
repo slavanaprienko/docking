@@ -2098,5 +2098,40 @@ class CopernicusTest(unittest.TestCase):
             np.testing.assert_allclose(g, numeric, rtol=1.0e-6, atol=1.0e-8)
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._libration"), "Compile the optional contact potential"
+)
+class GalileoTest(unittest.TestCase):
+    def test_same_anchor_and_motion(self):
+        from types import SimpleNamespace
+        from research.armillary import aphelion, galileo
+
+        rng = np.random.default_rng(6)
+        z = rng.normal(size=(5, 6, 3))
+        p = np.array([0.3, 0.1, 0.2, 0.25, 0.15])
+        spec = SimpleNamespace(hinges=[], symmetry=[])
+        v, k, j = galileo.group(spec, z, 2)
+        for name, r in aphelion.weights(z, [], 2, p):
+            w = k[name] * p
+            np.testing.assert_allclose(
+                v @ (w / w.sum()), aphelion.project(j, r)[0], atol=1e-12
+            )
+
+    def test_exact_replacement_gate(self):
+        from research.armillary.galileo import new_pick
+
+        z = np.array(
+            [
+                [0.0, 1.0, 0.0, 0.0, 0.0, 3.0],
+                [0.0, 1.0, 0.0, 0.0, 0.0, 0.0],
+                [0.0, 0.5, 0.0, 0.0, 0.0, 0.0],
+            ]
+        )
+        old = np.zeros(3, int)
+        second = np.array([1, 2, 1])
+        np.testing.assert_array_equal(new_pick("smooth", z, old, second), [5, 1, 0])
+        np.testing.assert_array_equal(new_pick("agree", z, old, second), [1, 0, 0])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -359,5 +359,109 @@ class GimbalTest(unittest.TestCase):
             _gimbal.forest(x, y, np.ones(len(y)), 12, 1, 0.1, 1.0)
 
 
+@unittest.skipUnless(
+    all(
+        find_spec("research.armillary._" + k)
+        for k in ("meridian", "asterism", "sextant")
+    )
+    and find_spec("docking.keystone._chime"),
+    "Compile the optional chemistry and evidence modules",
+)
+class PolarisTest(unittest.TestCase):
+    def test_reindex_three_nested_lists(self):
+        from types import SimpleNamespace
+        from research.armillary import polaris
+
+        common = dict(case=np.array([0, 0]), fold=np.array([1, 3]), weight=np.ones(2))
+        hidden = np.array([False, True])
+        new = np.full((2, 17), -1, int)
+        new[:, [0, 1, 9, 13]] = [[0, 1, 2, 3], [4, 5, 6, 7]]
+        short = np.full((2, 19), -1, int)
+        short[:, [0, 9, 10]] = [[0, 1, 2], [3, 4, 5]]
+        short[1, 18] = 6
+        s = SimpleNamespace(
+            **common,
+            grid=new,
+            choice=np.array([-1, 1]),
+            held=hidden,
+            d=np.arange(8),
+            check=np.array([1]),
+        )
+        old = SimpleNamespace(
+            **common, row=short, outer=hidden, distance=np.arange(7) + 20
+        )
+        grid = polaris.align(s, old)
+        self.assertEqual(grid.shape, (2, 27))
+        labels = polaris.transfer(s, old, grid, s.d, old.distance)
+        np.testing.assert_array_equal(labels, [0, 1, 20, 21, 22, 4, 5, 23, 24, 25])
+        self.assertNotIn(26, labels)
+        old.fold = np.array([3, 1])
+        with self.assertRaises(ValueError):
+            polaris.align(s, old)
+
+    def test_an_extra_copy_has_no_vote(self):
+        from research.armillary.transit import votes
+
+        slots = np.full((1, 27), -1, int)
+        slots[0, [0, 9, 18]] = [0, 1, 2]
+        c = np.zeros((3, 13))
+        q = np.random.default_rng(10).uniform(size=(1, 27, 27, 5))
+        a = votes(slots, c, q)
+        slots[0, 1] = 0
+        q[:, :, 1, :] = q[:, :, 0, :]
+        q[:, 1, :, :] = q[:, 0, :, :]
+        b = votes(slots, c, q)
+        np.testing.assert_allclose(a, b[[0, 2, 3]])
+
+    def test_query_location_never_enters_a_pre_search_gate(self):
+        from types import SimpleNamespace
+        from research.armillary import mariner
+        from rdkit import Chem
+
+        q = np.array(
+            [
+                [0.0, 0.0, 0.0, 0.0],
+                [1.0, 0.2, 0.0, 0.0],
+                [0.0, 0.2, 1.0, 7.0],
+                [2.0, 0.0, 1.0, 4.0],
+            ]
+        )
+        query = SimpleNamespace(
+            mol=Chem.MolFromSmiles("CCON"),
+            symmetry=[list(range(4))],
+            hinges=[],
+            ligand=q.copy(),
+            box=np.array([[0.0, 0.0, 0.0], [10, 9, 8]]),
+            protein=np.zeros((2, 8)),
+        )
+        sites = np.zeros((0, 9))
+        a = mariner.describe(query, sites)
+        query.ligand[:, :3] = q[:, [2, 0, 1]] + [99.0, 42.0, -52.0]
+        b = mariner.describe(query, sites)
+        np.testing.assert_allclose(a, b, atol=1.0e-8)
+        self.assertEqual(len(a), 76)
+
+    def test_gain_router_becomes_the_optimal_constant(self):
+        from research.armillary import portolan
+
+        a = np.array([[1.0, 1.0, 1.0], [0.0, 0.0, 1.0], [0.0, 1.0, 1.0]])
+        b = portolan.linear(np.zeros((3, 0)), a, np.ones(3), 1.0)
+        np.testing.assert_allclose(b, [[1.0 / 3, 2.0 / 3]])
+
+    def test_no_check_outcome_can_enter_the_pair_fit(self):
+        from research.armillary import transit
+        from types import SimpleNamespace
+
+        grid = np.full((2, 27), -1)
+        grid[:, [0, 1, 9, 18]] = [[0, 1, 2, 3], [4, 5, 6, 7]]
+        s = SimpleNamespace(
+            grid=grid, weight=np.ones(2), y=np.array([1, 0, 1, 0, -1, -1, -1, -1])
+        )
+        with self.assertRaisesRegex(ValueError, "Held"):
+            transit.contests(s, [0, 1], 5, "first")
+        x = transit.contests(s, np.array([0]), 5, "case")
+        self.assertAlmostEqual(sum(x[3]), 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()

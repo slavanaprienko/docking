@@ -20,6 +20,7 @@ def build(module="meridian"):
         "parhelion",
         "penumbra",
         "oriel",
+        "sundog",
     ):
         raise ValueError("Unknown measurement")
     here = Path(__file__).resolve().parent

@@ -976,5 +976,64 @@ class OrielTest(unittest.TestCase):
         np.testing.assert_allclose((left.T @ grad @ right) * scale, a, atol=1e-9)
 
 
+@unittest.skipUnless(find_spec("research.armillary._sundog"), "Build Sundog first")
+class SundogTest(unittest.TestCase):
+    def test_face_edge_and_distance_control(self):
+        from research.armillary import sundog
+
+        t = np.arange(6) * (np.pi / 3.0)
+        ring = 1.4 * np.column_stack((np.cos(t), np.sin(t), np.zeros_like(t)))
+        rec = np.zeros((6, 8))
+        rec[:, :3] = ring
+        rec[:, 3:5] = [1, 13]
+        query = rec[:, :4].copy()
+        rings = sundog.protein(rec)
+        self.assertEqual(len(rings), 1)
+        poses = np.array([ring, ring[:, [0, 2, 1]]]) + [0.0, 0.0, 4.4]
+        f = sundog._sundog.measure
+        x = f(rec, query, rings, rings, poses)
+        self.assertEqual(x.shape, (2, sundog.WIDTH))
+        np.testing.assert_allclose(x[0, :3], x[1, :3])
+        self.assertGreater(x[0, 5], x[1, 5])
+        self.assertGreater(x[1, 7], x[0, 7])
+        q, _ = np.linalg.qr(np.random.default_rng(99).normal(size=(3, 3)))
+        rec[:, :3] = rec[:, :3] @ q + 12
+        y = f(rec[::-1], query[::-1], rings, rings, poses[:, ::-1] @ q + 12)
+        np.testing.assert_allclose(x, y, atol=1.0e-6)
+        for cols in sundog.columns().values():
+            self.assertEqual(len(cols), len(set(cols)))
+            self.assertGreaterEqual(min(cols), 0)
+            self.assertLess(max(cols), x.shape[1])
+        with self.assertRaises(ValueError):
+            f(rec, query, rings, [[1, 0, 1, 9]], poses)
+        with self.assertRaises(ValueError):
+            f(rec, query, rings, [[1, 0, 1, 1]], poses)
+
+    def test_carbonyl_planes_ignore_substituent_order(self):
+        from research.armillary import sundog
+        from rdkit import Chem
+
+        defs = sundog.query(Chem.MolFromSmiles("CC(=O)N"))
+        self.assertEqual(len(defs), 1)
+        self.assertEqual(defs[0][:3], [2, 1, 2])
+        self.assertEqual(sundog.query(Chem.MolFromSmiles("CC(=O)[O-]")), [])
+        rev = [[*defs[0][:3], *reversed(defs[0][3:])]]
+        receptor = np.zeros((4, 8))
+        receptor[:, :3] = [
+            [-1.0, -1.0, 0.0],
+            [0.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0],
+            [1.0, -1.0, 0.05],
+        ]
+        q = receptor[:, :4].copy()
+        x = q[None, :, :3] + [1.0, 2.0, 3.0]
+        f = sundog._sundog.measure
+        np.testing.assert_allclose(
+            f(receptor, q, defs, defs, x), f(receptor, q, rev, rev, x), atol=1.0e-7
+        )
+        x[:] = 0
+        self.assertEqual(f(receptor, q, [], defs, x).sum(), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

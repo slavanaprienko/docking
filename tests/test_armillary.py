@@ -830,5 +830,83 @@ class PenumbraTest(unittest.TestCase):
             self.assertTrue(min(cols) >= 0 and max(cols) < before.shape[1])
 
 
+class CensusTest(unittest.TestCase):
+    def test_motion_can_recover_a_miss_or_remove_a_hit(self):
+        from research.armillary.transitions import census
+
+        raw = np.array([1.8, 2.1, 5.0, 6.0, 7.0])
+        adjusted = np.array([2.2, 1.9, 6.0, 7.0, 7.0])
+        v = np.zeros((5, 27), bool)
+        v[1, 0] = v[3, -1] = True
+        zero = np.zeros(5, int)
+        table = np.array([raw] * 4 + [adjusted] * 2 + [raw, adjusted] * 2)
+        stats = census(table, v, v[:, 0], zero, np.arange(5), 2.0)
+        self.assertEqual(
+            stats["transitions"]["motion_of_leader"],
+            dict(before=1, after=1, gained=1, lost=1),
+        )
+        self.assertEqual(stats["misses"]["no_near_placement"], 2)
+        self.assertEqual(stats["misses"]["only_shorter_search"], 1)
+        self.assertEqual(stats["misses"]["near_mode_before_motion"], 1)
+        v[2, 2] = True
+        with self.assertRaises(ValueError):
+            census(table, v, v[:, 0], zero, np.arange(5), 2.0)
+
+
+@unittest.skipUnless(find_spec("research.armillary._oriel"), "Build Oriel first")
+class OrielTest(unittest.TestCase):
+    def test_only_receptor_and_untyped_coordinates(self):
+        from research.armillary import oriel
+
+        rng = np.random.default_rng(19)
+        rec = np.zeros((35, 8))
+        rec[:, :3] = rng.normal(size=(35, 3)) * 3
+        rec[:, 3] = rng.integers(0, 17, 35)
+        rec[:, 5] = rng.integers(0, 2, 35)
+        sites = rng.normal(size=(26, 3))
+        f = oriel._oriel.measure
+        x = f(rec, sites)
+        self.assertEqual(x.shape, (26, 160))
+        self.assertGreater(x.std(), 0)
+        self.assertTrue(np.isfinite(x).all())
+        q, _ = np.linalg.qr(rng.normal(size=(3, 3)))
+        rec[:, :3] = rec[:, :3] @ q + 10.0
+        y = f(rec[::-1], sites[::-1] @ q + 10.0)
+        np.testing.assert_allclose(x, y[::-1], atol=1e-6)
+        with self.assertRaises(ValueError):
+            f(rec, np.zeros((2, 4)))
+        with self.assertRaises(ValueError):
+            f(rec, np.full((5, 3), np.nan))
+        rec[0, 3] = 17
+        with self.assertRaises(ValueError):
+            f(rec, sites)
+
+    def test_masked_atom_likelihood_and_gradient(self):
+        from research.armillary import oculus
+
+        rng = np.random.default_rng(104)
+        x = rng.normal(size=(200, 17))
+        x[:, 0] = 1.0
+        a = rng.normal(size=(17, 4))
+        direction = rng.normal(size=a.shape)
+        y = (x @ a + rng.normal(size=(200, 4))).argmax(axis=1)
+        w = rng.uniform(0.2, 2, len(y))
+        w /= w.sum()
+
+        def value(v):
+            return oculus.evaluate(v, x, y, w, np.eye(17) * 0.001)
+
+        h = 1e-5
+        numerical = (value(a + h * direction)[0] - value(a - h * direction)[0]) / (
+            2 * h
+        )
+        self.assertAlmostEqual(numerical, (value(a)[1] * direction).sum(), places=7)
+        model, stats = oculus.fit(x[:, 1:], y, w, 4)
+        self.assertLess(stats["loss"], np.log(4))
+        self.assertGreater(np.mean((x @ model).argmax(1) == y), 0.75)
+        with self.assertRaises(ValueError):
+            oculus.fit(x, y - 4, w, 4)
+
+
 if __name__ == "__main__":
     unittest.main()

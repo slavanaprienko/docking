@@ -1,4 +1,4 @@
-"""Tidepool. Fit the probability that the best orientation is one of the valid ones.
+"""Pleiades. Fit the probability that the best orientation is one of the valid ones.
 
 The solver can share credit between distinct successes for the same query.
 It has no access to an upstream selector's decisions on a fitting example.

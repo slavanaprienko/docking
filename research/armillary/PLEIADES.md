@@ -1,4 +1,4 @@
-# Tidepool · when several orientations can pass
+# Pleiades · when several orientations can pass
 
 Kepler improved on the number of Truss recoveries in every fold but remained below the [development gate](PLAN.md). A weighted vote among the first five corrected orientations recovered 2,182 of 3,521 cross-docks. A perfect choice among those five could recover 2,760. Adding the other four would raise that ceiling by only 57. The first objective is to close the gap within the same five.
 

@@ -1692,9 +1692,9 @@ class KeplerTest(unittest.TestCase):
     and find_spec("research.armillary._sundog"),
     "Compile the optional motion and ring measurements",
 )
-class TidepoolTest(unittest.TestCase):
+class PleiadesTest(unittest.TestCase):
     def test_set_gradient_and_padding(self):
-        from research.armillary.tidepool import Conditional, targets
+        from research.armillary.pleiades import Conditional, targets
 
         legal = np.array([[1, 1, 1, 0], [1, 1, 0, 0], [1, 1, 1, 1]], bool)
         y = np.array([[1, 1, 0, -1], [0, 1, -1, -1], [0, 0, 0, 1]])
@@ -1728,7 +1728,7 @@ class TidepoolTest(unittest.TestCase):
             targets(d, y, np.ones_like(legal), "set")
 
     def test_set_credit_and_shift(self):
-        from research.armillary.tidepool import targets, solve
+        from research.armillary.pleiades import targets, solve
 
         legal = np.ones((4, 3), bool)
         d = np.array(

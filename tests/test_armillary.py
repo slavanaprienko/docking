@@ -278,5 +278,63 @@ class SextantTest(unittest.TestCase):
         np.testing.assert_allclose(a[0, 4:8], [0.4, 0.6, 0.4, 0.3])
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._sextant")
+    and find_spec("research.armillary._asterism")
+    and find_spec("research.armillary._meridian"),
+    "Compile the optional Armillary extensions",
+)
+class ConditionalTest(unittest.TestCase):
+    def test_set_gradient_and_duplicate_weight(self):
+        from research.armillary.parallax import likelihood
+
+        z = np.array([10.0, 11.0, 8.0, 2.0, 3.0])
+        g = np.array([0, 0, 0, 1, 1])
+        a = np.array([0, 3])
+        w = np.array([0.6, 0.4])
+        pos = np.array([True, True, False, True, False])
+        target = np.array([0.5, 0.5, 0.0, 1.0, 0.0])
+        for f in (0.0, 1.0):
+
+            def fn(x):
+                return likelihood(x, a, g, w, pos, target, f)
+
+            _, grad = fn(z)
+            h = 1.0e-5
+            estimate = [
+                (fn(z + h * q)[0] - fn(z - h * q)[0]) / (2 * h) for q in np.eye(len(z))
+            ]
+            np.testing.assert_allclose(estimate, grad, atol=1e-8)
+        ld, _ = likelihood(
+            np.log([0.5, 0.5, 1.0]),
+            np.array([0]),
+            np.array([0, 0, 0]),
+            np.ones(1),
+            pos[:3],
+            target[:3],
+            1.0,
+        )
+        self.assertAlmostEqual(ld, np.log(2.0))
+
+    def test_design_protects_missing_slots_and_hidden_labels(self):
+        from types import SimpleNamespace
+        from research.armillary import parallax
+
+        s = SimpleNamespace(
+            x=np.arange(8).reshape(4, 2),
+            grid=np.array([[0, 1, -1], [2, 3, -1]]),
+            y=np.array([1, 0, -1, -1]),
+            raw=np.array([0, 0, 2, 3]),
+        )
+        cols = np.array([0, 1])
+        r = np.array([0, 1])
+        x, ids, start, i, j, prior = parallax.design(s, r, 3, cols)
+        np.testing.assert_array_equal(x, [[0.0, 0.0, 0.0], [1.0, 2.0, 2.0]] * 2)
+        np.testing.assert_array_equal(start, [0, 2])
+        np.testing.assert_allclose(np.exp(prior), [0.5, 0.5, 1.0, 1.0])
+        with self.assertRaisesRegex(ValueError, "check record"):
+            list(parallax.fit(s, r, 3, cols, 0.04))
+
+
 if __name__ == "__main__":
     unittest.main()

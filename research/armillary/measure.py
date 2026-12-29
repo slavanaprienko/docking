@@ -57,9 +57,20 @@ def empirical(system, pocket, positions):
 
 
 def measure(system, poses):
-    return _meridian.describe(
-        system.protein, system.ligand, poses, np.asarray(system.symmetry, np.int32)
-    )
+    # A graph match may swap a donor N and an acceptor N. Their contact
+    # assignments are chemically distinct even if the elements agree.
+    types = system.ligand[:, 3]
+    maps = np.asarray(system.symmetry, np.int32)
+    keep = maps[np.all(types[maps] == types, axis=1)]
+    if not len(keep):
+        keep = np.arange(len(types), dtype=np.int32)[None, :]
+    return _meridian.describe(system.protein, system.ligand, poses, keep)
+
+
+def initialize(kit):
+    # Forked processes cannot seek on the same zip file description.
+    global _train
+    _train = Training(kit)
 
 
 def one(i):
@@ -112,7 +123,10 @@ def build(kit, cache, dest, workers, pilot=0):
         start = monotonic()
         total = 0
         with ProcessPoolExecutor(
-            workers, mp_context=multiprocessing.get_context("fork")
+            workers,
+            mp_context=multiprocessing.get_context("fork"),
+            initializer=initialize,
+            initargs=(kit,),
         ) as ex:
             for i, count in enumerate(ex.map(one, range(n), chunksize=6), 1):
                 total += count

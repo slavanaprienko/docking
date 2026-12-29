@@ -1,0 +1,533 @@
+{
+  "labels": "07a79399a732e0c107c44bddc11cc965769e000a6b0eb7defcab4d2e2e2e63eb",
+  "motions": "a8624657f6146c657b4ac0e8741d356aed54c892bad6e3c45fdb07a699b9b4f4",
+  "results": {
+    "cross": {
+      "balance": {
+        "alternative_distance_2_5_to_4": {
+          "count": 216,
+          "groups": 33,
+          "rate": 0.04808988606462609
+        },
+        "alternative_distance_le_2_5": {
+          "count": 144,
+          "groups": 33,
+          "rate": 0.027447158664482874
+        },
+        "alternative_distance_over_4": {
+          "count": 224,
+          "groups": 34,
+          "rate": 0.0409198633318351
+        },
+        "failed_first_pass_after_5": {
+          "count": 483,
+          "groups": 46,
+          "rate": 0.14333550693126004
+        },
+        "hit": {
+          "count": 2176,
+          "groups": 83,
+          "rate": 0.646603055174191
+        },
+        "multiple_valid_first_five": {
+          "count": 530,
+          "groups": 50,
+          "rate": 0.16400652774727426
+        },
+        "near_2_to_2_5": {
+          "count": 259,
+          "groups": 40,
+          "rate": 0.06383151858191517
+        },
+        "no_hit_close_to_2": {
+          "count": 211,
+          "groups": 39,
+          "rate": 0.07704664367019287
+        },
+        "none_valid": {
+          "count": 704,
+          "groups": 55,
+          "rate": 0.22167300145157204
+        },
+        "none_within_2": {
+          "count": 694,
+          "groups": 55,
+          "rate": 0.22038215060145291
+        },
+        "one_valid_first_five": {
+          "count": 2230,
+          "groups": 76,
+          "rate": 0.5990534354878608
+        },
+        "other_five_valid_within_1": {
+          "count": 161,
+          "groups": 32,
+          "rate": 0.034472833976698626
+        },
+        "rescued_by_other_five": {
+          "count": 584,
+          "groups": 46,
+          "rate": 0.11645690806094407
+        },
+        "valid_first_five": {
+          "count": 2760,
+          "groups": 83,
+          "rate": 0.763059963235135
+        },
+        "valid_only_later": {
+          "count": 57,
+          "groups": 22,
+          "rate": 0.015267035313292866
+        },
+        "within_1": {
+          "count": 1022,
+          "groups": 57,
+          "rate": 0.2711885202320961
+        },
+        "within_2_but_invalid": {
+          "count": 5,
+          "groups": 2,
+          "rate": 0.0008949407526565014
+        }
+      },
+      "kepler": {
+        "alternative_distance_2_5_to_4": {
+          "count": 227,
+          "groups": 34,
+          "rate": 0.05977612450966967
+        },
+        "alternative_distance_le_2_5": {
+          "count": 137,
+          "groups": 31,
+          "rate": 0.026147968604254924
+        },
+        "alternative_distance_over_4": {
+          "count": 214,
+          "groups": 33,
+          "rate": 0.039425930747185305
+        },
+        "failed_first_pass_after_5": {
+          "count": 483,
+          "groups": 46,
+          "rate": 0.14333550693126004
+        },
+        "hit": {
+          "count": 2182,
+          "groups": 81,
+          "rate": 0.6377099393740252
+        },
+        "multiple_valid_first_five": {
+          "count": 530,
+          "groups": 50,
+          "rate": 0.16400652774727426
+        },
+        "near_2_to_2_5": {
+          "count": 254,
+          "groups": 39,
+          "rate": 0.07422047050381123
+        },
+        "no_hit_close_to_2": {
+          "count": 211,
+          "groups": 39,
+          "rate": 0.07704664367019287
+        },
+        "none_valid": {
+          "count": 704,
+          "groups": 55,
+          "rate": 0.22167300145157204
+        },
+        "none_within_2": {
+          "count": 694,
+          "groups": 55,
+          "rate": 0.22038215060145291
+        },
+        "one_valid_first_five": {
+          "count": 2230,
+          "groups": 76,
+          "rate": 0.5990534354878608
+        },
+        "other_five_valid_within_1": {
+          "count": 162,
+          "groups": 33,
+          "rate": 0.045367707803810414
+        },
+        "rescued_by_other_five": {
+          "count": 578,
+          "groups": 46,
+          "rate": 0.12535002386110988
+        },
+        "valid_first_five": {
+          "count": 2760,
+          "groups": 83,
+          "rate": 0.763059963235135
+        },
+        "valid_only_later": {
+          "count": 57,
+          "groups": 22,
+          "rate": 0.015267035313292866
+        },
+        "within_1": {
+          "count": 1023,
+          "groups": 55,
+          "rate": 0.2606896393087915
+        },
+        "within_2_but_invalid": {
+          "count": 5,
+          "groups": 2,
+          "rate": 0.0008949407526565014
+        }
+      },
+      "truss_moved": {
+        "alternative_distance_2_5_to_4": {
+          "count": 230,
+          "groups": 33,
+          "rate": 0.055163266056294895
+        },
+        "alternative_distance_le_2_5": {
+          "count": 139,
+          "groups": 33,
+          "rate": 0.031799883814285695
+        },
+        "alternative_distance_over_4": {
+          "count": 246,
+          "groups": 34,
+          "rate": 0.03889628158848651
+        },
+        "failed_first_pass_after_5": {
+          "count": 483,
+          "groups": 46,
+          "rate": 0.14333550693126004
+        },
+        "hit": {
+          "count": 2145,
+          "groups": 82,
+          "rate": 0.637200531776068
+        },
+        "multiple_valid_first_five": {
+          "count": 530,
+          "groups": 50,
+          "rate": 0.16400652774727426
+        },
+        "near_2_to_2_5": {
+          "count": 248,
+          "groups": 39,
+          "rate": 0.0676443001163484
+        },
+        "no_hit_close_to_2": {
+          "count": 211,
+          "groups": 39,
+          "rate": 0.07704664367019287
+        },
+        "none_valid": {
+          "count": 704,
+          "groups": 55,
+          "rate": 0.22167300145157204
+        },
+        "none_within_2": {
+          "count": 694,
+          "groups": 55,
+          "rate": 0.22038215060145291
+        },
+        "one_valid_first_five": {
+          "count": 2230,
+          "groups": 76,
+          "rate": 0.5990534354878608
+        },
+        "other_five_valid_within_1": {
+          "count": 171,
+          "groups": 33,
+          "rate": 0.04592255651494232
+        },
+        "rescued_by_other_five": {
+          "count": 615,
+          "groups": 46,
+          "rate": 0.12585943145906708
+        },
+        "valid_first_five": {
+          "count": 2760,
+          "groups": 83,
+          "rate": 0.763059963235135
+        },
+        "valid_only_later": {
+          "count": 57,
+          "groups": 22,
+          "rate": 0.015267035313292866
+        },
+        "within_1": {
+          "count": 1011,
+          "groups": 56,
+          "rate": 0.259516969832273
+        },
+        "within_2_but_invalid": {
+          "count": 5,
+          "groups": 2,
+          "rate": 0.0008949407526565014
+        }
+      }
+    },
+    "redock": {
+      "balance": {
+        "alternative_distance_2_5_to_4": {
+          "count": 37,
+          "groups": 27,
+          "rate": 0.05502664255584419
+        },
+        "alternative_distance_le_2_5": {
+          "count": 30,
+          "groups": 26,
+          "rate": 0.03828066056185711
+        },
+        "alternative_distance_over_4": {
+          "count": 35,
+          "groups": 27,
+          "rate": 0.05010615088841619
+        },
+        "failed_first_pass_after_5": {
+          "count": 74,
+          "groups": 36,
+          "rate": 0.07047539895875973
+        },
+        "hit": {
+          "count": 714,
+          "groups": 123,
+          "rate": 0.6990061192466469
+        },
+        "multiple_valid_first_five": {
+          "count": 158,
+          "groups": 68,
+          "rate": 0.15358478081736804
+        },
+        "near_2_to_2_5": {
+          "count": 53,
+          "groups": 34,
+          "rate": 0.06308601554687018
+        },
+        "no_hit_close_to_2": {
+          "count": 47,
+          "groups": 31,
+          "rate": 0.06513704841230243
+        },
+        "none_valid": {
+          "count": 123,
+          "groups": 56,
+          "rate": 0.1380580330888416
+        },
+        "none_within_2": {
+          "count": 121,
+          "groups": 55,
+          "rate": 0.13561244737106218
+        },
+        "one_valid_first_five": {
+          "count": 658,
+          "groups": 129,
+          "rate": 0.6888347924353964
+        },
+        "other_five_valid_within_1": {
+          "count": 44,
+          "groups": 31,
+          "rate": 0.06272735830598107
+        },
+        "rescued_by_other_five": {
+          "count": 102,
+          "groups": 58,
+          "rate": 0.14341345400611752
+        },
+        "valid_first_five": {
+          "count": 816,
+          "groups": 136,
+          "rate": 0.8424195732527645
+        },
+        "valid_only_later": {
+          "count": 9,
+          "groups": 7,
+          "rate": 0.019522393658393967
+        },
+        "within_1": {
+          "count": 404,
+          "groups": 96,
+          "rate": 0.3969076476223067
+        },
+        "within_2_but_invalid": {
+          "count": 2,
+          "groups": 2,
+          "rate": 0.002445585717779408
+        }
+      },
+      "kepler": {
+        "alternative_distance_2_5_to_4": {
+          "count": 36,
+          "groups": 25,
+          "rate": 0.053295467327132015
+        },
+        "alternative_distance_le_2_5": {
+          "count": 30,
+          "groups": 26,
+          "rate": 0.03830939619404103
+        },
+        "alternative_distance_over_4": {
+          "count": 35,
+          "groups": 26,
+          "rate": 0.04840839720675791
+        },
+        "failed_first_pass_after_5": {
+          "count": 74,
+          "groups": 36,
+          "rate": 0.07047539895875973
+        },
+        "hit": {
+          "count": 715,
+          "groups": 124,
+          "rate": 0.7024063125248335
+        },
+        "multiple_valid_first_five": {
+          "count": 158,
+          "groups": 68,
+          "rate": 0.15358478081736804
+        },
+        "near_2_to_2_5": {
+          "count": 54,
+          "groups": 35,
+          "rate": 0.07001130290319202
+        },
+        "no_hit_close_to_2": {
+          "count": 47,
+          "groups": 31,
+          "rate": 0.06513704841230243
+        },
+        "none_valid": {
+          "count": 123,
+          "groups": 56,
+          "rate": 0.1380580330888416
+        },
+        "none_within_2": {
+          "count": 121,
+          "groups": 55,
+          "rate": 0.13561244737106218
+        },
+        "one_valid_first_five": {
+          "count": 658,
+          "groups": 129,
+          "rate": 0.6888347924353964
+        },
+        "other_five_valid_within_1": {
+          "count": 40,
+          "groups": 28,
+          "rate": 0.058125552066243785
+        },
+        "rescued_by_other_five": {
+          "count": 101,
+          "groups": 58,
+          "rate": 0.14001326072793097
+        },
+        "valid_first_five": {
+          "count": 816,
+          "groups": 136,
+          "rate": 0.8424195732527645
+        },
+        "valid_only_later": {
+          "count": 9,
+          "groups": 7,
+          "rate": 0.019522393658393967
+        },
+        "within_1": {
+          "count": 409,
+          "groups": 97,
+          "rate": 0.40200206469948235
+        },
+        "within_2_but_invalid": {
+          "count": 2,
+          "groups": 2,
+          "rate": 0.002445585717779408
+        }
+      },
+      "truss_moved": {
+        "alternative_distance_2_5_to_4": {
+          "count": 34,
+          "groups": 25,
+          "rate": 0.04946610607857163
+        },
+        "alternative_distance_le_2_5": {
+          "count": 34,
+          "groups": 28,
+          "rate": 0.040730142636542815
+        },
+        "alternative_distance_over_4": {
+          "count": 44,
+          "groups": 29,
+          "rate": 0.052236704115240964
+        },
+        "failed_first_pass_after_5": {
+          "count": 74,
+          "groups": 36,
+          "rate": 0.07047539895875973
+        },
+        "hit": {
+          "count": 704,
+          "groups": 124,
+          "rate": 0.699986620422409
+        },
+        "multiple_valid_first_five": {
+          "count": 158,
+          "groups": 68,
+          "rate": 0.15358478081736804
+        },
+        "near_2_to_2_5": {
+          "count": 56,
+          "groups": 36,
+          "rate": 0.06538224091657503
+        },
+        "no_hit_close_to_2": {
+          "count": 47,
+          "groups": 31,
+          "rate": 0.06513704841230243
+        },
+        "none_valid": {
+          "count": 123,
+          "groups": 56,
+          "rate": 0.1380580330888416
+        },
+        "none_within_2": {
+          "count": 121,
+          "groups": 55,
+          "rate": 0.13561244737106218
+        },
+        "one_valid_first_five": {
+          "count": 658,
+          "groups": 129,
+          "rate": 0.6888347924353964
+        },
+        "other_five_valid_within_1": {
+          "count": 47,
+          "groups": 30,
+          "rate": 0.05987629916191444
+        },
+        "rescued_by_other_five": {
+          "count": 112,
+          "groups": 58,
+          "rate": 0.1424329528303554
+        },
+        "valid_first_five": {
+          "count": 816,
+          "groups": 136,
+          "rate": 0.8424195732527645
+        },
+        "valid_only_later": {
+          "count": 9,
+          "groups": 7,
+          "rate": 0.019522393658393967
+        },
+        "within_1": {
+          "count": 401,
+          "groups": 98,
+          "rate": 0.39975870676637326
+        },
+        "within_2_but_invalid": {
+          "count": 2,
+          "groups": 2,
+          "rate": 0.002445585717779408
+        }
+      }
+    }
+  },
+  "source": "190f91b5f689743444316266475fd04c3956c8ce9bdfa247dd3e1eb0cd583666"
+}

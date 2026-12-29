@@ -1,0 +1,26 @@
+{
+  "cases": 4469,
+  "code": "94b86943712bf0ece701ed40bb87fad8a26b7ac73a27d56026fe31454aa21cc0",
+  "duplicate_sdf": 8,
+  "eligible": 89981,
+  "full": {
+    "checked": 51861,
+    "false_negative": 0,
+    "false_positive": 199,
+    "geometry": 51822,
+    "proposals": 195923,
+    "proxy": 51562,
+    "valid": 51363
+  },
+  "shorter": {
+    "checked": 38120,
+    "false_negative": 0,
+    "false_positive": 140,
+    "geometry": 38074,
+    "proposals": 232292,
+    "proxy": 37711,
+    "valid": 37571
+  },
+  "source": "2370018b1259708edd80bb0f3bf07778999e15940fb658ba6e2e356e70b9a14b",
+  "unique_checks": 89973
+}

@@ -1,0 +1,362 @@
+{
+  "code": "e9015c400cfbb4b22c9295b8dc538b68ff9b856d98ce693fb51f86f1dfc746fe",
+  "results": {
+    "cross": {
+      "joint": {
+        "cases": 3521,
+        "hits": 2134,
+        "misses": {
+          "moved_near_but_invalid": 8,
+          "near_in_48": 73,
+          "near_mode_before_motion": 6,
+          "no_near_placement": 185,
+          "only_in_pool": 229,
+          "only_shorter_search": 222,
+          "other_top5": 609,
+          "other_top9": 55
+        },
+        "transitions": {
+          "checks_of_five": {
+            "after": 2743,
+            "before": 2758,
+            "gained": 0,
+            "lost": 15
+          },
+          "checks_of_leader": {
+            "after": 2115,
+            "before": 2122,
+            "gained": 0,
+            "lost": 7
+          },
+          "checks_of_nine": {
+            "after": 2798,
+            "before": 2814,
+            "gained": 0,
+            "lost": 16
+          },
+          "checks_of_selection": {
+            "after": 2134,
+            "before": 2140,
+            "gained": 0,
+            "lost": 6
+          },
+          "distinct_modes": {
+            "after": 2739,
+            "before": 2994,
+            "gained": 0,
+            "lost": 255
+          },
+          "initial_filter": {
+            "after": 2994,
+            "before": 3333,
+            "gained": 0,
+            "lost": 339
+          },
+          "motion_of_five": {
+            "after": 2758,
+            "before": 2676,
+            "gained": 92,
+            "lost": 10
+          },
+          "motion_of_leader": {
+            "after": 2122,
+            "before": 2051,
+            "gained": 76,
+            "lost": 5
+          },
+          "motion_of_nine": {
+            "after": 2814,
+            "before": 2739,
+            "gained": 88,
+            "lost": 13
+          },
+          "other_lists": {
+            "after": 3020,
+            "before": 2798,
+            "gained": 222,
+            "lost": 0
+          },
+          "selected_motion": {
+            "after": 2140,
+            "before": 2072,
+            "gained": 73,
+            "lost": 5
+          },
+          "switch": {
+            "after": 2134,
+            "before": 2115,
+            "gained": 33,
+            "lost": 14
+          }
+        }
+      },
+      "strict": {
+        "cases": 3521,
+        "hits": 972,
+        "misses": {
+          "moved_near_but_invalid": 3,
+          "near_in_48": 679,
+          "near_mode_before_motion": 45,
+          "no_near_placement": 1057,
+          "only_in_pool": 317,
+          "only_shorter_search": 268,
+          "other_top5": 169,
+          "other_top9": 11
+        },
+        "transitions": {
+          "checks_of_five": {
+            "after": 1141,
+            "before": 1145,
+            "gained": 0,
+            "lost": 4
+          },
+          "checks_of_leader": {
+            "after": 965,
+            "before": 967,
+            "gained": 0,
+            "lost": 2
+          },
+          "checks_of_nine": {
+            "after": 1152,
+            "before": 1156,
+            "gained": 0,
+            "lost": 4
+          },
+          "checks_of_selection": {
+            "after": 972,
+            "before": 974,
+            "gained": 0,
+            "lost": 2
+          },
+          "distinct_modes": {
+            "after": 1013,
+            "before": 2021,
+            "gained": 0,
+            "lost": 1008
+          },
+          "initial_filter": {
+            "after": 2021,
+            "before": 2389,
+            "gained": 0,
+            "lost": 368
+          },
+          "motion_of_five": {
+            "after": 1145,
+            "before": 1003,
+            "gained": 204,
+            "lost": 62
+          },
+          "motion_of_leader": {
+            "after": 967,
+            "before": 849,
+            "gained": 150,
+            "lost": 32
+          },
+          "motion_of_nine": {
+            "after": 1156,
+            "before": 1013,
+            "gained": 206,
+            "lost": 63
+          },
+          "other_lists": {
+            "after": 1420,
+            "before": 1152,
+            "gained": 268,
+            "lost": 0
+          },
+          "selected_motion": {
+            "after": 974,
+            "before": 857,
+            "gained": 151,
+            "lost": 34
+          },
+          "switch": {
+            "after": 972,
+            "before": 965,
+            "gained": 10,
+            "lost": 3
+          }
+        }
+      }
+    },
+    "redock": {
+      "joint": {
+        "cases": 948,
+        "hits": 706,
+        "misses": {
+          "moved_near_but_invalid": 4,
+          "near_in_48": 19,
+          "near_mode_before_motion": 0,
+          "no_near_placement": 52,
+          "only_in_pool": 21,
+          "only_shorter_search": 26,
+          "other_top5": 111,
+          "other_top9": 9
+        },
+        "transitions": {
+          "checks_of_five": {
+            "after": 817,
+            "before": 821,
+            "gained": 0,
+            "lost": 4
+          },
+          "checks_of_leader": {
+            "after": 706,
+            "before": 708,
+            "gained": 0,
+            "lost": 2
+          },
+          "checks_of_nine": {
+            "after": 826,
+            "before": 830,
+            "gained": 0,
+            "lost": 4
+          },
+          "checks_of_selection": {
+            "after": 706,
+            "before": 708,
+            "gained": 0,
+            "lost": 2
+          },
+          "distinct_modes": {
+            "after": 811,
+            "before": 861,
+            "gained": 0,
+            "lost": 50
+          },
+          "initial_filter": {
+            "after": 861,
+            "before": 895,
+            "gained": 0,
+            "lost": 34
+          },
+          "motion_of_five": {
+            "after": 821,
+            "before": 803,
+            "gained": 18,
+            "lost": 0
+          },
+          "motion_of_leader": {
+            "after": 708,
+            "before": 681,
+            "gained": 27,
+            "lost": 0
+          },
+          "motion_of_nine": {
+            "after": 830,
+            "before": 811,
+            "gained": 19,
+            "lost": 0
+          },
+          "other_lists": {
+            "after": 852,
+            "before": 826,
+            "gained": 26,
+            "lost": 0
+          },
+          "selected_motion": {
+            "after": 708,
+            "before": 682,
+            "gained": 26,
+            "lost": 0
+          },
+          "switch": {
+            "after": 706,
+            "before": 706,
+            "gained": 7,
+            "lost": 7
+          }
+        }
+      },
+      "strict": {
+        "cases": 948,
+        "hits": 398,
+        "misses": {
+          "moved_near_but_invalid": 1,
+          "near_in_48": 179,
+          "near_mode_before_motion": 4,
+          "no_near_placement": 230,
+          "only_in_pool": 33,
+          "only_shorter_search": 49,
+          "other_top5": 53,
+          "other_top9": 1
+        },
+        "transitions": {
+          "checks_of_five": {
+            "after": 451,
+            "before": 452,
+            "gained": 0,
+            "lost": 1
+          },
+          "checks_of_leader": {
+            "after": 396,
+            "before": 397,
+            "gained": 0,
+            "lost": 1
+          },
+          "checks_of_nine": {
+            "after": 452,
+            "before": 453,
+            "gained": 0,
+            "lost": 1
+          },
+          "checks_of_selection": {
+            "after": 398,
+            "before": 399,
+            "gained": 0,
+            "lost": 1
+          },
+          "distinct_modes": {
+            "after": 393,
+            "before": 660,
+            "gained": 0,
+            "lost": 267
+          },
+          "initial_filter": {
+            "after": 660,
+            "before": 702,
+            "gained": 0,
+            "lost": 42
+          },
+          "motion_of_five": {
+            "after": 452,
+            "before": 392,
+            "gained": 64,
+            "lost": 4
+          },
+          "motion_of_leader": {
+            "after": 397,
+            "before": 350,
+            "gained": 49,
+            "lost": 2
+          },
+          "motion_of_nine": {
+            "after": 453,
+            "before": 393,
+            "gained": 64,
+            "lost": 4
+          },
+          "other_lists": {
+            "after": 501,
+            "before": 452,
+            "gained": 49,
+            "lost": 0
+          },
+          "selected_motion": {
+            "after": 399,
+            "before": 354,
+            "gained": 47,
+            "lost": 2
+          },
+          "switch": {
+            "after": 398,
+            "before": 396,
+            "gained": 4,
+            "lost": 2
+          }
+        }
+      }
+    }
+  },
+  "training": "71b17218f0abfe70f62306ca74de6b47dc6937e039a487217acf891f2521bc69"
+}

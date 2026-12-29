@@ -15,4 +15,3 @@ Test three mechanisms separately.
 * **Agreement.** Preserve both the original and moved placements as alternatives. Test how much agreement crosses the two score lists, giving each list equal mass. Compare picking the most supported placement with retaining the original top five alternatives and changing only which proposal leads.
 
 Use the original correction, selector and fixed Balance decision wherever applicable. Require an exact reproduction of unmodified Truss and Balance on all 4,469 examples. Record the number of moved proposals. Compare final geometry with both baselines. Run the full physical tests on the case and protein-group leaders among variants improving both Balance measures. If none improve both, publish the geometric results and keep the stronger prior candidate. Never replace an earlier physical result by a geometry-only comparison.
-

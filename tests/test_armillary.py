@@ -2471,5 +2471,39 @@ class BluehourTest(unittest.TestCase):
         self.assertAlmostEqual(p.sum(), 1.0)
 
 
+class AnonymousResultsTest(unittest.TestCase):
+    def test_disagreements_are_joint_successes_in_the_ledger(self):
+        import gzip
+        import json
+
+        folder = (
+            Path(__file__).resolve().parents[1] / "research" / "armillary" / "evidence"
+        )
+        data = json.loads((folder / "dissent.json").read_text())
+        with gzip.open(folder / "groups.json.gz", "rt") as stream:
+            report = json.load(stream)
+        self.assertTrue(data["diagnostic"])
+        index = {
+            (r["study"], r["method"]): r["paired"]
+            for r in report["rows"]
+            if r["kind"] == "prediction"
+        }
+        for key in ("cross", "redock"):
+            v = np.array(data[key]["by_group"])
+            size = np.array(report["groups"][key])[:, 0]
+            np.testing.assert_array_equal(v.sum(1), size)
+            np.testing.assert_array_equal(v.sum(0), data[key]["totals"])
+            self.assertTrue(np.all(v >= 0))
+            for j, label in enumerate(("first", "second"), 1):
+                family, tag = data[label]
+                hit = np.array(index["hairspring-" + family, tag][key])[:, 0]
+                np.testing.assert_array_equal(hit, v[:, j] + v[:, 3])
+            self.assertEqual(data[key]["any_count"], int(v[:, 1:].sum()))
+            self.assertAlmostEqual(
+                data[key]["any_mean"], np.mean(v[:, 1:].sum(1) / size)
+            )
+        self.assertEqual(data["cross"]["totals"], [1135, 182, 180, 2024])
+
+
 if __name__ == "__main__":
     unittest.main()

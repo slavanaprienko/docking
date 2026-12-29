@@ -19,6 +19,43 @@ from research.rapids import channel
 from . import capsule
 
 
+def measured(truth, query, xyz):
+    """Cache the first successful graph match for one ligand in a fixed frame.
+
+    Use PoseBusters' own normalization on graph mismatch. If a transformed
+    query changes its indices or needs tautomer repair, take the full path.
+    Independently check a member from each search and the entire Reach list.
+    """
+    from posebusters.tools.molecules import remove_all_charges_and_hydrogens
+
+    ref = Chem.RemoveHs(truth, sanitize=False)
+    graph = Chem.RemoveHs(channel.frozen_graph(query), sanitize=False)
+    try:
+        rdMolAlign.CalcRMS(ref, graph, symmetrizeConjugatedTerminalGroups=True)
+    except RuntimeError:
+        transformed = remove_all_charges_and_hydrogens(Chem.Mol(graph))
+        ref = remove_all_charges_and_hydrogens(Chem.Mol(ref))
+        if transformed.GetNumAtoms() != graph.GetNumAtoms() or not np.array_equal(
+            transformed.GetConformer().GetPositions(),
+            graph.GetConformer().GetPositions(),
+        ):
+            return None
+        graph = transformed
+    if graph.GetNumAtoms() != xyz.shape[1]:
+        return None
+    conf = graph.GetConformer()
+    try:
+        out = np.empty(len(xyz))
+        for j, pose in enumerate(np.round(xyz.astype(np.float64, copy=False), 4)):
+            conf.SetPositions(pose)
+            out[j] = rdMolAlign.CalcRMS(
+                ref, graph, symmetrizeConjugatedTerminalGroups=True
+            )
+        return out
+    except (RuntimeError, ValueError):
+        return None
+
+
 def nominal(mol, xyz, target):
     q = Chem.Mol(mol)
     ref = Chem.Mol(mol)
@@ -68,10 +105,20 @@ def one(job):
     if heavy != atoms:
         raise ValueError("Wrong graph mapping")
     truth = Chem.MolFromMolBlock(raw.decode(), sanitize=False, removeHs=False)
-    d = np.asarray(channel.measured(truth, mol, data["xyz"]))
+    d = measured(truth, mol, data["xyz"])
     a, b = data["counts"][:2]
     y = nominal(mol, data["xyz"][a : a + b], target)
     u, v = prev["offset"][j : j + 2]
+    probe = np.cumsum(data["counts"]) - 1
+    fallback = (
+        d is None
+        or not np.array_equal(prev["d"][u:v], d[a : a + b])
+        or not np.array_equal(
+            d[probe], channel.measured(truth, mol, data["xyz"][probe])
+        )
+    )
+    if fallback:
+        d = np.asarray(channel.measured(truth, mol, data["xyz"]))
     delta = np.max(abs(prev["d"][u:v] - d[a : a + b]))
     if (
         b != v - u
@@ -82,7 +129,13 @@ def one(job):
     ):
         raise ValueError(f"Registration mismatch on index {j} ({delta})")
     saved = capsule.put(out, j, d=d, y=y)
-    return dict(**saved, case=r["sha256"], error=float(delta), poses=r["poses"])
+    return dict(
+        **saved,
+        case=r["sha256"],
+        error=float(delta),
+        poses=r["poses"],
+        fallback=fallback,
+    )
 
 
 def run(kit, controls, folder, out, workers, stream=False):

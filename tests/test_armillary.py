@@ -86,5 +86,128 @@ class MeridianTest(unittest.TestCase):
         np.testing.assert_allclose(ref, other)
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._asterism")
+    and find_spec("docking.keystone._trellis"),
+    "Build Asterism and Truss",
+)
+class FragmentTest(unittest.TestCase):
+    def test_torsion_does_not_change_start_identity(self):
+        from research.armillary.asterism import bodies, families, fixed_pairs
+
+        edge = [[1], [0, 2], [1, 3], [2]]
+        turns = [[1, 2, 0, 3, 3, 2, 3]]
+        x = np.array([[0, 1, 0], [0, 0, 0], [1, 0, 0], [1, 1, 0]], float)
+        y = x.copy()
+        y[3] = [1.0, 0.0, -1.0]
+        z = y.copy()
+        z[0, 1] = 1.03
+        mask = fixed_pairs(4, turns)
+        np.testing.assert_array_equal(bodies(edge, turns), [0, 0, 1, 1])
+        np.testing.assert_array_equal(families([x, y, z], mask), [0, 0, 1])
+        np.testing.assert_array_equal(families([x, y, z]), [0, 1, 2])
+
+    def test_a_ring_cannot_be_assembled_from_two_votes(self):
+        from research.armillary.asterism import Query
+
+        x = np.zeros((1, 4, 3))
+        left = x[0].copy()
+        left[:2, 1] += 10
+        right = x[0].copy()
+        right[2:, 1] -= 10
+        xyz = np.tile([left, right], (6, 1, 1))
+        q = Query(
+            np.arange(4)[None],
+            np.array([0] * 4),
+            np.ones(4),
+            np.zeros(4),
+            np.array([0, 0, 1, 2, 1, 3]),
+        )
+        v = q.evidence(x, xyz, np.ones(12), np.full(6, 2)).reshape(4, 2, 8, 3)
+        self.assertAlmostEqual(v[0, 1, 1, 0], 1.0)
+        self.assertLess(v[0, 1, 4, 0], 1e-5)
+        copied = q.evidence(x, np.repeat(xyz, 17, 0), np.ones(204), np.full(6, 34))
+        np.testing.assert_allclose(v.ravel(), copied.ravel())
+
+    def test_independent_shapes_and_graph_maps(self):
+        from research.armillary.asterism import Query
+
+        x = np.array([[[0.0, 1, 2], [0.0, 0, -3]]])
+        q = Query(
+            np.array([[0, 1], [1, 0]]),
+            np.zeros(2),
+            np.ones(2),
+            np.zeros(2),
+            np.array([0, 0, 1, 2, 1, 3]),
+        )
+        xyz = np.repeat(x, 6, axis=0)[:, ::-1].copy()
+        xyz[2:] += 25
+        v = q.evidence(x, xyz, np.zeros(6), np.ones(6, dtype=int)).reshape(4, 2, 8, 3)
+        self.assertAlmostEqual(v[0, 0, 0, 0], 2 / 6)
+        self.assertAlmostEqual(v[0, 1, 0, 0], 1 / 4)
+        self.assertAlmostEqual(v[0, 1, 0, 2], 0.0)
+        self.assertAlmostEqual(v[0, 0, 0, 2], 1.0)
+        r = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])
+        w = q.evidence(x @ r - 4, xyz @ r - 4, np.zeros(6), np.ones(6, dtype=int))
+        np.testing.assert_allclose(w.ravel(), v.ravel())
+
+
+@unittest.skipUnless(
+    find_spec("research.armillary._asterism")
+    and find_spec("docking.keystone._chime")
+    and find_spec("research.armillary._meridian"),
+    "Build research inference extensions",
+)
+class DoubleExclusionTest(unittest.TestCase):
+    def test_every_score_excludes_two_folds_and_both_purges(self):
+        from types import SimpleNamespace
+        from research.armillary import azimuth, equinox
+
+        names = list("abcdefghij")
+        held = {i: j // 2 + 1 for j, i in enumerate(names)}
+        folds = []
+        for k in range(1, 6):
+            check = [i for i in names if held[i] == k]
+            train = [i for i in names if i not in check and i != names[2 * k % 10]]
+            folds.append((train, check))
+        t = SimpleNamespace(ids=names, folds=folds)
+        eq = equinox.memberships(t)
+        self.assertEqual(sum(map(len, eq.values())), 10)
+        links = azimuth.links(t, dict(member=list(held.values())))
+        for i, block in zip(names, links, strict=True):
+            for k, pair in block:
+                fit, check = equinox.split(t, pair)
+                self.assertNotIn(i, fit)
+                self.assertIn(i, check)
+                self.assertFalse(set(fit) & set(folds[k - 1][1]))
+                self.assertTrue(set(fit) <= set(folds[held[i] - 1][0]))
+                self.assertTrue(set(fit) <= set(folds[k - 1][0]))
+                self.assertEqual(set(pair), {k, held[i]})
+
+    def test_held_labels_and_unchecked_hits_cannot_be_used(self):
+        from types import SimpleNamespace
+        from research.armillary import bezel, sundial
+
+        s = SimpleNamespace(
+            grid=np.arange(8).reshape(2, 4),
+            y=np.array([0, 1, 0, 0, -1, -1, -1, -1]),
+            weight=np.ones(2),
+        )
+        with self.assertRaises(ValueError):
+            bezel.comparisons(s, np.array([1]), [0, 1], "first")
+        x = bezel.comparisons(s, np.array([0]), [0, 1, 2, 3], "pair")
+        self.assertEqual(len(x[0]), 3)
+        self.assertAlmostEqual(x[-1].sum(), 1.0)
+        with self.assertRaises(ValueError):
+            sundial.decode([[2.0, None]])
+        _, v = sundial.decode([[2.0, 0], [1.0, 1], [2.0004, 0], [3.0, None]])
+        np.testing.assert_array_equal(v, [True, False, False, False])
+        with self.assertRaises(ValueError):
+            sundial.align(np.array([0, 2, 1]))
+        np.testing.assert_array_equal(
+            sundial.align(np.array([0, 0, 1, 2, 2])), [0, 1, 9, 13, 14]
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

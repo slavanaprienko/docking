@@ -1267,5 +1267,39 @@ class LibrationTest(unittest.TestCase):
             clockwork.budgets({"c": 3100})
 
 
+@unittest.skipUnless(find_spec("research.armillary._sundog"), "Build Sundog first")
+class CaliperTest(unittest.TestCase):
+    def test_frame_and_reindexing(self):
+        from research.armillary import caliper
+
+        rng = np.random.default_rng(952)
+        x = rng.normal(size=(7, 9, 3)) * 2.5
+        box = np.array([[0.7, -2.0, 1.9], [14.0, 12.0, 16.0]])
+        f = caliper.measure(x, box)
+        self.assertEqual(f.shape, (len(x), 35))
+        signs = np.array([1, -1, -1])
+        order = np.array([2, 0, 1])
+        y = x[:, ::-1, order] * signs + 10
+        b = np.stack([box[0, order] * signs + 10, box[1, order]])
+        np.testing.assert_allclose(f, caliper.measure(y, b), atol=1.0e-5, rtol=1.0e-6)
+        cube = caliper.measure(x, box, "cube")
+        np.testing.assert_allclose(f[:, :10], cube[:, :10])
+        self.assertGreater(np.abs(f - cube).sum(), 0.0)
+        self.assertFalse(np.array_equal(f, caliper.measure(x, box, "shift")))
+
+    def test_distinguishes_mass_center_from_opposite_edges(self):
+        from research.armillary import caliper
+
+        x = np.array([[[-3.0, 0, 0], [-2.0, 0, 0], [3.0, 0, 0]]])
+        y = x - x.mean(1, keepdims=True)
+        f = caliper.measure(
+            np.concatenate([x, y]), np.array([[0.0, 0, 0], [20.0, 20, 20.0]])
+        )
+        self.assertAlmostEqual(f[0, 0], 2 / 3, places=6)
+        self.assertAlmostEqual(f[1, 0], 0.0, places=6)
+        self.assertAlmostEqual(f[0, 5], 0.0, places=6)
+        self.assertAlmostEqual(f[1, 5], 2 / 3, places=6)
+
+
 if __name__ == "__main__":
     unittest.main()

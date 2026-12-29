@@ -590,3 +590,13 @@ python -m research.armillary.atlas armillary.html
 ```
 
 Open the resulting file in a browser. All the data are in the file. The viewer requires no server or external scripts.
+
+## Check which model qualified
+
+Run this check from the repository root with NumPy installed. It uses the anonymous counts in [evidence](evidence/) and needs no structures, experimental poses or trained model.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m research.armillary.audit
+```
+
+The audit rebuilds the three CSV files, checks the correspondence between distance counts and physical verdicts in each group, and verifies that every model that could still qualify after the distance screen received physical checks. It recalculates the order of the qualifying predictions from exact group fractions and compares it with the saved decision. This verifies the arithmetic and selection from the published aggregates. Checking individual coordinates requires the training inputs and the full procedure above.

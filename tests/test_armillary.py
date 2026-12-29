@@ -2701,5 +2701,54 @@ class AurigaTest(unittest.TestCase):
                 self.assertEqual(names[method + "." + key], width)
 
 
+class PublicAuditTest(unittest.TestCase):
+    def test_distance_is_only_an_upper_bound(self):
+        from research.armillary import audit
+
+        counts = {"cross": [[2240, 972, 100]], "redock": [[700, 210, 2]]}
+        groups = {"cross": [[3200, 1]], "redock": [[1000, 1]]}
+        row = dict(coefficients=999, paired=counts)
+        self.assertTrue(audit.possible(row, groups, 0.68))
+        self.assertFalse(audit.possible(row, groups, 0.71))
+        audit.compare(
+            row, dict(coefficients=999, paired={**counts, "cross": [[2228, 970, 101]]})
+        )
+        # A rejected pose within 1 Å must also be rejected within 2 Å.
+        for invalid in ([2240, 971, 100], [2241, 972, 100], [2235, 973, 100]):
+            with self.assertRaises(ValueError):
+                audit.compare(
+                    row, dict(coefficients=999, paired={**counts, "cross": [invalid]})
+                )
+        with self.assertRaises(ValueError):
+            audit.compare(row, dict(row, coefficients=1000))
+
+    def test_ranking_recalculates_exact_group_means(self):
+        from research.armillary import audit
+
+        groups = {"cross": [[1000000, 1], [1000001, 2]]}
+        data = dict(
+            groups=groups,
+            rows=[
+                {"paired": {"cross": [[0, 0, 0], [1, 0, 1]]}},
+                {"paired": {"cross": [[1, 0, 1], [0, 0, 0]]}},
+                {"paired": {"cross": [[1, 1, 1], [1, 1, 1]]}},
+            ],
+        )
+        a = dict(
+            study="demo",
+            method="a",
+            gate=True,
+            kind="prediction",
+            cross_valid=1,
+            cross_within_1=0,
+            coefficients=1,
+        )
+        b = dict(a, method="b")
+        c = dict(a, method="c", gate=False, kind="coverage")
+        self.assertEqual(audit.rank(data, [a, b, c]), [b, a])
+        with self.assertRaises(ValueError):
+            audit.rank(data, [a, b, dict(c, gate=True)])
+
+
 if __name__ == "__main__":
     unittest.main()

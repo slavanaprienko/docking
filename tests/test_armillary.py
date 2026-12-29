@@ -2202,5 +2202,53 @@ class RheaTest(unittest.TestCase):
         self.assertEqual(items["agree.planes"], (0, 5, 4096))
 
 
+class PairedSearchTest(unittest.TestCase):
+    def test_union_reproduces_two_full_lists_with_ties(self):
+        from research.armillary import castor
+
+        rng = np.random.default_rng(27)
+        parts = []
+        indices = []
+        for i in range(3):
+            scores = rng.integers(0, 25, (2, 120)).astype(float)
+            xyz = rng.normal(size=(120, 5, 3))
+            x = rng.normal(size=(120, 693)).astype("f")
+            block = castor.sparse(xyz, x, np.full(6, 20), scores, castor.lists(scores))
+            parts.append(scores)
+            ids = block["ids"]
+            indices.append(ids + 120 * i)
+            np.testing.assert_array_equal(block["xyz"], xyz[ids])
+            np.testing.assert_array_equal(block["x"].T, x[ids])
+        full = np.concatenate(parts, axis=1)
+        keep = np.concatenate(indices)
+        np.testing.assert_array_equal(
+            keep[castor.lists(full[:, keep])], castor.lists(full)
+        )
+        with self.assertRaises(ValueError):
+            castor.sparse(xyz, x, np.full(6, 20), scores, castor.lists(scores) + 1)
+
+    def test_shape_choice_and_repeat_share_only_seeds(self):
+        from types import SimpleNamespace
+        from research.armillary import pollux
+        from docking.keystone import truss
+
+        s = SimpleNamespace(edges=[[], [], []], symmetry=[np.arange(3)], hinges=[])
+        start = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0]], float)
+        original = {k: start for k, _ in truss.CONFIG.values()}
+        same, n = pollux.choose(s, original, [])
+        self.assertEqual(n, 0)
+        for key, (shape, setup) in pollux.REPEAT.items():
+            np.testing.assert_array_equal(same[key], original[shape])
+            self.assertEqual(setup, pollux.EXTRA[key][1])
+            self.assertNotEqual(setup["seed"], truss.CONFIG[key][1]["seed"])
+            self.assertEqual({**setup, "seed": 0}, {**truss.CONFIG[key][1], "seed": 0})
+        xyz, count = pollux.choose(
+            s, original, [(1, 0, start), (1.5, 0, 2 * start), (7, 0, 5 * start)]
+        )
+        self.assertEqual(count, 2)
+        np.testing.assert_allclose(xyz["reach"], 2 * (start - start.mean(0)))
+        self.assertLess(max(abs(v).max() for v in xyz.values()), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

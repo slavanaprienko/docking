@@ -2505,5 +2505,68 @@ class AnonymousResultsTest(unittest.TestCase):
         self.assertEqual(data["cross"]["totals"], [1135, 182, 180, 2024])
 
 
+class MoonbowTest(unittest.TestCase):
+    def test_fixed_counts_and_fallback(self):
+        from research.armillary import moonbow, moonpool
+
+        self.assertEqual(len(moonbow.counts()), 73)
+        self.assertEqual(max(moonbow.counts().values()), 4096)
+        self.assertEqual(moonpool.groups(True), ("o", "r", "or"))
+        self.assertEqual(len(moonpool.groups(False)), 7)
+        for shared in (True, False):
+            for _, name, rule, _ in moonbow.recipe():
+                key = moonpool.unique(name, shared)
+                composition = moonbow.composition(key, rule)
+                self.assertAlmostEqual(sum(w for _, w in composition), 1)
+                self.assertEqual(len({k for k, _ in composition}), len(composition))
+                self.assertTrue(
+                    all(w > 0 and k in moonpool.groups(shared) for k, w in composition)
+                )
+        self.assertEqual(
+            dict(moonbow.composition("orc", "combine")),
+            {"orc": 0.5, "or": 1 / 6, "oc": 1 / 6, "rc": 1 / 6},
+        )
+        with self.assertRaises(ValueError):
+            moonpool.unique("oX", False)
+
+    def test_robust_mass_favors_two_independent_blocks(self):
+        from research.armillary import moonbow
+
+        # Three different spatial clusters. The leading cluster has support in
+        # one subset only. The second has modest support in both subsets.
+        x = np.array([0.0, 20.0, 20.0, 40.0])
+        d2 = (x[:, None] - x) ** 2
+        p = [np.array([0.8, 0.2]), np.array([0.44, 0.56])]
+        (a, b), mass = moonbow.merge(d2, p, [0.5, 0.5])
+        self.assertEqual(a, 0)
+        self.assertIn(b, (1, 2))
+        np.testing.assert_allclose(mass, [0.4, 0.1, 0.22, 0.28])
+        for v in ([0.5, -0.5], [0.5, 0.4], [0.5], [np.nan, 0.5]):
+            with self.assertRaises(ValueError):
+                moonbow.merge(d2, p, v)
+        with self.assertRaises(ValueError):
+            moonbow.merge(d2[:-1], p, [0.5, 0.5])
+
+    def test_joint_masks_short_lists_and_normalizes(self):
+        from research.armillary import moonbow
+
+        rng = np.random.default_rng(94)
+        for a, b in ((1, 1), (3, 2), (1, 9), (5, 7), (9, 9)):
+            xyz = rng.normal(size=(a + b, 4, 3))
+            degree = (xyz[:, None] - xyz[None, :]) ** 2
+            pair = np.zeros((3, a + b, a + b), "f")
+            pair[0] = degree.sum(3).mean(2)
+            table = rng.normal(size=(a + b, 358))
+            w = np.zeros(415)
+            _, j, p = moonbow.learned(xyz, table, (a, 0, 0), pair, w)
+            self.assertIn(j, range(a + b))
+            np.testing.assert_allclose(p, np.full(a + b, 1 / (a + b)))
+            w[358] = np.log(2)
+            _, _, p = moonbow.learned(xyz, table, (a, 0, 0), pair, w)
+            np.testing.assert_allclose(
+                p, np.r_[np.ones(a), np.full(b, 2)] / (a + 2 * b)
+            )
+
+
 if __name__ == "__main__":
     unittest.main()

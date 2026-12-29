@@ -514,12 +514,30 @@ then
 fi
 ```
 
+## Combine both placement scores and independent searches
+
+[Moonbow](MOONBOW.md) uses the same four fitted choices across search subsets. `moonrise` seals the joint weights, fitting memberships and original pose hashes from the six searches. It needs the complete Twilight study. The subsequent two steps use that file and the earlier Castor and Pollux outputs. Neither reads the experimental ligand coordinates. Moonbow requires four unchanged control predictions on each of the 4,469 cases.
+
+```sh
+model moonrise "$KIT" "$R" "$R/moonrise.json"
+model moonpool "$KIT" "$R" "$R/moonpool" --workers "$WORKERS"
+model moonbow "$KIT" "$R" "$R/moonbow" --workers "$WORKERS"
+score ruler "$KIT" "$R" "$R/moonbow" "$R/moonbow-dist" --workers "$WORKERS"
+model umbriel "$KIT" "$R" "$R/moonbow" "$R/moonbow-dist" "$R/moonbow-stats.json" \
+    --controls balance residual planes joint --out "$R/hairspring-moonbow"
+if test -f "$R/hairspring-moonbow/manifest.json"
+then
+    score daybreak "$KIT" "$R" "$R/hairspring-moonbow" "$R/moonbow-checks" --workers "$WORKERS"
+    model daybreak "$KIT" "$R" "$R/hairspring-moonbow" "$R/moonbow-checks" --analysis "$TRAIN" hairspring-moonbow
+fi
+```
+
 ## Verify that the comparisons are complete
 
 `pennant` checks the numerical criteria against the anonymous counts and then verifies each eligible row against the original physical comparison. It requires every study above, including all trials that advanced to physical checks. The output records an empty selection if no model qualifies. Run this on the model worker before opening validation.
 
 ```sh
-model pennant "$KIT" "$R" "$R/selection.json" --add bluehour
+model pennant "$KIT" "$R" "$R/selection.json" --add bluehour moonbow
 ```
 
 ## Recount the tables without structures

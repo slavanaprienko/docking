@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>First poses across protein groups · Headwaters 1.0</title>
+<style>
+:root{--ink:#162f38;--faded:#486069;--sea:#006a5b;--paper:#f6f6f0;--rule:#ccd7d1;--rust:#ae4928;--foam:#e4f2eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1220px,94%);margin:0 auto 56px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--ink);gap:12px}
+.kicker,header{font-weight:700;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:var(--sea)}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.035em}
+h1{margin:25px 0 10px;font-size:clamp(32px,4vw,48px)}
+h2{margin:0 0 12px;font-size:28px}
+p{margin:8px 0;max-width:90ch}
+button,select,input{font:inherit;color:inherit;border:1px solid #afbfba;border-radius:5px;background:#fff;padding:7px 12px;max-width:100%}
+select,input{min-height:39px}
+button,select{cursor:pointer}
+button:hover,select:hover{background:var(--foam)}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ink);color:white;border-color:var(--ink)}
+button:disabled{opacity:.52;cursor:auto}
+:focus-visible{outline:3px solid #c87921;outline-offset:2px}
+.flex,.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flex{justify-content:space-between;margin:20px 0 12px}
+.filters{margin:8px 0 12px;align-items:end}
+label{display:grid;gap:4px;font-size:13px;font-weight:600}
+label:first-child{flex:1;min-width:min(250px,100%)}
+label>*{font-size:14px;font-weight:400}
+.panel{border:1px solid var(--rule);background:#fff;border-radius:9px;display:grid;grid-template-columns:1fr 1.6fr;margin-bottom:26px}
+.panel>div{padding:20px;min-width:0}
+.panel>div+div{border-left:1px solid var(--rule)}
+#method{overflow-wrap:anywhere;letter-spacing:-.02em;margin:7px 0 12px;font-size:clamp(19px,2.2vw,27px);font-weight:600;line-height:1.17}
+#mean{font:46px/1.15 Georgia;color:var(--sea)}
+#diff{font-weight:650}
+#compare{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+#chart{width:100%;display:block;margin:12px 0 3px}
+.small,#legend,footer{font-size:13px;color:var(--faded)}
+#detail{font-size:13px;font-weight:600;min-height:20px}
+#chart text{font:13px system-ui,sans-serif;fill:var(--faded)}
+#chart rect:hover,#chart rect:focus{stroke:var(--ink);stroke-width:1.5}
+table{border-collapse:collapse;min-width:850px;width:100%;font-size:14px;text-align:right;background:#fff}
+th,td{padding:10px;border-bottom:1px solid var(--rule)}
+th{white-space:nowrap;background:#edf0eb}
+td:first-child,th:first-child{text-align:left}
+td:first-child{width:34%;overflow-wrap:anywhere;max-width:400px}
+td:first-child small{display:block;color:var(--faded)}
+td button{padding:0;border:0;text-align:left;color:var(--sea);text-decoration:underline;text-underline-offset:3px;background:transparent;overflow-wrap:anywhere;font-weight:600}
+tr.current{background:var(--foam);box-shadow:inset 3px 0 var(--sea)}
+td:nth-child(3){font-weight:700}
+.wrap{overflow:auto;border:1px solid var(--rule);border-radius:7px}
+#pager{margin:10px 0}
+#picker{display:flex;flex-wrap:wrap;gap:4px}
+#legend{margin-bottom:8px}
+#baseline{font-size:14px}
+footer{border-top:1px solid var(--rule);padding-top:12px;margin-top:22px}
+@media(max-width:780px){
+ .panel{grid-template-columns:1fr}
+ .panel>div{padding:15px}
+ .panel>div+div{border-left:0;border-top:1px solid var(--rule)}
+ #chart text{font-size:18px}
+ header{font-size:10px}
+ .filters label{flex:1 1 140px}
+ .filters input{width:100%}
+}
+</style>
+<main>
+<header><span>Docking &nbsp; / &nbsp; Armillary</span><span>Headwaters 1.0 · Training folds</span></header>
+<h1>Which methods improved first-pose recovery?</h1>
+<p>Compare box-only CPU docking methods with Truss on the same cases. A hit requires a first pose within 2 Å of the experimental coordinates that passes all 20 physical checks. Each protein group counts equally.</p>
+<div class="flex"><div id="picker" role="group" aria-label="Task"><button id="cross">Cross-docking</button><button id="redock">Redocking</button></div><span id="baseline"></span></div>
+<section class="panel" aria-label="Selected method" id="selected" tabindex="-1">
+<div><div class="kicker" id="study"></div><div id="method"></div>
+<div id="mean"></div><div class="small" id="caption"></div>
+<div id="compare"><div id="diff"></div><div id="interval" class="small"></div></div><p id="hits"></p></div>
+<div><b>Change from Truss by protein group</b> <span class="small">(percentage points)</span>
+<div class="small" id="groups"></div>
+<svg viewBox="0 0 600 188" id="chart" role="group" aria-label="Paired recovery changes in percentage points"></svg>
+<div id="detail" aria-live="polite">Select a group to inspect its counts.</div>
+<p class="small" id="sensitivity"></p></div></section>
+<h2>Compare the methods</h2>
+<p id="legend">Select a method to inspect its results above. The table shows first-pose predictions only. The CSV also includes coverage with knowledge of the answer, shuffled controls and sensitivity analyses.</p>
+<div class="filters">
+<label>Search methods<input type="search" id="search" placeholder="Try Halley, Rhea or Truss"></label>
+<label>Study<select id="filter"><option value="">All studies</option></select></label>
+<label>Sort by<select id="sort"><option value="group_pct">Group average</option><option value="valid">Total hits</option><option value="within_1">Hits within 1 Å</option><option value="other_delta_pp">Gain excluding singletons</option><option value="parameters">Fewest coefficients</option></select></label>
+<button id="reset">Reset</button>
+</div>
+<div class="wrap" tabindex="0" role="region" aria-label="Results table">
+<table><thead><tr><th scope="col">Method</th><th scope="col">Fitted values</th><th scope="col">Group mean</th><th scope="col">Δ (points)</th><th scope="col">Hits</th><th scope="col">Within 1 Å</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Folds up</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="pager" class="flex"><span id="range" aria-live="polite"></span><div><button id="back">Previous</button> <button id="next">Next</button></div></div>
+<footer><strong>Development results</strong>
+<p>All comparisons use the five purged training folds. We tried many variants. Each paired 95% interval uses 10,000 resamples of protein groups and describes one comparison without accounting for selection. Validation and release test results are separate.</p>
+<p>A single starting conformer, receptor structure and numerical search box were available to each method. Symmetry-aware heavy-atom RMSD and all 20 PoseBusters checks apply to the same pose before external relaxation. Failed runs count as misses.</p>
+<p>This file works offline and contains only aggregate results. The public counts are in <code>research/armillary/evidence</code>.</p></footer>
+</main>
+<script id="data" type="application/json">@@ROWS@@</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const {groups,rows} = JSON.parse(byId("data").textContent);
+const base = rows.find(r => r.name==="truss" && r.study==="bounds");
+const count = n => n.toLocaleString("en-US");
+const signed = n => (n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(2);
+const label = s => s.replace(/^hairspring-/,"").replace(/^./,c=>c.toUpperCase());
+const names = [...new Set(rows.map(r=>r.study))].sort();
+const size = 15;
+let task="cross", page=0, chosen, filtered=[];
+for (const name of names) byId("filter").add(new Option(label(name)+" ("+name+")",name));
+function write(id,s){ byId(id).textContent=s }
+function chart(r){
+ const a=r[task], b=base[task], g=groups[task];
+ const points=g.map(([n,fold],i)=>({n,fold,i,change:100*(a.hits[i]-b.hits[i])/n})).sort((u,v)=>u.change-v.change || u.i-v.i);
+ const pos=points.filter(p=>p.change>0).length, neg=points.filter(p=>p.change<0).length;
+ write("groups",pos+" improved · "+(g.length-pos-neg)+" unchanged · "+neg+" declined");
+ const svg=byId("chart");svg.replaceChildren();
+ const add=(name,attrs,text)=>{
+   const el=document.createElementNS("http://www.w3.org/2000/svg",name);
+   for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+   if(text!==undefined)el.textContent=text;
+   svg.append(el);return el;
+ };
+ const span=554/g.length, limit=Math.max(10,Math.ceil(Math.max(...points.map(p=>Math.abs(p.change)))/10)*10);
+ for (const tick of [-limit,0,limit]){
+   const y=93-73*tick/limit;
+   add("line",{x1:38,x2:598,y1:y,y2:y,stroke:"#c9d8d3"});
+   add("text",{x:33,y:y+5,"text-anchor":"end"},tick);
+ }
+ const explain=p=>"Group "+(p.i+1)+" · Fold "+p.fold+" · "+a.hits[p.i]+" vs "+b.hits[p.i]+" of "+p.n+" · "+signed(p.change)+" points";
+ points.forEach((p,k)=>{
+   const h=73*p.change/limit;
+   const bar=add("rect",{x:40+k*span,y:p.change===0?91.5:93-Math.max(0,h),width:Math.max(2,span-.75),height:Math.max(3,Math.abs(h)),
+     fill:h>0?"#007c69":h<0?"#b8512a":"#adbfbd",tabindex:k===0?0:-1,role:"button","aria-label":explain(p)});
+   const describe=()=>write("detail",explain(p));
+   for (const event of ["click","mouseenter","focus"])bar.addEventListener(event,describe);
+   bar.addEventListener("keydown",e=>{
+      if(e.key==="Enter"||e.key===" "){e.preventDefault();describe();return}
+      const dir=e.key==="ArrowLeft"?-1:e.key==="ArrowRight"?1:0;
+      if(dir && points[k+dir]){e.preventDefault();bar.setAttribute("tabindex",-1);const to=svg.querySelectorAll("rect")[k+dir];to.setAttribute("tabindex",0);to.focus()}
+   });
+ });
+ write("detail","Select a group or use the arrow keys to see counts.");
+ write("sensitivity","Excluding the "+points.filter(p=>p.n===1).length+" groups with one case each, the change is "+signed(a.other_delta_pp)+" points.");
+}
+function detail(r) {
+ chosen=r;
+ const a=r[task], b=base[task], g=groups[task], n=g.reduce((s,t)=>s+t[0],0);
+ write("baseline","Truss · "+count(b.valid)+" of "+count(n)+" · "+b.group_pct.toFixed(2)+"% across "+g.length+" groups");
+ write("study",label(r.study)+" / "+count(r.parameters)+" coefficients");
+ write("method",r.name);write("mean",a.group_pct.toFixed(2)+"%");
+ write("caption","Group average · 95% interval "+a.low.toFixed(2)+"–"+a.high.toFixed(2)+"%");
+ write("diff",signed(a.delta_pp)+" points vs Truss");
+ write("interval","Paired 95% interval ["+signed(a.delta_low)+", "+signed(a.delta_high)+"]");
+ write("hits",count(a.valid)+" of "+count(n)+" hits, including "+count(a.within_1)+" within 1 Å. "+count(a.gain)+" gained and "+count(a.loss)+" lost.");
+ chart(r);
+}
+function render(){
+ const start=page*size, stop=Math.min(start+size,filtered.length);
+ const body=byId("rows");body.replaceChildren();
+ for(const r of filtered.slice(start,stop)){
+   const tr=body.insertRow(),a=r[task],first=tr.insertCell();
+   if(r===chosen)tr.className="current";
+   const link=document.createElement("button");link.textContent=r.name;
+   link.onclick=()=>{detail(r);render();byId("selected").focus();byId("selected").scrollIntoView({block:"nearest"})};
+   first.append(link);
+   const note=document.createElement("small");note.textContent=r.study;first.append(note);
+   for(const v of [count(r.parameters),a.group_pct.toFixed(2)+"%",signed(a.delta_pp),count(a.valid),count(a.within_1),a.gain,a.loss,a.folds_up+"/5"])tr.insertCell().textContent=v;
+ }
+ write("range",filtered.length?(start+1)+"–"+stop+" of "+count(filtered.length)+" comparisons":"No matching methods");
+ byId("back").disabled=page===0;byId("next").disabled=stop===filtered.length;
+}
+function refresh(){
+ const q=byId("search").value.trim().toLowerCase().split(/\s+/), filter=byId("filter").value,key=byId("sort").value;
+ filtered=rows.filter(r=>(!filter||r.study===filter)&&q.every(word=>(r.study+" "+r.name).toLowerCase().includes(word)));
+ const score=r=>key==="parameters"?-r.parameters:r[task][key];
+ filtered.sort((a,b)=>score(b)-score(a)||b[task].group_pct-a[task].group_pct||b[task].valid-a[task].valid||a.parameters-b.parameters);
+ page=0;
+ for(const t of ["cross","redock"])byId(t).setAttribute("aria-pressed",String(t===task));
+ detail(filtered[0]||base);render();
+}
+for(const t of ["cross","redock"])byId(t).onclick=()=>{task=t;refresh()};
+byId("back").onclick=()=>{if(page>0){page--;render()}};
+byId("next").onclick=()=>{if((page+1)*size<filtered.length){page++;render()}};
+for(const k of ["search","filter","sort"])byId(k).oninput=refresh;
+byId("reset").onclick=()=>{byId("search").value="";byId("filter").selectedIndex=byId("sort").selectedIndex=0;task="cross";refresh()};
+refresh();
+</script>
+</html>

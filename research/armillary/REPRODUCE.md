@@ -557,3 +557,13 @@ done
 ```
 
 The joint table uses Truss as control. Each row counts gains and losses on the same examples as that control. `prediction` denotes an implementable choice, `coverage` a choice made with knowledge of the outcome, `permutation` a shuffled comparison, and `sensitivity` a perturbation of the allowed input. In `geometry.csv` the control is the leading spatial vote before the first correction. In `motion.csv` it is the original Truss output, counted on geometry alone. The controls therefore have different success counts. The denominators stay fixed.
+
+## Explore the results offline
+
+The [study viewer](atlas.py) rebuilds the full comparison from the anonymous counts and checks the CSV byte for byte before writing an HTML file. It displays only rows labeled `prediction`. Use the task buttons to switch between cross-docking and redocking. Choose a row to see how much each protein group contributed, then use the arrow keys on the chart to inspect individual group counts. The group numbers have meaning only within each task.
+
+```sh
+python -m research.armillary.atlas armillary.html
+```
+
+Open the resulting file in a browser. All the data are in the file. The viewer requires no server or external scripts.

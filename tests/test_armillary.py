@@ -2568,5 +2568,45 @@ class MoonbowTest(unittest.TestCase):
             )
 
 
+class ArmillaryAtlasTest(unittest.TestCase):
+    def test_presentation_excludes_retroactive_choices_and_keeps_group_hits(self):
+        from research.armillary import atlas
+
+        store = {
+            "groups": {t: [[4, 1], [2, 2]] for t in atlas.TASKS},
+            "rows": [{"paired": {t: [[3, 2, 1], [1, 1, 0]] for t in atlas.TASKS}}, {}],
+        }
+        row = dict(
+            study="bounds",
+            method="truss",
+            kind="prediction",
+            gate=False,
+            coefficients=999,
+        )
+        for task in atlas.TASKS:
+            for field in atlas.FIELDS:
+                row[task + "_" + field] = 4 if field == "valid" else 0
+        trial = [row, dict(row, kind="coverage", method="perfect")]
+        data = atlas.collect(store, trial)
+        self.assertEqual(len(data["rows"]), 1)
+        self.assertEqual(data["rows"][0]["cross"]["hits"], [3, 1])
+        row["redock_valid"] = 3
+        with self.assertRaises(ValueError):
+            atlas.collect(store, trial)
+
+    def test_embedded_text_cannot_close_the_data_block(self):
+        from research.armillary import atlas
+        import json
+
+        payload = {"name": "</script><b>mismatched</b>"}
+        html = atlas.render(payload)
+        self.assertNotIn(payload["name"], html)
+        raw = html.split('<script id="data" type="application/json">', 1)[1].split(
+            "</script>", 1
+        )[0]
+        self.assertEqual(json.loads(raw), payload)
+        self.assertNotIn("@@ROWS@@", html)
+
+
 if __name__ == "__main__":
     unittest.main()

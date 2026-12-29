@@ -336,5 +336,28 @@ class ConditionalTest(unittest.TestCase):
             list(parallax.fit(s, r, 3, cols, 0.04))
 
 
+@unittest.skipUnless(
+    all(
+        find_spec("research.armillary._" + k)
+        for k in ("meridian", "asterism", "sextant", "gimbal")
+    ),
+    "Compile the optional tree and feature modules",
+)
+class GimbalTest(unittest.TestCase):
+    def test_export_including_quantile_ties(self):
+        from research.armillary import _gimbal, gimbal
+
+        x = np.arange(200).reshape(100, 2) % 13
+        y = x[:, 0] > 5
+        trees = _gimbal.forest(x, y, np.ones(len(y)), 2, 24, 0.3, 1.0)
+        self.assertEqual(trees.shape, (24, 8))
+        z = sum(gimbal.apply(x, r, 2) for r in trees)
+        np.testing.assert_array_equal(z > 0, y)
+        with self.assertRaises(ValueError):
+            _gimbal.forest(x, np.full(len(x), -1), np.ones(len(y)), 2, 1, 0.1, 1.0)
+        with self.assertRaises(ValueError):
+            _gimbal.forest(x, y, np.ones(len(y)), 12, 1, 0.1, 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()

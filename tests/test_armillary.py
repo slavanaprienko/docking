@@ -1552,5 +1552,55 @@ class ExactReplayTest(unittest.TestCase):
             fixed(x, np.array([2, 1, 0]), 1.25)
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._libration")
+    and find_spec("research.armillary._sundog"),
+    "Build both contact extensions",
+)
+class PerihelionTest(unittest.TestCase):
+    def test_normalized_support_and_missing_first(self):
+        from research.armillary.perihelion import amounts
+
+        w = amounts([1.7, 2.0, 3.4], [0, 2, 4])
+        np.testing.assert_allclose(w.sum(1), 1.0)
+        np.testing.assert_allclose(w[0], [1.0, 0.0, 0.0])
+        self.assertLess(w[2, 2], w[1, 2])
+        q = amounts([0.5], [3])
+        self.assertEqual(q[0].sum(), 0)
+        self.assertLess(q[2].sum(), 0.1)
+        with self.assertRaises(ValueError):
+            amounts([np.nan], [3])
+        with self.assertRaises(ValueError):
+            amounts([1.0, 1.0], [0, 0])
+
+    def test_late_fit_with_prior(self):
+        from research.armillary import perihelion
+
+        prior = np.array([1.0, -2.0, 3.0])
+        b = np.array([2.0, -1.0, 5.0])
+        plain, shifted = perihelion.fit(np.eye(3), b, prior, 0.5).T
+        np.testing.assert_allclose(plain, b / 1.5)
+        np.testing.assert_allclose(shifted, (b + 0.5 * prior) / 1.5)
+        with self.assertRaises(ValueError):
+            perihelion.fit(np.eye(3), b, prior, -0.5)
+
+    def test_motion_gate_is_strict_on_both_metrics(self):
+        from research.armillary.ecliptic import advance
+
+        def entry(n, p, q):
+            return {"cross": dict(hits=n, group=p, within_1=q)}
+
+        r = dict(
+            base=entry(8, 0.7, 5),
+            flat=entry(23, 0.7, 7),
+            loser=entry(7, 0.99, 6),
+            first=entry(10, 0.8, 6),
+            best=entry(10, 0.8, 7),
+            high=entry(9, 0.9, 5),
+        )
+        self.assertEqual(advance(r, "base", list(r)), ["high", "best"])
+        self.assertEqual(advance(r, "base", ["flat", "loser"]), [])
+
+
 if __name__ == "__main__":
     unittest.main()

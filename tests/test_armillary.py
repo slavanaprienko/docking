@@ -1393,5 +1393,43 @@ class LedgerClassificationTest(unittest.TestCase):
         )
 
 
+@unittest.skipUnless(find_spec("research.armillary._sundog"), "Build Sundog first")
+class EstuaryTest(unittest.TestCase):
+    def test_absorbing_a_spurious_training_offset(self):
+        from research.armillary import estuary
+
+        d = estuary.D
+        y = np.zeros((d, 2))
+        z = np.zeros_like(y)
+        z[3, 1] = 10.0
+        for target in (y, z):
+            target[15, 1] = 1.0
+        eq = {"cross": (np.eye(d), y, 1.0), "redock": (np.eye(d), z, 1.0)}
+        fitted = {k: (a, b) for k, a, b in estuary.estimates(eq)}
+        pooled = fitted["control"][0]
+        pure = fitted["cross"][0]
+        shared, extra = fitted["expanded.weak"]
+        self.assertEqual(len(shared), 609)
+        self.assertEqual(len(extra), 42)
+        self.assertLess(abs(shared[3]), 0.05)
+        self.assertGreater(extra[0], 9.9)
+        self.assertGreater(pooled[3], 4.9)
+        self.assertAlmostEqual(pure[3], 0.0)
+        self.assertAlmostEqual(shared[15], pooled[15])
+        self.assertGreater(fitted["third"][0][3], fitted["tenth"][0][3])
+        self.assertEqual(set(fitted) - {"control"}, set(estuary.specs()))
+
+    def test_repeated_label_audit(self):
+        from research.armillary.label_audit import describe
+
+        dist = np.array([1.0, 2.0, 2.001, 3.0, np.nan])
+        result = describe(dist, np.ones(5, bool), np.array([1, 0, 0, 0, -1]))
+        self.assertEqual(result["false_positive"], 1)
+        self.assertEqual(result["checked"], 3)
+        self.assertEqual(result["proposals"], 4)
+        with self.assertRaises(ValueError):
+            describe(dist, np.ones(5, bool), np.ones(5, int))
+
+
 if __name__ == "__main__":
     unittest.main()

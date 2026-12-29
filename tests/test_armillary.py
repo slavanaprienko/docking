@@ -626,5 +626,67 @@ class ApsisTest(unittest.TestCase):
                 h.valid(copy, [100])
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._parhelion")
+    and find_spec("research.armillary._meridian")
+    and find_spec("research.armillary._sextant")
+    and find_spec("docking.keystone._trellis"),
+    "Compile local environment measurements",
+)
+class ParhelionTest(unittest.TestCase):
+    def test_labels_use_one_graph_map_without_superposition(self):
+        from research.armillary.atomtargets import errors
+
+        target = np.array([[0.0, 1.0, 0.0], [0.0, -1.0, 0.0], [3.0, -1.0, 0.0]])
+        maps = np.array([[0, 1, 2], [1, 0, 2]])
+        points = np.array(
+            [target, target[maps[1]], target + [1.0, 0.0, 0.0], target[[0, 0, 2]]]
+        )
+        d = errors(points, target, maps)
+        np.testing.assert_array_equal(d[0], d[1])
+        np.testing.assert_array_equal(d[2], [1.0, 1.0, 1.0])
+        self.assertEqual(np.sum(d[3]), 2.0)
+        with self.assertRaises(ValueError):
+            errors(points, target, [[0, 0, 2]])
+
+    def test_held_atom_targets_must_be_missing(self):
+        from types import SimpleNamespace
+        from research.armillary.atomtargets import check
+
+        s = SimpleNamespace(held=np.array([True, False, True]))
+        d = np.array([np.nan, 1.0, 0.0, np.nan])
+        off = np.array([0, 1, 3, 4])
+        check(s, d, off)
+        d[0] = 0.0
+        with self.assertRaises(ValueError):
+            check(s, d, off)
+
+    def test_equivariance_to_permutations_and_invariance_to_frame(self):
+        from research.armillary import _parhelion as local
+
+        rng = np.random.default_rng(890)
+        atoms = np.zeros((32, 8))
+        atoms[:, :3] = 3.0 * rng.normal(size=(len(atoms), 3))
+        atoms[:, 3] = rng.integers(0, 17, len(atoms))
+        atoms[:, 5] = rng.integers(0, 2, len(atoms))
+        atoms[:, 6] = np.arange(len(atoms)) // 4
+        # Keep the first and last ligand atoms interchangeable.
+        ligand = np.zeros((4, 4))
+        ligand[:, 3] = [4, 1, 1, 4]
+        bonds = [[1], [0, 2], [1, 3], [2]]
+        coords = rng.normal(size=(4, 4, 3))
+        x = local.measure(atoms, ligand, bonds, coords)
+        rot = np.array([[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0]])
+        atoms[:, :3] = atoms[:, :3] @ rot + [5.0, -2.0, 1.0]
+        coords = coords[:, ::-1] @ rot + [5.0, -2.0, 1.0]
+        y = local.measure(atoms, ligand, bonds, coords)
+        np.testing.assert_allclose(x, y[:, ::-1], atol=1.0e-6)
+        with self.assertRaises(ValueError):
+            local.measure(atoms, ligand, [[8], *bonds[1:]], coords)
+        coords[0, 1, 0] = np.nan
+        with self.assertRaises(ValueError):
+            local.measure(atoms, ligand, bonds, coords)
+
+
 if __name__ == "__main__":
     unittest.main()

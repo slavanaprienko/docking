@@ -4,7 +4,8 @@ Run the examples from the checkout after [installation](installation.md). Use a 
 
 | Inputs | Workflow |
 | --- | --- |
-| A receptor PDB, one 3D query SDF and a numerical box | [Jade](#jade-cpu-docking) |
+| A receptor PDB, one 3D query SDF and a numerical box | [Truss](#truss-cpu-docking) |
+| The same inputs with a shorter runtime or a score breakdown | [Jade](#jade-cpu-docking) |
 | One query and a numerical box, with a score you can inspect | [Plumbline CPU](#plumbline-cpu-docking) |
 | One receptor and a known pocket center, residues or co-crystal | [Trim CPU](#trim-cpu-docking) |
 | A receptor, NVIDIA GPU and an independently positioned site ligand | [Mooring GPU](#mooring-gpu-docking) |
@@ -15,9 +16,21 @@ Run the examples from the checkout after [installation](installation.md). Use a 
 | Known binders, or measured assay controls | [Ligand-based screening](#rank-with-known-binders) or [held-out assay ranking](#rank-an-unlabeled-library-with-measured-controls) |
 | Co-crystals and measured active and inactive controls | [Qualify a campaign](#fit-and-qualify-a-pocket-campaign) |
 
+## Truss CPU docking
+
+This example docks benzamidine in trypsin. [Install the CPU extensions](installation.md#install-truss-and-jade-in-a-full-download) and activate the environment. For a source checkout, [compile all four](installation.md#build-truss-and-jade-from-source).
+
+```sh
+mkdir truss-result
+./bin/docking truss examples/jade/receptor.pdb examples/jade/query.sdf \
+  examples/jade/box.json truss-result/pose.sdf
+```
+
+Open `truss-result/pose.sdf` and `examples/jade/receptor.pdb` in the same viewer without realigning them. The conformer came from SMILES. The box supplies the binding site. To compare both engines on identical inputs, run the Jade example below.
+
 ## Jade CPU docking
 
-Activate the [Jade environment](installation.md#install-jade-in-a-full-download). This example docks benzamidine into trypsin. Use an empty output directory so that the files from the run stay together.
+Activate the [Jade environment](installation.md#install-truss-and-jade-in-a-full-download). This example docks benzamidine into trypsin. Use an empty output directory so that the files from the run stay together.
 
 ```sh
 mkdir jade-result

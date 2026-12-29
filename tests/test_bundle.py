@@ -102,6 +102,35 @@ class BundleTests(unittest.TestCase):
             self.assertEqual(module.data(check, item), valid)
             self.assertEqual((item.mtime, item.mode), (45, 0o755))
 
+    def test_truss_needs_all_four_modules(self):
+        root = self.root
+        for name in ("bin/jade", "docking/rapids/jade.json", "docking/rapids/requirements.txt",
+                     "docking/tributary/native/module.cpp", "bin/truss", "docking/keystone/truss.py",
+                     "docking/keystone/truss.json"):
+            self.src[name] = b"fixture"
+        archive(self.source, self.src)
+        opt = dict(truss_extensions=root)
+        args = (self.source, self.native, self.output)
+        names = []
+        for stem in ("rill", "key", "skin", "trellis"):
+            with self.assertRaisesRegex(ValueError, "Rill|Missing Truss"):
+                module.bundle(*args, **opt)
+            lib = root / f"_{stem}.cpython-312-x86_64-linux-gnu.so"
+            lib.write_bytes(self.built["bin/docking"] + b"PyInit__" + stem.encode())
+            if stem == "rill":
+                opt["jade_extension"] = lib
+            else:
+                names.append("docking/keystone/" + lib.name)
+        saved = lib.read_bytes()
+        lib.write_bytes(opt["jade_extension"].read_bytes())
+        with self.assertRaisesRegex(ValueError, "Wrong Truss"):
+            module.bundle(*args, **opt)
+        lib.write_bytes(saved)
+        package = module.bundle(*args, **opt)
+        with tarfile.open(package) as check:
+            files = module.files(check, package.name.removesuffix(".tar.gz"))
+            self.assertTrue(set(names) <= files.keys())
+
     def test_mismatched_model_platform_and_extra_payload(self):
         for name in ("share/docking/weights/pose-pool.fdpose", "bin/docking", "../stale-data"):
             archive(self.native, {**self.built, name: b"unexpected"})

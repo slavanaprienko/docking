@@ -43,7 +43,7 @@ class Evidence(unittest.TestCase):
             load(verify.HERE / (k + ".json"))
             for k in ("training", "decision", "physical", "replay", "source")
         ]
-        raw = {n: (verify.BASE / n).read_bytes() for n in freeze.FILES}
+        raw = verify.runtime_files(load(verify.HERE / "freeze.json"), freeze.FILES)
         freeze.check(raw, *proof)
         for n in (freeze.MODEL, "docking/keystone/truss.py"):
             with self.assertRaises(ValueError):

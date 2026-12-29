@@ -1,6 +1,6 @@
 # Plumbline and Trim on the expanded CPU benchmarks
 
-These development studies cover 2,772 cases from five benchmarks, including 678 additions. The [Jade study](../research/rapids/EXTERNAL.md) uses separate panels because 33 additions entered Jade’s training set. Compare methods within each study.
+These development studies cover 2,772 cases from five benchmarks, including 678 additions. The [Truss and Jade study](../research/keystone/external/README.md) uses separate panels because 33 additions entered the Headwaters training set. Compare methods within each study.
 
 ## How well can we dock with just a box?
 

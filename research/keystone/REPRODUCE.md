@@ -12,6 +12,8 @@ python3 -B -m research.keystone.diagnostics
 python3 -B -m research.keystone.rivet.recount
 python3 -B -m research.keystone.rivet.vernier recount > vernier-contrasts.json
 python3 -B -m research.keystone.audit
+python3 -B -m research.keystone.publication --check --csv truss.csv
+mkdir -p build
 python3 -B -m research.keystone.explorer build/Truss.html
 ```
 
@@ -28,7 +30,7 @@ cmp build/truss-replay/freeze.json research/keystone/evidence/freeze.json
 shasum -a 256 build/truss-replay/truss.tar
 ```
 
-Use a new destination. The archive hash is `a4fa48292606e4670cd335798a28bbed627fdbff63e489e65f1bbd5b9f8b8674`. Rebuilding from the commit requires its Git history. [Audit](audit.py) can also reproduce the archive from the current files when those exact files are present.
+Use a new destination. The archive hash is `a4fa48292606e4670cd335798a28bbed627fdbff63e489e65f1bbd5b9f8b8674`. Rebuilding from the commit requires its Git history. From the release source, run `python3 -BS -m research.tributary.snapshot truss truss-1.0.0.tar` to reproduce it without a Git checkout. This uses the original package version from [the evaluation snapshot](evidence/runtime/docking/__init__.py.txt) and checks that the current initializer differs only by version. It checks the SHA-256 of every evaluation file and the resulting archive.
 
 For a single input, see [the command example](README.md#run-one-prediction). For the registered runs, the worker was an otherwise clean Ubuntu 24.04 x86-64 CPU host with Python 3.12 and development headers, a C++17 compiler, `uv` and Linux Landlock. The archive contains the [pinned inference dependencies](../tributary/validation/infer-linux.lock). Each invocation gets one CPU thread. Twelve independent invocations can run concurrently. The timeout is 300 seconds per case.
 

@@ -116,7 +116,7 @@ class Aggregates(unittest.TestCase):
         from research.rapids.publication import comparison, export
 
         data = load(EVIDENCE / "external.json")
-        overview = (EVIDENCE.parents[2] / "README.md").read_text()
+        overview = (EVIDENCE.parents[2] / "research/rapids/RESULTS.md").read_text()
         self.assertIn(comparison(data), overview)
         with TemporaryDirectory() as d:
             target = Path(d) / "results.csv"

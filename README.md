@@ -1,80 +1,83 @@
 # Docking
 
-Docking predicts how a small molecule fits into a known protein binding site. **[Jade](research/rapids/README.md)**, the new CPU engine in [0.20.0](https://github.com/slavanaprienko/docking/releases/tag/v0.20.0), uses 679 fitted coefficients and no neural networks. Give it a receptor, a starting ligand conformer and a search box. It returns one pose and can show how each term contributed to the score.
+Docking predicts how a small molecule binds in a known protein pocket. Give **[Truss](research/keystone/README.md)** a receptor, one 3D conformer of the query ligand and a search box. It returns one pose on a single CPU thread. It needs no reference ligand or neural network.
 
-[Download](#install-and-run) · [Choose an engine](#which-engine-should-i-use) · [Interactive results](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/docking-0.20.0-jade.html) · [Results CSV](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/docking-0.20.0-jade.csv) · [Release notes](docs/release-notes.md)
+[Download 0.21.0](#install-and-run) · [Choose an engine](#which-engine-should-i-use) · [Explore the results](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/docking-0.21.0-truss.html) · [Download CSV](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/docking-0.21.0-truss.csv) · [Release notes](docs/release-notes.md)
 
-**Current research.** [Truss](research/keystone/README.md) recovered 361 of 600 Headwaters test cross-docks, compared with 302 for Jade. It took about five times as long in a separate same-CPU comparison. The [scoring study](research/keystone/LITERATURE.md) explains what changed and where both engines still miss. Truss is available in the source tree. The 0.20.0 packages contain Jade.
+## How often did the first pose match the experiment?
 
-## How often did Jade recover the experimental pose?
+On the **Headwaters test**, Truss recovered **361 of 600 cross-docks**, 59 more than [Jade](research/rapids/README.md). In cross-docking, the receptor comes from a different structure. Redocking uses the receptor crystallized with the query ligand.
 
-On the **held-out Headwaters test**, Jade recovered **302 of 600 cross-docks (50.3%)** in an average of **2.10 seconds per ligand** on one CPU thread. One protein group contributed 424 cases. To keep that group from dominating the result, we chose the average recovery across the 33 protein groups as our primary measure. Jade scored **57.3%** by that measure (95% interval 44.3–69.7%).
+| Headwaters 1.0 test | Protein groups | Truss | Jade | Truss group mean (95% interval) | Jade group mean |
+|---|---:|---:|---:|---:|---:|
+| Cross-docking | 33 | **361/600** | 302/600 | **64.25%** (51.40–76.32%) | 57.26% |
+| Redocking | 94 | **286/385** | 241/385 | **72.29%** (64.43–79.92%) | 63.76% |
 
-A hit requires the first pose to fall within 2 Å of the experimental pose by symmetry-aware heavy-atom RMSD and pass all 20 PoseBusters checks. We scored each engine’s first output before any separate relaxation. Failed runs count as misses.
+One protein group accounts for 424 of the 600 cross-docks. Our primary measure gives each group equal weight. Counting cases instead gives 60.2% for Truss and 50.3% for Jade.
 
-### Seven external CPU benchmarks
+A hit requires the first pose to lie within 2 Å of the experimental pose by symmetry-aware heavy-atom RMSD **and** pass all 20 PoseBusters checks. We score the output before any separate relaxation. Failed runs count as misses.
 
-Jade recovered more poses than AutoDock Vina on six panels and QuickVina 2 on all seven. GNINA default led on the five **cross-docking** panels, where the receptor comes from a different structure. Jade led on both **redocking** panels, where the receptor was solved with the query ligand. On PoseBusters v2, Jade recovered 225 of 308 poses against GNINA’s 199, a gain of 8.4 percentage points (paired 95% interval +2.6 to +14.3).
+### Seven CPU benchmarks
 
-| Panel | Cases | Jade | GNINA default | Vina | QuickVina 2 | Jade mean s |
-|---|---:|---:|---:|---:|---:|---:|
-| PoseX-CD human | 463 | 41.3% | **43.2%** | 28.9% | 27.2% | 1.79 |
-| Astex Non-native | 1,112 | 29.0% | **31.0%** | 15.5% | 16.0% | 1.83 |
-| Astex reverse | 488 | 33.8% | **40.8%** | 21.3% | 21.3% | 1.88 |
-| Wierbowski | 178 | 23.6% | **24.7%** | 13.5% | 13.5% | 1.86 |
-| Tide | 33 | 33.3% | **36.4%** | **36.4%** | 30.3% | 1.81 |
-| PoseBusters v2 | 308 | **73.1%** | 64.6% | 51.6% | 46.8% | 1.89 |
-| PoseX-SD | 352 | **54.5%** | 48.0% | 34.4% | 34.9% | 1.71 |
+Truss recovered more poses than Jade on all seven panels. The largest gains over GNINA default came in redocking, with **47 more hits on PoseBusters v2** and **62 more on PoseX-SD**. The five cross-docking comparisons are closer. Each paired 95% interval for Truss versus GNINA default includes zero.
 
-For each case, all engines received the same receptor, query conformer and search box. In most cross-docks a different bound ligand defined the box. The redocking controls used the experimental ligand’s center. Jade used only the box to locate the pocket. [How we defined each pocket](research/rapids/EXTERNAL.md#what-did-each-program-know)
+| Panel | Cases | Truss | Jade | GNINA default | GNINA fast | smina | AutoDock Vina | QuickVina 2 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| PoseX-CD human | 463 | **48.8%** | 41.3% | 43.2% | 41.5% | 27.0% | 28.9% | 27.2% |
+| Astex Non-native | 1,112 | **33.6%** | 29.0% | 31.0% | 26.9% | 16.8% | 15.5% | 16.0% |
+| Astex reverse | 488 | 39.1% | 33.8% | **40.8%** | 33.6% | 21.9% | 21.3% | 21.3% |
+| Wierbowski | 178 | **25.3%** | 23.6% | 24.7% | 23.6% | 18.5% | 13.5% | 13.5% |
+| Tide | 33 | **45.5%** | 33.3% | 36.4% | 36.4% | 33.3% | 36.4% | 30.3% |
+| PoseBusters v2 | 308 | **79.9%** | 73.1% | 64.6% | 64.6% | 51.3% | 51.6% | 46.8% |
+| PoseX-SD | 352 | **65.6%** | 54.5% | 48.0% | 43.2% | 38.1% | 34.4% | 34.9% |
 
-On PoseX-CD, Jade averaged **1.79 seconds** per command, Vina **39.91** and GNINA **47.47**. Times include startup, internal preparation, search, scoring and writing the pose. The hardware and load differed. We ran 12 single-threaded commands at a time for Jade on an AMD EPYC 9754 and 32 for the other engines on an EPYC 9575F. [All six CPU configurations, paired intervals and timings](research/rapids/EXTERNAL.md) · [Benchmark inputs and evaluator](https://github.com/slavanaprienko/docking-benchmarks/tree/headwaters-v1.0.0)
+The first five rows measure cross-docking. Every engine started with the same receptor geometry, query conformer and search box for each case. In most cross-docks a different bound ligand defined the box. In redocking the experimental ligand supplied the box center. Truss uses only the numerical box to locate the site.
+
+[Case counts, intervals and timings](research/keystone/external/README.md) · [How we defined each pocket](research/rapids/EXTERNAL.md#what-did-each-program-know) · [Benchmark inputs and evaluator](https://github.com/slavanaprienko/docking-benchmarks/tree/headwaters-v1.0.0)
+
+### How much time does Truss take?
+
+Truss averaged **11.05 seconds per Headwaters test cross-dock**. In a separate comparison on the same 160 training cases and CPU, Truss took 13.09 seconds per ligand and Jade took 2.70. Choose Jade when turnaround matters more than the extra recoveries.
+
+On PoseX-CD, mean times were 4.62 seconds for Truss, 1.79 for Jade, 39.91 for Vina and 47.47 for GNINA default. These runs used different processors and concurrent loads. Times include program startup, internal preparation, search, scoring and writing the pose. [Timing protocol](research/keystone/external/README.md#mean-wall-seconds-per-invocation)
 
 ## Install and run
 
-Download the full package for [Linux x86-64](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/docking-0.20.0-Linux-x86_64.tar.gz) or [Apple Silicon](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/docking-0.20.0-Darwin-arm64.tar.gz). [Verify and unpack it](docs/installation.md#use-a-prebuilt-cpu-package), then run these commands from the package directory with CPython 3.12. For a Git checkout, [compile Jade’s search module first](docs/installation.md#build-jade-from-source).
+Download the full package for [Linux x86-64](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/docking-0.21.0-Linux-x86_64.tar.gz) or [Apple Silicon](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/docking-0.21.0-Darwin-arm64.tar.gz). [Verify and unpack it](docs/installation.md#use-a-prebuilt-cpu-package), then run these commands from the package directory. For a Git checkout, [build the CPU extensions](docs/installation.md#build-truss-and-jade-from-source) first.
 
 ```sh
 python3.12 -m venv .venv-jade
 . .venv-jade/bin/activate
 python -m pip install -r docking/rapids/requirements.txt
 
-./bin/docking jade examples/jade/receptor.pdb examples/jade/query.sdf \
-  examples/jade/box.json pose.sdf --explain decision.json
+./bin/docking truss examples/jade/receptor.pdb examples/jade/query.sdf \
+  examples/jade/box.json pose.sdf
 ```
 
-Open `pose.sdf` alongside `examples/jade/receptor.pdb` to see benzamidine in the trypsin pocket. The starting conformer was generated from SMILES. `decision.json` records the number of candidates, the selected pose’s score terms and how far the ligand moved during refinement.
+Open `pose.sdf` with `examples/jade/receptor.pdb` in a molecular viewer to see benzamidine in the trypsin pocket. Both CPU engines use this example. To inspect the score terms for Jade’s prediction, run [Jade with `--explain`](docs/workflows.md#jade-cpu-docking).
 
-For your own system, supply a receptor PDB without the query ligand, one connected 3D conformer in SDF and a JSON box. For example, `[[11, -3, 9], [20, 20, 20]]` specifies the center and the **full side lengths** in ångströms. Use new output paths for each run. [Input and output details](docs/command-reference.md#jade) · [Example files](examples/jade)
+For your own system, supply a receptor PDB without the query ligand, one connected 3D conformer in SDF and a JSON box. For example, `[[11, -3, 9], [20, 20, 20]]` gives the center and **full side lengths** in ångströms. Choose a new output path for each run. [Input requirements](docs/command-reference.md#truss) · [Example files](examples/jade)
 
-## How Jade chooses a pose
+## What improved pose recovery?
 
-Two searches place the ligand, rotate its flexible bonds and minimize an approximate interaction energy in the rigid receptor. Jade keeps up to 288 candidates. A linear score ranks them by contacts, hydrogen-bond geometry, packing and ligand strain. Among the top 48, nearby poses can support the same binding orientation. Jade averages those poses, then adjusts the ligand while limiting clashes.
+Truss runs six searches from up to four ligand conformations and keeps up to 960 candidate poses. A fitted score ranks them, a second equation adjusts their coordinates, and a small logistic model compares competing orientations. Together these steps use [999 fitted coefficients](docking/keystone/truss.json).
 
-The two fitted equations use **679 coefficients** in total, 373 for ranking and 306 for refinement. Jade uses no neural networks or pretrained docking weights. The [equations and search settings](research/rapids/METHODS.md) and [all fitted coefficients](docking/rapids/jade.json) are available for inspection.
+**The largest gain came from scoring the same poses better.** Across the five training folds, refitting the score on the same three searches added 156 correct cross-docks on balance. It measures which parts of the ligand surface touch the receptor, how polar groups line up and how far nearby protein groups would need to move. Expanding from three searches to six added another 39 hits. [Component comparisons and failure analysis](research/keystone/LITERATURE.md)
 
-### Training, validation and the one-time test
+### How we separated training from evaluation
 
-We fitted Jade from scratch on 4,469 [Headwaters training cases](https://github.com/slavanaprienko/docking-benchmarks/blob/headwaters-v1.0.0/datasets/headwaters/README.md). We compared designs in five folds, keeping protein groups together and excluding close chemical matches from the fitting side of each fold. Across the training folds, the group average rose from 47.2% with a simple linear ranker to 56.8% with Jade. [What improved recovery](research/rapids/TRAINING.md)
+We fitted Truss on 4,469 [Headwaters training cases](https://github.com/slavanaprienko/docking-benchmarks/blob/headwaters-v1.0.0/datasets/headwaters/README.md). During development, each of five folds held out entire protein groups and removed close chemical matches from the fitting data. We froze one model before validation and used the same archive for the test and all seven external panels.
 
-We froze Jade before running it on the validation set. It recovered 31 more cross-docks than Canopy, a gain of 6.6 percentage points averaged across protein groups (paired 95% interval +2.8 to +11.1). Only Jade ran on the release test. We used the same frozen archive for both runs.
+No validation, test or evaluated external cases entered the fit. Jade had already run on the Headwaters test. Earlier engines used the historical panels during development. We excluded all 678 benchmark additions because 33 of them contributed to training.
 
-| Headwaters cross-docking · 366 cases | Mean over 22 groups | Valid ≤2 Å | Valid ≤1 Å | Mean s |
-|---|---:|---:|---:|---:|
-| Jade | 62.3% | 221 (60.4%) | 94 | 1.24 |
-| Canopy | 55.8% | 190 (51.9%) | 77 | 0.66 |
-| Flint | 50.8% | 201 (54.9%) | 81 | 0.64 |
-| Rill | 39.3% | 167 (45.6%) | 64 | 0.61 |
-
-None of the 2,934 cases in the seven external panels entered training. We trained on 33 cases from a separate collection of 678 benchmark additions and excluded that entire collection from these comparisons. Earlier benchmark experience and aggregate validation scores for the three controls informed our design. We managed the held-out evaluation internally.
-
-[Split and overlap audit](https://github.com/slavanaprienko/docking-benchmarks/blob/headwaters-v1.0.0/datasets/headwaters/AUDIT.md) · [Full Headwaters results](research/rapids/README.md) · [Reproduce the study](research/rapids/REPRODUCE.md) · [Frozen evaluation archive](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/jade-1.0.0.tar)
+[Split and overlap audit](https://github.com/slavanaprienko/docking-benchmarks/blob/headwaters-v1.0.0/datasets/headwaters/AUDIT.md) · [Validation and test results](research/keystone/README.md) · [Reproduce the checks](research/keystone/REPRODUCE.md) · [Frozen evaluation archive](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/truss-1.0.0.tar)
 
 ## Which engine should I use?
 
 | What you have | Command | What it does |
 |---|---|---|
-| A box and a 3D query conformer | [`docking jade`](docs/workflows.md#jade-cpu-docking) | Predict one pose on a CPU and inspect the scoring terms. |
+| A box and one 3D query conformer | [`docking truss`](docs/workflows.md#truss-cpu-docking) | Predict one pose with six CPU searches. |
+| The same inputs and a shorter time budget | [`docking jade`](docs/workflows.md#jade-cpu-docking) | Predict one pose on a CPU and inspect the scoring terms. |
 | A single query in SMILES, SDF or CCD format | [`docking plumbline`](docs/workflows.md#plumbline-cpu-docking) | Generate and rank up to nine poses. Leyden can reuse a prepared receptor. |
 | A ligand library or a co-crystallized reference ligand | [`docking cpu`](docs/workflows.md#trim-cpu-docking) | Run Trim with a numerical box or guide it with a reference ligand’s shape and chemistry. |
 | An NVIDIA GPU and a known site | [`docking gpu`](docs/workflows.md#mooring-gpu-docking) | Run Mooring with optional reference-guided reranking. |
@@ -84,7 +87,7 @@ Trim can use the full structure of a different ligand bound in the pocket. On 2,
 
 ## Screening and preparation
 
-Jade scores alternative poses of one molecule. Its score has no binding-affinity units. To prioritize compounds, evaluate the ranking on measured actives and inactives for the target.
+Truss and Jade rank poses of one molecule. Their scores have no binding-affinity units. To prioritize compounds, evaluate the ranking on measured actives and inactives for the target.
 
 - [Find a pocket](docs/workflows.md#dock-without-known-ligands) or [compare receptor conformations](docs/workflows.md#compare-receptor-states).
 - [Prepare a receptor and inspect contacts](docs/preparation.md) or [compare ligand chemical states](docs/preparation.md#try-alternative-ligand-states).

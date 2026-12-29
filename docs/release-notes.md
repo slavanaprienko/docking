@@ -1,45 +1,47 @@
-# Docking 0.20.0
+# Docking 0.21.0
 
-**Jade** predicts a ligand pose from a receptor, a 3D starting conformer and a search box. It needs one CPU thread and no reference ligand. Two searches generate up to 288 candidate poses. Jade ranks and refines them with 679 fitted coefficients. The optional JSON report shows how each term contributed to the score.
+**Truss recovered 361 of 600 Headwaters test cross-docks, 59 more than Jade.** It takes a receptor PDB, a 3D query conformer and a numerical search box. Six searches and 999 fitted coefficients produce one pose on a single CPU thread. Truss uses no neural networks or reference ligand.
 
-## Headwaters test
+| Headwaters test | Truss | Jade | Truss mean across protein groups (95% interval) | Jade group mean |
+|---|---:|---:|---:|---:|
+| Cross-docking | **361/600** | 302/600 | **64.25%** (51.40–76.32%) | 57.26% |
+| Redocking | **286/385** | 241/385 | **72.29%** (64.43–79.92%) | 63.76% |
 
-On a held-out set of 600 cross-docks, Jade recovered **302 experimental poses** in **2.10 seconds per ligand** on average. One protein group supplied 424 cases, so we chose the average across protein groups as the primary measure before the test.
+The first pose must be within 2 Å by symmetry-aware heavy-atom RMSD and pass all 20 PoseBusters checks before separate relaxation. Failures count as misses. Each of the 33 cross-docking protein groups contributes equally to the primary measure. One group accounts for 424 cases.
 
-| Task | Valid first poses within 2 Å | Average across protein groups (95% CI) | Mean time |
+The largest gain came from ranking the same poses more accurately. Truss measures the ligand surface in contact with the receptor, the geometry of polar contacts and the cost of moving nearby protein groups. It also searches more starting conformations. In a separate comparison on the same CPU and 160 training cases, **Truss averaged 13.09 seconds per ligand and Jade averaged 2.70**. Both engines ship in this release.
+
+[Where the gains came from](../research/keystone/LITERATURE.md) · [Model and timing details](../research/keystone/README.md) · [Reproduce the checks](../research/keystone/REPRODUCE.md)
+
+## Seven CPU benchmarks
+
+Truss led by case count on six panels. GNINA default led on Astex reverse. On the five cross-docking panels, each paired 95% interval for the difference between Truss and GNINA default included zero. The clearest gains came in redocking.
+
+| Redocking panel | Truss | GNINA default | Difference in percentage points (paired 95% interval) |
 |---|---:|---:|---:|
-| Cross-docking | 302/600 (50.3%) | **57.3%** across 33 groups (44.3–69.7%) | 2.10 s |
-| Redocking | 241/385 (62.6%) | **63.8%** across 94 groups (55.0–72.2%) | 1.90 s |
+| PoseBusters v2 | 246/308 | 199/308 | +15.3 (+9.5 to +21.0) |
+| PoseX-SD | 231/352 | 169/352 | +17.6 (+11.9 to +23.7) |
 
-A hit required the same pose to pass all 20 PoseBusters checks and meet the symmetry-aware heavy-atom RMSD cutoff before any separate relaxation. Failures count as misses. Times include startup, preparation, docking and output. We ran 12 single-threaded commands concurrently on an AMD EPYC 9754.
+We froze Truss before validation and used the same archive for the Headwaters test and the seven historical panels. These cases stayed out of the fit. Jade had run on the same test, and earlier projects used the historical panels. The [full comparison](../research/keystone/external/README.md) includes every CPU method, the pocket definitions and timings on each processor.
 
-We fitted Jade from scratch on 4,469 Headwaters training cases. We froze the model, settings and code before validation and used the same archive for the one-time test. The project managed the evaluation internally. [Protocol and audit](../research/rapids/RELEASE.md) · [Test report](../research/rapids/README.md) · [Reproduction guide](../research/rapids/REPRODUCE.md)
+## Try Truss
 
-## Comparisons with other CPU engines
-
-Jade recovered more valid first poses than Vina on six of seven panels and QuickVina 2 on all seven. GNINA default led Jade on all five cross-docking panels. Jade led GNINA on both redocking panels, **225 to 199** on PoseBusters v2 and **192 to 169** on PoseX-SD.
-
-These comparisons cover 2,934 cases outside Jade’s fit. We excluded all 678 benchmark additions because 33 entered training. Earlier work on these public benchmarks influenced the design. Each engine received the same receptor geometry, query conformer and box. The archived comparison runs used different hardware and concurrency. [Full results and paired intervals](../research/rapids/EXTERNAL.md)
-
-## Run Jade
-
-Choose the full Linux x86-64 or Apple Silicon download, verify it with `SHA256SUMS` and [unpack the package](installation.md#use-a-prebuilt-cpu-package). From the package directory, run the trypsin example with CPython 3.12.
+Download the full package for [Linux x86-64](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/docking-0.21.0-Linux-x86_64.tar.gz) or [Apple Silicon](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/docking-0.21.0-Darwin-arm64.tar.gz). [Check the download and unpack it](installation.md#use-a-prebuilt-cpu-package), then run these commands from the package directory.
 
 ```sh
 python3.12 -m venv .venv-jade
 . .venv-jade/bin/activate
 python -m pip install -r docking/rapids/requirements.txt
-./bin/docking jade examples/jade/receptor.pdb examples/jade/query.sdf \
-  examples/jade/box.json pose.sdf --explain decision.json
+./bin/docking truss examples/jade/receptor.pdb examples/jade/query.sdf \
+  examples/jade/box.json pose.sdf
 ```
 
-Open `pose.sdf` with the receptor in a molecular viewer. Inspect `decision.json` for the score breakdown and refinement distance. [Use your own inputs](command-reference.md#jade) · [Build Jade from source](installation.md#build-jade-from-source)
+Open `pose.sdf` with the example receptor in a molecular viewer. For a faster prediction with a score breakdown, [use Jade](workflows.md#jade-cpu-docking) in the same environment.
 
-## What to download
+## Downloads
 
-- The two full packages include the compiled Jade module, fitted weights, source, examples and native tools. Keep Jade in its own environment because [Trim and Plumbline](installation.md#install-the-python-tools) use a different RDKit version.
-- `docking-0.20.0-jade.html` opens offline in a browser. The companion CSV covers six CPU configurations on each of seven panels.
-- `jade-1.0.0.tar` contains the exact inference source and coefficients used for validation and testing. Jade’s model version is separate from the Docking release number.
-- `docking-0.20.0-source.tar.gz` contains the full source. The smaller `docking-native` archives contain only the standalone C++ tools and their example data.
+- [Explore the results offline](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/docking-0.21.0-truss.html) or [download the CSV](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/docking-0.21.0-truss.csv) covering seven CPU methods on seven panels.
+- [Truss 1.0.0](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/truss-1.0.0.tar) and [Jade 1.0.0](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/jade-1.0.0.tar) contain the exact inference source and coefficients used for evaluation.
+- [Source archive](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/docking-0.21.0-source.tar.gz) · [Build instructions](installation.md#build-truss-and-jade-from-source) · [SHA256SUMS](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/SHA256SUMS). The smaller `docking-native` downloads contain only the standalone C++ tools and example data.
 
 The full downloads include software developed in the Richardson Lab at Duke University and by the University of California, San Francisco. [Third-party notices](../third_party/README.md)

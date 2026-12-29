@@ -93,14 +93,14 @@ if __name__ == "__main__":
     p.add_argument(
         "--csv", type=Path, help="New CSV path for the seven external panels"
     )
-    p.add_argument("--check", action="store_true", help="Verify both README tables")
+    p.add_argument("--check", action="store_true", help="Verify the Jade tables in RESULTS.md")
     args = p.parse_args()
     study = load(EVIDENCE / "external.json")
     results = (comparison(study), tables(brief=True))
     if args.check:
-        readme = (HERE.parents[1] / "README.md").read_text()
+        readme = (HERE / "RESULTS.md").read_text()
         if not all(readme.count(t) == 1 for t in results):
-            p.error("Jade README tables are missing or out of date")
+            p.error("Jade release tables are missing or out of date")
     elif not args.csv:
         print("\n\n".join(results))
     if args.csv:

@@ -1,10 +1,21 @@
 # Included docking examples
 
-Follow [installation](../docs/installation.md) and run from the source root with its Python environment activated. Each command writes to a new directory.
+Follow [installation](../docs/installation.md) and run from the source root with its Python environment activated. Use fresh output paths for each command.
+
+## Truss
+
+In the [Truss and Jade environment](../docs/installation.md#install-truss-and-jade-in-a-full-download), dock benzamidine in trypsin. Both engines use the [same example files](jade).
+
+```sh
+./bin/docking truss examples/jade/receptor.pdb examples/jade/query.sdf \
+  examples/jade/box.json truss.sdf
+```
+
+Open `truss.sdf` with `examples/jade/receptor.pdb`. Truss writes one pose. For an explanation of how Jade scores its own prediction, run the next example.
 
 ## Jade
 
-Use the [Jade environment](../docs/installation.md#install-jade-in-a-full-download) and run from the project root.
+Use the [Jade environment](../docs/installation.md#install-truss-and-jade-in-a-full-download) and run from the project root.
 
 ```sh
 ./bin/docking jade examples/jade/receptor.pdb examples/jade/query.sdf \

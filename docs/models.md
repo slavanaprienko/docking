@@ -2,6 +2,12 @@
 
 [Trim CPU engine](../docking/refine/README.md) · [Mooring GPU engine](../docking/gpu/README.md) · [Benchmark results](../benchmarks/trim/COMPARISON.md) · [Reproduce the comparison](../benchmarks/trim/README.md)
 
+## Truss
+
+[Truss](../research/keystone/README.md) keeps up to 960 candidates from six CPU searches in a numerical box. It ranks contacts, surface coverage, directional polar interactions and the cost of accommodating each pose in the receptor. It then adjusts the ligand coordinates and compares up to five refined poses.
+
+The [model file](../docking/keystone/truss.json) contains 609 scoring coefficients, 306 for coordinate refinement and 84 for a logistic comparison between orientations. The selector estimates a relative preference. Its output has no interpretation as a calibrated probability of binding. [Training comparisons](../research/keystone/LITERATURE.md) · [Evaluation](../research/keystone/external/README.md)
+
 ## Jade
 
 Jade predicts one pose in a known search box. It starts two independent searches from the same conformer and retains up to 96 poses from one and 192 from the other. The receptor stays rigid. A linear model with 373 fitted coefficients scores the poses. Jade compares the 48 highest-scoring candidates, selects a neighborhood of similar poses and estimates a consensus orientation. A second model with 306 fitted coefficients adjusts the pose. Geometric constraints limit clashes.

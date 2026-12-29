@@ -8,9 +8,10 @@ from pathlib import Path
 import numpy as np
 
 from research.tributary.kit import load, sha, digest
+from research.tributary.snapshot import runtime_files
 from research.quartz.verify import qualify, close, require
 from .compact import summary
-from .validation.freeze import COUNT, MODEL, POLICY, check
+from .validation.freeze import COUNT, FILES, MODEL, POLICY, check
 
 BASE = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).parent / "evidence"
@@ -216,7 +217,7 @@ def run(folder=HERE):
         and sha(BASE / MODEL) == model["sha256"],
         "Different frozen artifact",
     )
-    raw = {k: (BASE / k).read_bytes() for k in freeze["files"]}
+    raw = runtime_files(freeze, FILES, BASE)
     check(
         raw,
         model,

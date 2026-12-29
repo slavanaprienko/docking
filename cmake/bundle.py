@@ -74,7 +74,7 @@ def payload(source, native, filename):
     return f"docking-{version}-{platform}", int(src["CMakeLists.txt"].mtime), result
 
 
-def bundle(source, native, output, reduce=None, jade_extension=None):
+def bundle(source, native, output, reduce=None, jade_extension=None, truss_extensions=None):
     output.mkdir(exist_ok=True, parents=True)
     with ExitStack() as stack:
         src = stack.enter_context(tarfile.open(source, "r:gz"))
@@ -83,22 +83,37 @@ def bundle(source, native, output, reduce=None, jade_extension=None):
         prefix, epoch, items = payload(src, built, native.name)
         platform = prefix.split("-", 2)[2]
         extras = {}
+        abi = "darwin" if platform == "Darwin-arm64" else "x86_64-linux-gnu"
+
+        def extension(engine, directory, stem, path):
+            filename = f"_{stem}.cpython-312-{abi}.so"
+            name = f"docking/{directory}/{filename}"
+            if path.name != filename or name in items or path.is_symlink():
+                raise ValueError(f"Unexpected {engine} extension name, ABI or duplicate")
+            binary = path.read_bytes()
+            if not matches(platform, binary[:20]) or f"PyInit__{stem}".encode() not in binary:
+                raise ValueError(f"Wrong {engine} extension for this platform")
+            if any(p in binary for p in (b"/Users/", b"/home/", b"/private/var/folders/")):
+                raise ValueError(f"Local paths in {engine} extension")
+            extras[name] = path
+
         if jade_extension is not None:
-            abi = "darwin" if platform == "Darwin-arm64" else "x86_64-linux-gnu"
-            module = f"_rill.cpython-312-{abi}.so"
-            name = "docking/tributary/" + module
-            if jade_extension.name != module or name in items:
-                raise ValueError("Unexpected Jade extension name, ABI or duplicate")
             for required in ("bin/jade", "docking/rapids/jade.json", "docking/rapids/requirements.txt",
                              "docking/tributary/native/module.cpp"):
                 if required not in items:
                     raise ValueError(f"Missing Jade runtime file {required}")
-            binary = jade_extension.read_bytes()
-            if not matches(platform, binary[:20]) or b"PyInit__rill" not in binary:
-                raise ValueError("Wrong Jade extension for this platform")
-            if any(path in binary for path in (b"/Users/", b"/home/", b"/private/var/folders/")):
-                raise ValueError("Local paths in Jade extension")
-            extras[name] = jade_extension
+            extension("Jade", "tributary", "rill", jade_extension)
+        if truss_extensions is not None:
+            if jade_extension is None:
+                raise ValueError("Truss also requires the Rill extension via --jade-extension")
+            for required in ("bin/truss", "docking/keystone/truss.json", "docking/keystone/truss.py"):
+                if required not in items:
+                    raise ValueError(f"Missing Truss runtime file {required}")
+            for stem in ("key", "skin", "trellis"):
+                path = truss_extensions / f"_{stem}.cpython-312-{abi}.so"
+                if not path.is_file():
+                    raise ValueError(f"Missing Truss extension {path.name}")
+                extension("Truss", "keystone", stem, path)
         if reduce is not None:
             for name in ("reduce/LICENSE", "reduce/NOTICE", "reduce/libpdb/LICENSE.txt",
                          "reduce/toolclasses/LICENSE.txt", "reduce/reduce_src/LICENSE.txt",
@@ -141,5 +156,7 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, help="Directory for the combined .tar.gz")
     parser.add_argument("--reduce", type=Path, help="Reduce executable for the target platform")
     parser.add_argument("--jade-extension", type=Path, help="CPython 3.12 Rill extension for Jade")
+    parser.add_argument("--truss-extensions", type=Path,
+                        help="Directory with the CPython 3.12 Key, Skin and Trellis modules")
     args = parser.parse_args()
-    print(bundle(args.source, args.native, args.output, args.reduce, args.jade_extension))
+    print(bundle(args.source, args.native, args.output, args.reduce, args.jade_extension, args.truss_extensions))

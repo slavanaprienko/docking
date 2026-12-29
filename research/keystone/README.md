@@ -84,10 +84,10 @@ Two [later training studies](rivet/README.md) used the already saved three-searc
 
 ## Run one prediction
 
-Use a source checkout with Python 3.12 and a C++17 compiler. From the repository root, choose a new output path.
+The [full packages](../../docs/installation.md#install-truss-and-jade-in-a-full-download) include the compiled modules. For a source checkout, use Python 3.12 and a C++17 compiler. From the repository root, choose a new output path.
 
 ```sh
-python3 -m venv .venv
+python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r docking/rapids/requirements.txt
 python -m docking.tributary.build

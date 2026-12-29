@@ -13,6 +13,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from research.tributary.kit import sha, digest, load
+from research.tributary.snapshot import runtime_files
 from research.tributary.verify import SUITE, EVALUATOR, COHORTS, check, rates
 from research.tributary.validation.runner import PACKET, WORKERS, TIMEOUT
 from .validation.freeze import POLICY, FILES, pack
@@ -43,10 +44,10 @@ def verify_runtime(folder):
         and set(f["files"]) == set(FILES),
         "frozen settings",
     )
-    check(all(sha(ROOT / p) == h for p, h in f["files"].items()), "runtime inventory")
+    raw = runtime_files(f, FILES, ROOT)
     with TemporaryDirectory() as d:
         out = Path(d) / "check.tar"
-        pack(out, {p: (ROOT / p).read_bytes() for p in f["files"]})
+        pack(out, raw)
         check(sha(out) == f["archive_sha256"], "frozen runtime archive")
     return f
 

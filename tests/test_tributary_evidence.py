@@ -73,7 +73,7 @@ class SummaryTests(unittest.TestCase):
         self.assertIn(
             tables(record), (verify.EVIDENCE.parent / "README.md").read_text()
         )
-        comparison = (verify.ROOT / "README.md").read_text().splitlines()
+        comparison = (verify.ROOT / "research/rapids/RESULTS.md").read_text().splitlines()
         original = "\n".join(x for x in comparison if not x.startswith("| Jade | "))
         self.assertIn(tables(record, brief=True), original)
         row = record["methods"]["flint"]

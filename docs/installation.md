@@ -1,24 +1,24 @@
 # Installation
 
-Use CPython 3.12. Each full download includes the Jade extension, the Docking source, fitted weights, examples, benchmark tables, four native binaries and [Reduce](../third_party/README.md) for Leyden. The smaller `docking-native` packages contain the standalone C++ tools only.
+Use CPython 3.12. Each full download includes the four extensions for Truss and Jade, the Docking source, fitted weights, examples, benchmark tables, four native binaries and [Reduce](../third_party/README.md) for Leyden. The smaller `docking-native` packages contain the standalone C++ tools only.
 
-For Jade, [install the full package](#use-a-prebuilt-cpu-package) or [build just its search module](#build-jade-from-source). Plumbline and Trim have a [separate Python environment](#install-the-python-tools) because they use an earlier RDKit release. GPU users can go to [Mooring](#set-up-cuda-for-mooring).
+For Truss or Jade, [install the full package](#use-a-prebuilt-cpu-package) or [build the CPU extensions](#build-truss-and-jade-from-source). Plumbline and Trim have a [separate Python environment](#install-the-python-tools) because they use an earlier RDKit release. GPU users can go to [Mooring](#set-up-cuda-for-mooring).
 
 ## Use a prebuilt CPU package
 
-Choose one package and download [SHA256SUMS](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/SHA256SUMS).
+Choose one package and download [SHA256SUMS](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/SHA256SUMS).
 
 | Platform | Complete download | Requirements |
 |---|---|---|
-| Linux x86-64 | [docking-0.20.0-Linux-x86_64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/docking-0.20.0-Linux-x86_64.tar.gz) | Tested on Ubuntu 24.04. Docking needs glibc 2.35 and GLIBCXX_3.4.32. The included Reduce needs glibc 2.38. On older systems, build from source. |
-| macOS on Apple Silicon | [docking-0.20.0-Darwin-arm64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/docking-0.20.0-Darwin-arm64.tar.gz) | macOS 14 or later. Apple has not notarized this build. |
+| Linux x86-64 | [docking-0.21.0-Linux-x86_64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/docking-0.21.0-Linux-x86_64.tar.gz) | Tested on Ubuntu 24.04. Use Ubuntu 24.04 or a distribution with compatible glibc and libstdc++ libraries. On older systems, build from source. |
+| macOS on Apple Silicon | [docking-0.21.0-Darwin-arm64.tar.gz](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/docking-0.21.0-Darwin-arm64.tar.gz) | macOS 14 or later. Apple has not notarized this build. |
 
 The [Plumbline results](../benchmarks/plumbline/RESULTS.md) and [Trim results](../benchmarks/trim/COMPARISON.md) record the hardware and settings used in each study. The Trim study used the 0.17 release. Compiler, dependency and processor differences can affect candidate generation.
 
 In the download directory, verify the file that matches your machine and unpack it.
 
 ```sh
-package="docking-0.20.0-$(uname -s)-$(uname -m)"
+package="docking-0.21.0-$(uname -s)-$(uname -m)"
 grep -F "  $package.tar.gz" SHA256SUMS | shasum -a 256 -c - &&
   tar -xzf "$package.tar.gz" &&
   cd "$package"
@@ -26,9 +26,9 @@ grep -F "  $package.tar.gz" SHA256SUMS | shasum -a 256 -c - &&
 
 On Linux, `sha256sum -c -` also works in place of `shasum -a 256 -c -`. If your system lacks a required library or blocks a downloaded binary, use the source build.
 
-### Install Jade in a full download
+### Install Truss and Jade in a full download
 
-The prebuilt module targets CPython 3.12. Start in the unpacked package directory.
+The prebuilt modules target CPython 3.12. Start in the unpacked package directory.
 
 ```sh
 python3.12 -m venv .venv-jade
@@ -36,32 +36,34 @@ python3.12 -m venv .venv-jade
 python -m pip install -r docking/rapids/requirements.txt
 python -m pip check
 ./bin/docking --version
-./bin/docking jade examples/jade/receptor.pdb examples/jade/query.sdf \
-  examples/jade/box.json pose.sdf --explain decision.json
+./bin/docking truss examples/jade/receptor.pdb examples/jade/query.sdf \
+  examples/jade/box.json pose.sdf
 ```
 
-The [example](../examples/README.md#jade) produces a single pose and a JSON explanation. To switch to another engine’s environment, run `deactivate` first.
+The [example](../examples/README.md#truss) writes one 3D pose. The same environment runs [Jade](workflows.md#jade-cpu-docking), which can also write a JSON score breakdown. To switch to another engine’s environment, run `deactivate` first.
 
-## Build Jade from source
+## Build Truss and Jade from source
 
-Jade and the Headwaters controls share a C++17 extension. Install CPython 3.12 with development headers and a C++17 compiler. These commands work from the repository root or the extracted [source archive](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/docking-0.20.0-source.tar.gz). Jade needs neither CMake nor Reduce.
+Truss, Jade and the Headwaters controls share the Rill search extension. Truss also uses three extensions for scoring. Install CPython 3.12 with development headers and a C++17 compiler. These commands work from the repository root or the extracted [source archive](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/docking-0.21.0-source.tar.gz). You can build both engines without CMake or Reduce.
 
 ```sh
 python3.12 -m venv .venv-jade
 . .venv-jade/bin/activate
 python -m pip install -r docking/rapids/requirements.txt
 python -m docking.tributary.build
+python -m docking.keystone.build key skin trellis
+./bin/docking truss --help
 ./bin/docking jade --help
 ```
 
-Run the [example](workflows.md#jade-cpu-docking) with the same Python environment. See the [reproduction guide](../research/rapids/REPRODUCE.md) for the exact evaluated archive, hashes and Linux dependency lock. The [Jade 1.0.0 tar file](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/jade-1.0.0.tar) contains only the frozen study code and weights. Extract it into an empty directory and use `./bin/jade` there. Its layout differs from the full Docking package.
+Run the [Truss example](workflows.md#truss-cpu-docking) in the same environment. For Jade alone you can omit `python -m docking.keystone.build key skin trellis`. For the exact source and weights evaluated in each study, see the [Truss](../research/keystone/REPRODUCE.md) and [Jade](../research/rapids/REPRODUCE.md) reproduction guides. The frozen archives each contain a single standalone command. Use the full downloads for `./bin/docking`.
 
 ## Build the native engine
 
-For a source build, unpack the [0.20.0 source](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/docking-0.20.0-source.tar.gz) or clone the release.
+For a source build, unpack the [0.21.0 source](https://github.com/slavanaprienko/docking/releases/download/v0.21.0/docking-0.21.0-source.tar.gz) or clone the release.
 
 ```sh
-git clone --branch v0.20.0 --depth 1 https://github.com/slavanaprienko/docking.git
+git clone --branch v0.21.0 --depth 1 https://github.com/slavanaprienko/docking.git
 cd docking
 ```
 
@@ -140,13 +142,17 @@ The trained models are supplied under `benchmarks/weights/`. See the [GPU guide]
 
 ## Verify
 
-For Jade, use the Jade environment to verify the two Headwaters studies and the README tables. The arithmetic checks require no molecular data. The study tests also need [training dependencies](../research/tributary/requirements.txt).
+In the Truss and Jade environment, check the Headwaters studies and the release tables. The arithmetic checks require no molecular data. The study tests also need [training dependencies](../research/tributary/requirements.txt).
 
 ```sh
+python -m research.keystone.audit
+python -m research.keystone.verify
+python -m research.keystone.publication --check
 python -m research.tributary.verify
 python -m research.rapids.verify
 python -m research.rapids.publication --check
 python -m pip install -r research/tributary/requirements.txt
+python -m unittest discover -s tests -p 'test_keystone*.py'
 python -m unittest discover -s tests -p 'test_rapids*.py'
 python -m unittest discover -s tests -p 'test_tributary*.py'
 ```
@@ -204,14 +210,28 @@ cpack --config build-distribution/CPackConfig.cmake -B build-distribution/dist
 
 ## Build a combined CPU archive
 
-The [release](https://github.com/slavanaprienko/docking/releases/tag/v0.20.0) also provides small native-only downloads for the [standalone C++ examples](native-package.md). For a complete CPU download, the packaging tool combines the corresponding native archive and a Git snapshot. It checks the platform headers and version, compares the three packaged native models and installs the Docking binaries and Reduce under `build/`. Run these commands at the release tag after building the native archive and [Reduce](#build-reduce-for-leyden) for the same platform. The published macOS builds set `MACOSX_DEPLOYMENT_TARGET=14.0` before configuring both projects.
+The [release](https://github.com/slavanaprienko/docking/releases/tag/v0.21.0) also provides small native-only downloads for the [standalone C++ examples](native-package.md). For a complete CPU download, the packaging tool combines the corresponding native archive and a Git snapshot. It checks the platform headers and version, compares the three packaged native models and installs the Docking binaries and Reduce under `build/`. Run these commands at the release tag after building the native archive and [Reduce](#build-reduce-for-leyden) for the same platform. The published macOS builds set `MACOSX_DEPLOYMENT_TARGET=14.0` before configuring both projects.
 
 ```sh
 dist=build-distribution/dist
-git archive --format=tar.gz --prefix=docking-0.20.0-source/ \
-  -o "$dist/docking-0.20.0-source.tar.gz" v0.20.0
-python3 cmake/bundle.py "$dist/docking-0.20.0-source.tar.gz" \
-  "$dist/docking-native-0.20.0-$(uname -s)-$(uname -m).tar.gz" "$dist" --reduce build/reduce
+git archive --format=tar.gz --prefix=docking-0.21.0-source/ \
+  -o "$dist/docking-0.21.0-source.tar.gz" v0.21.0
+python3 cmake/bundle.py "$dist/docking-0.21.0-source.tar.gz" \
+  "$dist/docking-native-0.21.0-$(uname -s)-$(uname -m).tar.gz" "$dist" \
+  --reduce build/reduce --jade-extension docking/tributary/_rill.cpython-312-*.so \
+  --truss-extensions docking/keystone
 ```
 
-The published full packages also pass `--jade-extension docking/tributary/_rill.cpython-312-*.so` to `cmake/bundle.py` after compiling Jade on the same platform. For macOS, set `MACOSX_DEPLOYMENT_TARGET=14.0` and use `CXX="c++ -Wl,-install_name,@rpath/_rill.cpython-312-darwin.so"` when building Jade for distribution. Check the binary for local build paths. Compiler options can change run time and individual predictions.
+[Build the four extensions](#build-truss-and-jade-from-source) for the target platform before creating the archive. On macOS, set `MACOSX_DEPLOYMENT_TARGET=14.0` before building. To remove local build paths from each library’s install name, run the following before packaging.
+
+```sh
+for lib in docking/tributary/_rill.cpython-312-darwin.so \
+           docking/keystone/_key.cpython-312-darwin.so \
+           docking/keystone/_skin.cpython-312-darwin.so \
+           docking/keystone/_trellis.cpython-312-darwin.so
+do
+  install_name_tool -id "@rpath/$(basename "$lib")" "$lib"
+  codesign --force --sign - "$lib"
+  codesign --verify "$lib"
+done
+```

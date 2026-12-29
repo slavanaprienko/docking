@@ -99,7 +99,7 @@ class Study(unittest.TestCase):
         from research.rapids.tables import release_table, tables
 
         verify.release(E)
-        overview = (ROOT / "README.md").read_text()
+        overview = (ROOT / "research/rapids/RESULTS.md").read_text()
         guide = (E.parent / "README.md").read_text()
         self.assertIn(tables(brief=True), overview)
         self.assertIn(tables(), guide)

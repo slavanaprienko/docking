@@ -17,6 +17,31 @@ from research.tributary.kit import load
 
 
 class StudyReport(unittest.TestCase):
+    def test_release_tables_and_csv(self):
+        import csv
+        from research.keystone import publication
+
+        data = load(explorer.EVIDENCE / "external.json")
+        readme = (publication.HERE.parents[1] / "README.md").read_text()
+        self.assertIn(publication.comparison(data), readme)
+        self.assertIn(publication.test_table(), readme)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "truss.csv"
+            publication.export(data, path)
+            with path.open() as f:
+                records = list(csv.DictReader(f))
+            self.assertEqual(len({(x["panel"], x["method"]) for x in records}), 49)
+            self.assertEqual(sum(int(r["cases"]) for r in records[::7]), 2934)
+            self.assertEqual([int(r["valid_2A"]) for r in records[:3]], [226, 191, 200])
+            self.assertEqual(
+                [r["cpu"].split()[-1] for r in records[:3]], ["9655P", "9754", "9575F"]
+            )
+            with self.assertRaises(FileExistsError):
+                publication.export(data, path)
+        data["methods"].reverse()
+        with self.assertRaises(ValueError):
+            publication.comparison(data)
+
     def test_three_separate_ledgers(self):
         e = explorer.EVIDENCE
         raw = load(e / "external.json")

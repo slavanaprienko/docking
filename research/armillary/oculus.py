@@ -67,6 +67,19 @@ def evaluate(a, x, y, weight, penalty):
     return weight @ loss + 0.5 * (a * ridge).sum(), x.T @ z + ridge
 
 
+def init_transform(penalty, freq):
+    # In whitened coordinates covariance is I minus the transformed penalty.
+    # The constant-softmax Fisher information separates into two small factors.
+    eig, rotate = np.linalg.eigh(penalty)
+    fac, channel = np.linalg.eigh(np.diag(freq) - np.outer(freq, freq))
+    # A logit shift shared by all categories has zero likelihood gradient.
+    # Drop it and keep the unique zero-sum minimum of the quadratic penalty.
+    channel = channel[:, 1:]
+    fac = fac[None, 1:]
+    scale = 1.0 / np.sqrt(np.maximum(eig[:, None] + (1.0 - eig[:, None]) * fac, 5e-5))
+    return rotate, channel, scale
+
+
 def fit(x, y, w, k):
     require(
         x.ndim == 2
@@ -87,26 +100,28 @@ def fit(x, y, w, k):
     for a in range(0, n, 8192):
         b = min(a + 8192, n)
         z[a:b] = x[a:b] @ transform[1:] + transform[0]
-    # Precondition using the class frequencies for the constant predictor.
     freq = np.bincount(y, weights=weight, minlength=k)
-    precondition = 1.0 / np.sqrt(freq + 0.015)
+    transform_x, transform_y, scale = init_transform(penalty, freq)
+
+    def coefficients(a):
+        return transform_x @ (a.reshape(scale.shape) * scale) @ transform_y.T
 
     def objective(a):
-        beta = a.reshape(d + 1, k) * precondition
-        f, g = evaluate(beta, z, y, weight, penalty)
-        return f, (g * precondition).ravel()
+        f, g = evaluate(coefficients(a), z, y, weight, penalty)
+        return f, ((transform_x.T @ g @ transform_y) * scale).ravel()
 
-    initial = np.zeros((d + 1, k))
-    initial[0] = np.log(freq + 0.0001) / precondition
+    bias = np.zeros((d + 1, k))
+    bias[0] = np.log(freq + 0.0001)
+    initial = (transform_x.T @ bias @ transform_y) / scale
     result = minimize(
         objective,
         initial.ravel(),
         method="L-BFGS-B",
         jac=True,
-        options=dict(maxiter=190, ftol=1e-10, gtol=8e-6, maxcor=16),
+        options=dict(maxiter=350, ftol=1e-10, gtol=8e-6, maxcor=16),
     )
     require(result.success and np.isfinite(result.x).all(), str(result.message))
-    coef = transform @ (result.x.reshape(d + 1, k) * precondition)
+    coef = transform @ coefficients(result.x)
     require(np.isfinite(coef).all(), "Unusable fit")
     return coef, dict(
         loss=float(result.fun),

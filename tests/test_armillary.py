@@ -831,6 +831,19 @@ class PenumbraTest(unittest.TestCase):
 
 
 class CensusTest(unittest.TestCase):
+    def test_shape_only_rescue_changes_when_element_identity_is_required(self):
+        from research.armillary.silhouette import pair
+
+        xyz = np.array([[0.0, 0.0, 0.0], [3.0, 0.0, 0.0], [0.0, 3.0, 0.0]])
+        roles = np.array([6, 7, 8])
+        centroid, shape, typed, changed = pair(xyz, xyz[[1, 0, 2]], roles)
+        self.assertEqual((centroid, shape), (0.0, 0.0))
+        self.assertAlmostEqual(typed, np.sqrt(6))
+        self.assertAlmostEqual(changed, 2 / 3)
+        self.assertEqual(pair(xyz, xyz[[1, 0, 2]], np.array([6, 6, 8]))[2], 0.0)
+        with self.assertRaises(ValueError):
+            pair(xyz, xyz[[0, 2]], roles)
+
     def test_motion_can_recover_a_miss_or_remove_a_hit(self):
         from research.armillary.transitions import census
 
@@ -938,10 +951,29 @@ class OrielTest(unittest.TestCase):
         )
         self.assertAlmostEqual(numerical, (value(a)[1] * direction).sum(), places=7)
         model, stats = oculus.fit(x[:, 1:], y, w, 4)
+        np.testing.assert_allclose(model.sum(1), 0.0, atol=1.0e-9)
         self.assertLess(stats["loss"], np.log(4))
         self.assertGreater(np.mean((x @ model).argmax(1) == y), 0.75)
         with self.assertRaises(ValueError):
             oculus.fit(x, y - 4, w, 4)
+
+    def test_spectral_preconditioner_preserves_every_class_contrast(self):
+        from research.armillary import oculus
+
+        rng = np.random.default_rng(407)
+        q = rng.normal(size=(800, 19))
+        q[:, 5] = q[:, 4] * 0.001
+        w = rng.uniform(size=800)
+        w /= w.sum()
+        _, pen = oculus.normalizer(q, w, oculus.RATE)
+        freq = np.array([0.8, 0.16, 0.035, 0.005])
+        left, right, scale = oculus.init_transform(pen, freq)
+        h = np.diag(freq) - np.outer(freq, freq)
+        a = rng.normal(size=scale.shape)
+        b = left @ (a * scale) @ right.T
+        grad = pen @ b + (np.eye(len(pen)) - pen) @ b @ h
+        np.testing.assert_allclose(b.sum(1), 0.0, atol=1e-9)
+        np.testing.assert_allclose((left.T @ grad @ right) * scale, a, atol=1e-9)
 
 
 if __name__ == "__main__":

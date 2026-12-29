@@ -153,6 +153,10 @@ class BundleTests(unittest.TestCase):
             binary.write_bytes(self.built["bin/docking"] + b"PyInit__" + stem.encode())
             if stem == "rill":
                 options["jade_extension"] = binary
+        with self.assertRaisesRegex(ValueError, "docking/saros/requirements"):
+            module.bundle(*args, **options)
+        self.src["docking/saros/requirements.txt"] = b"fixture"
+        archive(self.source, self.src)
         package = module.bundle(*args, **options)
         with tarfile.open(package) as check:
             entries = module.files(check, package.name.removesuffix(".tar.gz"))

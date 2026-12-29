@@ -37,7 +37,9 @@ RUNTIME = (
         )
     ),
 )
+ENVIRONMENT = HERE + "/infer-linux.lock"
 FILES = (
+    ENVIRONMENT,
     *RUNTIME,
     MODEL,
     *(HERE + "/" + k for k in ("launcher.c", "runner.py", "setup.sh")),
@@ -69,6 +71,14 @@ def fitted(obj):
 
 
 def check(raw, training, decision, replay, source):
+    # The replay uses SciPy for triangular solves, softmax and log-sum-exp.
+    # Preserve the historical Truss manifest and bind the new worker to
+    # exactly the five wheels used on the replay host.
+    require(
+        hashlib.sha256(raw[ENVIRONMENT]).hexdigest()
+        == "dc5e636790882d9e0ae67fbcc9406ebb2b5c58f5f3a29fdc51e922af8477fd6f",
+        "Different Linux inference dependencies",
+    )
     w = json.loads(raw[MODEL])
     chosen = decision["selected"]
     data = training["training"]
@@ -136,7 +146,7 @@ def archive(directory, revision):
     def evidence(stem):
         return json.loads(read(EVIDENCE + "/" + stem + ".json"))
 
-    for file in ("freeze.py", "launcher.c", "runner.py", "setup.sh"):
+    for file in ("freeze.py", "launcher.c", "runner.py", "setup.sh", "infer-linux.lock"):
         require(
             read(HERE + "/" + file) == Path(__file__).with_name(file).read_bytes(),
             "Use evaluation sources from the frozen commit",

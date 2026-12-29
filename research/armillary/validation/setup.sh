@@ -4,9 +4,10 @@ set -euo pipefail
 cd /work/frozen
 test ! -e /opt/model
 test ! -e /work/results
-dir=research/tributary/validation
+dir=research/armillary/validation
 uv venv --python /usr/bin/python3 /opt/model
 uv pip install --python /opt/model/bin/python --only-binary=:all: --require-hashes -r "$dir/infer-linux.lock"
+uv pip check --python /opt/model/bin/python
 /opt/model/bin/python -B -m docking.tributary.build
 /opt/model/bin/python -B -m docking.keystone.build key skin trellis
 /opt/model/bin/python -B -m docking.saros.build

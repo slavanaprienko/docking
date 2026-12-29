@@ -118,7 +118,8 @@ def bundle(source, native, output, reduce=None, jade_extension=None, truss_exten
         if saros_extensions is not None:
             if truss_extensions is None:
                 raise ValueError("Saros requires --truss-extensions and --jade-extension")
-            for required in ("bin/saros", "docking/saros/model.py", "docking/saros/model.json"):
+            for required in ("bin/saros", "docking/saros/model.py", "docking/saros/model.json",
+                             "docking/saros/requirements.txt"):
                 if required not in items:
                     raise ValueError(f"Missing Saros runtime file {required}")
             for stem in ("libration", "sundog"):

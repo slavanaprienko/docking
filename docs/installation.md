@@ -36,11 +36,11 @@ python3.12 -m venv .venv-jade
 python -m pip install -r docking/saros/requirements.txt
 python -m pip check
 ./bin/docking --version
-./bin/docking truss examples/jade/receptor.pdb examples/jade/query.sdf \
+./bin/docking saros examples/jade/receptor.pdb examples/jade/query.sdf \
   examples/jade/box.json pose.sdf
 ```
 
-The [example](../examples/README.md#truss) writes one 3D pose. The same environment runs [Saros](workflows.md#saros-cpu-docking) and [Jade](workflows.md#jade-cpu-docking), which can also write a JSON score breakdown. To switch to another engine’s environment, run `deactivate` first.
+The [Saros example](../examples/README.md#saros) writes one 3D pose. The same environment runs [Truss](workflows.md#truss-cpu-docking) and [Jade](workflows.md#jade-cpu-docking). Jade can also write a JSON score breakdown. To switch to another engine’s environment, run `deactivate` first.
 
 ## Build the box-only CPU engines from source
 
@@ -150,6 +150,8 @@ In the Saros, box-only CPU environment, check the Headwaters studies and the rel
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m research.armillary.audit
 python -m research.armillary.receipt
 python -m research.armillary.publication --check
+python -m research.armillary.release
+python -m research.armillary.external.tables --check
 python -m research.keystone.audit
 python -m research.keystone.verify
 python -m research.keystone.publication --check

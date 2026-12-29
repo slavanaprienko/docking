@@ -22,7 +22,7 @@ class StudyReport(unittest.TestCase):
         from research.keystone import publication
 
         data = load(explorer.EVIDENCE / "external.json")
-        readme = (publication.HERE.parents[1] / "README.md").read_text()
+        readme = (publication.HERE / "RESULTS.md").read_text()
         self.assertIn(publication.comparison(data), readme)
         self.assertIn(publication.test_table(), readme)
         with TemporaryDirectory() as tmp:

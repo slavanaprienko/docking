@@ -1687,5 +1687,94 @@ class KeplerTest(unittest.TestCase):
             equator.hits(s, np.array([np.nan, 1.0, 0.4]), np.array([1, 0, 1]))
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._libration")
+    and find_spec("research.armillary._sundog"),
+    "Compile the optional motion and ring measurements",
+)
+class TidepoolTest(unittest.TestCase):
+    def test_set_gradient_and_padding(self):
+        from research.armillary.tidepool import Conditional, targets
+
+        legal = np.array([[1, 1, 1, 0], [1, 1, 0, 0], [1, 1, 1, 1]], bool)
+        y = np.array([[1, 1, 0, -1], [0, 1, -1, -1], [0, 0, 0, 1]])
+        d = np.array(
+            [[1.0, 0.5, 3.0, np.nan], [1.0, 1.5, np.nan, np.nan], [4.0, 3.0, 2.5, 0.9]]
+        )
+        r, c = np.nonzero(legal)
+        rng = np.random.default_rng(7)
+        x = rng.normal(size=(len(r), 5))
+        beta = rng.normal(size=5)
+        for goal in ("set", "uniform", "tight", "soft"):
+            keep, q = targets(d, y, legal, goal)
+            self.assertTrue(keep.all())
+            self.assertTrue((np.isneginf(q[~legal])).all())
+            self.assertTrue(np.isneginf(q[1, 0]))
+            objective = Conditional(
+                x, r, c, legal, q, np.full(3, 1 / 3), np.full(5, 0.08), goal == "set"
+            )
+            _, grad = objective(beta)
+            eps = 1e-5
+            fd = [
+                (objective(beta + v)[0] - objective(beta - v)[0]) / (2 * eps)
+                for v in np.eye(5) * eps
+            ]
+            np.testing.assert_allclose(grad, fd, atol=1e-9)
+            if goal == "set":
+                self.assertAlmostEqual(objective(np.zeros(5))[0], np.log(12) / 3)
+            else:
+                np.testing.assert_allclose(np.exp(q).sum(1), 1.0)
+        with self.assertRaises(ValueError):
+            targets(d, y, np.ones_like(legal), "set")
+
+    def test_set_credit_and_shift(self):
+        from research.armillary.tidepool import targets, solve
+
+        legal = np.ones((4, 3), bool)
+        d = np.array(
+            [[0.8, 1.0, 3.0], [3.0, 1.0, 3.0], [0.5, 1.0, 1.0], [5.0, 6.0, 8.0]]
+        )
+        y = (d <= 2).astype(int)
+        keep, q = targets(d, y, legal, "set")
+        np.testing.assert_array_equal(keep, [1, 1, 0, 0])
+        x = np.array(
+            [
+                [[0.0, 0.0], [1.0, 1.0], [1.0, -1.0]],
+                [[0.0, 0.0], [1.0, 2.0], [1.0, -1.0]],
+            ]
+        )
+        beta, *_ = solve(x, legal[keep], q, np.ones(2), True)
+        self.assertTrue(np.isfinite(beta).all())
+        self.assertGreater(beta[1], 0)
+        self.assertTrue(((x @ beta).argmax(1) == 1).all())
+
+
+@unittest.skipUnless(
+    find_spec("research.armillary._libration")
+    and find_spec("research.armillary._sundog"),
+    "Compile the motion and ring measurements",
+)
+class NocturnalTest(unittest.TestCase):
+    def test_hold_and_time_pairs(self):
+        from research.armillary import horologe, nocturnal
+
+        self.assertEqual(horologe.decide(np.array([0.0, 1.25]), 0, 1.25), 0)
+        self.assertEqual(horologe.decide(np.array([0.0, 1.26]), 0, 1.25), 1)
+        with self.assertRaises(ValueError):
+            horologe.decide(np.array([0.0, np.nan]), 0, 1.25)
+        rows = [
+            dict(index=i, profile=m, seconds=(k + 1) * i)
+            for i in [1, 2]
+            for k, m in enumerate(nocturnal.NAMES)
+        ]
+        sample = {"sample": [1, 2], "single": [2]}
+        r = nocturnal.summarize(rows, sample)
+        for k, m in enumerate(nocturnal.NAMES):
+            self.assertAlmostEqual(r["sample"]["stats"][m]["ratio"], k + 1)
+            self.assertAlmostEqual(r["single"]["stats"][m]["mean"], (k + 1) * 2)
+        with self.assertRaises(ValueError):
+            nocturnal.summarize(rows[:-1], sample)
+
+
 if __name__ == "__main__":
     unittest.main()

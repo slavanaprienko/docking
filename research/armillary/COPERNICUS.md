@@ -18,3 +18,10 @@ Use the [same exclusions](PLAN.md) as the preceding selectors. A training pose f
 
 The objective uses a first-order approximation to the corrected coordinates. Steric checks, caps, finite rotations and changes in symmetry matching can all break it. Only a measured change after applying the true coordinate step qualifies as an improvement.
 
+
+## Controls and accounting
+
+Start from either the smooth score on nine orientations or the two-score agreement decision on five. Charge all the weights for that selector. Use the best prior geometric step for each setting, the full shell correction, as the paired control. Compare replacing its vote distribution with the new nine-way one and averaging the two distributions on the candidates they share. Pad the five-place distribution with zeroes for the four additional positions. Recompute all unmodified control coordinates and require bitwise equality.
+
+In the joint trials, also let the new model stand in for Pleiades with its original switching margin. Compare the new selection alone and the same selection followed by its predicted movement. For agreement, require that Balance recommends the same alternative within five. Charge the retained Balance and original selector. The largest path retains both original selectors and the new one, in addition to the search and refinement parameters, for 3,989 fitted values. Double exclusion applies to every pose and weight input to each second-stage fit.
+

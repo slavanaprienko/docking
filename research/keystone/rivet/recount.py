@@ -10,6 +10,18 @@ from ..verify import read, HERE
 BASE = Path(__file__).resolve().parent
 
 
+def paired(record, task, first, second):
+    """Pair two fitted rules within groups, even when neither is Optic."""
+    table = np.array(record["tasks"][task]["counts"])
+    col = record["counts_columns"].index
+    n = table[:, col("n")]
+    difference = table[:, col(first + ".hit")] - table[:, col(second + ".hit")]
+    rates = difference / n
+    draws = np.random.default_rng(17).choice(rates, size=(10000, len(rates)))
+    limits = np.quantile(draws.mean(axis=1), [0.025, 0.975])
+    return int(difference.sum()), float(rates.mean()), *limits.tolist()
+
+
 def recount(record, folds, errors, training, schema):
     tag = record["features"]["study"]
     names = [
@@ -141,6 +153,20 @@ def recount(record, folds, errors, training, schema):
                     "subgroup comparison",
                 )
         all_stats = values["parts"]["all"]
+        existing = all_stats["primary_vs_reuse"]
+        net, diff, low, high = paired(record, task, "assign", "reuse")
+        check(
+            existing["after"] == all_stats["methods"]["assign"]["after"]
+            and existing["before"] == all_stats["methods"]["reuse"]["after"]
+            and net == existing["gains"] - existing["losses"]
+            and np.allclose(
+                [diff, low, high],
+                [existing["difference"], *existing["interval"]],
+                atol=1.0e-12,
+                rtol=0.0,
+            ),
+            "paired contrast with site reuse",
+        )
         check(
             all_stats["coverage"]["jade_only"]
             == errors["tasks"][task]["losses"]["totals"]["n"],
@@ -262,4 +288,14 @@ def checked(folder=HERE):
 
 if __name__ == "__main__":
     for d in checked():
-        print(d["features"]["study"], "verified on 4,469 training examples")
+        study = d["features"]["study"]
+        print(study, "verified on 4,469 training examples")
+        comparisons = [("assign", "reuse"), ("assign", "remove")]
+        if study == "dewpoint":
+            comparisons.extend([("occupancy", "remove"), ("assign", "occupancy")])
+        for first, second in comparisons:
+            hits, delta, low, high = paired(d, "cross", first, second)
+            print(
+                f"  {first} vs {second} {hits:+d} hits, {100 * delta:+.3f} points "
+                f"[{100 * low:+.3f}, {100 * high:+.3f}]"
+            )

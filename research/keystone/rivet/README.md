@@ -68,6 +68,10 @@ Unique assignment traded six gains for six losses against allowing reuse. Its gr
 
 Occupancy alone gained 11 hits over removing the 16 original terms. Its group gain was only 0.111 points [−0.136, +0.362]. The same comparison with Optic gave pooled changes of 0, +4, +2, −1, +4 across folds. Adding the competing contacts to occupancy lost 11 hits and 0.856 points [−2.086, −0.115]. The primary version gained two cases overall in the second fold while its group average there fell by 2.75 points. Small groups matter. Neither this simple geometric construction nor the limited bridging model measures water free energies. The experiment cannot rule out a more accurate solvent model.
 
+## Which measurements separate competing orientations?
+
+We compared a valid pose against a clear miss for the same query. The [orientation analysis](ORIENTATION.md) includes a test in which both poses have nearly the same shape and center. The [plan](VERNIER.md) records how we defined this subset. It uses the same archived pose lists and the two measurement matrices above. It changes no predictions.
+
 ## Reproduce these checks
 
 From the project root, run `python3 -B -m research.keystone.rivet.recount`. This checks the [Rivet ledger](../evidence/rivet.json.gz), [Dewpoint ledger](../evidence/dewpoint.json.gz) and [switch analysis](../evidence/switch.json) against the original group counts, source hashes and each other. It needs Python and NumPy.

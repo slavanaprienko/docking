@@ -2441,5 +2441,35 @@ class TwilightTest(unittest.TestCase):
             np.testing.assert_array_equal(logits[:, 0], np.zeros(5))
 
 
+class BluehourTest(unittest.TestCase):
+    def test_budgets_and_point_mass(self):
+        from research.armillary import bluehour, rayleigh
+
+        x = np.zeros((1, 18, 358))
+        ok = np.ones((1, 18), bool)
+        pair = np.zeros((1, 3, 18, 18))
+        model = {}
+        for name, n, goal in rayleigh.trials():
+            z, _ = rayleigh.features(x, ok, pair, name, n)
+            model[f"{name}.{n}.{goal}"] = dict(count=rayleigh.BASE + z.shape[-1])
+        sizes = bluehour.counts(model)
+        self.assertEqual(len(sizes), 112)
+        self.assertEqual(max(sizes.values()), 4096)
+        self.assertEqual(sizes["first.first.9.soft.hold"], 3301)
+        np.testing.assert_allclose(
+            bluehour.mixture(np.zeros((1, 1)), 0, np.zeros(1))[3], 1.0
+        )
+
+    def test_consensus_can_select_cluster_of_alternatives(self):
+        from research.armillary import bluehour
+
+        d = np.array([[0.0, 25.0, 25.0], [25.0, 0.0, 0.4], [25.0, 0.4, 0.0]])
+        best, keep, center, p = bluehour.mixture(d, 0, np.array([0.0, -0.2, -0.3]))
+        self.assertEqual(best, 0)
+        self.assertEqual(keep, 0)
+        self.assertEqual(center, 1)
+        self.assertAlmostEqual(p.sum(), 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()

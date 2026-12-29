@@ -1776,5 +1776,66 @@ class NocturnalTest(unittest.TestCase):
             nocturnal.summarize(rows[:-1], sample)
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._libration")
+    and find_spec("research.armillary._sundog"),
+    "Compile the motion and ring measurements",
+)
+class CassiniTest(unittest.TestCase):
+    def test_equal_mass_and_common_support(self):
+        from research.armillary import cassini
+        from docking.rapids.ford import Modes
+        from types import SimpleNamespace
+
+        rng = np.random.default_rng(31)
+        x = rng.normal(size=(124, 4, 3))
+        s = SimpleNamespace(symmetry=np.arange(4)[None, :])
+        z = rng.normal(size=len(x))
+        base = Modes.select(s, x, z)
+        p = cassini.distribution(z, z.std())
+        recovered = cassini.weighted(x, p, s.symmetry)
+        np.testing.assert_array_equal(recovered.indices, base.indices)
+        np.testing.assert_allclose(recovered.preference, base.preference, atol=1e-13)
+        np.testing.assert_allclose(
+            cassini.match(s, base.points, recovered),
+            np.log(base.expected(1.05, 2.5)),
+            atol=1.0e-12,
+        )
+        q = cassini.distribution(-z, z.std())
+        mixed = cassini.two(p, q)
+        np.testing.assert_allclose(mixed.reshape(2, -1).sum(1), 0.5, atol=1e-12)
+        combined = cassini.weighted(np.concatenate([x, x]), mixed, s.symmetry)
+        single = cassini.weighted(x, (p + q) / 2, s.symmetry)
+        np.testing.assert_allclose(
+            cassini.match(s, x, combined), cassini.match(s, x, single), atol=1e-12
+        )
+        self.assertEqual(max(cassini.counts().values()), 3883)
+        with self.assertRaises(ValueError):
+            cassini.distribution(z[:10], 1.0)
+
+    def test_count_changes_and_ambiguous_lists(self):
+        from research.armillary import lunation
+
+        g = np.array([0, 0, 1, 2])
+        d = np.array(
+            [
+                [0.4, 1.7, 2.0, 4.0, 5.0, 6.0],
+                [4.5, 1.0, 4.0, 4.0, 4.0, 4.0],
+                [2.5, 3.0, 3.0, 3.0, 3.0, 1.6],
+                [2.1, 2.2, 3.0, 4.0, 5.0, 6.0],
+            ]
+        )
+        y = d <= 2.0
+        y[0, 2] = False
+        q = lunation.summarize(g, d, y, np.array([1, 0, 0, 0]))
+        self.assertEqual(q["multiple_valid_first_five"]["count"], 1)
+        self.assertEqual(q["one_valid_first_five"]["count"], 1)
+        self.assertEqual(q["none_valid"]["count"], 1)
+        self.assertEqual(q["valid_only_later"]["count"], 1)
+        self.assertEqual(q["alternative_distance_over_4"]["count"], 1)
+        self.assertEqual(q["near_2_to_2_5"]["count"], 2)
+        self.assertAlmostEqual(q["hit"]["rate"], 1 / 6)
+
+
 if __name__ == "__main__":
     unittest.main()

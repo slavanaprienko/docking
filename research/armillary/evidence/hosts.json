@@ -1,0 +1,47 @@
+{
+  "external": {
+    "build_log_hash": "6bcf27c367f7d99df872d0fdee921bc73b85bdd3f99081cac80ffbd2165cbe9b",
+    "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "cpu": "AMD EPYC 7702P 64-Core Processor",
+    "launcher": "773d3908883e6565dfc92c33d14cff9b0003db90b5324ffcde53e516db71709c",
+    "libraries": {
+      "docking/keystone/_key.cpython-312-x86_64-linux-gnu.so": "dce433069127d2b8c6607bd68cf2c1510f974940c4d52a9fdcc69c2de257ed3b",
+      "docking/keystone/_skin.cpython-312-x86_64-linux-gnu.so": "4e982a7d88a3ca8fbcb447ea39aef467b60c7daee77adafc74ed51a20f171948",
+      "docking/keystone/_trellis.cpython-312-x86_64-linux-gnu.so": "700e93f6369390e116276bfe169c9aa142e2d64b8579af6c8422a68deb5153d4",
+      "docking/saros/_libration.cpython-312-x86_64-linux-gnu.so": "729d86efaa74527e3c947df3ee4b5bf656a7ac92397ac3b2fb353280f9b6cc34",
+      "docking/saros/_sundog.cpython-312-x86_64-linux-gnu.so": "a3b2d29fec21d50d2f2ab2029c0c2ffa58fb0d4d29cdd70ff9ea6f0c5bdda4ba",
+      "docking/tributary/_rill.cpython-312-x86_64-linux-gnu.so": "f44aaebfc9ef98681cb0535f50dcb4e294df1fe8866ef0a59e28b930c3cfff62"
+    },
+    "python": "3.12.3"
+  },
+  "test": {
+    "build_log_hash": "30363139f09b8b3578361b88c8ff54d3a80d27b57b6d9bb115f23bb20a5c7da0",
+    "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "cpu": "AMD EPYC 7702P 64-Core Processor",
+    "launcher": "773d3908883e6565dfc92c33d14cff9b0003db90b5324ffcde53e516db71709c",
+    "libraries": {
+      "docking/keystone/_key.cpython-312-x86_64-linux-gnu.so": "dce433069127d2b8c6607bd68cf2c1510f974940c4d52a9fdcc69c2de257ed3b",
+      "docking/keystone/_skin.cpython-312-x86_64-linux-gnu.so": "4e982a7d88a3ca8fbcb447ea39aef467b60c7daee77adafc74ed51a20f171948",
+      "docking/keystone/_trellis.cpython-312-x86_64-linux-gnu.so": "700e93f6369390e116276bfe169c9aa142e2d64b8579af6c8422a68deb5153d4",
+      "docking/saros/_libration.cpython-312-x86_64-linux-gnu.so": "729d86efaa74527e3c947df3ee4b5bf656a7ac92397ac3b2fb353280f9b6cc34",
+      "docking/saros/_sundog.cpython-312-x86_64-linux-gnu.so": "a3b2d29fec21d50d2f2ab2029c0c2ffa58fb0d4d29cdd70ff9ea6f0c5bdda4ba",
+      "docking/tributary/_rill.cpython-312-x86_64-linux-gnu.so": "f44aaebfc9ef98681cb0535f50dcb4e294df1fe8866ef0a59e28b930c3cfff62"
+    },
+    "python": "3.12.3"
+  },
+  "validation": {
+    "build_log_hash": "44b8ed00a8327034b7ccee10dcc6fde1169b06816a7b4d3dc460678a1c616c97",
+    "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "cpu": "AMD EPYC 7713 64-Core Processor",
+    "launcher": "773d3908883e6565dfc92c33d14cff9b0003db90b5324ffcde53e516db71709c",
+    "libraries": {
+      "docking/keystone/_key.cpython-312-x86_64-linux-gnu.so": "dce433069127d2b8c6607bd68cf2c1510f974940c4d52a9fdcc69c2de257ed3b",
+      "docking/keystone/_skin.cpython-312-x86_64-linux-gnu.so": "4e982a7d88a3ca8fbcb447ea39aef467b60c7daee77adafc74ed51a20f171948",
+      "docking/keystone/_trellis.cpython-312-x86_64-linux-gnu.so": "700e93f6369390e116276bfe169c9aa142e2d64b8579af6c8422a68deb5153d4",
+      "docking/saros/_libration.cpython-312-x86_64-linux-gnu.so": "729d86efaa74527e3c947df3ee4b5bf656a7ac92397ac3b2fb353280f9b6cc34",
+      "docking/saros/_sundog.cpython-312-x86_64-linux-gnu.so": "a3b2d29fec21d50d2f2ab2029c0c2ffa58fb0d4d29cdd70ff9ea6f0c5bdda4ba",
+      "docking/tributary/_rill.cpython-312-x86_64-linux-gnu.so": "f44aaebfc9ef98681cb0535f50dcb4e294df1fe8866ef0a59e28b930c3cfff62"
+    },
+    "python": "3.12.3"
+  }
+}

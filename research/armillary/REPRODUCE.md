@@ -583,7 +583,7 @@ The joint table uses Truss as control. Each row counts gains and losses on the s
 
 ## Explore the results offline
 
-The [study viewer](atlas.py) rebuilds the full comparison from the anonymous counts and checks the CSV byte for byte before writing an HTML file. It displays only rows labeled `prediction`. Use the task buttons to switch between cross-docking and redocking. Choose a row to see how much each protein group contributed, then use the arrow keys on the chart to inspect individual group counts. The group numbers have meaning only within each task.
+The [study viewer](atlas.py) rebuilds the full comparison from the anonymous counts and checks the CSV byte for byte before writing an HTML file. It displays only rows labeled `prediction`. Use the task buttons to switch between cross-docking and redocking. Choose a row to see how much each protein group contributed, then use the arrow keys on the chart to inspect individual group counts. The group numbers have meaning only within each task. The initial order puts qualifying methods first. Select **Group average** to rank every method by the displayed task, including methods that missed the minimum hit count.
 
 ```sh
 python -m research.armillary.atlas armillary.html

@@ -53,6 +53,11 @@ td:nth-child(3){font-weight:700}
 #pager{margin:10px 0}
 #picker{display:flex;flex-wrap:wrap;gap:4px}
 #legend{margin-bottom:8px}
+#qualification{font-weight:600;color:var(--sea);margin-top:12px}
+#requirements {border-left:3px solid var(--sea);padding:6px 14px;margin-bottom:16px;background:var(--foam)}
+summary{font-weight:600;cursor:pointer}
+#decisions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+#shortlist{font-size:14px;padding:5px 12px}
 #baseline{font-size:14px}
 footer{border-top:1px solid var(--rule);padding-top:12px;margin-top:22px}
 @media(max-width:780px){
@@ -73,7 +78,7 @@ footer{border-top:1px solid var(--rule);padding-top:12px;margin-top:22px}
 <section class="panel" aria-label="Selected method" id="selected" tabindex="-1">
 <div><div class="kicker" id="study"></div><div id="method"></div>
 <div id="mean"></div><div class="small" id="caption"></div>
-<div id="compare"><div id="diff"></div><div id="interval" class="small"></div></div><p id="hits"></p></div>
+<div id="compare"><div id="diff"></div><div id="interval" class="small"></div></div><p id="hits"></p><div id="qualification" class="small"></div></div>
 <div><b>Change from Truss by protein group</b> <span class="small">(percentage points)</span>
 <div class="small" id="groups"></div>
 <svg viewBox="0 0 600 188" id="chart" role="group" aria-label="Paired recovery changes in percentage points"></svg>
@@ -81,10 +86,16 @@ footer{border-top:1px solid var(--rule);padding-top:12px;margin-top:22px}
 <p class="small" id="sensitivity"></p></div></section>
 <h2>Compare the methods</h2>
 <p id="legend">Select a method to inspect its results above. The table shows first-pose predictions only. The CSV also includes coverage with knowledge of the answer, shuffled controls and sensitivity analyses.</p>
+<div id="decisions"><button id="shortlist" aria-pressed="false">Show qualifying methods</button><span id="qualifiedCount" class="small"></span></div>
+<details id="requirements">
+<summary>How did we choose a candidate?</summary>
+<p>A candidate needed at least 67.25% across cross-docking groups, 2,240 valid first poses within 2 Å and 972 within 1 Å. It also needed gains in four of five folds or more and a paired 95% interval entirely above zero against Truss. The redocking group average could fall by at most two points. The limit was 4,096 fitted coefficients.</p>
+<p>Among qualifying methods, the highest cross-docking group mean wins. Ties go to more hits at 2 Å and then 1 Å, fewer fitted coefficients, then the method name. The selection uses training folds only.</p>
+</details>
 <div class="filters">
-<label>Search methods<input type="search" id="search" placeholder="Try Halley, Rhea or Truss"></label>
+<label>Search methods<input type="search" id="search" placeholder="Try Gemini, Moonbow or Truss"></label>
 <label>Study<select id="filter"><option value="">All studies</option></select></label>
-<label>Sort by<select id="sort"><option value="group_pct">Group average</option><option value="valid">Total hits</option><option value="within_1">Hits within 1 Å</option><option value="other_delta_pp">Gain excluding singletons</option><option value="parameters">Fewest coefficients</option></select></label>
+<label>Sort by<select id="sort"><option value="priority">Qualifiers first</option><option value="group_pct">Group average</option><option value="valid">Total hits</option><option value="within_1">Hits within 1 Å</option><option value="other_delta_pp">Gain excluding singletons</option><option value="parameters">Fewest coefficients</option></select></label>
 <button id="reset">Reset</button>
 </div>
 <div class="wrap" tabindex="0" role="region" aria-label="Results table">
@@ -106,7 +117,10 @@ const signed = n => (n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(2);
 const label = s => s.replace(/^hairspring-/,"").replace(/^./,c=>c.toUpperCase());
 const names = [...new Set(rows.map(r=>r.study))].sort();
 const size = 15;
-let task="cross", page=0, chosen, filtered=[];
+let task="cross", page=0, chosen, filtered=[], qualifiedOnly=false;
+const nQualified=rows.filter(r=>r.eligible).length;
+byId("qualifiedCount").textContent=count(nQualified)+" of "+count(rows.length)+" comparisons met every development criterion.";
+byId("shortlist").disabled=nQualified===0;
 for (const name of names) byId("filter").add(new Option(label(name)+" ("+name+")",name));
 function write(id,s){ byId(id).textContent=s }
 function chart(r){
@@ -153,6 +167,12 @@ function detail(r) {
  write("diff",signed(a.delta_pp)+" points vs Truss");
  write("interval","Paired 95% interval ["+signed(a.delta_low)+", "+signed(a.delta_high)+"]");
  write("hits",count(a.valid)+" of "+count(n)+" hits, including "+count(a.within_1)+" within 1 Å. "+count(a.gain)+" gained and "+count(a.loss)+" lost.");
+ const status = r.priority===1 ? "Selected for a full replay" : r.eligible ? "Met the development criteria" : r===base ? "Reference method" : "Did not meet every development criterion";
+ const missing = 2240-r.cross.valid;
+ const explain = !r.eligible && r!==base && missing>0
+   ? " · "+count(missing)+" more cross-dock"+(missing===1?"":"s")+" needed for the 2 Å minimum."
+   : "";
+ write("qualification",status+explain);
  chart(r);
 }
 function render(){
@@ -164,7 +184,7 @@ function render(){
    const link=document.createElement("button");link.textContent=r.name;
    link.onclick=()=>{detail(r);render();byId("selected").focus();byId("selected").scrollIntoView({block:"nearest"})};
    first.append(link);
-   const note=document.createElement("small");note.textContent=r.study;first.append(note);
+   const note=document.createElement("small");note.textContent=r.study+(r.priority===1?" · Selected":r.eligible?" · Qualified":"");first.append(note);
    for(const v of [count(r.parameters),a.group_pct.toFixed(2)+"%",signed(a.delta_pp),count(a.valid),count(a.within_1),a.gain,a.loss,a.folds_up+"/5"])tr.insertCell().textContent=v;
  }
  write("range",filtered.length?(start+1)+"–"+stop+" of "+count(filtered.length)+" comparisons":"No matching methods");
@@ -172,8 +192,10 @@ function render(){
 }
 function refresh(){
  const q=byId("search").value.trim().toLowerCase().split(/\s+/), filter=byId("filter").value,key=byId("sort").value;
- filtered=rows.filter(r=>(!filter||r.study===filter)&&q.every(word=>(r.study+" "+r.name).toLowerCase().includes(word)));
- const score=r=>key==="parameters"?-r.parameters:r[task][key];
+ byId("shortlist").setAttribute("aria-pressed",String(qualifiedOnly));
+ write("shortlist",qualifiedOnly?"Show all methods":"Show qualifying methods");
+ filtered=rows.filter(r=>(!qualifiedOnly||r.eligible)&&(!filter||r.study===filter)&&q.every(word=>(r.study+" "+r.name).toLowerCase().includes(word)));
+ const score=r=>key==="priority" ? (r.priority ? 1/r.priority : 0) : key==="parameters"?-r.parameters:r[task][key];
  filtered.sort((a,b)=>score(b)-score(a)||b[task].group_pct-a[task].group_pct||b[task].valid-a[task].valid||a.parameters-b.parameters);
  page=0;
  for(const t of ["cross","redock"])byId(t).setAttribute("aria-pressed",String(t===task));
@@ -183,7 +205,12 @@ for(const t of ["cross","redock"])byId(t).onclick=()=>{task=t;refresh()};
 byId("back").onclick=()=>{if(page>0){page--;render()}};
 byId("next").onclick=()=>{if((page+1)*size<filtered.length){page++;render()}};
 for(const k of ["search","filter","sort"])byId(k).oninput=refresh;
-byId("reset").onclick=()=>{byId("search").value="";byId("filter").selectedIndex=byId("sort").selectedIndex=0;task="cross";refresh()};
+function clearFilters(){
+ byId("search").value="";
+ byId("filter").selectedIndex=byId("sort").selectedIndex=0;
+}
+byId("shortlist").onclick=()=>{qualifiedOnly=!qualifiedOnly;clearFilters();refresh()};
+byId("reset").onclick=()=>{qualifiedOnly=false;clearFilters();task="cross";refresh()};
 refresh();
 </script>
 </html>

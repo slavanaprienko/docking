@@ -46,3 +46,22 @@ These counts measure **first-pose RMSD ≤2 Å only** on the 3,521 training cros
 For all eight selectors, repeating the original conformers cost 4 to 17 hits. Changing the starting conformers recovered 20 to 36 more poses than the repeats. These comparisons share the same searches. Only Flow's paired 95% interval for the change across protein groups excluded zero (+2.01 points, +0.23 to +3.95). It gained 118 cases and lost 82.
 
 Across all 4,469 training cases, 252 had no additional starting shape. We verified that both runs returned identical results in those cases and counted the shared work once. The three sets of searches produced 12,132,818 placement records, including 8,008,563 from the extra searches. [Counts, timings and paired estimates](evidence/sampling.json)
+
+## Which first poses passed the physical checks?
+
+The three-way vote with up to 18 searches was the first Gemini configuration to meet every [development criterion](PLAN.md). It improved the group mean in all five purged folds. The smooth selector had a higher mean, but its 2,234 hits fell six short of the minimum. We applied the original thresholds to both.
+
+| Scoring and search | Fitted coefficients | Valid ≤2 Å / 3,521 | Valid ≤1 Å | Cross-docking group mean | Redocks / 948 |
+|---|---:|---:|---:|---:|---:|
+| Truss, six searches | 999 | 2,134 | 972 | 63.25% | 706 |
+| Three-way vote, six searches | 3,989 | 2,214 | 1,015 | 65.47% | 723 |
+| Three-way vote, up to 18 searches | 3,989 | 2,243 | 1,067 | 68.21% | 719 |
+| Smooth selector, up to 18 searches | 3,301 | 2,234 | 1,055 | 68.91% | 711 |
+
+**Scoring and refinement accounted for 80 of the 109 extra recoveries.** The first two rows start from the same ligand placements. The three-way vote compares five orientations. One score emphasizes contact geometry and the predicted response to small displacements. Two others also measure how strongly nearby poses support each orientation. If all three disagree, the original selector decides. We then adjust the chosen pose using the other orientations.
+
+The extra searches added 29 hits and raised the group mean another 2.74 points (paired 95% interval −0.88 to +6.38). This isolates their effect under the new scoring method. At 1 Å, the two steps added 43 and 52 hits respectively.
+
+Compared with Truss, the expanded vote gained 196 cross-docks and lost 87. Its group average rose 4.96 points (paired 95% interval +1.87 to +8.55). The gains spanned 33 groups, with losses in five and ties in 54. Omitting the 18 groups represented by a single case left a 4.81-point gain. For redocking, the gain was 0.62 points (−2.43 to +3.64).
+
+These are development comparisons. The intervals reuse the same 10,000 draws of protein groups and do not account for choosing among models. The physical evaluation used 24,511 distinct pose checks for the ten configurations that passed the distance screen or led a matched comparison. See `hairspring-gemini` and `hairspring-aphelion` in the [complete results](evidence/study.csv).

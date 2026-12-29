@@ -7,7 +7,7 @@ import io
 import json
 from pathlib import Path
 
-from . import ledger
+from . import ledger, audit
 
 HERE = Path(__file__).resolve().parent
 TASKS = ("cross", "redock")
@@ -44,6 +44,9 @@ def checked(folder):
 
 def collect(store, rows):
     entries = []
+    qualified = {
+        (r["study"], r["method"]): i for i, r in enumerate(audit.rank(store, rows), 1)
+    }
     for row, record in zip(rows, store["rows"], strict=True):
         if row["kind"] != "prediction":
             continue
@@ -52,6 +55,7 @@ def collect(store, rows):
             name=row["method"],
             parameters=row["coefficients"],
             eligible=row["gate"],
+            priority=qualified.get((row["study"], row["method"])),
         )
         for task in TASKS:
             hits = [r[0] for r in record["paired"][task]]

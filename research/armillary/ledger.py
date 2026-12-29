@@ -67,7 +67,7 @@ def gather(root, names):
     return dict(schema=1, groups=groups, rows=entries)
 
 
-def raw_geometry(root):
+def raw_geometry(root, names=()):
     """The unadjusted reference pose is Reach's top spatial vote."""
     source = load(root / "eclipse.json")
     choices = load(root / "eclipse-pred.json")
@@ -77,16 +77,35 @@ def raw_geometry(root):
     )
     bands = load(root / "analysis/bounds.json")["groups"]
     rows = []
-    for k, record in source["geometry"].items():
-        kind = "first" if k.startswith(("score.", "vote.")) else "coverage"
-        rows.append(
-            dict(
-                study="geometry",
-                method=k,
-                kind=kind,
-                paired={t: record[t]["paired"] for t in bands},
+
+    def append(family, report):
+        require(report["poses"] == source["poses"])
+        for t in bands:
+            require(
+                report["geometry"]["vote.reach"][t]["paired"]
+                == source["geometry"]["vote.reach"][t]["paired"]
             )
-        )
+        for k, record in report["geometry"].items():
+            kind = (
+                "first"
+                if k.startswith(("score.", "vote.", "likelihood."))
+                else "coverage"
+            )
+            rows.append(
+                dict(
+                    study=family,
+                    method=k,
+                    kind=kind,
+                    paired={t: record[t]["paired"] for t in bands},
+                )
+            )
+
+    append("geometry", source)
+    for name in names:
+        extra = load(root / f"{name}.json")
+        stamp = load(root / name / "manifest.json")
+        require(extra["predictions"] == digest(stamp))
+        append(name, extra)
     return dict(
         schema=1, groups=bands, poses=source["poses"], endpoint="geometry", rows=rows
     )
@@ -209,7 +228,7 @@ def run():
     p.add_argument("--geometry", action="store_true")
     a = p.parse_args()
     if a.build:
-        store = raw_geometry(a.build) if a.geometry else gather(a.build, a.add)
+        store = raw_geometry(a.build, a.add) if a.geometry else gather(a.build, a.add)
         with a.evidence.open("xb") as stream:
             stream.write(
                 gzip.compress(

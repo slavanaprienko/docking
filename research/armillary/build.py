@@ -22,6 +22,7 @@ def build(module="meridian"):
         "oriel",
         "sundog",
         "libration",
+        "frostline",
     ):
         raise ValueError("Unknown measurement")
     here = Path(__file__).resolve().parent

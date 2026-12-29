@@ -1301,5 +1301,97 @@ class CaliperTest(unittest.TestCase):
         self.assertAlmostEqual(f[1, 5], 2 / 3, places=6)
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._frostline"), "Build Frostline first"
+)
+class FrostlineTest(unittest.TestCase):
+    def setUp(self):
+        rng = np.random.default_rng(55)
+        rec = np.zeros((64, 8))
+        rec[:, :3] = np.round(rng.normal(size=(len(rec), 3)) * 4.0, 3)
+        rec[:, 3] = rng.integers(5, 8, size=len(rec))
+        rec[:, 5] = rng.integers(0, 2, size=len(rec))
+        rec[:, 6] = np.arange(len(rec)) // 4
+        self.rec = rec
+        self.b = rng.uniform(8, 40, len(rec))
+
+    def test_group_deletion_matches_refit(self):
+        from research.armillary import frostline
+
+        x = frostline.design(self.rec, frostline.structure(self.rec)[0])
+        y = self.b
+        labels = self.rec[:, 6]
+        w, r = frostline.ridge(x, y, labels)
+        self.assertEqual(len(w), frostline.LOCAL)
+        for res in np.unique(labels):
+            keep = res != labels
+            g = x[keep].T @ x[keep] + max(0.1, len(x) * 0.002) * np.eye(x.shape[1])
+            beta = np.linalg.solve(g, x[keep].T @ y[keep])
+            np.testing.assert_allclose(y[~keep] - x[~keep] @ beta, r[~keep], atol=1e-10)
+
+    def test_scaling_missing_and_permutation_controls(self):
+        from research.armillary import frostline
+        from types import SimpleNamespace
+
+        rec = self.rec
+        x = rec[:4, :3][None]
+        rec[0, 7] = 1.0
+        ctx = frostline.structure(rec)
+        sys = SimpleNamespace(protein=rec, ligand=rec[:4, :4])
+
+        def signals(b, shuffle=False):
+            f = frostline.prepare(rec, b, ctx, shuffle=shuffle)
+            self.assertTrue(np.all(f[0][0, 3:] == 0))
+            return frostline.measure(sys, x, f)
+
+        base = signals(self.b)
+        np.testing.assert_allclose(base, signals(self.b * 5.0), atol=1e-6)
+        for y in [signals(self.b, True), signals(self.b * 0), signals(self.b * 0 + 10)]:
+            np.testing.assert_array_equal(base[:, :32], y[:, :32])
+            self.assertFalse(np.array_equal(base[:, 32:], y[:, 32:]))
+        self.assertEqual(np.count_nonzero(signals(self.b * 0)[:, 32:]), 0)
+        self.assertEqual(np.count_nonzero(signals(self.b * 0 + 10)[:, 32:]), 0)
+
+    def test_atom_records_only_and_conflicting_positions(self):
+        from research.armillary import frostline
+
+        rec = self.rec
+
+        def row(i, value, kind="ATOM  "):
+            xyz = "".join(f"{x:8.3f}" for x in rec[i, :3])
+            return f"{kind}{'':24}{xyz}  1.00{value:6.2f}"
+
+        pdb = "\n".join(
+            [
+                row(1, 14),
+                row(0, 9),
+                row(2, 16, "HETATM"),
+                row(3, 0),
+                row(0, 11),
+                "ENDMDL",
+                row(4, 13),
+            ]
+        )
+        result = frostline.parse(pdb.encode(), rec)
+        self.assertEqual(result[1], 14.0)
+        self.assertEqual(np.isfinite(result).sum(), 1)
+
+
+class LedgerClassificationTest(unittest.TestCase):
+    def test_placeholder_controls_cannot_qualify(self):
+        from research.armillary import ledger
+
+        self.assertEqual(
+            ledger.category("seamark", "cube.all.9", "prediction"), "sensitivity"
+        )
+        self.assertEqual(
+            ledger.category("hoarfrost", "permuted.joint.9", "prediction"),
+            "permutation",
+        )
+        self.assertEqual(
+            ledger.category("seamark", "all.9", "prediction"), "prediction"
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

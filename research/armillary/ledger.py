@@ -31,6 +31,15 @@ def budget(family, name, model):
     return model[name]["count"]
 
 
+def category(family, name, kind):
+    if kind == "prediction":
+        if family == "seamark" and name.startswith(("cube.", "shift.")):
+            return "sensitivity"
+        if family in ("hoarfrost", "hoarfrostjoint") and name.startswith("permuted."):
+            return "permutation"
+    return kind
+
+
 def gather(root, names):
     entries = []
     original = load(root / "analysis/bounds.json")
@@ -57,7 +66,7 @@ def gather(root, names):
                     dict(
                         study=family,
                         method=name,
-                        kind=kind,
+                        kind=category(family, name, kind),
                         coefficients=budget(family, name, model)
                         if kind == "prediction"
                         else None,
@@ -111,6 +120,37 @@ def raw_geometry(root, names=()):
     )
 
 
+def motion_geometry(root, names=()):
+    """Distance only, with the actual (already refined) Truss output as control."""
+    rows = []
+    groups = load(root / "analysis/bounds.json")["groups"]
+    for study in ("clockwork", *names):
+        book = load(root / study / "manifest.json")
+        report = load(root / (study + "-stats.json"))
+        require(
+            book["baseline"] == "truss"
+            and book["models"] == report["models"]
+            and report["groups"] == groups
+            and set(report["results"]) == set(book["models"])
+        )
+        for name, row in report["results"].items():
+            pairs = {k: row[k]["paired"] for k in groups}
+            if name == "truss" and study != "clockwork":
+                require(
+                    pairs == next(r["paired"] for r in rows if r["method"] == "truss")
+                )
+            rows.append(
+                dict(
+                    study=study,
+                    method=name,
+                    coefficients=book["models"][name],
+                    kind="first",
+                    paired=pairs,
+                )
+            )
+    return dict(schema=1, groups=groups, endpoint="motion", rows=rows)
+
+
 def pct(v):
     return round(100 * float(v), 6)
 
@@ -118,6 +158,10 @@ def pct(v):
 def recap(store, *, raw=False):
     """Recompute each comparison without structures, weights or case IDs."""
     control = ("geometry", "vote.reach") if raw else ("bounds", "truss")
+    motion = store.get("endpoint") == "motion"
+    if motion:
+        require(raw)
+        control = ("clockwork", "truss")
     ref = next(
         r["paired"] for r in store["rows"] if (r["study"], r["method"]) == control
     )
@@ -129,6 +173,8 @@ def recap(store, *, raw=False):
         "cross": (92, 3521, 2051 if raw else 2134),
         "redock": (145, 948, 681 if raw else 706),
     }
+    if motion:
+        sizes = {"cross": (92, 3521, 2140), "redock": (145, 948, 708)}
     bootstrap = {}
     for task, (count, n, base) in sizes.items():
         bins = np.array(store["groups"][task])
@@ -146,7 +192,7 @@ def recap(store, *, raw=False):
         )
     for record in store["rows"]:
         row = {k: v for k, v in record.items() if k != "paired"}
-        if row["kind"] == "prediction":
+        if row["kind"] in ("prediction", "permutation", "sensitivity") or motion:
             require(0 < row["coefficients"] <= 4096)
         passes = True
         for task in sizes:
@@ -211,7 +257,7 @@ def recap(store, *, raw=False):
 
 
 def write_csv(path, store):
-    rows = list(recap(store, raw=store.get("endpoint") == "geometry"))
+    rows = list(recap(store, raw=store.get("endpoint") in ("geometry", "motion")))
     with path.open("x", encoding="utf-8", newline="") as out:
         w = csv.DictWriter(out, fieldnames=list(rows[0].keys()), lineterminator="\n")
         w.writeheader()
@@ -225,10 +271,15 @@ def run():
     p.add_argument("evidence", type=Path)
     p.add_argument("--build", type=Path)
     p.add_argument("--add", nargs="+", default=[])
-    p.add_argument("--geometry", action="store_true")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--geometry", action="store_true")
+    group.add_argument("--motion", action="store_true")
     a = p.parse_args()
     if a.build:
-        store = raw_geometry(a.build, a.add) if a.geometry else gather(a.build, a.add)
+        collect = (
+            motion_geometry if a.motion else raw_geometry if a.geometry else gather
+        )
+        store = collect(a.build, a.add)
         with a.evidence.open("xb") as stream:
             stream.write(
                 gzip.compress(
@@ -241,6 +292,7 @@ def run():
     with gzip.open(a.evidence, "rt") as f:
         store = json.load(f)
         require(a.geometry == (store.get("endpoint") == "geometry"))
+        require(a.motion == (store.get("endpoint") == "motion"))
         write_csv(a.csv, store)
 
 

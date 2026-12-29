@@ -1,0 +1,11 @@
+# Caliper · is the shape of the search box useful?
+
+The [Headwaters pairing code](https://github.com/slavanaprienko/docking-benchmarks/blob/main/docking_benchmarks/headwaters/pairing.py) centers a cross-docking box on the midpoint of the extremes of a different bound ligand. The existing energy measures the distance from the query's **centroid** to the box center. These points differ for asymmetric molecules. In the 4,469 training examples, 2,541 boxes are cubic. For the rest, a longer dimension may also indicate where the pocket extends.
+
+Test opposite-face distances as a prior on a **proposed** placement. This is information about the supplied search region. It is not a protein–ligand energy. A useful result may depend on how the laboratory chooses boxes. The model may never access a reference ligand, the identity of the dataset or the way a particular pocket was chosen. Use no assumed padding constant. Do not attempt to recover the dimensions of a missing molecule.
+
+1. Compare distance to the box center, opposite-face imbalance, and the distribution of clearances across the six faces. Include a comparison using cubic boxes of equal volume. The measurement must be invariant to translating the frame, reversing an axis, permuting axes or reordering atoms. Test soft extents as well as hard extrema to limit the effect of a single mobile tail.
+2. Rank the same five or nine proposals as in the other selector studies. Compare the original selector observations alone, new groups of measurements, and the new observations with ring contacts. Fit on eligible examples only. Test the larger change to the original energy separately and use the [Horizon rule](HORIZON.md) to decide if it merits a physical comparison.
+3. As a stress test, evaluate the extra selector observations when the size is replaced by an equal-volume cube, and when the center is shifted by 1 Å. Keep search coordinates and other scores fixed. These are tests of sensitivity to the new observations alone. Report any dependence on the box definition and keep the original benchmark input for all main comparisons.
+
+Use the [original protocol](PLAN.md). A gain on redocking alone cannot qualify for further evaluation. In redocking a definition of the box that uses the measured query can give a useful location by construction.

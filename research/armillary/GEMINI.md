@@ -25,3 +25,24 @@ For each selector, compare the original, each alternative, both pairs with the o
 For the two pairs and the triple, also compare three rules after the independent decisions. Normalize each search block to one vote. Put half of its vote on the selected pose and distribute the rest over its alternatives according to the selector probabilities. Smooth the resulting mass over symmetry-aware pose distances with a Gaussian of width 1.4 Å. Compare picking the best-supported individual decision, allowing any proposed orientation to win and then adjusting it using the combined votes, and keeping the original unless a different decision has support from at least two blocks within 2 Å and exceeds the original's support by 10%. These are fixed rules. There are no fitted router parameters.
 
 Run the case and group leaders of each selector through the physical checks if both geometric count and group average improve over its original. Also check every row clearing the numerical thresholds on group average, total hits, hits within 1 Å and redocking group average. Recheck the actual release rule on the physical outcomes. The geometric screen cannot turn a miss into a hit.
+
+## What changed when we gave the ligand a different starting shape?
+
+In the twelve-search comparison, the second six searches used the same random seeds and search budgets in both runs. One run repeated the original conformers. The other used new conformers chosen from the isolated query. The original six searches were identical throughout.
+
+These counts measure **first-pose RMSD ≤2 Å only** on the 3,521 training cross-docks. A pose must also pass the physical checks to count toward a release. “Both” pools the original, repeat and complementary searches before selecting one pose.
+
+| Selector | Original six | Add repeats | Add new conformers | New vs repeats | Both |
+|---|---:|---:|---:|---:|---:|
+| Agreement | 2,211 | 2,194 | 2,226 | +32 | 2,236 |
+| Flow | 2,212 | 2,208 | 2,244 | +36 | 2,221 |
+| Flow, nine orientations | 2,226 | 2,222 | 2,257 | +35 | 2,248 |
+| Majority | 2,221 | 2,210 | 2,234 | +24 | 2,251 |
+| Physical terms | 2,216 | 2,209 | 2,231 | +22 | 2,230 |
+| Planes | 2,219 | 2,211 | 2,240 | +29 | 2,234 |
+| Residual | 2,225 | 2,217 | 2,245 | +28 | 2,239 |
+| Smooth | 2,224 | 2,212 | 2,232 | +20 | 2,243 |
+
+For all eight selectors, repeating the original conformers cost 4 to 17 hits. Changing the starting conformers recovered 20 to 36 more poses than the repeats. These comparisons share the same searches. Only Flow's paired 95% interval for the change across protein groups excluded zero (+2.01 points, +0.23 to +3.95). It gained 118 cases and lost 82.
+
+Across all 4,469 training cases, 252 had no additional starting shape. We verified that both runs returned identical results in those cases and counted the shared work once. The three sets of searches produced 12,132,818 placement records, including 8,008,563 from the extra searches. [Counts, timings and paired estimates](evidence/sampling.json)

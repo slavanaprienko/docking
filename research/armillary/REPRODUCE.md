@@ -487,12 +487,15 @@ done
 score ruler "$KIT" "$R" "$R/gemini" "$R/gemini-dist" --workers "$WORKERS"
 model umbriel "$KIT" "$R" "$R/gemini" "$R/gemini-dist" "$R/gemini-stats.json" \
     --controls agree smooth majority flow flow9 residual planes physical --out "$R/hairspring-gemini"
+model sampling "$KIT" "$R" "$R/sampling.json" --geometry
 if test -f "$R/hairspring-gemini/manifest.json"
 then
     score daybreak "$KIT" "$R" "$R/hairspring-gemini" "$R/gemini-checks" --workers "$WORKERS"
     model daybreak "$KIT" "$R" "$R/hairspring-gemini" "$R/gemini-checks" --analysis "$TRAIN" hairspring-gemini
 fi
 ```
+
+The sampling audit counts the repeat once whenever the conformer generator could not supply an additional shape. It verifies that those exact repeats leave the choices unchanged. `o` denotes the original searches, `r` a repeat with new seeds, and `c` new conformers with the same seeds as the repeat. An `or-oc` comparison keeps the original searches and changes only the starting conformers of the second block. These paired comparisons describe geometry alone.
 
 ## Fit one score across both orientation lists
 

@@ -2608,5 +2608,35 @@ class ArmillaryAtlasTest(unittest.TestCase):
         self.assertNotIn("@@ROWS@@", html)
 
 
+class SamplingAuditTest(unittest.TestCase):
+    def test_identical_search_is_counted_once(self):
+        from research.armillary.sampling import totals
+
+        base = [dict(index=i, fold=1, poses=17) for i in range(2)]
+        extra = [
+            dict(
+                index=i,
+                fold=1,
+                shapes=i,
+                embedded=i,
+                counts=[19, 19 + i],
+                shared=1,
+                repeat=2,
+                embedding=2,
+                additional=i,
+                seconds=5 + i,
+            )
+            for i in range(2)
+        ]
+        result = totals(base, extra)
+        self.assertEqual(result["placements"], 34 + 38 + 20)
+        self.assertEqual(result["shared"], 19)
+        self.assertEqual(result["shapes"], [1, 1, 0, 0, 0, 0, 0])
+        self.assertEqual(result["seconds"]["additional"], 0.5)
+        extra[0]["counts"][1] += 1
+        with self.assertRaises(ValueError):
+            totals(base, extra)
+
+
 if __name__ == "__main__":
     unittest.main()

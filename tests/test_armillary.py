@@ -2022,5 +2022,33 @@ class AphelionTest(unittest.TestCase):
             select(stats, [a])
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._libration"), "Compile the optional contact potential"
+)
+class DeferentTest(unittest.TestCase):
+    def test_quadratic_matches_displacement_in_atom_space(self):
+        from research.armillary.deferent import geometry, log_kernel
+        from docking.rapids.sluice import metric
+
+        rng = np.random.default_rng(241)
+        xyz = rng.normal(size=(5, 7, 3))
+        x = xyz[1]
+        target = rng.normal(size=x.shape)
+        j = rng.normal(size=(x.size, 8))
+        g, b, s, d = geometry(j, x, target, xyz, [])
+        w = rng.dirichlet(np.ones(len(xyz)))
+        delta = np.linalg.solve(
+            metric(j), j.T @ ((xyz - x).reshape(len(xyz), -1).T @ w)
+        )
+        err = np.linalg.norm((x - target).ravel() + j @ delta) ** 2 / len(x)
+        self.assertAlmostEqual(s - 2 * b @ w + w @ g @ w, err, places=11)
+        for kernel in ("near", "shell"):
+            q = log_kernel(d[None, :], np.array([1]), kernel)
+            self.assertEqual(q[0, 1], 0)
+            self.assertLessEqual(float(q.max()), 0)
+            with self.assertRaises(ValueError):
+                log_kernel(d[None, :], np.array([2]), kernel)
+
+
 if __name__ == "__main__":
     unittest.main()

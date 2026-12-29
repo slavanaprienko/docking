@@ -634,6 +634,44 @@ class ApsisTest(unittest.TestCase):
     "Compile local environment measurements",
 )
 class ParhelionTest(unittest.TestCase):
+    def test_local_and_whole_pose_linear_terms_agree(self):
+        from research.armillary import glint
+
+        rng = np.random.default_rng(864)
+        slots = np.array([0, 1, 3, 9, 10])
+        table = rng.uniform(size=(5, 50))
+        base = glint.features(table, np.arange(5), slots)
+        self.assertEqual(base.shape, (5, glint.P))
+        group = np.array([0, 0, 4, 3, 8])
+        local = rng.normal(size=(5, len(group), glint.M))
+        a = glint.aggregate(base, local, group)
+        for n in (glint.P, glint.P + glint.M, glint.ALL):
+            beta = rng.normal(size=n)
+            b, c = glint.collapse(beta)
+            cc = np.broadcast_to(c, (glint.K, glint.M))
+            pooled = (local * cc[group]).sum(axis=(1, 2)) / np.sqrt(len(group))
+            np.testing.assert_allclose(base @ b + pooled, a[:, :n] @ beta, atol=5.0e-6)
+
+    def test_typed_equations_equal_the_expanded_fit(self):
+        from research.armillary import glint
+
+        rng = np.random.default_rng(278)
+        x = rng.standard_normal((12, glint.M))
+        y = rng.uniform(size=12)
+        traits = rng.integers(0, glint.K, 12)
+        xx = np.zeros((glint.K, glint.M, glint.M))
+        xy = np.zeros((glint.K, glint.M))
+        v = rng.standard_normal(glint.ALL)
+        for i in np.unique(traits):
+            m = x[traits == i]
+            xx[i] = m.T @ m
+            xy[i] = m.T @ y[traits == i]
+        gram, rhs = glint.reduce_atoms(xx, xy)
+        predicted = np.sum(x * glint.collapse(v)[1][traits], axis=1)
+        self.assertAlmostEqual(v @ gram @ v, predicted @ predicted, places=6)
+        self.assertAlmostEqual(v @ rhs, predicted @ y, places=6)
+        self.assertLessEqual(glint.ALL + 999 + 679, 4096)
+
     def test_labels_use_one_graph_map_without_superposition(self):
         from research.armillary.atomtargets import errors
 

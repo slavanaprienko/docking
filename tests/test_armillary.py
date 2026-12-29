@@ -2250,5 +2250,71 @@ class PairedSearchTest(unittest.TestCase):
         self.assertLess(max(abs(v).max() for v in xyz.values()), 2)
 
 
+class GeminiTest(unittest.TestCase):
+    def test_pooled_vote_has_unit_mass_and_needs_confirmation(self):
+        from research.armillary import gemini
+
+        d = np.array([[0, 16, 18], [16, 0, 0.5], [18, 0.5, 0]])
+        blocks = [np.ones(1)] * 3
+        win, all_, guard, p = gemini.combine(d, [0, 0, 0], blocks)
+        self.assertEqual(win, guard)
+        self.assertEqual(win, all_)
+        self.assertIn(win, (1, 2))
+        np.testing.assert_allclose(p, np.ones(3) / 3)
+        win, _, guard, p = gemini.combine(d, [0, 0], [np.array([0.5, 0.5]), np.ones(1)])
+        self.assertEqual(win, 1)
+        self.assertEqual(guard, 0)
+        np.testing.assert_allclose(p, [0.375, 0.125, 0.5])
+        self.assertEqual(len(gemini.counts()), 121)
+        self.assertLessEqual(max(gemini.counts().values()), 4096)
+        with self.assertRaises(ValueError):
+            gemini.combine(d, [0, 0], [np.ones(1), np.ones(1)])
+
+    def test_sparse_merge_preserves_roles_normalization_and_ties(self):
+        from research.armillary import castor, saros
+
+        blocks = []
+        rng = np.random.default_rng(54)
+        for _ in range(3):
+            blocks.append(
+                castor.sparse(
+                    rng.normal(size=(192, 7, 3)),
+                    rng.normal(size=(192, 693)).astype("f"),
+                    np.full(6, 32),
+                    rng.integers(-30, 30, (2, 192)),
+                )
+            )
+        _, x, streams, z, take, scale = saros.recover(blocks)
+        self.assertEqual(len(x), len(streams))
+        np.testing.assert_array_equal(
+            streams, np.concatenate([b["ids"] // 32 for b in blocks])
+        )
+        full = np.concatenate([b["scores"] for b in blocks], axis=1)
+        np.testing.assert_allclose(scale, full.std(axis=1))
+        self.assertFalse(np.allclose(scale, z.std(axis=1)))
+        np.testing.assert_array_equal(
+            np.take_along_axis(z, take, axis=1),
+            np.take_along_axis(full, castor.lists(full), axis=1),
+        )
+
+    def test_numerical_minima_also_advance_nonleaders(self):
+        from research.armillary import umbriel
+
+        def stat(n, g, j=995):
+            return dict(
+                cross=dict(hits=n, group=g, within_1=j), redock=dict(group=0.71)
+            )
+
+        rows = {
+            "truss": stat(2000, 0.61),
+            "a": stat(2180, 0.64),
+            "a.g": stat(2260, 0.69),
+            "a.n": stat(2299, 0.672),
+            "a.possible": stat(2250, 0.68),
+            "a.low": stat(2250, 0.68, 971),
+        }
+        self.assertEqual(umbriel.select(rows, ["a"]), ["a.g", "a.n", "a.possible"])
+
+
 if __name__ == "__main__":
     unittest.main()

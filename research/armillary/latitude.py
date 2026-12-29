@@ -140,7 +140,9 @@ def block(job):
         a, b = data["counts"][:2]
         spread = dispersion(project(data["x"][:, a : a + b].T.copy()))
         extra = stretch(x, z[i], spread).astype("f")
-        pieces.append((extra, y[:, 1:2], w, c))
+        # Keep all four response columns and the Reach block sizes. A single
+        # column changes the single-precision reduction from GEMM to GEMV.
+        pieces.append((extra, y, w, c))
     return mask, len(ids), equinox.stats(pieces)
 
 
@@ -148,16 +150,16 @@ def estimate(k):
     equations, registered, z, folds, membership = _solver
     train, check = folds[k - 1]
     g, b, u = equations[k,]["reach"]
-    core = fit_score(g[:CORE, :CORE] / u, b[:CORE, 0] / u)
+    core = fit_score(g[:CORE, :CORE] / u, b[:CORE, 1] / u)
     error = float(np.max(abs(core - registered[k,][0]["reach"])))
-    require(error < 1.0e-5, "Control weight mismatch")
+    require(error < 1.0e-5, f"Control weight mismatch in fold {k}: {error}")
     which = membership[k]
     require(len(train) == len(which), "Lost training queries")
     mu, sd = tellurion.calibrate(z[which])
     m = conditioning(mu, sd)
     gram = (m.T @ (m.T @ (g / u)).T).T
     gram = 0.5 * (gram + gram.T)
-    target = m.T @ (b[:, 0] / u)
+    target = m.T @ (b[:, 1] / u)
     weights = {}
     for tag, (name, reg) in scenarios().items():
         cols = active(name)
@@ -181,9 +183,9 @@ def fit(kit, base, model, workers):
         rows, labels, registered, z, mark = inputs(t, base)
         _train = base, rows, labels, z, [t.data.rows[v]["weight"] for v in t.ids]
         jobs = [
-            (mask, ids[j : j + 96])
+            (mask, ids[j : j + 128])
             for mask, ids in equinox.memberships(t).items()
-            for j in range(0, len(ids), 96)
+            for j in range(0, len(ids), 128)
         ]
         equations = {(k,): {} for k in range(1, 6)}
         covered = {k: [] for k in range(1, 6)}

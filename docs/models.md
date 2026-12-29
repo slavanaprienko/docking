@@ -1,6 +1,6 @@
 # Docking models
 
-[Trim CPU engine](../docking/refine/README.md) · [Mooring GPU engine](../docking/gpu/README.md) · [Benchmark results](../benchmarks/trim/COMPARISON.md) · [Reproduce the comparison](../benchmarks/trim/README.md)
+[Saros](#saros) · [Truss](#truss) · [Jade](#jade) · [Plumbline](#plumbline) · [Trim CPU](../docking/refine/README.md) · [Mooring GPU](../docking/gpu/README.md) · [Study index](../benchmarks/README.md)
 
 ## Saros
 

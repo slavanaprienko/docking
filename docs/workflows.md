@@ -43,7 +43,7 @@ Open `truss-result/pose.sdf` and `examples/jade/receptor.pdb` in the same viewer
 
 ## Jade CPU docking
 
-Activate the [Jade environment](installation.md#install-the-box-only-cpu-engines). This example docks benzamidine into trypsin. Use an empty output directory so that the files from the run stay together.
+Activate the [box-only CPU environment](installation.md#install-the-box-only-cpu-engines). This example docks benzamidine into trypsin. Use an empty output directory so that the files from the run stay together.
 
 ```sh
 mkdir jade-result

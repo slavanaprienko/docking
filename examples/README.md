@@ -15,7 +15,7 @@ Open `saros.sdf` and `examples/jade/receptor.pdb` in the same coordinate frame. 
 
 ## Truss
 
-In the [Truss and Jade environment](../docs/installation.md#install-the-box-only-cpu-engines), dock benzamidine in trypsin. The inputs match the Saros example.
+In the [box-only CPU environment](../docs/installation.md#install-the-box-only-cpu-engines), dock benzamidine in trypsin. The inputs match the Saros example.
 
 ```sh
 ./bin/docking truss examples/jade/receptor.pdb examples/jade/query.sdf \
@@ -26,7 +26,7 @@ Open `truss.sdf` with `examples/jade/receptor.pdb`. Truss writes one pose. For a
 
 ## Jade
 
-Use the [Jade environment](../docs/installation.md#install-the-box-only-cpu-engines) and run from the project root.
+Use the [box-only CPU environment](../docs/installation.md#install-the-box-only-cpu-engines) and run from the project root.
 
 ```sh
 ./bin/docking jade examples/jade/receptor.pdb examples/jade/query.sdf \

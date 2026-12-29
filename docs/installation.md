@@ -144,7 +144,7 @@ The trained models are supplied under `benchmarks/weights/`. See the [GPU guide]
 
 ## Verify
 
-In the Saros, Truss and Jade environment, check the Headwaters studies and the release tables. The arithmetic checks require no molecular data. The study tests also need [training dependencies](../research/tributary/requirements.txt).
+In the Saros, box-only CPU environment, check the Headwaters studies and the release tables. The arithmetic checks require no molecular data. The study tests also need [training dependencies](../research/tributary/requirements.txt).
 
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m research.armillary.audit

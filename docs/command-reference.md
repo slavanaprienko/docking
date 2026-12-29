@@ -1,16 +1,27 @@
 # Command reference
 
+## Shared inputs for Saros, Truss and Jade
+
+[Install the CPU package](installation.md#install-the-box-only-cpu-engines). Each command docks one molecule in a known pocket on one CPU thread. It reads three files and writes one SDF. Keep the same input files to compare the commands.
+
+| Path | Contents |
+|---|---|
+| `protein.pdb` | Receptor PDB in the coordinate frame of the box. Remove the query and any reference ligand. The program reads the first model and ignores water and hydrogen atoms. |
+| `query.sdf` | One connected ligand with a 3D starting conformer and 3 to 160 heavy atoms. Supply the protonation state and stereochemistry you intend to dock. |
+| `box.json` | Two arrays of three numbers, the center and **full side lengths** in ångströms. For example, `[[11, -3, 9], [20, 20, 20]]` defines a 20 Å cube centered at (11, −3, 9). Each length must be positive and at most 60 Å. |
+| `pose.sdf` | A new file in an existing directory. The output contains the predicted heavy-atom pose in the receptor frame. |
+
+The receptor stays fixed. If you use a reference ligand to calculate the box, only the numerical center and dimensions enter these commands. [Trim](workflows.md#trim-cpu-docking) can also use the reference ligand's shape and chemistry. All three commands below compare poses of a single query. Their scores have no binding-affinity units.
+
 ## Saros
 
 ```sh
 ./bin/docking saros protein.pdb query.sdf box.json pose.sdf
 ```
 
-Saros docks one ligand in a known pocket on one CPU thread. Supply a receptor PDB without the query or reference ligand, a single connected 3D query conformer in SDF and a JSON search box. The box is `[[x, y, z], [dx, dy, dz]]` in ångströms. Give the center and full side lengths in the receptor coordinate frame.
+Saros samples additional low-energy ligand conformers. Three scoring functions vote on the orientation, then Saros adjusts the coordinates and writes the pose with `engine=saros` and `rank=1`. The standalone command `./bin/saros` takes the same four arguments.
 
-Saros generates alternative conformers from the query and returns one ranked pose in a new SDF. The output contains the heavy-atom graph and the properties `engine=saros` and `rank=1`. It has no predicted affinity or calibrated confidence. The standalone command `./bin/saros` takes the same four arguments.
-
-[Install the CPU extensions](installation.md#install-the-box-only-cpu-engines) · [Run the example](workflows.md#saros-cpu-docking) · [Training comparisons](../research/armillary/README.md)
+[Example](workflows.md#saros-cpu-docking) · [How Saros works](../research/armillary/METHODS.md) · [Training comparisons](../research/armillary/README.md)
 
 ## Truss
 
@@ -18,11 +29,9 @@ Saros generates alternative conformers from the query and returns one ranked pos
 ./bin/docking truss protein.pdb query.sdf box.json pose.sdf
 ```
 
-Use the [Truss and Jade environment](installation.md#install-the-box-only-cpu-engines). The [four file arguments](#jade) have the same meaning in both engines. Truss runs six searches on one CPU thread and writes one pose. Its standalone command, `./bin/truss`, accepts the same four paths. Choose a new output file in an existing directory.
+Truss runs six searches from up to four conformers. It ranks the candidate poses, adjusts their coordinates and selects one orientation. The standalone command `./bin/truss` takes the same four arguments.
 
-Supply the receptor without the query or a reference ligand. Truss reads one connected 3D query conformer and can generate three alternatives. It uses the numerical box to locate the site. The `--explain` and `--model` options belong to Jade.
-
-[Run the example](workflows.md#truss-cpu-docking) · [How the 999 coefficients work](../research/keystone/README.md#what-the-coefficients-do)
+[Example](workflows.md#truss-cpu-docking) · [How the 999 coefficients work](../research/keystone/README.md#what-the-coefficients-do)
 
 ## Jade
 
@@ -30,18 +39,16 @@ Supply the receptor without the query or a reference ligand. Truss reads one con
 ./bin/docking jade protein.pdb query.sdf box.json pose.sdf --explain decision.json
 ```
 
-Use the [Jade environment](installation.md#install-the-box-only-cpu-engines). The standalone `./bin/jade` command accepts the same arguments. Each invocation processes one molecule on one CPU thread.
+Jade runs two searches from the supplied conformer. The standalone command `./bin/jade` accepts the same arguments. These two options are specific to Jade.
 
-| Argument | Meaning |
+| Option | Effect |
 |---|---|
-| `protein.pdb` | Receptor in PDB format, with the query and any pocket-defining ligand removed. The first model supplies the receptor. Water and hydrogen atoms are ignored. |
-| `query.sdf` | One connected ligand with a 3D starting conformer and 3 to 160 heavy atoms. Supply the protonation and stereochemistry you intend to dock. |
-| `box.json` | Two arrays of three numbers, the center and full lengths in Å. For example, `[[11, -3, 9], [20, 20, 20]]`. Each length must be positive and at most 60 Å. |
-| `pose.sdf` | New output file for one heavy-atom pose in the receptor frame. |
-| `--explain PATH` | Optional new JSON file with the candidate counts, neighborhood support, score terms and displacement. |
-| `--model PATH` | Optional path to an independently rebuilt model. Omit it for the distributed coefficients. |
+| `--explain PATH` | Write candidate counts, support from nearby poses, score terms and displacement to a new JSON file. |
+| `--model PATH` | Load an independently rebuilt model. Omit this option to use the distributed coefficients. |
 
-Use different, unused output paths with existing parent directories. Unsupported elements or invalid inputs produce an error. Jade scores poses of the same query. Neither the linear score nor neighborhood support estimates affinity or the probability of binding. [Example](workflows.md#jade-cpu-docking) · [Selection and refinement](../research/rapids/METHODS.md)
+Use separate paths for the pose and the JSON report. The report describes the choice of pose. It does not estimate the probability of binding.
+
+[Example](workflows.md#jade-cpu-docking) · [Selection and refinement](../research/rapids/METHODS.md)
 
 ## Plumbline
 

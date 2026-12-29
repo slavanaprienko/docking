@@ -1118,5 +1118,46 @@ class JanusTest(unittest.TestCase):
         np.testing.assert_array_equal(winners, [1, 0])
 
 
+@unittest.skipUnless(find_spec("research.armillary._sundog"), "Build Sundog first")
+class HorizonTest(unittest.TestCase):
+    def test_only_jointly_better_raw_scores_advance(self):
+        from research.armillary.sunline import advance
+
+        def row(n, p):
+            return dict(cross=dict(hits=n, group=p))
+
+        report = {
+            "vote.reach": row(90, 0.60),
+            "vote.count": row(97, 0.59),
+            "vote.group": row(90, 0.61),
+        }
+        sizes = dict(count=100, group=101)
+        self.assertEqual(advance(report, sizes), [])
+        report.update(
+            {"vote.a": row(96, 0.61), "vote.b": row(93, 0.63), "vote.c": row(96, 0.61)}
+        )
+        sizes.update(a=120, b=113, c=100)
+        self.assertEqual(advance(report, sizes), ["b", "c"])
+        report["vote.c"] = row(99, 0.63)
+        self.assertEqual(advance(report, sizes), ["c"])
+
+    def test_ridge_control_and_early_terms(self):
+        from research.armillary import alidade, horizon, lumen
+        from research.keystone.truss import fit_score
+
+        specs = alidade.specs(horizon.Rings)
+        for k, (cols, reg) in specs.items():
+            np.testing.assert_array_equal(cols[:609], np.arange(609))
+            self.assertTrue((cols[609:] >= 609).all())
+            self.assertAlmostEqual(reg, float(k.split(".", 1)[1]))
+        self.assertEqual(len(specs["rings.0.01"][0]), 793)
+        gram = np.eye(611)
+        rhs = np.arange(611) * 0.007
+        x = fit_score(gram[:609, :609], rhs[:609])
+        y = lumen.refit(gram, rhs, np.arange(611), 0.05)
+        np.testing.assert_allclose(x, y[:609], atol=1e-12)
+        np.testing.assert_allclose(y[609:], rhs[609:] / 1.05, atol=1e-12)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -553,6 +553,56 @@ class ApsisTest(unittest.TestCase):
             predicted = x @ heliograph.unpack(name, b)
             np.testing.assert_allclose(predicted, score, atol=1.0e-9)
 
+    def test_two_engine_selector_is_blind_to_third_search(self):
+        from research.armillary import telltale, polaris
+        from types import SimpleNamespace
+
+        rng = np.random.default_rng(9)
+        grid = np.full((2, 27), -1)
+        grid[:, [0, 1, 9, 18]] = np.arange(8).reshape(2, 4)
+        data = SimpleNamespace(
+            grid=grid,
+            x=rng.uniform(size=(8, polaris.TOTAL)),
+            y=np.arange(8),
+            case=np.arange(2),
+            weight=np.ones(2),
+            held=np.array([False, True]),
+            choice=np.array([-1, 1]),
+        )
+        geom = rng.uniform(size=(2, 27, 27, 5))
+        desc = rng.uniform(size=(2, 76))
+        x, ix = telltale.inputs(data, geom, desc)
+        data.x[[2, 6]] = np.nan
+        data.x[:, 26:39] = np.nan
+        geom[:, 9:18] = np.nan
+        geom[:, :, 9:18] = np.nan
+        y, iy = telltale.inputs(data, geom, desc)
+        for f in x:
+            np.testing.assert_array_equal(x[f], y[f])
+        np.testing.assert_array_equal(ix, iy)
+        self.assertEqual(ix[6], -1)
+        a = telltale.match(
+            data, geom, ix, y["score"], desc, np.array([0]), training=True
+        )
+        self.assertAlmostEqual(a.mass.sum(), 1.0)
+        self.assertTrue(np.isfinite(a.context).all())
+        b = telltale.match(
+            data, geom, ix, y["score"], desc, np.array([1]), training=False
+        )
+        self.assertTrue((b.left == 5).all())
+        self.assertEqual(set(b.slots), {0, 18})
+        with self.assertRaisesRegex(ValueError, "Original decision"):
+            telltale.match(
+                data, geom, ix, y["score"], desc, np.array([1]), training=True
+            )
+
+    def test_switch_value_treats_a_tie_as_zero(self):
+        from research.armillary import telltale
+
+        p = np.array([0.0, 1.0, 0.6, 0.25])
+        q = np.array([1.0, 0.0, 0.5, 0.8])
+        np.testing.assert_allclose(telltale.net(p, q), [0.0, -1.0, 0.0, 0.15])
+
     def test_geometry_check_rejects_bad_indices_and_repetitions(self):
         from research.armillary import heliograph as h
         from types import SimpleNamespace

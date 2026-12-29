@@ -1602,5 +1602,90 @@ class PerihelionTest(unittest.TestCase):
         self.assertEqual(advance(r, "base", ["flat", "loser"]), [])
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._sundog")
+    and find_spec("research.armillary._libration"),
+    "Build the orientation extensions first",
+)
+class KeplerTest(unittest.TestCase):
+    def test_vote_gradient_and_scale(self):
+        from research.armillary.kepler import Loss, factors, perturb
+
+        rng = np.random.default_rng(915)
+        voters = rng.normal(size=(4, 7, 5))
+        d = rng.uniform(0.0, 20.0, size=(4, 3, 7))
+        slot = np.tile([0, 2, 4], (4, 1))
+        z, q, v = factors(voters, d, slot, "learned")
+        self.assertTrue((z <= 0).all())
+        np.testing.assert_allclose(q.sum(2), 1.0, atol=1e-13)
+        np.testing.assert_allclose(perturb(v, q, np.zeros(5))[0], 0.0, atol=1e-12)
+        shift = rng.normal(size=(4, 1, 5))
+        zs, qs, vs = factors(voters + shift, d, slot, "learned")
+        for x, y in zip((z, q, v), (zs, qs, vs), strict=True):
+            np.testing.assert_allclose(x, y, atol=1e-12)
+        fun = Loss(
+            rng.normal(size=(6, 3)),
+            rng.integers(0, 2, 6),
+            np.ones(6) / 6,
+            np.full(8, 0.04),
+            v,
+            q,
+            np.array([0, 0, 1, 1, 2, 3]),
+            np.array([0, 0, 0, 1, 1, 2]),
+            np.array([1, 2, 1, 2, 2, 0]),
+        )
+        beta = rng.normal(size=8)
+        _, deriv = fun(beta)
+        eps = 1e-6
+        diff = np.array(
+            [(fun(beta + t)[0] - fun(beta - t)[0]) / (2 * eps) for t in np.eye(8) * eps]
+        )
+        np.testing.assert_allclose(deriv, diff, atol=1e-8)
+
+    def test_permuting_all_voters_changes_no_mass(self):
+        from research.armillary import kepler
+
+        rng = np.random.default_rng(80)
+        voters = rng.normal(size=(2, 6, 3))
+        d2 = rng.uniform(0, 18, size=(2, 3, 6))
+        slots = np.array([[0, 4, 3], [2, 3, 5]])
+        eta = rng.normal(size=3)
+        perm = rng.permutation(6)
+        for name in kepler.VOTES:
+            s, u, w = kepler.factors(voters, d2, slots, name)
+            a, b, c = kepler.factors(
+                voters[:, perm], d2[:, :, perm], np.argsort(perm)[slots], name
+            )
+            np.testing.assert_allclose(s, a, atol=1e-12)
+            np.testing.assert_allclose(
+                kepler.perturb(w, u, eta)[0], kepler.perturb(c, b, eta)[0], atol=1e-12
+            )
+
+    def test_score_decomposition(self):
+        from research.armillary import constellation, libration
+
+        rng = np.random.default_rng(2160)
+        x = rng.normal(size=(15, libration.WIDTH))
+        b = rng.normal(size=libration.WIDTH)
+        out = constellation.breakdown(x, b)
+        np.testing.assert_allclose(out[:, :7].sum(1), x @ b, atol=1e-10)
+        np.testing.assert_allclose(out[:, 7:].sum(1), x @ b, atol=1e-10)
+
+    def test_partition_and_missing_mode(self):
+        from research.armillary import solaria, equator
+        from types import SimpleNamespace
+
+        meta = [dict(index=j, seconds=v) for j, v in enumerate([3, 2, 8, 3])]
+        self.assertEqual(solaria.partition(meta, 2), [[2, 0], [3, 1]])
+        with self.assertRaises(ValueError):
+            solaria.partition(meta, 0)
+        s = SimpleNamespace(check=np.array([0, 1]), grid=np.array([[0, -1], [1, 2]]))
+        v, q = equator.hits(s, np.array([1.1, 1.0, 0.4]), np.array([1, 0, 1]))
+        np.testing.assert_array_equal(v, [[1, 0], [0, 1]])
+        np.testing.assert_array_equal(q, [[0, 0], [0, 1]])
+        with self.assertRaises(ValueError):
+            equator.hits(s, np.array([np.nan, 1.0, 0.4]), np.array([1, 0, 1]))
+
+
 if __name__ == "__main__":
     unittest.main()

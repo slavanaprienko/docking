@@ -1,0 +1,81 @@
+{
+  "cases": 4469,
+  "comparisons": 250,
+  "environment": {
+    "machine": "x86_64",
+    "native_sha256": "f44aaebfc9ef98681cb0535f50dcb4e294df1fe8866ef0a59e28b930c3cfff62",
+    "numpy": "1.26.4",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "rdkit": "2024.09.6",
+    "source": {
+      "chemistry.py": "69bfa3f31954286c70a33240c043a80a60091550b0d249550c9f4b8270673c62",
+      "native/chemistry.hpp": "88bcb4a41d006adeec80e22d6e1c5a8ce0b16152fec1a1f229f585717e6f5dff",
+      "native/contacts.hpp": "3f05ed4377034473cb46e86747f07fdab7c60eca68da0391f52f39359684c305",
+      "native/field.hpp": "f70307d96397ef2e17be32364630370bc30f20ef37c9eb9e1fd5239d1ede3014",
+      "native/geometry.hpp": "6a79f1937aec149a1bfa38462520afe219ef513075668ec4439e36a462f330a0",
+      "native/minimize.hpp": "4f60607d574033fc36fa4a8ead11bc9dfc46edc09df2e5fafc0adc5ea1dd4db0",
+      "native/module.cpp": "03d57f6d3068443640803e8580a08c55b87b55236f07ed8130dbef227ca317e4",
+      "native/search.hpp": "3fb23cfcd59fe97cf0c8259670afb99dd0219602a5356f71ba9489166148052a"
+    }
+  },
+  "input": "1d246e1abf4fdc742ed5a1d5fcca0642474cd0055284a33b79c5e28e1a407f67",
+  "invocation_seconds": {
+    "maximum": 174.07626176904887,
+    "mean": 28.12123467641313,
+    "median": 26.21193539397791,
+    "p90": 43.75897972483654
+  },
+  "libraries": {
+    "docking/keystone/_key.cpython-312-x86_64-linux-gnu.so": "dce433069127d2b8c6607bd68cf2c1510f974940c4d52a9fdcc69c2de257ed3b",
+    "docking/keystone/_skin.cpython-312-x86_64-linux-gnu.so": "4e982a7d88a3ca8fbcb447ea39aef467b60c7daee77adafc74ed51a20f171948",
+    "docking/keystone/_trellis.cpython-312-x86_64-linux-gnu.so": "700e93f6369390e116276bfe169c9aa142e2d64b8579af6c8422a68deb5153d4",
+    "docking/saros/_libration.cpython-312-x86_64-linux-gnu.so": "729d86efaa74527e3c947df3ee4b5bf656a7ac92397ac3b2fb353280f9b6cc34",
+    "docking/saros/_sundog.cpython-312-x86_64-linux-gnu.so": "a3b2d29fec21d50d2f2ab2029c0c2ffa58fb0d4d29cdd70ff9ea6f0c5bdda4ba",
+    "docking/tributary/_rill.cpython-312-x86_64-linux-gnu.so": "f44aaebfc9ef98681cb0535f50dcb4e294df1fe8866ef0a59e28b930c3cfff62"
+  },
+  "outputs": "807a385ff932ef14e8eaf2861b0124a55adb820d33c6edf13a738da7be7e9b38",
+  "replayed": 4719,
+  "smoke": false,
+  "source": "fd00e5da7956112eab1b06fba893a0815cd850db1d165da210f9bacd5326cae3",
+  "threads": 1,
+  "timings": {
+    "groups": {
+      "interval": [
+        2.5390633735075063,
+        2.6867321267446393
+      ],
+      "n": 92,
+      "ratio": 2.6133257164391925,
+      "saros": {
+        "mean": 26.343558791130224,
+        "median": 24.833697075548116,
+        "p90": 39.723640096548486
+      },
+      "truss": {
+        "mean": 10.080472795800153,
+        "median": 9.275156178919133,
+        "p90": 14.275792525208091
+      }
+    },
+    "random": {
+      "interval": [
+        2.5281454556333838,
+        2.6528228550095188
+      ],
+      "n": 160,
+      "ratio": 2.5901884249960108,
+      "saros": {
+        "mean": 28.567964572706842,
+        "median": 26.15030293847667,
+        "p90": 46.220624149311334
+      },
+      "truss": {
+        "mean": 11.02929975943771,
+        "median": 9.93821809248766,
+        "p90": 18.806668973120395
+      }
+    }
+  },
+  "workers": 31
+}

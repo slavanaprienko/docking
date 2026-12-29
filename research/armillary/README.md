@@ -34,6 +34,19 @@ Two controls repeated earlier methods exactly. The [selection record](evidence/s
 
 We compared 2,553 sets of first-pose predictions, including repeat controls. The intervals above describe individual comparisons. We used these folds to design and choose models, so the estimates can be optimistic. In a [sensitivity analysis](REPRODUCE.md#check-how-much-the-results-depend-on-the-protein-groups), applying a common margin across the comparisons widened the range for Saros's gain to −4.11 to +14.03 points. Only the selected model proceeds to validation.
 
+## How much extra CPU time did Saros use?
+
+We launched a new process for all **4,469 Saros predictions** and 250 matched Truss predictions. Every output matched the expected first-pose SDF byte for byte. The timings include program startup, input, conformer generation, search, scoring, coordinate adjustment and writing the pose. They exclude preparing the input files and checking the output.
+
+| Command | Mean, 160 cases | Median | 90th percentile | Mean, one case per group |
+| --- | ---: | ---: | ---: | ---: |
+| Saros | 28.57 s | 26.15 s | 46.22 s | 26.34 s |
+| Truss | 11.03 s | 9.94 s | 18.81 s | 10.08 s |
+
+Both methods ran in a shuffled order on the same AMD EPYC 7713P worker. Each invocation used one numerical thread, with up to 31 invocations running concurrently. A training data transfer overlapped the first two minutes. The 160 cross-docks were sampled by case ID. A second sample used one cross-dock from each of the 92 groups. Two cases appear in both samples.
+
+On 160 cases the ratio of the means was **2.59×** (paired 95% interval 2.53–2.65×). The sample with one case per group gave 2.61× (2.54–2.69×). Across all 4,469 training cases, including redocks, Saros averaged 28.12 seconds, with a median of 26.21 and a 90th percentile of 43.76. [Timing record](evidence/replay.json) · [Replay procedure](REPRODUCE.md#run-fresh-predictions)
+
 ## How the scoring rules evolved
 
 Two ways to rank the same six searches got almost the same number of cases right. [Halley](HALLEY.md) recovered 2,206 valid first poses and [Cassini](CASSINI.md) recovered 2,204. Yet **362 of the 3,521 cross-docks succeeded with only one of the two**. We tested whether a second opinion could help identify a better first pose.

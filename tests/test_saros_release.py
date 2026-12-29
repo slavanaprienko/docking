@@ -88,7 +88,12 @@ class ComparativeResults(unittest.TestCase):
         self.assertEqual(records[1]["saros_only"], "6")
         self.assertEqual(sum(r["task"] == "redocking" for r in records), 16)
         self.assertIn("**75.0%**", tables.grid(report, "brief"))
-        self.assertIn("**66.667%**", tables.grid(report, "macro"))
+        self.assertIn("**66.7%**", tables.grid(report, "macro"))
+        # A near tie would be misleading at the default precision.
+        data["macro"][0] = data["macro"][1] - 0.0001
+        close = tables.grid(report, "macro")
+        self.assertIn("**66.667%**", close)
+        self.assertIn("| 66.657% |", close)
         report["labels"].reverse()
         with self.assertRaises(ValueError):
             tables.grid(report, "mean")
@@ -126,3 +131,44 @@ class ReleaseChecks(unittest.TestCase):
             revised["cross"][key] = value
             with self.subTest(key=key), self.assertRaises(ValueError):
                 release.cohort(revised, times, times)
+
+
+class PublishedEvidence(unittest.TestCase):
+    def test_reports_and_panel_csv_come_from_the_registered_counts(self):
+        report = receipt.load(receipt.FOLDER / "external.json")
+        for path, parts in tables.documents(report).items():
+            body = path.read_text()
+            for part in parts:
+                with self.subTest(path=path, header=part.splitlines()[0]):
+                    self.assertEqual(body.count(part), 1)
+        notes = (tables.ROOT / "docs/release-notes.md").read_text()
+        self.assertEqual(notes.count(tables.test_table()), 1)
+        self.assertEqual(
+            (tables.HERE / "panels.csv").read_bytes(),
+            tables.csv_data(report).encode("utf8"),
+        )
+
+    def test_offline_viewer_uses_the_same_tasks_and_excludes_test_pairs(self):
+        from research.armillary.external import viewer
+
+        evidence = viewer.results()
+        cross, redock, *panels = evidence["panels"]
+        for p, n, groups in [(cross, 600, 33), (redock, 385, 94)]:
+            self.assertEqual((p["kind"], p["cases"], p["groups"]), ("test", n, groups))
+            self.assertEqual([r["name"] for r in p["rows"]], list(stats.LABELS[:3]))
+            for row in p["rows"]:
+                self.assertFalse(
+                    {"gained", "lost", "delta", "delta_macro"} & row.keys()
+                )
+                self.assertAlmostEqual(row["hits"] / n, row["rate"], places=6)
+        self.assertEqual([p["id"] for p in panels], list(tables.PANELS))
+        self.assertEqual(sum(p["cases"] for p in panels), 2934)
+        for p in panels:
+            self.assertEqual([r["name"] for r in p["rows"]], list(stats.LABELS))
+            saros, *controls = p["rows"]
+            for row in controls:
+                self.assertEqual(
+                    saros["hits"] - row["hits"], row["gained"] - row["lost"]
+                )
+        self.assertNotIn("@@DATA@@", viewer.render(evidence))
+        self.assertNotIn("<ligand>", viewer.render({"label": "<ligand>"}))

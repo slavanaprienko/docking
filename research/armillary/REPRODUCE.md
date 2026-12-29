@@ -1,6 +1,6 @@
 # Reproducing the ensemble study
 
-Armillary uses only the **training** handoff of Headwaters 1.0.0 and training predictions from Jade and Truss. The new work runs in a separate directory. The programs refuse a different split. Do not give them any validation, release test or public benchmark files.
+Development uses only the **training** handoff of Headwaters 1.0.0 and training predictions from Jade and Truss. The new work runs in a separate directory. The programs refuse a different split. Do not give them any validation, release test or public benchmark files.
 
 ## Check the published results
 
@@ -11,9 +11,18 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -m research.armillary.audit
 python -m research.armillary.receipt
 python -m research.armillary.publication --check
+python -m research.armillary.release
+python -m research.armillary.external.tables --check
 ```
 
-For the complete [offline viewer](atlas.py), run `python -m research.armillary.atlas armillary.html`. The [source table](evidence/study.csv) includes predictions and diagnostic controls. It has no molecule identifiers or structures.
+To rebuild the two offline viewers, choose new output paths and run the commands below. The [training viewer](atlas.py) shows the design comparisons. The [CPU viewer](external/viewer.py) shows both Headwaters test tasks and seven historical panels. You can switch between case recovery and the mean across groups, then compare accuracy and elapsed time.
+
+```sh
+python -m research.armillary.atlas armillary.html
+python -m research.armillary.external.viewer results.html
+```
+
+The [training table](evidence/study.csv) includes prediction summaries and diagnostic controls. The [benchmark table](external/panels.csv) contains one row per panel and method. Neither includes molecular structures or individual test predictions.
 
 ## Environment
 
@@ -729,3 +738,60 @@ PYTHONPATH="$HEADWATERS" python3 -BS -m research.armillary.validation.report \
 ```
 
 The report checks the prediction manifest, scoring configuration and matched controls. It retains anonymous group counts and the decision. Never retry a failed validation with a modified candidate.
+
+## Verify the registered test
+
+Validation passed before the custodian requested any test inputs. The [procedure](evidence/release/procedure.json) identifies the [Linux package lock](validation/infer-linux.lock). The [issue](evidence/release/issue.json) binds it to the command, worker settings, data suite and model archive. The build also contains the four-package manifest from the Truss sources. Saros uses the five-package Armillary manifest, which adds SciPy.
+
+For the original submission the prediction host received only the frozen program, reader, worker and anonymous input packet. It ran the exact command `/work/frozen/isolated` on each case, with twelve concurrent workers, one numerical thread per invocation and a 300-second timeout. The worker ran as `nobody`. The custodian sealed the outputs and registered the seal before sending predictions to a separate scoring host. [Issuance and scoring procedure](https://github.com/slavanaprienko/docking-benchmarks/blob/headwaters-v1.0.0/docs/headwaters.md#evaluate-a-frozen-release)
+
+The [aggregate report](evidence/release/report.json) is public. The custodian can check that report against the existing submission without requesting a new issue or opening the answers. Set `RECORDS` to the submission directory containing `issued`, `procedure.json` and `final`, and `REGISTRY` to the permanent Headwaters release registry.
+
+```sh
+PYTHONPATH="$HEADWATERS" python3 -BS -m research.rapids.release \
+    "$RECORDS" "$REGISTRY" saros.tar checked-release.json
+cmp checked-release.json research/armillary/evidence/release/report.json
+```
+
+The public check verifies the test protocol, event order, archive digest and internal consistency of the aggregates. The registry withholds per-case results. We cannot reconstruct a paired test interval from the two marginal intervals.
+
+## Check the historical comparison
+
+The [independent benchmark repository](https://github.com/slavanaprienko/docking-benchmarks/blob/headwaters-v1.0.0/docs/reproduce.md) describes the source inputs and the corrected evaluation. Set `PRIMARY` to the directory containing the five prepared original panels and `COMPANIONS` to the one containing `astex-reverse` and `redocking`. Each panel directory needs its registered roster, fingerprints and `inputs`. `W` names a private working directory. The packer checks every entry against the historical exclusions in Headwaters. It excludes the expanded panels in full.
+
+```sh
+PYTHONPATH="$HEADWATERS" python3 -BS -m research.rapids.external.pack \
+    "$PRIMARY" "$COMPANIONS" "$W/staged"
+PACKET_SHA=26647d9d5f941522ebdd0b148b58a57cdc66c5453b24e3119d77fea05ef6a6b1
+echo "$PACKET_SHA  $W/staged/external.zip" | shasum -a 256 -c -
+```
+
+We used the same archived packet and [worker](../rapids/external/infer.py) as Truss and Jade. Each invocation received a receptor, one 3D query and a box. The custodian kept `order.json`, the case names and the experimental structures away from the worker.
+
+On another fresh prediction host, unpack `saros.tar` into `/work/frozen` and run `bash research/armillary/validation/setup.sh` there. Place `external.zip` and `infer.py` in `/work/external` with read access for the unprivileged account. Set `PACKET_SHA` to the digest above.
+
+```sh
+cd /work/frozen
+setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
+    env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3 -B \
+    /work/external/infer.py /work/external/external.zip /work/results/bench "$PACKET_SHA"
+```
+
+Return `bench` to `W`. Seal the outputs on the custodian host. Run the second command on a separate scoring host with copies of `staged`, `bench` and `seal.json`. `ANSWERS` contains the six panel answer directories and the original `posex_set.zip`. Return `scores` to the custodian. `TRUSS_PANELS` and `JADE_PANELS` refer to those engines' original packets, predictions, seals, logs and score tables.
+
+```sh
+PYTHONPATH="$HEADWATERS" python3 -BS -m research.rapids.external.submission seal \
+    "$W/staged" "$W/bench" "$W/seal.json"
+WORKERS=14 SCORER_PYTHON=/opt/score/bin/python bash research/armillary/external/judge.sh \
+    "$HEADWATERS" "$W" "$ANSWERS" "$W/scores"
+PYTHONPATH="$HEADWATERS" python3 -B -m research.armillary.external.report \
+    "$W" "$TRUSS_PANELS" "$JADE_PANELS" external-report.json
+cmp external-report.json research/armillary/evidence/external.json
+```
+
+The comparison checks stored controls and bootstrap intervals against the independent evaluator. Bytewise comparison needs the original sealed submissions. New executions have different timing records and may vary by platform. To export only the public table of 56 panel and method combinations, run the following from the source root.
+
+```sh
+python -m research.armillary.external.tables --csv panels.csv
+cmp panels.csv research/armillary/external/panels.csv
+```

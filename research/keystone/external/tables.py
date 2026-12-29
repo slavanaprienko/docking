@@ -51,7 +51,8 @@ def format_cells(r, kind):
         largest = max(r["hits" if kind == "rate" else "macro"])
         for k, v in enumerate(r[kind]):
             if kind == "macro":
-                near = sum(pct(x) == pct(largest) for x in r[kind]) > 1
+                # Exact ties need no extra digits. Show small leads explicitly.
+                near = any(x != largest and pct(x) == pct(largest) for x in r[kind])
                 s = f"{v:.3%}" if near else pct(v)
             else:
                 s = f"{r['hits'][k]} ({pct(v)})"

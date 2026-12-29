@@ -2,7 +2,30 @@
 
 **Saros** docks a ligand in a known pocket on one CPU thread. It starts from several low-energy conformations, pools the poses from up to 18 searches and asks three scoring functions to choose among five possible orientations. It needs the receptor, one 3D query conformer and a numerical search box. All 3,989 fitted coefficients belong to non-neural scoring functions.
 
-[Run Saros](../../docs/workflows.md#saros-cpu-docking) · [How it works](METHODS.md) · [Reproduce the study](REPRODUCE.md) · [Selection criteria](RELEASE.md) · [Results CSV](evidence/study.csv)
+[Run Saros](../../docs/workflows.md#saros-cpu-docking) · [How it works](METHODS.md) · [Reproduce the study](REPRODUCE.md) · [Selection criteria](RELEASE.md) · [Training CSV](evidence/study.csv) · [Explore training results offline](https://github.com/slavanaprienko/docking/releases/download/v0.22.0/docking-0.22.0-armillary.html)
+
+## Headwaters release test
+
+Saros recovered **387 of 600 cross-docks** compared with 361 for Truss. At the stricter 1 Å threshold, it recovered 191 compared with 176. The cross-docking gain averaged **0.37 percentage points across 33 protein groups**, much smaller than the gain on validation. One group supplied 424 of the 600 cases. The aggregate results cannot tell us which groups accounted for the 26 additional hits.
+
+On 385 redocks in 94 groups, Saros recovered **297** compared with 286 for Truss. The group mean rose by **6.05 points**. The largest group supplied 155 cases. At 1 Å, Saros recovered 182 poses compared with 165.
+
+| Engine | Task | Valid ≤2 Å | Valid ≤1 Å | Case rate [95%] | Group mean [95%] | Mean s | Median s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Saros | Cross-docking | 387 | 191 | 64.50% [59.20%, 79.72%] | 64.62% [51.74%, 76.62%] | 30.07 | 28.25 |
+| Saros | Redocking | 297 | 182 | 77.14% [72.07%, 82.91%] | 78.34% [70.76%, 85.40%] | 26.11 | 23.55 |
+| Truss | Cross-docking | 361 | 176 | 60.17% [55.23%, 76.36%] | 64.25% [51.40%, 76.32%] | 11.05 | 10.09 |
+| Truss | Redocking | 286 | 165 | 74.29% [66.67%, 78.53%] | 72.29% [64.43%, 79.92%] | 9.70 | 8.34 |
+| Jade | Cross-docking | 302 | 145 | 50.33% [45.20%, 74.51%] | 57.26% [44.31%, 69.75%] | 2.10 | 2.02 |
+| Jade | Redocking | 241 | 136 | 62.60% [56.77%, 71.11%] | 63.76% [54.97%, 72.17%] | 1.90 | 1.82 |
+
+A hit requires a first pose within the stated distance by symmetry-aware heavy-atom RMSD and all 20 physical checks on that pose. Case rates count every case equally. The primary measure averages recovery within each protein group, then gives each group equal weight. The brackets give 95% intervals from 10,000 bootstrap samples of whole groups. The custodian publishes only aggregate test results. These intervals apply to each engine separately. They cannot establish a paired difference between two engines.
+
+All 985 Saros commands returned a pose and the evaluator scored every case. Saros ran on an AMD EPYC 7702P, Truss on an EPYC 7713 and Jade on an EPYC 9754. Each host ran up to 12 concurrent single-threaded commands. See the [matched timing study](#how-much-extra-cpu-time-did-saros-use) for a comparison on the same machine.
+
+We registered one test submission after Saros passed validation. Predictions used the [archive frozen before validation](evidence/freeze.json). The evaluator ran on a separate host after we sealed the predictions. Truss and Jade previously ran on this test. We trained Saros on Headwaters training data alone.
+
+[Registered test](evidence/release/issue.json) · [Official aggregates](evidence/release/report.json) · [Verify the submission](REPRODUCE.md#verify-the-registered-test) · [Seven historical panels](external/README.md) · [Explore CPU results offline](https://github.com/slavanaprienko/docking/releases/download/v0.22.0/docking-0.22.0-results.html)
 
 ## Validation on 607 cases
 
@@ -25,7 +48,7 @@ The cross-docking calls averaged 24.11 seconds and the redocking calls averaged 
 
 ## What made the biggest difference?
 
-On the five purged **Headwaters training folds**, Saros recovered **109 more valid first poses** than [Truss](../keystone/README.md) in 3,521 cross-docks. Changing how we score and adjust the poses from the original six searches accounted for 80 of those additional hits. Starting more searches from different ligand conformations and random seeds added another 29. The extra searches had a larger effect at the stricter 1 Å threshold, where they contributed 52 of the 95 additional hits.
+On the five purged **Headwaters training folds**, Saros recovered **109 more valid first poses** than [Truss](../keystone/README.md) in 3,521 cross-docks. Changing how we score and adjust the poses from the original six searches accounted for 80 of those additional hits. Starting more searches from different ligand conformations and random seeds added another 29. When every protein group counted equally, the extra searches added 2.74 percentage points to the group mean after the scoring changes added 2.22 points. At the stricter 1 Å threshold, the extra searches contributed 52 of the 95 additional hits.
 
 | Same 3,521 cross-docks | Valid ≤2 Å | Valid ≤1 Å | Mean across 92 protein groups | Change from Truss in points (95% interval) |
 | --- | ---: | ---: | ---: | ---: |
@@ -51,7 +74,7 @@ Four distinct recipes met the [criteria set before the study](PLAN.md). The prim
 
 Two controls repeated earlier methods exactly. The [selection record](evidence/selection.json) therefore lists six qualifying rows, including the same Saros predictions under `hairspring-gemini / majority.orc` and `hairspring-auriga / majority`. The higher-scoring `smooth.orc` reached 68.91% but missed the minimum of 2,240 valid cross-docks by six.
 
-We compared 2,553 sets of first-pose predictions, including repeat controls. The intervals above describe individual comparisons. We used these folds to design and choose models, so the estimates can be optimistic. In a [sensitivity analysis](REPRODUCE.md#check-how-much-the-results-depend-on-the-protein-groups), applying a common margin across the comparisons widened the range for Saros's gain to −4.11 to +14.03 points. Only the selected model proceeds to validation.
+We compared 2,553 sets of first-pose predictions, including repeat controls. The intervals above describe individual comparisons. We used these folds to design and choose models, so the estimates can be optimistic. In a [sensitivity analysis](REPRODUCE.md#check-how-much-the-results-depend-on-the-protein-groups), applying a common margin across the comparisons widened the range for Saros's gain to −4.11 to +14.03 points. We took only the selected model to validation.
 
 ## How much extra CPU time did Saros use?
 

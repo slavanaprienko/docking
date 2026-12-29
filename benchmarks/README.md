@@ -4,7 +4,8 @@ This directory holds evaluation code, test fixtures, model inputs and archived s
 
 | Question | Evidence |
 | --- | --- |
-| Did more starting conformers or better pose selection help more? | [Saros and the matched training comparisons](../research/armillary/README.md) and [how the CPU model works](../research/armillary/METHODS.md) |
+| How did Saros perform beyond training? | [Headwaters test and validation](../research/armillary/README.md) and [eight CPU methods on seven historical panels](../research/armillary/external/README.md) |
+| Did more starting conformers or better pose selection help more? | [Matched training comparisons](../research/armillary/README.md#what-made-the-biggest-difference) and [how Saros works](../research/armillary/METHODS.md) |
 | How much did Truss improve on Jade? | [Headwaters evaluation](../research/keystone/README.md) and [seven external CPU comparisons](../research/keystone/external/README.md) |
 | Which changes helped most? | [Scoring, sampling and pose selection](../research/keystone/LITERATURE.md) |
 | How well did Jade recover held-out poses? | [Headwaters evaluation](../research/rapids/README.md) and [seven external comparisons](../research/rapids/EXTERNAL.md) |

@@ -2050,5 +2050,53 @@ class DeferentTest(unittest.TestCase):
                 log_kernel(d[None, :], np.array([2]), kernel)
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._libration"), "Compile the optional contact potential"
+)
+class CopernicusTest(unittest.TestCase):
+    def test_risk_derivatives_match_finite_difference(self):
+        from research.armillary.copernicus import TangentRisk
+        from research.armillary.pleiades import Conditional
+
+        rng = np.random.default_rng(7)
+        legal = np.array([[True, True, False], [True, True, True]])
+        idx, pos = np.nonzero(legal)
+        x = rng.normal(size=(5, 7))
+        beta = rng.normal(size=7)
+        q = np.log(np.where(legal, 1 / legal.sum(1, keepdims=True), 1))
+        q[~legal] = -np.inf
+        a = Conditional(x, idx, pos, legal, q, np.array([0.3, 0.7]), np.zeros(7), False)
+        starts = np.array([0, 1, 1])
+        proj = rng.normal(size=(3, 3, 6)) / 2.0
+        target = rng.normal(size=(3, 6)) / 2.0
+        gram = proj @ proj.transpose(0, 2, 1)
+        dot = np.einsum("ijk,ik->ij", proj, target)
+        d2 = (target**2).sum(1)
+        for objective, mixture in (("capture", 0.5), ("square", 0.0)):
+            law = TangentRisk(
+                x,
+                idx,
+                pos,
+                legal.shape,
+                starts,
+                -rng.random((3, 3)),
+                gram,
+                dot,
+                d2,
+                np.array([0.4, 0.25, 0.35]),
+                objective,
+                a,
+                mixture,
+                np.full(7, 0.04),
+            )
+            f, g = law(beta)
+            self.assertTrue(np.isfinite(f))
+            numeric = [
+                (law(beta + h)[0] - law(beta - h)[0]) / (2.0e-6)
+                for h in np.eye(7) * 1.0e-6
+            ]
+            np.testing.assert_allclose(g, numeric, rtol=1.0e-6, atol=1.0e-8)
+
+
 if __name__ == "__main__":
     unittest.main()

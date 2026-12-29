@@ -61,7 +61,11 @@ def subset(source, out, book, report):
     for row in book["rows"]:
         xyz = capsule.get(source, row)["xyz"]
         data = capsule.put(out, row["index"], xyz=xyz[ix])
-        records.append(dict(**data, fold=row["fold"], positions=len(names)))
+        # Daybreak schedules the longest prediction jobs first. Keep the
+        # original batch duration only for ordering, never as a model timing.
+        records.append(
+            dict(**data, fold=row["fold"], positions=len(names), seconds=row["seconds"])
+        )
     write(
         out / "manifest.json",
         dict(

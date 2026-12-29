@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Docking · CPU results</title>
+<style>
+:root {color-scheme:light;--ink:#162f38;--sea:#006957;--mist:#e2f1e9;--paper:#f6f6f0;--muted:#425d67;--rule:#c6d4cf;--rust:#a34423}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(1190px,92%);margin:auto;padding-bottom:2rem}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.79rem;padding:1.1rem 0}
+header{border-bottom:1px solid var(--ink)}
+.mark{color:var(--sea);font-weight:720;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}
+header span:last-child{text-align:right}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.08;letter-spacing:-.035em}
+h1{font-size:clamp(2.25rem,4.4vw,3.6rem);margin:1.35rem 0 .6rem}
+h2{font-size:clamp(1.65rem,2.9vw,2.05rem);margin:1.4rem 0 .6rem}
+p{margin:.5rem 0;max-width:86ch}strong{font-weight:690}
+.minor,.intro,footer{color:var(--muted)}
+.intro{font-size:1.02rem}
+.minor{font-size:.9rem}
+button,select{font:inherit;color:inherit;border:1px solid #98afa7;border-radius:5px;background:#fff;padding:.54rem .82rem;cursor:pointer;min-height:42px}
+button:hover,select:hover{border-color:var(--sea);background:#f1fbf6}
+button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid #b65929;outline-offset:3px}
+.controls{display:flex;align-items:end;flex-wrap:wrap;gap:1.2rem;margin:1.45rem 0 1.1rem;font-size:.93rem}
+.controls .fill{flex:1;min-width:17rem;max-width:28rem}
+select{width:100%;max-width:100%;text-overflow:ellipsis}
+label,legend{font-size:.82rem;display:block;margin-bottom:.28rem;font-weight:650;color:var(--muted);padding:0}
+fieldset{border:none;padding:0;margin:0;min-width:0}
+.switch{display:flex;gap:.3rem}
+.box{background:white;border:1px solid var(--rule);border-radius:9px;overflow:hidden}
+.topline{display:flex;gap:1rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap;padding:.92rem 1.2rem;border-bottom:1px solid var(--rule)}
+.topline h2{font-size:1.72rem;margin:0}
+.numbers,table,.pair strong{font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{padding:.7rem 1rem;border-bottom:1px solid #dfe6e1;text-align:right;white-space:nowrap}
+thead th{font-size:.78rem;color:var(--muted);font-weight:600;background:#fafbf8;line-height:1.35}
+th:first-child{text-align:left;padding-left:1.2rem}
+td:last-child,th:last-child{padding-right:1.2rem}
+tbody tr:last-child>*{border-bottom:none}
+tbody tr.own{background:var(--mist);color:#005646}
+tbody th{font-weight:620}
+.track{width:32%}
+.axis{display:flex;justify-content:space-between;font-size:.74rem;color:var(--muted)}
+.strip{position:relative;width:100%;height:20px;background:linear-gradient(to right,#b9cac44d 1px,transparent 1px) 0% 0%/25% 100%;border-right:1px solid #b9cac44d}
+.strip:before{content:"";position:absolute;height:1px;top:50%;left:0;right:0;background:#d2ded9}
+.strip b{display:block;position:absolute;height:5px;top:calc(50% - 2px);border-radius:5px;background:#94a9b0}
+.strip i{display:block;position:absolute;width:13px;height:13px;top:calc(50% - 6px);transform:translateX(-50%);border-radius:50%;background:#284959;box-shadow:0 0 0 2px white}
+.own .strip b{background:#61a797}.own .strip i{background:var(--sea)}
+.rate{font-size:1.08rem;font-weight:650;display:block;line-height:1.2}
+small{color:var(--muted);font-size:.8rem;display:block;font-weight:400}
+.caption{border-top:1px solid var(--rule);padding:.9rem 1.2rem;color:var(--muted);font-size:.85rem}
+.pair{display:grid;grid-template-columns:minmax(14rem,1fr) 2fr;gap:1rem 2rem;margin:1.1rem 0 0;padding:1.1rem 1.2rem;border-left:4px solid var(--sea);background:var(--mist);align-items:center}
+.pair[hidden]{display:none}
+.pair strong{font-size:1.19rem}
+.pair p{margin:.12rem 0}
+.text{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2.4rem;margin-bottom:1rem}
+.text p{font-size:.96rem}
+.text h2{font-size:1.68rem}
+.overflow{overflow:auto}
+#all{font-size:.84rem}
+#all th,#all td{padding:.62rem .65rem}
+#all th:first-child{padding-left:1rem;position:sticky;left:0;z-index:1;background:#fafbf8}
+#all .current,#all .current th:first-child{background:var(--mist)}
+#all button{font-weight:650;min-height:26px;padding:0;border:0;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#90b8ad;color:var(--sea);background:none}
+#all td.best{font-weight:bold;color:var(--sea);background:#eaf5ed}
+footer{border-top:1px solid var(--rule);margin-top:2rem}
+@media(max-width:950px){.track{width:25%}td,th{padding:.62rem .5rem}.controls{gap:.8rem}.text{grid-template-columns:1fr;gap:0}}
+@media(max-width:765px){
+  header,.mark{font-size:.68rem}.controls,.pair{display:grid;grid-template-columns:1fr;gap:.72rem}
+  .controls .fill{min-width:0;max-width:none}.switch button{flex:1;font-size:.88rem}
+  .topline{gap:.25rem;padding:.75rem .85rem}.topline h2{font-size:1.47rem}
+  #chart thead{position:absolute;left:-10000px}
+  #chart,#chart tbody{display:block}
+  #chart tr{display:grid;grid-template-columns:auto 1fr 1fr;gap:.15rem .6rem;padding:.8rem;border-bottom:1px solid var(--rule)}
+  #chart tr:last-child{border:none}
+  #chart td,#chart th{white-space:normal;border:none;padding:0}
+  #chart tbody th{font-size:1rem;grid-column:1/3;align-self:center}
+  #chart .value{grid-column:3;grid-row:1}
+  #chart td.track{grid-column:1/4;grid-row:2;width:100%;padding:.3rem .45rem}
+  #chart td.fact{font-size:.82rem;line-height:1.43}
+  #chart td.fact:before{content:attr(data-label);color:var(--muted);display:block;font-size:.74rem}
+  #chart td.count{text-align:left}
+  .caption{padding:.7rem .85rem}.pair{padding:.85rem;gap:.65rem}
+  #all th:first-child{max-width:8.6rem;white-space:normal}
+  #all button{text-align:left}
+  .rate{font-size:1.03rem}small{font-size:.73rem;white-space:nowrap}
+}
+@media print{.controls,header{display:none}#all{font-size:9px}#all td,#all th{padding:.3rem}.overflow{overflow:visible}.box{break-inside:avoid}.text{display:block}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="mark">Docking &nbsp; / &nbsp; CPU results</span><span class="mark">0.22.0 &nbsp; · &nbsp; Box only</span></header>
+<h1>Did the first pose match the experiment?</h1>
+<p class="intro">Each method gets the same receptor, query conformer and search box for a given case. A hit needs a symmetry-aware heavy-atom RMSD of 2 Å or less and must pass all 20 physical checks. Failed calls count as misses.</p>
+<noscript>Enable JavaScript to display the local results. No network connection is required.</noscript>
+<div class="controls">
+<div class="fill"><label for="panel">Evaluation</label><select id="panel"></select></div>
+<fieldset><legend>Give equal weight to</legend><div class="switch"><button type="button" id="macro" aria-pressed="true">Protein groups</button><button type="button" id="rate" aria-pressed="false">Cases</button></div></fieldset>
+<div><label for="sort">Order by</label><select id="sort"><option value="accuracy">Recovery, highest first</option><option value="speed">Mean time, fastest first</option></select></div>
+</div>
+<section class="box" aria-labelledby="title">
+<div class="topline"><h2 id="title"></h2><span class="numbers" id="sizes"></span></div>
+<table id="chart" aria-label="Valid first poses and CPU time">
+<thead><tr><th scope="col">Engine</th><th scope="col">Valid ≤2 Å</th><th scope="col" class="track"><div class="axis"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></th><th id="metric" scope="col">Group mean</th><th scope="col">Valid ≤1 Å</th><th scope="col">Mean s</th></tr></thead>
+<tbody id="data"></tbody>
+</table>
+<div class="caption" id="caption" role="status"></div>
+</section>
+<section class="pair" id="paired" hidden>
+<div><label for="other">Compare Saros with</label><select id="other"></select></div>
+<div aria-live="polite"><strong id="delta"></strong><p id="gains"></p></div>
+</section>
+<div class="text">
+<section><h2>What the engines knew</h2><p id="site"></p><p class="minor" id="meaning"></p></section>
+<section><h2>What the times include</h2><p id="time"></p><p class="minor" id="machines"></p></section>
+</div>
+<h2>Seven historical panels</h2>
+<p class="minor" id="guide"></p>
+<div class="box overflow" tabindex="0" role="region" aria-label="All historical comparisons">
+<table id="all"><thead id="columns"></thead><tbody id="matrix"></tbody></table>
+</div>
+<p class="minor">The five cross-docking panels come first. PoseBusters v2 and PoseX-SD are redocking controls. Several earlier engines used the historical panels during development. The Saros fit excluded these cases.</p>
+<footer><span>Headwaters 1.0 · Frozen CPU programs</span><span>All data are in this file.</span></footer>
+</main>
+<script id="results" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const {panels,cpu} = JSON.parse($('results').textContent);
+const otherPanels = panels.filter(p=>p.kind!=='test');
+const fmt = n=>n.toLocaleString("en-US");
+const percent = (n,d=2)=>(100*n).toFixed(d)+"%";
+const signed = n=>(n<0?"−":n>0?"+":"")+(100*Math.abs(n)).toFixed(2);
+const getPanel=()=>panels.find(p=>p.id===$('panel').value);
+let metric='macro';
+for(const [key,title] of [['test','Headwaters release test'],['cross','Cross-docking panels'],['redock','Redocking panels']]) {
+  const group=document.createElement("optgroup");group.label=title;
+  for(const p of panels) if(p.kind===key) group.append(new Option(p.title,p.id));
+  $('panel').append(group);
+}
+otherPanels[0].rows.slice(1).forEach((r,i)=>$('other').add(new Option(r.name,i+1)));
+function pair(){
+ const p=getPanel();
+ const hidden=p.kind==="test";
+ $('paired').hidden=hidden;
+ if(hidden)return;
+ const row=p.rows[Number($('other').value)], k=metric==="macro"?"delta_macro":"delta";
+ const [l,h]=row[k+"_interval"];
+ $('delta').textContent=signed(row[k])+" points · paired 95% interval ["+signed(l)+", "+signed(h)+"]";
+ $('gains').textContent="In this comparison, Saros alone recovered "+row.gained+" cases. "+row.name+" alone recovered "+row.lost+".";
+}
+function add(row,tag,text,cls){
+ const cell=document.createElement(tag);
+ if(tag==="th")cell.scope="row";
+ if(cls)cell.className=cls;
+ if(text!=null)cell.textContent=text;
+ row.append(cell);
+ return cell;
+}
+function drawMatrix(){
+ const header=document.createElement("tr");
+ for(const text of ["Select a panel",...otherPanels[0].rows.map(x=>x.name)]){
+   add(header,"th",text).scope="col";
+ }
+ $('columns').replaceChildren(header);
+ $('matrix').replaceChildren();
+ for(const p of otherPanels){
+   const tr=document.createElement("tr");
+   if(getPanel()===p)tr.className='current';
+   const btn=document.createElement("button");btn.type="button";btn.textContent=p.title;
+   btn.onclick=()=>{$('panel').value=p.id;draw();$('panel').focus({preventScroll:true});window.scrollTo(0,0);};
+   add(tr,"th").append(btn);
+   const best=Math.max(...p.rows.map(r=>r[metric]));
+   for(const row of p.rows)add(tr,"td",percent(row[metric],1),row[metric]===best?"best":"");
+   $('matrix').append(tr);
+ }
+ $('guide').textContent=(metric==='macro'?'Mean recovery across protein groups. ':'Fraction of all cases recovered. ')+'Select a panel to see intervals and paired differences. Bold marks the highest observed value in each row.';
+}
+function draw(){
+ const p=getPanel(), test=p.kind==='test',macro=metric==='macro',sort=$('sort').value;
+ const key=macro?'macro_interval':'interval';
+ const byOrder=sort==='speed'?((a,b)=>a.mean-b.mean):((a,b)=>b[metric]-a[metric]);
+ const rows=p.rows.slice().sort(byOrder);
+ $('metric').textContent=macro?'Group mean':'Case rate';
+ $('macro').setAttribute('aria-pressed',String(macro));$('rate').setAttribute('aria-pressed',String(!macro));
+ $('title').textContent=p.title;
+ $('sizes').textContent=fmt(p.cases)+" cases · "+fmt(p.groups)+" protein groups";
+ $('data').replaceChildren();
+ for(const row of rows){
+  const tr=document.createElement('tr');
+  if(row.name==='Saros')tr.className="own";
+  const [lo,hi]=row[key];
+  add(tr,"th",row.name);
+  const size=add(tr,"td",fmt(row.hits),"fact count");size.dataset.label="Valid ≤2 Å";
+  const bar=add(tr,"td",null,"track");bar.setAttribute("aria-hidden","true");
+  const strip=document.createElement("div");strip.className='strip';bar.append(strip);
+  const line=document.createElement("b");line.style.left=percent(lo);line.style.width=percent(hi-lo);
+  const point=document.createElement('i');point.style.left=percent(row[metric]);strip.append(line,point);
+  const val=add(tr,"td",null,"value");
+  add(val,"span",percent(row[metric]),"rate");
+  add(val,"small",percent(lo,1)+" – "+percent(hi,1));
+  const strict=add(tr,"td",fmt(row.strict),"fact");strict.dataset.label="Valid ≤1 Å";
+  const mean=add(tr,"td",row.mean.toFixed(2),"fact");mean.dataset.label="Mean s";
+  $('data').append(tr);
+ }
+ $('caption').textContent=(macro?"Each group has the same weight, regardless of size. ":"Each case counts once. ")+
+   (test?"The largest group contains "+fmt(p.largest)+" of "+fmt(p.cases)+" cases. ":"")+
+   "Dots show observed recovery. Lines give 95% intervals from 10,000 draws of protein groups.";
+ let site;
+ if(p.kind==="redock")site="Redocking uses the receptor that was crystallized with the query. The experimental query position supplied the center of a 24 Å cube.";
+ else if(p.id==="astex")site="A different bound ligand defined 877 boxes. For 235 apo structures, aligned residues defined the center of a 24 Å cube. The native ligand helped identify those residues.";
+ else if(test)site=p.id==="test-cross"?"A different ligand bound to the receptor defines the box. The experimental query position plays no part in setting the box. Each program receives the receptor, one starting conformer and the numerical box.":"Redocking uses the receptor from the query’s own complex. The experimental ligand defines the box. Each program receives one starting conformer and the numerical box.";
+ else site="A different bound ligand defined the search box. Each edge extends 4 Å beyond the ligand at either end, with a minimum side length of 20 Å. Each program receives only the numerical box as site information.";
+ $('site').textContent=site;
+ $('meaning').textContent=test?"The three engines used the same test cases. The registry releases only aggregate results, so paired intervals are unavailable.":"All methods use the same starting geometry. The judge checks the first pose before any separate relaxation.";
+ $('time').textContent="Mean seconds per invocation include startup, internal preparation, search, ranking and output. The judge runs separately. "+fmt(p.timed)+" cases contributed to each mean.";
+ $('machines').textContent="Saros ran on "+cpu[test?'test':'external'].replace(/ \d+-Core Processor$/,"")+", Truss on EPYC "+(test?"7713":"9655P")+" and Jade on EPYC 9754. Each used up to 12 simultaneous single-threaded calls. "+(test?"":"The other runs used 32 logical CPUs on EPYC 9575F. ")+"Hardware and load differed.";
+ pair();drawMatrix();
+}
+$('panel').onchange=draw;$('sort').onchange=draw;$('other').onchange=pair;
+for(const k of ['macro','rate'])$(k).onclick=()=>{metric=k;draw();};
+draw();
+</script>
+</body>
+</html>

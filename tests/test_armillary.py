@@ -2750,5 +2750,29 @@ class PublicAuditTest(unittest.TestCase):
             audit.rank(data, [a, b, dict(c, gate=True)])
 
 
+class StabilityTest(unittest.TestCase):
+    def test_all_methods_use_the_same_draws_even_when_repeated(self):
+        from research.armillary import stability
+
+        x = np.array([[0.2, 0.6], [-0.1, 0.3], [0.7, -0.5]])
+        w = np.array([[1.0, 0.0], [0.5, 0.5], [0.0, 1.0]])
+        v = stability.maximum_error(x, w)
+        np.testing.assert_allclose(v, [0.6, 0.0, 0.6], atol=1e-14)
+        np.testing.assert_allclose(stability.maximum_error(np.tile(x, (50, 1)), w), v)
+        self.assertTrue(np.all(stability.maximum_error(x[:2], w) <= v + 1e-14))
+        with self.assertRaises(ValueError):
+            stability.maximum_error(x, w / 2)
+
+    def test_leave_one_group_out_limits(self):
+        from research.armillary import stability
+
+        diff = np.array([-0.2, 0.0, 0.7, 0.3])
+        a = stability.interval(diff, stability.draws(4))
+        self.assertEqual(a["delta_pp"], 20.0)
+        self.assertEqual(a["group_omission_range_pp"], [3.333333, 33.333333])
+        self.assertLess(a["paired_95_pp"][0], a["delta_pp"])
+        self.assertGreater(a["paired_95_pp"][1], a["delta_pp"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -19,6 +19,8 @@ def runtime_files(record, files, root=ROOT):
     if set(record["files"]) != set(files):
         raise ValueError("Different runtime file list")
     study = "keystone" if "bin/truss" in files else "tributary"
+    if "bin/saros" in files:
+        study = "armillary"
     stored = root / "research" / study / "evidence/runtime"
     result = {}
     for name in files:
@@ -62,10 +64,14 @@ def snapshot(record, files, root=ROOT):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("study", choices=["truss", "jade", "tributary"])
+    p.add_argument("study", choices=["saros", "truss", "jade", "tributary"])
     p.add_argument("output", type=Path)
     args = p.parse_args()
-    if args.study == "truss":
+    if args.study == "saros":
+        from research.armillary.validation.freeze import FILES
+
+        folder = "armillary"
+    elif args.study == "truss":
         from research.keystone.validation.freeze import FILES
 
         folder = "keystone"

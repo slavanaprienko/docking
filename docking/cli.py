@@ -12,6 +12,7 @@ def main(argv=None):
         description="Predict small-molecule binding poses in a known protein pocket.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
+            "  docking saros --help       Compare alternative ligand conformers in a box\n"
             "  docking truss --help       One pose from six CPU searches in a box\n"
             "  docking jade --help        Faster single-pose CPU docking in a box\n"
             "  docking cpu --help         Trim for libraries or reference-guided docking\n"
@@ -22,7 +23,7 @@ def main(argv=None):
         ),
     )
     parser.add_argument("--version", action="version", version="%(prog)s " + __version__)
-    parser.add_argument("engine", choices=("truss", "jade", "cpu", "plumbline", "gpu", "profiles", "rill", "flint", "canopy"),
+    parser.add_argument("engine", choices=("saros", "truss", "jade", "cpu", "plumbline", "gpu", "profiles", "rill", "flint", "canopy"),
                         help="Choose a docking engine or compare Trim profiles")
     parser.add_argument("options", nargs=argparse.REMAINDER, metavar="...")
     args = list(sys.argv[1:] if argv is None else argv)
@@ -31,13 +32,13 @@ def main(argv=None):
         return 0
     command = parser.parse_args(args)
     try:
-        if command.engine == "truss":
+        if command.engine in ("saros", "truss"):
             # Run the exact evaluated entry point. Its thread limits must apply
             # before loading NumPy and RDKit, even in an embedding process.
             from pathlib import Path
             import subprocess
-            truss = Path(__file__).resolve().parents[1] / "bin/truss"
-            return subprocess.call([sys.executable, "-B", str(truss), *command.options])
+            entry = Path(__file__).resolve().parents[1] / "bin" / command.engine
+            return subprocess.call([sys.executable, "-B", str(entry), *command.options])
         if command.engine == "jade":
             from docking.rapids.__main__ import main as jade
             return jade(command.options)

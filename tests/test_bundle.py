@@ -131,6 +131,36 @@ class BundleTests(unittest.TestCase):
             files = module.files(check, package.name.removesuffix(".tar.gz"))
             self.assertTrue(set(names) <= files.keys())
 
+    def test_saros_requires_shared_runtime_and_two_matching_extensions(self):
+        args = (self.source, self.native, self.output)
+        root = self.root
+        with self.assertRaisesRegex(ValueError, "truss-extensions"):
+            module.bundle(*args, saros_extensions=root)
+        for name in ("bin/jade", "docking/rapids/jade.json", "docking/rapids/requirements.txt",
+                     "docking/tributary/native/module.cpp", "bin/truss", "docking/keystone/truss.py",
+                     "docking/keystone/truss.json", "bin/saros", "docking/saros/model.py",
+                     "docking/saros/model.json"):
+            self.src[name] = b"fixture"
+        archive(self.source, self.src)
+        options = dict(truss_extensions=root, saros_extensions=root)
+        wanted = []
+        for stem in ("rill", "key", "skin", "trellis", "libration", "sundog"):
+            binary = root / f"_{stem}.cpython-312-x86_64-linux-gnu.so"
+            if stem in ("libration", "sundog"):
+                with self.assertRaisesRegex(ValueError, "Missing Saros"):
+                    module.bundle(*args, **options)
+                wanted.append("docking/saros/" + binary.name)
+            binary.write_bytes(self.built["bin/docking"] + b"PyInit__" + stem.encode())
+            if stem == "rill":
+                options["jade_extension"] = binary
+        package = module.bundle(*args, **options)
+        with tarfile.open(package) as check:
+            entries = module.files(check, package.name.removesuffix(".tar.gz"))
+            self.assertTrue(set(wanted) <= entries.keys())
+        binary.write_bytes(options["jade_extension"].read_bytes())
+        with self.assertRaisesRegex(ValueError, "Wrong Saros"):
+            module.bundle(*args, **options)
+
     def test_mismatched_model_platform_and_extra_payload(self):
         for name in ("share/docking/weights/pose-pool.fdpose", "bin/docking", "../stale-data"):
             archive(self.native, {**self.built, name: b"unexpected"})

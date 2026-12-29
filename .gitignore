@@ -18,3 +18,5 @@ __pycache__/
 /docking/keystone/_chime*.so
 /docking/keystone/_intaglio*.so
 /docking/keystone/_trellis*.so
+/docking/saros/_libration*.so
+/docking/saros/_sundog*.so

@@ -74,7 +74,8 @@ def payload(source, native, filename):
     return f"docking-{version}-{platform}", int(src["CMakeLists.txt"].mtime), result
 
 
-def bundle(source, native, output, reduce=None, jade_extension=None, truss_extensions=None):
+def bundle(source, native, output, reduce=None, jade_extension=None, truss_extensions=None,
+           saros_extensions=None):
     output.mkdir(exist_ok=True, parents=True)
     with ExitStack() as stack:
         src = stack.enter_context(tarfile.open(source, "r:gz"))
@@ -114,6 +115,17 @@ def bundle(source, native, output, reduce=None, jade_extension=None, truss_exten
                 if not path.is_file():
                     raise ValueError(f"Missing Truss extension {path.name}")
                 extension("Truss", "keystone", stem, path)
+        if saros_extensions is not None:
+            if truss_extensions is None:
+                raise ValueError("Saros requires --truss-extensions and --jade-extension")
+            for required in ("bin/saros", "docking/saros/model.py", "docking/saros/model.json"):
+                if required not in items:
+                    raise ValueError(f"Missing Saros runtime file {required}")
+            for stem in ("libration", "sundog"):
+                path = saros_extensions / f"_{stem}.cpython-312-{abi}.so"
+                if not path.is_file():
+                    raise ValueError(f"Missing Saros extension {path.name}")
+                extension("Saros", "saros", stem, path)
         if reduce is not None:
             for name in ("reduce/LICENSE", "reduce/NOTICE", "reduce/libpdb/LICENSE.txt",
                          "reduce/toolclasses/LICENSE.txt", "reduce/reduce_src/LICENSE.txt",
@@ -158,5 +170,8 @@ if __name__ == "__main__":
     parser.add_argument("--jade-extension", type=Path, help="CPython 3.12 Rill extension for Jade")
     parser.add_argument("--truss-extensions", type=Path,
                         help="Directory with the CPython 3.12 Key, Skin and Trellis modules")
+    parser.add_argument("--saros-extensions", type=Path,
+                        help="Directory with the CPython 3.12 Libration and Sundog modules")
     args = parser.parse_args()
-    print(bundle(args.source, args.native, args.output, args.reduce, args.jade_extension, args.truss_extensions))
+    print(bundle(args.source, args.native, args.output, args.reduce, args.jade_extension,
+                 args.truss_extensions, args.saros_extensions))

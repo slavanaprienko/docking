@@ -855,6 +855,42 @@ class CensusTest(unittest.TestCase):
 
 @unittest.skipUnless(find_spec("research.armillary._oriel"), "Build Oriel first")
 class OrielTest(unittest.TestCase):
+    def test_two_exclusions_for_field_training(self):
+        from types import SimpleNamespace
+        from research.armillary.roseglass import allocation
+
+        s = SimpleNamespace(
+            check=np.array([0, 3]),
+            case=np.array([0, 0, 1, 1]),
+            held=np.array([True, False, False, True]),
+            fold=np.array([4, 2, 4, 3]),
+        )
+        self.assertEqual(allocation(s), [(4,), (2, 4), (3, 4), (3,)])
+        s.held[2] = True
+        with self.assertRaises(ValueError):
+            allocation(s)
+
+    def test_chemical_support_is_independent_of_atom_order(self):
+        from research.armillary.roseglass import features
+
+        rng = np.random.default_rng(2)
+        types = rng.integers(0, 12, size=9)
+        order = rng.permutation(len(types))
+        pos = rng.normal(size=(5, len(types), 13))
+        for k in (12, 13):
+            a = pos[:, :, :k]
+            b = a + rng.normal(size=(5, len(types), 1)) * 35.0
+            expected = features(a, types)
+            obs = features(b[:, order], types[order])
+            np.testing.assert_allclose(expected, obs, rtol=1e-9, atol=1e-9)
+            self.assertTrue(np.isfinite(obs).all())
+            self.assertEqual(obs.shape, (5, 30 if k == 12 else 42))
+            a = a.copy()
+            a[:, np.arange(len(types)), types] += 1.0
+            self.assertTrue(np.all(features(a, types)[:, 0] > expected[:, 0]))
+            with self.assertRaises(ValueError):
+                features(a, types + 12)
+
     def test_only_receptor_and_untyped_coordinates(self):
         from research.armillary import oriel
 

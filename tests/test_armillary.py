@@ -1431,5 +1431,58 @@ class EstuaryTest(unittest.TestCase):
             describe(dist, np.ones(5, bool), np.ones(5, int))
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._libration")
+    and find_spec("docking.keystone._trellis"),
+    "Build Libration and Truss first",
+)
+class SyzygyTest(unittest.TestCase):
+    def test_one_extra_energy_is_invariant_to_units(self):
+        from research.armillary import syzygy
+
+        rng = np.random.default_rng(5512)
+        example = rng.normal(size=(700, syzygy.CORE + 3))
+        gram = (example.T @ example) / len(example)
+        prior = np.array([1.1, -0.5, 0.3])
+        target = example[:, 4] + example[:, -3:] @ prior
+        rhs = example.T @ target / len(example)
+        direct, slope = syzygy.line(gram, rhs, prior)
+        scaled, scale = syzygy.line(gram, rhs, -0.007 * prior)
+        self.assertGreater(slope, 0.5)
+        self.assertAlmostEqual(slope, -0.007 * scale, places=10)
+        np.testing.assert_allclose(scaled, direct, atol=1e-10)
+        with self.assertRaises(ValueError):
+            syzygy.line(gram, rhs, prior * 0)
+
+    def test_rank_force_constraint_against_augmented_observations(self):
+        from research.armillary import syzygy
+
+        rng = np.random.default_rng(225)
+        n = syzygy.CORE + 5
+        x = rng.normal(size=(701, n)) / 25
+        y = rng.normal(size=len(x))
+        a = rng.normal(size=(12, 5))
+        center = rng.normal(size=5)
+        g = x.T @ x
+        h = a.T @ a
+        scale = center @ h @ center
+        gamma = 0.18
+        both = syzygy.coupled(g, x.T @ y, h, center, scale, gamma)
+        shaped = a * np.sqrt(gamma / scale)
+        design = np.vstack(
+            (
+                x,
+                np.sqrt(syzygy.ridge(g, 0.01)),
+                np.pad(shaped, ((0, 0), (syzygy.CORE, 0))),
+            )
+        )
+        for col, target in enumerate((center, np.zeros(5))):
+            values = np.r_[y, np.zeros(n), shaped @ target]
+            check = np.linalg.lstsq(design, values, rcond=None)[0]
+            np.testing.assert_allclose(both[:, col], check, atol=1e-9)
+        with self.assertRaises(ValueError):
+            syzygy.coupled(g, x.T @ y, h, center, 0.0, gamma)
+
+
 if __name__ == "__main__":
     unittest.main()

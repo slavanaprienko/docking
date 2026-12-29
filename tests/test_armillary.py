@@ -2750,6 +2750,27 @@ class PublicAuditTest(unittest.TestCase):
             audit.rank(data, [a, b, dict(c, gate=True)])
 
 
+class DistinctSearchTest(unittest.TestCase):
+    def test_shared_fallback_counts_once_in_each_pool(self):
+        from research.armillary.odometer import distinct, totals
+
+        first = dict(index=0, fold=2, poses=100)
+        extra = dict(index=0, fold=2, shapes=4, counts=[95, 87])
+        last = dict(
+            index=0, fold=2, previous=4, shapes=5, embedded=7, reuse="", positions=79
+        )
+        a = distinct(first, extra, last)
+        self.assertEqual(a["ocd"], (18, 266))
+        self.assertEqual(a["orcd"], (24, 361))
+        b = distinct(first, extra, dict(last, reuse="c", positions=0))
+        self.assertEqual(b["orcd"], b["orc"])
+        self.assertEqual(b["od"], b["ocd"])
+        self.assertEqual(b["ocd"], (12, 187))
+        self.assertEqual(totals([a, b], [0, 1])["ocd"]["placements"], 453)
+        with self.assertRaises(ValueError):
+            distinct(first, extra, dict(last, reuse="r"))
+
+
 class StabilityTest(unittest.TestCase):
     def test_all_methods_use_the_same_draws_even_when_repeated(self):
         from research.armillary import stability

@@ -1,6 +1,6 @@
 # What still belongs in a small empirical docking score?
 
-The [bibliography](references.csv) lists 120 papers published between 1985 and 2026. It includes full titles, journals, links and the hypothesis each paper suggests.
+The [bibliography](references.csv) lists 128 sources published between 1985 and 2026. It includes full titles, journals, links and the hypothesis each paper suggests.
 
 An annotated reading list for [the training study](LITERATURE.md). The practical question is whether a term can distinguish two placements of **the same molecule** in one protein. Ranking different molecules by affinity, identifying actives and recovering the experimental pose are different tasks. Here, a useful pose has to pass a physical check as well as a distance threshold.
 
@@ -172,3 +172,16 @@ Two physical reference models informed the local solvent approximation. [Hawkins
 | [Sridhar (2017), WaterDock 2.0](https://doi.org/10.1371/journal.pone.0172743) | Solvent placement | Account for ligand functional groups when checking candidate water sites. A high recovery of water positions can still leave many false positive sites. |
 | [Yoshidome (2020), 3D-RISM hydration](https://doi.org/10.1002/jcc.26406) | Protein-only solvent map | Ask whether a ligand polar atom replaces a well-supported water site or simply buries surface. A cheap spatial proxy omits the solvent distribution computed by 3D-RISM. |
 | [Almena Rodriguez (2025), Frag2Lead](https://doi.org/10.1021/acs.jcim.5c02352) | Fragment cross-docking | The useful solvent model varied by target and docking program. Separate small ligands from larger ones and compare direct contacts with a retained-water alternative. |
+
+## 10. Pose clusters, entropy and consensus
+
+| Source | Study | Implication for a small pose score |
+|---|---|---|
+| [Paul (2002), ConsDock](https://doi.org/10.1002/prot.10119) | Consensus over clusters | Build families of poses within each method before counting agreement between methods. A long list of duplicates should count once. |
+| [Ruvinsky (2005), Translation and rotation](https://doi.org/10.1002/jcc.20246) | Cluster extent | Measure freedom to turn separately from freedom to translate. A pose can have a precise center and a poorly determined orientation. |
+| [Ruvinsky (2007), Binding entropy](https://doi.org/10.1002/jcc.20580) | Eleven scoring functions | Vary the clustering radius and the minimum occupancy. A geometric threshold can change the apparent advantage of a score. |
+| [Chang (2008), Local binding wells](https://doi.org/10.1002/jcc.20936) | Repeated docking | Compare cluster size, spread and direct sampling around a proposed minimum. This study of one enzyme motivates a control for how many times the optimizer visits a pose. |
+| [Plewczynski (2011), VoteDock](https://doi.org/10.1002/jcc.21642) | Seven programs | Separate agreement on geometry from agreement on affinity. For one engine, compare independent searches with different starting shapes. |
+| [Bottegoni (2012), Conformational clustering](https://doi.org/10.1007/978-1-61779-465-0_12) | Methods chapter | Clustering simplifies interpretation. Check whether the representative chosen for each cluster kept the unusual contact pattern that matters. |
+| [Houston (2013), Consensus docking](https://doi.org/10.1021/ci300399w) | Predicted positions | Compare agreement between multiple methods with repeated runs of a single method. Repeated errors from the same score can look like consensus. |
+| [Plewczynski (2014), HarmonyDOCK](https://doi.org/10.1089/cmb.2009.0111) | Choice of candidates | Identify which predictions enter a consensus. Filtering by the original scores before comparison can amplify the same biases twice. |

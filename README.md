@@ -4,6 +4,8 @@ Docking predicts how a small molecule fits into a known protein binding site. **
 
 [Download](#install-and-run) · [Choose an engine](#which-engine-should-i-use) · [Interactive results](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/docking-0.20.0-jade.html) · [Results CSV](https://github.com/slavanaprienko/docking/releases/download/v0.20.0/docking-0.20.0-jade.csv) · [Release notes](docs/release-notes.md)
 
+**Current research.** [Truss](research/keystone/README.md) recovered 361 of 600 Headwaters test cross-docks, compared with 302 for Jade. It took about five times as long in a separate same-CPU comparison. The [scoring study](research/keystone/LITERATURE.md) explains what changed and where both engines still miss. Truss is available in the source tree. The 0.20.0 packages contain Jade.
+
 ## How often did Jade recover the experimental pose?
 
 On the **held-out Headwaters test**, Jade recovered **302 of 600 cross-docks (50.3%)** in an average of **2.10 seconds per ligand** on one CPU thread. One protein group contributed 424 cases. To keep that group from dominating the result, we chose the average recovery across the 33 protein groups as our primary measure. Jade scored **57.3%** by that measure (95% interval 44.3–69.7%).

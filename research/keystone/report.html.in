@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Truss · What makes a docking pose rank first?</title>
+<style>
+:root{--ink:#142e3c;--field:#006b65;--dark:#004d4a;--muted:#4b6470;--line:#cfdbd8;--pale:#e7f3ee;--paper:#fbfcf8;--cool:#758598;--rust:#a84419;--amber:#d58d49}
+*{box-sizing:border-box}
+html{font-size:16px;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;line-height:1.52}
+main,header,footer{max-width:1236px;margin:auto;padding:0 4.2%}
+a{color:var(--dark);text-decoration-thickness:.075em;text-underline-offset:.15em}
+a:hover{color:var(--rust)}
+h1,h2,h3,p{margin:0}
+h1,h2,.display{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em}
+h1{font-size:clamp(2.2rem,4.3vw,3.7rem);line-height:1.05;max-width:920px;text-wrap:balance;margin:1.25rem 0 .9rem}
+h2{font-size:clamp(1.75rem,2.7vw,2.35rem);line-height:1.1;text-wrap:balance;margin:0 0 .85rem}
+h3{font-size:1rem;font-weight:650;margin:.1rem 0 .5rem}
+p{max-width:77ch;text-wrap:pretty}
+p+p{margin-top:.75rem}
+.small,.caption,figcaption{font-size:.875rem;color:var(--muted);line-height:1.5}
+.lead{font-size:1.13rem;max-width:78ch}
+.rail{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.5rem 0 .98rem;border-bottom:1px solid var(--ink)}
+.tag,nav a,.meta{font-weight:600;font-size:.77rem;letter-spacing:.055em;text-transform:uppercase}
+.tag{color:var(--field)}
+.mark{vertical-align:middle;width:2rem;height:1.4rem;margin-right:.7rem}
+.meta{font-size:.715rem;color:var(--muted);letter-spacing:.05em}
+nav{display:flex;flex-wrap:wrap;gap:0 1.45rem;margin-top:1.65rem;border-bottom:1px solid var(--line)}
+nav a{padding:.66rem 0 .72rem;border-bottom:3px solid transparent;text-decoration:none;color:var(--muted)}
+nav a[aria-current]{color:var(--dark);border-color:var(--field)}
+a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible,.scroll:focus-visible{outline:3px solid #177abe;outline-offset:3px}
+section{margin:2.35rem 0 3.25rem}
+section+section{border-top:1px solid var(--line);padding-top:2rem}
+.eyebrow{display:block;color:var(--field);font-size:.8rem;letter-spacing:.075em;font-weight:650;text-transform:uppercase;margin-bottom:.65rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(256px,.67fr);gap:4rem;align-items:center}
+.display{font-size:clamp(3.6rem,6.9vw,5.8rem);color:var(--field);line-height:1.02;margin:.55rem 0 .35rem}
+.bars{margin:1.4rem 0 .85rem}
+.track{background:#e4ebe8;height:1rem;display:block;width:100%}
+.track span{height:100%;display:block;background:var(--field)}
+.track .jade{background:var(--cool)}
+.pairrow{display:grid;align-items:center;grid-template-columns:14rem 1fr 5rem 10rem 4rem;gap:1rem;font-size:.91rem;border-bottom:1px solid var(--line);padding:.6rem 0;text-align:right}
+.pairrow span:first-child{text-align:left}
+.pairrow strong{color:var(--dark)}
+.pairrow .axis{height:1.35rem;position:relative;background:linear-gradient(90deg,transparent calc(50% - 1px),#9aa9a6 calc(50% - 1px),#9aa9a6 calc(50% + 1px),var(--pale) calc(50% + 1px))}
+.axis b,.axis i{position:absolute;background:var(--cool);top:calc(50% - 1px);height:2px}
+.axis i{height:.68rem;width:.68rem;top:calc(50% - .34rem);margin-left:-.34rem;border-radius:50%}
+.pairrow.compact{color:var(--muted);font-size:.8rem}
+.tick{display:flex;justify-content:space-between}
+#pairPlot{max-width:1010px;margin:1rem 0 1.45rem;font-variant-numeric:tabular-nums}
+@media(max-width:870px){
+ .pairrow{grid-template-columns:1.1fr 1fr 3.8rem;gap:.4rem .7rem;font-size:.85rem}
+ .pairrow span:nth-child(4){grid-column:1/3;text-align:left}
+ .pairrow span:nth-child(4)::before{content:"95% interval  ";color:var(--muted)}
+ .pairrow span:nth-child(5)::before{content:"Ties ";color:var(--muted)}
+ .pairrow span:nth-child(n+4){font-size:.77rem;white-space:nowrap}
+ .pairrow.compact span:nth-child(n+4){display:none}
+}
+.barlabel{display:flex;justify-content:space-between;font-size:.9rem;margin-top:.9rem;margin-bottom:.2rem}
+.aside{padding-left:1.65rem;border-left:2px solid var(--field)}
+.callout{background:var(--pale);padding:1.3rem 1.5rem;border-radius:5px;margin:1.25rem 0}
+.callout p{max-width:92ch}
+h2+.caption{padding:.15rem 0}
+.scroll{overflow:auto;max-width:100%;margin:1.15rem 0 .7rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.3;text-align:right}
+th,td{padding:.76rem .68rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600}
+thead th{border-top:1px solid var(--line);background:#f0f4f0;color:#3c5762;vertical-align:bottom;white-space:normal;font-size:.8rem;min-width:79px}
+th:first-child,td:first-child{text-align:left}
+tbody th:first-child{padding-left:.47rem}
+tbody tr:hover{background:#f0f6f3}
+table .win{background:var(--pale);color:var(--dark);font-weight:700}
+.neg{color:var(--rust)}
+.pos{color:var(--field)}
+.pos,.neg{font-weight:650}
+td span.small{display:block;font-size:.78rem}
+footer{margin-top:3rem;padding-bottom:2rem;overflow-wrap:anywhere}
+footer div{border-top:1px solid var(--ink);padding-top:1rem;font-size:.8rem;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:end;margin:1.15rem 0}
+label{display:grid;gap:.2rem;font-size:.79rem;font-weight:600;color:var(--muted);max-width:100%}
+input,select,button{appearance:auto;min-height:2.35rem;border-radius:5px;border:1px solid #9fafa9;background:#fff;color:var(--ink);font-size:.94rem;padding:.4rem .65rem;font-family:inherit;max-width:100%;min-width:0}
+input{min-width:200px}
+button{cursor:pointer;font-size:.85rem;font-weight:600;background:var(--dark);border-color:var(--dark);color:white}
+button:disabled{opacity:.4;cursor:default}
+.pager{display:flex;gap:.85rem;align-items:center;flex-wrap:wrap;justify-content:flex-start}
+.pager button{min-width:5.4rem}
+.pager span{margin-right:auto}
+.paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:1.8rem;padding:1.15rem .15rem;border-bottom:1px solid var(--line)}
+.paper a{font-weight:600}
+.paper .small{margin-top:.21rem}
+.paper p{font-size:.95rem}
+.diagram{max-width:980px;margin:1.45rem 0}
+.stack{height:1.3rem;display:flex;overflow:hidden;border-radius:2px}
+.stack span{display:block}
+.stack span:first-child,.swatch.b0{background:#007d70}
+.stack span:nth-child(2),.swatch.b1{background:#484b82}
+.stack span:nth-child(3),.swatch.b2{background:#dfa250}
+.stack span:nth-child(4),.swatch.b3{background:#b34d35}
+.stackrow{display:grid;grid-template-columns:13rem minmax(0,1fr) 5rem;gap:1rem;align-items:center;font-size:.9rem;margin-bottom:.5rem}
+.stackrow span{overflow-wrap:anywhere}
+.diagram .stackrow>span{line-height:1.25}
+article{scroll-margin-top:4rem}
+.stackrow strong{text-align:right}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;font-size:.82rem;color:var(--muted);margin:1rem 0}
+.swatch{display:inline-block;border-radius:2px;width:.74rem;height:.74rem;margin-right:.4rem;vertical-align:middle}
+#experimentList table tbody th{white-space:normal;max-width:23rem;min-width:180px;overflow-wrap:anywhere}
+#experimentList small{display:block;font-weight:400;font-size:.75rem;color:var(--muted);margin-top:.15rem}
+[hidden]{display:none!important}
+@media(max-width:780px){
+ .hero,.paper{grid-template-columns:minmax(0,1fr);gap:1.35rem}
+ .aside{border-left:0;padding:0;border-top:1px solid var(--line);padding-top:1rem}
+ .paper{gap:.75rem}
+ nav{gap:1.15rem;margin-top:1rem;flex-wrap:wrap;row-gap:0}
+ nav a{font-size:.72rem;letter-spacing:.01em;padding:.52rem 0}
+ .rail{padding:.85rem 0}.meta{text-align:right;max-width:48%;font-size:.68rem}
+ h1{margin-top:1rem} .lead{font-size:1rem}
+ section{margin:1.5rem 0 2.25rem}
+ .stackrow{grid-template-columns:7.4rem minmax(0,1fr) 3.7rem;gap:.35rem;font-size:.78rem}
+ table{font-size:.86rem}th,td{padding:.63rem .6rem}
+ label{max-width:100%}
+ .filters>*{flex:1 0 8rem}
+ .caption,.small{font-size:.83rem}
+ .scroll table tbody th:first-child{position:sticky;left:0;background:var(--paper);box-shadow:1px 0 var(--line)}
+ .scroll table tbody th:first-child{white-space:normal;min-width:7.3rem;max-width:8.8rem}
+ .callout{padding:1rem}
+}
+@media(max-width:690px){
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:0 .9rem}
+ nav a{padding:.4rem .1rem}
+ .rail .tag{display:flex;align-items:center;font-size:.68rem;letter-spacing:.025em}
+ .rail .meta{max-width:41%;font-size:.63rem;letter-spacing:.02em}
+ .mark{width:1.65rem;margin-right:.41rem;flex:none}
+ article{scroll-margin-top:6.3rem}
+}
+@media print{nav,.filters,.pager,button{display:none} section{break-inside:avoid}.scroll{overflow:visible}table{font-size:9pt}th,td{padding:.35rem}main,header,footer{padding:0}}
+</style>
+</head>
+<body>
+<header>
+<div class="rail"><span class="tag"><svg viewBox="0 0 40 24" class="mark" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M2 21 11 4 20 21 29 4 38 21Z M11 4H29"/></g></svg>Truss · CPU docking</span><span class="meta">Headwaters 1.0 &nbsp; / &nbsp; 28 December 2026</span></div>
+<h1>What makes a docking pose rank first?</h1>
+<p class="lead">Truss predicts one pose from a protein structure, a starting ligand conformer and a search box. Six searches and 999 fitted coefficients run on one CPU thread. The engine receives no reference ligand.</p>
+<nav aria-label="Sections">
+<a href="#results">Results</a>
+<a href="#errors">Where it fails</a>
+<a href="#pairs">Pose pairs</a>
+<a href="#next">What to fit</a>
+<a href="#experiments">840 comparisons</a>
+<a href="#papers">128 sources</a>
+</nav>
+</header>
+<main>
+<noscript>Open the Markdown study alongside this file for the static tables. This interactive reader needs JavaScript.</noscript>
+<article id="results">
+<section class="hero" id="headline"></section>
+<section>
+<h2>How the frozen model performed</h2>
+<p>Success requires the first pose to be within 2 Å of the experimental pose by symmetry-aware heavy-atom RMSD and to pass all 20 physical checks. The evaluator applies no additional relaxation. Failures stay in the denominator.</p>
+<div id="summary"></div>
+<p class="caption">Each interval resamples protein groups 10,000 times. The custodian publishes only aggregates for the release test, so a paired test interval is unavailable. Jade had already used this panel. The validation interval below comes from paired predictions.</p>
+<div class="callout" id="validationNotes"></div>
+</section>
+<section><h2>Seven CPU comparisons</h2>
+<p>Each engine starts with the same receptor geometry, query conformer and box for each case. The last two panels are redocking controls. Keep panels separate because site information and group definitions differ.</p>
+<p>Truss led by count on six panels. GNINA default recovered eight more poses on Astex reverse. The paired intervals against GNINA default include zero for all five cross-docking comparisons. Both redocking comparisons favor Truss.</p>
+<div class="filters"><label>Measure<select id="measure"><option value="rate">Valid first pose · per case</option><option value="macro">Valid first pose · per protein group</option><option value="hits">Valid first poses · counts</option><option value="within_1">Valid within 1 Å · counts</option><option value="geometry">Within 2 Å · geometry only</option><option value="failures">Failed commands or scoring</option><option value="mean">Mean time · seconds</option><option value="median">Median time · seconds</option></select></label>
+<label>Compare Truss with<select id="reference"></select></label></div>
+<div id="external"></div><p id="boardNote" class="caption"></p>
+<h3 style="margin-top:1.5rem">Paired differences in valid first poses</h3><div id="paired"></div>
+<p class="caption">The sign favors Truss when positive. The 95% intervals resample registered groups. The two “only” columns count successes unique to each method in the selected pair.</p>
+</section>
+<section>
+<h2>What did each method know?</h2>
+<p>A different bound molecule defined the search box on PoseX-CD, Wierbowski, Tide, Astex reverse and 877 Astex Non-native pairs. In 235 apo Astex cases, matched residues defined the center with help from the native ligand. On the two redocking controls, the box was centered on the experimental ligand. Truss received only the numerical box in every case.</p>
+<p>Jade and the five other CPU programs ran in earlier studies. The corrected panel inputs, labels and scoring protocol are unchanged. The comparison excludes later additions used for training. Earlier project generations used the historical panels. The Headwaters protocol restricts fitting to training data, and reserves validation for a frozen decision.</p>
+</section>
+</article>
+<article id="errors" hidden>
+<section><h2>Which changes helped?</h2>
+<p>These paired comparisons use 3,521 cross-docks from the five purged training folds. The same 92 protein groups appear in every row. Each change builds on the row above it.</p><div id="changes"></div>
+<p class="caption">Differences are percentage points in mean recovery across groups. Intervals are conditional on these examples and omit the uncertainty from comparing many designs.</p>
+<div class="callout"><h3>The biggest gain came from scoring the existing poses</h3><p>Refitting the score added 156 net hits. A separate comparison on two searches added surface measurements to a score that already included polar geometry and local protein response. That recovered 80 additional cross-docks on balance. The group-average gain was 1.54 points, with a 95% interval of +0.58 to +2.55. The same fit lost six redocks.</p></div>
+</section>
+<section><h2>Did Truss have the right shape?</h2>
+<p>After scoring the first pose, we used the experimental coordinates to give the predicted shape the best possible position and orientation. Could it fit within 2 Å without moving any atoms relative to one another?</p>
+<div class="filters"><label>First-pose misses<select id="missTask"><option value="cross">Cross-docking</option><option value="redock">Redocking</option></select></label></div>
+<div id="rigidPlot"></div><div id="rigidTable"></div>
+<p class="caption">Each bar partitions one row of misses. A rigid move means translation alone or translation plus rotation. Percentages at right give the combined share. Intervals resample groups that had at least one miss. Overlapping subsets, sparse groups and constant outcomes limit these intervals.</p>
+<div class="callout"><h3>Which error should we tackle first?</h3>
+<p>For 108 of the 137 cross-docks where Jade succeeded and Truss failed, an ideal rigid move could put the shape within 2 Å. All 219 missed small ligands passed this geometric check. A correct placement might still be absent from the search or fail the physical checks.</p>
+<p>For large rings, 47 of 49 missed shapes still failed after alignment. One protein group contributed 48 cases. The next experiment needs more independent examples and a wider range of starting conformations.</p></div>
+</section>
+<section><h2>Which alternatives did the earlier model find?</h2>
+<p>The three-search model, Optic, saved up to nine refined poses. Each bar partitions all examples in its row. The last two rows overlap the size categories. Only the refined poses received full physical checks.</p>
+<div id="failChart"></div><div id="fails"></div>
+<p>Small ligands often have an acceptable alternative. For rings of eight atoms or more, the list had no valid pose. A separate, equal-start experiment with new intact ring shapes raised raw coverage from 1 to 15 of 49 and produced three valid first poses. These cases cover only eleven queries in two groups. The frozen Truss model does not include that ring experiment.</p>
+</section>
+<section><h2>What could a better choice recover?</h2>
+<p>In 137 training cross-docks Jade succeeded and Truss failed. Optic had a valid option in nine for <strong>123</strong> of them. Even in the much larger set of 1,387 Truss misses, the older search supplied a valid choice on 758 occasions.</p>
+<p>Optic compares its leading pose with up to four alternatives. Removing the fitted cost of switching gained 43 cross-docks and lost 57. Even perfect decisions between the leader and its best challenger would leave 294 more cases where another option among five was valid.</p>
+<div class="filters"><label>Saved lists<select id="listTask"><option value="cross">Cross-docking</option><option value="redock">Redocking</option></select></label></div>
+<div id="opportunities"></div>
+<p class="caption">Optic and “No switch cost” are actual predictions. The last three columns use the experimental answer to measure the best possible choice. Two means the incumbent and highest-scoring challenger. Five and nine refer to the saved candidate order. These are Optic’s lists. We have no equivalent measurement for all six Truss searches.</p>
+</section>
+<section><h2>What did the next 16 coefficients buy?</h2>
+<p>After freezing Truss, we tested two ideas on Optic’s saved training lists. Rivet scores how well each chemical group fits a distinct protein site. Dewpoint predicts possible water positions from the protein, then checks which waters the ligand replaces and which could form a bridge.</p>
+<p>The original selector used 84 fitted coefficients. We removed 16 of them before fitting new terms on the same folds. The larger variants keep all 84. No changes went into the submitted engine.</p>
+<div class="filters"><label>Experiment<select id="studyPick"><option value="0">Rivet · contact competition</option><option value="1">Dewpoint · water sites</option></select></label>
+<label>Task<select id="studyTask"><option value="cross">Cross-docking</option><option value="redock">Redocking</option></select></label>
+<label>Subset<select id="studySubset"></select></label></div>
+<p id="denominator" class="caption"></p>
+<div id="newTests"></div>
+<p class="caption">Gains, losses and changes in percentage points compare each rule with Optic. Intervals resample groups and omit the effects of model selection. Subsets overlap. Exposure and distance from the box center use the answer after prediction. The two follow-up experiments are separate from the original 840 comparisons.</p>
+<div class="callout"><h3>The simplest water model gained nine cross-docks</h3>
+<p>Eight occupancy terms gained 24 cases and lost 15 against Optic. Compared with simply removing the 16 original terms, the change was only +0.11 points by group (95% interval −0.14 to +0.36). Adding explicit competition between direct and water-mediated contacts lost 11 hits relative to occupancy alone. We kept the frozen model unchanged.</p>
+</div>
+</section>
+</article>
+<article id="pairs" hidden>
+<section><h2>Which measurement favors the correct orientation?</h2>
+<p>Take two poses of the same molecule from the first five candidates saved by Optic. One is physically valid and within 2 Å. The other misses by over 3 Å. Pick a measurement and ask how often it points to the better pose.</p>
+<p>For the orientation comparison, the two poses have centers within 1 Å, differ by at least 2 Å in the pocket and agree within 1 Å after rigid alignment. This concentrates the comparison on how the molecule is turned.</p>
+<div class="filters">
+<label>Training task<select id="pairTask"><option value="cross">Cross-docking</option><option value="redock">Redocking</option></select></label>
+<label>Poses<select id="pairBand"><option value="orientation">Orientations</option><option value="separated">All pairs</option></select></label>
+<label>Cases<select id="pairPart"></select></label>
+<label>Measurements<select id="pairKind"><option value="summary">Overview</option><option value="search">Search and score</option><option value="contacts">Contacts and surface</option><option value="water">Predicted waters</option></select></label></div>
+<p id="pairCount" class="caption" aria-live="polite"></p>
+<div id="pairPlot"></div>
+<p class="caption">The middle line marks chance agreement. Dots give each protein group equal weight. The intervals resample groups 10,000 times. Ties count half. These training comparisons require both a good and a bad pose. A high percentage here gives no estimate of first-pose accuracy.</p>
+<div class="callout"><h3>Why look at the neighbors?</h3>
+<p>In the 410 cross-docks with similar shapes and centers, the individual score favored the right orientation 73.4% of the time. Counting nearby poses gave 73.8%. Weighting each neighbor by its score gave 86.1%. Optic used that last measurement to build its list, so this comparison reflects the way it chose candidates.</p>
+<p>For small ligands, the weighted vote and the individual score were nearly tied. For those molecules, the next question is which contact changes when the ligand turns.</p></div>
+</section>
+<section><h2>What changes when we substitute one measurement?</h2>
+<div id="pairDeltas"></div>
+<p class="caption">Each difference uses the same pairs in the selection above. The first four comparisons were planned. The search comparisons followed the initial analysis. They measure how often the sign was right, in percentage points. They do not measure the effect of refitting the model.</p>
+<p>Optic pools the highest-scoring 48 candidates across three searches. A separate check gives each search its own vote from up to 24 candidates. The pooled and separate votes use different distances and kernel widths. A low deficit means fewer buried polar groups lack a partner. The water scores use oxygen positions inferred from the receptor alone.</p>
+</section>
+</article>
+<article id="next" hidden>
+<section>
+<span class="eyebrow">Proposed experiment · Armillary</span>
+<h2>Do separate searches agree on the same contacts?</h2>
+<p>A small ligand can fit the same part of a pocket in two orientations. Both can have similar packing and many nearby poses. Turning the molecule may still put a donor in front of another donor, or leave a buried acceptor without a partner.</p>
+<p>Build a map of favorable chemical sites from the protein alone, before seeing the ligand. Compare each pose with nearby alternatives that make different contacts. Keep the current spatial vote. Test whether independently rediscovering the same contact adds evidence.</p>
+<div class="callout"><h3>Sixteen coefficients to test</h3>
+<p>For each of four probe types, measure the same four quantities. The probes represent a donor, an acceptor, an ion of complementary charge and an apolar group. Their positions come from local protein geometry.</p></div>
+<div class="paper"><h3>1 &nbsp; Occupied sites</h3><p>How many favorable sites does this pose fill with a compatible atom at a plausible distance and angle?</p></div>
+<div class="paper"><h3>2 &nbsp; Missed sites</h3><p>Which favorable sites does the pose bury without providing a suitable partner? Leave accessible sites free to interact with solvent.</p></div>
+<div class="paper"><h3>3 &nbsp; Independent support</h3><p>How many other searches found this contact? Count each search at most once so that duplicating a pose creates no new evidence.</p></div>
+<div class="paper"><h3>4 &nbsp; Alternative orientation</h3><p>How far behind is the best placement that makes a different contact? A close competitor signals ambiguity.</p></div>
+<p class="caption">The ideas draw on <a target="_blank" rel="noreferrer" href="https://doi.org/10.1021/acs.jmedchem.5b01980">fragment hotspot maps</a>, <a target="_blank" rel="noreferrer" href="https://doi.org/10.1021/jm030331x">interaction fingerprints</a> and <a target="_blank" rel="noreferrer" href="https://doi.org/10.1002/prot.10119">consensus docking</a>.</p>
+</section>
+<section><h2>How to tell whether it helped</h2>
+<p>Use the same six searches on the five purged training folds. Reserve 593 coefficients for the common score, 16 for the new terms, 306 for local corrections and 84 for the selector. That keeps the engine at 999. Test four versions on identical raw poses. Compare the existing paired contacts with removing them, counting atom pairs and measuring agreement on the map.</p>
+<p>Score the first pose for every case, including failures. Report gains and losses by protein group. Then compare with an equally expensive search using more starts. Only a candidate frozen after the training comparison can proceed to validation.</p>
+<p>This experiment has no reported accuracy yet. All displayed release results belong to the frozen Truss model.</p>
+</section>
+<section><h2>Where other physics might help</h2>
+<div class="paper"><h3>Open pockets</h3><p>Test whether a compatible polar atom replaces a predicted water. Distinguish water exposed to solvent from water retained by several protein partners. The first water model used geometry alone.</p></div>
+<div class="paper"><h3>Flexible molecules and rings</h3><p>Supply distinct intact ring shapes. Compare strain in each isolated shape with the additional strain imposed by the pocket. A better score can only promote a shape that was sampled.</p></div>
+<div class="paper"><h3>Aromatic and charged groups</h3><p>Test the offset and angles of aromatic rings and the position of a cation relative to a ring. Compare a local polarization term with the same fixed charge model. Few training groups have cationic ligands, which limits the evidence.</p></div>
+<div class="paper"><h3>Buried faces of the ligand</h3><p>Measure curvature and the shape of the exposed boundary at the same total contact area. A curved cavity can surround a chemical group more completely than a flat wall.</p></div>
+</section>
+</article>
+<article id="experiments" hidden>
+<section><h2>Explore the training comparisons</h2>
+<p>One row per method and endpoint. A method may occur twice. The 297 joint comparisons require a valid pose. The 543 distance screens use geometry alone. The default view includes the full physical checks.</p>
+<div class="filters">
+<label>Task<select id="task"><option value="cross">Cross-docking</option><option value="redock">Redocking</option></select></label>
+<label>Endpoint<select id="metric"><option value="joint">Valid ≤2 Å</option><option value="distance">Geometry ≤2 Å</option></select></label>
+<label>Coefficient budget<select id="limit"><option value="any">Any</option><option value="999">Up to 999</option><option value="2000">Up to 2,000</option></select></label>
+<label>Sort by<select id="order"><option value="group_pct">Group mean</option><option value="hits">Hits</option><option value="one_angstrom">Within 1 Å</option><option value="parameters">Fewest fitted values</option></select></label>
+<label>Stage or method<input id="findTrial" type="search" placeholder="e.g. trellis"></label>
+</div><div id="experimentList"></div><div id="trialNav" class="pager"></div>
+<p class="caption" style="margin-top:1rem">All changes are relative to Jade on the same task and endpoint. Each fold excludes the check group and any further examples removed by the purge rule. Only a model that passed all training criteria in its budget class could advance. Truss and the larger Graft had identical binary outcomes.</p>
+</section>
+</article>
+<article id="papers" hidden>
+<section><h2>Empirical scoring and pose recovery</h2>
+<p>The bibliography covers 1985–2026. Some articles were accessible only through abstracts. Each note gives an implication for pose prediction. An affinity correlation or screening result alone cannot establish that a score will pick the right pose.</p>
+<div class="filters">
+<label>Subject<select id="topic"><option value="">All subjects</option></select></label>
+<label>Search papers<input id="findPaper" type="search" placeholder="Solvation, Vina, ligand strain…"></label>
+<label>Order<select id="paperOrder"><option value="study">By topic</option><option value="new">Newest first</option><option value="old">Oldest first</option></select></label>
+</div>
+<div id="paperNav" class="pager"></div><div id="reader"></div>
+</section>
+</article>
+</main>
+<footer><div>Truss · Frozen research model · No network connection is needed to read this report. The links in the bibliography open online sources.<br><span id="hash"></span></div></footer>
+<script type="application/json" id="evidence">%%STUDY%%</script>
+<script>
+"use strict";
+const study=JSON.parse(document.getElementById("evidence").textContent);
+const get=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString("en-US");
+const pct=(x,d=2)=>(100*x).toFixed(d)+"%";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const signed=(value,d=2)=>((value>=0?"+":"−")+Math.abs(value).toFixed(d));
+const delta=(value,d=2)=>'<span class="'+(value<0?'neg':'pos')+'">'+signed(value*100,Math.abs(value)>0&&Math.abs(value)<.0005?2:d)+'</span>';
+const ci=(xs,d=2)=>xs.map(x=>signed(x*100,d)).join(" to ");
+const span=(xs,d=2)=>xs.map(x=>pct(x,d)).join(" to ");
+const set=(id,html)=>get(id).innerHTML=html;
+function table(title,heads,body) {
+  const html=body.map(row=>"<tr>"+row.map((x,i)=>i===0?'<th scope="row">'+x+'</th>':'<td'+(x?.win?' class="win"':'')+'>'+(x?.label??x)+'</td>').join("")+"</tr>").join("");
+  return '<div class="scroll" tabindex="0" role="region" aria-label="'+esc(title)+'"><table aria-label="'+esc(title)+'"><thead><tr>'+heads.map(x=>'<th scope="col">'+esc(x)+'</th>').join("")+'</tr></thead><tbody>'+html+'</tbody></table></div>';
+}
+function launch(){
+  const a=study.release[0].cross,b=study.release[1].cross;
+  const bar=(name,row,style)=>'<div class="barlabel"><b>'+name+'</b><span>'+pct(row.family_macro_2A)+'</span></div><div class="track"><span class="'+style+'" style="width:'+pct(row.family_macro_2A)+'"></span></div>';
+  set("headline",'<div><span class="eyebrow">Headwaters release test · Cross-docking</span><h2>Valid first poses across '+a.groups+' protein groups</h2><div class="bars">'+bar('Truss',a,'truss')+bar('Jade',b,'jade')+'</div><p class="caption">Equal weight per protein group, on a 0–100% scale. The largest group contributed '+study.speed.cross.largest_group+' of '+a.cases+' cases.</p></div><div class="aside"><span class="eyebrow">Additional poses recovered</span><div class="display">'+signed(a.valid_2A-b.valid_2A,0)+'</div><p><strong>'+a.valid_2A+' of '+a.cases+'</strong> for Truss and '+b.valid_2A+' for Jade. The average across groups rose by '+(100*(a.family_macro_2A-b.family_macro_2A)).toFixed(2)+' percentage points.</p><p class="caption">Truss averaged '+study.speed.cross.mean.toFixed(2)+' s per cross-dock on an AMD EPYC 7713, with 12 concurrent commands.</p></div>');
+  const rows=[];
+  for(const stage of ["release","validation"]){
+    for(const task of ["cross","redock"]){
+      const [x,y]=study[stage].map(t=>t[task]);
+      rows.push([(stage==="release"?"Test":"Validation")+" · "+(task==="cross"?"Cross-docking":"Redocking"),x.groups,
+        x.valid_2A+" / "+x.cases,y.valid_2A+" / "+y.cases,pct(x.family_macro_2A),pct(y.family_macro_2A),
+        delta(x.family_macro_2A-y.family_macro_2A),span(x.family_macro_95,1)]);
+    }
+  }
+  set("summary",table("Headwaters first-pose recovery",["Task","Groups","Truss counts","Jade counts","Truss mean","Jade mean","Gain (pp)","Truss mean, 95% interval"],rows));
+  const v=study.pair.cross;
+  set("validationNotes","<h3>Validation before the release test</h3><p>Truss gained "+v.gained+" cases and lost "+v.lost+" against Jade. The paired group-average improvement was "+(v.delta_family_macro*100).toFixed(2)+" points, with a 95% interval of "+ci(v.delta_family_macro_95)+". We froze the model before validation. These steps used no benchmark inputs for fitting.</p>");
+  study.labels.slice(1).forEach((label,i)=>get("reference").add(new Option(label,i+1)));
+  get("reference").value="2";
+  get("reference").onchange=get("measure").onchange=board;
+  board();
+  get("hash").textContent="Inference archive · SHA-256 "+study.archive;
+}
+function board(){
+  const k=get("measure").value, ref=+get("reference").value;
+  const time=k==="mean"||k==="median", rate=k==="rate"||k==="macro";
+  const rows=study.panels.map(([name,p])=>{
+    const v=time?p.timing_common.map(x=>x[k]):p[k], best=(k==="failures"||time?Math.min:Math.max)(...v);
+    const digits=rate&&v.some(x=>x<best && pct(x,1)===pct(best,1))?3:1;
+    return [name,k==="macro"?p.groups:time?fmt(p.timing_common[0].n):fmt(p.cases),...v.map(x=>({label:rate?pct(x,digits):time?x.toFixed(2):fmt(x),win:x===best&&!time}))];
+  });
+  set("external",table("CPU benchmark results",["Panel",k==="macro"?"Groups":time?"Timed":"Cases",...study.labels],rows));
+  get("boardNote").textContent=time?
+    "Different machines and worker loads. Truss used an EPYC 9655P, Jade a 9754 and the other methods a 9575F. These times include program startup and exclude common staging, separate conversion and scoring. Only cases timed for all methods enter this view.":
+    "Highlighting marks the best observed value on each panel. The accuracy denominator includes missing predictions and failed commands. Uncertainty can be larger than the observed lead.";
+  const differences=study.panels.map(([name,p])=>[name,p.gained[ref],p.lost[ref],delta(p.delta[ref],1),ci(p.delta_interval[ref],1),delta(p.delta_macro[ref],1),ci(p.delta_macro_interval[ref],1)]);
+  set("paired",table("Paired comparisons",["Panel","Truss only",study.labels[ref]+" only","Case Δ (pp)","95% interval","Group Δ (pp)","95% interval"],differences));
+}
+function errors(){
+  const first=study.effects[0][1];
+  const rows=[["Jade · two searches",fmt(first.before),pct(first.base_group),"","", "Baseline",""]];
+  for(const [name,s] of study.effects) rows.push([name,fmt(s.after),pct(s.group),fmt(s.gains),fmt(s.losses),delta(s.difference),ci(s.interval)]);
+  set("changes",table("Change in order of application",["Change","Hits","Mean","Gained","Lost","Δ (pp)","95% interval"],rows));
+  get("missTask").onchange=geometry;
+  geometry();
+  const labels=["Correct first","Another valid pose in nine","Only raw geometry passed","Neither"];
+  const fields=["hits","rank","shortlist","pool"];
+  set("failChart",bars(study.diagnostic.map(([name,r])=>[name,r, r.cases,r.hits]),labels,fields));
+  const body=study.diagnostic.map(([name,r])=>[esc(name),fmt(r.cases),...fields.map(k=>fmt(r[k]))]);
+  set("fails",table("Failure counts",["Training subset","Cases",...labels],body));
+}
+const groups={all:"All cases",small:"At most 17 heavy atoms",positive:"Positive net charge",flexible:"At least nine movable bonds",ring:"Ring of at least eight atoms",displaced:"More than 3 Å off center",exposed:"Over 20% through 40% exposed",truss_miss:"Truss missed",lost:"Jade succeeded and Truss missed"};
+const measures={
+ "candidate score":"Individual score","unweighted":"Nearby poses","search support":"Score-weighted neighbors",
+ "per search":"Mean support per search","weakest search":"Weakest support per search",
+ "per search unweighted":"Equal votes per search","rescored":"Score after refinement",
+ radial:"Radial polar contacts",directional:"Directional polar contacts",surface:"Contact surface",
+ "apolar surface":"Apolar contact surface","apolar packing":"Apolar packing","polar surface":"Satisfied polar surface",
+ "ligand deficit":"Lower ligand deficit","protein deficit":"Lower protein deficit",reuse:"Reusable sites",unique:"Unique sites",
+ replacement:"Polar water replacement",direct:"Direct bonds",bridge:"Water bridges","displacement cost":"Fewer unsatisfied displacements"
+};
+const sections={
+ summary:["candidate score","unweighted","search support","directional","surface","unique","replacement","bridge"],
+ search:Object.keys(measures).slice(0,7),
+ contacts:Object.keys(measures).slice(7,17),
+ water:Object.keys(measures).slice(17)
+};
+function vernier(){
+ const band=get("pairBand").value, part=get("pairPart").value;
+ const item=study.pairs[get("pairTask").value][band][part], v=item.values;
+ get("pairCount").textContent=fmt(item.pairs)+" pairs from "+fmt(item.cases)+" cases across "+fmt(item.groups)+" protein groups."+(item.groups<10?" Few groups contribute. Treat these comparisons cautiously.":"");
+ if(!item.groups){set("pairPlot","");set("pairDeltas","");return;}
+ let plot='<div class="pairrow compact"><span>Measurement</span><span class="tick"><b>0%</b><b>50%</b><b>100%</b></span><span>Favored</span><span>95% interval</span><span>Ties</span></div>';
+ for(const name of sections[get("pairKind").value]){
+   const h=v[name],a=h.interval;
+   const line='<span class="axis" aria-hidden="true"><b style="left:'+pct(a[0],5)+';width:'+pct(a[1]-a[0],5)+'"></b><i style="left:'+pct(h.mean,5)+'"></i></span>';
+   plot+='<div class="pairrow"><span>'+esc(measures[name])+'</span>'+line+'<strong>'+pct(h.mean,1)+'</strong><span>'+span(a,1)+'</span><span>'+pct(h.tie,1)+'</span></div>';
+ }
+ set("pairPlot",plot);
+ const contrasts=Object.keys(v).filter(k=>k.includes(" minus ")).map(key=>{
+    const [a,b]=key.split(" minus "),r=v[key];
+    return [esc(measures[a]),esc(measures[b]),delta(r.mean,1),ci(r.interval,1)];
+ });
+ set("pairDeltas",table("Change in agreement",["First measurement","Compared with","Difference (pp)","95% interval"],contrasts));
+}
+function opportunities(){
+  const v=study.switch[get("listTask").value];
+  const rows=["all","small","positive","flexible","truss_miss","lost"].map(k=>[
+    groups[k],...["cases","before","after","two","five","nine"].map(key=>fmt(v[k][key]))]);
+  set("opportunities",table("Choosing among saved poses",["Subset","Cases","Optic","No switch cost","Best of two","Best of five","Best of nine"],rows));
+}
+function followup(){
+  const which=+get("studyPick").value;
+  const report=study.followup[which],task=get("studyTask").value,parts=report.parts[task];
+  const menu=get("studySubset"),old=menu.value;
+  menu.replaceChildren();
+  for(const [k,label] of Object.entries(groups)) if(parts[k])menu.add(new Option(label,k));
+  menu.value=parts[old]?old:"all";
+  const notes=parts[menu.value];
+  const list=notes.methods;
+  const names={optic:"Original Optic",remove:"Remove 16 terms",occupancy:"Water occupancy only",reuse:which?"Count all allowed links":"Allow site reuse",assign:which?"Direct or bridged":"Unique sites",extended:"Add all 16 terms"};
+  const body=report.methods.map(k=>{
+    const m=list[k];
+    return [names[k],fmt(report.parameters[k]),fmt(m.after),fmt(m.within_1),pct(m.group),fmt(m.gains),fmt(m.losses),k==="optic"?"Baseline":delta(m.difference,3),k==="optic"?"Baseline":m.interval?ci(m.interval,3):"One group"];
+  });
+  get("denominator").textContent=fmt(list.optic.cases)+" cases across "+list.optic.groups+" protein groups. Of "+fmt(notes.coverage.misses)+" Truss misses, "+fmt(notes.coverage.nine)+" had a valid option in Optic’s first nine.";
+  set("newTests",table("Training follow-ups",["Scoring rule","Fitted values","Hits","Within 1 Å","Group mean","Gained","Lost","Δ (pp)","95% interval"],body));
+}
+function geometry(){
+  const rows=study.placement[get("missTask").value];
+  const labels=["Translation sufficient","Also needs rotation","Within 2 Å but invalid","Wrong shape"];
+  const fields=["shift","turn","invalid","shape"];
+  set("rigidPlot",bars(rows.map(([name,g,r])=>[name,r,r.n,r.shift+r.turn]),labels,fields));
+  const body=rows.map(([name,g,r,m])=>[esc(name),g,fmt(r.n),...fields.map(k=>fmt(r[k])),pct(m[1],1),m[3]?span(m[3],1):"One group"]);
+  set("rigidTable",table("Ideal rigid alignment after prediction",["Training subset","Groups","Misses",...labels,"Rigid share by group","95% interval"],body));
+}
+function bars(rows,labels,fields){
+  let plot='<div class="diagram"><div class="legend">'+labels.map((x,i)=>'<span><i class="swatch b'+i+'"></i>'+x+'</span>').join('')+'</div>';
+  for(const [name,r,n,hits] of rows){
+    plot+='<div class="stackrow"><span>'+esc(name)+'</span><div class="stack" aria-hidden="true">'+fields.map((k,i)=>'<span style="width:'+pct(r[k]/n,5)+'" title="'+labels[i]+' · '+r[k]+'"></span>').join("")+'</div><strong>'+pct(hits/n,1)+'</strong></div>';
+  }
+  return plot+'</div>';
+}
+function paginate(id,items,page,length,update){
+  const start=page*length;
+  const label=items.length?fmt(start+1)+"–"+fmt(Math.min(start+length,items.length))+" of "+fmt(items.length):"No matches";
+  const nav=get(id);
+  nav.innerHTML='<span aria-live="polite">'+label+'</span><button type="button">Previous</button><button type="button">Next</button>';
+  const [prev,next]=nav.querySelectorAll('button');
+  prev.disabled=page===0;
+  next.disabled=start+length>=items.length;
+  prev.onclick=()=>update(page-1);
+  next.onclick=()=>update(page+1);
+  return items.slice(start,start+length);
+}
+function trials(page=0){
+  const task=get("task").value,match=get("findTrial").value.toLowerCase().trim(),kind=get("metric").value;
+  const cap=get("limit").value,sort=get("order").value;
+  const key=sort==="parameters"?sort:task+"_"+sort;
+  const data=study.ledger.filter(r=>r.metric===kind&&(cap==="any"||+r.parameters<=+cap)
+    &&(r.stage+" "+r.method).toLowerCase().includes(match)).sort((a,b)=>(a[key]-b[key])*(sort==="parameters"?1:-1)||a.parameters-b.parameters);
+  const rows=paginate("trialNav",data,page,14,trials).map(r=>{
+    const v=k=>+r[task+"_"+k];
+    return [esc(r.method)+'<small>'+esc(r.stage)+(r.qualifies==="True"?" · met criteria":"")+'</small>',fmt(r.parameters),fmt(v("hits"))+" / "+fmt(v("cases")),v("group_pct").toFixed(2)+"%",fmt(v("one_angstrom")),signed(v("delta_pp")),signed(v("low_pp"))+" to "+signed(v("high_pp")),v("gained")+" / "+v("lost")];
+  });
+  set("experimentList",table("Training outcomes",["Method and stage","Fitted values","Hits","Group mean","Within 1 Å","Δ (pp)","95% interval","Gains / losses"],rows));
+}
+function papers(page=0){
+  const q=get("findPaper").value.toLowerCase().trim().split(/\s+/),subject=get("topic").value,order=get("paperOrder").value;
+  let selected=study.sources.filter(r=>(!subject||r.topic===subject)&&q.every(k=>Object.values(r).join(" ").toLowerCase().includes(k)));
+  if(order!=="study")selected.sort((a,b)=>(a.year-b.year)*(order==="new"?-1:1));
+  const rows=paginate("paperNav",selected,page,12,papers);
+  set("reader",rows.map(r=>'<div class="paper"><div><a target="_blank" rel="noreferrer" href="'+esc(r.url)+'">'+esc(r.source)+'</a><p class="small">'+esc(r.title)+' · '+esc(r.journal)+'</p></div><div><b class="tag">'+esc(r.study)+'</b><p>'+esc(r.idea)+'</p></div></div>').join(""));
+}
+function navigate(){
+  const links=Array.from(document.querySelectorAll("nav a"));
+  const next=links.find(el=>el.hash===location.hash)||links[0];
+  for(const link of links){
+    if(link===next)link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+    get(link.hash.slice(1)).hidden=link!==next;
+  }
+}
+for(const topic of new Set(study.sources.map(s=>s.topic)))get("topic").add(new Option(topic,topic));
+for(const id of ["topic","paperOrder","findPaper"])get(id).oninput=()=>papers();
+for(const id of ["task","metric","limit","order","findTrial"])get(id).oninput=()=>trials();
+for(const id of ["studyPick","studyTask","studySubset"])get(id).onchange=followup;
+get("listTask").onchange=opportunities;
+for(const k of ["all","small","positive","truss_miss","lost"])get("pairPart").add(new Option(groups[k],k));
+for(const id of ["pairTask","pairBand","pairPart","pairKind"])get(id).onchange=vernier;
+launch(); errors(); opportunities(); followup(); vernier(); trials(); papers(); navigate();
+window.addEventListener("hashchange",navigate);
+</script>
+</body>
+</html>

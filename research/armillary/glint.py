@@ -35,9 +35,14 @@ class Data:
     table: np.ndarray
 
 
-def prepare(t, base, joint):
+def prepare(t, base, joint, matching=False):
     s, g, nq, off, buf, key = parhelion.read(t, base)
-    err, stamp = atomtargets.read(base / "atomtargets", s, off, key)
+    if matching:
+        from . import ambit
+
+        err, stamp = ambit.read(base / "ambit", s, off, key)
+    else:
+        err, stamp = atomtargets.read(base / "atomtargets", s, off, key)
     if joint:
         real = polaris.study(t, base, joint=True, features=False)[0]
         require(np.array_equal(real.grid, s.grid), "Changed shortlist")
@@ -262,11 +267,11 @@ def split(k):
     )
 
 
-def run(kit, base, cache, out, joint=False, workers=1):
+def run(kit, base, cache, out, joint=False, workers=1, matching=False):
     global _data
     with Training(kit) as t:
         require(cache.resolve() == (base / "polaris").resolve(), "Wrong source")
-        d, source = prepare(t, base, joint)
+        d, source = prepare(t, base, joint, matching)
         _data = d
         s = d.study
         results = {}
@@ -314,5 +319,6 @@ if __name__ == "__main__":
     for f in ("kit", "base", "cache", "out"):
         p.add_argument(f, type=Path)
     p.add_argument("--joint", action="store_true")
+    p.add_argument("--matching", action="store_true")
     p.add_argument("--workers", type=int, default=1)
     run(**vars(p.parse_args()))

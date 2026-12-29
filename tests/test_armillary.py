@@ -634,6 +634,30 @@ class ApsisTest(unittest.TestCase):
     "Compile local environment measurements",
 )
 class ParhelionTest(unittest.TestCase):
+    def test_serialized_terminal_equivalence_matches_calc_rms(self):
+        from rdkit import Chem
+        from rdkit.Chem import rdMolAlign
+        from research.armillary import ambit
+
+        rng = np.random.default_rng(433)
+        mol = Chem.MolFromSmiles("CC(=O)[O-]")
+        xyz = rng.standard_normal((4, 3))
+        conf = Chem.Conformer(4)
+        conf.SetPositions(xyz)
+        mol.AddConformer(conf)
+        q = Chem.Mol(mol)
+        perms = ambit.assignments(mol, q)
+        self.assertEqual(len(perms), 2)
+        test = np.stack(
+            (xyz[[0, 1, 3, 2]], xyz + [1.0, 0.0, 1.0], rng.standard_normal((4, 3)))
+        )
+        d = ambit.compare(test, xyz, perms)
+        for x, y in zip(test, d, strict=True):
+            q.GetConformer().SetPositions(x)
+            self.assertAlmostEqual(
+                np.sqrt(np.mean(y**2)), rdMolAlign.CalcRMS(mol, q), places=8
+            )
+
     def test_local_and_whole_pose_linear_terms_agree(self):
         from research.armillary import glint
 

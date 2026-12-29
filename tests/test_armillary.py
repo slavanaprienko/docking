@@ -1923,5 +1923,45 @@ class LatitudeTest(unittest.TestCase):
             np.testing.assert_array_equal(lat.effective(z, d, name, w), w[: lat.CORE])
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._libration"), "Compile the optional contact potential"
+)
+class AlmagestTest(unittest.TestCase):
+    def test_margin_switch_and_agreement(self):
+        from research.armillary.almagest import combine
+
+        z = np.array(
+            [
+                [[0.0, 1.0, -np.inf], [0.0, 2.0, 1.5]],
+                [[0.0, 4.0, -np.inf], [0.0, 1.0, 4.0]],
+                [[0.0, 1.0, -np.inf], [0.0, 2.0, 1.5]],
+            ]
+        )
+        base = np.array([0, 0])
+
+        def table(scores):
+            return {
+                k: r.tolist()
+                for k, r, _ in combine(scores, base, np.array([1.0, 2.0, 1.0]))
+            }
+
+        result = table(z)
+        self.assertEqual(result["unanimous"], [0, 0])
+        self.assertEqual(result["majority"], [0, 1])
+        self.assertEqual(result["switch"], [1, 2])
+        self.assertEqual(table(z + np.arange(6).reshape(3, 2, 1)), result)
+        self.assertTrue(all(row[0] != 2 for row in result.values()))
+
+    def test_reject_divergent_or_illegal_lists(self):
+        from research.armillary.almagest import combine
+
+        z = np.array([[[0.0, 1.0]], [[0.0, -np.inf]]])
+        with self.assertRaises(ValueError):
+            list(combine(z, np.array([0]), np.ones(2)))
+        z[:, 0, 1] = -np.inf
+        with self.assertRaises(ValueError):
+            list(combine(z, np.array([1]), np.ones(2)))
+
+
 if __name__ == "__main__":
     unittest.main()

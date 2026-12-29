@@ -1035,5 +1035,88 @@ class SundogTest(unittest.TestCase):
         self.assertEqual(f(receptor, q, [], defs, x).sum(), 0)
 
 
+@unittest.skipUnless(find_spec("research.armillary._sundog"), "Build Sundog first")
+class JanusTest(unittest.TestCase):
+    def test_alignment_is_a_proper_rigid_rotation_in_atom_order(self):
+        from research.armillary import janus
+
+        x = np.random.default_rng(134).normal(size=(16, 3)) * [4.0, 2.0, 0.8]
+        shapes, errors = janus.orientations(x + 17)
+        self.assertEqual(len(shapes), 1 + 2 * janus.N)
+        self.assertTrue((errors[:, 1] <= errors[:, 0] + 1e-8).all())
+        self.assertTrue((errors[:, 1] < errors[:, 0] - 0.1).any())
+        np.testing.assert_allclose(shapes[0], x + 17)
+        for y in shapes:
+            np.testing.assert_allclose(y.mean(0), x.mean(0) + 17)
+            np.testing.assert_allclose(
+                (y - y[0]) @ (y - y[0]).T,
+                (x - x[0]) @ (x - x[0]).T,
+                atol=1e-9,
+            )
+            self.assertAlmostEqual(
+                np.linalg.det(y[1:4] - y[0]), np.linalg.det(x[1:4] - x[0]), places=9
+            )
+
+    def test_retraction_and_perturbations_cover_all_controls(self):
+        from research.armillary import janus
+
+        class Guard:
+            def __init__(self):
+                self.calls = []
+
+            def retract(self, x, value):
+                self.calls.append(value)
+                return x + np.array([0.0, 1.0, 0.0])
+
+        g = Guard()
+        rng = np.random.default_rng(515)
+        x = rng.normal(size=(8, 3))
+        raw = rng.normal(size=(24, 8, 3))
+        a, _ = janus.poses(x, raw, [4] * 6, g, 101)
+        self.assertEqual(g.calls, [0.8] * janus.EXAMPLES)
+        b = a[: -janus.RAW].reshape(-1, janus.DRAWS, len(x), 3)
+        np.testing.assert_allclose((b[:, 1] + b[:, 2]) / 2, b[:, 0])
+        np.testing.assert_allclose(np.linalg.norm(b[:, 1] - b[:, 0], axis=-1), 0.56)
+        np.testing.assert_allclose(
+            a[-janus.RAW :], raw[np.arange(len(raw)) % 4 < 2] + [0.0, 1.0, 0.0]
+        )
+
+    def test_equivalent_reverse_is_never_a_negative(self):
+        from research.armillary import janus, vesper
+
+        d = np.zeros((3, janus.EXAMPLES))
+        for name in vesper.SOURCES:
+            a, b = vesper.contrasts(name)
+            self.assertEqual(len(vesper.examples(d, np.ones(3), name)[0]), 0)
+            dist = d.copy()
+            dist[1:, b] = 2.01
+            dist[1, b[2]] = 2.0
+            dist[2, a] = 2.1
+            ids, left, right, weight = vesper.examples(dist, np.array([1, 4, 9]), name)
+            self.assertTrue((ids == 1).all())
+            self.assertNotIn(b[2], right)
+            self.assertTrue((left < janus.DRAWS).all())
+            self.assertAlmostEqual(weight.sum(), 2.0)
+
+    def test_no_fit_on_an_unselected_row_and_no_missing_choice(self):
+        from research.armillary import janus, vane, vesper
+
+        d = np.full((3, janus.EXAMPLES), 3.0)
+        d[:, : janus.DRAWS] = 1.9
+        x = np.random.default_rng(2026).normal(size=(3, janus.EXAMPLES, 5)).astype("f")
+        eq = vesper.equation(x, [0, 2], d, np.ones(3), "match")
+        x[1] = np.nan
+        again = vesper.equation(x, [0, 2], d, np.ones(3), "match")
+        for expected, actual in zip(eq, again, strict=True):
+            np.testing.assert_array_equal(actual, expected)
+        np.testing.assert_allclose(
+            vane.apply(x[0, :, :2], x[0, :, 2:], np.eye(5)), x[0]
+        )
+        winners = vane.ranked(
+            np.array([[0, 1, -1], [2, -1, -1]]), np.array([-1.0, 0.0, 1.0])
+        )
+        np.testing.assert_array_equal(winners, [1, 0])
+
+
 if __name__ == "__main__":
     unittest.main()

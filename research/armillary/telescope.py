@@ -12,7 +12,7 @@ from research.keystone.validation.freeze import RUNTIME as TRUSS
 from docking.saros import require
 
 EXTRA = ("bluehour", "moonbow", "auriga")
-WINNER = ("hairspring-gemini", "majority.orc")
+WINNER = ("hairspring-auriga", "majority")
 HERE = Path(__file__).resolve().parents[2]
 SOURCES = sorted(
     {

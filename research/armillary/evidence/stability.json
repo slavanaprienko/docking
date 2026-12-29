@@ -1,0 +1,199 @@
+{
+  "cross": {
+    "groups": 92,
+    "max_absolute_error_95_pp": 9.072444,
+    "no_singletons_pp": 4.812091,
+    "omit_one_fold_pp": [
+      5.826671,
+      5.1963,
+      4.733371,
+      3.519687,
+      5.499622
+    ],
+    "profiles": 1991,
+    "winner_band_pp": [
+      -4.114892,
+      14.029995
+    ],
+    "winner_vs_others": [
+      {
+        "delta_pp": 0.0,
+        "group_omission_range_pp": [
+          0.0,
+          0.0
+        ],
+        "method": "majority.orc",
+        "paired_95_pp": [
+          0.0,
+          0.0
+        ],
+        "study": "hairspring-gemini"
+      },
+      {
+        "delta_pp": 0.477829,
+        "group_omission_range_pp": [
+          -0.615821,
+          1.581981
+        ],
+        "method": "joint.orcd",
+        "paired_95_pp": [
+          -3.80928,
+          4.662704
+        ],
+        "study": "hairspring-auriga"
+      },
+      {
+        "delta_pp": 0.546312,
+        "group_omission_range_pp": [
+          -0.546586,
+          1.651217
+        ],
+        "method": "joint",
+        "paired_95_pp": [
+          -2.711636,
+          3.871579
+        ],
+        "study": "hairspring-auriga"
+      },
+      {
+        "delta_pp": 0.546312,
+        "group_omission_range_pp": [
+          -0.546586,
+          1.651217
+        ],
+        "method": "joint.orc",
+        "paired_95_pp": [
+          -2.711636,
+          3.871579
+        ],
+        "study": "hairspring-moonbow"
+      },
+      {
+        "delta_pp": 0.598502,
+        "group_omission_range_pp": [
+          -0.493822,
+          1.70398
+        ],
+        "method": "residual.orcd",
+        "paired_95_pp": [
+          -2.753214,
+          3.831027
+        ],
+        "study": "hairspring-auriga"
+      }
+    ],
+    "winner_vs_truss": {
+      "delta_pp": 4.957551,
+      "group_omission_range_pp": [
+        3.913129,
+        5.56148
+      ],
+      "paired_95_pp": [
+        1.871946,
+        8.548324
+      ]
+    }
+  },
+  "draws": 10000,
+  "redock": {
+    "groups": 145,
+    "max_absolute_error_95_pp": 8.760682,
+    "no_singletons_pp": 0.908005,
+    "omit_one_fold_pp": [
+      0.728848,
+      0.60483,
+      1.153019,
+      0.3243,
+      0.288744
+    ],
+    "profiles": 1689,
+    "winner_band_pp": [
+      -8.140734,
+      9.38063
+    ],
+    "winner_vs_others": [
+      {
+        "delta_pp": 0.0,
+        "group_omission_range_pp": [
+          0.0,
+          0.0
+        ],
+        "method": "majority.orc",
+        "paired_95_pp": [
+          0.0,
+          0.0
+        ],
+        "study": "hairspring-gemini"
+      },
+      {
+        "delta_pp": -3.98285,
+        "group_omission_range_pp": [
+          -4.704953,
+          -3.316064
+        ],
+        "method": "joint.orcd",
+        "paired_95_pp": [
+          -7.212157,
+          -1.07649
+        ],
+        "study": "hairspring-auriga"
+      },
+      {
+        "delta_pp": -3.171537,
+        "group_omission_range_pp": [
+          -3.888006,
+          -2.499118
+        ],
+        "method": "joint",
+        "paired_95_pp": [
+          -6.313787,
+          -0.283588
+        ],
+        "study": "hairspring-auriga"
+      },
+      {
+        "delta_pp": -3.171537,
+        "group_omission_range_pp": [
+          -3.888006,
+          -2.499118
+        ],
+        "method": "joint.orc",
+        "paired_95_pp": [
+          -6.313787,
+          -0.283588
+        ],
+        "study": "hairspring-moonbow"
+      },
+      {
+        "delta_pp": -2.145717,
+        "group_omission_range_pp": [
+          -2.855062,
+          -1.466173
+        ],
+        "method": "residual.orcd",
+        "paired_95_pp": [
+          -5.01028,
+          0.783812
+        ],
+        "study": "hairspring-auriga"
+      }
+    ],
+    "winner_vs_truss": {
+      "delta_pp": 0.619948,
+      "group_omission_range_pp": [
+        -0.070191,
+        1.318698
+      ],
+      "paired_95_pp": [
+        -2.428407,
+        3.643448
+      ]
+    }
+  },
+  "rows": 2553,
+  "seed": 17,
+  "selected": [
+    "hairspring-auriga",
+    "majority"
+  ]
+}

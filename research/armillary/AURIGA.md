@@ -30,3 +30,20 @@ The second conformer generation supplied six starting shapes for 2,832 of the 4,
 | Original, repeat and both sets | `orcd` | 204 | 114 | 4,151 | 16,001,320 |
 
 The last row added 3,868,502 placements to the first. The middle comparison, `ocd` against `orc`, tests whether replacing the repeat with new shapes helps at the same nominal search budget. The two conformer sets and the repeat use the same six random seeds. [Counting code](odometer.py)
+
+## Which search budget won?
+
+Adding all six searches from the second set reduced the total number of cross-docks within 2 Å under every scoring rule. The smallest loss was one case for the joint score. The largest was 19 for the majority vote. At 1 Å, all five rules gained cases. The [paired comparisons](evidence/odometer.json) include the number of gains and losses before physical checks.
+
+| Physically checked decision | Maximum searches | Valid ≤2 Å / 3,521 | Valid ≤1 Å | Group mean | Redocks / 948 |
+|---|---:|---:|---:|---:|---:|
+| Truss | 6 | 2,134 | 972 | 63.25% | 706 |
+| Smooth selector, repeated control | 18 | 2,234 | 1,055 | 68.91% | 711 |
+| Majority vote, repeated control | 18 | 2,243 | 1,067 | 68.21% | 719 |
+| Joint score, repeated control | 18 | 2,268 | 1,054 | 67.66% | 743 |
+| Joint score, both conformer sets | 24 | 2,266 | 1,076 | 67.73% | 751 |
+| Residual vote, both conformer sets | 24 | 2,243 | 1,061 | 67.61% | 746 |
+
+The joint score gained 22 valid hits at 1 Å, lost two at 2 Å and gained eight redocks relative to the same score with 18 searches. The 24-search variants qualified, but the 18-search majority retained the highest cross-docking group average among the qualifying methods. The smooth selector missed the required hit count by six. We held the criteria fixed.
+
+The evaluator made 13,107 distinct physical checks. The three controls in this table reproduced their original physical and distance counts by protein group. The [decision file](evidence/selection.json) contains six qualifying rows for four recipes. It lists `hairspring-auriga / majority` first because the tie between identical results is resolved by name. That row repeats `hairspring-gemini / majority.orc`. The two joint controls similarly describe one recipe. No 24-search score or second set of new shapes enters Saros.

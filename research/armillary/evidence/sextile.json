@@ -1,0 +1,119 @@
+{
+  "checks": {
+    "1": [
+      1.4882362009416283e-10,
+      6.117106821079688e-10,
+      3.889051858330106e-10,
+      2.460254222569347e-13,
+      1.3779759555632154e-09,
+      5.162749117104681e-10
+    ],
+    "2": [
+      4.36144453885845e-11,
+      2.0606318734683882e-11,
+      2.0444712589551273e-10,
+      1.375610736431554e-11,
+      7.418643477308251e-11,
+      1.258793069780495e-11
+    ],
+    "3": [
+      1.1274314815068465e-13,
+      1.9719870181234e-10,
+      1.0375167391885043e-10,
+      2.28685959058339e-11,
+      2.6900881522351483e-10,
+      1.1378187281252394e-10
+    ],
+    "4": [
+      3.873346088312246e-12,
+      3.1306068848380164e-12,
+      1.2694101325649854e-10,
+      7.797984480362175e-12,
+      1.0480905032750343e-10,
+      3.5234037909503968e-12
+    ],
+    "5": [
+      2.1232932079229272e-11,
+      1.2031065033113464e-10,
+      1.5831780331154732e-12,
+      7.481126829134155e-12,
+      3.714412111222032e-09,
+      3.5258240771440796e-11
+    ]
+  },
+  "code": "ea545f01288945c4838c85671756b86f745ff187aed0d3c37ea882ff9d0bdb2c",
+  "inputs": "e7869ba9f4e5f82068bd11fadc4f7c4b2d1b545fef788eed8bfdb5ae8fb6608d",
+  "models": [
+    "balance",
+    "smooth",
+    "kepler",
+    "planes",
+    "physical",
+    "residual"
+  ],
+  "source": {
+    "algorithm": "e108a2f85b41ffebf60b6e6b22c3fc0a24fc1318fca0fdac61d523db0987012a",
+    "exclusions": {
+      "contacts": "aac83d68b8ac9b491af3f050945340d0d8effaa593a5cc77b4fa4028c4435661",
+      "labels": "47978a948413189947068781e933470608369739ace473f9df800c41bc03f4ed",
+      "planes": "a8c59528a7e091bdd9feda1c623680d23b28ea70f7a5acb421bc9289b5b1f6b8",
+      "source_hash": "a8624657f6146c657b4ac0e8741d356aed54c892bad6e3c45fdb07a699b9b4f4",
+      "support": "c24106780a8155df98319ab8829bc4ebcac818ca4d736c99b12f6c55be46861f",
+      "updated": "1f2fe37dea02bc972fde787d70d3b18a971f0ebd3f43295b10a42dc7b7a4e7cc"
+    },
+    "labels_before": "2370018b1259708edd80bb0f3bf07778999e15940fb658ba6e2e356e70b9a14b",
+    "measurements": "aac83d68b8ac9b491af3f050945340d0d8effaa593a5cc77b4fa4028c4435661",
+    "previous": "a990f7a8395a1d2f20437ce0933a2443d9822e19af2bb8847d7e49eab39c8ef9",
+    "source": "78aad4cde900b7519cab1bb66aacbef54d8bd0a2440c316ece3b17599feb171a",
+    "teacher": "f5422eab5ab18d79bfce237e232a1d5b81fe9cc9823de3c332507dac742f972a"
+  },
+  "training": {
+    "cases": 4469,
+    "files": {
+      "folds.csv": "92e1902335694200dc5ec003757973ec8f579c6f624bf7e95309896f486f4909",
+      "reader.py": "cef9e94a8d5e22e47d46a853b297c02aa10d57d58e0ad6718e00c0b5736489b2",
+      "targets.py": "8849faf5beca8a1e17ddeb18cd4305c8815359cc9f8a4cbf4e1221b41142701d",
+      "training.zip": "8cd7ee7c80dcb1729c0a33eb7efad0ac17dc0a364ec9b397820f67deb4cfa3be"
+    },
+    "folds": [
+      {
+        "check": 915,
+        "check_sha256": "808745a9d0845f71b47f755d1ab0a572337c7a9fb902129282d357bf4b61b3e6",
+        "fit": 3552,
+        "fit_sha256": "4d2939efbd9761517f4bfd33cf19b9eb5c3eacb2adea054e45b4ab10a41cccaf",
+        "purge": 2
+      },
+      {
+        "check": 916,
+        "check_sha256": "00f0bbdb0c97c74d5b9523249c945e94c80f066f3e58becd6b10f752dafe94ba",
+        "fit": 3517,
+        "fit_sha256": "c1015f5a83195a5ce1658e690ffc39016fad41a705597e02464e096cf71205d1",
+        "purge": 36
+      },
+      {
+        "check": 895,
+        "check_sha256": "563a5c9fbfc779854033592b80d58e7772e1c56a336a992b1af29859e2e0dd0c",
+        "fit": 3567,
+        "fit_sha256": "83957ede8a833c7d37f6b8ed491dcb9f825d85d27b90a92fa1576150c6e082cb",
+        "purge": 7
+      },
+      {
+        "check": 852,
+        "check_sha256": "65aa420ca25f2bca3146e89af3d766a995c0d071778eb18a108d88a34d43aaf2",
+        "fit": 3606,
+        "fit_sha256": "7a5e1aa1646679e9104cada4dfad11b7ee01af369f67d95f927255d1b2f6f454",
+        "purge": 11
+      },
+      {
+        "check": 891,
+        "check_sha256": "003add69f881edc4e38ba6bd9748cc43b7ff3b47f463d9cd7af124e735b2e104",
+        "fit": 3554,
+        "fit_sha256": "ff40e7478880cc0d83c93d71ed467f698d304e220c7d4bec6cd1df112abf0d14",
+        "purge": 24
+      }
+    ],
+    "role": "train",
+    "suite": "bc1d315902ae4caef67ed0b11ab57e1c795e4d9db3906d08d08d50fe04bbf10a",
+    "train_ids_sha256": "5708829261ad4f45f2e8796fc4619dcc18e12816ed9d39b0cdf9dc61e3d7a59a"
+  }
+}

@@ -484,6 +484,7 @@ for name in castor pollux saros gemini
 do
     model "$name" "$KIT" "$R" "$R/$name" --workers "$WORKERS"
 done
+model sextile "$KIT" "$R" "$R/sextile.json"
 score ruler "$KIT" "$R" "$R/gemini" "$R/gemini-dist" --workers "$WORKERS"
 model umbriel "$KIT" "$R" "$R/gemini" "$R/gemini-dist" "$R/gemini-stats.json" \
     --controls agree smooth majority flow flow9 residual planes physical --out "$R/hairspring-gemini"
@@ -494,6 +495,8 @@ then
     model daybreak "$KIT" "$R" "$R/hairspring-gemini" "$R/gemini-checks" --analysis "$TRAIN" hairspring-gemini
 fi
 ```
+
+[Sextile](sextile.py) refits six orientation scores independently in all five folds and compares them to the deployed coefficients for that fold. This check uses the inner fitting observations only. In [the recorded run](evidence/sextile.json) the largest absolute difference in any coefficient was below 4 × 10⁻⁹.
 
 The sampling audit counts the repeat once whenever the conformer generator could not supply an additional shape. It verifies that those exact repeats leave the choices unchanged. `o` denotes the original searches, `r` a repeat with new seeds, and `c` new conformers with the same seeds as the repeat. An `or-oc` comparison keeps the original searches and changes only the starting conformers of the second block. These paired comparisons describe geometry alone.
 

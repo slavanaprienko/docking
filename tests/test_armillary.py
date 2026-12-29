@@ -2638,5 +2638,20 @@ class SamplingAuditTest(unittest.TestCase):
             totals(base, extra)
 
 
+class SextileTest(unittest.TestCase):
+    def test_repeated_query_and_mixed_streams_are_rejected(self):
+        from research.armillary import sextile
+        from types import SimpleNamespace
+
+        sample = SimpleNamespace(
+            case=np.array([1, 2, 1]), held=np.array([True, False, True])
+        )
+        for ids in ([], [0, 2], [0, 1]):
+            with self.assertRaisesRegex(ValueError, "Repeated query"):
+                sextile.coefficients(
+                    sample, None, None, None, np.asarray(ids, int), False
+                )
+
+
 if __name__ == "__main__":
     unittest.main()

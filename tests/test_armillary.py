@@ -209,5 +209,74 @@ class DoubleExclusionTest(unittest.TestCase):
         )
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._sextant"),
+    "Compile the optional receptor probe extension",
+)
+class SextantTest(unittest.TestCase):
+    def test_site_saturation_and_wrong_chemistry(self):
+        from research.armillary import _sextant
+
+        sites = np.array([[0, 0, 0, 3, 0.8, 0.7, 1.0, 0.0, 0.0]])
+        ligand = np.zeros((3, 4))
+        ligand[:, 3] = [4, 4, 0]
+        xyz = np.array(
+            [[[0, 0, 0], [0.01, 0, 0], [7, 0, 0]], [[7, 0, 0], [8, 0, 0], [0, 0, 0]]]
+        )
+        x, occ = _sextant.match(sites, ligand, xyz)
+        np.testing.assert_allclose(x[:, 30], [0.8, 0.8])
+        np.testing.assert_allclose(x[:, 31], [0.8, 0.0], atol=1.0e-7)
+        np.testing.assert_allclose(x[:, 34], [0.0, 0.56])
+        np.testing.assert_allclose(occ[:, 0], [1.0, 0.0], atol=1.0e-7)
+        y, _ = _sextant.match(sites, ligand[::-1], xyz[:, ::-1])
+        np.testing.assert_allclose(x, y)
+        with self.assertRaises(ValueError):
+            _sextant.match(sites, ligand, xyz[:, :1])
+        invalid = sites.copy()
+        invalid[0, 3] = 8
+        with self.assertRaises(ValueError):
+            _sextant.match(invalid, ligand, xyz)
+
+    def test_scan_only_receptor_and_box(self):
+        from research.armillary import _sextant
+
+        r = np.zeros((5, 8))
+        r[:, :3] = [
+            [0.0, 0.0, 0.0],
+            [-1.25, 0.0, 0.0],
+            [3, 4, 0],
+            [3, -4, 0],
+            [3, 0, -4],
+        ]
+        r[0, 3] = 7
+        box = np.array([[3.0, 0.0, 0.0], [6, 6, 6]])
+        sites = _sextant.scan(r, box)
+        self.assertIn(3, sites[:, 3])
+        self.assertTrue(np.all(np.abs(sites[:, :3] - box[0]) <= 0.5 * box[1]))
+        offset = np.array([40, 30, 20])
+        r[:, :3] += offset
+        box[0] += offset
+        moved = _sextant.scan(r, box)
+        moved[:, :3] -= offset
+        np.testing.assert_allclose(moved, sites, atol=1e-9)
+        box[0] += 500
+        self.assertEqual(_sextant.scan(r, box).shape, (0, 9))
+        r[0, 2] = np.nan
+        with self.assertRaises(ValueError):
+            _sextant.scan(r, box)
+
+    def test_consensus_counts_each_expert_once(self):
+        from research.armillary.sextant import agreement
+
+        sites = np.zeros((2, 9))
+        sites[:, 3] = [1, 5]
+        sites[:, 4] = 1.0
+        c = np.array([[1.0, 1.0], [0.3, 0.4], [0.5, 0.2]])
+        a = agreement(sites, c, np.array([0, 1, 2]))
+        b = agreement(sites, c[[0, 1, 1, 2]], np.array([0, 1, 1, 2]))
+        np.testing.assert_allclose(a, b[[0, 1, 3]])
+        np.testing.assert_allclose(a[0, 4:8], [0.4, 0.6, 0.4, 0.3])
+
+
 if __name__ == "__main__":
     unittest.main()

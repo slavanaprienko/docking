@@ -791,5 +791,44 @@ class ParhelionTest(unittest.TestCase):
             local.measure(atoms, ligand, bonds, coords)
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._penumbra")
+    and find_spec("research.armillary._meridian")
+    and find_spec("research.armillary._sextant")
+    and find_spec("docking.keystone._trellis"),
+    "Compile reciprocal surface measurements",
+)
+class PenumbraTest(unittest.TestCase):
+    def test_surface_is_rigid_and_query_order_independent(self):
+        from research.armillary import _penumbra, penumbra
+
+        rng = np.random.default_rng(831)
+        atoms = np.zeros((26, 8))
+        atoms[:, :3] = 4.0 * rng.normal(size=(len(atoms), 3))
+        atoms[:, 3] = rng.integers(0, 17, len(atoms))
+        atoms[:, 5] = rng.integers(0, 2, len(atoms))
+        types = np.array([[7, 0, 0, 1, -0.22], [2, 2, 0, 0, 0.07], [4, 1, 1, 0, 0.15]])
+        bonds = [[1], [0, 2], [1]]
+        points = rng.normal(size=(8, len(types), 3))
+        points[-1] += 100
+        box = np.array([[0.0, 0.0, 0.0], [15.0, 15.0, 15.0]])
+        before = _penumbra.measure(atoms, box, types, bonds, points)
+        self.assertEqual(before.shape, (8, penumbra.WIDTH))
+        self.assertTrue(np.all(before[-1] == 0))
+        self.assertGreater(np.max(before[:, penumbra.SHAPE]), 0)
+        r = np.array([[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 0.0]])
+        atoms[:, :3] = atoms[:, :3] @ r + [11.0, 2.0, -6.0]
+        box[0] = [11.0, 2.0, -6.0]
+        after = _penumbra.measure(
+            atoms, box, types[::-1], bonds, points[:, ::-1] @ r + box[0]
+        )
+        np.testing.assert_allclose(before, after, rtol=1.0e-6, atol=1.0e-5)
+        with self.assertRaises(ValueError):
+            _penumbra.measure(atoms, box, types, [[3], *bonds[1:]], points)
+        for cols in penumbra.columns().values():
+            self.assertEqual(len(cols), len(set(cols)))
+            self.assertTrue(min(cols) >= 0 and max(cols) < before.shape[1])
+
+
 if __name__ == "__main__":
     unittest.main()

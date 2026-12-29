@@ -12,7 +12,14 @@ from docking.tributary.build import headers
 
 
 def build(module="meridian"):
-    if module not in ("meridian", "asterism", "sextant", "gimbal", "parhelion"):
+    if module not in (
+        "meridian",
+        "asterism",
+        "sextant",
+        "gimbal",
+        "parhelion",
+        "penumbra",
+    ):
         raise ValueError("Unknown measurement")
     here = Path(__file__).resolve().parent
     target = here / ("_" + module + sysconfig.get_config_var("EXT_SUFFIX"))

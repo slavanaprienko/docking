@@ -1963,5 +1963,64 @@ class AlmagestTest(unittest.TestCase):
             list(combine(z, np.array([1]), np.ones(2)))
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._libration"), "Compile the optional contact potential"
+)
+class AphelionTest(unittest.TestCase):
+    def test_symmetry_and_motion_invariance(self):
+        from research.armillary.aphelion import weights
+
+        rng = np.random.default_rng(34)
+        x = rng.normal(size=(6, 3))
+        order = np.arange(6)
+        order[[2, 5]] = order[[5, 2]]
+        a = np.stack((x, x[order]))
+        p = np.array([0.1, 0.9])
+        for _, v in weights(a, [order], 0, p):
+            np.testing.assert_array_equal(v, np.zeros(18))
+        a[1] += np.array([1.4, 0.0, 0.0])
+        rot = np.linalg.qr(rng.normal(size=(3, 3)))[0]
+        before = dict(weights(a, [order], 0, p))
+        after = dict(weights(a @ rot + 7, [order], 0, p))
+        for name, u in before.items():
+            np.testing.assert_allclose(
+                u.reshape(-1, 3) @ rot, after[name].reshape(-1, 3), atol=1e-12
+            )
+        with self.assertRaises(ValueError):
+            list(weights(a, [order], 0, np.zeros(2)))
+
+    def test_internal_motion_has_no_rigid_component(self):
+        from research.armillary.aphelion import project
+
+        rng = np.random.default_rng(71)
+        j = rng.normal(size=(30, 11))
+        r = rng.normal(size=30)
+        whole, rigid, torsion = project(j, r)
+        np.testing.assert_array_equal(rigid[6:], 0)
+        self.assertGreater(np.linalg.norm(torsion), 1e-5)
+        np.testing.assert_allclose(j[:, :6].T @ (j @ torsion), 0, atol=1e-10)
+        j[:, 4] = 0
+        self.assertTrue(np.isfinite(project(j, r)).all())
+        np.testing.assert_array_equal(project(j[:, :6], r)[2], 0)
+
+    def test_require_improvement_on_exact_start(self):
+        from research.armillary.conjunction import select
+
+        a, b = "base", "other"
+
+        def hits(n, g):
+            return {"cross": dict(hits=n, group=g, within_1=2)}
+
+        stats = {
+            a: hits(10, 0.5),
+            b: hits(11, 0.7),
+            "base.up": hits(11, 0.6),
+            "other.down": hits(12, 0.65),
+        }
+        self.assertEqual(select(stats, [a, b]), ["base.up"])
+        with self.assertRaises(ValueError):
+            select(stats, [a])
+
+
 if __name__ == "__main__":
     unittest.main()

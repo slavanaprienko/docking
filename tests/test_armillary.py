@@ -2164,5 +2164,43 @@ class HalleyTest(unittest.TestCase):
             coverage(d, p * 0.5, False)
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._libration"), "Compile the optional contact potential"
+)
+class RheaTest(unittest.TestCase):
+    def test_sparse_companion_accounting(self):
+        from research.armillary import enceladus, rhea
+
+        rng = np.random.default_rng(995)
+        x = rng.normal(size=(24, 9, 358))
+        x[:, 0] = 0
+        prior = rng.normal(size=330)
+        teacher = np.r_[prior, np.zeros(28)] * 1.8
+        teacher[-1] = 7.0
+        reg = enceladus.compress(x, np.ones((24, 9), bool), prior, teacher)
+        v = enceladus.expand("residual", reg, prior)
+        self.assertLess(np.linalg.norm(v - teacher), 0.001)
+        self.assertEqual(2 * len(reg["columns"]) + 1, enceladus.BUDGET["residual"])
+        self.assertEqual(max(enceladus.BUDGET.values()) + rhea.COMMON + 330, 4096)
+        with self.assertRaises(ValueError):
+            enceladus.expand("residual", dict(reg, columns=[0] * 105), prior)
+
+    def test_opposing_choices_keep_the_anchor(self):
+        from research.armillary import enceladus, rhea
+
+        x = np.zeros((8, 358))
+        x[2, 3] = 2.0
+        x[1, 12] = 3.0
+        x[7, 12] = 5.0
+        prior = np.eye(330)[3]
+        teacher = np.eye(358)[12]
+        m = (prior, teacher, dict.fromkeys(enceladus.BUDGET, teacher))
+        items = {k: (i, len(p), w) for k, i, p, w in rhea.choices(x, 0, m)}
+        self.assertEqual(items["smooth5"], (1, 5, 3911))
+        self.assertEqual(items["smooth9"], (7, 8, 3911))
+        self.assertEqual(items["balance"], (2, 5, 3883))
+        self.assertEqual(items["agree.planes"], (0, 5, 4096))
+
+
 if __name__ == "__main__":
     unittest.main()

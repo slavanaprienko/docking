@@ -1,12 +1,44 @@
-# Armillary · choosing one pose from competing predictions
+# Saros and the Armillary study
 
-A different docking search can find a good pose when [Truss](../keystone/README.md) misses. The harder question is whether we can tell when to switch. This directory records comparisons on the **five purged training folds of Headwaters 1.0.0**. Every run receives a receptor, a starting conformer of the query and a numerical box. There is no reference ligand at inference.
+**Saros** docks a ligand in a known pocket on one CPU thread. It starts from several low-energy conformations, pools the poses from up to 18 searches and asks three scoring functions to choose among five possible orientations. It needs the receptor, one 3D query conformer and a numerical search box. All 3,989 fitted coefficients belong to non-neural scoring functions.
 
-Two ways to rank the same six searches got almost the same number of cases right. [Halley](HALLEY.md) recovered 2,206 valid first poses and [Cassini](CASSINI.md) recovered 2,204. But **362 of the 3,521 cross-docks succeeded with only one of the two**. The difference matters because the two methods can give an orientation very different support even when they start from precisely the same coordinates.
+[Run Saros](../../docs/workflows.md#saros-cpu-docking) · [How it works](METHODS.md) · [Reproduce the study](REPRODUCE.md) · [Selection criteria](RELEASE.md) · [Results CSV](evidence/study.csv)
 
-## What changed on the same six searches?
+## What made the biggest difference?
 
-We count a success if the **same first pose** passes all 20 physical checks and has symmetry-aware heavy-atom RMSD ≤2 Å. The 1 Å column uses the same checks. Both include failures in the denominator. The group mean gives each of the 92 cross-docking protein groups one vote. The interval measures the change in that mean relative to Truss, in percentage points.
+On the five purged **Headwaters training folds**, Saros recovered **109 more valid first poses** than [Truss](../keystone/README.md) in 3,521 cross-docks. Changing how we score and adjust the poses from the original six searches accounted for 80 of those additional hits. Starting more searches from different ligand conformations and random seeds added another 29. The extra searches had a larger effect at the stricter 1 Å threshold, where they contributed 52 of the 95 additional hits.
+
+| Same 3,521 cross-docks | Valid ≤2 Å | Valid ≤1 Å | Mean across 92 protein groups | Change from Truss in points (95% interval) |
+| --- | ---: | ---: | ---: | ---: |
+| Truss, six searches | 2,134 | 972 | 63.25% | Baseline |
+| [Three-way vote](ALMAGEST.md), same six searches | 2,214 | 1,015 | 65.47% | +2.22 [+0.003, +5.03] |
+| [Saros](GEMINI.md), up to 18 searches | **2,243** | **1,067** | **68.21%** | **+4.96 [+1.87, +8.55]** |
+
+To count as a hit, the first pose must pass all 20 physical checks and lie within the stated distance of the experimental pose by symmetry-aware heavy-atom RMSD. We count failures as misses and score the command's output before any external relaxation. Each protein group contributes equally to the group mean, regardless of how many ligands it contains.
+
+**Which starts mattered?** We held the search seeds fixed and changed only the starting conformers for six of twelve searches. That gave 20 to 36 more first poses within 2 Å across eight scoring rules, before the physical checks. Another [3.87 million placements](AURIGA.md) from a second set of conformers left all five scoring rules in that comparison with fewer geometric hits at 2 Å.
+
+## Which candidates met the criteria?
+
+Four distinct recipes met the [criteria set before the study](PLAN.md). The primary measure was the cross-docking group mean. Saros added 196 successes and lost 87 compared with Truss. It improved the mean in all five folds. Across groups, it gained in 33, lost in five and tied in 54. Excluding all 18 single-case groups left a gain of 4.81 points.
+
+| Method | Fitted coefficients | Cross-docking mean | Valid / 3,521 | Redocking mean | Valid / 948 |
+|---|---:|---:|---:|---:|---:|
+| [Saros, three-way vote](GEMINI.md) | 3,989 | **68.21%** | 2,243 | 70.90% | 719 |
+| [Joint score, up to 24 searches](AURIGA.md) | 3,968 | 67.73% | 2,266 | **74.88%** | **751** |
+| [Joint score, up to 18 searches](MOONBOW.md) | 3,968 | 67.66% | **2,268** | 74.07% | 743 |
+| [Two-list vote, up to 24 searches](AURIGA.md) | 4,094 | 67.61% | 2,243 | 73.04% | 746 |
+| Truss, control | 999 | 63.25% | 2,134 | 70.28% | 706 |
+
+Two controls repeated earlier methods exactly. The [selection record](evidence/selection.json) therefore lists six qualifying rows, including the same Saros predictions under `hairspring-gemini / majority.orc` and `hairspring-auriga / majority`. The higher-scoring `smooth.orc` reached 68.91% but missed the minimum of 2,240 valid cross-docks by six.
+
+We compared 2,553 sets of first-pose predictions, including repeat controls. The intervals above describe individual comparisons. We used these folds to design and choose models, so the estimates can be optimistic. In a [sensitivity analysis](REPRODUCE.md#check-how-much-the-results-depend-on-the-protein-groups), applying a common margin across the comparisons widened the range for Saros's gain to −4.11 to +14.03 points. Only the selected model proceeds to validation.
+
+## How the scoring rules evolved
+
+Two ways to rank the same six searches got almost the same number of cases right. [Halley](HALLEY.md) recovered 2,206 valid first poses and [Cassini](CASSINI.md) recovered 2,204. Yet **362 of the 3,521 cross-docks succeeded with only one of the two**. We tested whether a second opinion could help identify a better first pose.
+
+### What changed on the same six searches?
 
 | Choice and final movement | Coefficients | Valid ≤2 Å / 3,521 | Valid ≤1 Å | Group mean | Change and 95% interval | Redocks / 948 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -59,7 +91,7 @@ The joint score recovered 207 cross-docks that Truss missed and lost 80. It also
 
 The two single-list rows use identical weighting and the same final correction. For the full comparison, filter [the table](evidence/study.csv) by `hairspring-bluehour`. We checked the physical validity of all promising poses from the six variants that advanced, with 15,751 distinct evaluations. The [geometric results](evidence/motion.csv) also include every variant screened out before physical checks.
 
-## End-to-end CPU cost
+## Timing the earlier six-search variants
 
 All 1,000 invocations produced the expected SDF byte for byte. We ran four commands on the same 250 training cross-docks. [The timing panels](REPRODUCE.md#audit-the-remaining-errors-and-measure-latency) overlap by two cases. Each invocation used one numerical thread. Seven ran concurrently on an AMD EPYC 7713. Times include starting Python, loading the model, reading the three prepared inputs, searching, refining and writing the first pose.
 

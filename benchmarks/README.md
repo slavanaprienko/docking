@@ -4,21 +4,22 @@ This directory holds evaluation code, test fixtures, model inputs and archived s
 
 | Question | Evidence |
 | --- | --- |
+| Did more starting conformers or better pose selection help more? | [Saros and the matched training comparisons](../research/armillary/README.md) and [how the CPU model works](../research/armillary/METHODS.md) |
 | How much did Truss improve on Jade? | [Headwaters evaluation](../research/keystone/README.md) and [seven external CPU comparisons](../research/keystone/external/README.md) |
 | Which changes helped most? | [Scoring, sampling and pose selection](../research/keystone/LITERATURE.md) |
 | How well did Jade recover held-out poses? | [Headwaters evaluation](../research/rapids/README.md) and [seven external comparisons](../research/rapids/EXTERNAL.md) |
 | Which data were available for training? | [Jade training folds](../research/rapids/TRAINING.md) and [split audit](https://github.com/slavanaprienko/docking-benchmarks/blob/headwaters-v1.0.0/datasets/headwaters/AUDIT.md) |
 | How far can a box-only CPU engine go with fewer than 1,000 parameters? | [Plumbline results](plumbline/README.md), [architecture](plumbline/ARCHITECTURE.md) and [experiments](plumbline/VALIDATION.md) |
 | How much do partial charges and polar hydrogen positions help? | [Leyden and the matched scoring comparison](plumbline/galvani/README.md) |
-| How do I check the release tables? | See the [Truss verification commands](../research/keystone/REPRODUCE.md#check-the-results-from-group-counts) and the [Jade study](../research/rapids/REPRODUCE.md). For [Plumbline and Trim](../docs/cpu-comparison.md) run `python -m benchmarks.plumbline.publication --check`. |
+| How do I check the release tables? | See the [Saros checks](../research/armillary/REPRODUCE.md), [Truss verification commands](../research/keystone/REPRODUCE.md#check-the-results-from-group-counts) and the [Jade study](../research/rapids/REPRODUCE.md). For [Plumbline and Trim](../docs/cpu-comparison.md) run `python -m benchmarks.plumbline.publication --check`. |
 | How does Trim compare with other engines? | [CPU comparison](trim/COMPARISON.md) and [input checks](trim/README.md) |
 | Which profile should I choose? | [Profiles and search budgets](trim/COMPARISON.md) · [How Trim ranks poses](../docking/refine/README.md) |
 | What did the box-only models learn from? | [Training pairs, exclusions and model checks](box/README.md) |
-| How can I verify this checkout? | [Current CPU tables](trim/README.md#verify-the-tables) and [archived results](leaderboard/README.md) |
+| How can I verify this checkout? | [Trim tables at the release tag](trim/README.md#verify-the-tables) and [archived results](leaderboard/README.md) |
 | How were the CPU and GPU poses selected? | [CPU studies](cpu/README.md), [Mooring and Lodestar](independent/README.md), [AlignDockBench](aligndock/README.md) |
 | What were the controls and the evaluation rules? | [Common protocol](https://github.com/slavanaprienko/docking-benchmarks/blob/main/docs/protocol.md), [archived results](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/ARCHIVE.md), [corrections](https://github.com/slavanaprienko/docking-benchmarks/blob/main/results/CORRECTIONS.md) |
 
-For the current release, see the [Jade study](../research/rapids/README.md). The other engines have separate reports in the [Plumbline comparison](plumbline/RESULTS.md), [Trim CPU comparison](trim/COMPARISON.md) and [Mooring GPU results](independent/README.md). The experiments below document earlier versions and use their own datasets, settings and endpoints.
+The [release notes](../docs/release-notes.md) summarize the latest measurements. The other engines have separate reports in the [Plumbline comparison](plumbline/RESULTS.md), [Trim CPU comparison](trim/COMPARISON.md) and [Mooring GPU results](independent/README.md). The experiments below document earlier versions and use their own datasets, settings and endpoints.
 
 ## Native development harness
 

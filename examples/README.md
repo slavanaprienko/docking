@@ -2,9 +2,20 @@
 
 Follow [installation](../docs/installation.md) and run from the source root with its Python environment activated. Use fresh output paths for each command.
 
+## Saros
+
+Saros, Truss and Jade use the [same three inputs](jade). The receptor is trypsin, the query is a benzamidine conformer generated from SMILES and the box defines the binding site.
+
+```sh
+./bin/docking saros examples/jade/receptor.pdb examples/jade/query.sdf \
+  examples/jade/box.json saros.sdf
+```
+
+Open `saros.sdf` and `examples/jade/receptor.pdb` in the same coordinate frame. To see what changes with the search and scoring method, run Truss and Jade below.
+
 ## Truss
 
-In the [Truss and Jade environment](../docs/installation.md#install-truss-and-jade-in-a-full-download), dock benzamidine in trypsin. Both engines use the [same example files](jade).
+In the [Truss and Jade environment](../docs/installation.md#install-the-box-only-cpu-engines), dock benzamidine in trypsin. The inputs match the Saros example.
 
 ```sh
 ./bin/docking truss examples/jade/receptor.pdb examples/jade/query.sdf \
@@ -15,7 +26,7 @@ Open `truss.sdf` with `examples/jade/receptor.pdb`. Truss writes one pose. For a
 
 ## Jade
 
-Use the [Jade environment](../docs/installation.md#install-truss-and-jade-in-a-full-download) and run from the project root.
+Use the [Jade environment](../docs/installation.md#install-the-box-only-cpu-engines) and run from the project root.
 
 ```sh
 ./bin/docking jade examples/jade/receptor.pdb examples/jade/query.sdf \

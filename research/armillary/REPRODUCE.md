@@ -2,6 +2,19 @@
 
 Armillary uses only the **training** handoff of Headwaters 1.0.0 and training predictions from Jade and Truss. The new work runs in a separate directory. The programs refuse a different split. Do not give them any validation, release test or public benchmark files.
 
+## Check the published results
+
+Use Python 3.12 with the [CPU dependencies](../../docking/saros/requirements.txt) from the repository root. These commands check the development comparisons, reconstruct the validation decision from anonymous protein groups and compare the published tables with the underlying records. They need neither a docking run nor access to a private dataset.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python -m research.armillary.audit
+python -m research.armillary.receipt
+python -m research.armillary.publication --check
+```
+
+For the complete [offline viewer](atlas.py), run `python -m research.armillary.atlas armillary.html`. The [source table](evidence/study.csv) includes predictions and diagnostic controls. It has no molecule identifiers or structures.
+
 ## Environment
 
 The full replay requires the original private [Jade](../rapids/REPRODUCE.md) and [Truss](../keystone/REPRODUCE.md) development caches. The anonymous evidence in this directory supports a separate recount without either cache. Run the docking steps on Linux x86-64 with RDKit 2024.09.6, NumPy 1.26.4 and SciPy 1.13.1. Geometry and physical checks use the separate Headwaters scoring environment with RDKit 2024.09.1, PoseBusters 0.4.4 and the original configuration digest. The two environments have separate Python interpreters. Install the system zstd library. Cached binary records contain private training poses and scores.
@@ -617,3 +630,102 @@ This deliberately broad comparison shows how much further the estimates can move
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m research.armillary.stability
 ```
+
+## From a qualified comparison to a standalone engine
+
+The purpose of the replay is to catch differences between the research code and a standalone command. A cached placement or a contact table can make a scorer look faster than the complete command. It can also hide a difference in how the two programs select poses.
+
+### Stage the five fold models
+
+`telescope` reruns the study selection and requires the recorded winner. It exports only the coefficients needed by that recipe for each fold. For each case, it records the fold number and SHA-256 digests of the three input files and expected single-pose SDF. A separate Truss digest identifies the control. The standalone docking command receives only the three input paths and an output path.
+
+```sh
+model telescope "$KIT" "$R" "$R/selection.json" "$R/replay-input"
+```
+
+### Run fresh predictions
+
+Use the same training environment on Linux x86-64. Build the inference modules alongside the training modules. The training worker also uses `python -m docking.keystone.build chime` for the shared fit. Saros does not need `chime` for prediction.
+
+```sh
+python -m docking.tributary.build
+python -m docking.keystone.build key skin trellis
+python -m docking.saros.build
+model astrometry "$KIT" "$R/replay-input" "$R/replay-smoke" --workers 5 --smoke
+model astrometry "$KIT" "$R/replay-input" "$R/replay" --workers "$WORKERS"
+```
+
+Each command runs in a new temporary directory. We use one numerical thread per invocation. The Python process in isolated mode starts with exactly three inputs and a new output path. Its model directory contains the inference modules and the matching fold coefficients. The parent compares the SDF bytes to the archived prediction. Any disagreement stops the replay.
+
+The full run needs 4,469 Saros poses and 250 Truss poses. [Quartz](../quartz/clock.py) selects 160 cross-docks by a fixed hash of case ID and 92 by taking one from each protein group. Two cases occur in both samples. We randomize execution order deterministically. Wall time includes interpreter startup, loading the inputs and weights, conformer generation, search, scoring and output. Input extraction and checking output hashes are outside the timer. Each paired timing interval uses 10,000 draws of cases with replacement from the specified sample.
+
+### Refit once and freeze
+
+Only a complete replay permits the training fit. We refit the 999 shared coefficients from Headwaters. The Saros fitting code checks the result against the Truss model digest. The published weights never initialize a fit. [Sandglass](sandglass.py) accumulates the contact potential's normal equations on the training set. It reconstructs each of the five fold fits as a check. The full fit uses each training case once. The final orientation selectors use only predictions made outside each case's own training fold.
+
+[Ballast](ballast.py) packages the input to the three shared fits from the training measurements. It needs the original nested `tandem` feature and label records in `TRAIN`. The staged directory contains the first search coordinates, the second search features and distances, and one excluded orientation list per training case. The second command runs after replay on the Linux worker. Give it that directory, the training handoff and replay records. The calculations use the original precision, chunk sizes and summation order.
+
+```sh
+model ballast stage "$KIT" "$R" "$TRAIN" "$R/ballast"
+model ballast refit "$KIT" "$R/ballast" "$R/replay" "$R/base-fit" --workers "$WORKERS"
+cmp "$R/base-fit/base.json" docking/keystone/truss.json
+```
+
+Return `base-fit` to the training directory before fitting the other terms.
+
+```sh
+model fit_saros "$KIT" "$R" "$R/replay-input" "$R/replay" "$R/refit" --control "$TRAIN"
+```
+
+`fit_saros` writes `model.json` and three receipts for training, inference source files and replay. The release stores the model in `docking/saros` and the receipts in `research/armillary/evidence`. Machine-specific differences in fitted floating-point values are possible. The archive checksum fixes the model that ran in evaluation.
+
+### Rebuild the evaluated archive
+
+These commands do not run a new evaluation. The first needs the release source and the standard library. The second needs Git history that contains the frozen commit.
+
+```sh
+python3 -BS -m research.tributary.snapshot saros saros.tar
+commit=$(python3 -c 'import json; print(json.load(open("research/armillary/evidence/freeze.json"))["commit"])')
+python3 -BS -m research.armillary.validation.freeze build/saros-rebuilt --revision "$commit"
+cmp saros.tar build/saros-rebuilt/saros.tar
+```
+
+To try this archive on a single example, unpack it in a new directory, use the [pinned Linux inference packages](validation/infer-linux.lock) and run the three build commands above. The standalone command takes the same arguments as [the full package](../../docs/command-reference.md#saros).
+
+### Check validation
+
+The [frozen decision rule](RELEASE.md) compares Saros and Truss on the same cases, with every failure included. The Headwaters custodian separates the inputs from the scoring key. The [runner](validation/runner.py) checks the input digests on a fresh CPU worker. It runs twelve concurrent commands under an unprivileged account. The launcher denies network access and restricts the files a command can read. The timeout is 300 seconds per invocation. The custodian seals all returned outputs before scoring the first pose of each query. [Evaluation protocol](https://github.com/slavanaprienko/docking-benchmarks/blob/headwaters-v1.0.0/docs/headwaters.md)
+
+```sh
+python -m research.armillary.receipt
+```
+
+This check verifies the archive, coefficient counts and training provenance. It independently recomputes the validation results and paired intervals from anonymous group totals. Validation intervals use the custodian's Python random generator with seed 17 and 10,000 draws of protein groups. The training-fold tables use NumPy with the same seed and number of draws. The program checks the outcome of the rule whether the candidate passed or failed.
+
+### Instructions for a Headwaters custodian
+
+The public recount above needs no private inputs. These commands document the single submission on the private validation split. Reserve the scoring key for a separate host. The prediction host runs Ubuntu 24.04 x86-64 with Python 3.12, development headers, a C++17 compiler, `uv` and Linux Landlock. Place the pinned `reader.py`, `worker.py` and `validation.zip` in `/work/inputs`. Give the worker only these three files and `saros.tar`.
+
+```sh
+mkdir /work/frozen
+tar xf saros.tar -C /work/frozen
+cd /work/frozen
+chmod 0555 /work/inputs
+chmod 0444 /work/inputs/*
+bash research/armillary/validation/setup.sh
+setpriv --reuid=nobody --regid=nogroup --clear-groups --no-new-privs \
+    env -i PATH=/usr/bin:/bin LANG=C.UTF-8 /usr/bin/python3 -B \
+    -m research.armillary.validation.runner
+```
+
+Return `/work/results/saros` to the custodian as `V`. Set `HEADWATERS` to the benchmark checkout at commit `0269e26500761a8e5057b8cf3cddfdf4036a3ce3`. Use `PACKET` for the validation ZIP path and `KEY` for its private scoring key archive. Seal the predictions before transferring them to the scoring host. Run the second command in the pinned Headwaters environment there. Return `scores` to the custodian. For the last command, set `TRUSS_VAL` to the archived [Truss validation](../keystone/REPRODUCE.md#validate-before-release) directory, and `JADE_VAL` to the earlier validation workspace with the Jade and control records.
+
+```sh
+bash "$HEADWATERS/headwaters.sh" seal "$PACKET" "$V/predictions" "$V/seal.json"
+WORKERS=14 HW_PREFIX=/opt bash "$HEADWATERS/headwaters.sh" score \
+    "$PACKET" "$KEY" "$V/predictions" "$V/seal.json" "$V/scores"
+PYTHONPATH="$HEADWATERS" python3 -BS -m research.armillary.validation.report \
+    "$V" "$TRUSS_VAL" "$JADE_VAL" research/armillary/evidence/freeze.json > validation-report.json
+```
+
+The report checks the prediction manifest, scoring configuration and matched controls. It retains anonymous group counts and the decision. Never retry a failed validation with a modified candidate.

@@ -6,11 +6,63 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from research.armillary import receipt
+from research.armillary import publication, receipt
 from research.armillary.validation import freeze
 
 
 class Qualification(unittest.TestCase):
+    def test_frozen_and_package_environments_match_replay(self):
+        root = Path(__file__).resolve().parents[1]
+        manifest = root / freeze.ENVIRONMENT
+        self.assertIn(freeze.ENVIRONMENT, freeze.FILES)
+        self.assertEqual(
+            manifest.read_bytes(),
+            (root / "research/rapids/train-linux.lock").read_bytes(),
+        )
+        self.assertIn(
+            f"dir={manifest.relative_to(root).parent}",
+            (manifest.parent / "setup.sh").read_text(),
+        )
+
+        def pinned(path):
+            out = []
+            for line in path.read_text().splitlines():
+                line = line.partition("#")[0].strip()
+                if line.startswith("-r "):
+                    out.extend(pinned(path.parent / line[3:]))
+                elif line:
+                    out.append(line.split()[0])
+            return sorted(out)
+
+        self.assertEqual(
+            pinned(manifest), pinned(root / "docking/saros/requirements.txt")
+        )
+        self.assertIn("scipy==1.13.1", pinned(manifest))
+
+    def test_paired_timing_table_rejects_inconsistent_ratio(self):
+        record = dict(replayed=4719, comparisons=250, smoke=False, threads=1)
+        record["timings"] = {
+            k: dict(
+                n=n,
+                truss=dict(mean=3, median=2, p90=5),
+                saros=dict(mean=9, median=8, p90=12),
+                ratio=3,
+                interval=[2, 4],
+            )
+            for k, n in (("groups", 92), ("random", 160))
+        }
+        self.assertIn("| Saros | 9.00 s | 8.00 s |", publication.timing(record))
+        record["timings"]["groups"]["ratio"] = 1 / 3
+        with self.assertRaisesRegex(ValueError, "paired timing"):
+            publication.timing(record)
+
+    def test_publication_checks_direction_and_preserves_small_changes(self):
+        self.assertEqual(
+            publication.change_in_points(1.3, -0.0029, 3.21), "+1.30 [−0.003, +3.21]"
+        )
+        summary = publication.development(receipt.FOLDER)
+        self.assertIn(summary, (receipt.FOLDER.parent / "README.md").read_text())
+
     def test_strict_gain_and_redocking_floor(self):
         tie = (Fraction(7, 10), Fraction(7, 10))
         up = (Fraction(701, 1000), tie[1])

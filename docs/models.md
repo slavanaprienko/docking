@@ -2,6 +2,12 @@
 
 [Trim CPU engine](../docking/refine/README.md) · [Mooring GPU engine](../docking/gpu/README.md) · [Benchmark results](../benchmarks/trim/COMPARISON.md) · [Reproduce the comparison](../benchmarks/trim/README.md)
 
+## Saros
+
+[Saros](../research/armillary/METHODS.md) accepts the same receptor, query conformer and numerical box as Truss. It runs up to 18 searches, varying the initial conformer and random seed. Three scoring rules vote on the orientation of the ligand. A final coordinate adjustment combines nearby alternatives while preserving the ligand's bond lengths. Saros runs on one CPU thread.
+
+The [model file](../docking/saros/model.json) contains 3,989 fitted values. The 999 Truss coefficients are included in that count. Another 1,944 describe how contacts change when the ligand moves. The three scoring rules use 330, 358 and 358 values. All searches share the same weights. [Component comparisons](../research/armillary/README.md) · [Run Saros](workflows.md#saros-cpu-docking)
+
 ## Truss
 
 [Truss](../research/keystone/README.md) keeps up to 960 candidates from six CPU searches in a numerical box. It ranks contacts, surface coverage, directional polar interactions and the cost of accommodating each pose in the receptor. It then adjusts the ligand coordinates and compares up to five refined poses.

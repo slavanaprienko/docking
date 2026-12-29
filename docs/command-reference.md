@@ -1,12 +1,24 @@
 # Command reference
 
+## Saros
+
+```sh
+./bin/docking saros protein.pdb query.sdf box.json pose.sdf
+```
+
+Saros docks one ligand in a known pocket on one CPU thread. Supply a receptor PDB without the query or reference ligand, a single connected 3D query conformer in SDF and a JSON search box. The box is `[[x, y, z], [dx, dy, dz]]` in ångströms. Give the center and full side lengths in the receptor coordinate frame.
+
+Saros generates alternative conformers from the query and returns one ranked pose in a new SDF. The output contains the heavy-atom graph and the properties `engine=saros` and `rank=1`. It has no predicted affinity or calibrated confidence. The standalone command `./bin/saros` takes the same four arguments.
+
+[Install the CPU extensions](installation.md#install-the-box-only-cpu-engines) · [Run the example](workflows.md#saros-cpu-docking) · [Training comparisons](../research/armillary/README.md)
+
 ## Truss
 
 ```sh
 ./bin/docking truss protein.pdb query.sdf box.json pose.sdf
 ```
 
-Use the [Truss and Jade environment](installation.md#install-truss-and-jade-in-a-full-download). The [four file arguments](#jade) have the same meaning in both engines. Truss runs six searches on one CPU thread and writes one pose. Its standalone command, `./bin/truss`, accepts the same four paths. Choose a new output file in an existing directory.
+Use the [Truss and Jade environment](installation.md#install-the-box-only-cpu-engines). The [four file arguments](#jade) have the same meaning in both engines. Truss runs six searches on one CPU thread and writes one pose. Its standalone command, `./bin/truss`, accepts the same four paths. Choose a new output file in an existing directory.
 
 Supply the receptor without the query or a reference ligand. Truss reads one connected 3D query conformer and can generate three alternatives. It uses the numerical box to locate the site. The `--explain` and `--model` options belong to Jade.
 
@@ -18,7 +30,7 @@ Supply the receptor without the query or a reference ligand. Truss reads one con
 ./bin/docking jade protein.pdb query.sdf box.json pose.sdf --explain decision.json
 ```
 
-Use the [Jade environment](installation.md#install-truss-and-jade-in-a-full-download). The standalone `./bin/jade` command accepts the same arguments. Each invocation processes one molecule on one CPU thread.
+Use the [Jade environment](installation.md#install-the-box-only-cpu-engines). The standalone `./bin/jade` command accepts the same arguments. Each invocation processes one molecule on one CPU thread.
 
 | Argument | Meaning |
 |---|---|

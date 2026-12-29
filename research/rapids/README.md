@@ -25,7 +25,7 @@ Mean times on the shared timed cases ranged from 1.71 to 1.89 seconds per Jade c
 
 ## Dock a molecule
 
-The [full downloads](../../docs/installation.md#install-truss-and-jade-in-a-full-download) include the compiled search module. For a source build on macOS, use the [portable requirements](../../docs/installation.md#build-truss-and-jade-from-source). For the exact Linux x86-64 study dependencies, use Python 3.12 and a C++17 compiler. Start in the repository root and install the pinned packages in a clean environment.
+The [full downloads](../../docs/installation.md#install-the-box-only-cpu-engines) include the compiled search module. For a source build on macOS, use the [portable requirements](../../docs/installation.md#build-the-box-only-cpu-engines-from-source). For the exact Linux x86-64 study dependencies, use Python 3.12 and a C++17 compiler. Start in the repository root and install the pinned packages in a clean environment.
 
 ```sh
 python3.12 -m venv .venv-jade

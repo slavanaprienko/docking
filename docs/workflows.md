@@ -4,6 +4,7 @@ Run the examples from the checkout after [installation](installation.md). Use a 
 
 | Inputs | Workflow |
 | --- | --- |
+| One query and a known pocket, with more time for conformer sampling | [Saros](#saros-cpu-docking) |
 | A receptor PDB, one 3D query SDF and a numerical box | [Truss](#truss-cpu-docking) |
 | The same inputs with a shorter runtime or a score breakdown | [Jade](#jade-cpu-docking) |
 | One query and a numerical box, with a score you can inspect | [Plumbline CPU](#plumbline-cpu-docking) |
@@ -16,9 +17,21 @@ Run the examples from the checkout after [installation](installation.md). Use a 
 | Known binders, or measured assay controls | [Ligand-based screening](#rank-with-known-binders) or [held-out assay ranking](#rank-an-unlabeled-library-with-measured-controls) |
 | Co-crystals and measured active and inactive controls | [Qualify a campaign](#fit-and-qualify-a-pocket-campaign) |
 
+## Saros CPU docking
+
+[Install the CPU extensions](installation.md#install-the-box-only-cpu-engines). The query supplies chemical identity and an initial conformation. Saros can generate several other low-energy conformers before searching the pocket. It uses only the numerical box to locate the binding site.
+
+```sh
+mkdir saros-result
+./bin/docking saros examples/jade/receptor.pdb examples/jade/query.sdf \
+  examples/jade/box.json saros-result/pose.sdf
+```
+
+To use your own pocket, replace the three example paths. If you have a reference ligand, you can calculate the box from its coordinates, then remove the ligand from the receptor. The reference molecule is absent from the search and scoring steps. Use [Trim](#trim-cpu-docking) to dock with the reference ligand as a structural template.
+
 ## Truss CPU docking
 
-This example docks benzamidine in trypsin. [Install the CPU extensions](installation.md#install-truss-and-jade-in-a-full-download) and activate the environment. For a source checkout, [compile all four](installation.md#build-truss-and-jade-from-source).
+This example docks benzamidine in trypsin. [Install the CPU extensions](installation.md#install-the-box-only-cpu-engines) and activate the environment. For a source checkout, [compile the required extensions](installation.md#build-the-box-only-cpu-engines-from-source).
 
 ```sh
 mkdir truss-result
@@ -26,11 +39,11 @@ mkdir truss-result
   examples/jade/box.json truss-result/pose.sdf
 ```
 
-Open `truss-result/pose.sdf` and `examples/jade/receptor.pdb` in the same viewer without realigning them. The conformer came from SMILES. The box supplies the binding site. To compare both engines on identical inputs, run the Jade example below.
+Open `truss-result/pose.sdf` and `examples/jade/receptor.pdb` in the same viewer without realigning them. The conformer came from SMILES. The box supplies the binding site. To compare Truss and Jade on identical inputs, run the Jade example below.
 
 ## Jade CPU docking
 
-Activate the [Jade environment](installation.md#install-truss-and-jade-in-a-full-download). This example docks benzamidine into trypsin. Use an empty output directory so that the files from the run stay together.
+Activate the [Jade environment](installation.md#install-the-box-only-cpu-engines). This example docks benzamidine into trypsin. Use an empty output directory so that the files from the run stay together.
 
 ```sh
 mkdir jade-result

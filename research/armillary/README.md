@@ -4,6 +4,25 @@
 
 [Run Saros](../../docs/workflows.md#saros-cpu-docking) · [How it works](METHODS.md) · [Reproduce the study](REPRODUCE.md) · [Selection criteria](RELEASE.md) · [Results CSV](evidence/study.csv)
 
+## Validation on 607 cases
+
+We froze Saros after choosing a single configuration on the training folds. It passed the [validation rule](RELEASE.md#validation-then-test). The group mean gives each protein group the same weight. The interval describes the change in that mean from Truss. We resampled the groups in pairs, keeping both predictions for each case together.
+
+| Headwaters validation | Groups | Saros hits | Truss hits | Saros mean | Truss mean | Change in points (paired 95% interval) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Cross-docking | 22 | 268/366 | 256/366 | 75.55% | 70.82% | +4.73 [+0.58, +10.88] |
+| Redocking | 41 | 200/241 | 195/241 | 77.06% | 73.58% | +3.48 [−2.14, +10.14] |
+
+**Cross-docking.** Saros recovered 18 poses that Truss missed and lost six that Truss recovered. That changed the result in eight groups, with gains in six and losses in two. The other 14 had the same hit count. Removing one group at a time left a gain between 2.24 and 5.10 points. The gain was 5.48 points with the three single-case groups removed. At 1 Å, Saros recovered 120 valid poses and Truss recovered 114.
+
+**Redocking.** Saros gained 12 cases and lost seven. At 1 Å, it recovered 134 valid poses, up from 115. The interval for the change in the 2 Å group mean includes zero.
+
+All 607 commands returned a pose. Of those, 603 passed all 20 physical checks. Every one of the 468 first poses within 2 Å passed. A procedure that only repaired physically invalid near-native poses would have recovered no additional validation cases.
+
+The cross-docking calls averaged 24.11 seconds and the redocking calls averaged 25.13. We ran up to 12 commands at a time on an AMD EPYC 7713. Use the [same-machine comparison](#how-much-extra-cpu-time-did-saros-use) for relative cost.
+
+[Model freeze](evidence/freeze.json) · [Anonymous group counts, timing and decision](evidence/validation.json) · [Check the arithmetic](REPRODUCE.md#check-the-published-results)
+
 ## What made the biggest difference?
 
 On the five purged **Headwaters training folds**, Saros recovered **109 more valid first poses** than [Truss](../keystone/README.md) in 3,521 cross-docks. Changing how we score and adjust the poses from the original six searches accounted for 80 of those additional hits. Starting more searches from different ligand conformations and random seeds added another 29. The extra searches had a larger effect at the stricter 1 Å threshold, where they contributed 52 of the 95 additional hits.

@@ -2681,5 +2681,25 @@ class CapellaTest(unittest.TestCase):
                     self.assertIs(refs["alternative." + key], c[key])
 
 
+class AurigaTest(unittest.TestCase):
+    def test_collapse_repeated_extra_searches(self):
+        from research.armillary import auriga
+
+        self.assertEqual(auriga.unique("orcd", False, ""), "orcd")
+        self.assertEqual(auriga.unique("orcd", True, "r"), "or")
+        self.assertEqual(auriga.unique("od", False, "c"), "oc")
+        self.assertEqual(auriga.unique("ocd", False, "r"), "orc")
+        self.assertEqual(auriga.unique("ocd", True, "c"), "or")
+        self.assertEqual(auriga.unique("ocd", True, ""), "ord")
+        with self.assertRaises(ValueError):
+            auriga.unique("cd", False, "")
+        names = auriga.counts()
+        self.assertEqual(len(names), 21)
+        self.assertEqual(max(names.values()), 4094)
+        for method, width in auriga.BUDGET.items():
+            for key in ("od", "ocd", "orcd"):
+                self.assertEqual(names[method + "." + key], width)
+
+
 if __name__ == "__main__":
     unittest.main()

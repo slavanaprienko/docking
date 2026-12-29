@@ -538,12 +538,29 @@ then
 fi
 ```
 
+## Test a second independent set of conformers
+
+[Auriga](AURIGA.md) adds a second set of conformers to the existing search budget comparison. `capella` verifies that regenerating the first set gives the recorded counts. It schedules the longest queries first and can resume a partial job with `--resume`. `auriga` verifies five first-pose controls per case. The suffixes `od`, `ocd` and `orcd` indicate up to 12, 18 and 24 searches respectively. The letter `d` denotes the new conformer set.
+
+```sh
+model capella "$KIT" "$R" "$R/capella" --workers "$WORKERS"
+model auriga "$KIT" "$R" "$R/auriga" --workers "$WORKERS"
+score ruler "$KIT" "$R" "$R/auriga" "$R/auriga-dist" --workers "$WORKERS"
+model umbriel "$KIT" "$R" "$R/auriga" "$R/auriga-dist" "$R/auriga-stats.json" \
+    --controls agree smooth majority residual joint --out "$R/hairspring-auriga"
+if test -f "$R/hairspring-auriga/manifest.json"
+then
+    score daybreak "$KIT" "$R" "$R/hairspring-auriga" "$R/auriga-checks" --workers "$WORKERS"
+    model daybreak "$KIT" "$R" "$R/hairspring-auriga" "$R/auriga-checks" --analysis "$TRAIN" hairspring-auriga
+fi
+```
+
 ## Verify that the comparisons are complete
 
 `pennant` checks the numerical criteria against the anonymous counts and then verifies each eligible row against the original physical comparison. It requires every study above, including all trials that advanced to physical checks. The output records an empty selection if no model qualifies. Run this on the model worker before opening validation.
 
 ```sh
-model pennant "$KIT" "$R" "$R/selection.json" --add bluehour moonbow
+model pennant "$KIT" "$R" "$R/selection.json" --add bluehour moonbow auriga
 ```
 
 ## Recount the tables without structures

@@ -11,3 +11,9 @@ The distance to one aromatic carbon cannot tell us whether one ring faces the ed
 * Retain the masked atom comparison as a separate experiment. If atom and group measurements improve different decisions, test their combination with the same exclusions. A combined fit must count all its coefficients.
 
 Only the five purged Headwaters training folds may supply data. Every assessment uses the [original criterion](PLAN.md), with failures in the denominator. Keep all trials in the record.
+
+## Follow-up after observing both experts
+
+The nine-orientation ring comparison rescued 48 cases and lost 29 against Truss. The Oriel comparison with occupancy rescued 24 and lost 14. Both used a margin of 1.25. Only five rescues and three losses coincided. If we had the answer in advance, we could recover 2,201 cases by picking among these two winners and Truss. That is still short of the 2,240 cases required for validation. We will let both sets of measurements influence **every orientation** instead.
+
+Coronet tests two rules on the same five or nine poses. Average the logits from the two previously trained models, or refit one linear comparison on the union of their observations. The average can be folded into one coefficient vector at deployment. Count every fitted value in the two separate models here, sharing only the initial score, motion and fallback. Use the same first-versus-other and all-pairs objectives and the same three margins as the separate experiments. Check the archived picks of both separate models, down to every case, before evaluating a combination. Use only the training partitions and compare the stronger two pieces to the combination under the original verifier.

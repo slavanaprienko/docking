@@ -625,6 +625,47 @@ class ApsisTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 h.valid(copy, [100])
 
+    def test_transfer_keeps_group_and_case_leaders_and_compact_control(self):
+        from research.armillary.solstice import pick
+
+        candidates = {
+            "group": (9, 0.74, 2301),
+            "count": (11, 0.67, 2001),
+            "small": (10, 0.70, 609),
+            "big": (10, 0.70, 2301),
+            "tiny": (9, 0.68, 609),
+        }
+
+        def decide(names):
+            v = {
+                "vote." + k: dict(cross=dict(hits=h, group=g))
+                for k, (h, g, n) in names.items()
+            }
+            return pick(v, {k: n for k, (h, g, n) in names.items()})
+
+        self.assertEqual(
+            decide(candidates), dict(cases="count", groups="group", compact="small")
+        )
+        del candidates["count"]
+        self.assertEqual(decide(candidates)["cases"], "small")
+
+    def test_a_physical_recount_rejects_a_duplicate_case(self):
+        from research.armillary import daybreak
+
+        rows = [dict(sha256="abc", positions=2), dict(sha256="def", positions=2)]
+        verdicts = [
+            dict(
+                index=i,
+                source=item["sha256"],
+                physical=1,
+                answers=[[1.0, 0], [3.0, None]],
+            )
+            for i, item in enumerate(rows)
+        ]
+        daybreak.filecheck(dict(physical=2), rows, verdicts)
+        with self.assertRaises(ValueError):
+            daybreak.filecheck(dict(physical=2), rows, 2 * verdicts[:1])
+
 
 @unittest.skipUnless(
     find_spec("research.armillary._parhelion")

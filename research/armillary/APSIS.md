@@ -1,0 +1,12 @@
+# Can a different score help before the shortlist is cut?
+
+The six trained scoring and ranking experiments so far concentrate on poses that survived the first cut. The raw placement archives show a second opportunity. The six searches supply at least one placement within 2 Å for 3,333 of 3,521 cross-docks. The existing score keeps such a placement in its best 48 for 2,994. Choosing the highest spatial vote recovers 2,051 by geometry at that stage. These figures describe geometric coverage before the motion field. They say nothing about the physical quality of the other placements.
+
+## Apsis
+
+The released score fits a linear regression to relative geometric quality across a complete search. For a new empirical potential we will try an alternative question. Given the orientations with scores high enough to compete, how much probability does the model assign to useful placements? We can train on high-ranking mistakes and properly oriented poses of the same ligand. This changes which modes are proposed for refinement. A second selector that sees only the existing finalists cannot make this change.
+
+* Preserve all six lists and use all original cases. A first experiment holds the 609 physical terms fixed. Use the training side of each purge to form the conditional alternatives, normalize by feature variation there and fit one new vector. Test a soft distribution over hits and an objective rewarding the probability mass on *any* good pose. Evaluate single placements and neighborhood support separately.
+* A second experiment changes which information the score uses. Consider the chemically compatible probe positions in the empty receptor, the distance distributions of specific contact types and the environment of the ligand atom. Include a shape-only control. Use a common training-only screen before deciding whether these terms justify their cost at inference.
+* Mining mistakes can exploit the permitted training answers. The independent predictions must apply the resulting score to the *entire* unlabeled search pool. Never select candidates from the check fold with a fit that includes that fold or any of its purged neighbors.
+* Preserve a separate table of geometric diagnostics. For any retained procedure run the complete decision, adjustment and physical checks. Keep candidates and outcomes that fail. Use the same [release criteria](PLAN.md). A score needs to improve both the group average and the number of cases. We will not trigger validation from a geometric improvement alone.

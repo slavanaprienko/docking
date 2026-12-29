@@ -67,29 +67,59 @@ def gather(root, names):
     return dict(schema=1, groups=groups, rows=entries)
 
 
+def raw_geometry(root):
+    """The unadjusted reference pose is Reach's top spatial vote."""
+    source = load(root / "eclipse.json")
+    choices = load(root / "eclipse-pred.json")
+    require(
+        source["predictions"] == digest(choices)
+        and choices["sealed"] == digest(choices["choices"])
+    )
+    bands = load(root / "analysis/bounds.json")["groups"]
+    rows = []
+    for k, record in source["geometry"].items():
+        kind = "first" if k.startswith(("score.", "vote.")) else "coverage"
+        rows.append(
+            dict(
+                study="geometry",
+                method=k,
+                kind=kind,
+                paired={t: record[t]["paired"] for t in bands},
+            )
+        )
+    return dict(
+        schema=1, groups=bands, poses=source["poses"], endpoint="geometry", rows=rows
+    )
+
+
 def pct(v):
     return round(100 * float(v), 6)
 
 
-def recap(store):
-    """Recompute the complete comparison without molecules, fitted weights or case IDs."""
+def recap(store, *, raw=False):
+    """Recompute each comparison without structures, weights or case IDs."""
+    control = ("geometry", "vote.reach") if raw else ("bounds", "truss")
     ref = next(
-        r["paired"]
-        for r in store["rows"]
-        if r["study"] == "bounds" and r["method"] == "truss"
+        r["paired"] for r in store["rows"] if (r["study"], r["method"]) == control
     )
     require(
         len({(r["study"], r["kind"], r["method"]) for r in store["rows"]})
         == len(store["rows"])
     )
-    sizes = {"cross": (92, 3521, 2134), "redock": (145, 948, 706)}
+    sizes = {
+        "cross": (92, 3521, 2051 if raw else 2134),
+        "redock": (145, 948, 681 if raw else 706),
+    }
     bootstrap = {}
     for task, (count, n, base) in sizes.items():
         bins = np.array(store["groups"][task])
         require(
             bins.shape == (count, 2)
             and sum(bins[:, 0]) == n
+            and np.all(bins[:, 0] > 0)
+            and set(bins[:, 1]) == set(range(1, 6))
             and np.array(ref[task])[:, 0].sum() == base
+            and np.all(np.array(ref[task])[:, 2] == 0)
         )
         b = np.random.default_rng(17).integers(count, size=(10000, count))
         bootstrap[task] = (
@@ -99,6 +129,7 @@ def recap(store):
         row = {k: v for k, v in record.items() if k != "paired"}
         if row["kind"] == "prediction":
             require(0 < row["coefficients"] <= 4096)
+        passes = True
         for task in sizes:
             n, fold = np.array(store["groups"][task]).T
             old = np.array(ref[task])[:, 0]
@@ -134,16 +165,34 @@ def recap(store):
                 delta_low=pct(lo),
                 delta_high=pct(hi),
                 folds_up=sum(int(v > 0) for v in fold_effects),
+                groups_up=int((diff > 0).sum()),
+                groups_down=int((diff < 0).sum()),
+                singleton_net=int((hit - old)[n == 1].sum()),
+                other_delta_pp=pct(diff[n > 1].mean()),
             )
             details.update(
                 {f"fold_{k}_pp": pct(v) for k, v in enumerate(fold_effects, 1)}
             )
+            if raw:
+                details = {"within_2": details.pop("valid"), **details}
+            elif task == "cross":
+                passes = passes and rate.mean() >= 0.6725 and lo > 0
+            else:
+                passes = passes and rate.mean() >= 0.7027780818345601 - 0.02
             row.update({f"{task}_{k}": v for k, v in details.items()})
+        if not raw:
+            row["gate"] = (
+                row["kind"] == "prediction"
+                and row["cross_valid"] >= 2240
+                and row["cross_within_1"] >= 972
+                and bool(passes)
+                and row["cross_folds_up"] >= 4
+            )
         yield row
 
 
 def write_csv(path, store):
-    rows = list(recap(store))
+    rows = list(recap(store, raw=store.get("endpoint") == "geometry"))
     with path.open("x", encoding="utf-8", newline="") as out:
         w = csv.DictWriter(out, fieldnames=list(rows[0].keys()), lineterminator="\n")
         w.writeheader()
@@ -157,9 +206,10 @@ def run():
     p.add_argument("evidence", type=Path)
     p.add_argument("--build", type=Path)
     p.add_argument("--add", nargs="+", default=[])
+    p.add_argument("--geometry", action="store_true")
     a = p.parse_args()
     if a.build:
-        store = gather(a.build, a.add)
+        store = raw_geometry(a.build) if a.geometry else gather(a.build, a.add)
         with a.evidence.open("xb") as stream:
             stream.write(
                 gzip.compress(
@@ -170,7 +220,9 @@ def run():
                 )
             )
     with gzip.open(a.evidence, "rt") as f:
-        write_csv(a.csv, json.load(f))
+        store = json.load(f)
+        require(a.geometry == (store.get("endpoint") == "geometry"))
+        write_csv(a.csv, store)
 
 
 if __name__ == "__main__":

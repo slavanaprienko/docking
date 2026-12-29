@@ -1159,5 +1159,113 @@ class HorizonTest(unittest.TestCase):
         np.testing.assert_allclose(y[609:], rhs[609:] / 1.05, atol=1e-12)
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._libration"), "Build Libration first"
+)
+class LibrationTest(unittest.TestCase):
+    def setUp(self):
+        from types import SimpleNamespace
+
+        self.x = np.array(
+            [[0.0, 0.0, 0.0], [1.3, 0.0, 0.0], [1.6, 1.1, 0.0], [2.0, 1.4, 1.3]]
+        )
+        rec = np.zeros((4, 8))
+        rec[:, :3] = [
+            [0.2, 1.3, 3.8],
+            [0.4, 1.2, 5.0],
+            [2.3, -1.5, 2.8],
+            [-0.3, -1.7, -2.2],
+        ]
+        rec[:, 3] = [7, 2, 4, 1]
+        rec[2, 5] = 1
+        self.system = SimpleNamespace(
+            protein=rec,
+            ligand=np.column_stack((self.x, [1, 2, 3, 8])),
+            edges=[[1], [0, 2], [1, 3], [2]],
+            hinges=[[1, 2, 3, 0.5, 0.0, 3]],
+        )
+
+    def test_gradient_includes_force_on_neighbor(self):
+        from research.armillary import libration
+
+        f = libration.Potential(self.system)
+        value, grad = f.batch(self.x[None], True)
+        h = 1e-5
+        offsets = np.eye(self.x.size).reshape(-1, *self.x.shape) * h
+        plus, _ = f.batch(self.x + offsets, False)
+        minus, _ = f.batch(self.x - offsets, False)
+        np.testing.assert_allclose(
+            grad[0], (plus - minus) / (2 * h), atol=2e-8, rtol=3e-7
+        )
+        self.assertEqual(value.shape, (1, 1944))
+        self.assertEqual(len(libration.RADIAL), 1296)
+        far = f.batch(self.x[None] + 40, True)
+        self.assertEqual(np.count_nonzero(far[0]) + np.count_nonzero(far[1]), 0)
+
+    def test_covariance_and_same_metric_in_fit_and_movement(self):
+        from research.armillary import libration
+        from docking.tributary import eddy
+        from scipy.linalg import solve_triangular
+
+        f = libration.Potential(self.system)
+        rng = np.random.default_rng(907)
+        beta = rng.normal(0, 0.002, libration.WIDTH)
+        energy, _ = f.batch(self.x[None], False)
+        y = f.step(self.x, beta)
+        # Below the step limits, the displacement recovered from the full
+        # fitting design must give the exact step used at inference.
+        a, b = f.example(self.x, self.x)
+        _, chol, _ = libration.tangent(self.x, self.system.hinges)
+        delta = solve_triangular(chol.T, a @ beta)
+        np.testing.assert_allclose(
+            y, eddy.move(self.x, self.system.hinges, delta), atol=1e-11
+        )
+        np.testing.assert_array_equal(b, np.zeros_like(b))
+        q = eddy.rotation(np.array([0.5, -1.0, 0.37]))
+        p = self.system.protein
+        p[:, :3] = p[:, :3] @ q + 11
+        g = libration.Potential(self.system)
+        z = self.x @ q + 11
+        np.testing.assert_allclose(energy, g.batch(z[None], False)[0], atol=1e-11)
+        np.testing.assert_allclose(y @ q + 11, g.step(z, beta), atol=1e-11)
+
+    def test_malformed_graph(self):
+        from research.armillary import libration
+
+        self.system.edges[0] = [1, 1]
+        with self.assertRaises(ValueError):
+            libration.Potential(self.system)
+
+    def test_motion_examples_are_paired_and_nearby(self):
+        from research.armillary import epicycle, pendulum
+
+        rng = np.random.default_rng(91)
+        x = rng.normal(size=(5, 3))
+        points = np.asarray(list(pendulum.jitter(x, [], 80)))
+        self.assertEqual(points.shape, (13, 5, 3))
+        np.testing.assert_array_equal(points[0], x)
+        expected = points[0].mean(0)
+        for a, b in zip(points[1::2], points[2::2], strict=True):
+            np.testing.assert_allclose(((a + b) * 0.5).mean(0), expected, atol=1e-10)
+        values = np.array([5.0, 3.2, 4.0, 1.0, 2.0, 4.0] * 3)
+        ids = list(pendulum.take([3] * 6, values))
+        self.assertTrue((values[ids] < 3.5).all())
+        maps = np.array([np.arange(5), np.arange(5)[::-1]])
+        y = np.round(x[::-1], 4)
+        np.testing.assert_array_equal(epicycle.closest(y, y[::-1], maps, 0.0), y)
+        with self.assertRaises(ValueError):
+            epicycle.closest(y, y[::-1], maps[:1], 0.0)
+
+    def test_corrected_pose_budget(self):
+        from research.armillary import clockwork
+
+        counts = clockwork.budgets({"a": 1296, "b": 1944})
+        self.assertEqual(counts["eddy"], 999)
+        self.assertEqual(counts["a.1"], 2295)
+        self.assertEqual(counts["b.3"], 2943)
+        with self.assertRaises(ValueError):
+            clockwork.budgets({"c": 3100})
+
+
 if __name__ == "__main__":
     unittest.main()

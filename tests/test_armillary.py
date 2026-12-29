@@ -2133,5 +2133,36 @@ class GalileoTest(unittest.TestCase):
         np.testing.assert_array_equal(new_pick("agree", z, old, second), [1, 0, 0])
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._libration"), "Compile the optional contact potential"
+)
+class HalleyTest(unittest.TestCase):
+    def test_derivative_and_acceptance(self):
+        from research.armillary.halley import coverage, improve
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        rng = np.random.default_rng(783)
+        d = rng.uniform(0.2, 10.0, 7)
+        p = rng.dirichlet(np.ones(7))
+        x = rng.normal(size=(10, 3))
+        y = x + np.array([1.8, 0.1, 0])
+        xyz = np.stack((x, y))
+        s = SimpleNamespace(symmetry=[], hinges=[])
+        for fine in [False, True]:
+            _, w = coverage(d, p, fine)
+            v = [
+                (coverage(d - h, p, fine)[0] - coverage(d + h, p, fine)[0]) / (2.0e-6)
+                for h in 1.0e-6 * np.eye(len(p))
+            ]
+            np.testing.assert_allclose(v, w, atol=1.0e-8)
+            with patch("research.armillary.halley.step", return_value=x + 5):
+                self.assertIs(improve(s, None, xyz, np.array([0.2, 0.8]), x, fine), x)
+            with patch("research.armillary.halley.step", return_value=y):
+                self.assertIs(improve(s, None, xyz, np.array([0.2, 0.8]), x, fine), y)
+        with self.assertRaises(ValueError):
+            coverage(d, p * 0.5, False)
+
+
 if __name__ == "__main__":
     unittest.main()

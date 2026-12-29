@@ -1185,6 +1185,40 @@ class LibrationTest(unittest.TestCase):
             hinges=[[1, 2, 3, 0.5, 0.0, 3]],
         )
 
+    @unittest.skipUnless(find_spec("research.armillary._sundog"), "Build Sundog")
+    def test_response_in_the_ligand_frame(self):
+        from research.armillary import libration, gnomon
+        from docking.tributary import eddy
+
+        class IdentityGuard:
+            def retract(self, moved, tol):
+                return moved
+
+            def gap(self, x):
+                return 1.0
+
+        rng = np.random.default_rng(25)
+        beta = rng.normal(0, 0.04, libration.WIDTH)
+        classes = [np.arange(4) == i for i in range(4)]
+        before = gnomon.measure(
+            libration.Potential(self.system), self.x, beta, IdentityGuard(), classes
+        )
+        self.assertEqual(len(before), len(set(gnomon.COLUMNS)))
+        self.assertAlmostEqual(before[0], before[9] + before[10])
+        self.assertAlmostEqual(before[0], sum(before[2:9]))
+        self.assertAlmostEqual(before[9], sum(before[11:14]))
+        self.assertAlmostEqual(before[gnomon.COLUMNS.index("basin.retreat")], 0)
+        r = eddy.rotation(np.array([0.2, 0.7, 1.1]))
+        c = np.array([4.3, -3.7, 6.7])
+        rec = self.system.protein
+        rec[:, :3] = rec[:, :3] @ r + c
+        x = self.x @ r + c
+        self.system.ligand[:, :3] = x
+        after = gnomon.measure(
+            libration.Potential(self.system), x, beta, IdentityGuard(), classes
+        )
+        np.testing.assert_allclose(before, after, atol=2e-9)
+
     def test_gradient_includes_force_on_neighbor(self):
         from research.armillary import libration
 
@@ -1482,6 +1516,40 @@ class SyzygyTest(unittest.TestCase):
             np.testing.assert_allclose(both[:, col], check, atol=1e-9)
         with self.assertRaises(ValueError):
             syzygy.coupled(g, x.T @ y, h, center, 0.0, gamma)
+
+
+@unittest.skipUnless(find_spec("docking.tributary._rill"), "Build Rill")
+class ExactReplayTest(unittest.TestCase):
+    def test_unrounded_pose_match_and_protocol(self):
+        from research.armillary.reprise import common, identical
+
+        v = np.arange(30, dtype=float).reshape(2, 5, 3)
+        a = v[[1, 1, 0]]
+        self.assertEqual(identical(v, a), [1, 1, 0])
+        a[-1, 0, 0] += 1e-12
+        self.assertIsNone(identical(v, a))
+        self.assertIsNone(identical(v, v.astype("f")))
+        self.assertIsNone(identical(v, v[:, :-1]))
+        a[-1, 0, 0] = float("nan")
+        with self.assertRaises(ValueError):
+            identical(v, a)
+        baseline = {"predictions": 1, "writer": "original"}
+        self.assertTrue(common(baseline, dict(baseline, predictions=4)))
+        self.assertFalse(common(baseline, dict(baseline, writer="updated")))
+        self.assertFalse(common(baseline, dict(baseline, extra=2)))
+
+    @unittest.skipUnless(
+        find_spec("research.armillary._libration")
+        and find_spec("research.armillary._sundog"),
+        "Build Libration and Sundog",
+    )
+    def test_conservative_ring_choice(self):
+        from research.armillary.escapement import fixed
+
+        x = np.array([[1.25, 0.0, -np.inf], [1.26, 0.0, 1.1], [0.0, -1.0, 0.4]])
+        np.testing.assert_array_equal(fixed(x, np.array([1, 1, 0]), 1.25), [1, 0, 0])
+        with self.assertRaises(ValueError):
+            fixed(x, np.array([2, 1, 0]), 1.25)
 
 
 if __name__ == "__main__":

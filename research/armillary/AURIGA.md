@@ -1,0 +1,19 @@
+# Auriga · how much does a second set of conformers add?
+
+[Gemini](GEMINI.md) compared twelve searches with the same six original starts. In the other six, using new low-energy conformers instead of repeating the original ones increased the number of first poses within 2 Å by 20 to 36 across eight fixed scoring rules. All eight comparisons used the same new random seeds. This observation concerns geometric recovery on the training folds. It motivates one last sampling comparison.
+
+## Control the second six starts
+
+Keep the original six searches and the two Gemini blocks. Generate a second independent set of up to 24 conformers of the isolated ligand with RDKit, seed 46091. Use the same graph, stereochemistry checks, force-field optimization and five-unit energy window as before. Select at most six structures far from both the original starting shapes and the first set of selected conformers. Use the same fixed-fragment distance criterion, symmetry-aware shape comparison and energy penalty as Gemini. No protein coordinate or docking score can affect the choice.
+
+The new block uses the same six search seeds and roles as the two alternatives in Gemini. Reuse the repeat if no new shape exists. Collapse duplicate blocks, including both fallbacks. Verify that the first alternative still has the same shape count and that the score and search implementations are unchanged. Record the extra search and embedding costs separately.
+
+## Compare three fixed combinations
+
+1. Use the second alternative in place of the first, giving up to twelve searches.
+2. Replace the repeated starts in the three-block run with the new conformers, giving up to eighteen searches.
+3. Keep all four blocks, giving up to twenty-four searches.
+
+Pool placements before identifying orientations. Compare the original agreement, smooth and majority scores, plus the two-list residual vote and the joint probability score from [Twilight](TWILIGHT.md). The corresponding Gemini and Moonbow three-block pools are the five controls. Reproduce every control prediction before scoring. These comparisons keep the orientation score, final displacement and all fitted coefficients unchanged. Include no late combination, fitted router or additional tuning. The most expensive score uses 4,094 fitted values.
+
+Use only the same five purged training folds. Advance the case and group leaders improving both geometric measures over each control and every additional candidate able to pass the numerical minima. The [release criteria](RELEASE.md) apply to the same first pose after physical checks. Select once across the completed studies.

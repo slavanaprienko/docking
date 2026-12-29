@@ -2365,5 +2365,81 @@ class EligibilityOrderTest(unittest.TestCase):
         )
 
 
+class TwilightTest(unittest.TestCase):
+    def test_fingerprint_overlap_ignores_count_and_empty_matches(self):
+        from research.armillary import twilight
+
+        a = twilight.overlap([np.array([1, 1, 3]), np.array([3, 7]), np.array([], int)])
+        np.testing.assert_allclose(
+            a, [[1.0, 1 / 3, 0.0], [1 / 3, 1.0, 0.0], [0.0, 0.0, 0.0]]
+        )
+
+    def test_no_responses_from_omitted_records(self):
+        from research.armillary import rayleigh
+
+        rng = np.random.default_rng(28)
+        z = rng.normal(size=(4, 18, 358))
+        good = np.zeros((4, 18), bool)
+        good[:, [0, 1, 2, 9, 10]] = True
+        rel = rng.uniform(size=(4, 3, 18, 18))
+        x = z.copy()
+        x[~good] += 100.0
+        for tag in rayleigh.KINDS:
+            for n in rayleigh.LIMITS:
+                d, ok = rayleigh.features(z, good, rel, tag, n)
+                check, mask = rayleigh.features(x, good, rel, tag, n)
+                self.assertTrue(np.all(d[:, 0] == 0.0))
+                self.assertLessEqual(d.shape[-1] + rayleigh.BASE, 4096)
+                np.testing.assert_array_equal(ok, mask)
+                np.testing.assert_allclose(d[ok], check[ok])
+        a, _ = rayleigh.features(z, good, rel, "first", 5)
+        np.testing.assert_array_equal(a, z[:, :5] - z[:, :1])
+
+    def test_smooth_targets_preserve_duplicate_mass(self):
+        from research.armillary import rayleigh
+
+        d = np.array(
+            [[1.0, 1.0, 1.0, -1.0], [1.0, -1.0, -1.0, -1.0], [5.0, 4.0, 8.0, -1.0]]
+        )
+        ok = d >= 0
+        pair = np.full((3, 4, 4), 160.0)
+        pair[:, np.arange(4), np.arange(4)] = 0.0
+        pair[0, 0, 1] = pair[0, 1, 0] = 0.0
+        selected, y = rayleigh.targets(d, ok, pair, "balanced")
+        np.testing.assert_array_equal(selected, [True, False, False])
+        np.testing.assert_allclose(np.exp(y[0]), [0.25, 0.25, 0.5, 0.0])
+        with self.assertRaises(ValueError):
+            rayleigh.targets(d, np.ones_like(ok), pair, "balanced")
+
+    def test_scores_finite_for_mixed_orientation_counts(self):
+        from research.armillary import rayleigh
+
+        rng = np.random.default_rng(468)
+        z = rng.normal(size=(50, 18, 358))
+        mask = rng.random((50, 18)) > 0.40
+        mask[:, [0, 9]] = True
+        dist = rng.random((50, 18)) * 3
+        dist[~mask] = -1.0
+        state = rayleigh.Pairs(
+            z,
+            mask,
+            rng.random((50, 3, 18, 18)),
+            dist,
+            np.ones(50),
+            [],
+            [],
+            list(range(50)),
+        )
+        for name, n, goal in (("first", 5, "soft"), ("relative", 9, "balanced")):
+            rows = np.arange(45)
+            result = rayleigh.fit(state, rows, name, n, goal)
+            ix = np.arange(45, 50)
+            logits = rayleigh.predict(state, ix, result, name, n)
+            np.testing.assert_array_equal(
+                np.isfinite(logits), mask[ix][:, rayleigh.slots(name, n)]
+            )
+            np.testing.assert_array_equal(logits[:, 0], np.zeros(5))
+
+
 if __name__ == "__main__":
     unittest.main()

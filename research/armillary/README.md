@@ -43,6 +43,22 @@ The two-selector Halley recovered 98 cases Truss missed and lost 26. The corresp
 
 For [Twilight](TWILIGHT.md) we asked what the disagreement could buy. Of the [362 disagreements](evidence/dissent.json), Halley alone recovered 182 and Cassini alone recovered 180. Always choosing the correct pose when either succeeded would give 2,386 hits and a 70.45% group mean. That calculation uses the answer. The two original methods together would also exceed the coefficient budget. The joint experiment shares a selector across both lists and measures the actual first pose it returns.
 
+## What did the second ranking add?
+
+Twilight makes two lists of orientations from the **same six searches**. One list uses the original score. The other allows the ligand to move before scoring it again. A vote gives each list half the influence. The joint score instead considers all the orientations together and measures how strongly a position on one list is supported by the other.
+
+| Decision | Coefficients | Valid ≤2 Å / 3,521 | Valid ≤1 Å | Group mean | Change and 95% interval | Redocks / 948 |
+|---|---:|---:|---:|---:|---:|---:|
+| Truss | 999 | 2,134 | 972 | 63.25% | Control | 706 |
+| Original list, nine orientations | 3,301 | 2,219 | 1,003 | 64.43% | +1.18 [−1.55, +4.28] | 730 |
+| Second list, nine orientations | 3,911 | 2,224 | 1,021 | 65.81% | +2.56 [−2.22, +7.34] | 730 |
+| Vote across lists | 4,094 | 2,254 | 1,055 | 66.50% | +3.25 [−0.97, +7.50] | 725 |
+| Joint score | 3,968 | 2,261 | 1,008 | 65.61% | +2.36 [−1.44, +6.19] | 743 |
+
+The joint score recovered 207 cross-docks that Truss missed and lost 80. It also gained 50 redocks and lost 13. Its redocking group average rose from 70.28% to 73.76%, a gain of 3.48 points (paired 95% interval +0.42 to +6.68). The cross-docking gain was less certain. Both two-list methods improved the group average in all five folds, yet neither reached the required 67.25%. Removing the 18 groups with a single cross-dock reduced the vote's gain to 1.34 points.
+
+The two single-list rows use identical weighting and the same final correction. For the full comparison, filter [the table](evidence/study.csv) by `hairspring-bluehour`. We checked the physical validity of all promising poses from the six variants that advanced, with 15,751 distinct evaluations. The [geometric results](evidence/motion.csv) also include every variant screened out before physical checks.
+
 ## End-to-end CPU cost
 
 All 1,000 invocations produced the expected SDF byte for byte. We ran four commands on the same 250 training cross-docks. [The timing panels](REPRODUCE.md#audit-the-remaining-errors-and-measure-latency) overlap by two cases. Each invocation used one numerical thread. Seven ran concurrently on an AMD EPYC 7713. Times include starting Python, loading the model, reading the three prepared inputs, searching, refining and writing the first pose.

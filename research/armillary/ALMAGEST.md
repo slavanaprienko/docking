@@ -25,4 +25,3 @@ Use three starting decisions. Pleiades can choose from nine poses. Balance and P
 2. Concentrate the votes on rivals near the success boundary with a Gaussian of width 0.6 Å around 2 Å. Leave the initial pose its full weight.
 
 Project each displacement either onto the total set of permitted movements, onto rigid movements alone or onto internal rotations with the ligand's center and overall attitude held steady to first order. Test a half and a full step. Include separately the effect of running the clearance correction with no additional movement. Fit no additional parameters. Any selected result that passes the physical comparison must also retain performance at 1 Å to be considered for further development.
-

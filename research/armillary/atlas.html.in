@@ -119,7 +119,8 @@ const names = [...new Set(rows.map(r=>r.study))].sort();
 const size = 15;
 let task="cross", page=0, chosen, filtered=[], qualifiedOnly=false;
 const nQualified=rows.filter(r=>r.eligible).length;
-byId("qualifiedCount").textContent=count(nQualified)+" of "+count(rows.length)+" comparisons met every development criterion.";
+const distinct = new Set(rows.filter(r=>r.eligible).map(r=>JSON.stringify(r.repeated||[r.study,r.name])));
+byId("qualifiedCount").textContent=count(nQualified)+" of "+count(rows.length)+" rows qualified. After matching repeated controls, "+count(distinct.size)+" distinct recipes qualified.";
 byId("shortlist").disabled=nQualified===0;
 for (const name of names) byId("filter").add(new Option(label(name)+" ("+name+")",name));
 function write(id,s){ byId(id).textContent=s }
@@ -172,7 +173,8 @@ function detail(r) {
  const explain = !r.eligible && r!==base && missing>0
    ? " · "+count(missing)+" more cross-dock"+(missing===1?"":"s")+" needed for the 2 Å minimum."
    : "";
- write("qualification",status+explain);
+ const control = r.repeated ? " · Repeats "+label(r.repeated[0])+" / "+r.repeated[1]+"." : "";
+ write("qualification",status+explain+control);
  chart(r);
 }
 function render(){
@@ -184,7 +186,7 @@ function render(){
    const link=document.createElement("button");link.textContent=r.name;
    link.onclick=()=>{detail(r);render();byId("selected").focus();byId("selected").scrollIntoView({block:"nearest"})};
    first.append(link);
-   const note=document.createElement("small");note.textContent=r.study+(r.priority===1?" · Selected":r.eligible?" · Qualified":"");first.append(note);
+   const note=document.createElement("small");note.textContent=r.study+(r.repeated?" · Control":"")+(r.priority===1?" · Selected":r.eligible?" · Qualified":"");first.append(note);
    for(const v of [count(r.parameters),a.group_pct.toFixed(2)+"%",signed(a.delta_pp),count(a.valid),count(a.within_1),a.gain,a.loss,a.folds_up+"/5"])tr.insertCell().textContent=v;
  }
  write("range",filtered.length?(start+1)+"–"+stop+" of "+count(filtered.length)+" comparisons":"No matching methods");

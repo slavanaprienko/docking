@@ -2702,6 +2702,19 @@ class AurigaTest(unittest.TestCase):
 
 
 class PublicAuditTest(unittest.TestCase):
+    def test_repeated_controls_cannot_change_the_paired_counts(self):
+        from research.armillary import audit
+
+        key = "hairspring-auriga", "joint"
+        pair = audit.control(key)
+        self.assertEqual(pair, ("hairspring-moonbow", "joint.orc"))
+        self.assertIsNone(audit.control(("hairspring-auriga", "joint.orcd")))
+        row = dict(coefficients=3968, paired=dict(cross=[[2, 1, 0]]))
+        self.assertEqual(audit.repeated({key: row, pair: row}), 1)
+        changed = dict(row, paired=dict(cross=[[2, 0, 0]]))
+        with self.assertRaises(ValueError):
+            audit.repeated({key: changed, pair: row})
+
     def test_distance_is_only_an_upper_bound(self):
         from research.armillary import audit
 

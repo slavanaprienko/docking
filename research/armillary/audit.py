@@ -78,12 +78,46 @@ def compare(raw, filtered):
         )
 
 
+def control(key):
+    """The last sampling study repeats five earlier 18-search configurations."""
+    study, method = key
+    if study not in ("auriga", "hairspring-auriga"):
+        return None
+    if method in ("agree", "smooth", "majority"):
+        origin = "gemini"
+    elif method in ("joint", "residual"):
+        origin = "moonbow"
+    else:
+        return None
+    return (study.removesuffix("auriga") + origin, method + ".orc")
+
+
+def repeated(rows):
+    """Compare all five geometric controls and any repeated physical decisions."""
+    count = 0
+    for key, row in rows.items():
+        original = control(key)
+        if original is None or original not in rows:
+            continue
+        other = rows[original]
+        require(
+            row["coefficients"] == other["coefficients"]
+            and row["paired"] == other["paired"],
+            "Different outcomes for an identical search and score",
+        )
+        count += 1
+    return count
+
+
 def screen(data, motion, selected):
     groups = data["groups"]
     require(groups == motion["groups"], "Different groups")
     verified = {
         (u["study"], u["method"]): u for u in data["rows"] if u["kind"] == "prediction"
     }
+    raw = {(r["study"], r["method"]): r for r in motion["rows"]}
+    require(repeated(raw) == 5, "Missing original controls")
+    repeated(verified)
     truss = verified["bounds", "truss"]
     floor = mean(truss, groups, "redock") - Fraction(2, 100)
     require(
@@ -158,7 +192,11 @@ def audit(folder):
         and decision["source"] == sha(HERE / "pennant.py"),
         "Decision does not reproduce",
     )
+    distinct = {
+        control((r["study"], r["method"])) or (r["study"], r["method"]) for r in choices
+    }
     return {
+        "qualifying_recipes": len(distinct),
         "predictions": n,
         "possible_in_motion": count,
         "qualified": len(choices),

@@ -17,3 +17,16 @@ The new block uses the same six search seeds and roles as the two alternatives i
 Pool placements before identifying orientations. Compare the original agreement, smooth and majority scores, plus the two-list residual vote and the joint probability score from [Twilight](TWILIGHT.md). The corresponding Gemini and Moonbow three-block pools are the five controls. Reproduce every control prediction before scoring. These comparisons keep the orientation score, final displacement and all fitted coefficients unchanged. Include no late combination, fitted router or additional tuning. The most expensive score uses 4,094 fitted values.
 
 Use only the same five purged training folds. Advance the case and group leaders improving both geometric measures over each control and every additional candidate able to pass the numerical minima. The [release criteria](RELEASE.md) apply to the same first pose after physical checks. Select once across the completed studies.
+
+## How much extra sampling did each comparison buy?
+
+The second conformer generation supplied six starting shapes for 2,832 of the 4,469 queries. For 270 queries it gave no new shape. In that case the second set uses the original conformers with the repeat seeds. If the pool already contains that search, the selector sees it once.
+
+| Searches pooled before scoring | Code | Queries with 12 searches | With 18 | With 24 | Total placements |
+|---|---|---:|---:|---:|---:|
+| Original, repeat and first set | `orc` | 252 | 4,217 | 0 | 12,132,818 |
+| Original and second set | `od` | 4,469 | 0 | 0 | 8,245,122 |
+| Original and both sets | `ocd` | 204 | 4,265 | 0 | 12,175,009 |
+| Original, repeat and both sets | `orcd` | 204 | 114 | 4,151 | 16,001,320 |
+
+The last row added 3,868,502 placements to the first. The middle comparison, `ocd` against `orc`, tests whether replacing the repeat with new shapes helps at the same nominal search budget. The two conformer sets and the repeat use the same six random seeds. [Counting code](odometer.py)

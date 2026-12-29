@@ -57,6 +57,9 @@ def collect(store, rows):
             eligible=row["gate"],
             priority=qualified.get((row["study"], row["method"])),
         )
+        other = audit.control((row["study"], row["method"]))
+        if other is not None:
+            data["repeated"] = list(other)
         for task in TASKS:
             hits = [r[0] for r in record["paired"][task]]
             measures = {k: row[f"{task}_{k}"] for k in FIELDS}

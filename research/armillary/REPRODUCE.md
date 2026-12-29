@@ -548,12 +548,15 @@ model auriga "$KIT" "$R" "$R/auriga" --workers "$WORKERS"
 score ruler "$KIT" "$R" "$R/auriga" "$R/auriga-dist" --workers "$WORKERS"
 model umbriel "$KIT" "$R" "$R/auriga" "$R/auriga-dist" "$R/auriga-stats.json" \
     --controls agree smooth majority residual joint --out "$R/hairspring-auriga"
+model odometer "$KIT" "$R" "$R/odometer.json"
 if test -f "$R/hairspring-auriga/manifest.json"
 then
     score daybreak "$KIT" "$R" "$R/hairspring-auriga" "$R/auriga-checks" --workers "$WORKERS"
     model daybreak "$KIT" "$R" "$R/hairspring-auriga" "$R/auriga-checks" --analysis "$TRAIN" hairspring-auriga
 fi
 ```
+
+The second set of starting conformers is `d`. The search counts in `odometer.json` collapse any repeated block before summing the number of placements available for each decision. For the geometry comparisons the control is the three-block pool `orc` for the same scoring rule. The calculation checks that adding an exact duplicate leaves the distances unchanged.
 
 ## Verify that the comparisons are complete
 

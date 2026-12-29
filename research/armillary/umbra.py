@@ -19,7 +19,7 @@ from rdkit import Chem
 from docking.tributary.output import as_sdf
 from research.tributary.kit import Training, digest, sha, load, write
 from research.rapids.channel import measured
-from . import capsule
+from . import capsule, reseal
 
 
 @lru_cache(maxsize=1)
@@ -30,7 +30,14 @@ def state(kit, control):
     t = Training(kit)
     if t.provenance() != ctrl["data"]:
         raise ValueError("Unexpected training data")
-    return t, ctrl, make_evaluator()
+    writer = load(control.with_name("scoring.json"))
+    if (
+        writer["control"] != digest(ctrl)
+        or writer["source"] != sha(reseal.__file__)
+        or writer["poses"] != sha(control.with_name("archived.npz"))
+    ):
+        raise ValueError("Unknown scorer-side serialization")
+    return t, dict(ctrl, expected=writer["expected"]), make_evaluator()
 
 
 def score(job):
@@ -155,6 +162,8 @@ def run(kit, control, folder, out, workers, stream=False):
             source=sha(__file__),
             setup=digest(spec),
             config=poses.CONFIG_SHA256,
+            writer=sha(control.with_name("scoring.json")),
+            serializer=sha(reseal.__file__),
             evaluator=sha(poses.__file__),
             protocol=sha(protocol.__file__),
             fits=sha(out / "fits.jsonl"),
@@ -176,6 +185,8 @@ def read(folder, table, rows, *, check=False):
         and meta["setup"] == digest(load(table / "setup.json"))
         and meta[suffix] == sha(file)
         and meta["config"] == CONFIG
+        and meta["serializer"] == sha(reseal.__file__)
+        and meta["writer"] == sha(table.parent / "ephemeris/scoring.json")
         and meta["evaluator"] == EVALUATOR
         and meta["protocol"] == PROTOCOL,
         "Different evaluation",

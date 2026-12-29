@@ -10,15 +10,62 @@ import numpy as np
 from research.tributary.kit import Training, load, write, digest, sha
 from research.rapids.compare import checked
 from research.keystone import sheet
-from . import sundial, umbra, outcomes
+from . import sundial, umbra, outcomes, apogee, nadir
+import json
 from .samples import STUDY, require
+
+
+def independent(base, rows, old):
+    folder = base / "nadir"
+    meta = load(folder / "manifest.json")
+    distances, stamp = apogee.data(base, check=True)
+    require(
+        meta["source"] == sha(nadir.__file__)
+        and meta["geometry"] == stamp
+        and meta["table"] == digest(rows)
+        and meta["checks"] == sha(umbra.__file__)
+        and meta["scoring"] == sha(base / "ephemeris/scoring.json")
+        and meta["evaluator"] == umbra.EVALUATOR
+        and meta["config"] == umbra.CONFIG
+        and meta["protocol"] == umbra.PROTOCOL
+        and meta["verdicts"] == sha(folder / "verdicts.jsonl"),
+        "Different scoring provenance",
+    )
+    with (folder / "verdicts.jsonl").open() as f:
+        outcomes = sorted(map(json.loads, f), key=lambda r: r["index"])
+    for k, (v, d, o) in enumerate(zip(outcomes, distances, old, strict=True)):
+        require(
+            v["index"] == k
+            and v["source"] == d["source"]
+            and len(v["poses"]) == len(d["poses"]),
+            "Mismatched outcome source",
+        )
+        for j, (pair, r) in enumerate(zip(v["poses"], d["poses"], strict=True)):
+            if pair[1] == -1:
+                ref = o["evaluations"]["truss"]
+                require(
+                    abs(ref["rmsd"] - r) < 0.001 and ref["geometry"] == (r <= 2.0),
+                    "Different original choice",
+                )
+                v["poses"][j] = [ref["rmsd"], int(bool(ref["failed"]))]
+            else:
+                require(
+                    abs(r - pair[0]) <= 0.001 and (r <= 2.0) == (pair[0] <= 2.0),
+                    "Geometry mismatch",
+                )
+    return outcomes, stamp
 
 
 def verdicts(t, s, base, root):
     table = base / "azimuth"
     rows = load(table / "manifest.json")
     require(digest(rows) == s.header["input"], "Unmatched proposals")
-    labels, stamp = umbra.read(base / "umbra", table, rows["rows"], check=True)
+    prior = load(STUDY / "decision.json")["scores"]["truss"]["score"]
+    old, _ = checked(t, root / "truss-pb", None, expected=prior)
+    if s.header["criterion"] == "joint":
+        labels, stamp = umbra.read(base / "umbra", table, rows["rows"], check=True)
+    else:
+        labels, stamp = independent(base, rows, old)
     require(stamp == s.header["targets"], "Disconnected fitting outcomes")
     held = s.check
     hit = np.zeros((len(held), 17), bool)
@@ -33,8 +80,6 @@ def verdicts(t, s, base, root):
     for i, row in enumerate(labels):
         require(row["poses"][chosen[i]][1] is not None, "Unverified Truss first pose")
     idx = np.arange(len(held))
-    prior = load(STUDY / "decision.json")["scores"]["truss"]["score"]
-    old, _ = checked(t, root / "truss-pb", None, expected=prior)
     for i, item in enumerate(old):
         v = item["evaluations"]["truss"]
         require(

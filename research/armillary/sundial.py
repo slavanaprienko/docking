@@ -115,13 +115,18 @@ def align(origin):
     )
 
 
-def build(kit, base, out):
+def build(kit, base, out, proxy=False):
     with Training(kit) as t:
         root = base / "azimuth"
         ctrl, assignment, rows, _, proof = azimuth.verified(
             t, base, base / "equinox.json", root
         )
-        outcomes, stamp = umbra.read(base / "umbra", root, rows)
+        if proxy:
+            from . import apogee
+
+            outcomes, stamp = apogee.data(base)
+        else:
+            outcomes, stamp = umbra.read(base / "umbra", root, rows)
         n = sum(r["blocks"] for r in rows)
         m = sum(r["poses"] for r in rows)
         case = np.empty(n, int)
@@ -157,7 +162,11 @@ def build(kit, base, out):
                     choice[h] = row["choice"]
                 else:
                     require(len(pair) == 2, "Single exclusion in second stage")
-                    d[u:v], y[u:v] = decode(record[j : j + len(slots)])
+                    if proxy:
+                        d[u:v] = record[j : j + len(slots)]
+                        y[u:v] = (d[u:v] <= 2.0) & (x[u:v, 10] >= 0.75)
+                    else:
+                        d[u:v], y[u:v] = decode(record[j : j + len(slots)])
                     j += len(slots)
                 u = v
                 h += 1
@@ -165,6 +174,7 @@ def build(kit, base, out):
         require(h == n and u == m, "Incorrect table size")
         header = dict(
             source=sha(__file__),
+            criterion="RMSD and clearance" if proxy else "joint",
             data=t.provenance(),
             input=proof,
             targets=stamp,
@@ -239,4 +249,5 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("kit", "base", "out"):
         p.add_argument(name, type=Path)
+    p.add_argument("--proxy", action="store_true")
     build(**vars(p.parse_args()))

@@ -114,13 +114,13 @@ if __name__ == "__main__":
         "--csv", type=Path, help="New CSV path for the seven external panels"
     )
     p.add_argument(
-        "--check", action="store_true", help="Verify both tables in README.md"
+        "--check", action="store_true", help="Verify the Truss tables in RESULTS.md"
     )
     args = p.parse_args()
     study = load(EVIDENCE / "external.json")
     table = comparison(study)
     if args.check:
-        readme = (HERE.parents[1] / "README.md").read_text()
+        readme = (HERE / "RESULTS.md").read_text()
         if any(readme.count(t) != 1 for t in (test_table(), table)):
             p.error("Truss comparison is missing or out of date")
     elif not args.csv:

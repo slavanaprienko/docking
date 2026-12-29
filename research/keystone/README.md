@@ -4,7 +4,7 @@ Truss is a CPU docking engine for a known binding pocket. It takes a protein, on
 
 On the Headwaters release test, Truss recovered **361 of 600 cross-docks**, up from **302 for Jade**. Giving each protein group equal weight, recovery rose from **57.26% to 64.25%**. Truss took about five times as long in a separate comparison on the same CPU.
 
-[Where the gains came from](LITERATURE.md) · [Seven CPU benchmarks](external/README.md) · [128 annotated sources](READING.md) · [Training comparisons](evidence/trials.csv) · [Reproduce the study](REPRODUCE.md)
+[Release tables](RESULTS.md) · [Where the gains came from](LITERATURE.md) · [Seven CPU benchmarks](external/README.md) · [128 annotated sources](READING.md) · [Training comparisons](evidence/trials.csv) · [Reproduce the study](REPRODUCE.md)
 
 ## How often did the first pose match the experiment?
 
@@ -84,7 +84,7 @@ Two [later training studies](rivet/README.md) used the already saved three-searc
 
 ## Run one prediction
 
-The [full packages](../../docs/installation.md#install-truss-and-jade-in-a-full-download) include the compiled modules. For a source checkout, use Python 3.12 and a C++17 compiler. From the repository root, choose a new output path.
+The [full packages](../../docs/installation.md#install-the-box-only-cpu-engines) include the compiled modules. For a source checkout, use Python 3.12 and a C++17 compiler. From the repository root, choose a new output path.
 
 ```sh
 python3.12 -m venv .venv

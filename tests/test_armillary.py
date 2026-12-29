@@ -463,5 +463,118 @@ class PolarisTest(unittest.TestCase):
         self.assertAlmostEqual(sum(x[3]), 1.0)
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._meridian")
+    and find_spec("research.armillary._sextant")
+    and find_spec("docking.keystone._trellis"),
+    "Compile the optional physical feature extensions",
+)
+class ApsisTest(unittest.TestCase):
+    def test_fitting_screen_is_distinct_and_includes_the_best_misses(self):
+        from research.armillary import apsis
+
+        counts = np.arange(18, 24)
+        d = np.arange(float(counts.sum()))
+        z = d.copy()
+        k = apsis.screen(z, counts, d)
+        self.assertEqual(len(set(k)), apsis.WIDTH)
+        self.assertTrue(set(range(8)) <= set(k))
+        self.assertTrue(set(range(len(d) - 48, len(d))) <= set(k))
+        self.assertTrue(set(np.cumsum(counts) - counts) <= set(k))
+        d[0] = np.nan
+        with self.assertRaisesRegex(ValueError, "Invalid fitting"):
+            apsis.screen(z, counts, d)
+
+    def test_conditional_loss_with_several_good_placements(self):
+        from research.armillary import apsis
+
+        dist = np.array([[0.1, 1.2, 3.1], [2.05, 2.2, 2.4]])
+        y, w = apsis.case_targets(dist, np.array([1.0, 3.0]))
+        z = np.array([[1.1, 1.3, -0.7], [-1.1, 1.2, 2.5]])
+        for t in (0.0, 0.85, 1.0):
+            loss, grad = apsis.objective(z, y, w, t)
+            shifted, _ = apsis.objective(z + np.array([[-140.0], [32.0]]), y, w, t)
+            self.assertAlmostEqual(loss, shifted, places=10)
+            for i in range(len(z.ravel())):
+                h = np.zeros_like(z)
+                h.flat[i] = 1.0e-5
+                a = apsis.objective(z + h, y, w, t)[0]
+                b = apsis.objective(z - h, y, w, t)[0]
+                self.assertAlmostEqual((a - b) / 2.0e-5, grad.flat[i], places=7)
+
+    def test_shape_control_blinds_the_atom_types(self):
+        from research.armillary import apsis as a
+
+        r = np.random.default_rng(33)
+        data = dict(
+            core=r.uniform(size=(4, 609)).astype("f"),
+            extra=r.integers(0, 8, size=(4, a.END - 609)).astype("e"),
+        )
+        idx = np.array([0, 1, 3])
+        initial = {b: a.select(data, idx, b) for b in a.BLOCKS}
+        for b, x in initial.items():
+            self.assertEqual(x.shape, (3, a.dimensions(b)))
+        f = data["extra"][:, : a.RADIAL].reshape(4, -1, 9)
+        f[...] = f[:, ::-1, :].copy()
+        np.testing.assert_array_equal(initial["shape"], a.select(data, idx, "shape"))
+        self.assertFalse(
+            np.array_equal(initial["radial"], a.select(data, idx, "radial"))
+        )
+        self.assertLessEqual(a.END + 306 + 84, 4096)
+
+    def test_descriptor_record_checks_only_the_current_case(self):
+        from research.armillary import firmament
+
+        data = dict(core=np.zeros((5, 3)), extra=np.ones((5, 2)), runs=np.ones((2, 6)))
+
+        def record():
+            return firmament.record(data, 1, slice(2, 5))
+
+        old = record()
+        data["core"][1, 0] = 2
+        data["runs"][0, 1] = 1
+        self.assertEqual(record(), old)
+        data["extra"][4, 0] = 0
+        self.assertNotEqual(record(), old)
+
+    def test_deployed_linear_potential_matches_every_screen_design(self):
+        from research.armillary import apsis, heliograph
+
+        rng = np.random.default_rng(56)
+        data = dict(
+            core=rng.normal(size=(16, 609)).astype("f"),
+            extra=rng.normal(size=(16, 1692)).astype("e"),
+        )
+        span = np.arange(3, 10)
+        x = heliograph.components(data, span)
+        for name in apsis.BLOCKS:
+            b = rng.standard_normal(apsis.dimensions(name))
+            score = apsis.select(data, span, name) @ b
+            predicted = x @ heliograph.unpack(name, b)
+            np.testing.assert_allclose(predicted, score, atol=1.0e-9)
+
+    def test_geometry_check_rejects_bad_indices_and_repetitions(self):
+        from research.armillary import heliograph as h
+        from types import SimpleNamespace
+
+        s = SimpleNamespace(symmetry=np.arange(6)[None, :])
+        rng = np.random.default_rng(761)
+        points = rng.normal(size=(100, 6, 3))
+        z = rng.normal(size=100)
+        v = h.pick(s, points, z)[None, None, :]
+        self.assertEqual(v[0, 0, 0], np.argmax(z))
+        h.valid(v, [100])
+        for i, index in [
+            (0, 100),
+            (h.LAST, -1),
+            (3, v[0, 0, 0]),
+            (h.ENERGY, np.argmin(z)),
+        ]:
+            copy = v.copy()
+            copy[0, 0, i] = index
+            with self.assertRaises(ValueError):
+                h.valid(copy, [100])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2316,5 +2316,54 @@ class GeminiTest(unittest.TestCase):
         self.assertEqual(umbriel.select(rows, ["a"]), ["a.g", "a.n", "a.possible"])
 
 
+class EligibilityOrderTest(unittest.TestCase):
+    def test_avoid_rounding_group_averages(self):
+        from fractions import Fraction
+        from research.armillary import pennant
+
+        self.assertEqual(
+            pennant.order([[1, 0, 0], [1, 1, 0]], [[1, 2], [10, 4]]), Fraction(11, 20)
+        )
+        with self.assertRaises(ValueError):
+            pennant.order([[1, 0, 0]], [[1, 2], [10, 4]])
+
+    def test_only_complete_release_rows_compete(self):
+        from unittest.mock import patch
+        from research.armillary import pennant
+
+        rows = []
+        counts = []
+        for name, eligible, hits, total, strict, w in (
+            ("not_eligible", False, 2, 9, 4, 1),
+            ("many", True, 1, 9, 4, 8),
+            ("less_even", True, 1, 8, 4, 8),
+            ("expensive", True, 2, 5, 3, 9),
+            ("fewer", True, 2, 5, 2, 1),
+            ("small", True, 2, 5, 3, 8),
+            ("alternate", True, 2, 5, 3, 8),
+        ):
+            rows.append(
+                dict(
+                    gate=eligible,
+                    kind="prediction",
+                    method=name,
+                    study="a",
+                    cross_valid=total,
+                    cross_within_1=strict,
+                    coefficients=w,
+                )
+            )
+            counts.append(dict(paired={"cross": [[hits, 0, 0], [total - hits, 1, 0]]}))
+        with patch.object(pennant.ledger, "recap", return_value=iter(rows)):
+            result, n = pennant.candidates(
+                {"rows": counts, "groups": {"cross": [[2, 1], [10, 2]]}}
+            )
+        self.assertEqual(n, 7)
+        self.assertEqual(
+            [a["method"] for a in result],
+            ["many", "alternate", "small", "expensive", "fewer", "less_even"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

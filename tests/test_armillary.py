@@ -1837,5 +1837,91 @@ class CassiniTest(unittest.TestCase):
         self.assertAlmostEqual(q["hit"]["rate"], 1 / 6)
 
 
+@unittest.skipUnless(
+    find_spec("research.armillary._libration")
+    and find_spec("research.armillary._sundog"),
+    "Compile the orientation measurements",
+)
+class TellurionTest(unittest.TestCase):
+    def test_raw_input_has_the_same_effect(self):
+        from research.armillary import tellurion as t
+
+        rng = np.random.default_rng(91)
+        x = rng.normal(size=(12, 9))
+        cols = np.array([0, 2, 3, 8])
+        for n in (0, 3, 11):
+            z = rng.normal(size=(12, n))
+            if n:
+                z[:7, -1] = 8.0
+            mu, sd = t.calibrate(z[:7])
+            w = rng.normal(size=1 + 9 + len(cols) * n)
+            beta = t.collapse(w, mu, sd, cols, 9)
+            self.assertEqual(beta[0], w[0])
+            before = t.project(x, (z - mu) / sd, cols) @ w[1:]
+            after = t.project(x, z, cols) @ beta[1:]
+            np.testing.assert_allclose(before, after, atol=1.0e-9)
+        self.assertLessEqual(
+            999 + 1944 + t.WIDTH + 1 + len(t.INTERACT) * len(t.BLOCKS["all"]), 4096
+        )
+
+    def test_query_properties_do_not_see_a_proposed_pose(self):
+        from research.armillary import tellurion as t
+        from research.armillary import mariner
+
+        u = np.ones((2, len(mariner.NAMES)))
+        u[1, mariner.NAMES.index("atoms")] = 10
+        context = t.characterize(u)
+        self.assertEqual(context.shape, (2, 12))
+        self.assertAlmostEqual(context[1, 4], 0.1)
+        self.assertEqual(u[1, mariner.NAMES.index("neutral_polar")], 1.0)
+        rng = np.random.default_rng(11)
+        x = rng.normal(size=(7, 48, 27))
+        np.testing.assert_allclose(
+            t.intrinsic(x[:, ::-1]), t.intrinsic(x), atol=1.0e-12
+        )
+
+
+@unittest.skipUnless(
+    find_spec("research.armillary._libration")
+    and find_spec("research.armillary._sundog"),
+    "Compile the orientation measurements",
+)
+class LatitudeTest(unittest.TestCase):
+    def test_input_normalization_can_be_absorbed(self):
+        from research.armillary import latitude as lat
+
+        rng = np.random.default_rng(664)
+        x = rng.normal(size=(30, lat.CORE))
+        z = rng.normal(size=lat.N)
+        mu = rng.normal(size=lat.N)
+        sd = rng.uniform(0.4, 1.4, size=lat.N)
+        m = lat.conditioning(mu, sd)
+        np.testing.assert_allclose(
+            lat.stretch(x, z) @ m, lat.stretch(x, (z - mu) / sd), atol=1.0e-12
+        )
+        spread = lat.dispersion(x)
+        np.testing.assert_allclose(spread, lat.dispersion(x + 15.0), atol=1.0e-12)
+        for name in ("query", "pocket", "both", "dispersion"):
+            ix = lat.active(name)
+            q = rng.normal(size=len(ix))
+            w = (m[:, ix] @ q)[ix]
+            zscore = lat.stretch(x, (z - mu) / sd)[:, ix] @ q
+            self.assertLessEqual(len(w) + 390 + 1944 + 330, 4096)
+            np.testing.assert_allclose(
+                x @ lat.effective(z, spread, name, w), zscore, atol=1e-10
+            )
+
+    def test_constant_context_is_neutral(self):
+        from research.armillary import latitude as lat
+
+        x = np.zeros((4, lat.CORE))
+        z = np.zeros(lat.N)
+        d = lat.dispersion(x)
+        self.assertTrue(np.isfinite(d).all())
+        for name in ("query", "pocket", "both"):
+            w = np.ones(len(lat.active(name)))
+            np.testing.assert_array_equal(lat.effective(z, d, name, w), w[: lat.CORE])
+
+
 if __name__ == "__main__":
     unittest.main()

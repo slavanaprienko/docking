@@ -600,3 +600,17 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m research.armillary.audit
 ```
 
 The audit rebuilds the three CSV files, checks the correspondence between distance counts and physical verdicts in each group, and verifies that every model that could still qualify after the distance screen received physical checks. It recalculates the order of the qualifying predictions from exact group fractions and compares it with the saved decision. This verifies the arithmetic and selection from the published aggregates. Checking individual coordinates requires the training inputs and the full procedure above.
+
+## Check how much the results depend on the protein groups
+
+`stability` reads the **completed selection**. It never fits or chooses a model. It measures the selected method's paired change relative to Truss under three changes to the sample.
+
+1. Remove one protein group at a time. Repeat with one fold at a time and with all single-case groups removed. Keep the original predictions.
+2. Draw 92 cross-docking groups with replacement, then compute the paired change for each method. For redocking draw 145 groups. Use the same draws across methods within a task.
+3. For each draw take the largest absolute difference between a method's resampled change and its original change across **all** physically evaluated prediction rows. Report the 95th percentile of those maxima as a common margin on the group mean change. Repeat the analysis separately for each task.
+
+This deliberately broad comparison shows how much further the estimates can move when many methods are considered. It holds the predictions fixed. It cannot account for new experiments inspired by earlier results, retraining on different data or approaches that were never evaluated physically. The independent check is to apply the frozen procedure on validation.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m research.armillary.stability
+```

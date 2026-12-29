@@ -16,3 +16,13 @@ Compare the five-alternative restriction with a wider complement. In the latter,
 
 The three models can favor nearby orientations. A rival that looks wrong on its own may still predict the direction of the residual displacement. Test that hypothesis by projecting a probability-weighted compromise between the corrected proposals onto the allowed motions of the selected pose. Account for atom symmetries, discount remote modes and preserve bond lengths and rings. Use the same steric clearance check as in the coordinate correction and compare against the unmodified pose. Include a control using the individual smooth score. Count only physically valid recoveries at the same [endpoint](PLAN.md). Freeze all decisions before comparing coordinates with the reference poses. For each starting decision, send the case and group leaders that exceed it on both geometric endpoints at 2 Å to complete physical checks. Report every geometric variant.
 
+
+### Aphelion
+
+Use three starting decisions. Pleiades can choose from nine poses. Balance and Pleiades can overrule the original selector when they agree within the first five. The last starting decision adds Kepler and allows a majority vote among the first five. Let each participating score distribute a unit vote over the available alternatives by the softmax function. For each starting point, use the mean of these distributions to try two displacements.
+
+1. Discount the vote by the same 1.6 Å Gaussian as the earlier coordinate mean.
+2. Concentrate the votes on rivals near the success boundary with a Gaussian of width 0.6 Å around 2 Å. Leave the initial pose its full weight.
+
+Project each displacement either onto the total set of permitted movements, onto rigid movements alone or onto internal rotations with the ligand's center and overall attitude held steady to first order. Test a half and a full step. Include separately the effect of running the clearance correction with no additional movement. Fit no additional parameters. Any selected result that passes the physical comparison must also retain performance at 1 Å to be considered for further development.
+

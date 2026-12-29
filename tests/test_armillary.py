@@ -2653,5 +2653,33 @@ class SextileTest(unittest.TestCase):
                 )
 
 
+class CapellaTest(unittest.TestCase):
+    def test_starting_shapes_use_both_sets_and_deduplicate(self):
+        from research.armillary import capella, pollux
+        from unittest.mock import patch
+
+        s = object()
+        start = {name: np.zeros((2, 3)) for name, _ in pollux.REPEAT.values()}
+        r = {name: np.zeros((2, 3)) for name in pollux.REPEAT}
+        c = {name: np.ones((2, 3)) for name in pollux.REPEAT}
+        d = {name: np.full((2, 3), 2.0) for name in pollux.REPEAT}
+        for (trial, n), source in [((r, 0), "r"), ((c, 4), "c"), ((d, 6), "")]:
+            with (
+                patch.object(
+                    capella.folio, "embed", return_value=([None] * 6, "ok")
+                ) as embed,
+                patch.object(pollux, "choose", return_value=(trial, n)) as choose,
+            ):
+                result = capella.additional(s, start, c)
+                embed.assert_called_once_with(s, count=24, seed=46091)
+                self.assertEqual(result[-1], source)
+                refs = choose.call_args.args[1]
+                self.assertEqual(
+                    set(refs), set(start) | {"alternative." + k for k in c}
+                )
+                for key in c:
+                    self.assertIs(refs["alternative." + key], c[key])
+
+
 if __name__ == "__main__":
     unittest.main()
